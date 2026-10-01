@@ -2,8 +2,17 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 // Card 293d418e — a branch whose content is PROVEN already on main finishes as ALREADY_MERGED WITHOUT running the merge gate.
 // REAL git on temp repos + an INJECTED `runGate` counter (the batch-post-gate-throw-outcome.mjs POST fixture: FF lands, then finishAlreadyMerged throws once; a same-ids re-call drops both to the solo fallback).
 //   (A) re-call: gate calls == 0, merge_done carries gateSkipped+landedSha, no build_gate event, later re-call replays harmlessly.
-//   (B1/B2) NEGATIVE: a late commit on a new / an already-changed path never takes the skip.  (C) NEGATIVE: a dirty worktree.  (D) interval mode: zero gates + gateSkipped, counter untouched.
-//   (E) pins the documented revert-to-fork-point residual (cc9bce38).  (F) pins the intended change: main later modified a landed path -> finishes merged:true.
+//   (D) interval mode: zero gates + gateSkipped, counter untouched.
+//
+// SPLIT (card 45d6e631): this file ran 82-120s solo-in-suite (per-file timing history: maxPass ~107,008ms
+// vs the 120,000ms blanket ceiling, 1.12x margin, 2/11 observed SIGTERM kills — see project memory
+// `batch-fallback-already-landed-skips-gate-rides-the-120s-ceiling`). This file keeps the two CORE
+// mechanism scenarios (A)/(D); (B1)/(B2)/(C) moved verbatim to
+// batch-fallback-already-landed-skips-gate-negatives.mjs, (E)/(F)/(G) moved verbatim to
+// batch-fallback-already-landed-skips-gate-semantics.mjs. Profiled (Date.now() timers around each
+// scenario, instrumented copy never committed; 4 runs, one under a concurrent sibling test lane): (A)+(D)
+// solo/loaded max 42,162ms — ~35% of the 120s ceiling, well under the ~50% split target.
+//
 // Decision record: docs/decisions/293d418e-*.md.  Run: pnpm build, then LOOM_CODEX_BIN=<nonexistent> node test/batch-fallback-already-landed-skips-gate.mjs
 import fs from "node:fs";
 import os from "node:os";
@@ -13,7 +22,7 @@ import { commitAll } from "./_git-commit.mjs";
 import { registerForCleanup, useOwnLoomHome } from "./_tmp-fixture.mjs";
 
 process.env.LOOM_GATE_RETRY_SETTLE_MS = "20";
-useOwnLoomHome("loom-bgrot-home-");
+useOwnLoomHome("loom-bgrot-core-");
 
 const { Db } = await import("../dist/db.js");
 const { SessionService } = await import("../dist/sessions/service.js");
@@ -115,41 +124,6 @@ try {
     check("(A) a later re-call of the finished worker still gates ZERO times", ctx.calls - before === 0 && r3.value?.ok !== false);
   }
 
-  // (B) NEGATIVE: a branch with ANY unlanded delta must not take the skip.
-  //  (B1) a late commit adding a NEW path (branch ahead of its landed commit): the ordinary path runs — the gate runs and the late commit lands for real.
-  {
-    const { P, db, a, ctx, svc } = await landedFixture("dl");
-    fs.writeFileSync(path.join(a.worktreePath, "src", "dla-late.ts"), "export const dlaLate = 999;\n");
-    commitAll(a.worktreePath, "feat(x): late change dla", GIT_ID);
-    const before = ctx.calls;
-    const r = await settle(svc.confirmWorkerMergeTracked(P.mgrId, a.workerId));
-    const v = r.value?.ok ? r.value.value : undefined;
-    check(`(B1) a late commit adding a new path STILL gates (gate calls +${ctx.calls - before})`, ctx.calls - before >= 1);
-    check("(B1) …and is never reported as a gate-skipped finish", v?.gateSkipped === undefined && eventsOf(db, "merge_done", a.workerId).every((e) => e.detail?.gateSkipped === undefined));
-  }
-  //  (B2) a late commit on an ALREADY-CHANGED path (the landed file gets new content): the content check is non-empty, so the skip is NOT taken — nothing finishes, nothing is deleted.
-  {
-    const { P, db, a, ctx, svc } = await landedFixture("dc");
-    fs.writeFileSync(path.join(a.worktreePath, "src", "dca.ts"), "export const dca = 12345;\n");
-    commitAll(a.worktreePath, "feat(x): late edit of an already-landed path", GIT_ID);
-    const before = ctx.calls;
-    const r = await settle(svc.confirmWorkerMergeTracked(P.mgrId, a.workerId));
-    const v = r.value?.ok ? r.value.value : undefined;
-    check("(B2) a late commit on an already-changed path does NOT take the gate-skip path", v?.gateSkipped === undefined && v?.merged !== true && eventsOf(db, "merge_done", a.workerId).length === 0);
-    check("(B2) …and the branch and worktree are untouched", fs.existsSync(a.worktreePath) && execSync(`git branch --list ${a.branch}`, { cwd: P.repo }).toString().trim() !== "");
-    void before;
-  }
-
-  // (C) NEGATIVE: a dirty worktree is never finished by the skip.
-  {
-    const { P, db, a, ctx, svc } = await landedFixture("dt");
-    fs.writeFileSync(path.join(a.worktreePath, "src", "uncommitted.ts"), "export const x = 1;\n");
-    const r = await settle(svc.confirmWorkerMergeTracked(P.mgrId, a.workerId));
-    const v = r.value?.ok ? r.value.value : undefined;
-    check("(C) a dirty worktree does NOT take the gate-skip path", v?.gateSkipped === undefined && eventsOf(db, "merge_done", a.workerId).every((e) => e.detail?.gateSkipped === undefined));
-    check("(C) …and the confirm is refused (merged:false) with the untouched dirty file still on disk", v?.merged === false && fs.existsSync(path.join(a.worktreePath, "src", "uncommitted.ts")));
-  }
-
   // (D) interval mode: the skip is not a gated landing — the counter state is byte-identical before/after AND the discriminating facts hold (zero gate calls + gateSkipped on every finish).
   {
     const { P, db, a, b, ctx, svc } = await landedFixture("iv", { mergeGateInterval: 3 });
@@ -160,55 +134,11 @@ try {
     check("(D) interval mode: the re-call gates ZERO times AND both branches finished as gateSkipped (only the new path produces both)", ctx.calls - before === 0 && skipped);
     check("(D) interval mode: the merge-gate counter state is unchanged (the skip is not counted as a gated or ungated landing)", JSON.stringify(db.getMergeGateState(P.projId, "primary")) === st0);
   }
-
-  // (E) KNOWN, DOCUMENTED RESIDUAL (decision 293d418e / cc9bce38): a late commit that reverts a changed path to its FORK-POINT content drops that path from mergeBase..branch,
-  //  so the content proof is vacuous and the skip finishes it — exactly as the old squash-to-nothing did. Pinned so the behaviour cannot change silently.
-  {
-    const { P, db, a, ctx, svc } = await landedFixture("rv");
-    execSync("git rm -q src/rva.ts", { cwd: a.worktreePath });
-    commitAll(a.worktreePath, "feat(x): late revert to fork-point content", GIT_ID);
-    const before = ctx.calls;
-    const r = await settle(svc.confirmWorkerMergeTracked(P.mgrId, a.workerId));
-    const v = r.value?.ok ? r.value.value : undefined;
-    check("(E) the revert-to-fork-point residual finishes as a gate-skipped ALREADY_MERGED (documented residual, not a regression)", v?.merged === true && v?.gateSkipped === "already-landed" && ctx.calls === before);
-  }
-
-  // (F) BEHAVIOUR CHANGE (intended, decision 293d418e): main LATER modified a path the branch changed. The old path's squash conflicted (merged:false); the skip compares against the
-  //  LANDED commit, so it finishes ALREADY_MERGED (merged:true) — the branch's content did land.
-  {
-    const { P, db, a, ctx, svc } = await landedFixture("mm");
-    fs.writeFileSync(path.join(P.repo, "src", "mma.ts"), "export const mma = 'main moved on';\n");
-    commitAll(P.repo, "chore(x): main modifies a landed path", GIT_ID);
-    const before = ctx.calls;
-    const r = await settle(svc.confirmWorkerMergeTracked(P.mgrId, a.workerId));
-    const v = r.value?.ok ? r.value.value : undefined;
-    check("(F) main modified a path the branch changed after it landed: finishes merged:true, gateSkipped, ZERO gates", v?.merged === true && v?.gateSkipped === "already-landed" && ctx.calls === before);
-  }
-
-  // (G) ATTRIBUTION (card cd92e609): a LATER main commit re-uses the branch's trailer (recycled branch name) over an unrelated path. merge_done.landedSha and the text name the commit that
-  //  INTRODUCED the content; the persisted task.mergedSha (ship-state, verified/backfilled elsewhere) stays on findLandedSquashCommit's sha (the newest) — attribution only, never gating/pinning.
-  {
-    const { P, db, a, ctx, svc } = await landedFixture("at");
-    const grep = () => execSync(`git log --format=%H --grep="Loom-Worker-Branch: ${a.branch}" -F`, { cwd: P.repo }).toString().trim().split(/\s+/).filter(Boolean);
-    const introducer = grep()[0];
-    fs.writeFileSync(path.join(P.repo, "src", "unrelated-at.ts"), "export const unrelated = 1;\n");
-    execSync(`git add -A && git ${GIT_ID} commit -q -m "feat(x): a later task re-using the branch name" -m "Loom-Worker-Branch: ${a.branch}"`, { cwd: P.repo });
-    const newest = execSync("git rev-parse HEAD", { cwd: P.repo }).toString().trim();
-    check("(G/setup) two same-branch trailer commits on main, newest != introducer", newest !== introducer && grep().length === 2);
-    const before = ctx.calls;
-    const r = await settle(svc.confirmWorkerMergeTracked(P.mgrId, a.workerId));
-    const v = r.value?.ok ? r.value.value : undefined;
-    const d = eventsOf(db, "merge_done", a.workerId).find((e) => e.detail?.gateSkipped === "already-landed");
-    check("(G) finishes gate-skipped with ZERO gates (verdict unchanged by the attribution)", v?.merged === true && v?.gateSkipped === "already-landed" && ctx.calls === before);
-    check("(G) merge_done.landedSha is the commit that INTRODUCED the content, not the newer trailer commit", d?.detail?.landedSha === introducer);
-    check("(G) the result warning names the introducing commit", typeof v?.warning === "string" && v.warning.includes(introducer.slice(0, 8)) && !v.warning.includes(newest.slice(0, 8)));
-    check("(G) the persisted task.mergedSha is UNCHANGED (still the lookup's newest sha; not attribution)", db.getTask(a.taskId)?.mergedSha === newest.slice(0, 7));
-  }
 } finally {
   for (const d of dbs) { try { d.close(); } catch { /* ignore */ } }
 }
 
 console.log(failures === 0
-  ? "\n✅ ALL PASS — an already-landed branch finishes as ALREADY_MERGED without a gate; any unlanded delta or dirty worktree still takes the ordinary path."
+  ? "\n✅ ALL PASS — an already-landed branch finishes as ALREADY_MERGED without a gate (core re-call + interval-mode scenarios; see -negatives.mjs / -semantics.mjs for the rest)."
   : `\n❌ ${failures} FAILURE(S).`);
 process.exit(failures === 0 ? 0 : 1);
