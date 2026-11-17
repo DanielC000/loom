@@ -28,6 +28,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { useOwnLoomHome, mkdtempManaged, finishAndExit } from "./_tmp-fixture.mjs";
+import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BIN = path.join(__dirname, "..", "..", "..", "bin", "loom.mjs"); // packages/daemon/test → repo root
@@ -102,7 +103,7 @@ let standinInfo;
 try {
   const standinResult = await new Promise((resolve, reject) => {
     const child = spawn("cmd.exe", ["/c", shimPath], {
-      env: { ...process.env, LOOM_HOME: home },
+      env: hermeticSpawnEnv({ loomHome: home }),
       stdio: ["ignore", "pipe", "ignore"],
     });
     let buf = "";
@@ -131,7 +132,7 @@ try {
   check("[cmdshim] sanity: the live command line genuinely contains a DOUBLED separator around the shim's own dir (the exact shape this bug is about)", /\\\\standin\.cjs/i.test(liveCmdLine));
   check("[cmdshim] sanity: the recorded entry (process.argv[1], Node-normalized) has only a SINGLE separator there", /argv1/.test(JSON.stringify(info)) && !/\\\\standin\.cjs/i.test(info.argv1));
 
-  const env = { ...process.env, LOOM_HOME: home, LOOM_TEST: "1" };
+  const env = hermeticSpawnEnv({ loomHome: home, extra: { LOOM_TEST: "1" } });
   const result = await runCli(["stop"], env);
 
   // THE POSITIVE CONTROL: against the pre-fix `normalizeCmdlinePath` (backslash-to-slash swap only, no

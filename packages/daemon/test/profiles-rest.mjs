@@ -20,6 +20,7 @@ import { fileURLToPath } from "node:url";
 import { spawn, execSync } from "node:child_process";
 import { waitForOwnDaemon, captureStderrTail } from "./_daemon-ready.mjs";
 import { requireHermeticEnv } from "./_guard.mjs";
+import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
 import { commitAll } from "./_git-commit.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -104,7 +105,7 @@ const json = async (method, u, body) => {
 // first-run auto-launch (setup/first-run.ts) — a REAL claude spawn this test never intends. Measured
 // live firing in a sibling of this file before this fix (card 2365cc22 checkpoint).
 const daemon = spawn(process.execPath, [path.join(__dirname, "..", "dist", "index.js")], {
-  env: { ...process.env, LOOM_HOME, LOOM_PORT: String(PORT), LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" },
+  env: hermeticSpawnEnv({ loomHome: LOOM_HOME, port: PORT, extra: { LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" } }),
   stdio: ["ignore", "ignore", "pipe"], // stderr captured (not "ignore") so an early EADDRINUSE-style exit is diagnosable
 });
 const getStderrTail = captureStderrTail(daemon);

@@ -25,6 +25,7 @@ import { spawn, execSync } from "node:child_process";
 import { waitForOwnDaemon, captureStderrTail } from "./_daemon-ready.mjs";
 import { readLoopbackToken, authHeaders } from "./_loopback-auth.mjs";
 import { requireHermeticEnv } from "./_guard.mjs";
+import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
 import { commitAll } from "./_git-commit.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -74,7 +75,7 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
 // LIVE on this exact file before this fix (card 2365cc22 checkpoint): a real claude.exe (role "setup",
 // agent "Platform") spawned and lived ~29s during an ordinary run, invisible to the test's own checks.
 const daemon = spawn(process.execPath, [path.join(__dirname, "..", "dist", "index.js")], {
-  env: { ...process.env, LOOM_HOME, LOOM_PORT: String(PORT), LOOM_SCHEDULER_ENABLED: "0", LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" },
+  env: hermeticSpawnEnv({ loomHome: LOOM_HOME, port: PORT, keepHome: true, extra: { LOOM_SCHEDULER_ENABLED: "0", LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" } }), // keepHome: real authenticated claude (guard allowlist)
   stdio: ["ignore", "ignore", "pipe"], // stderr captured (not "ignore") so an early EADDRINUSE-style exit is diagnosable
 });
 const getStderrTail = captureStderrTail(daemon);

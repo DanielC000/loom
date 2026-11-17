@@ -42,7 +42,7 @@ import { detectUsageLimit, isWeeklyUsageLimitSentinel, rateLimitedUntil } from "
 import { detectBarePastePlaceholderTripwire, isPasteRecoveryAttempt, buildPasteRecoveryText, PASTE_RECOVERY_TAG, detectPastePlaceholderLengthLoss, PASTE_LOSS_CALIBRATED_BYTES_PER_LINE, PASTE_LOSS_EXPLAIN_WINDOW, computeWrittenLineCounts, matchEmbeddedPlaceholderToken, PASTE_TRIPWIRE_TOKEN_WINDOW, type PasteLengthLossCandidate, type WrittenLineCountEntry, type SeenPlaceholderTokenEntry } from "../orchestration/paste-tripwire.js";
 import { kickWorktreeSettingsRoutingScan } from "./claude-settings-routing-scan.js";
 import { isAnthropicSpawnEnvKey } from "./anthropic-env-key.js";
-import { PORT, LOGS_DIR, ENSURE_OBSIDIAN_SCRIPT, sessionScratchDir, isLoomDev, isCodescapeSupervisorEnabled, isPtyUseConptyDllEnabled, isLogMessageContentEnabled, isPassAnthropicEnvEnabled, isPassOpenAiEnvEnabled, ensureProjectWorkDir, projectWorkDirEnv } from "../paths.js";
+import { PORT, LOGS_DIR, ENSURE_OBSIDIAN_SCRIPT, sessionScratchDir, isLoomDev, isCodescapeSupervisorEnabled, isPtyUseConptyDllEnabled, isLogMessageContentEnabled, isPassAnthropicEnvEnabled, isPassOpenAiEnvEnabled, ensureProjectWorkDir, projectWorkDirEnv, daemonHomeEnv } from "../paths.js";
 import { loomVenvBin, ensurePythonPackageAsync } from "../python/venv.js";
 import type { EnsurePythonPackageOpts, EnsurePythonResult, ProvisionOutcome } from "../python/venv.js";
 import { resolveCapabilityServer, RESERVED_CAPABILITY_SLUGS, type CapabilityDefRow } from "../capabilities/registry.js";
@@ -5020,6 +5020,14 @@ let openAiScrubLogged = false;
  * @decision sha:6e6399fa — LOOM_WORKTREE is a known-good cwd anchor, not a cwd reset.
  * @decision 5d8888b6 — PYTHONIOENCODING/PYTHONUTF8 force UTF-8 for every child Python interpreter, told
  * to every session (not gated behind browserTesting/mcpServers). */
+/**
+ * @decision dcc09144 — daemon-launch controls that must NEVER reach an agent session: the human-only
+ * real-home opt-in (an owner who starts the daemon with it would otherwise disarm the boot refusal in every
+ * session it spawns) and the daemon-home stamp (re-set explicitly per spawn AFTER buildSpawnEnv, so a value
+ * inherited from a daemon that was itself launched in a session can never leak through).
+ */
+export const SPAWN_ENV_SCRUB_BOOT_ONLY: ReadonlySet<string> = new Set(["LOOM_ALLOW_REAL_HOME_IN_SESSION", "LOOM_DAEMON_HOME"]);
+
 export function buildSpawnEnv(
   processEnv: Record<string, string | undefined>,
   sessionEnv: Record<string, string>,
@@ -5068,7 +5076,7 @@ export function buildSpawnEnv(
     // would still win — consistent with every other var in this function.
     // Card 2ef54430: same scrub for the codex model-provider key — its only legitimate source is the explicit
     // per-spawn assignment in createCodexPty (from the stored Connection), never the daemon's own env.
-    if (k === "CLAUDECODE" || k.startsWith("CLAUDE_CODE_") || k === MCP_TOKEN_ENV_VAR || k === "LOOM_PROJECT_WORK_DIR" || k === CODEX_PROVIDER_KEY_ENV_VAR) continue;
+    if (k === "CLAUDECODE" || k.startsWith("CLAUDE_CODE_") || k === MCP_TOKEN_ENV_VAR || k === "LOOM_PROJECT_WORK_DIR" || k === CODEX_PROVIDER_KEY_ENV_VAR || SPAWN_ENV_SCRUB_BOOT_ONLY.has(k)) continue;
     if (v !== undefined) env[k] = v;
   }
   // Git-safety vars for the unattended worker pty (close the "git blocks the pty" wedge class). Set
@@ -7593,7 +7601,7 @@ export class PtyHost {
     const codexProviderArgs = this.applyCodexProvider(opts, env);
     const scratchDir = sessionScratchDir(opts.sessionId);
     try { fs.mkdirSync(scratchDir, { recursive: true }); } catch { /* best-effort; never block spawn */ }
-    Object.assign(env, scratchDirEnv(opts.sessionId));
+    Object.assign(env, scratchDirEnv(opts.sessionId), daemonHomeEnv());
     // Card 5eace211: LOOM_PROJECT_WORK_DIR, mirroring the scratch-dir block immediately above — absent
     // entirely for a spawn with no projectId (a plain session never bound to a project).
     if (opts.projectId) {
@@ -9631,7 +9639,7 @@ export class PtyHost {
     const scratchEnv = scratchDirEnv(opts.sessionId);
     const scratchDir = sessionScratchDir(opts.sessionId);
     try { fs.mkdirSync(scratchDir, { recursive: true }); } catch { /* best-effort; never block spawn */ }
-    Object.assign(env, scratchEnv);
+    Object.assign(env, scratchEnv, daemonHomeEnv());
     // Card 5eace211: LOOM_PROJECT_WORK_DIR, mirroring the scratch-dir block immediately above — absent
     // entirely for a spawn with no projectId (a plain session never bound to a project).
     if (opts.projectId) {

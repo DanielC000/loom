@@ -11,6 +11,7 @@ import path from "node:path";
 import { spawn, execSync } from "node:child_process";
 import { readLoopbackToken, authHeaders } from "./_loopback-auth.mjs";
 import { commitAll } from "./_git-commit.mjs";
+import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
 
 const PORT = 4319;
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -44,7 +45,7 @@ try {
   // (true here until this test seeds one, below) is exactly the condition that fires the real Setup
   // Assistant first-run auto-launch (setup/first-run.ts) — a REAL claude spawn this test never intends.
   daemon = spawn(process.execPath, [path.resolve("packages/daemon/dist/index.js")],
-    { env: { ...process.env, LOOM_HOME: home, LOOM_PORT: String(PORT), LOOM_SCHEDULER_ENABLED: "0", LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" }, stdio: "ignore" });
+    { env: hermeticSpawnEnv({ loomHome: home, port: PORT, keepHome: true, extra: { LOOM_SCHEDULER_ENABLED: "0", LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" } }), stdio: "ignore" }); // keepHome: real authenticated claude (guard allowlist)
 
   // wait for listen
   let up = false;

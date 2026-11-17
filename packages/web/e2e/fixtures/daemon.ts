@@ -648,6 +648,8 @@ export const test = base.extend<{ loomPage: Page; autoIsolation: void }, { loomD
     const scratchRoot = mkdtempSync(path.join(tmpdir(), "loom-e2e-"));
     const loomHome = path.join(scratchRoot, "home");
     mkdirSync(loomHome, { recursive: true });
+    const userHome = path.join(scratchRoot, "userhome");
+    mkdirSync(userHome, { recursive: true });
     const seedRoot = path.join(scratchRoot, "seed");
     mkdirSync(seedRoot, { recursive: true });
 
@@ -667,6 +669,9 @@ export const test = base.extend<{ loomPage: Page; autoIsolation: void }, { loomD
       env: {
         ...process.env,
         LOOM_HOME: loomHome,
+        // Card dcc09144: sandbox the home dir too, so even a lost LOOM_HOME could never resolve to the real ~/.loom.
+        HOME: userHome,
+        USERPROFILE: userHome,
         LOOM_PORT: "0",
         LOOM_WEB_DIST: WEB_DIST,
         LOOM_DEV: "0",

@@ -27,6 +27,7 @@ import { mkdtempManaged, finishAndExit } from "./_tmp-fixture.mjs";
 import { reserveHermeticPort } from "./_hermetic-port.mjs";
 import { acquireStartGuard } from "../../../bin/lib/start-guard.mjs";
 import { prestampFirstRunMarker } from "./_first-run-prestamp.mjs";
+import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
 import { liveProcessesReferencing, watchPidFileAndKill } from "./_process-scan.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -83,7 +84,7 @@ check("[refused] this test's own acquireStartGuard() (via the shared module) act
 const DAEMON_PID_FILE = path.join(home, "daemon.pid"); // mirrors bin/loom.mjs's pidFilePath()
 
 try {
-  const env = { ...process.env, LOOM_HOME: home, LOOM_TEST: "1", LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" };
+  const env = hermeticSpawnEnv({ loomHome: home, extra: { LOOM_TEST: "1", LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" } });
 
   // PRIMARY teardown coverage (card 4e026f35 round 3 item 1, same rationale as
   // daemon-supervisor-start-guard-refused.mjs): argv/env-independent, started BEFORE the bounded run so

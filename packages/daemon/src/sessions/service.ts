@@ -47,7 +47,7 @@ import { comparisonKey } from "../projects/repos.js";
 import { checkVaultPathUpdate, checkVaultRepoTripleContainment, checkVaultOnlyOnUpdate } from "../projects/vault-path.js";
 import { foreignRepoContext } from "../projects/foreign-repos.js";
 import { isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
-import { sessionScratchDir, isCodescapeEnabled, CODESCAPE_PROMPT_BLOCK_ASSET, readCodescapePromptBlockAsset, isLogMessageContentEnabled, isLoomDev, WORKTREES_DIR, projectWorkDirEnv, projectWorkDir } from "../paths.js";
+import { sessionScratchDir, isCodescapeEnabled, CODESCAPE_PROMPT_BLOCK_ASSET, readCodescapePromptBlockAsset, isLogMessageContentEnabled, isLoomDev, WORKTREES_DIR, projectWorkDirEnv, projectWorkDir, daemonHomeEnv } from "../paths.js";
 import { engineTranscriptExists, readTranscript, snapshotTranscript, deleteArchivedTranscript, archivedTranscriptExists, archivedTranscriptPath } from "./transcript.js";
 import { isDurablyResumable, type RecycleSettleEarlyResult } from "./recycle-settle-reconcile.js";
 import type { HaltedRecycleEarlyResult } from "./halted-recycle-reconcile.js";
@@ -1778,7 +1778,7 @@ type GateRunKind = "merge" | "worker" | "dist-importer" | "landing-check" | "dep
  *  daemon (a hand-run `pnpm --filter @loom/daemon test:daemon`) never sets this env var at all — the
  *  reader records "ad-hoc", never guesses one of the 5 real kinds for an absent var. */
 function gateOpIdEnvOverride(opId: string, batchSize: number, cap: number, projectId: string, kind: GateRunKind, base?: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
-  return { ...base, ...projectWorkDirEnv(projectId), LOOM_GATE_OP_ID: opId, LOOM_GATE_BATCH_SIZE: String(batchSize), LOOM_GATE_CONCURRENT_CAP: String(cap), LOOM_GATE_KIND: kind };
+  return { ...base, ...projectWorkDirEnv(projectId), ...daemonHomeEnv(), LOOM_GATE_OP_ID: opId, LOOM_GATE_BATCH_SIZE: String(batchSize), LOOM_GATE_CONCURRENT_CAP: String(cap), LOOM_GATE_KIND: kind };
 }
 
 /** @decision a5d9c458 — the sentinel `findLiveSessionClaimingWorktreePath` returns for an

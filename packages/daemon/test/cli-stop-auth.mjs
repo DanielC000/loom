@@ -37,6 +37,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { useOwnLoomHome, finishAndExit } from "./_tmp-fixture.mjs";
+import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BIN = path.join(__dirname, "..", "..", "..", "bin", "loom.mjs"); // packages/daemon/test → repo root
@@ -138,7 +139,7 @@ try {
     JSON.stringify({ pid: standInA.child.pid, port: standInA.port, url: `http://127.0.0.1:${standInA.port}`, entry: standInScriptPath, version: "0.0.0", startedAt: new Date().toISOString() }, null, 2) + "\n",
   );
 
-  const envA = { ...process.env, LOOM_HOME: home, LOOM_TEST: "1" };
+  const envA = hermeticSpawnEnv({ loomHome: home, extra: { LOOM_TEST: "1" } });
   const resultA = await runCli(["stop"], envA);
 
   check("(a) the CLI presented the CORRECT bearer credential to the stand-in (Authorization: Bearer <secret>)",
@@ -159,7 +160,7 @@ try {
   );
 
   check("(b) stand-in daemon process is alive before stop()", isAliveHere(standInB.child.pid));
-  const envB = { ...process.env, LOOM_HOME: home, LOOM_TEST: "1" };
+  const envB = hermeticSpawnEnv({ loomHome: home, extra: { LOOM_TEST: "1" } });
   const resultB = await runCli(["stop"], envB);
 
   check("(b) the stand-in never received a valid credential (no header presented → 401, stayed alive)",

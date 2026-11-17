@@ -33,13 +33,17 @@ function endpointIsFile(): boolean {
  * <pkg>/bin/lib (this file is <pkg>/dist/), in the repo it is <root>/bin/lib (this file is
  * <root>/packages/daemon/{dist,src}/).
  */
-async function loadCanonicalLoomHome(): Promise<(home: string) => string> {
+export async function loadBinLib(name: string): Promise<any> {
   const here = path.dirname(fileURLToPath(import.meta.url));
   for (const rel of [["..", "bin", "lib"], ["..", "..", "..", "bin", "lib"]]) {
-    const file = path.join(here, ...rel, "canonical-home.mjs");
-    if (fs.existsSync(file)) return (await import(pathToFileURL(file).href)).canonicalLoomHome;
+    const file = path.join(here, ...rel, name);
+    if (fs.existsSync(file)) return import(pathToFileURL(file).href);
   }
-  throw new Error("home-lock: bin/lib/canonical-home.mjs not found next to the daemon");
+  throw new Error(`home-lock: bin/lib/${name} not found next to the daemon`);
+}
+
+export async function loadCanonicalLoomHome(): Promise<(home: string) => string> {
+  return (await loadBinLib("canonical-home.mjs")).canonicalLoomHome;
 }
 
 export interface HomeLock {

@@ -186,6 +186,16 @@ export function projectWorkDirEnv(projectId: string): Record<string, string> {
 }
 
 /**
+ * The daemon's own LOOM_HOME, stamped into every agent session's env (claude, codex, gate child) so a daemon
+ * an agent launches is refused on a CUSTOM real home too (`boot-precheck.ts`, `DAEMON_HOME_STAMP_ENV` — the
+ * name is duplicated here on purpose, paths.ts imports nothing from it; `boot-precheck-markers-emitted.mjs`
+ * pins the two equal). PURE. @decision dcc09144
+ */
+export function daemonHomeEnv(): Record<string, string> {
+  return { LOOM_DAEMON_HOME: LOOM_HOME };
+}
+
+/**
  * WARN-only ceiling, checked PER PROJECT (card 5eace211 Code Review — see Decision 6 in
  * `docs/decisions/5eace211-project-work-dir-sibling-root.md`): a root-WIDE sum against one shared
  * ceiling made the warning permanently true on any host with more than a handful of ordinary projects.

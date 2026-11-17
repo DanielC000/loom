@@ -21,6 +21,7 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import { requireHermeticEnv } from "./_guard.mjs";
 import { readLoopbackToken, authHeaders } from "./_loopback-auth.mjs";
 import { waitForOwnDaemon, captureStderrTail } from "./_daemon-ready.mjs";
+import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
 import { mintTestMcpToken, mcpAuthRequestInit } from "./_mcp-auth.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -68,7 +69,7 @@ const get = async (u) => (await fetch(BASE + u)).json();
 // first-run auto-launch (setup/first-run.ts) — a REAL claude spawn this test never intends. Measured
 // live firing in a sibling of this file before this fix (card 2365cc22 checkpoint).
 const daemon = spawn(process.execPath, [path.join(__dirname, "..", "dist", "index.js")], {
-  env: { ...process.env, LOOM_HOME: LOOM, LOOM_PORT: String(PORT), LOOM_SCHEDULER_ENABLED: "0", LOOM_DEV: "1", LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" },
+  env: hermeticSpawnEnv({ loomHome: LOOM, port: PORT, extra: { LOOM_SCHEDULER_ENABLED: "0", LOOM_DEV: "1", LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" } }),
   stdio: ["ignore", "ignore", "pipe"], // stderr captured (not "ignore") so an early EADDRINUSE-style exit is diagnosable
 });
 const getStderrTail = captureStderrTail(daemon);

@@ -49,6 +49,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { useOwnLoomHome, mkdtempManaged, finishAndExit } from "./_tmp-fixture.mjs";
+import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BIN = path.join(__dirname, "..", "..", "..", "bin", "loom.mjs"); // packages/daemon/test → repo root
@@ -106,6 +107,7 @@ function spawnPortHolder(scriptPath) {
     fs.mkdirSync(path.dirname(scriptPath), { recursive: true });
     fs.writeFileSync(scriptPath, PORT_HOLDER_SCRIPT);
   }
+  // LAUNCHER-GUARD-EXEMPT: runs the inline net.createServer port-holder script, never the real daemon/CLI
   const child = spawn(process.execPath, scriptPath ? [scriptPath] : ["-e", PORT_HOLDER_SCRIPT], { stdio: ["ignore", "pipe", "pipe"] });
   return new Promise((resolve, reject) => {
     let buf = "";
@@ -147,6 +149,7 @@ function spawnHttpStandIn(scriptPath, mode) {
     fs.writeFileSync(scriptPath, standInScriptFor(mode));
   }
   const script = standInScriptFor(mode);
+  // LAUNCHER-GUARD-EXEMPT: runs the inline stand-in daemon script (standInScriptFor), never the real daemon
   const child = spawn(process.execPath, scriptPath ? [scriptPath] : ["-e", script], { stdio: ["ignore", "pipe", "pipe"] });
   return new Promise((resolve, reject) => {
     let buf = "";
@@ -170,7 +173,7 @@ function writeRecordFor(holder, port, entry) {
 }
 
 const home = useOwnLoomHome("loom-stop-identity-");
-const env = { ...process.env, LOOM_HOME: home, LOOM_TEST: "1" };
+const env = hermeticSpawnEnv({ loomHome: home, extra: { LOOM_TEST: "1" } });
 
 // === SCENARIO 1 (task a242c747): port confirmed UNHELD → stale cleanup, never signalled. =============
 {

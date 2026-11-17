@@ -12,6 +12,7 @@ import { spawn, execFileSync } from "node:child_process";
 import "./_guard.mjs";
 import { useOwnLoomHome, mkdtempManaged } from "./_tmp-fixture.mjs";
 import { requireHermeticEnv } from "./_guard.mjs";
+import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const __filename = fileURLToPath(import.meta.url);
@@ -44,7 +45,7 @@ if (process.env.HL_OWNER === "1") {
   const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
 
   const spawnOwner = (home) => new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [__filename], { env: { ...process.env, LOOM_HOME: home, HL_OWNER: "1" }, stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn(process.execPath, [__filename], { env: hermeticSpawnEnv({ loomHome: home, extra: { HL_OWNER: "1" } }), stdio: ["ignore", "pipe", "pipe"] });
     let out = "";
     child.stdout.on("data", (d) => { out += d; const m = /LOCKED (\d+)/.exec(out); if (m) resolve({ child, pid: Number(m[1]) }); });
     child.once("exit", (c) => reject(new Error(`owner exited early (${c})`)));
@@ -53,7 +54,7 @@ if (process.env.HL_OWNER === "1") {
 
   // The ONE real-daemon spawn site. LOOM_SUPPRESS_FIRST_RUN_LAUNCH keeps it from launching a real claude.
   const spawnDaemon = (home, port) => spawn(process.execPath, [path.join(__dirname, "..", "dist", "index.js")], {
-    env: { ...process.env, LOOM_HOME: home, LOOM_PORT: String(port), LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" },
+    env: hermeticSpawnEnv({ loomHome: home, port, extra: { LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" } }),
     stdio: ["ignore", "ignore", "pipe"],
   });
   // Wait for exit up to timeoutMs; if it is still running (guard absent), kill THAT captured child.

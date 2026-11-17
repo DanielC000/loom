@@ -3,6 +3,7 @@ import { performance } from "node:perf_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { GATE_SPILL_MAX_BYTES } from "./gate-spill.js";
+import { ALLOW_REAL_HOME_IN_SESSION_ENV } from "../boot-precheck.js";
 
 /**
  * Split a `gateCommand` on its TOP-LEVEL `&&` joins (outside single/double quotes) into independent
@@ -680,7 +681,10 @@ export const runGateStep: GateStepRunner = (command, cwd, timeoutMs, envOverride
   // matching the merge gate's own unpinned default lane count, so the host-load budget is
   // `maxConcurrentGates × 3` — the SAME bound the merge gate already implies, not a new one — applied
   // AFTER the base env so an override always wins.
-  const env = { ...process.env, GIT_TERMINAL_PROMPT: "0", ...envOverride };
+  const env: NodeJS.ProcessEnv = { ...process.env, GIT_TERMINAL_PROMPT: "0", ...envOverride };
+  // @decision dcc09144 — the human-only real-home opt-in is a daemon-LAUNCH control; a gate child (which carries the
+  // agent-session markers) must never inherit it, or a test daemon it launches could boot on the real home.
+  delete env[ALLOW_REAL_HOME_IN_SESSION_ENV];
   // `detached` on POSIX makes `child.pid` the process GROUP id (the shell calls setsid) — killGateProcessTree
   // below needs that to reach the whole tree, not just this one shell. Harmless on win32 (its tree-kill goes
   // through `taskkill /T`, which doesn't care about this flag).

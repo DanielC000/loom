@@ -15,6 +15,7 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { mkdtempManaged, finishAndExit } from "./_tmp-fixture.mjs";
 import { reserveHermeticPort } from "./_hermetic-port.mjs";
+import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.join(__dirname, "..", "..", "..");
@@ -48,10 +49,13 @@ const server = http.createServer((req, res) => {
 server.listen(Number(process.env.LOOM_PORT), "127.0.0.1");
 `;
 
+// Built via hermeticSpawnEnv (the launcher-env guard): `home` is the child's LOOM_HOME (loomHomeEnv); the helper's own
+// CODEX_HOME sandbox lives under a separate root so nothing extra lands inside `home`; HOME/USERPROFILE stay this test's
+// own `sandboxHome` (the "real home" simulation below depends on it).
+let hermeticRoot = null;
 function sandboxEnv(home, sandboxHome, extra = {}) {
-  const base = { ...process.env };
-  delete base.LOOM_PORT;
-  return { ...base, LOOM_HOME: home, HOME: sandboxHome, USERPROFILE: sandboxHome, LOOM_TEST: "1", LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1", ...extra };
+  hermeticRoot ??= mkdtempManaged("hc-hroot-");
+  return hermeticSpawnEnv({ loomHome: hermeticRoot, loomHomeEnv: home, extra: { LOOM_PORT: undefined, HOME: sandboxHome, USERPROFILE: sandboxHome, LOOM_TEST: "1", LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1", ...extra } });
 }
 
 function runBounded(args, env, cwd) {
@@ -181,15 +185,14 @@ try {
   check("[supervisor relaunch] iteration 2 was reached", /supervisor iteration 2/.test(rel.stdout));
 
   // ---- 7. an AGENT session on the REAL home refuses before writing anything ---------------------------------
-  // The "real home" is simulated through the sandboxed HOME/USERPROFILE: with LOOM_HOME unset the launcher
-  // resolves <sandbox>/.loom (os.homedir()/.loom) — the predicate's own real-home rule — so no test ever
-  // touches the real ~/.loom. No LOOM_ALLOW_REAL_HOME_IN_SESSION opt-in is set.
+  // The "real home" is simulated through the daemon-home STAMP (LOOM_DAEMON_HOME == LOOM_HOME == a sandbox dir):
+  // the predicate's default real-home base is the OS ACCOUNT's home (os.userInfo()), which a sandboxed
+  // HOME/USERPROFILE deliberately cannot move, so no test ever touches the real ~/.loom. No
+  // LOOM_ALLOW_REAL_HOME_IN_SESSION opt-in is set.
   const { agentSessionOnRealHomeRefusal } = await import(new URL("../../../bin/lib/agent-session-home.mjs", import.meta.url).href);
   const realLikeHome = path.join(sandboxHome, ".loom");
   const agentEnv = (extra = {}) => {
-    const e = supervisorEnv(home2, { LOOM_WORKTREE: "x", LOOM_SCRATCH_DIR: "y", LOOM_PROJECT_WORK_DIR: "z", ...extra });
-    delete e.LOOM_HOME; delete e.LOOM_ALLOW_REAL_HOME_IN_SESSION; delete e.LOOM_PORT;
-    return e;
+    return supervisorEnv(realLikeHome, { LOOM_WORKTREE: "x", LOOM_SCRATCH_DIR: "y", LOOM_PROJECT_WORK_DIR: "z", LOOM_DAEMON_HOME: realLikeHome, LOOM_ALLOW_REAL_HOME_IN_SESSION: undefined, ...extra });
   };
   const agentFg = await runBounded([CLI, "start", "--no-open", "--port", String(otherPort)], agentEnv(), pkg);
   check(`[agent fg] loom start on the real home refuses (code=${agentFg.code})`, agentFg.code !== 0 && /agent session/i.test(agentFg.stderr));
@@ -204,10 +207,12 @@ try {
   check(`[agent] nothing was written into the simulated real home (files=${realFiles})`, realFiles === "crash.log" && readBytes(path.join(realLikeHome, "crash.log")).toString() === "REAL-CRASH-SENTINEL\n");
   // negative controls on the predicate itself: no marker, a different home, or the human opt-in each proceed
   const m = { LOOM_WORKTREE: "x" };
-  check("[predicate] marker + real home → refuses", agentSessionOnRealHomeRefusal({ env: m, homeDir: sandboxHome, loomHome: realLikeHome }) !== null);
-  check("[predicate] no marker → proceeds", agentSessionOnRealHomeRefusal({ env: {}, homeDir: sandboxHome, loomHome: realLikeHome }) === null);
+  check("[predicate] marker + real home → refuses", agentSessionOnRealHomeRefusal({ env: { ...m, LOOM_DAEMON_HOME: realLikeHome }, homeDir: sandboxHome, loomHome: realLikeHome }) !== null);
+  check("[predicate] marker + a DEFAULT-home LOOM_HOME under the given homeDir → refuses (account-home base)", agentSessionOnRealHomeRefusal({ env: m, homeDir: sandboxHome, loomHome: path.join(sandboxHome, ".loom") }) !== null);
+  check("[predicate] marker + LOOM_HOME == the daemon-home stamp → refuses; different stamp → proceeds", agentSessionOnRealHomeRefusal({ env: { ...m, LOOM_DAEMON_HOME: home2 }, homeDir: sandboxHome, loomHome: home2 }) !== null && agentSessionOnRealHomeRefusal({ env: { ...m, LOOM_DAEMON_HOME: realLikeHome }, homeDir: sandboxHome, loomHome: home2 }) === null);
+  check("[predicate] no marker → proceeds", agentSessionOnRealHomeRefusal({ env: { LOOM_DAEMON_HOME: realLikeHome }, homeDir: sandboxHome, loomHome: realLikeHome }) === null);
   check("[predicate] marker + temp home → proceeds", agentSessionOnRealHomeRefusal({ env: m, homeDir: sandboxHome, loomHome: home2 }) === null);
-  check("[predicate] human opt-in env → proceeds", agentSessionOnRealHomeRefusal({ env: { ...m, LOOM_ALLOW_REAL_HOME_IN_SESSION: "1" }, homeDir: sandboxHome, loomHome: realLikeHome }) === null);
+  check("[predicate] human opt-in env → proceeds", agentSessionOnRealHomeRefusal({ env: { ...m, LOOM_DAEMON_HOME: realLikeHome, LOOM_ALLOW_REAL_HOME_IN_SESSION: "1" }, homeDir: sandboxHome, loomHome: realLikeHome }) === null);
 } finally {
   for (const pid of cleanupPids) { try { process.kill(pid, "SIGKILL"); } catch { /* already gone */ } }
 }

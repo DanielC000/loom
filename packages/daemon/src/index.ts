@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { resolveConfig, resolveCodescapeIntegrationPath, resolveCodescapeMemoryCeilingMb } from "@loom/shared";
 import { ensureDirs, PORT, LOOM_HOME, LOGS_DIR, LOOPBACK_SECRET_PATH, isUsagePollerSuppressed } from "./paths.js";
+import { runEarlyBootPrechecks } from "./boot-precheck.js";
 import { installCrashHandlers, installEpipeTolerantStdio, hadCrashLogAtBoot as computeHadCrashLogAtBoot } from "./crashlog.js";
 import { writeShutdownMarker, readAndClearShutdownMarker } from "./shutdown-marker.js";
 import { HANDLED_SIGNALS, makeBootShutdownStub } from "./boot-shutdown-stub.js";
@@ -90,6 +91,9 @@ async function main(): Promise<void> {
   // Held for the process lifetime (the OS releases it on death); referenced so it is never collected.
   let homeLock: HomeLock | null = null;
   void homeLock;
+  // @decision dcc09144 — the first thing main() does: refuse BEFORE anything can write into LOOM_HOME, and
+  // BEFORE the home lock below (a refused boot must not even claim the home).
+  await runEarlyBootPrechecks(LOOM_HOME);
   // Card 572dd777 DoD-3: this boot's own start time, captured as the very first statement of main() so
   // it's as close as possible to the first line this process ever writes to daemon-output.log — a
   // recipient of the crash-recovered/daemon-restarted nudge can correlate against that log without

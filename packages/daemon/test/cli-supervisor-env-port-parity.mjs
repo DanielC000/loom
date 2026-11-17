@@ -44,6 +44,7 @@ import { mkdtempManaged, finishAndExit } from "./_tmp-fixture.mjs";
 import { reserveHermeticPort } from "./_hermetic-port.mjs";
 import { acquireStartGuard } from "../../../bin/lib/start-guard.mjs";
 import { prestampFirstRunMarker } from "./_first-run-prestamp.mjs";
+import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
 import { liveProcessesReferencing, watchPidFileAndKill } from "./_process-scan.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -109,7 +110,7 @@ const SUPERVISOR_PID_FILE = path.join(home, "daemon-supervisor.pid"); // scripts
 // on the runner's env directly would make this precondition spuriously fail under exactly the gate
 // environment it needs to keep passing in.
 function childEnv() {
-  const env = { ...process.env, LOOM_HOME: home, LOOM_TEST: "1", LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" };
+  const env = hermeticSpawnEnv({ loomHome: home, extra: { LOOM_TEST: "1", LOOM_SUPPRESS_FIRST_RUN_LAUNCH: "1" } });
   delete env.LOOM_PORT;
   return env;
 }

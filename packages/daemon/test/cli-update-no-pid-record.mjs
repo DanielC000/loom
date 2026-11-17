@@ -31,6 +31,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { useOwnLoomHome, finishAndExit } from "./_tmp-fixture.mjs";
+import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BIN = path.join(__dirname, "..", "..", "..", "bin", "loom.mjs");
@@ -111,11 +112,10 @@ try {
     check("(A) no PID file exists in this LOOM_HOME", !fs.existsSync(path.join(home, "daemon.pid")));
 
     const markerA = path.join(home, "fake-npm-marker-a.json");
-    const env = {
-      ...process.env, LOOM_HOME: home, LOOM_TEST: "1", LOOM_PORT: String(standInA.port),
-      LOOM_TEST_NPM_INSTALL_CMD: JSON.stringify([process.execPath, FAKE_NPM]),
-      FAKE_NPM_MARKER: markerA,
-    };
+    const env = hermeticSpawnEnv({
+      loomHome: home, port: standInA.port,
+      extra: { LOOM_TEST: "1", LOOM_TEST_NPM_INSTALL_CMD: JSON.stringify([process.execPath, FAKE_NPM]), FAKE_NPM_MARKER: markerA },
+    });
     const result = await runCli(["update"], env);
 
     check("(A) the stand-in daemon actually exited (gracefully stopped via the loopback hook)", !isAliveHere(standInA.child.pid));
@@ -140,11 +140,10 @@ try {
     check("(B) stand-in daemon is alive before update()", isAliveHere(standInB.child.pid));
 
     const markerB = path.join(home, "fake-npm-marker-b.json");
-    const env = {
-      ...process.env, LOOM_HOME: home, LOOM_TEST: "1", LOOM_PORT: String(standInB.port),
-      LOOM_TEST_NPM_INSTALL_CMD: JSON.stringify([process.execPath, FAKE_NPM]),
-      FAKE_NPM_MARKER: markerB,
-    };
+    const env = hermeticSpawnEnv({
+      loomHome: home, port: standInB.port,
+      extra: { LOOM_TEST: "1", LOOM_TEST_NPM_INSTALL_CMD: JSON.stringify([process.execPath, FAKE_NPM]), FAKE_NPM_MARKER: markerB },
+    });
     const result = await runCli(["update"], env);
 
     check("(B) update() exits non-zero (refuses)", result.code === 1);

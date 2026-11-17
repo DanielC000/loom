@@ -29,6 +29,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { useOwnLoomHome, mkdtempManaged, finishAndExit } from "./_tmp-fixture.mjs";
+import { hermeticSpawnEnv } from "./_hermetic-spawn-env.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STOP_SCRIPT = path.join(__dirname, "..", "..", "..", "scripts", "daemon-supervisor-stop.mjs"); // packages/daemon/test → repo root
@@ -68,6 +69,7 @@ function runStopScript(env) {
 function spawnDummyAt(scriptPath) {
   fs.mkdirSync(path.dirname(scriptPath), { recursive: true });
   fs.writeFileSync(scriptPath, "setInterval(() => {}, 60000);");
+  // LAUNCHER-GUARD-EXEMPT: runs a one-line setInterval stand-in written to scriptPath, never the real supervisor
   const child = spawn(process.execPath, [scriptPath], { stdio: "ignore" });
   return new Promise((resolve) => child.once("spawn", () => resolve(child)));
 }
@@ -89,7 +91,7 @@ function writeSupervisorPidRecord(home, pid, port, entry) {
     writeSupervisorPidRecord(home, dummy.pid, port, scriptPath);
     check("[S1] dummy process is alive before the stop script runs", isAliveHere(dummy.pid));
 
-    const result = await runStopScript({ ...process.env, LOOM_HOME: home });
+    const result = await runStopScript(hermeticSpawnEnv({ loomHome: home }));
 
     check("[S1] dummy process is stopped (a real supervisor, whose record always carries `entry`, must stay killable)", !isAliveHere(dummy.pid));
     check("[S1] the stop script exits 0", result.code === 0);
@@ -112,7 +114,7 @@ function writeSupervisorPidRecord(home, pid, port, entry) {
     writeSupervisorPidRecord(home, dummy.pid, port, null); // legacy shape: no `entry`
     check("[S2] dummy process is alive before the stop script runs", isAliveHere(dummy.pid));
 
-    const result = await runStopScript({ ...process.env, LOOM_HOME: home });
+    const result = await runStopScript(hermeticSpawnEnv({ loomHome: home }));
 
     check("[S2] dummy process is stopped (legacy fallback still recognizes a genuinely loom-shaped path)", !isAliveHere(dummy.pid));
     check("[S2] the stop script exits 0", result.code === 0);
@@ -136,7 +138,7 @@ function writeSupervisorPidRecord(home, pid, port, entry) {
     writeSupervisorPidRecord(home, dummy.pid, port, null); // legacy shape: no `entry`
     check("[S3] foreign dummy process is alive before the stop script runs", isAliveHere(dummy.pid));
 
-    const result = await runStopScript({ ...process.env, LOOM_HOME: home });
+    const result = await runStopScript(hermeticSpawnEnv({ loomHome: home }));
 
     // THE POSITIVE CONTROL: against the pre-03cc6cae bare regex this assertion FAILS — any path containing
     // the filename "daemon-supervisor.mjs" matched unconditionally and this foreign process was hard-killed.

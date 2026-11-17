@@ -5951,6 +5951,10 @@ export const STATIC_GUARD_REPO_PATHS = [
   // (or no gate at all under an interval) and would otherwise never run it. Its src-scan section (B) is
   // unaffected by this. Pure text, ~1s, no subprocess.
   "packages/daemon/test/ssh2-keygen-product-ban-guard.mjs",
+  // Card dcc09144: corpus-wide source-TEXT scan of packages/daemon/test/*.mjs (plus one text check on the web
+  // e2e fixture) asserting every daemon/CLI/supervisor launcher builds its env through hermeticSpawnEnv (tmp
+  // LOOM_HOME + sandboxed home). A test-file edit can trip it with no compiled-behaviour change. Pure text.
+  "packages/daemon/test/daemon-spawn-hermetic-home-guard.mjs",
 ];
 
 /** The test files that actually read REAL, checked-in content under `packages/daemon/assets/**` — run

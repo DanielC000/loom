@@ -305,6 +305,7 @@ const row = (ppid, commandLine, createdAtMs) => ({ ppid, commandLine, createdAtM
   ].join("\n"));
 
   const output = await new Promise((resolve, reject) => {
+    // LAUNCHER-GUARD-EXEMPT: runs a generated scratch stand-in supervisor that only spawns a probe script
     const proc = spawn(process.execPath, [supervisorScript], { cwd: scratchDir, stdio: ["ignore", "pipe", "pipe"] });
     let out = "";
     proc.stdout.on("data", (d) => { out += d.toString(); });
