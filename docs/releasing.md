@@ -68,7 +68,8 @@ Once the owner's one-time setup is done (see *Automated release (CI)* below), cu
    ```sh
    git push && git push --tags         # pushing vX.Y.Z runs .github/workflows/release.yml
    ```
-   The workflow then (steps 5–7, automated): checks out → Node 22 + pnpm → **verifies `ci.yml` is green for this commit** (`scripts/check-release-ci.mjs`, fails closed) → `pnpm install` → `pnpm build` → daemon test gate → `pnpm pack:npm` → **real `npm i -g` smoke test on `windows-latest` + `ubuntu-latest`** (`global-install-smoke`, below — fails the release if the packed tarball doesn't install and run cleanly) → **`npm publish`** (to `latest`, or `beta` for a prerelease tag, with `--provenance`) → **creates the GitHub Release** with the CHANGELOG section as notes and `loomctl-X.Y.Z.tgz` attached. Watch it under the repo's **Actions** tab.
+   Pushing the bump commit and its tag together starts `ci.yml` and `release.yml` for the same commit at once; no manual rerun is needed — the release job's first step **waits** for that `ci.yml` run (polling every ~45 s, up to 50 min) and proceeds only on conclusion `success`; a red run, a timeout, or no run at all fails it closed.
+   The workflow then (steps 5–7, automated): checks out → Node 22 + pnpm → **verifies `ci.yml` is green for this commit** (`scripts/check-release-ci.mjs`, waits for an in-flight run, fails closed) → `pnpm install` → `pnpm build` → daemon test gate → `pnpm pack:npm` → **real `npm i -g` smoke test on `windows-latest` + `ubuntu-latest`** (`global-install-smoke`, below — fails the release if the packed tarball doesn't install and run cleanly) → **`npm publish`** (to `latest`, or `beta` for a prerelease tag, with `--provenance`) → **creates the GitHub Release** with the CHANGELOG section as notes and `loomctl-X.Y.Z.tgz` attached. Watch it under the repo's **Actions** tab.
 
 If you ever need to run any of these by hand (no CI, or a recovery), the manual equivalents are:
 

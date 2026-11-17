@@ -18,8 +18,11 @@
 // EVERY job in it succeeded — so a green ci.yml run for this exact sha already implies e2e passed for
 // it, with zero extra runtime spent here.
 //
+// WAITS for an in-flight run: pushing the bump commit and its tag together starts ci.yml and release.yml
+// at once, so a queued/in_progress run is polled (bounded) until it completes, never refused outright.
+//
 // FAIL-CLOSED (DoD-2): "no ci.yml run found for this sha" is NOT treated as a pass — it refuses, same
-// as a red or still-running run. See scripts/lib/ci-gate.mjs's checkCiGreenForSha for the shared
+// as a red run or a run that never completes within the poll timeout. See scripts/lib/ci-gate.mjs's checkCiGreenForSha for the shared
 // evaluation (also used by check-main-ci.mjs) — `ok` is true ONLY for a completed, "success" run; every
 // other outcome, including absence, is `ok:false` with no implicit fallthrough to success.
 //
@@ -37,7 +40,7 @@
 // Escape hatch: LOOM_SKIP_CI_CHECK=1 skips this check entirely (loudly) — the SAME env var
 // check-main-ci.mjs already honors, so a single flag disables both release-time CI-green checks at
 // once. For a genuine emergency, or when GitHub is unreachable — never as a routine habit.
-import { originOwnerRepo, checkCiGreenForSha, git } from "./lib/ci-gate.mjs";
+import { originOwnerRepo, waitForCiGreenForSha, git } from "./lib/ci-gate.mjs";
 
 const WORKFLOW_FILE = "ci.yml";
 
@@ -97,13 +100,26 @@ const { sha: shaArg } = parseArgs(process.argv.slice(2));
 const sha = shaArg !== undefined ? resolveSha(shaArg) : git(["rev-parse", "HEAD"]);
 const label = `the released commit (${sha.slice(0, 10)})`;
 
-const result = await checkCiGreenForSha({
+// A tag push starts ci.yml and release.yml for the SAME commit at the same moment, so the ci.yml run is
+// usually still queued/in_progress when this runs: POLL it (bounded) instead of refusing. The timeout must
+// sit comfortably above ci.yml's ~35 min. The LOOM_CI_* env knobs below exist for the hermetic test
+// (packages/daemon/test/check-release-ci.mjs, local stub server) — never set them in release.yml.
+const envMs = (name, dflt) => {
+  const n = Number(process.env[name]);
+  return process.env[name] !== undefined && Number.isFinite(n) && n >= 0 ? n : dflt;
+};
+const result = await waitForCiGreenForSha({
   owner,
   repo,
   sha,
   workflowFile: WORKFLOW_FILE,
   subject: label,
   token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN,
+  timeoutMs: envMs("LOOM_CI_POLL_TIMEOUT_MS", 50 * 60 * 1000),
+  intervalMs: envMs("LOOM_CI_POLL_INTERVAL_MS", 45 * 1000),
+  apiBase: process.env.LOOM_CI_API_BASE || undefined,
+  onWait: (r, ms) =>
+    console.log(`⏳ ${WORKFLOW_FILE} for ${label} not finished (${r.pending ? `status: ${r.run.status}` : r.reason}) — re-checking in ${Math.round(ms / 1000)}s`),
 });
 
 if (!result.ok) {
