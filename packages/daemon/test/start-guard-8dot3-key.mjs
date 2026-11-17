@@ -36,7 +36,7 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
 const expectExclusion = process.platform === "win32" || process.platform === "linux";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const START_GUARD_SOURCE_PATH = path.join(__dirname, "..", "..", "..", "bin", "lib", "start-guard.mjs");
+const START_GUARD_SOURCE_PATH = path.join(__dirname, "..", "..", "..", "bin", "lib", "canonical-home.mjs");
 
 // Structural fallback (used off win32, or when 8.3 generation is disabled on the host volume): reads
 // canonicalLoomHome's own function body text and confirms it resolves via `fs.realpathSync.native(`

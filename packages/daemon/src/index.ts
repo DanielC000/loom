@@ -83,9 +83,13 @@ import { readAndClearMergeDangerLatches, describeMergeDangerLatchAtBoot } from "
 import { reenterMergeQuarantinesAtBoot, partitionQuarantinesByRegistration, setRegisteredRepoPathsProvider } from "./git/merge-quarantine.js";
 import { seedSharedVaultRootsOnce } from "./vault/shared-roots-seed.js";
 import { computeCanonicalRepoPaths } from "./projects/canonical-repo-paths.js";
+import { acquireHomeLock, type HomeLock } from "./home-lock.js";
 import { runGracefulTeardown, computeFlushVaultsStepBudgetMs, reportAndConsumeHardShutdownWatchdogRecord } from "./graceful-teardown.js";
 
 async function main(): Promise<void> {
+  // Held for the process lifetime (the OS releases it on death); referenced so it is never collected.
+  let homeLock: HomeLock | null = null;
+  void homeLock;
   // Card 572dd777 DoD-3: this boot's own start time, captured as the very first statement of main() so
   // it's as close as possible to the first line this process ever writes to daemon-output.log — a
   // recipient of the crash-recovered/daemon-restarted nudge can correlate against that log without
@@ -111,6 +115,14 @@ async function main(): Promise<void> {
   // and kill the daemon (it has, twice). See installEpipeTolerantStdio's own doc for what this does and
   // does not cover.
   installEpipeTolerantStdio();
+  // @decision 0fc40bfd — claim LOOM_HOME before ANY write (crash.log rotation, backup, DB, recovery, resume);
+  // never move a boot write above this, and never write anything on the refusal path.
+  try {
+    homeLock = await acquireHomeLock(LOOM_HOME);
+  } catch (err) {
+    process.stderr.write(`${(err as Error).message}\n`);
+    process.exit(1);
+  }
   // Top-level fatal-exit crash handler FIRST — so an uncaught exception / unhandled rejection / stray
   // non-zero exit at any point past here leaves a diagnosable crashlog under .loom (a real crash once
   // left no log signature at all). Idempotent + fail-safe; never throws.
