@@ -71,7 +71,7 @@ import { requestAnsweredTriggerNotice } from "../orchestration/deferred-trigger-
 import { clearClaudeRateLimit, isUsageHoldArmed, readClaudeUsageState } from "../orchestration/usage-awareness.js";
 import { GitReader, checkCommitIdentity, isGitRepo } from "../git/reader.js";
 import { GitWriter, gitError } from "../git/writer.js";
-import { readMainlineHead, parseMainlineWatermark, mainlineWatermarkKey } from "../git/mainline-watch.js";
+import { readMainlineHead, parseMainlineWatermark, mainlineWatermarkKey, parseMainlineBootAlert, mainlineBootAlertKey, readMainlineTrustGap, MAINLINE_BRANCH_TRUST_PREFIX } from "../git/mainline-watch.js";
 import { bootstrapProjectDir, resolveProjectInitTarget, isExistingDir } from "../setup/bootstrap.js";
 import { getWorkerDiffCached, resolveWorkerBranchInfo } from "../git/worktrees.js";
 import { checkRepoRebind, checkLiveWorktreeSessions, checkTaskRepoKeyRebind } from "../projects/rebind.js";
@@ -5515,6 +5515,47 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     const p = deps.db.getProject((req.params as { id: string }).id);
     if (!p) return reply.code(404).send({ error: "project not found" });
     return new GitWriter(p.repoPath, gitWriteTimeouts).push();
+  });
+  // Card ab5b7f05 — READ-ONLY model behind the Git page's "main moved outside Loom" banner, one entry per
+  // repoKey that has a mainline watermark, trust record or alert. `frozen` = the watermarked branch's own
+  // trust record exists and differs from that branch's live tip, OR an unresolved alert marker exists
+  // (`first-sight-declined` excluded, same as SessionService.hasUnresolvedMainlineAlert). A NULL trust
+  // record is quiet, never frozen (decision 2a6a292a round 18). Display only: nothing here writes trust;
+  // the remedy stays the human-only reset route below.
+  app.get("/api/projects/:id/mainline-trust", async (req, reply) => {
+    const p = deps.db.getProject((req.params as { id: string }).id);
+    if (!p) return reply.code(404).send({ error: "project not found" });
+    const ms = gitWriteTimeouts.gitLocalMs;
+    const keys: { repoKey: string; path: string }[] = [{ repoKey: "primary", path: p.repoPath }, ...p.repos.map((r) => ({ repoKey: r.key, path: r.path }))];
+    const repos = [];
+    for (const { repoKey, path: repoPath } of keys) {
+      const w = parseMainlineWatermark(deps.db.getMeta(mainlineWatermarkKey(p.id, repoKey)));
+      const rawAlert = parseMainlineBootAlert(deps.db.getMeta(mainlineBootAlertKey(p.id, repoKey)));
+      const alert = rawAlert && !rawAlert.evidence.includes("first-sight-declined") ? rawAlert : null;
+      let head: { branch: string; tip: string } | null = null;
+      try { head = await readMainlineHead(repoPath, ms); } catch { head = null; }
+      // With no W (a human reset purges it until the next landing), fall back to the checkout's branch
+      // when it has a trust record, else to the ONE branch that does — so checking out another branch can
+      // never hide a frozen mainline. Several trusted branches and no W ⇒ ambiguous ⇒ the checkout's own.
+      let branch = w?.branch ?? alert?.branch ?? null;
+      if (!branch) {
+        const prefix = `${MAINLINE_BRANCH_TRUST_PREFIX}${p.id}:${repoKey}:`;
+        const trusted = deps.db.listMetaByPrefix(prefix).map((r) => r.key.slice(prefix.length));
+        branch = head && trusted.includes(head.branch) ? head.branch : trusted.length === 1 ? trusted[0]! : head?.branch ?? null;
+      }
+      if (!branch) continue;
+      const trustedSha = deps.db.getMainlineBranchTrust(p.id, repoKey, branch);
+      if (!w && !alert && !trustedSha) continue;
+      const gap = await readMainlineTrustGap(repoPath, branch, trustedSha, ms);
+      const tipMoved = !!trustedSha && !!gap.liveTip && gap.liveTip !== trustedSha;
+      repos.push({
+        repoKey, branch, checkedOutBranch: head?.branch ?? null, checkedOutTip: head?.tip ?? null,
+        trustedSha, liveTip: gap.liveTip, frozen: tipMoved || !!alert,
+        alert: alert ? { branch: alert.branch, from: alert.from, to: alert.to, evidence: alert.evidence } : null,
+        commits: gap.commits, commitsTruncated: gap.truncated,
+      });
+    }
+    return { repos };
   });
   // @decision 2a6a292a round 3 — the ONLY way to clear a persistent branch-mismatch alert caused by a
   // deliberate in-place mainline rename. Same trust class as the git writes above: loopback, human-only,

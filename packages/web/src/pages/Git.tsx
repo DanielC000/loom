@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { errorText } from "../lib/loopbackCredential";
 import type { RepoRegistryEntry } from "@loom/shared";
-import { api } from "../lib/api";
+import { api, type MainlineTrustRepo } from "../lib/api";
 import { useActiveProject } from "../lib/activeProject";
 import { Panel, SectionLabel, Dot, Button, Input } from "../components/ui";
 import { color, font, fs } from "../theme";
@@ -19,6 +19,9 @@ export default function Git() {
   // react-query's default backoff just delays the error by several seconds for no chance of success.
   const branches = useQuery({ queryKey: ["git-branches", projectId], queryFn: ({ signal }) => api.gitBranches(projectId, signal), enabled: !!projectId, retry: false });
   const log = useQuery({ queryKey: ["git-log", projectId], queryFn: ({ signal }) => api.gitLog(projectId, signal), enabled: !!projectId, retry: false });
+  // Card ab5b7f05 — the standing "main moved outside Loom" read model. A failed read renders nothing
+  // (this banner is advisory; the git panes below already surface a broken repo).
+  const mainlineTrust = useQuery({ queryKey: ["mainline-trust", projectId], queryFn: ({ signal }) => api.gitMainlineTrust(projectId, signal), enabled: !!projectId, retry: false });
 
   // `mainlineTrustRisk` (card 40646822) mirrors the commit response's `willFreezeMainlineTrust` — set
   // only on an ok commit that landed on the branch Loom currently trusts, cleared once the human clicks
@@ -31,7 +34,11 @@ export default function Git() {
   // structured result (ok or git's own error) in the shared feedback line. `warning` (card e9e7e467) is
   // GitWriter.commit's own non-blocking warning (oversized/stripped/residue) — rendered alongside an
   // OK commit, never instead of it.
-  const refresh = () => { qc.invalidateQueries({ queryKey: ["git-branches", projectId] }); qc.invalidateQueries({ queryKey: ["git-log", projectId] }); };
+  const refresh = () => {
+    qc.invalidateQueries({ queryKey: ["git-branches", projectId] });
+    qc.invalidateQueries({ queryKey: ["git-log", projectId] });
+    qc.invalidateQueries({ queryKey: ["mainline-trust", projectId] });
+  };
   const report = (ok: boolean, text: string, warning?: string, mainlineTrustRisk?: boolean) => setFeedback({ ok, text, warning, mainlineTrustRisk });
 
   const checkout = useMutation({
@@ -58,12 +65,18 @@ export default function Git() {
     onSuccess: (r) => { refresh(); report(r.ok, r.ok ? `Pushed ${r.branch}` : (r.error ?? "push failed")); },
     onError: (e) => report(false, errorText(e)),
   });
-  // Human-only remedy for the mainline-trust-freeze risk above (card 40646822) — fires ONLY on this
-  // explicit click, never automatically from the commit response or a render effect.
+  // Human-only remedy for a frozen mainline trust record — fires ONLY on an explicit click (the one-shot
+  // post-commit prompt, card 40646822, or the standing banner, card ab5b7f05), never automatically from a
+  // response or a render effect. `repoKey` undefined ⇒ the route's own "primary" default.
   const resetMainlineTrust = useMutation({
     meta: { inlineError: true },
-    mutationFn: () => api.gitMainlineWatermarkReset(projectId),
-    onSuccess: () => setFeedback((f) => (f ? { ...f, mainlineTrustRisk: false, text: `${f.text} — mainline trust re-adopted` } : f)),
+    mutationFn: (repoKey?: string) => api.gitMainlineWatermarkReset(projectId, repoKey),
+    onSuccess: (r) => {
+      qc.invalidateQueries({ queryKey: ["mainline-trust", projectId] });
+      setFeedback((f) => (f?.mainlineTrustRisk
+        ? { ...f, mainlineTrustRisk: false, text: `${f.text} — mainline trust re-adopted` }
+        : { ok: true, text: r.reset ? "Re-adopted — Loom now trusts the current head for future merges" : "Nothing to re-adopt — Loom had no mainline record to reset" }));
+    },
     onError: (e) => report(false, errorText(e)),
   });
   const busy = checkout.isPending || createBranch.isPending || commit.isPending || push.isPending;
@@ -89,13 +102,18 @@ export default function Git() {
                     ⚠ This commit landed on the branch Loom trusts for merges — landing trust will freeze
                     on the next landing unless you re-adopt this head.
                   </span>
-                  <Button disabled={resetMainlineTrust.isPending} onClick={() => resetMainlineTrust.mutate()}>
+                  <Button disabled={resetMainlineTrust.isPending} onClick={() => resetMainlineTrust.mutate(undefined)}>
                     {resetMainlineTrust.isPending ? "Re-adopting…" : "Re-adopt this head"}
                   </Button>
                 </div>
               )}
             </Panel>
           )}
+
+          {mainlineTrust.data?.repos.filter((r) => r.frozen).map((r) => (
+            <MainlineTrustBanner key={r.repoKey} repo={r} multiRepo={mainlineTrust.data!.repos.length > 1 || r.repoKey !== "primary"}
+              pending={resetMainlineTrust.isPending} onReadopt={() => resetMainlineTrust.mutate(r.repoKey)} />
+          ))}
 
           <Panel style={{ marginTop: 12 }}>
             <SectionLabel>Branches</SectionLabel>
@@ -377,6 +395,66 @@ function RegisteredRepoLog({ projectId, index, entry }: { projectId: string; ind
 // Shared cause-naming error line for a failed git read — one look across the primary Branches/Commits
 // panels and both secondary (reference/registered repo) panels, so the four surfaces render consistently
 // instead of three different not-quite-matching shapes (card 60b53c8d).
+const short = (sha: string | null) => (sha ? sha.slice(0, 7) : "—");
+const Mono = ({ children }: { children: ReactNode }) => <code style={{ fontFamily: font.mono, fontSize: fs.mono, color: color.text }}>{children}</code>;
+
+// Card ab5b7f05 — the standing "main moved outside Loom" banner: the trusted sha, the live tip, the commits
+// between them, and the human-only re-adopt. The reset route adopts whatever is CURRENTLY checked out, so
+// when the checkout isn't the trusted branch the banner says so before the button rather than letting a
+// click silently trust a different branch's head.
+function MainlineTrustBanner({ repo, multiRepo, pending, onReadopt }: {
+  repo: MainlineTrustRepo; multiRepo: boolean; pending: boolean; onReadopt: () => void;
+}) {
+  const moved = !!repo.trustedSha && !!repo.liveTip && repo.trustedSha !== repo.liveTip;
+  const offBranch = repo.checkedOutBranch !== null && repo.checkedOutBranch !== repo.branch;
+  const n = repo.commits?.length ?? 0;
+  return (
+    <Panel data-mainline-trust-banner={repo.repoKey} style={{ marginTop: 12, background: color.attnSoft }}>
+      <div style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
+        <span style={{ fontSize: fs.body, fontWeight: 600, color: color.attnText }}>
+          ⚠ {repo.branch} moved outside Loom{multiRepo ? ` · repo ${repo.repoKey}` : ""}
+        </span>
+        {moved && (
+          <span style={{ fontSize: fs.sm, color: color.text2 }}>
+            trusted <Mono>{short(repo.trustedSha)}</Mono> → current <Mono>{short(repo.liveTip)}</Mono>
+          </span>
+        )}
+      </div>
+
+      {moved && n > 0 && (
+        <div style={{ marginTop: 10 }}>
+          <span style={{ fontSize: fs.sm, color: color.text3 }}>
+            {repo.commitsTruncated ? `${n}+ commits` : n === 1 ? "1 commit" : `${n} commits`} Loom didn't land:
+          </span>
+          <CommitTable commits={repo.commits!.map((c) => ({ hash: c.hash, date: c.date, author: c.author, message: c.subject }))} />
+          {repo.commitsTruncated && <Hint>showing the newest {n}; the rest are in the Commits list below</Hint>}
+        </div>
+      )}
+      {moved && repo.commits === null && (
+        <div style={{ marginTop: 8 }}><Hint>The commits in between can't be listed: the trusted commit is no longer in this repo's history (it was rewritten).</Hint></div>
+      )}
+      {!moved && repo.alert && (
+        <div style={{ marginTop: 8, fontSize: fs.sm, color: color.text2 }}>
+          Loom raised an alert nobody has cleared yet: <Mono>{repo.alert.branch}</Mono> went from <Mono>{short(repo.alert.from)}</Mono> to <Mono>{short(repo.alert.to)}</Mono>.
+        </div>
+      )}
+
+      <p style={{ margin: "10px 0 0", fontSize: fs.sm, color: color.text2, maxWidth: "72ch" }}>
+        Re-adopting confirms these commits are legitimate, and Loom will trust this head for future merges.
+        If you don't recognise them, review them first: this check is how Loom notices main being changed behind its back.
+      </p>
+      {offBranch && (
+        <p style={{ margin: "6px 0 0", fontSize: fs.sm, color: color.attnText, maxWidth: "72ch" }}>
+          The repo is checked out on <Mono>{repo.checkedOutBranch}</Mono>, not <Mono>{repo.branch}</Mono>. Re-adopting trusts whatever is checked out, so check out <Mono>{repo.branch}</Mono> first unless you mean to move Loom's mainline.
+        </p>
+      )}
+      <div style={{ marginTop: 10 }}>
+        <Button disabled={pending} onClick={onReadopt}>{pending ? "Re-adopting…" : "Re-adopt current head"}</Button>
+      </div>
+    </Panel>
+  );
+}
+
 function ErrorLine({ error }: { error: unknown }) {
   return <span style={{ color: color.danger, fontSize: fs.sm }}>{errorText(error)}</span>;
 }

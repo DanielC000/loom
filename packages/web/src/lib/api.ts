@@ -21,6 +21,14 @@ import { captureGatewayTokenFromUrl, gatewayAuthHeaders, isGatewayTokenRequired,
 
 // A one-time DM-pairing enrollment code, returned ONCE by the mint endpoint (the store keeps only a
 // salted hash). The human relays `code` to the person being enrolled; it is never recoverable after.
+// One repo's mainline-trust state (GET /api/projects/:id/mainline-trust, card ab5b7f05). `frozen` is the
+// daemon's own verdict; `commits` is null when the range between trusted and live is unreadable.
+export interface MainlineTrustRepo {
+  repoKey: string; branch: string; checkedOutBranch: string | null; checkedOutTip: string | null;
+  trustedSha: string | null; liveTip: string | null; frozen: boolean;
+  alert: { branch: string; from: string; to: string; evidence: string[] } | null;
+  commits: { hash: string; subject: string; author: string; date: string }[] | null; commitsTruncated: boolean;
+}
 export interface CompanionPairingCode { codeId: string; code: string; expiresAt: string; }
 
 // The companion's "brain", served over human-only REST (Companion epic — Manage tab). PROMPT: the agent's
@@ -835,9 +843,13 @@ export const api = {
   // Human-only remedy for the trust freeze above (also the only exit for a persistent branch-mismatch
   // alert from a deliberate in-place mainline rename, per decision 2a6a292a round 3) — adopts the
   // canonical repo's LIVE checked-out head as the newly-trusted baseline. `repoKey` defaults
-  // server-side to "primary"; this UI only ever calls it for the primary repo.
-  gitMainlineWatermarkReset: (projectId: string) =>
-    post<{ reset: boolean }>(`/api/projects/${projectId}/mainline-watermark/reset`, {}),
+  // server-side to "primary" when omitted (the one-shot post-commit prompt omits it).
+  gitMainlineWatermarkReset: (projectId: string, repoKey?: string) =>
+    post<{ reset: boolean }>(`/api/projects/${projectId}/mainline-watermark/reset`, repoKey ? { repoKey } : {}),
+  // Card ab5b7f05 — read model behind the Git page's "main moved outside Loom" banner: one entry per repo
+  // that has a mainline watermark/trust record/alert. Read-only; the remedy is the reset above.
+  gitMainlineTrust: (projectId: string, signal?: AbortSignal) =>
+    getErr<{ repos: MainlineTrustRepo[] }>(`/api/projects/${projectId}/mainline-trust`, signal),
   // `doneLimit` (card a483cbec) is OPT-IN: pass a number to ask for only the N most-recently-done
   // terminal-lane cards (plus `doneTotal`, the lane's true length, and `doneLimit`, the effective
   // post-parse window). Omit it — as every consumer other than pages/Board.tsx and the project node

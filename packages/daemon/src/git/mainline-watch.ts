@@ -139,13 +139,13 @@ export function mainlineMovedNudgeText(a: { branch: string; repoKey: string; fro
     const expected = a.expectedBranch ?? "(unknown — see the event's own expectedBranch field)";
     return `[loom:mainline-moved] repo "${a.repoKey}" seeded its mainline watermark from "${a.branch}" (tip ${a.to.slice(0, 8)}) on this project's first landing, which disagrees with this repo's resolvable default mainline branch "${expected}" (evidence: first-sight-seeded-stray). ` +
       `The landing itself succeeded and "${a.branch}" is now this project's trusted mainline baseline; this is a notice, not a block. The likely cause is a stale or renamed origin/HEAD, or the landing genuinely went to the wrong branch. ` +
-      `ACTION for you (the manager): if "${expected}" is simply out of date, run \`git remote set-head origin -a\` in the canonical repo to refresh it (diagnostic only — the watermark is already seeded, so this doesn't undo it); if "${a.branch}" is genuinely the wrong branch, ask the owner to reset this project's mainline baseline (POST /api/projects/:id/mainline-watermark/reset, loopback, human-only) and re-land.`;
+      `ACTION for you (the manager): if "${expected}" is simply out of date, run \`git remote set-head origin -a\` in the canonical repo to refresh it (diagnostic only — the watermark is already seeded, so this doesn't undo it); if "${a.branch}" is genuinely the wrong branch, ask the owner to re-adopt the current head on the Git page, which resets this project's mainline baseline (POST /api/projects/:id/mainline-watermark/reset, loopback, human-only) and re-land.`;
   }
   if (a.evidence.includes("branch-diverted")) {
     const expected = a.expectedBranch ?? "(unknown — see the event's own expectedBranch field)";
     return `[loom:mainline-moved] repo "${a.repoKey}" is checked out on "${a.branch}", not the expected mainline branch "${expected}"${a.atBoot ? " (found when the daemon started)" : ""} (evidence: branch-diverted; tip ${a.to.slice(0, 8)}). ` +
       `The likely cause is a checkout away from "${expected}" in the canonical repo — a human REST GitWriter checkout/branch create, the Platform Lead's own git_checkout/git_create_branch, or a stray manual checkout. This is a tripwire, not a block: merges continue, but the NEXT landing would land OFF the expected mainline branch while this persists. ` +
-      `ACTION for you (the manager): if this switch was deliberate, declare it with \`project_checkout_branch\` (switch to an existing branch, or \`create:true\` for a new one; pass \`repoKey\` on a multi-repo project) — a raw \`git checkout\`/\`git branch -m\` is never adopted. Otherwise, check out "${expected}" again in the canonical repo to resume normal landings; if "${a.branch}" is actually a deliberate mainline RENAME, ask the owner to reset this project's mainline baseline (POST /api/projects/:id/mainline-watermark/reset, loopback, human-only — the only way to move this baseline onto a new branch name; needs the daemon's loopback bearer credential, see \`loom open\` to obtain it, and, on a multi-repo project, a {"repoKey": "<key>"} body; it defaults to the primary repo).`;
+      `ACTION for you (the manager): if this switch was deliberate, declare it with \`project_checkout_branch\` (switch to an existing branch, or \`create:true\` for a new one; pass \`repoKey\` on a multi-repo project) — a raw \`git checkout\`/\`git branch -m\` is never adopted. Otherwise, check out "${expected}" again in the canonical repo to resume normal landings; if "${a.branch}" is actually a deliberate mainline RENAME, ask the owner to re-adopt the current head on the Git page, which resets this project's mainline baseline (POST /api/projects/:id/mainline-watermark/reset, loopback, human-only — the only way to move this baseline onto a new branch name; needs the daemon's loopback bearer credential, see \`loom open\` to obtain it, and, on a multi-repo project, a {"repoKey": "<key>"} body; it defaults to the primary repo).`;
   }
   // @decision 2a6a292a round 22 (card aa7677fa round 4) — a forge racing the VERY FIRST trust
   // establishment for this branch has no prior trust value to name, and the likely cause is not
@@ -156,7 +156,7 @@ export function mainlineMovedNudgeText(a: { branch: string; repoKey: string; fro
   if (a.evidence.includes("first-establishment-forge-race")) {
     return `[loom:mainline-moved] repo "${a.repoKey}" is establishing branch "${a.branch}"'s FIRST mainline trust baseline, but its live tip (${a.to.slice(0, 8)}) does not match this landing's own verified commit — something moved "${a.branch}" between the squash settling and this check (evidence: first-establishment-forge-race). ` +
       `Trust was deliberately left UNSTAMPED (still null) rather than establishing it from an unverified tip; this is detection, never a landing block — merges continue. This can be a forged commit racing the very first landing on this branch, a Loom stamp that was itself skipped (e.g. a crash between the squash and this check), or an ordinary concurrent commit outside Loom — it is not necessarily a forgery, and not necessarily a hand commit either. ` +
-      `ACTION for you (the manager): HOLD any further landing on "${a.branch}" until the owner has reviewed this. Trust being null is NOT itself a safeguard — first-establishment is unconditional, so the VERY NEXT ordinary landing stamps trust at its own tip regardless of this notice, folding the suspect tip into its ancestry; only YOUR hold actually buys the owner time to look. Ask the owner to review it and check out "${a.branch}" THEMSELVES; once they're satisfied, resume landings (the human-only reset route, POST /api/projects/:id/mainline-watermark/reset, is there if they want to adopt a specific tip first, but is not required to resume).`;
+      `ACTION for you (the manager): HOLD any further landing on "${a.branch}" until the owner has reviewed this. Trust being null is NOT itself a safeguard — first-establishment is unconditional, so the VERY NEXT ordinary landing stamps trust at its own tip regardless of this notice, folding the suspect tip into its ancestry; only YOUR hold actually buys the owner time to look. Ask the owner to review it and check out "${a.branch}" THEMSELVES; once they're satisfied, resume landings (the Git page's "Re-adopt current head" button on the Git page — human-only; the route behind it: POST /api/projects/:id/mainline-watermark/reset — is there if they want to adopt a specific tip first, but is not required to resume).`;
   }
   // @decision c013e8a5 — a repeated transient resolver failure is NOT a mainline move at all (nothing has
   // moved; the watermark simply never seeded) — own wording, never the generic "bypass" framing below.
@@ -282,6 +282,33 @@ export function isAuthoredBranchReflog(msg: string, sha: string): boolean {
 async function branchAuthoredTip(run: (args: string[]) => Promise<string>, ref: string, sha: string): Promise<boolean> {
   const lines = (await run(["reflog", "show", `--max-count=${MAINLINE_RANGE_CAP}`, "--format=%H%x1f%gs", ref])).split("\n").filter(Boolean);
   return lines.some((l) => { const [s = "", msg = ""] = l.split("\x1f"); return s === sha && isAuthoredBranchReflog(msg, sha); });
+}
+
+/** Cap on the commits {@link readMainlineTrustGap} lists between a frozen trust record and the live tip. */
+export const MAINLINE_TRUST_GAP_CAP = 20;
+
+/**
+ * Card ab5b7f05 — READ-ONLY facts for the Git page's "main moved outside Loom" banner: `branch`'s live tip
+ * (`refs/heads/<branch>`, never HEAD) and, when `trustedSha` differs from it, the commits reachable from
+ * the tip but not from the trusted sha (bounded by {@link MAINLINE_TRUST_GAP_CAP}). Never throws: an
+ * unresolvable branch reads `liveTip:null`; an unreadable range (trusted sha gone after a force-push + gc)
+ * reads `commits:null`. Display only — trust is decided elsewhere and this must never feed a trust write.
+ */
+export async function readMainlineTrustGap(repoPath: string, branch: string, trustedSha: string | null, timeoutMs: number): Promise<{
+  liveTip: string | null; commits: { hash: string; subject: string; author: string; date: string }[] | null; truncated: boolean;
+}> {
+  const git = canonicalGit(repoPath, timeoutMs);
+  let liveTip: string | null = null;
+  try {
+    const out = (await withTimeout(git.raw(["rev-parse", "--verify", "--quiet", "--end-of-options", `refs/heads/${branch}`]), timeoutMs, "git rev-parse")).trim();
+    liveTip = /^[0-9a-f]{40,64}$/.test(out) ? out : null;
+  } catch { liveTip = null; }
+  if (!liveTip || !trustedSha || liveTip === trustedSha) return { liveTip, commits: liveTip && trustedSha ? [] : null, truncated: false };
+  try {
+    const out = await withTimeout(git.raw(["log", `--max-count=${MAINLINE_TRUST_GAP_CAP + 1}`, "--format=%H%x1f%an%x1f%aI%x1f%s", "--end-of-options", `${trustedSha}..${liveTip}`]), timeoutMs, "git log");
+    const rows = out.split("\n").filter(Boolean).map((l) => { const [hash = "", author = "", date = "", subject = ""] = l.split("\x1f"); return { hash, author, date, subject }; });
+    return { liveTip, commits: rows.slice(0, MAINLINE_TRUST_GAP_CAP), truncated: rows.length > MAINLINE_TRUST_GAP_CAP };
+  } catch { return { liveTip, commits: null, truncated: false }; }
 }
 
 /** The first parent of `sha`, or `null` (root commit / unreadable). */

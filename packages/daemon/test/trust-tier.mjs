@@ -185,7 +185,7 @@ try {
     // Card e98bf784 — the served web-bundle filename, same read-only class as /api/update-status.
     "GET /api/web-bundle",
     "GET /api/schedules/history",
-    "GET /api/projects/:id/git/log", "GET /api/projects/:id/git/branches",
+    "GET /api/projects/:id/git/log", "GET /api/projects/:id/git/branches", "GET /api/projects/:id/mainline-trust",
     "GET /api/projects/:id/git/reference-repos/:index/log",
     "GET /api/projects/:id/git/repos/:index/log",
     "GET /api/profiles", "GET /api/profiles/:id", "GET /api/skills", "GET /api/skills/:name",

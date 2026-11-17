@@ -139,6 +139,8 @@ const TIER_1_ROUTES: readonly TierRule[] = [
   { method: "GET", pattern: "/api/schedules/history" },
   { method: "GET", pattern: "/api/projects/:id/git/log" },
   { method: "GET", pattern: "/api/projects/:id/git/branches" },
+  // Card ab5b7f05 — the Git page's mainline-trust banner read; same trust class as the git log above.
+  { method: "GET", pattern: "/api/projects/:id/mainline-trust" },
   { method: "GET", pattern: "/api/projects/:id/git/reference-repos/:index/log" },
   // Sibling of the reference-repos log above and the same trust class: a read-only git log for one of
   // the project's OWN registered repos, resolved server-side from an INDEX the client supplies (never a

@@ -241,6 +241,45 @@ test.describe("repository (Vault + Git consolidation)", () => {
     await expect(page.getByText(/re-adopted/i)).toBeVisible();
   });
 
+  // Card ab5b7f05: trust frozen by a commit made OUTSIDE the Git page (a CLI commit, a manual merge) gets
+  // a standing banner with a re-adopt button — no API call needed by the human. Trust is established
+  // through the real routes only (W seeded, then the one-shot re-adopt stamps the head), then frozen by a
+  // plain `git commit` on disk, exactly the shape the one-shot prompt never sees.
+  test("a commit made outside the Git page shows a standing frozen-trust banner that re-adopts and clears", async ({ page, loomDaemon }) => {
+    const { id, repoDir } = await seedRepoProject(loomDaemon.baseURL);
+    await pinActiveProject(page, id);
+    const branch = execFileSync("git", ["-C", repoDir, "rev-parse", "--abbrev-ref", "HEAD"]).toString().trim();
+    const sha = execFileSync("git", ["-C", repoDir, "rev-parse", "HEAD"]).toString().trim();
+    await loomDaemon.seedMainlineWatermark({ projectId: id, branch, sha });
+    await page.goto(`${loomDaemon.baseURL}/repository?tab=git`);
+
+    // Establish trust at a known head via the existing one-shot prompt.
+    writeFileSync(path.join(repoDir, "intended.md"), "# intended change\n", "utf8");
+    await page.getByPlaceholder(GIT_COMMIT_PLACEHOLDER).fill("a commit on the trusted branch");
+    await page.getByRole("button", { name: "Commit" }).click();
+    await page.getByRole("button", { name: "Re-adopt this head" }).click();
+    await expect(page.locator("[data-mainline-trust-prompt]")).toHaveCount(0);
+    const banner = page.locator('[data-mainline-trust-banner="primary"]');
+    await expect(banner).toHaveCount(0);
+    const trusted = execFileSync("git", ["-C", repoDir, "rev-parse", "HEAD"]).toString().trim();
+
+    // Freeze it from OUTSIDE the page: a plain CLI commit.
+    writeFileSync(path.join(repoDir, "outside.md"), "# made outside loom\n", "utf8");
+    execFileSync("git", ["-C", repoDir, "add", "outside.md"]);
+    execFileSync("git", ["-C", repoDir, "-c", "user.email=e2e@loom", "-c", "user.name=e2e", "commit", "-q", "-m", "hand commit from the cli"]);
+    const live = execFileSync("git", ["-C", repoDir, "rev-parse", "HEAD"]).toString().trim();
+    await page.reload();
+
+    await expect(banner).toBeVisible();
+    await expect(banner).toContainText(`trusted ${trusted.slice(0, 7)}`);
+    await expect(banner).toContainText(`current ${live.slice(0, 7)}`);
+    await expect(banner).toContainText("hand commit from the cli");
+
+    await banner.getByRole("button", { name: "Re-adopt current head" }).click();
+    await expect(banner).toHaveCount(0);
+    await expect(page.getByText(/Loom now trusts the current head/)).toBeVisible();
+  });
+
   // The other half of card 40646822's scope: a commit with NO established mainline trust yet (first
   // sight — nothing to freeze) must show no field and no prompt at all.
   test("a REST commit with no established mainline trust shows no reset prompt", async ({ page, loomDaemon }) => {
