@@ -844,8 +844,13 @@ export const api = {
   // alert from a deliberate in-place mainline rename, per decision 2a6a292a round 3) — adopts the
   // canonical repo's LIVE checked-out head as the newly-trusted baseline. `repoKey` defaults
   // server-side to "primary" when omitted (the one-shot post-commit prompt omits it).
-  gitMainlineWatermarkReset: (projectId: string, repoKey?: string) =>
-    post<{ reset: boolean }>(`/api/projects/${projectId}/mainline-watermark/reset`, repoKey ? { repoKey } : {}),
+  // `expected` is the {branch, tip} the page displayed; the route refuses (409) if the live checkout differs.
+  // The one-shot post-commit prompt has no displayed head and omits it. Response `adopted` = what it trusted.
+  gitMainlineWatermarkReset: (projectId: string, repoKey?: string, expected?: { branch: string; tip: string }) =>
+    post<{ reset: boolean; adopted?: { branch: string; sha: string } }>(`/api/projects/${projectId}/mainline-watermark/reset`, {
+      ...(repoKey ? { repoKey } : {}),
+      ...(expected ? { expectedBranch: expected.branch, expectedTip: expected.tip } : {}),
+    }),
   // Card ab5b7f05 — read model behind the Git page's "main moved outside Loom" banner: one entry per repo
   // that has a mainline watermark/trust record/alert. Read-only; the remedy is the reset above.
   gitMainlineTrust: (projectId: string, signal?: AbortSignal) =>

@@ -382,18 +382,15 @@ const eventsFor = (db, projId) => db.listEventsSince(0, 100000).filter((e) => e.
   check("(NULL-TRUST-QUIET) THE FIX: a following plain switch is NOT locked out by a marker", !/unresolved mainline alert/.test(r2.error ?? ""));
   check("(NULL-TRUST-QUIET) that plain switch still fails (no trust yet) but with its own separate quiet message", r2.ok === false && /no trusted baseline on record/.test(r2.error ?? ""));
 
-  // The named remedy: the owner checks "main" out themselves and uses the human-only reset route — this
-  // establishes TRUST, never W itself (resetMainlineWatermark always purges W; see db.ts).
+  // The named remedy: the owner checks "main" out themselves and uses the human-only reset route — since
+  // 2a6a292a round 24 this establishes trust AND W (= the adopted branch at its tip) in one human act.
   const resetResult = db.resetMainlineWatermark(projId, "primary", { branch: "main", sha: wAfterBoot.sha });
-  check("(NULL-TRUST-QUIET) the human reset route establishes trust, never W itself", resetResult.reset === true && db.getMainlineBranchTrust(projId, "primary", "main") === wAfterBoot.sha && MW.parseMainlineWatermark(db.getMeta(MW.mainlineWatermarkKey(projId, "primary"))) === null);
+  const wReset = MW.parseMainlineWatermark(db.getMeta(MW.mainlineWatermarkKey(projId, "primary")));
+  check("(NULL-TRUST-QUIET) the human reset route establishes trust AND W (round 24)", resetResult.reset === true && db.getMainlineBranchTrust(projId, "primary", "main") === wAfterBoot.sha && wReset?.branch === "main" && wReset?.sha === wAfterBoot.sha);
 
-  // create:true right after the reset still refuses — W itself was purged, not merely untrusted — and
-  // this card's OTHER fixed message (item 2) must say so honestly, never "the reset route ... must
-  // establish one first".
+  // create:true right after the reset now succeeds: W matches its own trust record exactly, no extra step.
   const r3 = await sessions.checkoutProjectBranch(mgrId, { branch: "brand-new-ntq2", create: true });
-  check("(NULL-TRUST-QUIET) THE FIX (item 2): create:true right after the reset is refused on \"no established mainline watermark\"", r3.ok === false && /no established mainline watermark/.test(r3.error ?? ""));
-  check("(NULL-TRUST-QUIET) THE FIX (item 2): the message does NOT claim the reset route alone establishes the watermark", !/\(or a human checkout plus the human-only reset route\) must establish one first/.test(r3.error ?? ""));
-  check("(NULL-TRUST-QUIET) that message instead names the real re-seed step (a plain switch onto the checked-out branch)", /non-create\) project_checkout_branch/.test(r3.error ?? ""));
+  check("(NULL-TRUST-QUIET) round 24: create:true right after the reset succeeds (the reset wrote W)", r3.ok === true && r3.created === true);
 
   // VERIFY BY PROBE (per the kickoff's own ruling): the named remedy actually works — a plain (non-create)
   // switch onto the already-checked-out branch re-seeds BOTH W and trust, with no further human step.

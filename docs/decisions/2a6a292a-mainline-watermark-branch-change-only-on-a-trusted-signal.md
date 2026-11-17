@@ -1689,10 +1689,12 @@ header comment in `mainline-watch-trust-store.mjs`.
 - Do not soften the MISMATCH branch to match the null branch's quiet behaviour — a mismatch (trust WAS
   established, the live watermark disagrees with it) is the real security case round 9/15 built; it keeps
   the loud event + marker.
-- Do not claim, in either refusal message, that the human-only reset route BY ITSELF establishes the
-  watermark — `resetMainlineWatermark` always purges W (see `purgeMainlineWatermarkState`); only its
-  `adopt` param (re-)stamps trust. If the watermark needs re-seeding too, name the real step: a landing,
-  or a subsequent plain `project_checkout_branch` call onto the branch the reset just adopted.
+- **SUPERSEDED by Round 24 (below) — this rule described the pre-round-24 behaviour.** It used to say: do not
+  claim the human-only reset route by itself establishes the watermark, because `resetMainlineWatermark`
+  always purged W and only `adopt` re-stamped trust. Since Round 24 a reset WITH a readable head writes W
+  (and trust) for the checked-out branch, so the claim is now TRUE and the refusal texts say so. The rule that
+  survives: a refusal text must describe what the reset really does — a reset on a detached/unreadable head
+  is still a pure purge and must not be described as establishing W.
 - Do not trust a kickoff's own claimed remedy sequence without probe-verifying it against the real build
   first — this round's own fix text was shaped by running the sequence end to end (see "The bug,
   probe-verified" above) rather than accepting the claim as given; a remedy that reads as working standalone
@@ -2218,6 +2220,52 @@ Fix: both texts reworded to tell the manager to HOLD any further landing on the 
 ### Named residual (round 23) — found, NOT fixed
 
 **`verifyLandedAsOwnCommit`'s `cat-file -p` read is immune to grafts and replace refs, but not to canonical-INDEX tampering before `write-tree`, nor to a content-identical racer's own trailers** — both residuals round 22 already named are UNCHANGED by this round's fix; grafts/replace-refs are a third, now-closed mechanism, structurally independent of either. Do not read Finding 1's fix as closing either of round 22's own two residuals.
+
+## Round 24 (card `b7bf8a7c`) — a human reset/re-adopt WRITES the watermark; first sight never re-guesses the mainline
+
+**An earlier "option C" of this round was SUPERSEDED before merge — do not look for it.** It added a pure `decideFirstSightTrustSeed` at the three first-sight seed sites (boot, solo landing, batch landing) that seeded W from Loom's per-branch trust records instead of the checkout. A Code Review BLOCKED it: a per-branch trust record is not evidence that a branch is mainline. An ordinary landing on a side branch mints that branch's own trust record (the first-establishment stamp, round 18), so once a side branch had landed, the helper saw "the checked-out branch has a record" and re-seeded W from the side branch. Reproduced on real git with no remote: (a) a multi-trust landing followed by a second landing left W = `{experiment}`; (b) a trusted landing on `experiment`, main frozen, then a reset-with-adopt of main and a boot left W = `{experiment}` with the banner quiet. The revert is commit `84990f83`; none of C's helper, liveness read or `first-sight-declined` ambiguity notice remains.
+
+### The bug (reproduced on real git, no remote)
+
+A human reset-with-adopt PURGED W but left the adopted branch's trust record. With the canonical checkout later parked on a side branch (`experiment`) and main frozen (a raw commit past its trust), the next daemon boot's TRUE first-sight seed took `firstSightSeedAllowed`'s `"no-default"` answer (no `origin/HEAD` on a no-remote repo ⇒ seed unconditionally, `787dd2a7`) and `store()`d W onto `experiment`. W then agreed with the checkout, so boot never alerted, and the banner route (`GET /mainline-trust`, `branch = w?.branch ?? …`) never reached its no-W fallback; `experiment`'s null trust is quiet by design (round 18), so main's real freeze showed nowhere. The two LANDING seed sites (`advanceMainlineWatermark{,ForBatch}`, W absent) had the identical hole.
+
+### Why the reset purged W (the root cause)
+
+Not a recorded decision. Round 3 added the route as the exit for a deliberate in-place rename and copied the rebind purge (`resetMainlineBaselinesForRepoChange`): "delete W; the next check re-initialises from whatever is checked out". Round 7 (M2) added `adopt`, which stamped only the TRUST record, never W. The human's choice of mainline was thus recorded as trust and then re-guessed from the checkout at the next first sight — that gap is the bug.
+
+### Fix — make the human's choice durable
+
+`Db.resetMainlineWatermark(projectId, repoKey, adopt?)`: when `adopt` (the REST route's own live read of the checked-out `{branch, tip}`) is present it WRITES W = `{adopt.branch, adopt.sha}` after the existing marker purges, together with the existing trust stamp, so `W.sha === trust(W.branch)` exactly (what `refuseIfWatermarkUntrusted` needs). First sight (`checkMainlineMove`'s absent branch and the two landing seeds) is back to the pre-round-24 `firstSightSeedAllowed` behaviour and now only ever runs for a genuinely never-seeded repo.
+- **Never-seeded / no trust at all:** unchanged — seeds from the checkout, quietly (round 18).
+- **Deliberate rename:** check out the new name, press "Re-adopt current head": W = `{newName, tip}` at once (no wait for a first sight or landing). The old name's trust record is left behind, harmless because nothing consumes it for a branch that no longer exists.
+- **Detached or unreadable head:** `adopt` is undefined, so the reset stays a PURE purge (the documented residual; the next first sight seeds from the checkout as before).
+- **A corrupt W row** on a readable head is overwritten with a valid one.
+- **A repo rebind** (`resetMainlineBaselinesForRepoChange`) keeps its purge: a new repo has nothing to adopt.
+- **The Git page banner** (`GET /mainline-trust`) is unchanged; after a re-adopt W exists, so it reads from W. Its no-W fallback now serves only a never-seeded repo, a detached-head reset and DBs a pre-round-24 reset already left W-less (one human re-adopt on the right checkout repairs those; there is no sound automatic recovery without a trusted signal).
+- The route adopts whatever is CURRENTLY checked out, so "adopt main while experiment is checked out" is not reachable through it; the reachable form is reset on main, then check out `experiment`.
+- Refusal and notice texts that said the reset "deletes the stored watermark / re-seeds at the next landing" now say it replaces W with the currently checked-out branch at its tip.
+
+### Do not (round 24 additions)
+
+- Do not purge W on an adopt that has a valid head: a reset with a readable head writes W, always.
+- Do not treat a per-branch trust record as evidence that a branch is mainline. A landing mints one for whichever branch it lands on, so "this branch has a record" says nothing about which branch is mainline; never select, seed or infer W from the set of trust records (this is exactly what the superseded option C did).
+- Do not re-guess the mainline at a first-sight site from anything but the checkout under `firstSightSeedAllowed`; the human's durable choice is W itself.
+- Do not make `adopt` a second way to classify a branch as trusted inside `Db` — it stays the byproduct of the human's own live read, done by the route (round 7).
+- Do not claim in a refusal text that a reset on a detached/unreadable head establishes W.
+
+### Tests (round 24)
+
+`packages/daemon/test/mainline-reset-writes-watermark.mjs` (real git, no remote; the reset goes through the real route): (CARD) reset on main, main frozen, checkout to `experiment`, boot leaves W on main, the divert alert fires, the banner reads W; (LMULTI) the reviewer's two-landings sequence; (SOLO) a side branch with its own trust record, a re-reset and a boot; (NEVER) a never-seeded repo seeds from the checkout; (RENAME). RED proven with `negative-control --ref 84990f83` (its src is byte-identical to the pre-option-C base; a reviewer re-run gave 12 RED assertions, then GREEN restored). `--ref 726d4c50` only proves RED against the superseded option C (8 failing assertions), not against the pre-fix behaviour. `mainline-watermark-reset-route.mjs` (H)/(H2)/(H3) pins the route-level write, the corrupt-row heal and the detached-head purge; `mainline-watch-trust-store.mjs` and `project-checkout-branch-unmerged-trust.mjs` pin that `create:true` / a switch succeed straight after a reset.
+
+### Re-adopt race guard and transactions (round 24 final pass)
+
+The route reads HEAD at click time, and a re-adopt now durably moves W, so a checkout change between the banner render and the click would move W to a branch the human never saw. The Git page banner therefore sends the `{expectedBranch, expectedTip}` it displayed; the route refuses with 409 ("reload and check again") when the live checkout differs (including a now-detached head), writing nothing, and returns the adopted `{branch, sha}`, which the UI shows in its success line. Both fields or neither (400 otherwise). The one-shot post-commit prompt has no displayed head and sends neither (today's behaviour), and a banner whose checkout is detached/unreadable also sends neither. The fields are a human-REST request body only, never an MCP surface. An adopt deliberately skips `firstSightSeedAllowed`'s default-branch check: it is an explicit human act, not a guess. `resetMainlineWatermark` and `repointMainlineWatermark` each run in one `db.transaction`, so a crash cannot leave W without its trust record. Tests: `mainline-watermark-reset-route.mjs` (H4), `repository.spec.ts` banner scenario.
+
+### Residuals (round 24)
+
+- A detached/unreadable head reset is still a pure purge; the next first sight seeds from the checkout.
+- The MORE likely legacy state: W already mis-seeded onto a side branch by a pre-fix boot or landing. W then agrees with the checkout, so the banner is silent. One human re-adopt on main (checkout main, press "Re-adopt current head" or reset via the route) repairs it; there is no sound automatic recovery without a trusted signal.
+- A DB left W-less by a pre-round-24 reset keeps the banner's no-W fallback until one re-adopt.
 
 ## Note carried over from CLAUDE.md (docs relocation, card `e0ba98c1`)
 

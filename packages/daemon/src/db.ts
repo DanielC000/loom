@@ -4733,10 +4733,20 @@ export class Db {
    * @decision 2a6a292a round 7 (M2) — `adopt` (optional `{branch, sha}`, the caller's own live git read)
    * also re-stamps that branch's trust record, closing the dead end where a reset left the just-adopted
    * branch's own "no trusted baseline" refusal standing for the next `project_checkout_branch` call.
+   *
+   * @decision 2a6a292a round 24 — a reset WITH a valid `adopt` writes W = `{adopt.branch, adopt.sha}`, never leaves it purged,
+   * so the human's mainline choice is durable and no first sight re-guesses it. Only a reset with no `adopt` is a pure purge.
    */
   resetMainlineWatermark(projectId: string, repoKey: string, adopt?: { branch: string; sha: string }): { reset: boolean } {
+    // One transaction: a crash between the purge and the write must not leave W without trust (or the reverse).
+    return this.db.transaction(() => this.resetMainlineWatermarkInner(projectId, repoKey, adopt))();
+  }
+  private resetMainlineWatermarkInner(projectId: string, repoKey: string, adopt?: { branch: string; sha: string }): { reset: boolean } {
     const { hadAnything, previousWatermark, previousWatermarkRaw, unread } = this.purgeMainlineWatermarkState(projectId, repoKey);
-    if (adopt) this.setMainlineBranchTrust(projectId, repoKey, adopt.branch, adopt.sha);
+    if (adopt) {
+      this.setMeta(mainlineWatermarkKey(projectId, repoKey), JSON.stringify({ branch: adopt.branch, sha: adopt.sha } satisfies MainlineWatermark));
+      this.setMainlineBranchTrust(projectId, repoKey, adopt.branch, adopt.sha);
+    }
     if (!hadAnything && !adopt) return { reset: false };
     this.appendEvent({ id: randomUUID(), ts: new Date().toISOString(), managerSessionId: "", kind: "mainline_moved_outside_loom", detail: {
       projectId, repoKey, source: "human-reset", severity: unread ? "high" : "low", reset: true,
@@ -4751,10 +4761,13 @@ export class Db {
 
   /**
    * @decision 2a6a292a round 4 — a manager-initiated `project_checkout_branch` success STAMPS W to
-   * `{branch, sha}` (unlike {@link resetMainlineWatermark}, which only ever deletes); see that record's
+   * `{branch, sha}` (as {@link resetMainlineWatermark} does too when given a readable head; it purges only without one); see that record's
    * "manager-checkout" section for why this is still a trusted-signal act, not an absorbed divert.
    */
   repointMainlineWatermark(projectId: string, repoKey: string, branch: string, sha: string, actorSessionId: string): void {
+    this.db.transaction(() => this.repointMainlineWatermarkInner(projectId, repoKey, branch, sha, actorSessionId))();
+  }
+  private repointMainlineWatermarkInner(projectId: string, repoKey: string, branch: string, sha: string, actorSessionId: string): void {
     const { previousWatermark, previousWatermarkRaw, unread } = this.purgeMainlineWatermarkState(projectId, repoKey);
     this.setMeta(mainlineWatermarkKey(projectId, repoKey), JSON.stringify({ branch, sha } satisfies MainlineWatermark));
     // @decision 2a6a292a round 6 — refresh this branch's OWN trust record to the just-verified tip; see

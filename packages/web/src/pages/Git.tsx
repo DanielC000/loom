@@ -70,12 +70,13 @@ export default function Git() {
   // response or a render effect. `repoKey` undefined ⇒ the route's own "primary" default.
   const resetMainlineTrust = useMutation({
     meta: { inlineError: true },
-    mutationFn: (repoKey?: string) => api.gitMainlineWatermarkReset(projectId, repoKey),
+    mutationFn: (a: { repoKey?: string; expected?: { branch: string; tip: string } }) => api.gitMainlineWatermarkReset(projectId, a.repoKey, a.expected),
     onSuccess: (r) => {
       qc.invalidateQueries({ queryKey: ["mainline-trust", projectId] });
+      const what = r.adopted ? ` — adopted ${r.adopted.branch} @ ${r.adopted.sha.slice(0, 8)}` : "";
       setFeedback((f) => (f?.mainlineTrustRisk
-        ? { ...f, mainlineTrustRisk: false, text: `${f.text} — mainline trust re-adopted` }
-        : { ok: true, text: r.reset ? "Re-adopted — Loom now trusts the current head for future merges" : "Nothing to re-adopt — Loom had no mainline record to reset" }));
+        ? { ...f, mainlineTrustRisk: false, text: `${f.text} — mainline trust re-adopted${what}` }
+        : { ok: true, text: r.reset ? `Re-adopted — Loom now trusts the current head for future merges${what}` : "Nothing to re-adopt — Loom had no mainline record to reset" }));
     },
     onError: (e) => report(false, errorText(e)),
   });
@@ -102,7 +103,7 @@ export default function Git() {
                     ⚠ This commit landed on the branch Loom trusts for merges — landing trust will freeze
                     on the next landing unless you re-adopt this head.
                   </span>
-                  <Button disabled={resetMainlineTrust.isPending} onClick={() => resetMainlineTrust.mutate(undefined)}>
+                  <Button disabled={resetMainlineTrust.isPending} onClick={() => resetMainlineTrust.mutate({})}>
                     {resetMainlineTrust.isPending ? "Re-adopting…" : "Re-adopt this head"}
                   </Button>
                 </div>
@@ -112,7 +113,7 @@ export default function Git() {
 
           {mainlineTrust.data?.repos.filter((r) => r.frozen).map((r) => (
             <MainlineTrustBanner key={r.repoKey} repo={r} multiRepo={mainlineTrust.data!.repos.length > 1 || r.repoKey !== "primary"}
-              pending={resetMainlineTrust.isPending} onReadopt={() => resetMainlineTrust.mutate(r.repoKey)} />
+              pending={resetMainlineTrust.isPending} onReadopt={() => resetMainlineTrust.mutate({ repoKey: r.repoKey, ...(r.checkedOutBranch && r.checkedOutTip ? { expected: { branch: r.checkedOutBranch, tip: r.checkedOutTip } } : {}) })} />
           ))}
 
           <Panel style={{ marginTop: 12 }}>

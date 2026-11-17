@@ -150,6 +150,38 @@ try {
     check("(H) the REST route's own live-HEAD read stamped the checked-out branch's trust record (adopt)", db.getMainlineBranchTrust("pResetAdopt", "primary", realBranch) === realTip);
     const evH = db.listEventsSince(0, 100000).filter((e) => e.kind === "mainline_moved_outside_loom" && e.detail?.projectId === "pResetAdopt");
     check("(H) the filed event carries adoptedTrust {branch, sha} matching the live read", evH.some((e) => e.detail.adoptedTrust?.branch === realBranch && e.detail.adoptedTrust?.sha === realTip));
+    // @decision 2a6a292a round 24 — a reset with a valid head WRITES W (never leaves it purged); the old "(A) W is gone" shape holds only without a head.
+    const wH = MW.parseMainlineWatermark(db.getMeta(adoptWKey));
+    check("(H) round 24: W is now {checked-out branch, its tip}, not purged, and equals the trust record", wH?.branch === realBranch && wH?.sha === realTip && db.getMainlineBranchTrust("pResetAdopt", "primary", realBranch) === wH.sha);
+    // (H2) a corrupt W row on a real checkout is healed, and a re-reset onto the same head is a stable overwrite.
+    db.setMeta(adoptWKey, "not json");
+    const resH2 = await app.inject({ method: "POST", url: "/api/projects/pResetAdopt/mainline-watermark/reset" });
+    const wH2 = MW.parseMainlineWatermark(db.getMeta(adoptWKey));
+    check("(H2) a corrupt row is overwritten with a valid W by a reset on a real head", resH2.json().reset === true && wH2?.branch === realBranch && wH2?.sha === realTip);
+    // (H4) the page's displayed {branch, tip} must match the live checkout: a mismatch is refused (409) with NOTHING
+    //      written; a match is accepted and the response names what was adopted. Sentinel W/trust prove "nothing written".
+    const sentinelW = JSON.stringify({ branch: "sentinel", sha: "b".repeat(40) });
+    const reset4 = (payload) => app.inject({ method: "POST", url: "/api/projects/pResetAdopt/mainline-watermark/reset", payload });
+    const eventCount4 = () => db.listEventsSince(0, 100000).filter((e) => e.kind === "mainline_moved_outside_loom" && e.detail?.projectId === "pResetAdopt").length;
+    db.setMeta(adoptWKey, sentinelW);
+    const ev4Before = eventCount4();
+    const trust4Before = db.getMainlineBranchTrust("pResetAdopt", "primary", realBranch);
+    const resBadBranch = await reset4({ expectedBranch: "some-other-branch", expectedTip: realTip });
+    check("(H4) a displayed branch that differs from the live checkout is refused 409 with a reload message", resBadBranch.statusCode === 409 && /reload/i.test(resBadBranch.json().error));
+    const resBadTip = await reset4({ expectedBranch: realBranch, expectedTip: "c".repeat(40) });
+    check("(H4) a displayed tip that differs from the live checkout is refused 409", resBadTip.statusCode === 409);
+    const resHalf = await reset4({ expectedBranch: realBranch });
+    check("(H4) only one of the two expected fields is a 400", resHalf.statusCode === 400);
+    check("(H4) none of the refusals wrote W, trust or an event", db.getMeta(adoptWKey) === sentinelW && db.getMainlineBranchTrust("pResetAdopt", "primary", realBranch) === trust4Before && eventCount4() === ev4Before);
+    const resMatch = await reset4({ expectedBranch: realBranch, expectedTip: realTip });
+    const wH4 = MW.parseMainlineWatermark(db.getMeta(adoptWKey));
+    check("(H4) a matching displayed head is accepted: 200, W written, and `adopted` names {branch, sha}", resMatch.statusCode === 200 && resMatch.json().reset === true && resMatch.json().adopted?.branch === realBranch && resMatch.json().adopted?.sha === realTip && wH4?.branch === realBranch && wH4?.sha === realTip);
+    // (H3) a detached head is a pure purge (documented residual): no adopt, no W.
+    gitH(realRepo, "checkout", "-q", "--detach");
+    const resDetachedExpected = await reset4({ expectedBranch: realBranch, expectedTip: realTip });
+    check("(H4) a displayed branch while the checkout is now detached is refused 409, W untouched", resDetachedExpected.statusCode === 409 && MW.parseMainlineWatermark(db.getMeta(adoptWKey))?.branch === realBranch);
+    const resH3 = await app.inject({ method: "POST", url: "/api/projects/pResetAdopt/mainline-watermark/reset" });
+    check("(H3) detached head: the reset purges W and writes none", resH3.json().reset === true && db.getMeta(adoptWKey) === undefined);
   } finally {
     db.close();
   }

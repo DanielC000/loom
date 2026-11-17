@@ -127,8 +127,8 @@ try {
   // landing — unchanged by ba663984, since this refusal never reaches advanceMainlineWatermarkForBatch at
   // all (result.ok is false).
   check("(2a6a292a) a merely-corrupted watermark branch is NOT silently self-corrected — it stays stuck at the bogus branch until explicitly corrected", watermark()?.branch === bogusBranch && watermark()?.sha === w1CorruptSha);
-  // @decision c013e8a5 — exit via the REAL human-only route: `Db.resetMainlineWatermark` only DELETES the
-  // row (787dd2a7) — it does NOT re-seed from the current checkout — so bring the rest of this file back
+  // @decision c013e8a5 — exit via the REAL route; `resetMainlineWatermark` WITHOUT `adopt` only DELETES the row
+  // (only a call with `adopt` writes W, 2a6a292a round 24) — so bring the rest of this file back
   // to a known-sane baseline via a genuine landing, never a second raw `setMeta`.
   check("(c013e8a5) resetMainlineWatermark (the real exit route) reports reset:true", db.resetMainlineWatermark(P.projId, "primary").reset === true);
   check("(c013e8a5) the reset DELETED the row — it does not re-seed from the current checkout", watermark() === null);

@@ -177,7 +177,7 @@ try {
     const resetResult = db.resetMainlineWatermark(fx.projId, "primary", { branch: "stray", sha: strayTip });
     check("(RESET) resetMainlineWatermark reports a reset", resetResult.reset === true);
     check("(RESET) the adopted branch's trust record is stamped immediately (M2)", fx.trust("stray") === strayTip);
-    check("(RESET) W itself is still only ever DELETED by a reset, never stamped", fx.watermark() === null);
+    check("(RESET) round 24: a reset with a valid adopt WRITES W to the adopted branch+tip (never leaves it purged)", fx.watermark()?.branch === "stray" && fx.watermark()?.sha === strayTip);
     git(fx.repo, "checkout", "-q", fx.main);
     // THE DEAD END, closed: switching to the human-adopted branch now succeeds immediately — no real
     // landing needed first, which was the gap before this fix (a reset cleared W but left "stray" itself

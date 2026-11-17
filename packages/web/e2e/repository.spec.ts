@@ -278,6 +278,8 @@ test.describe("repository (Vault + Git consolidation)", () => {
     await banner.getByRole("button", { name: "Re-adopt current head" }).click();
     await expect(banner).toHaveCount(0);
     await expect(page.getByText(/Loom now trusts the current head/)).toBeVisible();
+    // The success line names what the route actually adopted (the banner sent the head it displayed).
+    await expect(page.getByText(`adopted ${branch} @ ${live.slice(0, 8)}`)).toBeVisible();
   });
 
   // The other half of card 40646822's scope: a commit with NO established mainline trust yet (first

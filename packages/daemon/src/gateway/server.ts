@@ -5534,7 +5534,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       const alert = rawAlert && !rawAlert.evidence.includes("first-sight-declined") ? rawAlert : null;
       let head: { branch: string; tip: string } | null = null;
       try { head = await readMainlineHead(repoPath, ms); } catch { head = null; }
-      // With no W (a human reset purges it until the next landing), fall back to the checkout's branch
+      // With no W (never seeded, a reset on a detached head, or a legacy reset that purged it), fall back to the checkout's branch
       // when it has a trust record, else to the ONE branch that does — so checking out another branch can
       // never hide a frozen mainline. Several trusted branches and no W ⇒ ambiguous ⇒ the checkout's own.
       let branch = w?.branch ?? alert?.branch ?? null;
@@ -5563,8 +5563,14 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   app.post("/api/projects/:id/mainline-watermark/reset", async (req, reply) => {
     const p = deps.db.getProject((req.params as { id: string }).id);
     if (!p) return reply.code(404).send({ error: "project not found" });
-    const repoKey = ((req.body ?? {}) as { repoKey?: string }).repoKey ?? "primary";
+    const body = (req.body ?? {}) as { repoKey?: string; expectedBranch?: unknown; expectedTip?: unknown };
+    const repoKey = body.repoKey ?? "primary";
     if (!deps.db.projectHasRepoKey(p, repoKey)) return reply.code(404).send({ error: "repo not found" });
+    // @decision 2a6a292a round 24 — the page sends the {branch, tip} it DISPLAYED; a different live checkout is refused (409, nothing written). Both fields or neither (the one-shot post-commit prompt sends neither: it has no displayed head).
+    const hasExpected = body.expectedBranch !== undefined || body.expectedTip !== undefined;
+    if (hasExpected && (typeof body.expectedBranch !== "string" || typeof body.expectedTip !== "string")) {
+      return reply.code(400).send({ error: "expectedBranch and expectedTip must be sent together, as strings" });
+    }
     // @decision 2a6a292a round 7 (M2) — read the canonical checkout's LIVE head (the human is expected to
     // have already checked it out) and pass it as `adopt`, so the reset ALSO re-stamps that branch's own
     // trust record. Best-effort: a failed/null read (detached HEAD) just means no adopt, never a failure.
@@ -5575,7 +5581,11 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       const head = await readMainlineHead(repoPath, gitWriteTimeouts.gitLocalMs);
       if (head) adopt = { branch: head.branch, sha: head.tip };
     } catch { /* best-effort — see doc above */ }
-    return deps.db.resetMainlineWatermark(p.id, repoKey, adopt);
+    if (hasExpected && (!adopt || adopt.branch !== body.expectedBranch || adopt.sha !== body.expectedTip)) {
+      return reply.code(409).send({ error: "The checked-out branch changed since you loaded this page; reload and check again before re-adopting." });
+    }
+    const res = deps.db.resetMainlineWatermark(p.id, repoKey, adopt);
+    return adopt ? { ...res, adopted: adopt } : res;
   });
   // @decision a8bc0404 — the ONLY way to refresh an EXISTING commondir-trust pin; same trust class as the
   // writes above: loopback, human-only, never an MCP tool. `expectedToplevel` is required — a prior

@@ -98,23 +98,28 @@ try {
     check("(F) the commit list is capped and flagged truncated", f.frozen === true && f.commits.length === MW.MAINLINE_TRUST_GAP_CAP && f.commitsTruncated === true && f.commits[0].subject === `bulk ${MW.MAINLINE_TRUST_GAP_CAP + 1}`);
 
     // (G)
-    // The reset in (D) purged W (it only re-seeds at the next landing), so re-seed it as a landing would;
-    // with no W the branch is read off the checkout itself.
-    db.setMeta(MW.mainlineWatermarkKey("pT", "primary"), JSON.stringify({ branch: "main", sha: hand }));
+    // The reset in (D) re-adopted the checked-out head, so W = {main, hand} already exists (round 24):
+    // the branch is read from W, not from the checkout.
+    check("(G) precondition: the (D) reset wrote W for main", JSON.parse(db.getMeta(MW.mainlineWatermarkKey("pT", "primary"))).branch === "main");
     git("checkout", "-q", "-b", "side");
     const g = primary((await read()).body);
     check("(G) a checkout on another branch is reported; the trusted branch stays main", g.branch === "main" && g.checkedOutBranch === "side" && g.frozen === true);
     git("checkout", "-q", "main");
 
-    // (I) after a reset W is gone: a hand commit on main followed by checking out an untrusted branch must
-    //     still surface main's freeze (the ONE trusted branch), never silently drop it.
+    // (I) the banner's NO-W fallback (a never-seeded repo, a detached-head reset, or a DB a pre-round-24 reset
+    //     left W-less): with W absent, a hand commit on main followed by checking out an untrusted branch must
+    //     still surface main's freeze (the ONE trusted branch), never silently drop it. A reset now WRITES W,
+    //     so W is removed explicitly after it to reach that fallback.
     const r2 = await app.inject({ method: "POST", url: "/api/projects/pT/mainline-watermark/reset" });
     check("(I) reset again", r2.statusCode === 200);
+    check("(I) the reset wrote W (round 24), so the fallback is unreachable through it", db.getMeta(MW.mainlineWatermarkKey("pT", "primary")) !== undefined);
+    db.deleteMeta(MW.mainlineWatermarkKey("pT", "primary"));
+    check("(I) precondition: W is absent, main's trust record remains", db.getMeta(MW.mainlineWatermarkKey("pT", "primary")) === undefined && db.getMainlineBranchTrust("pT", "primary", "main") === git("rev-parse", "HEAD"));
     const trustedNow = git("rev-parse", "HEAD");
     const hand2 = commit("another hand commit");
     git("checkout", "-q", "-b", "elsewhere");
     const i = primary((await read()).body);
-    check("(I) with no W, the one trusted branch's freeze still shows while another branch is checked out", !!i && i.branch === "main" && i.frozen === true && i.trustedSha === trustedNow && i.liveTip === hand2 && i.checkedOutBranch === "elsewhere");
+    check("(I) with NO W (fallback path), the one trusted branch's freeze still shows while another branch is checked out", !!i && i.branch === "main" && i.frozen === true && i.trustedSha === trustedNow && i.liveTip === hand2 && i.checkedOutBranch === "elsewhere");
     git("checkout", "-q", "main");
 
     // (H)

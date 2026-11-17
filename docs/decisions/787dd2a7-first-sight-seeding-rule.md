@@ -7,7 +7,8 @@ branch tip can all fail it afterward). A mid-gate divert — batch's own gate-cl
 checkout changed before its pre-squash tripwire — could therefore seed W with a branch nothing ever
 actually landed on. Every later landing then hard-refused against that stray baseline, and the refusal
 text's "reset the watermark" remedy wrongly implied the reset itself re-initializes W from the current
-checkout (it doesn't — `resetMainlineWatermark` only deletes the row; see below).
+checkout (at the time it didn't — `resetMainlineWatermark` only deleted the row; see below. `2a6a292a` Round 24
+later made a reset with a readable head write W for the checked-out branch).
 
 A BOOT first sight has no "verified landing" to lean on at all — it's just whatever happens to be checked
 out at boot, which may be an ad hoc branch a human left checked out.
@@ -59,10 +60,11 @@ seeds anyway and files an addressed notice instead (`evidence:["first-sight-seed
   on a failed attempt so `deliverPendingBootAlerts`/`onOrchestrationMcpFirstSeen` picks it up later, the
   same fallback every other real alert marker already relies on. Both marker kinds additionally skip their
   OWN write (never clobbering) when an unrelated marker already occupies the slot with `nudgedAt:null`.
-- Do not re-word the two reset-route refusal strings (solo, batch) back to implying `resetMainlineWatermark`
-  "re-initializes the watermark from the current checkout" — it only DELETES the stored row;
-  re-seeding happens lazily, later, at the next verified landing or a matching boot check, under this
-  same first-sight rule.
+- **SUPERSEDED by `2a6a292a` Round 24 — this rule described the pre-round-24 behaviour.** It used to say: do
+  not re-word the two reset-route refusal strings (solo, batch) to imply `resetMainlineWatermark`
+  "re-initializes the watermark from the current checkout" because it only DELETED the stored row. Since Round 24
+  a reset WITH a readable head WRITES W (and trust) for the checked-out branch, so that wording is now true; a
+  reset on a detached/unreadable head is still a pure purge and must not be described as establishing W.
 
 ## Round 2 (card 787dd2a7 round 2, Code Review `ab4ce11c`)
 

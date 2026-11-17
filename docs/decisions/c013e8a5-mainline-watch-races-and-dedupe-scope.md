@@ -110,7 +110,7 @@ structurally stuck" without being trigger-happy on ordinary jitter.
 ## 7. Test-fixture fix (`batch-merge-watermark-branch-pin.mjs`, the (W1) cleanup)
 
 The (W1) scenario's cleanup used a raw `db.setMeta(KEY, ...)` to simulate "a human reset", with a comment
-implying `resetMainlineWatermark` re-seeds. It only DELETES the row (`787dd2a7`'s own correction). Fixed:
+implying `resetMainlineWatermark` re-seeds. It only DELETED the row at the time (`787dd2a7`'s own correction; SUPERSEDED by `2a6a292a` Round 24 — a reset with a readable head now writes W). Fixed:
 exit via the REAL route (`db.resetMainlineWatermark`), then re-seed via a GENUINE landing (one more
 ordinary `addWorker`+`batch`), never a second raw `setMeta`.
 
