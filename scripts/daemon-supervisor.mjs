@@ -12,7 +12,7 @@
 // STOPS the loop, so a broken daemon stays visibly down instead of crash-looping — that crash-loop
 // is exactly what burned us on 2026-06-03 (ELIFECYCLE 255, repeated).
 import { spawn, spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -22,6 +22,7 @@ import { createLineTimestamper } from "./lib/line-timestamp.mjs";
 import { loadDotEnvFile, fillEnvDefaults } from "../bin/lib/env-file.mjs";
 import { installEpipeTolerantStdio } from "./lib/epipe-tolerant-stdio.mjs";
 import { acquireStartGuard } from "../bin/lib/start-guard.mjs";
+import { agentSessionOnRealHomeRefusal } from "../bin/lib/agent-session-home.mjs";
 
 // Card 175a7eb2: a supervisor whose hosting console has died is alive but doomed — it passes a
 // liveness check (the process exists) and then can crash on its own next console.log/error (e.g. the
@@ -62,6 +63,13 @@ const LOOM_HOME = process.env.LOOM_HOME || path.join(os.homedir(), ".loom");
 // secret.key) silently diverge from the supervisor's. Excluding it here makes that divergence
 // impossible rather than merely documenting it.
 fillEnvDefaults(process.env, loadDotEnvFile(path.join(LOOM_HOME, ".env")), ["LOOM_HOME"]);
+
+// An AGENT session launching a supervisor on the REAL home must refuse before ANY write (crash.log
+// rotation, logs, pid files) — see bin/lib/agent-session-home.mjs.
+{
+  const agentRefusal = agentSessionOnRealHomeRefusal({ loomHome: LOOM_HOME });
+  if (agentRefusal) { console.error(`[supervisor] refusing to start: ${agentRefusal}`); process.exit(1); }
+}
 
 // ---- --detach (card 2f146782) ------------------------------------------------------------------------
 // Genuinely decouples the self-host daemon from whatever terminal launched it — no console window is a
@@ -361,6 +369,21 @@ for (;;) {
   const webBuildCode = sh("pnpm exec turbo build stamp --filter=@loom/web", repoRoot);
   if (webBuildCode !== 0) {
     console.error("[supervisor] WARNING: web build failed — booting with the previous packages/web/dist (UI may be stale)");
+  }
+  // Read-only probe of the daemon's home claim BEFORE any write into LOOM_HOME (crash.log rotation, the
+  // daemon-output.log tee): a refused second start must not touch the live daemon's records. Probe, never
+  // hold (a held claim would starve the daemon child). Advisory and fail-open — the daemon's own claim stays
+  // the authority. On an exit-75 relaunch the previous child has already exited (its claim released), so
+  // this passes.
+  let homeOwner = null;
+  try {
+    const { probeHomeOwner } = await import(pathToFileURL(path.join(daemonDir, "dist", "home-lock.js")).href);
+    const r = await probeHomeOwner(LOOM_HOME);
+    if (r.held) homeOwner = r;
+  } catch { /* fail open: the daemon's own claim still refuses */ }
+  if (homeOwner) {
+    console.error(`[supervisor] another Loom daemon (pid ${homeOwner.pid ?? "unknown"}) already owns ${LOOM_HOME} — not launching a second one.`);
+    process.exit(1);
   }
   // Preserve any prior crashlog before the daemon (re)launches and possibly overwrites it.
   const rotated = rotateCrashlog();

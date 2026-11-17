@@ -28,6 +28,7 @@ import { CHANNELS, isValidChannel, installSpecFor, readChannel, writeChannel } f
 import { commandLineOf, matchesRecordedEntry } from "./lib/cmdline-identity.mjs";
 import { acquireStartGuard } from "./lib/start-guard.mjs";
 import { loadDotEnvFile, fillEnvDefaults } from "./lib/env-file.mjs";
+import { agentSessionOnRealHomeRefusal } from "./lib/agent-session-home.mjs";
 
 // UV_THREADPOOL_SIZE (task dea6728e, defense-in-depth): the default libuv pool is only 4 threads, so a
 // small handful of wedged fs ops could starve fs/dns/crypto process-wide. `startDetached`/`loom service`
@@ -456,9 +457,30 @@ export function removeForegroundPidRecordIfOwnedBySelf() {
 }
 export { writeForegroundPidRecord };
 
+// Read-only probe of the daemon's single-owner home claim (packages/daemon/src/home-lock.ts), run BEFORE
+// this launcher writes anything into LOOM_HOME (pid record, logs). A refused second start must leave the
+// live daemon's records untouched. PROBE, never hold: a CLI that held the claim would starve the daemon it
+// launches. The daemon's own claim stays the authority; this is advisory and fails OPEN (a missing/old
+// dist, a probe error) so it can never block a legitimate start.
+export async function homeOwnedByLiveDaemon(daemonEntry, home = loomHome()) {
+  try {
+    const mod = await import(pathToFileURL(path.join(path.dirname(daemonEntry), "home-lock.js")).href);
+    if (typeof mod.probeHomeOwner !== "function") return null;
+    const r = await mod.probeHomeOwner(home);
+    return r.held ? r : null;
+  } catch { return null; }
+}
+
 // --- start (FOREGROUND): backward-compatible with the original bare `loom` -------------------------
 async function startForeground({ port, open }) {
   const daemonEntry = resolveDaemonEntry();
+  const agentRefusal = agentSessionOnRealHomeRefusal({ loomHome: loomHome() });
+  if (agentRefusal) { console.error(`loom: refusing to start: ${agentRefusal}`); process.exit(1); }
+  const owner = await homeOwnedByLiveDaemon(daemonEntry);
+  if (owner) {
+    console.error(`loom: another Loom daemon (pid ${owner.pid ?? "unknown"}) already owns ${loomHome()} — not starting a second one.`);
+    process.exit(1); // callers ignore startForeground's return; exit BEFORE the pid record + exit handler exist
+  }
   process.env.LOOM_PORT = String(port);
   const url = urlFor(port);
   console.log(`Starting Loom v${readVersion()} …`);
@@ -507,6 +529,16 @@ async function startDetached({ port, open }) {
     if (await fetchVersion(port)) {
       console.log(`loom: a daemon is already running at ${url}.`);
       return 0;
+    }
+
+    // Different port, same home: the port probe above can't see it, the home claim can. Refuse before the
+    // log dir / pid record below are touched.
+    const agentRefusal = agentSessionOnRealHomeRefusal({ loomHome: loomHome() });
+    if (agentRefusal) { console.error(`loom: refusing to start: ${agentRefusal}`); return 1; }
+    const owner = await homeOwnedByLiveDaemon(daemonEntry);
+    if (owner) {
+      console.error(`loom: another Loom daemon (pid ${owner.pid ?? "unknown"}) already owns ${loomHome()} — not starting a second one.`);
+      return 1;
     }
 
     // Detached child IS the daemon process (node dist/index.js) — its pid is the one we later stop. Its

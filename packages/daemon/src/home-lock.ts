@@ -77,6 +77,17 @@ function probeOwner(endpoint: string, timeoutMs: number): Promise<{ held: boolea
   });
 }
 
+/**
+ * Read-only check for launchers (CLI, supervisor): is a live daemon holding `home`'s claim right now? Connects
+ * to the SAME endpoint acquireHomeLock binds and never binds/holds anything itself (a launcher that held the
+ * claim would starve the daemon child it launches). Advisory only — the daemon's own acquireHomeLock stays the
+ * authority; this exists so a REFUSED second start writes nothing (pid record, crash.log, output log) first.
+ */
+export async function probeHomeOwner(home: string, opts: { probeTimeoutMs?: number } = {}): Promise<{ held: boolean; pid: number | null }> {
+  const endpoint = homeLockEndpoint((await loadCanonicalLoomHome())(home));
+  return probeOwner(endpoint, opts.probeTimeoutMs ?? 2000);
+}
+
 function listenOnce(server: net.Server, endpoint: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const onError = (e: Error) => { server.off("listening", onListening); reject(e); };

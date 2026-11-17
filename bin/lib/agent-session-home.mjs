@@ -1,0 +1,25 @@
+// Shared predicate for the launchers (bin/loom.mjs, scripts/daemon-supervisor.mjs): is this process an
+// AGENT session about to start a daemon on the REAL default home? If so the launcher must refuse BEFORE it
+// writes anything into that home (it would rotate the real crash.log and open the live output mirror before
+// the daemon's own early-boot precheck could refuse). Pure + injectable (`env`, `homeDir`) so a test never
+// touches the real ~/.loom. Same decision as the daemon's early-boot precheck (packages/daemon/src/
+// boot-precheck.ts: AGENT_SESSION_ENV_MARKERS / checkRealHomeInAgentSession) — the marker list is duplicated
+// here only because that file is TS; whichever side lands second reconciles to ONE copy.
+import os from "node:os";
+import path from "node:path";
+import { canonicalLoomHome } from "./canonical-home.mjs";
+
+export const ALLOW_REAL_HOME_IN_SESSION_ENV = "LOOM_ALLOW_REAL_HOME_IN_SESSION";
+export const AGENT_SESSION_ENV_MARKERS = ["LOOM_WORKTREE", "LOOM_SCRATCH_DIR", "LOOM_PROJECT_WORK_DIR"];
+
+/** Returns null (proceed) or a refusal message. Human-only opt-in env bypasses it. */
+export function agentSessionOnRealHomeRefusal({ env = process.env, homeDir = os.homedir(), loomHome } = {}) {
+  if (env[ALLOW_REAL_HOME_IN_SESSION_ENV] === "1") return null;
+  const marker = AGENT_SESSION_ENV_MARKERS.find((k) => (env[k] ?? "") !== "");
+  if (!marker) return null;
+  const home = loomHome ?? env.LOOM_HOME ?? path.join(homeDir, ".loom");
+  if (canonicalLoomHome(home) !== canonicalLoomHome(path.join(homeDir, ".loom"))) return null;
+  return `this process runs inside a Loom agent session (${marker} is set) and LOOM_HOME resolves to the real default home (${home}). ` +
+    `Starting a daemon here would touch the live home's records. Set LOOM_HOME to a throwaway directory (and LOOM_PORT to a free port); ` +
+    `to deliberately run on the real home set ${ALLOW_REAL_HOME_IN_SESSION_ENV}=1 (human-only).`;
+}
