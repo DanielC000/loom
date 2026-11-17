@@ -823,6 +823,39 @@ try {
       (await deriveTasklessSubject(repo, "loom/does-not-exist-at-all")) === undefined);
     check("(q3) the branch-name fallback, once nothing else is available, still coerces to chore: <branch>",
       toConventionalSubject("loom/deadbeef1234") === "chore: loom/deadbeef1234");
+
+    // (q4) card c87c0026 SPECIMEN — a taskless worker on a STALE base: main advances, then main is
+    //      union-merged into the branch (what the merge path does before the gate), so the raw tip is a
+    //      merge commit. The subject (preview BEFORE the union merge, landing AFTER) must be the worker's
+    //      own last non-merge commit in both, never "Merge commit …".
+    const tQ4 = "taskless-stale-base-4444";
+    const { worktreePath: wtQ4, branch: brQ4 } = await createWorktree(repo, "projWT", tQ4);
+    commitInto(wtQ4, "q4.txt", "q4\n", "feat(worktrees): q4 own work");
+    commitInto(repo, "q4-main.txt", "main moved\n", "chore: main advances past q4's base");
+    const previewQ4 = await deriveTasklessSubject(repo, brQ4);
+    git(wtQ4, `merge --no-ff -m "Merge commit 'abc' into ${brQ4}" ${git(repo, "rev-parse --abbrev-ref HEAD")}`);
+    check("(q4) the branch tip IS now a merge commit (specimen precondition)",
+      git(wtQ4, "log -1 --format=%s").startsWith("Merge commit"));
+    check("(q4) preview before the union merge is the worker's own commit", previewQ4 === "feat(worktrees): q4 own work");
+    check("(q4) derivation AFTER the union merge equals the preview",
+      (await deriveTasklessSubject(repo, brQ4)) === previewQ4);
+    const mQ4 = await mergeBranch(repo, brQ4);
+    check("(q4) e2e taskless squash ok", mQ4.ok === true && typeof mQ4.sha === "string");
+    check("(q4) landed subject equals the preview and is not a Merge commit",
+      git(repo, "log -1 --format=%s") === previewQ4);
+    await removeWorktree(repo, wtQ4);
+    await deleteBranch(repo, brQ4);
+
+    // (q5) a branch whose ONLY commit-on-branch is a merge (all own work already on HEAD): never a
+    //      "Merge commit" subject — derivation yields undefined so the caller falls back to the branch name.
+    const tQ5 = "taskless-only-merge-5555";
+    const { worktreePath: wtQ5, branch: brQ5 } = await createWorktree(repo, "projWT", tQ5);
+    commitInto(repo, "q5-main.txt", "main moved again\n", "chore: main advances past q5's base");
+    git(wtQ5, `merge --no-ff -m "Merge commit 'def' into ${brQ5}" ${git(repo, "rev-parse --abbrev-ref HEAD")}`);
+    check("(q5) only-merges branch derives undefined, never a merge subject",
+      (await deriveTasklessSubject(repo, brQ5)) === undefined);
+    await removeWorktree(repo, wtQ5);
+    await deleteBranch(repo, brQ5);
   }
 
   // (r) card c801d688 — createWorktree's SIX previously-bare `simpleGit(` constructor sites are now all

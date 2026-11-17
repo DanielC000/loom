@@ -9828,7 +9828,12 @@ export function toConventionalSubject(raw: string): string {
 export async function deriveTasklessSubject(repoPath: string, branch: string, deps: BoundedGitDeps = {}): Promise<string | undefined> {
   const { git, timeoutMs } = boundedGit(repoPath, deps);
   try {
-    const raw = await withTimeout(git.raw(["log", "-1", "--format=%s", `refs/heads/${branch}`]), timeoutMs, "git log -1 --format=%s (taskless subject)");
+    // @decision c87c0026 — last NON-merge commit in HEAD..branch, never the raw tip (a union merge of main
+    // makes the tip a "Merge commit …" subject). Preview and landing must agree; none found → undefined.
+    const raw = await withTimeout(
+      git.raw(["log", "-1", "--no-merges", "--format=%s", "--end-of-options", `HEAD..refs/heads/${branch}`]),
+      timeoutMs, "git log -1 --no-merges --format=%s (taskless subject)",
+    );
     const subject = raw.trim().split(/\r?\n/)[0]?.trim();
     return subject ? subject : undefined;
   } catch {
