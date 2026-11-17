@@ -15,6 +15,7 @@ import path from "node:path";
 import http from "node:http";
 import { spawnSync } from "node:child_process";
 import { commandLineOf, matchesRecordedEntry } from "../bin/lib/cmdline-identity.mjs";
+import { agentSessionStopRefusal } from "../bin/lib/agent-session-home.mjs";
 
 const DEFAULT_PORT = 4317;
 const loomHome = process.env.LOOM_HOME || path.join(os.homedir(), ".loom");
@@ -90,6 +91,10 @@ async function waitUntil(pred, timeoutMs, intervalMs = 200) {
 }
 
 async function main() {
+  // FIRST, before reading the pid record or touching the network: an agent session must not stop the live
+  // daemon (it takes every other session down). Same shared predicate as the launchers; human opt-in applies.
+  const agentRefusal = agentSessionStopRefusal({ loomHome });
+  if (agentRefusal) { console.error(`daemon-supervisor: refusing to stop: ${agentRefusal}`); return 1; }
   const rec = readPidRecord();
   if (!rec) {
     console.log(`daemon-supervisor: no PID file at ${pidPath} — nothing to stop (or it wasn't started with --detach).`);

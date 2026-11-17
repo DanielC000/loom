@@ -28,7 +28,7 @@ import { CHANNELS, isValidChannel, installSpecFor, readChannel, writeChannel } f
 import { commandLineOf, matchesRecordedEntry } from "./lib/cmdline-identity.mjs";
 import { acquireStartGuard } from "./lib/start-guard.mjs";
 import { loadDotEnvFile, fillEnvDefaults } from "./lib/env-file.mjs";
-import { agentSessionOnRealHomeRefusal } from "./lib/agent-session-home.mjs";
+import { agentSessionOnRealHomeRefusal, agentSessionStopRefusal } from "./lib/agent-session-home.mjs";
 
 // UV_THREADPOOL_SIZE (task dea6728e, defense-in-depth): the default libuv pool is only 4 threads, so a
 // small handful of wedged fs ops could starve fs/dns/crypto process-wide. `startDetached`/`loom service`
@@ -604,7 +604,18 @@ It may still be starting — check 'loom status'${logPath ? ` or the log at ${lo
 // opened at confirmation time and signalled through it directly; a POSIX pidfd) — neither of which Node
 // exposes cross-platform today. Not reducible with the APIs available to us here, not structurally
 // impossible.
+// An agent session must never stop the live daemon (every other session shares it). Checked FIRST in stop()
+// (so `loom restart` and `loom update`, which route through it, are covered) and at the top of restart/update.
+// Returns true when refused (message already printed). /internal/shutdown itself cannot identify its caller.
+function refuseAgentStop(cmd) {
+  const why = agentSessionStopRefusal({ loomHome: loomHome() });
+  if (!why) return false;
+  console.error(`loom: refusing to ${cmd}: ${why}`);
+  return true;
+}
+
 async function stop() {
+  if (refuseAgentStop("stop")) return 1;
   const rec = readPidFile();
   if (!rec) { console.log("loom: no daemon is running (no PID file)."); return 0; }
   if (!isAlive(rec.pid)) { removePidFile(); console.log(`loom: not running (stale PID ${rec.pid} cleaned).`); return 0; }
@@ -833,6 +844,7 @@ async function update({ channel, port: explicitPort }) {
 
   // (2) stop first (graceful) so files are unlocked for the reinstall.
   if (wasRunning) {
+    if (refuseAgentStop("update")) return 1;
     if (rec && isAlive(rec.pid)) {
       console.log("loom: stopping the running daemon …");
       const rc = await stop();
@@ -888,6 +900,7 @@ async function run(argv = process.argv.slice(2)) {
       process.exit(await serviceCmd({ action: parsed.serviceAction, port }));
     }
     case "restart": {
+      if (refuseAgentStop("restart")) process.exit(1);
       await stop();
       const port = resolvePort(parsed.port);
       if (parsed.detach) process.exit(await startDetached({ port, open: parsed.open }));
