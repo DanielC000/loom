@@ -69,15 +69,14 @@ async function addWorker(ctx, tag) {
   return { taskId, workerId, worktreePath, branch };
 }
 const confirm = async (ctx, w) => ctx.sessions.confirmWorkerMergeTracked(ctx.mgrId, w.workerId);
-// `expectedMainlineBranch` (confirmWorkerMerge's own watermark-branch resolution) is captured ONCE at the
-// START of a confirm call, BEFORE that same call's own advanceMainlineWatermark establishes a watermark
-// on true first sight — so the VERY FIRST landing for any (project, repoKey) never writes a
-// mainline_landed_commits row (recordMainlineLedgerEntryIfRepoUnchanged's own gate requires expectedMainlineBranch
-// truthy). Every scenario below that uses the real confirm flow needs a throwaway warm-up landing first.
+// A throwaway warm-up landing establishes the watermark before the scenario's own landings. Since card
+// 9635c3de that first landing ALSO writes its own ledger row (branch observed at the squash), where it used
+// to write none because `expectedMainlineBranch` is captured before the watermark exists. Scenarios that count
+// or index ledger rows must therefore not assume the warm-up left the table empty.
 async function warmup(ctx, tag) {
   const w = await addWorker(ctx, tag);
   const r = await confirm(ctx, w);
-  check(`(${tag}) warm-up landing establishes the watermark (no ledger row expected from this one)`, r.settled === true && r.ok === true);
+  check(`(${tag}) warm-up landing establishes the watermark`, r.settled === true && r.ok === true);
   return w;
 }
 
@@ -162,11 +161,12 @@ function seedLedgerLanding(ctx, { onto, trailerBranches, refBranch = "main", rep
   return { tips, finalTip: cur };
 }
 
-// Card 6cf10d10 — mirrors the real writer's own FIRST-ever-landing quirk (service.ts's
-// recordMainlineLedgerEntryIfRepoUnchanged gates on `expectedMainlineBranch`, resolved BEFORE that same
-// confirm call's own advanceMainlineWatermark establishes it — see `warmup`'s own comment above): moves
-// `refs/heads/main` forward by ONE ordinary commit, deliberately WITHOUT a ledger row. Used wherever a
-// converted scenario below previously called `warmup()` purely to reproduce this no-row-yet shape.
+// Card 6cf10d10 — moves `refs/heads/main` forward by ONE ordinary commit, deliberately WITHOUT a ledger
+// row. This once mirrored the real writer's FIRST-ever-landing quirk; since card 9635c3de a real first-sight
+// solo landing writes its row, so this now models only the shapes that still leave a landing row-less (a
+// first landing whose observed branch could not be verified, a landing from before the ledger, a skipped
+// write) — it is NOT what the normal writer produces. Used wherever a converted scenario below needs a
+// watermark-shaped tip with no row behind it (card 6cf10d10's equivalence argument leans on that shape).
 function seedWarmupAnalog(repo, onto, refBranch = "main") {
   const tip = git(repo, "commit-tree", git(repo, "rev-parse", `${onto}^{tree}`), "-p", onto, "-m", "chore(x): warmup (no ledger row)");
   git(repo, "update-ref", "-m", "commit: x", `refs/heads/${refBranch}`, tip);
@@ -231,7 +231,7 @@ function rejectedAnyTipAncestorRule(repo, sha, rows) {
   const w0 = await addWorker(ctx, "b");
   const r0 = await confirm(ctx, w0);
   check("(RECORDED) setup: the landing succeeds", r0.settled === true && r0.ok === true);
-  check("(RECORDED) setup: it genuinely established the boundary", ledgerFor(ctx).resolveBoundary() !== null);
+  check("(RECORDED) setup: the scope has a boundary (the warm-up's own first-sight row seeded it; this landing adds a second row)", ledgerFor(ctx).resolveBoundary() !== null);
   const t0 = git(repo, "rev-parse", "HEAD");
   check("(RECORDED) setup: w0's own worker branch is now gone (finalize deleted it)", git(repo, "branch", "--list", w0.branch) === "");
 
@@ -731,6 +731,7 @@ for (const fillerCount of [2001, 6000]) {
 
   const wa = await addWorker(ctx, "mba");
   const wb = await addWorker(ctx, "mbb");
+  const rowsBeforeBatch = ctx.db.db.prepare("SELECT COUNT(*) AS n FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ?").get(ctx.projId, "primary").n;
   const rBatch = await ctx.sessions.mergeBatchTracked(ctx.mgrId, [wa.workerId, wb.workerId]);
   check("(MERGEIN-BATCH) setup: the batch lands both candidates on feat", rBatch.settled === true && rBatch.ok === true && rBatch.value?.landed?.length === 2);
 
@@ -738,7 +739,8 @@ for (const fillerCount of [2001, 6000]) {
   // scenario never covers (it's solo-only) and that seedLedgerLanding's own multi-candidate shape stands
   // in for elsewhere in this file (GENUINE INTERMEDIATE ABOVE CAP, DUPLICATE ROW OVERFLOW).
   const featTipAfterBatch = git(repo, "rev-parse", "refs/heads/feat");
-  const batchRows = ctx.db.db.prepare("SELECT branch, base, tip FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ?").all(ctx.projId, "primary");
+  const allRows = ctx.db.db.prepare("SELECT branch, base, tip FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ? ORDER BY id ASC").all(ctx.projId, "primary");
+  const batchRows = allRows.slice(rowsBeforeBatch); // only the rows the batch itself added (the warm-up's own row, if any, precedes them)
   check("(MERGEIN-BATCH) THE BATCH-SHAPE EQUIVALENCE: the real batch writer wrote exactly ONE new ledger row", batchRows.length === 1);
   check("(MERGEIN-BATCH) THE BATCH-SHAPE EQUIVALENCE: that row's branch is \"feat\"", batchRows[0]?.branch === "feat");
   check("(MERGEIN-BATCH) THE BATCH-SHAPE EQUIVALENCE: that row's base is the main tip before feat", batchRows[0]?.base === mainTipBeforeFeat);

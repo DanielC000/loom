@@ -58,12 +58,13 @@ async function addWorker(tag) {
 }
 const ledger = () => db.getGoneBranchLedgerFacts(projId, "primary");
 
-// Warm-up: the very first landing for a (project, repoKey) never writes a ledger row of its own
-// (expectedMainlineBranch is captured before that same call's own watermark first-sight establishes it
-// — see branch-gone-ledger-cutover-gate.mjs's own comment on this). Establish the watermark first.
+// Warm-up: establish the watermark first. This first-sight solo landing also writes a ledger row of its own
+// (since card 9635c3de; it used to write none), so the scope holds one row BEFORE the batch below.
 const w0 = await addWorker("warmup");
 const r0 = await sessions.confirmWorkerMergeTracked(mgrId, w0.workerId);
 check("warm-up landing establishes the watermark", r0.settled === true && r0.ok === true);
+const rowsAfterWarmup = db.db.prepare("SELECT COUNT(*) AS n FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ?").get(projId, "primary").n;
+check("the warm-up's first-sight landing wrote exactly one ledger row", rowsAfterWarmup === 1, String(rowsAfterWarmup));
 
 // A real, multi-candidate batch: both candidates' own commits land individually (cherry-picked, never
 // squashed — decision 6801c0a1), each carrying its OWN Loom-Worker-Branch trailer. Only the FINAL
@@ -74,7 +75,8 @@ const wb = await addWorker("b");
 const rBatch = await sessions.mergeBatchTracked(mgrId, [wa.workerId, wb.workerId]);
 check("the batch lands both candidates", rBatch.settled === true && rBatch.ok === true && rBatch.value?.landed?.length === 2);
 
-check("exactly one ledger row exists for this (project, repoKey, branch) scope's batch landing", ledger().maxRowId() !== null);
+const rowsAfterBatch = db.db.prepare("SELECT COUNT(*) AS n FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ?").get(projId, "primary").n;
+check("the batch landing added exactly one ledger row to this (project, repoKey) scope", rowsAfterBatch === rowsAfterWarmup + 1, `${rowsAfterWarmup} -> ${rowsAfterBatch}`);
 check("wa's own worker branch is now gone", git(repo, "branch", "--list", wa.branch) === "");
 check("wb's own worker branch is now gone", git(repo, "branch", "--list", wb.branch) === "");
 

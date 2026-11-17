@@ -23558,15 +23558,18 @@ export class SessionService {
     // Card 9a5d040c: thread the project's resolved commitTrailers/commitLogBody through the SAME deps
     // object `goneBranchLedger` already rides — `targetRepo` (resolveRepoByKey) already carries both.
     merge = await mergeBranch(repoPath, branch, taskTitle, { timeoutMs: this.gitOpMs, gitFactory: this.soloMergeGitFactory, goneBranchLedger, workerTipLedger, commitTrailers: targetRepo.commitTrailers, commitLogBody: targetRepo.commitLogBody }, gateBaseMainHead, gateBaseBranchHead, thisOpId, squashTip, expectedMainlineBranch, expectedMainlineRef, expectAlreadyLanded, worker.cutBaseSha ?? null);
-    // @decision 2a6a292a round 20 (card aa7677fa) — record the ledger entry UNCONDITIONALLY (independent
-    // of mainlineCheckedTip): a landing whose own tripwire check fail-opened still needs a walkable row.
+    // @decision 2a6a292a round 20 (card aa7677fa) — record the ledger entry independent of mainlineCheckedTip:
+    // a landing whose own tripwire check fail-opened still needs a walkable row.
+    // @decision 9635c3de — at first sight (no watermark) the row's branch is the one mergeBranch observed HEAD on; none observed ⇒ no row.
     // @decision 2a6a292a round 21 (card aa7677fa round 3) — gated on `merge.landedBase` too: an unverified
     // `merge.sha` (mergeBranch's own parent+tree check failed, see that function) never gets a ledger row.
     // @decision 5958c149 — never stamp this from anything but `verifyLandedAsOwnCommit`'s synchronous,
     // in-process result: STRICTER than the row-write gate above ("ok"/"displaced" only, never
     // "unreadable" — that still gets an ordinary row, just with this column NULL).
     const verifiedLandedTip = merge.landedTip !== undefined && merge.landedBase !== undefined && (merge.trailerAdvisory === undefined || merge.trailerAdvisory === "displaced") ? merge.landedTip : undefined;
-    if (merge.ok && !merge.noop && merge.sha && merge.landedBase && expectedMainlineBranch) this.recordMainlineLedgerEntryIfRepoUnchanged(project.id, worker.repoKey ?? "primary", repoPath, expectedMainlineBranch, merge.sha, merge.landedBase, verifiedLandedTip, branch);
+    const ledgerBranch = expectedMainlineBranch ?? merge.landedBranch;
+    if (merge.ok && !merge.noop && merge.sha && merge.landedBase && ledgerBranch) this.recordMainlineLedgerEntryIfRepoUnchanged(project.id, worker.repoKey ?? "primary", repoPath, ledgerBranch, merge.sha, merge.landedBase, verifiedLandedTip, branch);
+    else if (merge.ok && !merge.noop && merge.sha && merge.landedBase) console.warn(`[mainline-watch] ledger record skipped: no mainline watermark and no verified landed branch for ${merge.sha.slice(0, 7)} (card 9635c3de) — a trailers-off blocker landing here will not read as merged`);
     // @decision 2a6a292a round 21 (card aa7677fa round 3) — pass `undefined`, never raw `merge.sha`,
     // whenever `merge.landedBase` is unset: a race INSIDE mergeBranch can leave `merge.sha` ALREADY
     // equal to a forged tip, so a bare `merge.sha` would sail through the `head.tip === mergeSha` check.

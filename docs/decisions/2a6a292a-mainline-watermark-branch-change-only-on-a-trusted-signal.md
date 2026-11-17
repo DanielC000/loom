@@ -2090,8 +2090,8 @@ landing: the landing still succeeds (4fa36502's own Do-not), the forged tip earn
 NEVER stamped to it, and a SECOND ordinary landing on top of it exercises the named residual exactly
 (asserted as what happens, not papered over), followed by a THIRD landing proving the residual doesn't
 compound. (CONTROL) the identical setup with no hook: an ordinary landing's own ledger row and trust stamp
-are unaffected (checked on a SECOND landing, since a project's true first-ever landing never writes a
-ledger row at all regardless of this fix — see the M1 note below). (UNIT) `mergeBranch` called directly
+are unaffected (checked on a SECOND landing, a choice made when a project's first-ever landing wrote no
+ledger row; since card 9635c3de it does, so the first landing would serve too — see the M1 note below). (UNIT) `mergeBranch` called directly
 against a bare repo: `landedBase` is `undefined` for the forged-tree case and equals the real
 `preCommitHead` for a clean case — isolating the claim at the `mergeBranch` layer from the service-layer
 plumbing above it. `mainline-ledger-delete-project.mjs` (new, DB-only, no git): the MAJOR fix —
@@ -2119,7 +2119,9 @@ watermark, at the top of `confirmWorkerMergeTracked` — `undefined` on a projec
 since no watermark exists yet to resolve a branch from). The batch path resolves its own equivalent
 locally and falls back to the LIVE checked-out branch when no watermark exists
 (`sessions/service.ts`'s `expectedBaseBranch = (watermarkRead.state === "ok" ? … : undefined) ??
-baseMainHead?.branch`), so a batch's first-ever landing DOES get a ledger row while a solo's does not.
+baseMainHead?.branch`), so a batch's first-ever landing always got a ledger row while a solo's did not.
+**Since card 9635c3de a first-sight solo landing writes its row too**, from the branch `mergeBranchLocked`
+observed HEAD on at the squash (`landedBranch`); with no verified observed branch it still writes none.
 Costs nothing in practice: a true first landing establishes trust unconditionally regardless of the
 ledger (`trustedBefore === null`), so there is nothing for that landing's own (absent) row to have proven
 anyway — the asymmetry only matters for the FOLLOWING landing's own walk, and by then the solo path's own
@@ -2163,7 +2165,7 @@ Test: `mainline-watch-landing-trust-freeze.mjs`'s new (SOLO-NULL-TRUST-FORGE-RAC
 
 ### Minor 3 — two assertions in `mainline-watch-own-commit-verify.mjs` were VACUOUS; the main protection was untested
 
-(FORGE-RACE)'s own first-landing scenario can never meaningfully test the ledger-row-skip: it IS the project's true first-ever landing, where `expectedMainlineBranch` resolves to `undefined` (the M1 asymmetry — no watermark exists yet to resolve a branch from), so the ledger write is skipped BEFORE it ever reaches `landedBase`'s verified/unverified distinction — pre-round-3 code (where `landedBase` didn't exist on the result type at all) would pass the exact same assertion, for the same reason, proving nothing. Separately, the (UNIT) block's `landedResult.landedBase === undefined` check is ALSO vacuous on pre-round-3 code: reading a genuinely ABSENT property also evaluates to `undefined` in plain JS, so "the field is present and holds `undefined`" (this round's real claim) and "the field was never added" read identically through a bare `=== undefined` check. And the header's own prose claimed a HIGH freeze alert fires in the FIRST scenario — false: trust is null there, so the code path is a plain `console.warn`, never `fileLandingTrustFreezeEvent` (`trustedBefore !== null` is that branch's own gate) — "the main protection" was never exercised by any test in this file before this round.
+(Written when a first-sight solo landing wrote no row; card 9635c3de changed that, so a first landing's row is now written from the observed branch — re-derive before relying on this paragraph.) (FORGE-RACE)'s own first-landing scenario could not meaningfully test the ledger-row-skip: it IS the project's true first-ever landing, where `expectedMainlineBranch` resolved to `undefined` (the M1 asymmetry — no watermark exists yet to resolve a branch from), so the ledger write was skipped BEFORE it ever reaches `landedBase`'s verified/unverified distinction — pre-round-3 code (where `landedBase` didn't exist on the result type at all) would pass the exact same assertion, for the same reason, proving nothing. Separately, the (UNIT) block's `landedResult.landedBase === undefined` check is ALSO vacuous on pre-round-3 code: reading a genuinely ABSENT property also evaluates to `undefined` in plain JS, so "the field is present and holds `undefined`" (this round's real claim) and "the field was never added" read identically through a bare `=== undefined` check. And the header's own prose claimed a HIGH freeze alert fires in the FIRST scenario — false: trust is null there, so the code path is a plain `console.warn`, never `fileLandingTrustFreezeEvent` (`trustedBefore !== null` is that branch's own gate) — "the main protection" was never exercised by any test in this file before this round.
 
 Fixes, all in `mainline-watch-own-commit-verify.mjs`: (1) the vacuous ledger-row check in (FORGE-RACE) is replaced with an inline note explaining why it can't be meaningful there, pointing at (FORGE-RACE-2); (2) a NEW (FORGE-RACE-2) scenario reuses the IDENTICAL forging hook, but raced AFTER two ordinary clean landings have warmed up both trust and the ledger — here the ledger write genuinely IS attempted (and still correctly skipped for the forged tip), and `fileLandingTrustFreezeEvent`'s `trustedBefore !== null` branch fires exactly once, deduped on a fourth, entirely ordinary landing; (3) the (UNIT) block gains an `Object.hasOwn(forgedResult, "landedBase")` assertion ahead of the `=== undefined` one, distinguishing "key present, value undefined" from "key absent entirely"; (4) the file header is corrected to state plainly which scenario tests what, and that (FORGE-RACE)'s own first landing produces no freeze alert at all (it is a `console.warn`, consistent with Minor 2's own null-trust distinction above).
 

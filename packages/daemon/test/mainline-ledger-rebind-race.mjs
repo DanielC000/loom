@@ -220,20 +220,19 @@ try {
         return { taskId, workerId, worktreePath, branch };
       };
 
-      // WARM-UP: a (project, repoKey)'s genuine FIRST-EVER landing writes NO ledger row at all — only
-      // the second and later landings do (decision c13666c6's own "named quirk": `expectedMainlineBranch`
-      // is resolved before THIS SAME confirm's own watermark gets established on first sight). So the
-      // boundary-seeding assertion below needs a throwaway warm-up landing ahead of it, same as every
-      // round-2 test of c13666c6 itself does.
+      // WARM-UP: a throwaway first-sight landing establishes the watermark ahead of the raced landing. Since
+      // card 9635c3de it ALSO writes the scope's first ledger row (from the branch observed at the squash) and
+      // so seeds the boundary; before that card a first-ever landing wrote no row (decision c13666c6's old
+      // "named quirk": `expectedMainlineBranch` is resolved before the confirm's own first-sight watermark).
       const warm = await addWorker("warm");
       await sessions.confirmWorkerMerge(mgrId, warm.workerId);
 
-      // ORDINARY landing (no race) — this is the scope's genuine FIRST ledger row, seeding the boundary.
+      // ORDINARY landing (no race) — the scope's second ledger row; the boundary was already seeded above.
       const w1 = await addWorker("w1");
       const confirm1 = await sessions.confirmWorkerMerge(mgrId, w1.workerId);
       check("(b-solo setup) the first (unraced) landing succeeded", confirm1.merged === true);
       const boundaryAfter1 = db.resolveGoneBranchLedgerBoundary(pSolo, "primary");
-      check("(b-solo setup) it seeded a genuine boundary", typeof boundaryAfter1 === "string" && boundaryAfter1.length > 0);
+      check("(b-solo setup) the scope has a genuine boundary", typeof boundaryAfter1 === "string" && boundaryAfter1.length > 0);
 
       // THE RACE: a SECOND landing captures repoPath=repoA at confirm-start; a rebind to repoB lands
       // mid-flight (injected deterministically at mergeBranchLocked's own squash-target resolve — the
@@ -310,16 +309,16 @@ try {
         return { taskId, workerId };
       };
 
-      // WARM-UP (same c13666c6 quirk as the solo case above): the scope's genuine first-ever landing
-      // writes no ledger row at all — the second one does.
+      // WARM-UP (same as the solo case above): the first-sight landing establishes the watermark and, since
+      // card 9635c3de, writes the scope's first ledger row too.
       const warm = await addWorker("warm");
       await awaitTrackedSettle(() => sessions.confirmWorkerMergeTracked(mgrId, warm.workerId), { label: "confirmWorkerMergeTracked (warm-up)", timeoutMs: 120_000, pendingOps: sessions.pendingOps });
 
-      // ORDINARY solo landing (no race) — this IS the scope's genuine first ledger row, seeding the boundary.
+      // ORDINARY solo landing (no race) — the scope's second ledger row; the boundary is already seeded.
       const seed = await addWorker("seed");
       const seedConfirm = await awaitTrackedSettle(() => sessions.confirmWorkerMergeTracked(mgrId, seed.workerId), { label: "confirmWorkerMergeTracked", timeoutMs: 120_000, pendingOps: sessions.pendingOps });
       check("(b-batch setup) the seed landing settled", seedConfirm.settled === true && seedConfirm.ok === true);
-      check("(b-batch setup) it seeded a genuine boundary", typeof db.resolveGoneBranchLedgerBoundary(pBatch, "primary") === "string");
+      check("(b-batch setup) the scope has a genuine boundary", typeof db.resolveGoneBranchLedgerBoundary(pBatch, "primary") === "string");
 
       // THE RACE: a batch of two candidates captures finalRepoPath=repoA at mint; a rebind to repoB lands
       // mid-flight — injected deterministically on the FIRST real git call made through the batch's own

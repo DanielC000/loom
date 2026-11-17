@@ -45,9 +45,10 @@ CORRECT and the wiring is COMPLETE, but found the WINDOW itself defective:
   lookup to the DESTINATION PROJECT's primary repo, ignoring the destination TASK's own `repoKey`.
 
 Round 1's decision record also never actually stated two things its own code and tests already knew: the
-ledger-absence BOOTSTRAP residual (see round 2, below) and the fact that a (project, repoKey) scope's
-FIRST-EVER landing never writes a row at all (see round 2, below too) — a worker-report-only disclosure is
-not a disclosure the next reader of this file can see. Restated here, in the record itself, this time.
+ledger-absence BOOTSTRAP residual (see round 2, below) and the first-sight ledger-row timing gap (see round
+2, below too; since card 9635c3de a scope's first-ever solo landing DOES write its row, so that gap is closed)
+— a worker-report-only disclosure is not a disclosure the next reader of this file can see. Restated here, in
+the record itself, this time.
 
 ## Round 2 — the actual fix
 
@@ -79,10 +80,11 @@ occur at all, since the boundary is seeded at the scope's genuine first-ever row
 **Named quirk, also stated honestly (this is what round 1's test comments referenced without the record
 itself ever saying it):** `expectedMainlineBranch` (service.ts's `confirmWorkerMerge`) is resolved ONCE at
 confirm-start, BEFORE that same call's own `advanceMainlineWatermark` can establish a watermark on true
-first sight. `recordMainlineLedgerEntry`'s own gate requires `expectedMainlineBranch` truthy, so the VERY
-FIRST landing ever confirmed for a (project, repoKey) writes NO ledger row at all — only the second and
-later landings do. This is pre-existing behavior, untouched by this card; every round-2 test seeds a
-throwaway warm-up landing before the landing it actually asserts against, for exactly this reason.
+first sight. `recordMainlineLedgerEntry`'s own gate required `expectedMainlineBranch` truthy, so the VERY
+FIRST landing ever confirmed for a (project, repoKey) used to write NO ledger row at all — only the second
+and later landings did. **Closed by card 9635c3de:** a first-sight solo landing now writes its row from the
+branch observed at the squash (a landing with no verified observed branch still writes none). Round-2 tests
+still seed a throwaway warm-up landing, now only to establish the watermark; it writes a row too.
 
 **Separate, narrower bootstrap residual (inherent to ANY "grandfather by a fixed boundary" design, not
 just this one):** if a forged commit `F` becomes the literal `base` of a scope's genuine first-ever row
@@ -391,11 +393,13 @@ above) forever, never a clean refusal or acceptance, until a human intervenes. N
 
 Round 2/3 described the ledger-absence bootstrap residual (section (1) way above) as "a one-time window"
 — true only for a scope's genuine first-ever landing. **It is not one-time**: a human-only repoPath rebind
-(section 3 of round 3) clears the boundary back to `null`, and the SAME "first landing establishes W but
-writes no row" quirk (the `expectedMainlineBranch` timing gap, also described above) means the gate is
-effectively OPEN — `resolveBoundary() === null`, a no-op per this card's own "Do not treat a ledger-absent
-scope as a refusal" rule — from the moment of rebind until the SECOND landing after it. Every rebind
-reopens this window; it is not consumed once and then closed forever.
+(section 3 of round 3) clears the boundary back to `null`, so the gate is OPEN — `resolveBoundary() ===
+null`, a no-op per this card's own "Do not treat a ledger-absent scope as a refusal" rule — from the moment
+of rebind until the next landing that writes a row. **Narrowed by card 9635c3de:** the first landing after a
+rebind is first sight (the rebind purges W) and now writes its row, so the window closes at the FIRST landing
+after a rebind, not the second (before that card the first-sight landing wrote no row). A first-sight landing
+that cannot verify an observed branch (detached or moved HEAD) still writes none, so the window then lasts to
+the next row. Every rebind still reopens it; it is not consumed once and then closed forever.
 
 ## Round 5 — the fourth Code Review's perf finding, plus three minor corrections
 
