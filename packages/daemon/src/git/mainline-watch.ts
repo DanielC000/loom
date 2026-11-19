@@ -97,13 +97,15 @@ export const MAINLINE_LOOM_TIP_CAP_REASON = "loom-tip signal skipped (cap)";
 export const MAINLINE_BOOT_ALERT_PREFIX = "mainline-boot-alerted:";
 export const mainlineBootAlertKey = (projectId: string, repoKey: string): string => `${MAINLINE_BOOT_ALERT_PREFIX}${projectId}:${repoKey}`;
 
-/** @decision c013e8a5 — do not delete this key on anything but `checkMainlineMove` observing the
- *  watermark's branch agree with the live checkout again; a durable marker surviving is not a valid gate. */
+/** @decision c013e8a5 — do not delete this key from the move-check path on anything but `checkMainlineMove` observing the
+ *  watermark's branch agree with the live checkout again; a durable marker surviving is not a valid gate.
+ *  It is ALSO purged, unconditionally, by the per-(project, repoKey) purges (repo rebind, watermark reset, project delete); see 2a6a292a round 26. */
 export const MAINLINE_DIVERT_EPISODE_PREFIX = "mainline-divert-episode:";
 export const mainlineDivertEpisodeKey = (projectId: string, repoKey: string): string => `${MAINLINE_DIVERT_EPISODE_PREFIX}${projectId}:${repoKey}`;
 
-/** @decision c013e8a5 — do not reset this counter on anything but a SETTLED resolver read
- *  ("resolved"/"no-default"); a "defer" outcome must leave it incrementing. */
+/** @decision c013e8a5 — do not reset this counter from the first-sight path on anything but a SETTLED resolver read
+ *  ("resolved"/"no-default"); a "defer" outcome must leave it incrementing.
+ *  It is ALSO purged, unconditionally, by the per-(project, repoKey) purges (repo rebind, watermark reset, project delete); see 2a6a292a round 26. */
 export const MAINLINE_DEFER_STREAK_PREFIX = "mainline-defer-streak:";
 export const mainlineDeferStreakKey = (projectId: string, repoKey: string): string => `${MAINLINE_DEFER_STREAK_PREFIX}${projectId}:${repoKey}`;
 /** @decision c013e8a5 — do not raise this past a small fixed N without re-justifying it; each count is a

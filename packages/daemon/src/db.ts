@@ -4672,21 +4672,33 @@ export class Db {
       // marker for the OLD (project, repoKey) too (the new path, if any, starts unmarked), and this marker
       // can exist on its own with neither W nor a boot-alert marker present (e.g. a "read-failed" cause).
       this.clearWatermarkFinalizeSkip(id, repoKey);
+      // @decision 2a6a292a round 26 — the divert-episode/defer-streak keys and every per-BRANCH trust record are
+      // per-(project, repoKey) state about the OLD repo, so they are purged UNCONDITIONALLY here, never gated on W
+      // or the boot-alert marker existing (a no-adopt reset leaves trust with neither).
+      this.deleteMeta(`${MAINLINE_DIVERT_EPISODE_PREFIX}${id}:${repoKey}`);
+      this.deleteMeta(`${MAINLINE_DEFER_STREAK_PREFIX}${id}:${repoKey}`);
+      const trustRows = this.listMetaByPrefix(`${MAINLINE_BRANCH_TRUST_PREFIX}${id}:${repoKey}:`);
+      for (const row of trustRows) this.deleteMeta(row.key);
       const wKey = `mainline-watermark:${id}:${repoKey}`;
       const aKey = `mainline-boot-alerted:${id}:${repoKey}`;
       const rawMarker = this.getMeta(aKey);
-      if (this.getMeta(wKey) === undefined && rawMarker === undefined) continue;
+      if (this.getMeta(wKey) === undefined && rawMarker === undefined) {
+        // Trust-only rebind: nothing else to reset, but wiped trust is an auditable baseline loss and the rebind event
+        // is the episode boundary the refusal dedupes key on. Same source/severity as the full event; no marker, no nudge.
+        if (trustRows.length > 0) {
+          this.appendEvent({ id: randomUUID(), ts: new Date().toISOString(), managerSessionId: "", kind: "mainline_moved_outside_loom", detail: {
+            projectId: id, repoKey, source: "rebind", severity: "low", reset: true, trustOnly: true, fromPath: from, toPath: to ?? null,
+            reason: `${to === undefined ? "repo registry entry removed" : "repo rebound"}: ${trustRows.length} per-branch trust record(s) for the old repo cleared (no watermark or alert marker was present)`,
+          } });
+        }
+        continue;
+      }
       // An UNDELIVERED boot alert (nudgedAt unset) is an alert nobody has read: the rebind must not erase it silently, so the event carries it at HIGH severity.
       let unread: Record<string, unknown> | null = null;
       try { const m = rawMarker ? JSON.parse(rawMarker) as Record<string, unknown> : null; if (m && typeof m.nudgedAt !== "string") unread = m; } catch { /* unparseable marker: nothing to carry */ }
       this.deleteMeta(wKey);
       this.deleteMeta(aKey);
-      // @decision c013e8a5 — the divert-episode/defer-streak keys ride along with W+marker on every exit, never left as orphans.
-      this.deleteMeta(`${MAINLINE_DIVERT_EPISODE_PREFIX}${id}:${repoKey}`);
-      this.deleteMeta(`${MAINLINE_DEFER_STREAK_PREFIX}${id}:${repoKey}`);
-      // @decision 2a6a292a round 6 — every per-BRANCH trust record for this (project, repoKey) is wiped
-      // too: a rebind means the old repoPath's branches no longer apply, same "clears it like W" posture.
-      for (const row of this.listMetaByPrefix(`${MAINLINE_BRANCH_TRUST_PREFIX}${id}:${repoKey}:`)) this.deleteMeta(row.key);
+      // (divert-episode, defer-streak and per-branch trust are already purged above, before the W/marker early-continue.)
       const what = to === undefined ? "repo registry entry removed: mainline baseline reset" : "repo rebound: mainline baseline reset";
       this.appendEvent({ id: randomUUID(), ts: new Date().toISOString(), managerSessionId: "", kind: "mainline_moved_outside_loom", detail: {
         projectId: id, repoKey, source: "rebind", severity: unread ? "high" : "low", reset: true, fromPath: from, toPath: to ?? null,

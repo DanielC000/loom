@@ -2285,13 +2285,36 @@ Round 8 scoped the m4 dedupe to `sinceTs = lastHumanResetTs`, so a human reset s
 
 ### Unchanged on purpose
 
-- A rebind that resets nothing (no W, no marker) files no event and so is not a boundary; there was no W or marker to wipe. Caveat: per-branch TRUST records can survive `resetMainlineBaselinesForRepoChange`'s early `continue` for such a rebind (that wipe sits after it), so trust can outlive a rebind there; not changed here, tracked as a follow-up card.
+- A rebind that resets nothing (no W, no marker, no trust) files no event and so is not a boundary. **Round 26 correction:** this bullet used to add that per-branch TRUST records survived such a rebind (the wipe sat after the early `continue`) and were "tracked as a follow-up"; round 26 fixes that, and a rebind that wipes trust now files a low `trustOnly` rebind event, so it IS a boundary.
 - `hasMainlineDivertEvent` keeps its own live-episode scoping (item 5 of `c013e8a5`), not this boundary.
 - The tip-mismatch refusal after a rebind is normally the unlogged "no trusted baseline" branch (trust was wiped); that is intended.
 
 ### Do not (round 25 additions)
 
 - Do not scope a dedupe episode by human-reset alone: anything that wipes W/marker/trust (reset, rebind) must end the episode.
+
+## Round 26 (card `d9af6986`) — a rebind purges per-branch trust, divert-episode and defer-streak even with no W or marker
+
+### The defect (reproduced, `rebind-wipes-trust-without-watermark.mjs`)
+
+`resetMainlineBaselinesForRepoChange` took an early `continue` when neither W nor the boot-alert marker existed, and the per-branch trust wipe (and the divert-episode/defer-streak deletes) sat AFTER it. A no-adopt reset (detached head, round 24 residual) purges W but keeps trust, so a later rebind to another repo kept the OLD repo's trust records keyed by the same (project, repoKey).
+
+### Fix
+
+The three deletes now run BEFORE the early `continue`, beside the other unconditional per-(project, repoKey) deletes (ledger rows, batch tips, gone-branch boundary, finalize-skip). Each is per-(project, repoKey) state about the old repo: the divert-episode key is only read by `checkMainlineMove` against a W that no longer exists, the defer-streak counts first-sight resolver failures against the old `repoPath`, and trust describes the old repo's branches. `deleteProject` already purges all three, so none has a reason to survive a rebind.
+
+### Event decision
+
+When the rebind finds no W and no marker but DID delete at least one trust row, it files the same `mainline_moved_outside_loom` `source:"rebind"` event at `severity:"low"` with `trustOnly:true`. Reasons: wiped trust is an auditable baseline loss, and round 25 keys the refusal/freeze dedupes on the rebind event as the episode boundary, so a silent trust wipe would leave a stale episode. It sets no boot-alert marker and nudges no one. A divert-only or defer-streak-only wipe files no event (no trust was lost), and a rebind that deletes nothing stays silent.
+
+### Do not (round 26 additions)
+
+- Do not gate a per-(project, repoKey) purge on W or the boot-alert marker existing; a no-adopt reset leaves other keys with neither.
+- Do not make the trust-only event set the alert marker or nudge: it records a reset the human's own rebind caused.
+
+### Tests (round 26)
+
+`rebind-wipes-trust-without-watermark.mjs`: CONTROL (W present), BUG (trust-only rebind wipes trust, files the `trustOnly` event, no marker), DIVERT-ONLY, DEFER-ONLY, NOOP. RED proven on the pre-fix tree.
 
 ## Note carried over from CLAUDE.md (docs relocation, card `e0ba98c1`)
 
