@@ -5012,7 +5012,7 @@ export class Db {
    *  genuinely concurrent calls can both observe no alert marker yet and both reach this check, so a
    *  retry on the SAME (branch, from, to) this exact `source` already filed must not re-file/re-nudge.
    *  @decision 2a6a292a round 8 — `sinceTs` scopes the dedupe to events newer than the last human reset
-   *  (see {@link lastHumanResetTs}); see that record's round-8 section for why an unscoped dedupe under-alerts. */
+   *  or rebind (see {@link lastMainlineEpisodeBoundaryTs}); see that record's round-8 section for why an unscoped dedupe under-alerts. */
   hasManagerCheckoutRefusalEvent(projectId: string, repoKey: string, branch: string, from: string, to: string, sinceTs?: string): boolean {
     const row = this.db.prepare(
       `SELECT 1 FROM orchestration_events WHERE kind = 'mainline_moved_outside_loom'
@@ -5038,15 +5038,15 @@ export class Db {
     ).get(projectId, repoKey, branch, from, sinceTs ?? "");
     return !!row;
   }
-  /** @decision 2a6a292a round 8 — the last `source:"human-reset"` event's own `ts` for (projectId,
-   *  repoKey), or `null` if none was ever filed. Feeds {@link hasManagerCheckoutRefusalEvent}'s `sinceTs`
-   *  so the m4 dedupe never matches an episode the owner has already reset away. */
-  lastHumanResetTs(projectId: string, repoKey: string): string | null {
+  /** Start of the CURRENT dedupe episode: latest human-reset OR rebind event `ts`, else `null`.
+   *  @decision 2a6a292a round 25 — a rebind ends an episode like a human reset; never scope a dedupe by
+   *  human-reset alone. */
+  lastMainlineEpisodeBoundaryTs(projectId: string, repoKey: string): string | null {
     const row = this.db.prepare(
       `SELECT ts FROM orchestration_events WHERE kind = 'mainline_moved_outside_loom'
          AND json_extract(detail_json,'$.projectId') = ? AND json_extract(detail_json,'$.repoKey') = ?
-         AND json_extract(detail_json,'$.source') = 'human-reset'
-         ORDER BY seq DESC LIMIT 1`,
+         AND json_extract(detail_json,'$.source') IN ('human-reset','rebind')
+         ORDER BY ts DESC, seq DESC LIMIT 1`,
     ).get(projectId, repoKey) as { ts: string } | undefined;
     return row?.ts ?? null;
   }

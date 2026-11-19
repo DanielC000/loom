@@ -384,7 +384,7 @@ function forgeExplainedMove(repo, parentSha) {
 
   // The human reset: the owner reverts the live branch to C0 themselves and adopts it — trust becomes C0
   // again, the SAME value episode 1 already used as `from`, but via a FRESH, LATER human-authenticated
-  // act (which files its own source:"human-reset" event, moving lastHumanResetTs forward).
+  // act (which files its own source:"human-reset" event, moving the episode boundary, lastMainlineEpisodeBoundaryTs, forward).
   git(repo, "checkout", "-q", "-B", "main", C0);
   const resetResult = ctx.db.resetMainlineWatermark(ctx.projId, "primary", { branch: "main", sha: C0 });
   check("(NEW-EPISODE-AFTER-RESET) setup: the human reset re-adopts C0 — the SAME value episode 1 used as `from`", resetResult.reset === true && ctx.db.getMainlineBranchTrust(ctx.projId, "primary", "main") === C0);

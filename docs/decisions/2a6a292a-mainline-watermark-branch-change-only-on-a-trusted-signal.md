@@ -690,6 +690,12 @@ Dispatched after the fourth Code Review found round 7's own M1 fix insufficient,
   `source:"human-reset"` event — a rebind event is a different kind of reset (it also wipes the watermark
   itself, not just the alert marker) and scoping to it instead would under-cover a tamper that recurs
   between two human resets with a rebind in between.
+  **ROUND 25 CORRECTION — `sinceTs` is now the LATEST of a human-reset OR a rebind event
+  (`Db.lastMainlineEpisodeBoundaryTs`); see round 25 below.** This bullet's concern was a rebind boundary used
+  INSTEAD of the human-reset one; taking the latest of either satisfies both (a human reset is still a
+  boundary). Moving `sinceTs` later can only make the dedupe re-file an event, never silence one, so it cannot
+  under-cover anything this bullet protected. The bullet's real prohibition stands: never drop the human-reset
+  boundary. `Db.lastHumanResetTs` named in m4 above no longer exists.
 
 ### Tests (round 8)
 
@@ -1790,8 +1796,8 @@ doing.
 live tip. It is WRONG for the landing path: every subsequent landing mints its OWN new squash/ff tip as its
 `checkedTip`, so an exact-pair dedupe would treat each one as a brand-new move and re-fire the event + nudge
 on EVERY landing after the first — an alert storm, not a tripwire. `Db.hasLandingTrustFreezeEvent` instead
-keys on `from` (the FROZEN trust sha) alone, scoped by the same `lastHumanResetTs`-derived `sinceTs` the
-sibling check uses: one alert per freeze episode, regardless of how many landings happen while it stands.
+keys on `from` (the FROZEN trust sha) alone, scoped by the same episode-boundary `sinceTs` the
+sibling check uses (originally the last human reset alone; now the latest human reset OR rebind, round 25): one alert per freeze episode, regardless of how many landings happen while it stands.
 
 ### Accepted cost — round 16's "self-heals the moment a real landing lands" claim for TRUST no longer holds
 
@@ -2266,6 +2272,26 @@ The route reads HEAD at click time, and a re-adopt now durably moves W, so a che
 - A detached/unreadable head reset is still a pure purge; the next first sight seeds from the checkout.
 - The MORE likely legacy state: W already mis-seeded onto a side branch by a pre-fix boot or landing. W then agrees with the checkout, so the banner is silent. One human re-adopt on main (checkout main, press "Re-adopt current head" or reset via the route) repairs it; there is no sound automatic recovery without a trusted signal.
 - A DB left W-less by a pre-round-24 reset keeps the banner's no-W fallback until one re-adopt.
+
+## Round 25 (card `811d9928`) — a repo rebind is an episode boundary for the refusal/freeze dedupes
+
+### The bug (reproduced, `project-checkout-branch-rebind-episode.mjs`)
+
+Round 8 scoped the m4 dedupe to `sinceTs = lastHumanResetTs`, so a human reset starts a new episode. A repo REBIND (`repoPath` away and back) wipes the same state a reset does (W, boot-alert marker, per-branch trust, `resetMainlineBaselinesForRepoChange`), but files `source:"rebind"`, never `"human-reset"`, so `sinceTs` did not move. The repeat refusal after the rebind matched the pre-rebind event and was reported "already exists for this episode": no HIGH event, no marker, no nudge. Reproduced for the remote-tracking-shadow refusal (natural: no trust record involved) and, only with trust re-established directly, for the tip-mismatch refusal. A no-rebind control shows the dedupe is what is being measured.
+
+### Fix
+
+`Db.lastMainlineEpisodeBoundaryTs` (latest `human-reset` OR `rebind` event) is the one `sinceTs` source for `fileManagerCheckoutRefusalEvent`. The two landing-path dedupes (`fileLandingTrustFreezeEvent`, `fileNullTrustForgeRaceEvent`) switch too: the forge-race event keys on `(branch, from:"")` with no sha, and a rebind leaves trust null, which is exactly the state that event describes, so a second race after a rebind was silenced (shown red by `REBIND-LANDING-FREEZE` before the switch). `Db.lastHumanResetTs` had no remaining callers after the switch and was deleted.
+
+### Unchanged on purpose
+
+- A rebind that resets nothing (no W, no marker) files no event and so is not a boundary; there was no W or marker to wipe. Caveat: per-branch TRUST records can survive `resetMainlineBaselinesForRepoChange`'s early `continue` for such a rebind (that wipe sits after it), so trust can outlive a rebind there; not changed here, tracked as a follow-up card.
+- `hasMainlineDivertEvent` keeps its own live-episode scoping (item 5 of `c013e8a5`), not this boundary.
+- The tip-mismatch refusal after a rebind is normally the unlogged "no trusted baseline" branch (trust was wiped); that is intended.
+
+### Do not (round 25 additions)
+
+- Do not scope a dedupe episode by human-reset alone: anything that wipes W/marker/trust (reset, rebind) must end the episode.
 
 ## Note carried over from CLAUDE.md (docs relocation, card `e0ba98c1`)
 

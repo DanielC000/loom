@@ -7693,7 +7693,8 @@ export class SessionService {
    *  both. Returns whether the event was already on file (so the caller's own error text can say so).
    *  @decision 2a6a292a round 10 — factored out so the shadow case doesn't duplicate the m4 dedupe logic. */
   private fileManagerCheckoutRefusalEvent(a: { projectId: string; repoKey: string; branch: string; managerSessionId: string; taskId: string | null }, from: string, to: string, evidence: MainlineEvidence[], suspectShas: string[]): boolean {
-    const sinceTs = this.db.lastHumanResetTs(a.projectId, a.repoKey) ?? undefined;
+    // @decision 2a6a292a round 25 — a repo rebind is an episode boundary too, never scope by human-reset alone.
+    const sinceTs = this.db.lastMainlineEpisodeBoundaryTs(a.projectId, a.repoKey) ?? undefined;
     const alreadyFiled = this.db.hasManagerCheckoutRefusalEvent(a.projectId, a.repoKey, a.branch, from, to, sinceTs);
     if (!alreadyFiled) {
       this.db.appendEvent({
@@ -26691,7 +26692,7 @@ export class SessionService {
    *  deliberately writes NO marker (unlike that method) — only `project_checkout_branch`'s own precondition
    *  does, the first time a manager actually touches the now-frozen branch. Never refuses the landing itself. */
   private fileLandingTrustFreezeEvent(a: { projectId: string; repoKey: string; branch: string; managerSessionId: string | null; taskId: string | null }, from: string, to: string): void {
-    const sinceTs = this.db.lastHumanResetTs(a.projectId, a.repoKey) ?? undefined;
+    const sinceTs = this.db.lastMainlineEpisodeBoundaryTs(a.projectId, a.repoKey) ?? undefined;
     if (this.db.hasLandingTrustFreezeEvent(a.projectId, a.repoKey, a.branch, from, sinceTs)) return;
     const evidence: MainlineEvidence[] = ["untrusted-tip-mismatch"];
     this.db.appendEvent({
@@ -26712,7 +26713,7 @@ export class SessionService {
    *  establishment used to be fully silent; fires the same HIGH event as {@link fileLandingTrustFreezeEvent}
    *  (deduped via `from:""`), for the caller's own `effectiveMergeVerify !== "uncaptured"` gate. */
   private fileNullTrustForgeRaceEvent(a: { projectId: string; repoKey: string; branch: string; managerSessionId: string | null; taskId: string | null }, to: string): void {
-    const sinceTs = this.db.lastHumanResetTs(a.projectId, a.repoKey) ?? undefined;
+    const sinceTs = this.db.lastMainlineEpisodeBoundaryTs(a.projectId, a.repoKey) ?? undefined;
     if (this.db.hasLandingTrustFreezeEvent(a.projectId, a.repoKey, a.branch, "", sinceTs)) return;
     const evidence: MainlineEvidence[] = ["first-establishment-forge-race"];
     this.db.appendEvent({
