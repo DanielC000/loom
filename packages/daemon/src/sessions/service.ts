@@ -17156,6 +17156,10 @@ export class SessionService {
       // turn-start on a session that was never exhausted never touches lastError.
       if (busy) this.db.clearContextExhaustedOnResume(sessionId);
     } catch (err) {
+      // @decision 9249904c — swallowing alone left PtyHost blind to the failure (its dirty flag is only
+      // set by a throw out of onBusy), so reconcile() never healed. Tell it explicitly; the notify/purge
+      // below still runs. markBusyPersistDirty is a pure flag write and a no-op for a non-live session.
+      try { this.pty.markBusyPersistDirty(sessionId); } catch { /* never let the mark skip the notify */ }
       console.error(`[busy] ${sessionId} db.setBusy(${busy}) failed — the busy DB column may now be stale (PtyHost.reconcile() heals it on its next tick):`, (err as Error)?.message ?? err);
     }
     if (!busy) {
@@ -17165,6 +17169,14 @@ export class SessionService {
       this.workerTurnStartedAtMs.set(sessionId, Date.now());
       this.purgeStaleIdleNudgeForReengagedWorker(sessionId);
     }
+  }
+
+  /** @decision 9249904c — write-only heal for `PtyHost.reconcile()`: re-assert the busy column and, for a
+   *  CURRENT busy=true, the guarded idempotent exhaustion clear a failed rising-edge write skipped. No notify,
+   *  purge, nudge timer or turn-start stamp. THROWS on failure so the host keeps its mark. */
+  repersistBusyColumn(sessionId: string, busy: boolean): void {
+    this.db.setBusy(sessionId, busy);
+    if (busy) this.db.clearContextExhaustedOnResume(sessionId);
   }
 
   /**

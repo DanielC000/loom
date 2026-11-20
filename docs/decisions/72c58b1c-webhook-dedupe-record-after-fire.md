@@ -96,6 +96,10 @@ effect, and `setBusy` has two callers that run it after a real side effect:
 - `submit()`'s own trailing set (see above) — a throw here undoes the dedupe row after a wake-mode nudge
   had already gone out.
 
+> Note (card `9249904c`): `persistBusy` now clears `busyPersistDirty` BEFORE the `onBusy` callout (a mark set
+> during the callout survives), and `reconcile()`'s retry no longer goes back through `onBusy` — it uses the
+> write-only `onBusyRepersist`. `persistBusy` stays the ONLY caller of `events.onBusy(`; the swallow below is unchanged.
+
 **The fix:** `PtyHost` gets ONE new private helper, `persistBusy(sessionId, busy)`, that wraps
 `this.events.onBusy(...)` in a try/catch, logs on failure (naming that the busy persistence AND the manager
 idle-notification it also drives may have been skipped — not just "informational" bookkeeping), never

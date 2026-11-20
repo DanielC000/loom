@@ -26,8 +26,12 @@ instead of keeping its own copy.
 
 A DB write left stale by a failed `db.setBusy` here is NOT healed by this method — that's
 `PtyHost.reconcile()`'s job (its own periodic re-persist-on-mismatch, card `f18a2201` item 2, tracked via
-`Live`/`CodexLive`'s `busyPersistDirty` flag). This method's only job is to make sure the manager
-notification is never silently dropped as a side effect of that unrelated DB failure.
+`Live`/`CodexLive`'s `busyPersistDirty` flag). **CORRECTED by card `9249904c`:** as first shipped this was
+FALSE in practice — this method swallows the failure, so `persistBusy` never saw a throw and never set
+`busyPersistDirty`, and reconcile never healed. It now calls `pty.markBusyPersistDirty(sessionId)` from its
+catch, and reconcile heals through the write-only `onBusyRepersist` (`docs/decisions/9249904c-*.md`). So this method's jobs are: keep the manager notification from being
+silently dropped by that unrelated DB failure, and report the failed write to the host (`markBusyPersistDirty`).
+It still never heals the column itself.
 
 ## Do not
 
@@ -38,6 +42,9 @@ notification is never silently dropped as a side effect of that unrelated DB fai
   the DB write's try/catch around ONLY the write — widening the try/catch to also swallow a notify/purge
   failure would hide a different bug.
 - Do not treat this method as responsible for healing a stale DB column — that's `PtyHost.reconcile()`'s
-  job; this method only guarantees the notification still fires.
+  job; this method only guarantees the notification still fires. **Amended by `9249904c`:** it is responsible
+  for TELLING the host (`markBusyPersistDirty` in its write catch) — without that mark reconcile never heals.
+  Do not remove that call, and do not make reconcile's heal re-run `onBusy`/this method (it would re-fire the
+  nudge, purge and `workerTurnStartedAtMs` stamp); the heal is the write-only `onBusyRepersist`.
 - Do not revert `test/idle-worker-nudge-race.mjs`'s `events.onBusy` back to its own hand-copied mirror of
   this wiring — call `sessions.handleBusyEdge` so the test exercises the real function.

@@ -3371,10 +3371,11 @@ interface Live {
   // queued message is never drained into this dead turn. Cleared on the next busy(true) rising edge
   // (setBusy below) — see Session.contextExhaustedAt's own doc for the full lifecycle.
   contextExhausted: boolean;
-  // Card f18a2201 (item 2): set true in `persistBusy`'s catch when `events.onBusy` throws, cleared false
-  // on its next successful call (from EITHER a real setBusy/setCodexBusy edge or reconcile()'s own
-  // retry) — PtyHost has no DB read access, so this is the only proxy it has for "the DB busy column may
-  // disagree with live.busy". `reconcile()` re-persists the CURRENT `busy` value while this is true.
+  // Card f18a2201 (item 2) + 9249904c: "the DB busy column may disagree with live.busy" — PtyHost has no DB
+  // read access, so this flag is its only proxy. Set true by `persistBusy`'s catch (onBusy threw) AND by
+  // `markBusyPersistDirty` (the service swallowed a failed write inside onBusy); cleared false BEFORE the
+  // onBusy callout (so a mark set during it survives), and by `repersistBusyColumn` on a successful heal.
+  // `reconcile()` re-asserts the CURRENT `busy` through the write-only `onBusyRepersist` while this is true.
   busyPersistDirty: boolean;
   lastOutputAt: number; // epoch ms of the last pty output — "is the engine actually producing?"
   composerLen: number;  // best-effort length of the human's UNCOMMITTED raw-terminal draft. >0 ("composer-dirty")
@@ -4052,7 +4053,7 @@ export interface CodexLive {
   logStream: fs.WriteStream;
   logBroken: boolean;
   busy: boolean;
-  // Card f18a2201 (item 2): same field + same contract as `Live.busyPersistDirty` — see that field's doc.
+  // Card f18a2201 (item 2) + 9249904c: same field + same contract as `Live.busyPersistDirty` — see that field's doc.
   busyPersistDirty: boolean;
   // Card a1916267: NO `lastOutputAt` field here — deliberately, unlike `Live.lastOutputAt`. Codex's TUI
   // repaints continuously (spinner/cursor chrome) with NO turn running, so a per-chunk "engine produced
@@ -4384,6 +4385,11 @@ export interface PtyHostEvents {
   onReady?(sessionId: string): void;
   /** Persist the turn-in-flight flag (rising on UserPromptSubmit, falling on Stop/StopFailure). */
   onBusy(sessionId: string, busy: boolean): void;
+  /** @decision 9249904c — WRITE-ONLY re-persist of the busy column, used by `reconcile()`'s heal instead of
+   *  re-running `onBusy` (which also re-fires the manager idle nudge / purge / turn-start stamp). MUST throw
+   *  on a failed write so the host keeps the dirty mark. Optional: an implementer without it falls back to
+   *  the old `onBusy` retry. */
+  onBusyRepersist?(sessionId: string, busy: boolean): void;
   /** Persist measured engine-context occupancy, refreshed at each turn boundary (Stop). */
   onContextStats(sessionId: string, stats: ContextStats): void;
   /** @decision 343441bd — onTurnCompleted fires once per turn, excluded from the file's other 5
@@ -13119,7 +13125,7 @@ export class PtyHost {
       // Card f18a2201 (item 2): re-persist on mismatch — a prior persistBusy failure (set this flag true
       // in its catch) may have left the DB busy column stale. Re-asserts the CURRENT live.busy (idempotent,
       // cheap, and never races a concurrent edge — everything here runs synchronously, no await in between).
-      if (live.busyPersistDirty) this.persistBusy(sessionId, live.busy, live);
+      if (live.busyPersistDirty) this.repersistBusyColumn(sessionId, live);
     }
     // Code Review M9 fix: codex sessions used to be excluded from this safety net TWICE over — once by
     // this loop only ever iterating `this.live` (codex lives in the separate `liveCodex` map), and again by
@@ -13138,7 +13144,7 @@ export class PtyHost {
       // RISING-edge persist leaves live.busy=true, and setCodexBusy's own `live.busy === busy` early
       // return (see its doc) means codex can otherwise go a full opposite-edge cycle before ever retrying
       // on its own. Re-asserts the CURRENT live.busy either way, same reasoning as the claude loop above.
-      if (live.busyPersistDirty) this.persistBusy(sessionId, live.busy, live);
+      if (live.busyPersistDirty) this.repersistBusyColumn(sessionId, live);
       if (live.busy) continue;
       this.drainCodexPending(sessionId, live);
     }
@@ -14962,12 +14968,39 @@ export class PtyHost {
   // (which reads busyPersistDirty off the SAME object) has somewhere to record the outcome.
   private persistBusy(sessionId: string, busy: boolean, live?: Live | CodexLive): void {
     try {
-      this.events.onBusy(sessionId, busy);
+      // @decision 9249904c — cleared BEFORE the callout, not after: the service's `handleBusyEdge`
+      // swallows its own failed DB write and marks this session dirty via `markBusyPersistDirty` DURING
+      // the callout, and a post-call clear would erase that mark.
       if (live) live.busyPersistDirty = false;
+      this.events.onBusy(sessionId, busy);
     } catch (e) {
       if (live) live.busyPersistDirty = true;
       // eslint-disable-next-line no-console
       console.error(`[busy] ${sessionId} onBusy callout failed — busy persistence AND the manager idle-notification it also drives (notifyManagerOfIdleWorker/purgeStaleIdleNudgeForReengagedWorker, index.ts) may have been skipped, not fatal (reconcile() will retry if the DB column is now stale):`, (e as Error).message);
+    }
+  }
+
+  /** @decision 9249904c — called by `SessionService.handleBusyEdge` (synchronously, inside the `onBusy`
+   *  callout) when its own `db.setBusy` failed and it swallowed the error, so `reconcile()` heals the
+   *  column. A no-op for a session with no live entry: a stale mark must never outlive the session.
+   *  Pure flag write — never enqueues, awaits or touches the finalize window (1cfe617c). */
+  markBusyPersistDirty(sessionId: string): void {
+    const live = this.live.get(sessionId) ?? this.liveCodex.get(sessionId);
+    if (live) live.busyPersistDirty = true;
+  }
+
+  /** @decision 9249904c — `reconcile()`'s heal: re-assert the CURRENT `live.busy` through the write-only
+   *  `onBusyRepersist` (no manager nudge/purge/turn-start re-run). Falls back to `persistBusy` when the
+   *  events implementer has none. */
+  private repersistBusyColumn(sessionId: string, live: Live | CodexLive): void {
+    if (!this.events.onBusyRepersist) { this.persistBusy(sessionId, live.busy, live); return; }
+    try {
+      this.events.onBusyRepersist(sessionId, live.busy);
+      live.busyPersistDirty = false;
+    } catch (e) {
+      live.busyPersistDirty = true;
+      // eslint-disable-next-line no-console
+      console.error(`[busy] ${sessionId} busy column re-persist failed — will retry on the next reconcile() tick:`, (e as Error).message);
     }
   }
 
