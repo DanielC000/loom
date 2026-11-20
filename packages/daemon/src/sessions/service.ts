@@ -52,6 +52,7 @@ import { engineTranscriptExists, readTranscript, snapshotTranscript, deleteArchi
 import { isDurablyResumable, type RecycleSettleEarlyResult } from "./recycle-settle-reconcile.js";
 import type { HaltedRecycleEarlyResult } from "./halted-recycle-reconcile.js";
 import { deleteAgentCore } from "./delete-agent-core.js";
+import { logManagerNudgeFailure } from "./manager-nudge-failure.js";
 import { readRunUsage, readRunUsageFromFile, readContextStats } from "./context.js";
 import { computeRunCostUsd } from "./pricing.js";
 import { createRunSnapshot, removeRunSnapshot, sweepAllRunSnapshots } from "../runs/snapshot.js";
@@ -13610,6 +13611,27 @@ export class SessionService {
    * by name (`handleEngineSessionRotated` through `onPasteTripwireGiveUp`) — change it here and they
    * silently diverge from what they each claim to be reusing.
    */
+  /**
+   * A warning nudge into the session whose own Stop is being finalized RIGHT NOW (the paste-loss handlers
+   * run inside that window): enqueueing into it synchronously would trip PtyHost's per-session M2 guard
+   * and throw out of deliverHook, skipping that session's drain. Defer it one macrotask in that case only.
+   *
+   * @decision 1cfe617c — do not defer unconditionally; every other caller must stay synchronous.
+   */
+  private nudgeRecipientOutsideFinalize(sessionId: string, text: string, taskId: string | null): void {
+    const send = () => { this.enqueueSystemNudge(sessionId, text, { kind: "warning", taskId }); };
+    if (typeof this.pty.isFinalizingTurn === "function" && this.pty.isFinalizingTurn(sessionId)) {
+      setTimeout(() => {
+        try { send(); } catch (e) {
+          // eslint-disable-next-line no-console
+          console.error(`[nudge] deferred recipient nudge into ${sessionId} THREW (${e instanceof Error ? e.name : typeof e}) — it was NOT delivered`);
+        }
+      }, 0);
+    } else {
+      send();
+    }
+  }
+
   handlePasteLengthLoss(sessionId: string, candidate: PasteLengthLossCandidate): void {
     const s = this.db.getSession(sessionId);
     this.db.appendEvent({
@@ -13618,7 +13640,7 @@ export class SessionService {
       kind: "paste_length_loss", detail: { token: candidate.token, statedLines: candidate.statedLines, estimatedBytesLost: candidate.estimatedBytesLost },
     });
     const recipientMsg = `[loom:paste-length-loss] this session's own recorded turn contained an UNEXPLAINED "${candidate.token}" placeholder — the pasted content it names (~${candidate.statedLines} lines, ~${candidate.estimatedBytesLost} bytes estimated) never reached you, and Loom holds no copy of it to resend automatically (see card b68d1f5b). If you were expecting a paste around this point in the conversation, ask whoever sent it to resend it — do not assume it is safe to proceed as if nothing was sent.`;
-    this.enqueueSystemNudge(sessionId, recipientMsg, { kind: "warning", taskId: s?.taskId ?? null });
+    this.nudgeRecipientOutsideFinalize(sessionId, recipientMsg, s?.taskId ?? null);
     if (s?.parentSessionId) {
       const senderMsg = `[loom:paste-length-loss] your session ${sessionId}${s.taskId ? ` (task ${s.taskId})` : ""} recorded an UNEXPLAINED "${candidate.token}" placeholder — an estimated ~${candidate.statedLines} lines (~${candidate.estimatedBytesLost} bytes) of pasted content never reached it, and Loom has no record of writing it, so it cannot be auto-recovered. If you (or the owner, relayed through you) pasted something into that session recently, it did not arrive — please resend it.`;
       this.enqueueSystemNudge(s.parentSessionId, senderMsg, { kind: "warning", taskId: s.taskId ?? null });
@@ -14449,7 +14471,7 @@ export class SessionService {
     });
     const tokenNote = info.token ? ` (placeholder ${info.token})` : "";
     const recipientMsg = `[loom:paste-tripwire-giveup] this session's own bare-pasted-text placeholder tripwire fired TWICE in a row${tokenNote}: the original submission collapsed, Loom's one-shot automatic recovery re-injection ALSO collapsed, and Loom will not retry a third time (see card eef4883c / 0f9268cc). If you were expecting pasted content around this point in the conversation, it likely did not arrive — ask whoever sent it to resend it directly rather than assuming it's safe to proceed.`;
-    this.enqueueSystemNudge(sessionId, recipientMsg, { kind: "warning", taskId: s?.taskId ?? null });
+    this.nudgeRecipientOutsideFinalize(sessionId, recipientMsg, s?.taskId ?? null);
     if (s?.parentSessionId) {
       const senderMsg = `[loom:paste-tripwire-giveup] your session ${sessionId}${s.taskId ? ` (task ${s.taskId})` : ""}'s bare-pasted-text placeholder tripwire fired TWICE in a row${tokenNote}: the original submission collapsed, Loom's own one-shot automatic recovery re-injection ALSO collapsed, and Loom's automatic-recovery budget for this is now exhausted. Please resend the original content to that session directly — Loom will not attempt this again on its own.`;
       this.enqueueSystemNudge(s.parentSessionId, senderMsg, { kind: "warning", taskId: s.taskId ?? null });
@@ -17011,7 +17033,7 @@ export class SessionService {
         // busy(false) edges of its own (each give-up-recovery cycle) — once real elapsed time clears the
         // holdoff, the NEXT such edge fires this correctly; nothing is silently dropped forever.
         if (pastBrokenSpawnHoldoff(this.pty, w)) {
-          try { this.pty.enqueueStdin(w.parentSessionId, buildBrokenSpawnMsg(this.pty, w)); } catch { /* manager not live */ }
+          try { this.pty.enqueueStdin(w.parentSessionId, buildBrokenSpawnMsg(this.pty, w)); } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
           return "broken-spawn";
         }
         return "none";
@@ -17028,7 +17050,7 @@ export class SessionService {
         readTranscript(w.cwd, w.engineSessionId, w.harness).length === 0
       ) {
         if (pastBrokenSpawnHoldoff(this.pty, w)) {
-          try { this.pty.enqueueStdin(w.parentSessionId, buildBrokenSpawnMsg(this.pty, w)); } catch { /* manager not live */ }
+          try { this.pty.enqueueStdin(w.parentSessionId, buildBrokenSpawnMsg(this.pty, w)); } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
           return "broken-spawn";
         }
         return "none";
@@ -17037,12 +17059,12 @@ export class SessionService {
       // @decision 6651bf24 — a started-but-turnSeq-0 taskless worker (neverCompletedTurn) is reworded,
       //  never asserted as a completion — see buildNeverCompletedTurnMsg's own doc for why.
       if ((w.turnSeq ?? 0) === 0) {
-        try { this.pty.enqueueStdin(w.parentSessionId, buildNeverCompletedTurnMsg(w)); } catch { /* manager not live */ }
+        try { this.pty.enqueueStdin(w.parentSessionId, buildNeverCompletedTurnMsg(w)); } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
         return "never-completed";
       }
       // Genuinely completed >=1 turn and never reported — the ORIGINAL silent-finish signal, unchanged.
       const silentFinishMsg = `[loom:worker-idle] worker ${workerSessionId} finished a turn and is idle but has never called worker_report (taskless — no board card to check). It may be done-but-unreported or stalled — pull it: worker_transcript ${workerSessionId} to see what it did, then worker_message it or worker_stop it once reviewed.`;
-      try { this.pty.enqueueStdin(w.parentSessionId, silentFinishMsg); } catch { /* manager not live */ }
+      try { this.pty.enqueueStdin(w.parentSessionId, silentFinishMsg); } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
       return "sent-other"; // nothing else to classify without a task
     }
 
@@ -17060,12 +17082,12 @@ export class SessionService {
     // the taskless path's already-honest `buildNeverCompletedTurnMsg` (6651bf24) just above.
     if (cls.kind === "mid-first-turn-stale") {
       const msg = `[loom:worker-idle] worker ${workerSessionId} (task ${w.taskId}) — its current turn's Enter has been unconfirmed by the engine for ~${cls.minutesUnconfirmed}min, while it is producing output Loom cannot attribute to turn progress (a busy desync: no UserPromptSubmit/Stop hook has landed for this generation). Check its transcript for a named artifact before acting: worker_transcript ${workerSessionId}. worker_flush ${workerSessionId} may help disambiguate a stranded composer.`;
-      try { this.pty.enqueueStdin(w.parentSessionId, msg); } catch { /* manager not live */ }
+      try { this.pty.enqueueStdin(w.parentSessionId, msg); } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
       return "sent-other";
     }
 
     if (cls.kind === "broken-spawn") {
-      try { this.pty.enqueueStdin(w.parentSessionId, buildBrokenSpawnMsg(this.pty, w)); } catch { /* manager not live */ }
+      try { this.pty.enqueueStdin(w.parentSessionId, buildBrokenSpawnMsg(this.pty, w)); } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
       return "broken-spawn";
     }
 
@@ -17098,7 +17120,7 @@ export class SessionService {
     try {
       if (isFyi) this.pty.enqueueStdin(w.parentSessionId, msg, "system", undefined, undefined, "warning", `fyi:worker-idle:${workerSessionId}`, undefined, undefined, undefined, { fyi: true });
       else this.pty.enqueueStdin(w.parentSessionId, msg);
-    } catch { /* manager not live */ }
+    } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
     return "sent-other";
   }
 
@@ -17176,7 +17198,7 @@ export class SessionService {
     const msg = eligible
       ? `[loom:worker-exited] worker ${workerSessionId} (task ${w.taskId}) died unexpectedly — its task is still in_progress. Loom's crash-recovery watchdog will attempt to auto-resume it; no action needed yet. If recovery is later abandoned you'll get a follow-up nudge.`
       : `[loom:worker-exited] worker ${workerSessionId} (task ${w.taskId}) EXITED without ever calling worker_report — its task is still in_progress and it will NOT come back on its own. Any work it committed is on branch ${w.branch ?? "(unknown)"}. Pull it: worker_transcript ${workerSessionId} to see what it did, then worker_merge ${workerSessionId} to review the diff before confirming (${zeroCommitMergeHazardNote()}), or re-dispatch the task.`;
-    try { this.pty.enqueueStdin(w.parentSessionId, msg); } catch { /* manager not live — the durable event stands */ }
+    try { this.pty.enqueueStdin(w.parentSessionId, msg); } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); /* the durable event stands */ }
   }
 
   /**

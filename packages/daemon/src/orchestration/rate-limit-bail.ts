@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Db } from "../db.js";
+import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
 
 /** The slice of PtyHost the shared bail helper needs — a best-effort owner nudge only. */
 export interface RateLimitBailPty {
@@ -49,6 +50,6 @@ export function bailRateLimitEpisode(
   if (parentId) {
     try {
       pty.enqueueStdin?.(parentId, `[loom:${tag}] session ${sessionId} hit ${mechanism} — auto-resume has been abandoned; see its lastError.`);
-    } catch { /* best-effort — the durable event above already stands */ }
+    } catch (e) { logManagerNudgeFailure(parentId, e); /* best-effort — the durable event above already stands */ }
   }
 }

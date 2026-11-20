@@ -529,7 +529,7 @@ async function main(): Promise<void> {
     // Card 48e8d289: the zero-reply detector's check, scoped to companion sessions (a no-op for every
     // other session — see checkCompanionReplyHealth's own doc). Runs AFTER incrementTurnSeq so it reads
     // this turn's own bumped turnSeq. `onTurnCompleted` is invoked from inside pty/host.ts's turn-
-    // completion chokepoint inside a `try { ... } finally { this.finalizingTurn = false; }` with NO
+    // completion chokepoint inside a `try { ... } finally { this.finalizingSessions.delete(sessionId); }` with NO
     // `catch` — the `finally` only resets that flag (the session does not wedge), but a throw still
     // propagates PAST the very next line, `drainPending(sessionId)`, skipping that session's queued-
     // message drain (a manager/owner message would never land). `incrementTurnSeq` is a single UPDATE that

@@ -263,6 +263,32 @@ try {
       countOfOn(SEP) === AGENTS_ON.length - 1);
     try { hostOn.stop(SIDON, "hard"); } catch { /* ignore */ }
   }
+
+  // --- M2 tripwire is PER SESSION (card 1cfe617c): an enqueue into the FINALIZING session from inside its
+  // own window still throws; an enqueue into a DIFFERENT idle session from that same window does not. ---
+  {
+    const caught = { self: null, other: null };
+    let busyEdgeFor = null;
+    const hostM2 = new TestPtyHost({
+      ...events,
+      onBusy(id, busy) {
+        if (busy || id !== busyEdgeFor) return;
+        try { hostM2.enqueueStdin(id, "M2_SELF"); } catch (e) { caught.self = e; }
+        try { hostM2.enqueueStdin("sess-m2-other", "M2_OTHER"); } catch (e) { caught.other = e; }
+      },
+    });
+    for (const sid of ["sess-m2-fin", "sess-m2-other"]) {
+      hostM2.spawn({ sessionId: sid, cwd: tmpHome, permission: { mode: "acceptEdits", allow: [], deny: [], startupModeCycles: 0 }, geometry: { cols: 120, rows: 40 }, sessionEnv: {} });
+      hostM2.deliverHook(sid, { hook_event_name: "SessionStart" });
+    }
+    hostM2.enqueueStdin("sess-m2-fin", "M2_WORK"); // busy
+    busyEdgeFor = "sess-m2-fin";
+    hostM2.deliverHook("sess-m2-fin", { hook_event_name: "Stop" });
+    check("M2 per-session: an enqueue into the FINALIZING session still throws the M2 guard", /M2 invariant violated/.test(caught.self?.message ?? ""));
+    check("M2 per-session: an enqueue into a DIFFERENT idle session from inside that window does NOT throw", caught.other === null);
+    check("M2 per-session: the other session's message was submitted as a turn", fakes[fakes.length - 1].writes.join("").includes("M2_OTHER"));
+    for (const sid of ["sess-m2-fin", "sess-m2-other"]) { try { hostM2.stop(sid, "hard"); } catch { /* ignore */ } }
+  }
 } finally {
   try { host.stop(SID, "hard"); } catch { /* ignore */ }
   for (const sid of ["sess-kind-agent-off", "sess-kind-warning-off", "sess-kind-mixed-off"]) {

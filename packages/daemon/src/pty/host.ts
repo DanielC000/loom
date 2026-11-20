@@ -6810,11 +6810,30 @@ export class PtyHost {
    *  repeated-call-tracker.ts's own doc for the mechanism and why the scope is generalized past gate_status. */
   private readonly repeatedCalls = new RepeatedCallTracker();
   /**
-   * M2 tripwire: true ONLY while deliverHook is finalizing a turn (between lowering busy and draining
-   * the FIFO). deliverHook is fully synchronous, so an external `enqueueStdin` can NEVER observe this
-   * as true — unless a future edit introduces an `await` into that window. enqueueStdin asserts on it.
+   * M2 tripwire: the ids of sessions whose deliverHook is finalizing a turn RIGHT NOW (between lowering
+   * busy and draining the FIFO). deliverHook is fully synchronous, so an external `enqueueStdin` into
+   * such a session can NEVER observe its own id here — unless a future edit introduces an `await` into
+   * that window. enqueueStdin asserts on membership of ITS TARGET session only.
+   *
+   * @decision 1cfe617c — never make the M2 guard read a host-global flag again: a cross-session enqueue
+   * from inside another session's window (a worker's busy edge nudging an idle manager) must not throw.
    */
-  private finalizingTurn = false;
+  private readonly finalizingSessions = new Set<string>();
+
+  /** True while `sessionId`'s own deliverHook finalize window is open — see `finalizingSessions`. */
+  isFinalizingTurn(sessionId: string): boolean {
+    return this.finalizingSessions.has(sessionId);
+  }
+
+  /** Run the synchronous finalize window for `sessionId` with its per-session M2 marker armed. */
+  private withFinalizingTurn(sessionId: string, fn: () => void): void {
+    this.finalizingSessions.add(sessionId);
+    try {
+      fn();
+    } finally {
+      this.finalizingSessions.delete(sessionId);
+    }
+  }
   /** Stuck-busy self-heal threshold (ms). Defaults to BUSY_STALE_MS; index.ts overrides with the
    *  resolved `platform.timeouts.busyStaleMs` at boot (BOOT-BOUND). */
   private readonly busyStaleMs: number;
@@ -11037,7 +11056,7 @@ export class PtyHost {
         // │ concurrent enqueueStdin can observe busy=false and submit() its own turn first. If a    │
         // │ future edit `await`s anywhere in this window (e.g. an async context-stats read), an     │
         // │ enqueueStdin scheduled during that yield would slip a second turn in, interleaving two  │
-        // │ turns into one session and breaking FIFO serialization. The `finalizingTurn` tripwire    │
+        // │ turns into one session and breaking FIFO serialization. The `finalizingSessions` tripwire│
         // │ below makes that regression LOUD: enqueueStdin asserts it is never seen true (see there).│
         // └────────────────────────────────────────────────────────────────────────────────────────┘
         // @decision sha:c433346f — a Stop/StopFailure is itself proof the outstanding submit()'s Enter
@@ -11082,7 +11101,7 @@ export class PtyHost {
           // UserPromptSubmit's content-matched release (above) may.
           live.composerOwnerLineage = null;
         }
-        this.finalizingTurn = true;
+        this.finalizingSessions.add(sessionId); // per-session M2 marker — cleared by the `finally` below
         try {
           this.setBusy(sessionId, false, "stop-hook"); // falling edge — exactly one Stop per end-of-turn (no per-tool-use)
           // Companion injection-guard Primitive A: CLEAR the just-ended turn's attested owner text here —
@@ -11191,10 +11210,10 @@ export class PtyHost {
             }
             if (!isRecoveryAttempt) {
               // Defer OUTSIDE the M2 synchronous window (see the box above deliverHook's Stop/StopFailure
-              // case) — enqueueStdin's idle-submit path would trip the finalizingTurn guard if called
+              // case) — enqueueStdin's idle-submit path would trip the per-session M2 guard if called
               // synchronously from here. A bare setTimeout(0) is a macrotask: it cannot fire until this
               // whole deliverHook call (through the `finally` below) has returned control to the event
-              // loop, so `finalizingTurn` is guaranteed false by the time this runs.
+              // loop, so this session's `finalizingSessions` entry is guaranteed cleared by the time this runs.
               const recoveryText = buildPasteRecoveryText(submittedText!);
               // Card 4af5aefa: snapshot the mint generation HERE, synchronously — NOT inside the
               // setTimeout(0) closure below. This Stop-hook's OWN drainPending call (further down,
@@ -11271,7 +11290,7 @@ export class PtyHost {
           // boundary is what keeps a running turn from being corrupted by a mid-turn write.
           this.drainPending(sessionId);
         } finally {
-          this.finalizingTurn = false;
+          this.finalizingSessions.delete(sessionId);
         }
         break;
       }
@@ -11524,7 +11543,7 @@ export class PtyHost {
       // `await` leaked into deliverHook's lower-busy→drain window (see the M2 box there). In correct,
       // synchronous code this is unreachable — enqueueStdin runs as its own event-loop task, never
       // interleaved with deliverHook. Tripping it would mean we're about to race a second turn in.
-      if (this.finalizingTurn) {
+      if (this.finalizingSessions.has(sessionId)) {
         throw new Error("M2 invariant violated: enqueueStdin reached the idle-submit path mid turn-finalize — an `await` leaked between setBusy(false) and drainPending in deliverHook (host.ts).");
       }
       // Card 441499ee: this text was never pushed to `live.pending` (it's going out immediately), so if
@@ -11640,7 +11659,7 @@ export class PtyHost {
     if (idleEligible) {
       // M2 GUARD: same invariant as the immediate branch above — reaching here mid turn-finalize would
       // mean an `await` leaked between setBusy(false) and drainPending in deliverHook.
-      if (this.finalizingTurn) {
+      if (this.finalizingSessions.has(sessionId)) {
         throw new Error("M2 invariant violated: enqueueStdin reached the idle-drain path mid turn-finalize — an `await` leaked between setBusy(false) and drainPending in deliverHook (host.ts).");
       }
       this.drainPending(sessionId);
@@ -14125,7 +14144,7 @@ export class PtyHost {
    * `giveUpConfirmQueue`'s content-blind positional fallback — see that param's own inline doc below.
    *
    * @decision 08ac0e79 (round 5) — a budget-exhausted member's `onGiveUpExhausted` runs OFF-STACK (a
-   * trailing `setTimeout(0)`) ONLY when `this.finalizingTurn` is true; otherwise it runs synchronously,
+   * trailing `setTimeout(0)`) ONLY when `sessionId` itself is mid-finalize (`finalizingSessions`); otherwise it runs synchronously,
    * exactly as before round 4 — see this card's own record (round 5) for why.
    */
   private requeueGiveUpOrigin(sessionId: string, gen: number, wroteNothing = false): void {
@@ -14265,9 +14284,9 @@ export class PtyHost {
         }
       };
       // @decision 08ac0e79 (round 5) — defer OFF-STACK only when THIS call is itself running inside
-      // deliverHook's M2 finalizingTurn window; every other caller (fireEnterAndVerify's GIVE-UP RECOVERY,
+      // deliverHook's M2 finalize window for this session; every other caller (fireEnterAndVerify's GIVE-UP RECOVERY,
       // healIfStuck) invokes synchronously, exactly as before round 4 — see this card's own record.
-      if (this.finalizingTurn) setTimeout(invokeExhausted, 0);
+      if (this.finalizingSessions.has(sessionId)) setTimeout(invokeExhausted, 0);
       else invokeExhausted();
     }
   }
@@ -15963,16 +15982,13 @@ export class PtyHost {
       }
       // No Stop hook fired on the Esc-cancel → clear the stale busy OURSELVES and drain the redirect in the
       // SAME tick (the M2 window: strictly no await between setBusy(false) and drainPending), mirroring the
-      // Stop branch. finalizingTurn arms the same tripwire so a future async leak here is caught loudly.
+      // Stop branch. withFinalizingTurn arms the same tripwire so a future async leak here is caught loudly.
       // eslint-disable-next-line no-console
       console.log(`[pty] ${sessionId} redirect: settled — clearing stale busy and draining the redirect now`);
-      this.finalizingTurn = true;
-      try {
+      this.withFinalizingTurn(sessionId, () => {
         this.setBusy(sessionId, false, "interrupt-for-redirect-settle");
         this.drainPending(sessionId);
-      } finally {
-        this.finalizingTurn = false;
-      }
+      });
     }, REDIRECT_SETTLE_MS);
   }
 

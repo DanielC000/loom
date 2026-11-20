@@ -119,6 +119,10 @@ the alarm, which read/write nothing but `live`/`sessionId` and so can never reac
 dispatch CROSS-session (a sender-facing park notice to a different session entirely) — that is a
 different hazard (the M2 `finalizingTurn` guard, PtyHost-wide, not session-scoped), fixed separately by
 deferring that one callback's invocation off-stack; see Round 4 below.
+**[Corrected by 1cfe617c — the "PtyHost-wide" premise is gone.]** The flag is now the per-session
+`PtyHost.finalizingSessions` set and the M2 guard only throws for an enqueue into the FINALIZING session
+itself, so a cross-session park notice no longer trips it. See the correction notes under Round 4/5 and the
+Do-not below for what that does to the deferral.
 
 ### MINOR-3 — three claims corrected to their true strength
 
@@ -167,6 +171,20 @@ path and trips the M2 invariant guard (host.ts ~10609/~10720) — THROWS. `handl
 `try { enqueueDurableMessage(...) } catch {}` (sessions/service.ts ~10561, pre-this-round) swallowed that
 throw with no logging at all — the sender-facing park notice was silently lost. Reproduced by the Code
 Reviewer (`repro/m2-park-notice.mjs`).
+
+> **[Corrected by 1cfe617c — the mechanism described above no longer holds.]** `finalizingTurn` was replaced
+> by the per-session `PtyHost.finalizingSessions` set (host.ts). An enqueue into a DIFFERENT, idle session from
+> inside this Stop's window no longer reaches the M2 throw, so the cross-session park notice is delivered
+> without any deferral. What remains true: the guard still throws for an enqueue into the finalizing session
+> ITSELF. `handleGiveUpExhausted` never does that today: its re-mint goes into the recipient but with
+> `giveUpHeldUntil` set, which makes `enqueueStdin`'s `idleEligible` false (`stillGiveUpHeld`), so it takes
+> the held branch, not the M2-guarded idle one; its park notice goes to the original sender. The deferral
+> below is therefore VESTIGIAL for the M2 hazard it was introduced for. Measured on 1cfe617c: with the
+> `setTimeout(0)` deferral removed, `pty-giveup-ownership-mismatch-enterconfirmed-bail.mjs`,
+> `pty-giveup-marked-resend-autojoin.mjs`, `message-giveup-remint-no-repaste.mjs`,
+> `kickoff-giveup-exhausted-deferred.mjs` and `give-up-exhausted-durable.mjs` all still pass. It was
+> deliberately LEFT IN PLACE (harmless, bounded to one macrotask, and a sender that equals the recipient
+> would still need it); do not read this note as licence to delete it without re-proving that case.
 
 ### The fix
 
@@ -269,14 +287,26 @@ unrelated rate-limit-park vocabulary; the precise forms above narrowed it to 41)
   `deliverHook`'s M2 `finalizingTurn` window (a Stop draining the mismatch redelivery), and the callback can
   reach `enqueueStdin` for a DIFFERENT, idle session, tripping the M2 invariant guard. Collect `{id, cb}`
   and invoke off-stack via a trailing `setTimeout(0)` in that case — see Round 4/5 above.
+  **[Corrected by 1cfe617c]** read `this.finalizingTurn` here as `this.finalizingSessions.has(sessionId)`
+  (per-session). The "DIFFERENT, idle session tripping M2" justification no longer holds; the deferral is
+  vestigial for it (see the correction note under "The fix"). Do not re-introduce a host-global flag to
+  "restore" that justification.
 - Do not defer EVERY exhausted callback unconditionally (round 4's own shape) — round 5 narrowed this to
   `this.finalizingTurn`-gated, because the unconditional form changed observable timing for every caller,
   not just the one case that needed it, and broke two unrelated tests (see Round 5 above).
+  **[Corrected by 1cfe617c]** `finalizingTurn`-gated now means `finalizingSessions.has(sessionId)`; the
+  "never defer unconditionally" rule itself is unchanged.
 - Do not let the collected exhausted-callback closures capture `live` or `live.giveUpOrigin` — capture only
   `m.id`/`m.onGiveUpExhausted` (plus `sessionId`, a plain string, harmless for logging) — or deferring their
   invocation could reopen Round 3's stale-generation loss.
 
 ## Round 5 (Code Review `a1be67e1`) — narrow the deferral to the one case that needs it
+
+> **[Corrected by 1cfe617c]** Everywhere below, `this.finalizingTurn` is now
+> `this.finalizingSessions.has(sessionId)` — a per-session marker, not a host-wide flag — and the "the one case
+> the M2 throw can actually happen" claim is superseded: after 1cfe617c the throw cannot happen for any
+> in-tree `onGiveUpExhausted` callback, so this round's gated deferral is vestigial for M2 (kept in place; see
+> the correction note under Round 4's "The fix").
 
 CR4 confirmed round 4's fix closes CR3's M2 notice loss, that the per-callback try/catch isolates a throw
 correctly, and that the five tests round 4 fixed are sound — but found a MAJOR regression round 4's own
