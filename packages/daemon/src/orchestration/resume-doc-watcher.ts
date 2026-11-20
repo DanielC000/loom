@@ -1,5 +1,6 @@
 import { resolveConfig } from "@loom/shared";
 import type { Db } from "../db.js";
+import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
 import { resumeDocSizeWarning, resolveResumeDocPath } from "../sessions/resume-doc-notes.js";
 
 /** The slice of PtyHost the watcher needs (injectable so the tick logic unit-tests claude-free). */
@@ -75,7 +76,7 @@ export class ResumeDocWatcher {
         const last = this.lastNudgeAtMs.get(m.id);
         if (last != null && now - last < cooldownMs) continue;
 
-        try { pty.enqueueStdin(m.id, note); } catch { /* manager not live */ }
+        try { pty.enqueueStdin(m.id, note); } catch (e) { logManagerNudgeFailure(m.id, e); }
         this.lastNudgeAtMs.set(m.id, now);
       } catch {
         /* never let one manager's failure abort the sweep */

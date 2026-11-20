@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { resolveConfig, contextWindowForModel } from "@loom/shared";
 import type { OrchestrationConfig, Session } from "@loom/shared";
 import type { Db } from "../db.js";
+import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
 import type { PtyHost } from "../pty/host.js";
 import { contextTelemetryFor } from "../pty/adapter.js";
 import { checkContextExhaustion, checkRecoveryEvidence } from "./context-exhaustion.js";
@@ -907,7 +908,7 @@ export class ContextWatcher {
     const noticeMsg =
       `[loom:worker-context-interrupt] worker ${w.id}${w.taskId ? ` (task ${w.taskId.slice(0, 8)})` : ""} ` +
       `is at ~${pct}% context — Loom told it to commit and report. Recycle it once it reports.`;
-    try { this.deps.pty.enqueueStdin(managerId, noticeMsg); } catch { /* manager not live — the durable event stands */ }
+    try { this.deps.pty.enqueueStdin(managerId, noticeMsg); } catch (e) { logManagerNudgeFailure(managerId, e); /* the durable event stands */ }
   }
 
   /**

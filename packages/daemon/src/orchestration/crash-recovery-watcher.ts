@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { resolveConfig, type SessionRole, type OrchestrationEvent } from "@loom/shared";
 import type { Db } from "../db.js";
+import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
 import type { OrchestrationControl } from "./control.js";
 import { isSupersededByRecycle } from "./crash-orphaned-workers.js";
 import { deriveAwaitingReview } from "./report-resolution.js";
@@ -480,7 +481,7 @@ export class CrashRecoveryWatcher {
                   `died ${attempts}× after auto-resume — Loom STOPPED auto-resuming it (crash-loop safety). It will ` +
                   `NOT come back on its own. Inspect its log, then recycle/re-task it or fix the cause.`,
                 );
-              } catch { /* parent not live/ready — the event + lastError stand */ }
+              } catch (e) { logManagerNudgeFailure(s.parentSessionId, e); /* the event + lastError stand */ }
             }
           }
           // eslint-disable-next-line no-console

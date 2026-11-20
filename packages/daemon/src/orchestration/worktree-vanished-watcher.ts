@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import type { Db } from "../db.js";
+import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
 import type { OrchestrationControl } from "./control.js";
 
 /** The slice of PtyHost the watcher needs (injectable so the tick logic unit-tests claude-free). */
@@ -175,7 +176,7 @@ export class WorktreeVanishedWatcher {
         `at ${w.worktreePath}. It probably cannot commit or merge. Check worker_status, then worker_recycle ` +
         `or re-dispatch the task. (Informational — Loom does not auto-recover.)`;
       try { pty.enqueueStdin(w.id, workerMsg); } catch { /* worker not live */ }
-      try { pty.enqueueStdin(managerId, managerMsg); } catch { /* manager not live */ }
+      try { pty.enqueueStdin(managerId, managerMsg); } catch (e) { logManagerNudgeFailure(managerId, e); }
       // eslint-disable-next-line no-console
       console.log(`[worktree-vanished-watcher] worker ${w.id} worktree ${reason} → notice to worker + manager ${managerId}`);
     }

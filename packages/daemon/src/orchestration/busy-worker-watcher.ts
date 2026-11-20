@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
 import { resolveConfig, contextPercentFor } from "@loom/shared";
 import type { Db } from "../db.js";
 import type { OrchestrationControl } from "./control.js";
@@ -148,7 +149,7 @@ export class BusyWorkerWatcher {
                   `busy has been cleared and any queued direction is HELD (not drained into the dead turn). ` +
                   `worker_recycle it — this keeps its worktree/branch intact for the successor.` +
                   (lastCommit ? ` Its branch's last commit: ${lastCommit}.` : "");
-                try { pty.enqueueStdin(managerId, msg); } catch { /* manager not live — the durable event stands */ }
+                try { pty.enqueueStdin(managerId, msg); } catch (e) { logManagerNudgeFailure(managerId, e); /* the durable event stands */ }
                 // eslint-disable-next-line no-console
                 console.log(`[busy-worker-watcher] worker ${w.id} CONTEXT-EXHAUSTED (${exhaustion.error ?? "unknown error"}) → notice to manager ${managerId}`);
               }).catch(() => { /* tryReadLastCommitSummary's own Promise never rejects — belt and braces */ });
@@ -200,7 +201,7 @@ export class BusyWorkerWatcher {
         `in a single turn ~${n}min (context: ${ctxPct != null ? `~${ctxPct}%` : "unknown"}) — likely a long build/test gate. ` +
         `If that's unexpected, check on it with worker_status; re-nudge (worker_message) or recycle if it's genuinely ` +
         `stuck. (Informational — Loom does not auto-kill the worker.)`;
-      try { pty.enqueueStdin(managerId, msg); } catch { /* manager not live */ }
+      try { pty.enqueueStdin(managerId, msg); } catch (e) { logManagerNudgeFailure(managerId, e); }
       // eslint-disable-next-line no-console
       console.log(`[busy-worker-watcher] worker ${w.id} busy ~${n}m in one turn → advisory to manager ${managerId}`);
     }

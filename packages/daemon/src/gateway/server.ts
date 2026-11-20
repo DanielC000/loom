@@ -25,6 +25,7 @@ import { flushMcpCalls, mcpCallStats } from "../mcp/call-record.js";
 import { readTranscript, readArchivedTranscript, archivedTranscriptExists, archivedSnapshotIds, engineTranscriptExists, deleteProjectArchives, pageTranscript, type TranscriptTurn } from "../sessions/transcript.js";
 import { buildTimeline, diffTimelines } from "../sessions/audit.js";
 import { sweepDeadSessions } from "../sessions/liveness.js";
+import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
 import type { Db, StoredQuestionAttachment } from "../db.js";
 import { inTestMode, PENDING_OWNER_MSG_EXCERPT_MAX_CHARS, CommondirPinConflictError } from "../db.js";
 import type { PtyHost } from "../pty/host.js";
@@ -5848,7 +5849,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       const projectName = (b.name === undefined ? undefined : (b.name as string).trim()) ?? p.name;
       const managerNote = composeRepoRegistryChangeNote(repoRegistryDiff);
       for (const m of deps.db.listLiveManagersInProject(id)) {
-        try { deps.pty.enqueueStdin(m.id, managerNote); } catch { /* manager not live — best-effort */ }
+        try { deps.pty.enqueueStdin(m.id, managerNote); } catch (e) { logManagerNudgeFailure(m.id, e); }
       }
       // Platform (Lead) sessions span every project (card 540a3281 / sibling card a0dff493) and dispatch
       // cards at an explicit `repoKey` via `project_task_create`/`project_task_update` exactly like a
@@ -5857,7 +5858,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       // it's already scoped to exactly one project and its own name would be redundant).
       const leadNote = composeRepoRegistryChangeNote(repoRegistryDiff, { projectName });
       for (const lead of deps.db.listLivePlatformSessions()) {
-        try { deps.pty.enqueueStdin(lead.id, leadNote); } catch { /* Lead not live — best-effort */ }
+        try { deps.pty.enqueueStdin(lead.id, leadNote); } catch (e) { logManagerNudgeFailure(lead.id, e); }
       }
     }
     // staleStartupPrompts is ADDITIVE on this response — always present (possibly []), never a field on

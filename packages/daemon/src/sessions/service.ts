@@ -2028,7 +2028,7 @@ function pastBrokenSpawnHoldoff(pty: PtyHost, w: Pick<Session, "id" | "turnSeq">
  *  send, never on a silent no-op or a differently-worded notice. */
 // @decision 2ff893f3 — `suppressed-mid-first-turn` must stay its OWN distinct value — never collapse
 // it back into "none", or tickIdleWorkers can no longer tell it apart from a pre-existing "none" kind.
-export type IdleWorkerNotifyOutcome = "broken-spawn" | "never-completed" | "sent-other" | "none" | "suppressed-mid-first-turn";
+export type IdleWorkerNotifyOutcome = "broken-spawn" | "never-completed" | "sent-other" | "none" | "suppressed-mid-first-turn" | "enqueue-failed";
 
 /**
  * worker_set_mode's mode ALLOWLIST (card 610abe29) — the security boundary for `setWorkerMode`.
@@ -11633,7 +11633,7 @@ export class SessionService {
             `[loom:spawn-failed] task ${taskRef || "(taskless)"} [op ${opId}]: ${lastError}; re-call worker_spawn` + this.settleNudgeAttribution(target, managerSessionId),
             { sender: "system", taskId: taskRef || null, kind: "warning" },
           );
-        } catch { /* manager not live — best-effort, mirrors every other completion nudge */ }
+        } catch (e) { logManagerNudgeFailure(target, e); /* best-effort, mirrors every other completion nudge */ }
       },
       {
         // Card b1fcb6a7 — see SPAWN_OP_RETAIN_MS's own doc: a re-call landing within this window after
@@ -13331,7 +13331,8 @@ export class SessionService {
         // queued, about to drain) or send a DIFFERENT wording; recording unconditionally here would mark a
         // root "escalated" when nothing was ever sent, permanently disabling a later, genuine escalation.
         let outcome: IdleWorkerNotifyOutcome | undefined;
-        try { outcome = this.notifyManagerOfIdleWorker(sessionId); } catch { /* best-effort */ }
+        try { outcome = this.notifyManagerOfIdleWorker(sessionId); } catch (e) { logManagerNudgeFailure(ww.parentSessionId ?? sessionId, e); }
+        // "enqueue-failed" (like every non-"broken-spawn" outcome) records NOTHING, so a later genuine escalation stays possible.
         if (outcome === "broken-spawn" && ww.parentSessionId) this.recordKickoffConfirmEscalated(sessionId, ww.parentSessionId, ww.taskId ?? null, rootMsgId, "timer");
       });
     } else {
@@ -15190,7 +15191,7 @@ export class SessionService {
           const resolved = this.columnEscalationStatus(home.id, t.columnKey) === "resolved";
           return resolved ? ` · column as of ${asOf}: \`${t.columnKey}\` (terminal)` : ` · column as of ${asOf}: \`${t.columnKey}\``;
         };
-        try { deliveryStatus = this.deliveryStatusFor(this.pty.enqueueStdin(liveLead.id, note, "system", undefined, undefined, "agent", undefined, undefined, undefined, undefined, { resolveTailAtDelivery })); } catch { /* Lead not live/ready — `boarded` stands */ }
+        try { deliveryStatus = this.deliveryStatusFor(this.pty.enqueueStdin(liveLead.id, note, "system", undefined, undefined, "agent", undefined, undefined, undefined, undefined, { resolveTailAtDelivery })); } catch (e) { logManagerNudgeFailure(liveLead.id, e); /* `boarded` stands */ }
       }
     }
     return {
@@ -17033,8 +17034,7 @@ export class SessionService {
         // busy(false) edges of its own (each give-up-recovery cycle) — once real elapsed time clears the
         // holdoff, the NEXT such edge fires this correctly; nothing is silently dropped forever.
         if (pastBrokenSpawnHoldoff(this.pty, w)) {
-          try { this.pty.enqueueStdin(w.parentSessionId, buildBrokenSpawnMsg(this.pty, w)); } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
-          return "broken-spawn";
+          return this.tryEnqueueManagerNudge(w.parentSessionId, () => this.pty.enqueueStdin(w.parentSessionId!, buildBrokenSpawnMsg(this.pty, w))) ? "broken-spawn" : "enqueue-failed";
         }
         return "none";
       }
@@ -17050,8 +17050,7 @@ export class SessionService {
         readTranscript(w.cwd, w.engineSessionId, w.harness).length === 0
       ) {
         if (pastBrokenSpawnHoldoff(this.pty, w)) {
-          try { this.pty.enqueueStdin(w.parentSessionId, buildBrokenSpawnMsg(this.pty, w)); } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
-          return "broken-spawn";
+          return this.tryEnqueueManagerNudge(w.parentSessionId, () => this.pty.enqueueStdin(w.parentSessionId!, buildBrokenSpawnMsg(this.pty, w))) ? "broken-spawn" : "enqueue-failed";
         }
         return "none";
       }
@@ -17059,13 +17058,11 @@ export class SessionService {
       // @decision 6651bf24 — a started-but-turnSeq-0 taskless worker (neverCompletedTurn) is reworded,
       //  never asserted as a completion — see buildNeverCompletedTurnMsg's own doc for why.
       if ((w.turnSeq ?? 0) === 0) {
-        try { this.pty.enqueueStdin(w.parentSessionId, buildNeverCompletedTurnMsg(w)); } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
-        return "never-completed";
+        return this.tryEnqueueManagerNudge(w.parentSessionId, () => this.pty.enqueueStdin(w.parentSessionId!, buildNeverCompletedTurnMsg(w))) ? "never-completed" : "enqueue-failed";
       }
       // Genuinely completed >=1 turn and never reported — the ORIGINAL silent-finish signal, unchanged.
       const silentFinishMsg = `[loom:worker-idle] worker ${workerSessionId} finished a turn and is idle but has never called worker_report (taskless — no board card to check). It may be done-but-unreported or stalled — pull it: worker_transcript ${workerSessionId} to see what it did, then worker_message it or worker_stop it once reviewed.`;
-      try { this.pty.enqueueStdin(w.parentSessionId, silentFinishMsg); } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
-      return "sent-other"; // nothing else to classify without a task
+      return this.tryEnqueueManagerNudge(w.parentSessionId, () => this.pty.enqueueStdin(w.parentSessionId!, silentFinishMsg)) ? "sent-other" : "enqueue-failed"; // nothing else to classify without a task
     }
 
     const cls = this.classifyIdleWorker(workerSessionId);
@@ -17082,13 +17079,11 @@ export class SessionService {
     // the taskless path's already-honest `buildNeverCompletedTurnMsg` (6651bf24) just above.
     if (cls.kind === "mid-first-turn-stale") {
       const msg = `[loom:worker-idle] worker ${workerSessionId} (task ${w.taskId}) — its current turn's Enter has been unconfirmed by the engine for ~${cls.minutesUnconfirmed}min, while it is producing output Loom cannot attribute to turn progress (a busy desync: no UserPromptSubmit/Stop hook has landed for this generation). Check its transcript for a named artifact before acting: worker_transcript ${workerSessionId}. worker_flush ${workerSessionId} may help disambiguate a stranded composer.`;
-      try { this.pty.enqueueStdin(w.parentSessionId, msg); } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
-      return "sent-other";
+      return this.tryEnqueueManagerNudge(w.parentSessionId, () => this.pty.enqueueStdin(w.parentSessionId!, msg)) ? "sent-other" : "enqueue-failed";
     }
 
     if (cls.kind === "broken-spawn") {
-      try { this.pty.enqueueStdin(w.parentSessionId, buildBrokenSpawnMsg(this.pty, w)); } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
-      return "broken-spawn";
+      return this.tryEnqueueManagerNudge(w.parentSessionId, () => this.pty.enqueueStdin(w.parentSessionId!, buildBrokenSpawnMsg(this.pty, w))) ? "broken-spawn" : "enqueue-failed";
     }
 
     // @decision 8f36be30 — the stranded fallthrough reports OBSERVED turnSeq/lastActivity only, never
@@ -17117,11 +17112,18 @@ export class SessionService {
     // @decision b9a7b5eb — the three "no action needed" kinds are FYI: held until the manager's next real
     // turn, never a turn of their own. Tagged per worker so a fresh one supersedes a still-held older copy.
     const isFyi = cls.kind === "parked-wake" || cls.kind === "parked-background" || cls.kind === "parked-merge";
-    try {
-      if (isFyi) this.pty.enqueueStdin(w.parentSessionId, msg, "system", undefined, undefined, "warning", `fyi:worker-idle:${workerSessionId}`, undefined, undefined, undefined, { fyi: true });
-      else this.pty.enqueueStdin(w.parentSessionId, msg);
-    } catch (e) { logManagerNudgeFailure(w.parentSessionId, e); }
-    return "sent-other";
+    const sent = isFyi
+      ? this.tryEnqueueManagerNudge(w.parentSessionId, () => this.pty.enqueueStdin(w.parentSessionId!, msg, "system", undefined, undefined, "warning", `fyi:worker-idle:${workerSessionId}`, undefined, undefined, undefined, { fyi: true }))
+      : this.tryEnqueueManagerNudge(w.parentSessionId, () => this.pty.enqueueStdin(w.parentSessionId!, msg));
+    return sent ? "sent-other" : "enqueue-failed";
+  }
+
+  /** Manager-bound nudge enqueue that reports whether the send actually happened. `enqueueStdin` returns
+   *  `session-dead` (no throw) for a not-live manager, so a THROW here is an unexpected fault: log it loudly
+   *  and tell the caller "not sent" so it never records a failed send as a sent one. */
+  private tryEnqueueManagerNudge(managerSessionId: string, send: () => unknown): boolean {
+    try { send(); return true; }
+    catch (e) { logManagerNudgeFailure(managerSessionId, e); return false; }
   }
 
   /**
@@ -21159,7 +21161,7 @@ export class SessionService {
           // confirmWorkerMergeTracked before attach() ever ran) — NOT a settle-time `peek()`, which raced
           // the registry's retain-then-notify ordering under concurrent test load (op 473b8596).
           if (this.shouldCancelSettleWakeAfter(r)) this.autoCancelSettleWakes(target, opStartedAt, thisOpId);
-        } catch { /* manager not live; wakes deliberately left untouched */ }
+        } catch (e) { logManagerNudgeFailure(target, e); /* wakes deliberately left untouched */ }
       }
       return { suppressed, sha };
     };
@@ -24442,7 +24444,7 @@ export class SessionService {
           // load (op 473b8596) even though both happen in one synchronous callback — closure capture
           // removes that race entirely instead of chasing it.
           if (this.shouldCancelSettleWakeAfter(r)) this.autoCancelSettleWakes(target, args.opStartedAt, args.opId);
-        } catch { /* manager not live; wakes deliberately left untouched */ }
+        } catch (e) { logManagerNudgeFailure(target, e); /* wakes deliberately left untouched */ }
       }
       }
     };
@@ -26055,7 +26057,7 @@ export class SessionService {
           // onSettledAfterPending) — this settle carries no other staleness-derived claim, and it may be
           // read long after the event, possibly across a restart.
           this.enqueueDurableMessage(target, msg + this.settleNudgeAttribution(target, managerSessionId) + stampSuffix, { sender: "system", taskId: null, kind: "warning" });
-        } catch { /* manager not live — best-effort, mirrors every other completion nudge */ } }
+        } catch (e) { logManagerNudgeFailure(target, e); /* best-effort, mirrors every other completion nudge */ } }
       },
       {
         // RECOVERABLE-VERDICT RETENTION (card cf803152 — the finding: this key used to pass NEITHER
@@ -28330,7 +28332,7 @@ export class SessionService {
                 "re-run worker_merge_confirm when ready." + this.settleNudgeAttribution(target, managerSessionId),
               { sender: "system", taskId, kind: "warning" },
             );
-          } catch { /* manager not live — best-effort, mirrors every other completion nudge */ }
+          } catch (e) { logManagerNudgeFailure(target, e); /* best-effort, mirrors every other completion nudge */ }
           return;
         }
         if (outcome.ok && outcome.value.notified) return;
@@ -28446,7 +28448,7 @@ export class SessionService {
           // queued/held — card 646de997, see shouldCancelSettleWakeAfter's own doc); `opStartedAt` is
           // the CLOSED-OVER value captured before `attach()`, never a settle-time `peek()` re-derive.
           if (this.shouldCancelSettleWakeAfter(r)) this.autoCancelSettleWakes(target, opStartedAt, opId);
-        } catch { /* manager not live — best-effort, mirrors every other completion nudge; wakes deliberately left untouched */ } }
+        } catch (e) { logManagerNudgeFailure(target, e); /* best-effort; wakes deliberately left untouched */ } }
       },
       {
         // @decision d1aee5f1 — keeps the settled op briefly `peek()`-able with a distinct terminal outcome

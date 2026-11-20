@@ -1060,6 +1060,9 @@ export class IdleWatcher {
       // a pre-existing "none" kind (not-stranded/parked-gate/…) keeps its old unconditional pacing.
       const outcome = this.deps.notifyIdleWorker(w.id);
       if (outcome === "suppressed-mid-first-turn") { this.logSkipIfChanged(w.id, "worker-notice-suppressed"); continue; }
+      // A THROWN manager enqueue ("enqueue-failed") sent nothing: stamping would pace the next re-nudge a full
+      // idleWorkerMinutes out for a notice the manager never got — leave the stamp so the next tick retries.
+      if (outcome === "enqueue-failed") { this.logSkipIfChanged(w.id, "worker-notice-enqueue-failed"); continue; }
       db.recordIdleNudge(w.id, nowIso); // stamp last_idle_nudge_at (paces the re-nudge; unanswered unused for workers)
       // eslint-disable-next-line no-console
       console.log(`[idle-watcher] re-nudged idle-unreported worker ${w.id} (~${Math.round(idleForMin)}m idle)`);
