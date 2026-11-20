@@ -169,10 +169,25 @@ try {
 
   // spawnWorker REJECTS a platform-profile agent (the seeded Platform Lead) — a manager can't point a
   // worker at a platform rig to smuggle a platform session into being.
-  let rejected = false;
-  try { await svc.spawnWorker("mgr1", { taskId: "tW3", agentId: lead.id, kickoffPrompt: "GO" }); }
-  catch (e) { rejected = /platform/i.test(e.message); }
-  check("(d) spawnWorker REJECTS a platform-profile agent (no self-elevation)", rejected);
+  // The seeded Lead lives in the reserved Platform home, a DIFFERENT project from mgr1's pRepo, so it is
+  // refused earlier, as "does not resolve" (exact agent ids are scoped to the manager's own project).
+  let crossErr = null;
+  try { await svc.spawnWorker("mgr1", { taskId: tW1, agentId: lead.id, kickoffPrompt: "GO" }); }
+  catch (e) { crossErr = e; }
+  check("(d) spawnWorker REFUSES the cross-project Platform Lead id as 'does not resolve'",
+    crossErr != null && /does not resolve to an existing agent/.test(crossErr.message));
+  // The profile-role guard itself: a SAME-project agent bound to a coordination-role profile is still refused
+  // for every role the guard covers (platform included — no self-elevation).
+  let pos = 10;
+  for (const role of ["platform", "manager", "auditor", "run"]) {
+    db3.insertProfile({ id: `prof-${role}`, name: `Rig-${role}`, role, description: `${role} rig`, allowDelta: [], skills: null, model: null, icon: null });
+    db3.insertAgent({ id: `aRole-${role}`, projectId: "pRepo", name: `RoleRig ${role}`, startupPrompt: "R", position: pos++, profileId: `prof-${role}` });
+    let roleErr = null;
+    try { await svc.spawnWorker("mgr1", { taskId: tW1, agentId: `aRole-${role}`, kickoffPrompt: "GO" }); }
+    catch (e) { roleErr = e; }
+    check(`(d) spawnWorker REJECTS a same-project ${role}-role-profile agent via the profile-role guard (no self-elevation)`,
+      roleErr != null && roleErr.message.includes(`a ${role}-role profile`) && !/does not resolve/.test(roleErr.message));
+  }
 
   // The ONLY platform spawn is startPlatformLead — the human REST path — and it DOES produce platform.
   // (Confirms the capability exists for the human, while no agent path above can reach it.)

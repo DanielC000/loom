@@ -2103,17 +2103,22 @@ type WorkerAgentResolution =
  * unambiguous id-PREFIX (the 8-char short id Loom DISPLAYS as the paste-able id — mirrors transcript_read),
  * or a stable agent NAME/SLUG within the manager's project (the project is derived server-side; a client never
  * passes a projectId). Resolution order is deterministic:
- *   1. exact agent id (the historical contract — preserved byte-for-byte, global like db.getAgent);
+ *   1. exact agent id, but ONLY when that agent belongs to `projectId` (a foreign id is no exact hit and falls
+ *      through to steps 2-4, same as a nonexistent id);
  *   2. case-insensitive exact NAME within the project;
  *   3. SLUG (slugifyAgentName) within the project;
  *   4. unambiguous id-PREFIX within the project (resolveIdPrefix; exact id already tried, so only the
  *      >=8-char prefix path can match here) — a prefix matching >1 agent returns `ambiguous`, never a pick.
  * COLLISION RULE (name/slug): a name/slug matching multiple agents resolves to the LOWEST-position agent —
  * `listAgents` is `ORDER BY position`, so the first match is the lowest position. Deterministic.
+ *
+ * @decision e70e08ca — never resolve another project's agent id; a foreign id is `none`, with no hint naming it.
  */
 function resolveWorkerAgentRef(db: Db, projectId: string, ref: string): WorkerAgentResolution {
   const byId = db.getAgent(ref);
-  if (byId) return { kind: "found", agent: byId };
+  if (byId && byId.projectId === projectId) return { kind: "found", agent: byId };
+  // A foreign exact-id hit is treated as no exact hit and falls through to the in-project steps, exactly like the
+  // taskId resolver, so a foreign id and a nonexistent id are indistinguishable by construction.
   const agents = db.listAgents(projectId); // ORDER BY position ⇒ index 0 is the lowest position
   const lower = ref.toLowerCase();
   const byName = agents.find((a) => a.name.toLowerCase() === lower);
