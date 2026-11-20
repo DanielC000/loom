@@ -3108,6 +3108,15 @@ export interface Task {
    */
   mergedVerification?: "content" | "pathset" | "trailer-only" | "ledger" | null;
   /**
+   * Provenance of the ship-state stamp (card 494332aa). `null`/absent = written by a real landing (or a legacy
+   * row whose origin is unknown). `"backfill"` = the WHOLE stamp (sha/date/tier) is a read-time scan result the
+   * drawer's lazy backfill cached — not a record of the landing — so it is re-derived on every
+   * `GET /api/tasks/:id` (a later correction or revocation reaches it) and is never presented as the tier
+   * "at merge". `"backfill-verification"` = the sha came from a real landing but the tier was filled in by a
+   * read-time scan; only the tier is read-time.
+   */
+  mergedStampSource?: "backfill" | "backfill-verification" | null;
+  /**
    * Card 3df86c87 — this card's PARENT (same project only), or `null`/absent for a top-level card. Max 2
    * levels below a top card (epic → task → subtask); no type field ("epic" = "has children"). Validated at
    * write time (daemon `tasks/relations.ts`); deleting the parent makes its children top-level.

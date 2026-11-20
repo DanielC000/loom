@@ -99,13 +99,18 @@ try {
   check("(1) the lazy backfill does NOT bump updatedAt (would reorder the byRecentlyDone done lane)", db.getTask(t1.id)?.updatedAt === t1.updatedAt);
   check("(1) the GET response itself also reflects the UNCHANGED updatedAt", body1a.updatedAt === t1.updatedAt);
 
-  // Second read must be served from the persisted column, not re-derived — proven by moving the repo
-  // out from under the project (a fresh git lookup would now fail/return null) and confirming the
-  // SECOND read still returns the correct sha.
-  fs.renameSync(repo, `${repo}-moved-away`);
+  // Card 494332aa: a stamp this route backfilled is a read-time scan result (mergedStampSource "backfill"),
+  // so it is RE-DERIVED on every read rather than frozen — the second read re-scans and agrees.
+  check("(1) the backfilled stamp is marked as read-time", db.getTask(t1.id)?.mergedStampSource === "backfill");
   const res1b = await app.inject({ method: "GET", url: `/api/tasks/${t1.id}` });
-  check("(1) second GET (repo now gone) still returns 200 (served from the persisted column, no re-scan)", res1b.statusCode === 200);
-  check("(1) second GET still carries the same mergedSha (cache-served, not re-derived)", res1b.json().mergedSha === landedSha1);
+  check("(1) second GET returns 200 with the same mergedSha (re-derived, unchanged)", res1b.statusCode === 200 && res1b.json().mergedSha === landedSha1);
+  check("(1) the re-derivation still does not bump updatedAt", db.getTask(t1.id)?.updatedAt === t1.updatedAt);
+  // A scan that CANNOT SEE the repo (moved away) is not a revocation: the marked row keeps its cached sha
+  // (card 494332aa — only a definitive negative may drop a backfilled stamp).
+  fs.renameSync(repo, `${repo}-moved-away`);
+  const res1c = await app.inject({ method: "GET", url: `/api/tasks/${t1.id}` });
+  check("(1) third GET (repo now gone) still returns 200 and keeps the cached mergedSha", res1c.statusCode === 200 && res1c.json().mergedSha === landedSha1);
+  check("(1) the marked stamp is still persisted after the failed scan", db.getTask(t1.id)?.mergedSha === landedSha1 && db.getTask(t1.id)?.mergedStampSource === "backfill");
   fs.renameSync(`${repo}-moved-away`, repo); // restore for the remaining scenarios
 
   // ===== (2) no landed commit at all: GET returns the row with mergedSha still null, no error =====

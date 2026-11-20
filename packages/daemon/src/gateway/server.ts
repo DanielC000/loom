@@ -5129,31 +5129,51 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     const withRelations = (row: Task) => ({ ...row, ...buildRelationView(deps.db, row) });
     // @decision 1eebc46a — lazy single-task ship-state backfill; use setTaskMergedInfoNoTouch (never
     // updateTask) and stamp resolved.repoKey (never t.repoKey); a failure here must fall through, not 500.
-    // @decision 5933734e — the scan may ONLY fill a null verification for the sha ALREADY recorded, never
-    // write a mergedSha that differs from an existing one; the sha-match guard below (not a `commitTrailers`
-    // check — `resolveMergedInfo` already threads the ledger tier, decision e8d4fdc3) is what makes this safe.
-    if (!t.mergedSha || t.mergedVerification == null) {
+    // @decision 5933734e — on a row whose stamp came from a REAL landing (`mergedStampSource` null) the scan
+    // may ONLY fill a null verification for the sha ALREADY recorded, never write a different mergedSha; the
+    // sha-match guard below (not a `commitTrailers` check — `resolveMergedInfo` already threads the ledger
+    // tier, decision e8d4fdc3) is what makes this safe. Rows this route itself marked are governed by 494332aa.
+    // @decision 494332aa — a stamp this route wrote itself (`mergedStampSource` set) is a read-time scan, not a
+    // record of the landing: it is RE-DERIVED on every read here (a later ledger row, correction or revocation
+    // reaches the drawer) and a real landing's stamp (source null) is NEVER overwritten by it.
+    const backfilled = t.mergedStampSource === "backfill" || t.mergedStampSource === "backfill-verification";
+    if (!t.mergedSha || t.mergedVerification == null || backfilled) {
       try {
         const resolved = await resolveMergedInfo(deps.db, t.projectId, t);
-        if (resolved.merged) {
-          // Re-read immediately before writing: this scan is a separate, later read than the row this
-          // handler started with, so a REAL landing that completed in the meantime must never be
-          // clobbered by this best-effort retroactive scan.
-          const fresh = deps.db.getTask(t.id);
-          if (!fresh?.mergedSha) {
-            deps.db.setTaskMergedInfoNoTouch(t.id, {
-              mergedSha: resolved.merged.sha, mergedRepoKey: resolved.repoKey, mergedDate: resolved.merged.date,
-              mergedVerification: resolved.merged.verification ?? null,
-            });
+        // Re-read immediately before writing: this scan is a separate, later read than the row this
+        // handler started with, so a REAL landing that completed in the meantime must never be
+        // clobbered by this best-effort retroactive scan.
+        const fresh = deps.db.getTask(t.id);
+        if (fresh && resolved.merged) {
+          if (!fresh.mergedSha || fresh.mergedStampSource === "backfill") {
+            if (!fresh.mergedSha || fresh.mergedSha !== resolved.merged.sha || fresh.mergedVerification !== (resolved.merged.verification ?? null) || fresh.mergedDate !== resolved.merged.date || fresh.mergedRepoKey !== resolved.repoKey) {
+              deps.db.setTaskMergedInfoNoTouch(t.id, {
+                mergedSha: resolved.merged.sha, mergedRepoKey: resolved.repoKey, mergedDate: resolved.merged.date,
+                mergedVerification: resolved.merged.verification ?? null, mergedStampSource: "backfill",
+              });
+            }
             return withRelations(deps.db.getTask(t.id) ?? t);
-          } else if (fresh.mergedSha === resolved.merged.sha && fresh.mergedVerification == null && resolved.merged.verification != null) {
+          } else if (fresh.mergedSha === resolved.merged.sha && resolved.merged.verification != null
+            && (fresh.mergedVerification == null || (fresh.mergedStampSource === "backfill-verification" && fresh.mergedVerification !== resolved.merged.verification))) {
             // SAME sha already recorded — safe to backfill the verification tier alone; sha/repoKey/
             // date are already correct and stay untouched. A DIFFERENT resolved sha (any other shape)
             // falls through below writing nothing — never overwrite an existing, different mergedSha.
             deps.db.setTaskMergedInfoNoTouch(t.id, {
               mergedSha: fresh.mergedSha, mergedRepoKey: fresh.mergedRepoKey ?? null, mergedDate: fresh.mergedDate ?? null,
-              mergedVerification: resolved.merged.verification,
+              mergedVerification: resolved.merged.verification, mergedStampSource: "backfill-verification",
             });
+            return withRelations(deps.db.getTask(t.id) ?? t);
+          }
+        } else if (fresh && !resolved.merged && resolved.definitiveNegative && fresh.mergedSha) {
+          // ONLY a DEFINITIVE negative (readable, complete, non-truncated scan; no candidate; no ledger row)
+          // may drop a read-time stamp — "the scan could not see it" (missing repo, git error/timeout, a landing
+          // past the scan window) keeps it unchanged. A "backfill" stamp is dropped whole; a
+          // "backfill-verification" row keeps its REAL sha and only loses its read-time tier.
+          if (fresh.mergedStampSource === "backfill") {
+            deps.db.setTaskMergedInfoNoTouch(t.id, { mergedSha: null, mergedRepoKey: null, mergedDate: null, mergedVerification: null, mergedStampSource: null });
+            return withRelations(deps.db.getTask(t.id) ?? t);
+          } else if (fresh.mergedStampSource === "backfill-verification") {
+            deps.db.setTaskMergedInfoNoTouch(t.id, { mergedSha: fresh.mergedSha, mergedRepoKey: fresh.mergedRepoKey ?? null, mergedDate: fresh.mergedDate ?? null, mergedVerification: null, mergedStampSource: null });
             return withRelations(deps.db.getTask(t.id) ?? t);
           }
         }

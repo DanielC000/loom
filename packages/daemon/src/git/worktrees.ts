@@ -9747,9 +9747,31 @@ async function lookupGoneBranchLedgerSha(
 export async function getTaskMergedInfo(
   repoPath: string, taskId: string, deps: BoundedGitDeps = {},
 ): Promise<MergedCommitInfo | null> {
+  return (await getTaskMergedInfoDetailed(repoPath, taskId, deps)).merged;
+}
+
+/**
+ * {@link getTaskMergedInfo} plus whether a `null` is a DEFINITIVE negative (card 494332aa): `true` ONLY when
+ * the scan completed readable and NON-truncated (not the {@link MERGED_LOOKUP_SCAN_LIMIT} window, not a
+ * git/timeout/missing-repo failure — all of which come back `truncated:true`), the branch has NO trailer
+ * candidate at all, and Loom's own worker-tip ledger holds no row for the branch. Anything less is "the
+ * scan could not see it", which must never be read as "it was revoked". `merged` non-null ⇒ always `false`.
+ */
+export async function getTaskMergedInfoDetailed(
+  repoPath: string, taskId: string, deps: BoundedGitDeps = {},
+): Promise<{ merged: MergedCommitInfo | null; definitiveNegative: boolean }> {
   const branch = `loom/${taskKey(taskId)}`;
-  const { map } = await getMergedCommitMapCached(repoPath, "HEAD", deps);
+  const { map, truncated } = await getMergedCommitMapCached(repoPath, "HEAD", deps);
   const candidates = map.get(branch);
+  const merged = await resolveTaskMergedFromMap(repoPath, branch, candidates, deps);
+  if (merged) return { merged, definitiveNegative: false };
+  const definitiveNegative = !truncated && !(candidates && candidates.length > 0) && !deps.workerTipLedger?.hasAnyForBranch(branch);
+  return { merged: null, definitiveNegative };
+}
+
+async function resolveTaskMergedFromMap(
+  repoPath: string, branch: string, candidates: MergedMapEntry[] | undefined, deps: BoundedGitDeps,
+): Promise<MergedCommitInfo | null> {
   if (candidates && candidates.length > 0) {
     // Verification delegated to {@link resolveMergedCommitMapHitList} (card 6ee48e4d factored the
     // single-candidate verifier out of a hand-inlined copy here so boot-reconcile Pass A's {@link

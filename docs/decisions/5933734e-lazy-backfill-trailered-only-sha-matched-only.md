@@ -57,8 +57,12 @@ true; the sha-match half is unchanged and still what makes a write safe.**
 - Do not go back to skipping the scan on `!t.mergedSha` alone — that regresses the legitimate backfill for
   trailered legacy cards this record's "Round 1" section describes; the discriminator is the repo's
   `commitTrailers` config, not whether a sha happens to be set yet.
-- Do not write a resolved sha that differs from an existing non-null `mergedSha` under ANY condition —
-  only a sha-MATCH may ever update `mergedVerification` alone; a mismatch writes nothing.
+- Do not write a resolved sha that differs from an existing non-null `mergedSha` on a row whose stamp came
+  from a REAL landing (`mergedStampSource` null, incl. legacy rows) — only a sha-MATCH may ever update
+  `mergedVerification` alone there; a mismatch writes nothing. **Update (card `494332aa`):** a row this
+  route ITSELF marked (`mergedStampSource` `"backfill"`/`"backfill-verification"`) is a read-time scan result,
+  not a landing record, and is re-derived under that record's rules instead (a `"backfill"` row's sha may be
+  refreshed or, on a definitive negative, dropped; a `"backfill-verification"` row's sha is never touched).
 - Do not skip the pre-write re-read (`const fresh = deps.db.getTask(t.id)`) as "redundant" given the outer
   guard — the outer guard is checked at request start; the re-read guards the actual write, after an
   `await` where state can change.

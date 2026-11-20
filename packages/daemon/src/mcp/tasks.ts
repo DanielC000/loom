@@ -4,7 +4,7 @@ import { DEFAULT_TASK_PRIORITY, resolveConfig, columnKeyForRole } from "@loom/sh
 import type { Db } from "../db.js";
 import { resolveIdPrefix } from "../id-prefix.js";
 import { taskRequestGetItem } from "./questionTool.js";
-import { getTaskMergedInfo, type MergedCommitInfo } from "../git/worktrees.js";
+import { getTaskMergedInfoDetailed, type MergedCommitInfo } from "../git/worktrees.js";
 import { resolveRepo, UnknownRepoKeyError } from "../projects/resolve-repo.js";
 import { resolveRepoKeyOrError } from "../projects/repos.js";
 import { checkTaskRepoKeyRebind } from "../projects/rebind.js";
@@ -32,7 +32,7 @@ export { checkTitleHtmlEntities, checkTitleConventionalType } from "../tasks/tit
  * here: it's frozen at merge time and can legitimately disagree with the live `merged.verification` below
  * once the branch is later deleted — never read the two as interchangeable.
  */
-export type TaskWithMerged = Omit<Task, "mergedVerification"> & {
+export type TaskWithMerged = Omit<Task, "mergedVerification" | "mergedStampSource"> & {
   merged: MergedCommitInfo | null;
   /**
    * See this type's own doc above — the persisted, at-merge-time-frozen sibling of `merged.verification`.
@@ -53,6 +53,15 @@ export type TaskWithMerged = Omit<Task, "mergedVerification"> & {
    */
   mergedVerificationAtMerge: "content" | "pathset" | "trailer-only" | "ledger" | null;
 };
+
+/**
+ * Card 494332aa — the persisted tier, ONLY when a real landing wrote it. A tier cached by the drawer's lazy
+ * backfill (`mergedStampSource` set) is a read-time scan result, never the landing's own verdict, so it
+ * reads `null` here ("not recorded at merge") and the live `merged.verification` is the only tier shown.
+ */
+function atMergeVerification(v: Task["mergedVerification"], source: Task["mergedStampSource"]): TaskWithMerged["mergedVerificationAtMerge"] {
+  return source ? null : (v ?? null);
+}
 
 /** The lightweight task row tasks_list returns by default — no body (the unbounded field). Carries
  *  `repoKey` (multi-repo epic 49136451) so a manager triaging the board can see which cards target a
@@ -79,6 +88,13 @@ export type TaskSummary = Pick<TaskWithMerged, "id" | "title" | "columnKey" | "p
 export interface ResolvedMergedInfo {
   merged: MergedCommitInfo | null;
   repoKey: string | null;
+  /**
+   * Card 494332aa — `true` ONLY when `merged` is null because a readable, complete (non-truncated) scan found
+   * no landing at all (see `getTaskMergedInfoDetailed`). `false` for every "could not see it" cause: no repoPath,
+   * `includeMerged:false`, a missing/moved repo, a git error/timeout, a landing past the scan window, or any
+   * trailer/ledger candidate that failed verification. A caller dropping a cached stamp MUST require this.
+   */
+  definitiveNegative: boolean;
 }
 
 /**
@@ -96,9 +112,9 @@ export interface ResolvedMergedInfo {
  * `repoKey` reflects that degrade (reads `null`/primary, not the stale key) — see {@link ResolvedMergedInfo}.
  */
 export async function resolveMergedInfo(db: Db, projectId: string, task: Pick<Task, "id" | "repoKey">, includeMerged = true): Promise<ResolvedMergedInfo> {
-  if (!includeMerged) return { merged: null, repoKey: null };
+  if (!includeMerged) return { merged: null, repoKey: null, definitiveNegative: false };
   const project = db.getProject(projectId);
-  if (!project || !project.repoPath) return { merged: null, repoKey: null };
+  if (!project || !project.repoPath) return { merged: null, repoKey: null, definitiveNegative: false };
   let repoPath: string;
   let resolvedKey: string | null;
   try {
@@ -120,8 +136,8 @@ export async function resolveMergedInfo(db: Db, projectId: string, task: Pick<Ta
   // @decision e8d4fdc3 round 3 (card aa09a59a) — SAME scope as goneBranchLedger above; lets
   // getTaskMergedInfo fall back to the branch-keyed ledger read once its trailer scan misses.
   const workerTipLedger = db.getWorkerTipLedgerFacts(projectId, resolvedKey ?? "primary");
-  const merged = await getTaskMergedInfo(repoPath, task.id, { goneBranchLedger, workerTipLedger });
-  return { merged, repoKey: resolvedKey };
+  const { merged, definitiveNegative } = await getTaskMergedInfoDetailed(repoPath, task.id, { goneBranchLedger, workerTipLedger });
+  return { merged, repoKey: resolvedKey, definitiveNegative };
 }
 
 /**
@@ -353,7 +369,7 @@ function persistDeferredStateBestEffort(
         for (const mb of state.mergedBlockers ?? []) {
           const b = db.getTask(mb.id);
           if (b && !b.mergedSha) {
-            db.setTaskMergedInfoNoTouch(mb.id, { mergedSha: mb.merged.sha, mergedRepoKey: mb.repoKey, mergedDate: mb.merged.date, mergedVerification: mb.merged.verification ?? null });
+            db.setTaskMergedInfoNoTouch(mb.id, { mergedSha: mb.merged.sha, mergedRepoKey: mb.repoKey, mergedDate: mb.merged.date, mergedVerification: mb.merged.verification ?? null, mergedStampSource: "backfill" });
           }
         }
       }
@@ -708,8 +724,9 @@ export async function listProjectTasks(
       // Card 634edd2b: `mergedVerification` destructured OUT of the spread and re-exposed as
       // `mergedVerificationAtMerge` — see TaskWithMerged's own doc for why the raw name is ambiguous
       // against the live `merged.verification` sitting right next to it.
-      const { mergedVerification, ...rest } = base;
-      return { ...rest, deferred, deferredStuck: stuck, merged, mergedVerificationAtMerge: mergedVerification ?? null };
+      // Card 494332aa: `mergedStampSource` is stripped too and gates the value — a read-time (backfilled) tier is never "at merge".
+      const { mergedVerification, mergedStampSource, ...rest } = base;
+      return { ...rest, deferred, deferredStuck: stuck, merged, mergedVerificationAtMerge: atMergeVerification(mergedVerification, mergedStampSource) };
     }),
   );
   return includeBody ? withMerged : withMerged.map(toTaskSummary);
@@ -1040,10 +1057,10 @@ export async function getProjectTask(
   // — see overlayFailedAutoClear's own doc for why a plain re-read alone isn't enough there.
   const base = overlayFailedAutoClear(persisted ? rereadAfterPersist(db, found.id, found) : found, autoCleared, landed);
   // Card 634edd2b: same rename as listProjectTasks — see TaskWithMerged's own doc.
-  const { mergedVerification, ...foundRest } = base;
+  const { mergedVerification, mergedStampSource, ...foundRest } = base;
   return {
     ...foundRest, deferred, deferredStuck: stuck, merged,
-    mergedVerificationAtMerge: mergedVerification ?? null,
+    mergedVerificationAtMerge: atMergeVerification(mergedVerification, mergedStampSource),
     mergeGate: merged ? resolveMergeGateProvenance(db, found) : null,
     ...buildRelationView(db, found), // card 3df86c87: parentId/parent/children/relations
     requests: summarizeTaskRequests(db.listQuestionsForTask(projectId, found.id)),

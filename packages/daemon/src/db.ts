@@ -2549,6 +2549,9 @@ const TASK_ADDED_COLUMNS: Record<string, string> = {
   // Nullable, no DEFAULT (mirrors merged_sha/merged_repo_key/merged_date): every legacy row backfills to
   // NULL ("unknown mode"), read identically to a merge that landed before this column existed.
   merged_verification: "TEXT",
+  // Provenance of the ship-state stamp (card 494332aa) — see Task.mergedStampSource's own doc. Nullable, no
+  // DEFAULT: NULL = written by a real landing, or a legacy row whose origin is unknown.
+  merged_stamp_source: "TEXT",
   // Card 793ac76d — "deferred until THIS task merges" companion to `deferred`. Nullable, no DEFAULT
   // (mirrors held_by/repo_key): every legacy row backfills to NULL, meaning "no named blocker" — the
   // byte-identical-to-today case (see Task.deferredUntilTaskId's own doc for the read-time auto-clear
@@ -9970,8 +9973,11 @@ export class Db {
     // Card 9623e943: a title write can only ADD sticky card-policy matches — the OLD title's are recorded BEFORE the new title applies.
     if (patch.title !== undefined && next.title !== t.title) this.recordTitlePolicyMatches(id, t.projectId, t.title);
     this.db.prepare(
-      "UPDATE tasks SET title=@title, body=@body, column_key=@columnKey, position=@position, priority=@priority, held=@held, deferred=@deferred, held_by=@heldBy, held_request_id=@heldRequestId, updated_at=@updatedAt, repo_key=@repoKey, merged_sha=@mergedSha, merged_repo_key=@mergedRepoKey, merged_date=@mergedDate, merged_verification=@mergedVerification, parent_id=@parentId, deferred_stuck=@deferredStuck, deferred_at=@deferredAt, deferred_reason=@deferredReason, deferred_until_event=@deferredUntilEvent, version=@version WHERE id=@id",
+      "UPDATE tasks SET title=@title, body=@body, column_key=@columnKey, position=@position, priority=@priority, held=@held, deferred=@deferred, held_by=@heldBy, held_request_id=@heldRequestId, updated_at=@updatedAt, repo_key=@repoKey, merged_sha=@mergedSha, merged_repo_key=@mergedRepoKey, merged_date=@mergedDate, merged_verification=@mergedVerification, merged_stamp_source=@mergedStampSource, parent_id=@parentId, deferred_stuck=@deferredStuck, deferred_at=@deferredAt, deferred_reason=@deferredReason, deferred_until_event=@deferredUntilEvent, version=@version WHERE id=@id",
     ).run({ ...next, held: next.held ? 1 : 0, deferred: next.deferred ? 1 : 0, heldBy: next.heldBy ?? null, heldRequestId: next.heldRequestId ?? null, repoKey: next.repoKey ?? null, mergedSha: next.mergedSha ?? null, mergedRepoKey: next.mergedRepoKey ?? null, mergedDate: next.mergedDate ?? null, mergedVerification: next.mergedVerification ?? null,
+      // Card 494332aa: a patch that names mergedSha is a REAL landing write — it supersedes any read-time
+      // (backfilled) stamp, so the provenance marker is cleared; any other patch carries it forward.
+      mergedStampSource: patch.mergedSha !== undefined ? null : (t.mergedStampSource ?? null),
       // Card 3df86c87: `deferredUntilTaskId` is no longer a column write — see setDeferralEdges below (it
       // must only run when THIS patch names the field, since `next` merely carries `t`'s value forward).
       parentId: next.parentId ?? null, deferredStuck: next.deferredStuck ? 1 : 0, deferredAt: next.deferredAt ?? null, deferredReason: next.deferredReason ?? null,
@@ -10056,10 +10062,10 @@ export class Db {
    * original implementation routed this through updateTask and bumped it, jumping an old done card to the
    * top of its lane the first time anyone opened it). A no-op on a missing row, same as updateTask.
    */
-  setTaskMergedInfoNoTouch(id: string, info: { mergedSha: string | null; mergedRepoKey: string | null; mergedDate: string | null; mergedVerification: string | null }): void {
+  setTaskMergedInfoNoTouch(id: string, info: { mergedSha: string | null; mergedRepoKey: string | null; mergedDate: string | null; mergedVerification: string | null; mergedStampSource: "backfill" | "backfill-verification" | null }): void {
     this.db.prepare(
-      "UPDATE tasks SET merged_sha=@mergedSha, merged_repo_key=@mergedRepoKey, merged_date=@mergedDate, merged_verification=@mergedVerification WHERE id=@id",
-    ).run({ id, mergedSha: info.mergedSha, mergedRepoKey: info.mergedRepoKey, mergedDate: info.mergedDate, mergedVerification: info.mergedVerification });
+      "UPDATE tasks SET merged_sha=@mergedSha, merged_repo_key=@mergedRepoKey, merged_date=@mergedDate, merged_verification=@mergedVerification, merged_stamp_source=@mergedStampSource WHERE id=@id",
+    ).run({ id, mergedSha: info.mergedSha, mergedRepoKey: info.mergedRepoKey, mergedDate: info.mergedDate, mergedVerification: info.mergedVerification, mergedStampSource: info.mergedStampSource });
   }
   /** Reassign a card to a DIFFERENT project's board — the one write `updateTask` never performs (it has
    *  no `projectId` in its patch type). Single atomic transaction: the task's project_id + column_key +
@@ -13288,6 +13294,7 @@ function toTask(r0: unknown, deferralIds?: string[]): Task {
     mergedRepoKey: (r.merged_repo_key as string | null) ?? null,
     mergedDate: (r.merged_date as string | null) ?? null,
     mergedVerification: (r.merged_verification as Task["mergedVerification"]) ?? null,
+    mergedStampSource: (r.merged_stamp_source as Task["mergedStampSource"]) ?? null,
     createdAt: r.created_at as string, updatedAt: r.updated_at as string,
     version: (r.version as number) ?? 1,
   };
