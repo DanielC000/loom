@@ -6,7 +6,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { listUntrackedTestFiles as listUntrackedRepoFiles } from "./fixed-wait-witness-guard.mjs";
 
 /** Raw CRLF vs bare-LF line-ending counts of a buffer, read directly off disk — never through a git diff/
  *  status/show comparison (see the guard's own header for why those are blind to exactly this fault). */
@@ -48,14 +47,31 @@ export function evaluate(buf, policy) {
   return { skip: false, ok: crlf === 0, crlf, bareLf }; // policy === "lf"
 }
 
+// Node's 1 MB default maxBuffer made a tree with thousands of tracked files die with ENOBUFS.
+export const GIT_MAX_BUFFER = 512 * 1024 * 1024;
+
+/** The ONE git entry point of this module. Never swallows: a spawn error (ENOBUFS, ENOENT), a signal or a
+ *  non-zero exit throws an Error naming the git command and the cause, so a guard can never pass on a
+ *  failed git call. */
 export function execGit(root, args, opts = {}) {
-  return execFileSync("git", ["-C", root, ...args], { encoding: "buffer", ...opts });
+  try {
+    return execFileSync("git", ["-C", root, ...args], { encoding: "buffer", maxBuffer: GIT_MAX_BUFFER, ...opts });
+  } catch (err) {
+    const cause = err.code || (err.signal ? `signal ${err.signal}` : `exit ${err.status}`);
+    const stderr = err.stderr ? err.stderr.toString("utf8").trim() : "";
+    const failure = new Error(`git ${args.join(" ")} failed (${cause})${stderr ? `: ${stderr}` : ""}`);
+    failure.exitStatus = err.status;
+    throw failure;
+  }
 }
 
 export function coreAutocrlfTrue(root) {
   let out;
   try { out = execGit(root, ["config", "--get", "core.autocrlf"]).toString("utf8").trim(); }
-  catch { out = ""; } // `git config --get` exits non-zero with empty output when the key is unset
+  catch (err) {
+    if (err.exitStatus !== 1) throw err; // `git config --get` exits 1 with empty output when the key is unset
+    out = "";
+  }
   return out === "true";
 }
 
@@ -66,11 +82,11 @@ export function listTrackedFiles(root) {
   return raw.split("\0").filter(Boolean);
 }
 
-/** Every non-ignored untracked path (card c3e70c20). `null` = git itself failed,
- *  `[]` = checked, found none — a caller must not conflate the two.
+/** Every non-ignored untracked path (card c3e70c20). A git failure throws (see `execGit`).
  *  @decision d854889d — no extension filter on this population either. */
 export function listUntrackedFiles(root) {
-  return listUntrackedRepoFiles(root, ".");
+  const raw = execGit(root, ["ls-files", "--others", "--exclude-standard", "-z", "--", "."]).toString("utf8");
+  return raw.split("\0").filter(Boolean);
 }
 
 /** Parses one `git ls-files --eol -z` record's fixed-width status columns into `{i, w, attr}`. */
@@ -85,12 +101,7 @@ export function parseLsFilesEolStatus(statusPart) {
  *  treat `containsNul` as self-certifying. */
 export function resolveTrackedGitEolStates(root) {
   const map = new Map();
-  let out;
-  try {
-    out = execFileSync("git", ["-C", root, "ls-files", "--eol", "-z"], { encoding: "utf8" });
-  } catch {
-    return map;
-  }
+  const out = execGit(root, ["ls-files", "--eol", "-z"]).toString("utf8");
   for (const rec of out.split("\0").filter(Boolean)) {
     const tabIdx = rec.indexOf("\t");
     if (tabIdx === -1) continue;
@@ -105,9 +116,7 @@ export function checkAttrsBatch(root, files) {
   const map = new Map();
   if (files.length === 0) return map;
   const input = Buffer.from(files.map((f) => `${f}\0`).join(""), "utf8");
-  const out = execFileSync("git", ["-C", root, "check-attr", "-z", "--stdin", "eol", "text"], {
-    input, encoding: "buffer",
-  }).toString("utf8");
+  const out = execGit(root, ["check-attr", "-z", "--stdin", "eol", "text"], { input }).toString("utf8");
   const tokens = out.split("\0");
   if (tokens[tokens.length - 1] === "") tokens.pop();
   for (let i = 0; i + 2 < tokens.length; i += 3) {

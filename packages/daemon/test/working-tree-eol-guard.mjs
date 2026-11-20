@@ -366,11 +366,7 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
   // Card c3e70c20 — the population-visibility fix itself: a never-`git add`ed file was previously
   // invisible to everything below. `null` means git failed (skip, don't fail an unrelated build over it
   // — same fail-safe posture as the sibling this reuses); `[]` means checked, genuinely none found.
-  if (untrackedFiles === null) {
-    console.log("[working-tree-eol-guard] could not enumerate untracked files (git ls-files --others failed) — skipping the untracked-visibility scan this run");
-  } else {
-    console.log(`[working-tree-eol-guard] population: ${untrackedFiles.length} untracked file(s) found alongside ${files.length} tracked (state the actual population, not just a bare "found 0")`);
-  }
+  console.log(`[working-tree-eol-guard] population: ${untrackedFiles.length} untracked file(s) found alongside ${files.length} tracked (state the actual population, not just a bare "found 0")`);
   check(`sanity: .gitattributes' real eol=lf pin(s) actually resolve to ≥1 tracked file (found ${lfPinnedCount}) — proves check-attr reads .gitattributes rather than defaulting`, lfPinnedCount > 0);
   check(`sanity: .gitattributes' real eol=crlf pin (install.ps1) resolves to ≥1 tracked file (found ${crlfPinnedCount})`, crlfPinnedCount > 0);
 
