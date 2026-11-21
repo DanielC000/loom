@@ -5532,6 +5532,7 @@ function divertRaiseEntry(entry: MergeQuarantineEntry): void {
  */
 export function enterMergeQuarantine(repoPath: string, branch: string, reason: string, opId?: string): string {
   const token = randomUUID();
+  if (opId) raiseTokenOpIds.set(token, opId);
   const key = canonicalRepoLockKey(repoPath);
   const verified = isRepoPathCurrentlyResolvable(repoPath);
   const existing = verified ? activeQuarantines.get(key) : undefined;
@@ -9847,6 +9848,18 @@ function findPendingIndicesFor(repoPath: string, key: string, excludedEntries?: 
     indices = pend((p) => !isRepoPathCurrentlyResolvable(p.entry.repoPath) && informativeKeysFor(p.entry).length > 0 && canonicalRepoLockKey(p.entry.repoPath) === key);
   }
   return indices;
+}
+
+/** Process-local: the op that minted each raise token. An entry's own `opId` stays the FIRST raiser's across
+ *  folds and token clears, so "who still holds this latch" must be answered per token. */
+const raiseTokenOpIds = new Map<string, string>();
+
+/** True iff `repoPath` is quarantined AND at least one outstanding token on its entry was raised by `opId`.
+ *  False once that op's own token(s) cleared, even if the entry (carrying a later raiser's token) still stands.
+ *  @decision 6f5a5505 — never answer this from `entry.opId` alone. */
+export function quarantineHeldByOp(repoPath: string, opId: string): boolean {
+  const entry = activeMergeQuarantineFor(repoPath);
+  return !!entry && entry.tokens.some((t) => raiseTokenOpIds.get(t) === opId);
 }
 
 export function activeMergeQuarantineFor(repoPath: string): MergeQuarantineEntry | undefined {

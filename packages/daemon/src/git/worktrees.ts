@@ -148,6 +148,9 @@ export const WORKTREE_ADD_TIMEOUT_MS = 60_000; // exported so a test can assert 
 export interface BoundedGitDeps {
   gitFactory?: (repoPath: string, blockTimeoutMs: number) => Pick<SimpleGit, "raw">;
   timeoutMs?: number;
+  /** The op id of the confirm op running these calls; stamped on a quarantine its union-merge step raises
+   *  so a re-call can tell the raising op's own latch from an unrelated one. Absent leaves `opId` unset. */
+  raisingOpId?: string;
   /** @decision 3a5c5d4a — the real canonical main checkout root, for a caller whose own `repoPath` is a
    *  worker's own linked WORKTREE. Never defaulted. `attemptCodexAutoCommit` needs this explicitly — see
    *  its own call sites' doc for why it can't just inherit `quarantineRepoPath`'s default here. */
@@ -10222,7 +10225,7 @@ export async function mergeMainIntoWorktree(
       } catch (e) {
         if (e instanceof RepoQuarantinedError) return { ok: false, quarantined: true, reason: e.message };
         if (treeDeathUnconfirmed(e)) {
-          raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("owed-landing fast-forward could not be confirmed dead after a kill"));
+          raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("owed-landing fast-forward could not be confirmed dead after a kill"), deps.raisingOpId);
           return { ok: false, quarantined: true, reason: `owed-landing fast-forward's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${(e as Error).message}` };
         }
         const d = describeGitFailure(e);
@@ -10303,7 +10306,7 @@ export async function mergeMainIntoWorktree(
     } catch (e) {
       if (e instanceof RepoQuarantinedError) return { ok: false, quarantined: true, reason: e.message };
       if (treeDeathUnconfirmed(e)) {
-        raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("git merge main into worktree could not be confirmed dead after a kill"));
+        raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("git merge main into worktree could not be confirmed dead after a kill"), deps.raisingOpId);
         return { ok: false, quarantined: true, reason: `git merge main into worktree's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${(e as Error).message}` };
       }
       mergeThrew = true; // a conflict OR a real failure — the explicit checks below decide which
@@ -10348,7 +10351,7 @@ export async function mergeMainIntoWorktree(
           } catch (e) {
             if (e instanceof RepoQuarantinedError) return { ok: false, quarantined: true, reason: e.message };
             if (treeDeathUnconfirmed(e)) {
-              raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("post-kill MERGE_HEAD cleanup (merge --quit) could not be confirmed dead after a kill"));
+              raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("post-kill MERGE_HEAD cleanup (merge --quit) could not be confirmed dead after a kill"), deps.raisingOpId);
               return { ok: false, quarantined: true, reason: `post-kill MERGE_HEAD cleanup (merge --quit)'s process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${(e as Error).message}` };
             }
             // @decision 7e5b23e7 — deliberately NOT swallowed: silently reporting ok:true with MERGE_HEAD
@@ -10388,7 +10391,7 @@ export async function mergeMainIntoWorktree(
       } catch (e) {
         if (e instanceof RepoQuarantinedError) return { ok: false, quarantined: true, conflict: true, reason: `conflict cleanup (merge --abort) refused — canonical repo is quarantined: ${e.message}` };
         if (treeDeathUnconfirmed(e)) {
-          raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("conflict cleanup (merge --abort) could not be confirmed dead after a kill"));
+          raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("conflict cleanup (merge --abort) could not be confirmed dead after a kill"), deps.raisingOpId);
           return { ok: false, quarantined: true, conflict: true, reason: `conflict cleanup (merge --abort)'s process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${(e as Error).message}` };
         }
         return { ok: false, conflict: true, reason: `conflict cleanup (merge --abort) failed — worktree may have unmerged residue: ${(e as Error).message}` };
@@ -10408,7 +10411,7 @@ export async function mergeMainIntoWorktree(
       } catch (e) {
         if (e instanceof RepoQuarantinedError) { abortQuarantined = true; abortQuarantineReason = e.message; }
         else if (treeDeathUnconfirmed(e)) {
-          raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("post-failure cleanup (merge --abort) could not be confirmed dead after a kill"));
+          raisedToken = enterMergeQuarantine(repoPath, quarantineLabel, unconfirmedKillReason("post-failure cleanup (merge --abort) could not be confirmed dead after a kill"), deps.raisingOpId);
           abortQuarantined = true;
           abortQuarantineReason = `post-failure cleanup (merge --abort)'s process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it: ${(e as Error).message}`;
         }

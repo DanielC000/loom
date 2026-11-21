@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { quarantineHeldByOp } from "../git/merge-quarantine.js";
 
 export type PendingOpKind = "spawn" | "merge" | "gate";
 export type PendingOpState = "running" | "done" | "failed";
@@ -191,6 +192,8 @@ export interface FreshMintInfo {
  */
 export interface CacheHitInfo {
   identity?: string;
+  /** Set only on a replay of the op that raised a still-standing canonical-repo quarantine. */
+  quarantineRaiser?: true;
 }
 
 export type AttachResult<T> =
@@ -344,6 +347,9 @@ export class PendingOpRegistry {
    *  settled at least once, never explicitly purged — an accepted, tiny, long-running-daemon leak, not a
    *  gap to fix. */
   private readonly untilSupersededVerdicts = new Map<string, UntilSupersededVerdict>();
+  /** Verdict of an op that ITSELF latched a canonical-repo quarantine; process-local.
+   *  @decision 6f5a5505 — never fold `"quarantined"` out of `NEVER_CACHED_OUTCOMES`; serve only while that exact latch stands. */
+  private readonly quarantineRaiserVerdicts = new Map<string, { opId: string; repoPath: string; identity: string; value: unknown }>();
   /** Card 89539537 — see {@link awaitSettleByOpId}'s own doc. Keyed by `opId` (unique per real
    *  invocation), NOT `key` — unlike `retained`/`untilSupersededVerdicts` above, this is not a cache for a
    *  FUTURE caller under the same `key` and is never gated on `NEVER_CACHED_OUTCOMES`/`retainMs`/
@@ -357,6 +363,23 @@ export class PendingOpRegistry {
    *  are: a dead-owner-evicted op's late settle still legitimately ran for real under ITS OWN opId, and the
    *  one caller who was handed that exact opId deserves to see it, independent of whatever replaced it
    *  under the shared `key`). */
+  private recordQuarantineRaiser(key: string, opId: string, repoPath: string, identity: string | undefined, value: unknown): void {
+    this.quarantineRaiserVerdicts.delete(key);
+    // STRUCTURAL attribution: the quarantine entry itself carries the op that raised it, so an op that merely
+    // ENCOUNTERED someone else's latch (or whose raise folded into an earlier entry) records nothing.
+    if (identity === undefined || !quarantineHeldByOp(repoPath, opId)) return;
+    this.quarantineRaiserVerdicts.set(key, { opId, repoPath, identity, value });
+  }
+
+  /** The raiser's verdict for `key`, only while that exact latch is still in force and `identity` matches
+   *  the one it settled under (an undefined identity never matches). A cleared/replaced latch drops the record. */
+  private servableQuarantineRaiser(key: string, identity: string | undefined): { opId: string; value: unknown } | undefined {
+    const rec = this.quarantineRaiserVerdicts.get(key);
+    if (!rec) return undefined;
+    if (!quarantineHeldByOp(rec.repoPath, rec.opId)) { this.quarantineRaiserVerdicts.delete(key); return undefined; }
+    return identity !== undefined && identity === rec.identity ? rec : undefined;
+  }
+
   private recordSettleByOpId(opId: string, outcome: { ok: true; value: unknown } | { ok: false; error: unknown }): void {
     this.settledByOpId.set(opId, outcome);
     setTimeout(() => { this.settledByOpId.delete(opId); }, SETTLE_BY_OPID_RETENTION_MS).unref?.();
@@ -706,6 +729,9 @@ export class PendingOpRegistry {
        *  here, push the terminal nudge there" sees its own durable state already updated by the time the
        *  nudge goes out. */
       onSettle?: (outcome: { ok: true; value: T } | { ok: false; error: unknown }, opId: string) => void;
+      /** @decision 6f5a5505 — opts this key into the quarantine-raiser verdict replay (see
+       *  {@link PendingOpRegistry.quarantineRaiserVerdicts}); `repoPath` is the canonical repo the op mutates. */
+      quarantineRaiser?: { repoPath: string };
     } | undefined,
     owner: OwnerCheck,
   ): Promise<AttachResult<T>> {
@@ -758,6 +784,16 @@ export class PendingOpRegistry {
       // which only gates whether it's SERVED (below), never whether it's LOOKED AT. A plain `Map.get` has
       // no side effect, so this costs nothing and is what lets a FORCED fresh mint still report what it
       // superseded (card 615967c5's `FreshMintInfo.priorIdentity`) instead of only a mismatched one.
+      // @decision 6f5a5505 — checked BEFORE the fresh mint (and so before any quarantine refusal it would meet):
+      // a same-key, same-identity re-call gets the op that raised the still-standing latch's own verdict.
+      if (opts?.quarantineRaiser && !opts.bypassRetained) {
+        const raised = this.servableQuarantineRaiser(key, opts.verdictIdentity);
+        if (raised) {
+          const decision = this.evaluateOwner(owner, undefined);
+          if (!decision.allowed) return { settled: true, ok: false, error: decision.error };
+          return { settled: true, ok: true, value: raised.value as T, cacheHit: { identity: opts.verdictIdentity, quarantineRaiser: true } };
+        }
+      }
       let untilSupersededMiss = false;
       const priorVerdict = opts?.retainVerdictUntilSuperseded ? this.untilSupersededVerdicts.get(key) : undefined;
       if (priorVerdict && !opts?.bypassRetained) {
@@ -824,6 +860,7 @@ export class PendingOpRegistry {
         state: "running", settle: Promise.resolve(), surfacedPending: false, freshMint,
       };
       this.entries.set(key, fresh);
+      this.quarantineRaiserVerdicts.delete(key); // a fresh mint supersedes any raiser verdict under this key
       // MINT HOOK (card e3e40167): fires here, synchronously, before `run()` is ever invoked — see
       // `opts.onOpMinted`'s own doc for why this must be unconditional (not gated on surfacedPending like
       // onSurfacedPending below) and why it fires for every fresh entry, not just this one branch's own.
@@ -874,6 +911,7 @@ export class PendingOpRegistry {
             // no classifyOutcome at all) is unaffected — byte-identical to the unconditional write this line
             // used to be.
             if (opts?.retainVerdictUntilSuperseded && !NEVER_CACHED_OUTCOMES.has(fresh.outcome ?? "")) this.untilSupersededVerdicts.set(key, { rawOutcome: { ok: true, value }, identity: settledIdentity });
+            if (opts?.quarantineRaiser && fresh.outcome === "quarantined") this.recordQuarantineRaiser(key, fresh.opId, opts.quarantineRaiser.repoPath, settledIdentity, value);
             // @decision 396d6602 — never let a throwing onSettle reject this settle chain or skip the
             // delivery below: the verdict above is already final, log it loudly and move on.
             try {

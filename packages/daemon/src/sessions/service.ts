@@ -21809,7 +21809,7 @@ export class SessionService {
         if (!preLanded) return refuseWorktreeGoneLandingUnconfirmed("the already-landed lookup, retried once, found no landing");
       }
       if (!preLanded) {
-        const union = await mergeMainIntoWorktree(repoPath, worktreePath, { timeoutMs: this.gitOpMs, gitFactory: this.unionMergeGitFactory }, owedBase, branch);
+        const union = await mergeMainIntoWorktree(repoPath, worktreePath, { timeoutMs: this.gitOpMs, gitFactory: this.unionMergeGitFactory, raisingOpId: thisOpId }, owedBase, branch);
         if (!union.ok) {
           // @decision 89bc3b86 — mirrors the inert-reclassify re-union and the admission-time re-union:
           //  refuse HERE, immediately, never fall through into quarantine/conflict/generic-failure below.
@@ -22305,7 +22305,7 @@ export class SessionService {
               } catch {
                 // Best-effort, same guard as every other reap call in this method.
               }
-              const reunion = await mergeMainIntoWorktree(repoPath, worktreePath, { timeoutMs: this.gitOpMs }, owedBase, branch);
+              const reunion = await mergeMainIntoWorktree(repoPath, worktreePath, { timeoutMs: this.gitOpMs, raisingOpId: thisOpId }, owedBase, branch);
               if (reunion.ok) {
                 // Keep `gateBaseMainHead` current regardless of the inert verdict below: if this ends up
                 // NOT provably inert, the real-gate path's own `reunionAtAdmission` reads this value and
@@ -22747,7 +22747,7 @@ export class SessionService {
             // @decision 7e5b23e7 — `allowRetry:false`: this call holds a scarce, fleet-shared gate slot;
             // the one-bounded-retry elsewhere in `mergeMainIntoWorktree` would double the worst-case time
             // every other queued merge on the fleet is blocked behind.
-            const reunion = await mergeMainIntoWorktree(repoPath, worktreePath, { timeoutMs: this.gitOpMs, allowRetry: false, gitFactory: this.unionMergeGitFactory }, owedBase, branch);
+            const reunion = await mergeMainIntoWorktree(repoPath, worktreePath, { timeoutMs: this.gitOpMs, allowRetry: false, gitFactory: this.unionMergeGitFactory, raisingOpId: thisOpId }, owedBase, branch);
             if (!reunion.ok) {
               // @decision c30952c1 — the worktree vanished during the (possibly minutes-long) gate-queue
               //  wait: a distinct cause from a conflict/quarantine/content failure, checked first.
@@ -25270,7 +25270,7 @@ export class SessionService {
                 //  short-circuited here now (see `BatchAdmissionTrustRefusalError`'s own doc) — never
                 //  burn a full gate run on a batch the end-of-gate check would refuse anyway.
                 try {
-                  const admissionFf = await fastForwardCanonicalMain(finalRepoPath, gateBaseMainSha, gateBaseMainSha, { timeoutMs: this.gitOpMs ?? 15_000, expectedBaseBranch, gitFactory: this.batchFfGitFactory });
+                  const admissionFf = await fastForwardCanonicalMain(finalRepoPath, gateBaseMainSha, gateBaseMainSha, { timeoutMs: this.gitOpMs ?? 15_000, expectedBaseBranch, gitFactory: this.batchFfGitFactory, raisingOpId: opId });
                   if (!admissionFf.ok) {
                     if (admissionFf.forfeited) {
                       throw new BatchAdmissionForfeitError(admissionFf.currentMainSha, admissionFf.reason ?? `canonical main advanced (now ${admissionFf.currentMainSha ?? "unknown"}) since this batch was cut from ${gateBaseMainSha} — this batch's gate never validated main's current tree; falling back to a per-branch re-gate`);
@@ -25464,7 +25464,7 @@ export class SessionService {
           try {
             // Card 5933734e: thread the project's resolved commitTrailers through the SAME deps object
             // `goneBranchLedger` already rides — `target` (resolveRepoByKey, above) already carries it.
-            result = await runBatchedMerge(finalRepoPath, batchWorktreePath, baseMainSha, batchCandidates, runGate, { timeoutMs: this.gitOpMs, expectedBaseBranch, gitFactory: this.batchFfGitFactory, goneBranchLedger: this.db.getGoneBranchLedgerFacts(finalProjectId, batchRepoKey), workerTipLedger: this.db.getWorkerTipLedgerFacts(finalProjectId, batchRepoKey), commitTrailers: target.commitTrailers }, (landed) => {
+            result = await runBatchedMerge(finalRepoPath, batchWorktreePath, baseMainSha, batchCandidates, runGate, { timeoutMs: this.gitOpMs, expectedBaseBranch, gitFactory: this.batchFfGitFactory, raisingOpId: opId, goneBranchLedger: this.db.getGoneBranchLedgerFacts(finalProjectId, batchRepoKey), workerTipLedger: this.db.getWorkerTipLedgerFacts(finalProjectId, batchRepoKey), commitTrailers: target.commitTrailers }, (landed) => {
               // @decision 1ac74580 — one event per LANDED candidate, fired by runBatchedMerge itself right
               // before the fast-forward; never stamp `branch` (see that record's own Do-not).
               for (const c of landed) {
@@ -26121,6 +26121,8 @@ export class SessionService {
         // Card cf803152 — see `batchAlreadyFinished`'s own doc, just above this call, for why this exists
         // and what it does and does not cover (a MIXED batch still requires a real identity match).
         identityOptional: batchAlreadyFinished,
+        // @decision 6f5a5505 — a same-args re-call gets THIS op's verdict while the latch it raised still stands.
+        quarantineRaiser: { repoPath: finalRepoPath },
         // CANCELLED-VETO CLASSIFICATION (card cf803152 finding [2]; card 13571c71): a cancelled batch is a normal resolved value carrying
         // the explicit `cancelled` field (set at the `GateCancelledError` catch above) — never a sniff of `reason` text.
         // Card b801bad0 (fix round 3) — `branchDiverted`/`unverified` are classified distinctly from an
@@ -28198,6 +28200,7 @@ export class SessionService {
     const worktreeGone = !(worker?.worktreePath ?? worker?.cwd) || !fs.existsSync((worker.worktreePath ?? worker.cwd)!);
     const alreadyFinished = worktreeGone || taskAlreadyTerminal;
     let verdictIdentity: string | undefined;
+    let quarantineRepoPath: string | undefined;
     // Card e8df2659: the resolved `orchestration.mergeGate` value read NOW (at confirm start) is folded into the
     // cache identity, so flipping the human-only switch never replays a verdict earned under the other setting
     // (a cached red rejection would otherwise make "off" ineffective; an off-landing refusal would skip a re-gate).
@@ -28231,6 +28234,7 @@ export class SessionService {
           const project = this.db.getProject(worker.projectId);
           if (project) {
             const repo = resolveRepoByKey(project, worker.repoKey);
+            quarantineRepoPath = repo.path;
             const sha = (await this.confirmMergeBranchTipReader(repo.path, worker.branch, { timeoutMs: this.gitOpMs })) ?? undefined;
             mergeGateSuffix = mergeGateIdentitySuffix(mergeGateValue);
             // @decision c06f876a — the mainline tip is part of the identity (ONE resolver, `readMainlineHead`, the same read the store side uses); any read failure ⇒ undefined ⇒ never hits ⇒ re-gate.
@@ -28496,6 +28500,8 @@ export class SessionService {
         // breaking the pre-existing "re-poll returns the EXACT SAME opId" invariant. `identityOptional`
         // tells attach() to trust the cached verdict regardless in exactly (and only) this case.
         identityOptional: alreadyFinished,
+        // @decision 6f5a5505 — same shared replay as merge_batch (resolved above beside `verdictIdentity`).
+        ...(quarantineRepoPath ? { quarantineRaiser: { repoPath: quarantineRepoPath } } : {}),
         // Card 8b1fb28f: cache a gate-FAILED rejection under the tip captured just before the FINAL gate spawn (see
         // `gatedIdentity`), not the pre-forward `verdictIdentity` above (which can name a commit the gate never ran on).
         // Dropped (unstamped) if the branch tip has since moved; every other outcome keeps `verdictIdentity`.

@@ -48,6 +48,10 @@ const GIT_OP_TIMEOUT_MS = 15_000;
 
 export interface BatchGitDeps {
   timeoutMs?: number;
+  /** The op id of the merge_batch op running these calls; stamped on every quarantine this batch raises so
+   *  a re-call can tell the raising op's own latch from an unrelated one (see `PendingOpRegistry`'s
+   *  quarantine-raiser verdict). Absent (a direct/test caller) leaves the entry's `opId` unset. */
+  raisingOpId?: string;
   gitFactory?: (repoPath: string, timeoutMs: number) => Pick<SimpleGit, "raw">;
   /** Card b801bad0 — the branch canonical HEAD was checked out on when `baseMainSha` (the batch's cut
    *  point) was resolved, passed through to {@link fastForwardCanonicalMain} so it can refuse a fast-forward
@@ -603,7 +607,7 @@ async function landBranchCommitsIndividually(
       // Round 4: even this best-effort abort quarantines the CANONICAL repo on an unconfirmed kill — an
       // orphaned abort could still be mutating the SAME worktree a later candidate is about to touch.
       if (treeDeathUnconfirmed(e)) {
-        raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason("batch rollback (cherry-pick --abort) could not be confirmed dead after a kill"));
+        raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason("batch rollback (cherry-pick --abort) could not be confirmed dead after a kill"), deps.raisingOpId);
         quarantinedByRollback = true; rollbackIssue = describeGitFailure(e).text; return;
       }
       /* otherwise best-effort, as before: expected when no cherry-pick is in progress */
@@ -614,7 +618,7 @@ async function landBranchCommitsIndividually(
     } catch (e) {
       if (e instanceof RepoQuarantinedError) { quarantinedByRollback = true; rollbackIssue = e.message; return; }
       if (treeDeathUnconfirmed(e)) {
-        raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason("batch rollback (reset --hard) could not be confirmed dead after a kill"));
+        raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason("batch rollback (reset --hard) could not be confirmed dead after a kill"), deps.raisingOpId);
         quarantinedByRollback = true; rollbackIssue = describeGitFailure(e).text; return;
       }
       resetError = e;
@@ -710,7 +714,7 @@ async function landBranchCommitsIndividually(
       // @decision 24c0bdba — fail CLOSED + QUARANTINE on an unconfirmed tree-kill: rollback()'s own reset
       // --hard would race whatever might still be alive, never touch the worktree further in that case.
       if (treeDeathUnconfirmed(e)) {
-        raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`cherry-pick of ${sha.slice(0, 7)} could not be confirmed dead after a kill`));
+        raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`cherry-pick of ${sha.slice(0, 7)} could not be confirmed dead after a kill`), deps.raisingOpId);
         return { ok: false, quarantined: true, reason: `${branch}: cherry-pick of ${sha.slice(0, 7)}'s git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it; the batch worktree may need manual inspection: ${(e as Error).message}` };
       }
       // @decision 3a5c5d4a — a CanonicalGitRefusal is thrown BEFORE any git process runs: nothing was
@@ -873,7 +877,7 @@ async function landBranchCommitsIndividually(
         // @decision 24c0bdba — fail CLOSED + QUARANTINE on an unconfirmed tree-kill, same reasoning as the
         // cherry-pick catch above.
         if (treeDeathUnconfirmed(e)) {
-          raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`commit landing ${sha.slice(0, 7)} could not be confirmed dead after a kill`));
+          raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`commit landing ${sha.slice(0, 7)} could not be confirmed dead after a kill`), deps.raisingOpId);
           return { ok: false, quarantined: true, reason: `${branch}: commit failed landing ${sha.slice(0, 7)} — its git process tree could not be confirmed dead after a kill; refusing further cleanup to avoid racing it, the batch worktree may need manual inspection: ${(e as Error).message}` };
         }
         // @decision 3a5c5d4a — same refusal short-circuit as the cherry-pick catch above.
@@ -996,7 +1000,7 @@ async function landBranchCommitsIndividually(
       //
       // @decision 24c0bdba (round 4, m-a) — fail CLOSED + QUARANTINE, same as every other mutating call.
       if (treeDeathUnconfirmed(e)) {
-        raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`Loom-Worker-Base/PathSet amend for ${sha.slice(0, 7)} could not be confirmed dead after a kill`));
+        raisedToken = enterMergeQuarantine(repoPath, branch, unconfirmedKillReason(`Loom-Worker-Base/PathSet amend for ${sha.slice(0, 7)} could not be confirmed dead after a kill`), deps.raisingOpId);
         return { ok: false, quarantined: true, reason: `${branch}: Loom-Worker-Base/PathSet amend for ${sha.slice(0, 7)}'s git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it; the batch worktree may need manual inspection: ${(e as Error).message}` };
       }
       // m2 (Code Review, card 24c0bdba): a hung post-commit hook can outlive this amend's own timeout
@@ -1486,7 +1490,7 @@ export async function fastForwardCanonicalMain(
         } catch (e) {
           if (e instanceof RepoQuarantinedError) return { ok: false, quarantined: true, reason: `fast-forward refused — canonical repo is quarantined: ${e.message}` };
           if (treeDeathUnconfirmed(e)) {
-            raisedToken = enterMergeQuarantine(repoPath, "(batch fast-forward)", unconfirmedKillReason("fast-forward merge could not be confirmed dead after a kill"));
+            raisedToken = enterMergeQuarantine(repoPath, "(batch fast-forward)", unconfirmedKillReason("fast-forward merge could not be confirmed dead after a kill"), deps.raisingOpId);
             // @decision d8bb2074 — no HEAD re-read here (an unconfirmed kill means "touch nothing else");
             // name the already-known target sha so a reader knows main may already be there, not just stalled.
             // @decision b4080777 — `mayHaveLanded:true`: main may already be at `targetSha` if it landed
