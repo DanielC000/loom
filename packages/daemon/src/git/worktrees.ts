@@ -11465,7 +11465,7 @@ async function mergeBranchLocked(
     try {
       // @decision 24c0bdba — kill-confirmed: stages into the same canonical index the commit below lands
       // from; an orphaned squash child must never survive past the lock releasing.
-      await killableCanonicalRaw(repoPath, ["merge", "--squash", squashTarget], timeoutMs, "git merge --squash (canonical)", deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled);
+      await killableCanonicalRaw(repoPath, ["merge", "--squash", squashTarget], timeoutMs, "git merge --squash (canonical)", deps.gitFactory, { ...nonInteractiveEnv(), ...identityEnv }, onTreeDeathSettled);
     } catch (e) {
       rawError = true; // a conflict OR a real failure — the explicit checks below decide
       // Card 4b7ff996: captured (not just flagged) so the rawError branch below can tell git's own
