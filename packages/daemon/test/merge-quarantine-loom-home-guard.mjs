@@ -51,6 +51,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { stripComments } from "./_strip-comments.mjs";
+import { useOwnLoomHome } from "./_tmp-fixture.mjs";
+import { requireHermeticEnv } from "./_guard.mjs";
+// A pure source scanner (it only QUOTES `mergeBranch(` / dist imports in string fixtures, never loads dist),
+// but `merge-danger-loom-home-guard.mjs` cannot tell a quoted call from a real one — isolating LOOM_HOME here
+// is free and keeps that guard allowlist-free.
+useOwnLoomHome("mqlhg-");
+requireHermeticEnv();
 
 const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SELF = path.basename(fileURLToPath(import.meta.url));

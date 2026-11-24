@@ -28,6 +28,10 @@ import { execSync, execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+import { useOwnLoomHome } from "./_tmp-fixture.mjs";
+import { requireHermeticEnv } from "./_guard.mjs";
+useOwnLoomHome("iplp-"); // temp SHORT LOOM_HOME, set BEFORE the dist imports below (mergeBranch writes a danger latch under it)
+requireHermeticEnv();
 const worktreesUrl = pathToFileURL(path.join(__dirname, "..", "dist", "git", "worktrees.js")).href;
 const batchMergeUrl = pathToFileURL(path.join(__dirname, "..", "dist", "git", "batch-merge.js")).href;
 const versionerUrl = pathToFileURL(path.join(__dirname, "..", "dist", "vault", "versioner.js")).href;

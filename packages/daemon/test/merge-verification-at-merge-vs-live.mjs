@@ -40,6 +40,10 @@ import { cleanupPathSync } from "./_tmp-fixture.mjs";
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
 
+import { useOwnLoomHome } from "./_tmp-fixture.mjs";
+import { requireHermeticEnv } from "./_guard.mjs";
+useOwnLoomHome("mvamvl-"); // temp SHORT LOOM_HOME, set BEFORE the dist imports below (mergeBranch writes a danger latch under it)
+requireHermeticEnv();
 const { Db } = await import("../dist/db.js");
 const { getProjectTask, listProjectTasks } = await import("../dist/mcp/tasks.js");
 const { mergeBranch, deleteBranch, taskKey, __resetMergedCommitMapCacheForTest } = await import("../dist/git/worktrees.js");

@@ -40,6 +40,10 @@ import { execSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+import { useOwnLoomHome } from "./_tmp-fixture.mjs";
+import { requireHermeticEnv } from "./_guard.mjs";
+useOwnLoomHome("rlst-"); // temp SHORT LOOM_HOME, set BEFORE the dist imports below (mergeBranch writes a danger latch under it)
+requireHermeticEnv();
 const distGitDir = path.join(__dirname, "..", "dist", "git");
 const { canonicalRepoLockKey, resolveGitToplevelSync, resolveGitMainCheckoutRootSync, literalRepoPathKey } = await import(pathToFileURL(path.join(distGitDir, "repo-lock.js")).href);
 const { mergeBranch } = await import(pathToFileURL(path.join(distGitDir, "worktrees.js")).href);

@@ -5810,6 +5810,7 @@ export const STATIC_GUARD_REPO_PATHS = [
   // `.ts`-keyed scanner list would ever see it. See the guard's header for why harness-provided-only is NOT
   // a pass, and for its named gaps.
   "packages/daemon/test/createworktree-loom-home-guard.mjs",
+  "packages/daemon/test/merge-danger-loom-home-guard.mjs",
   // Card 27383e5a: a corpus-wide AST scan (same shape as its onexit-discard-guard.mjs sibling above)
   // asserting every test-local `class X extends PtyHost` (bare-identifier heritage, never
   // `createSeamHost(PtyHost)`) overrides `reapExitedDescendants` to a no-op, outside a small documented

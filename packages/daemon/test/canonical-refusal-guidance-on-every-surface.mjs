@@ -84,6 +84,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 Object.assign(process.env, { GIT_AUTHOR_NAME: "crg", GIT_AUTHOR_EMAIL: "crg@loom", GIT_COMMITTER_NAME: "crg", GIT_COMMITTER_EMAIL: "crg@loom" });
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+import { useOwnLoomHome } from "./_tmp-fixture.mjs";
+import { requireHermeticEnv } from "./_guard.mjs";
+useOwnLoomHome("crgs-"); // temp SHORT LOOM_HOME, set BEFORE the dist imports below (mergeBranch writes a danger latch under it)
+requireHermeticEnv();
 const distDir = path.join(__dirname, "..", "dist", "git");
 const { assembleBatchBranches } = await import(pathToFileURL(path.join(distDir, "batch-merge.js")).href);
 const { mergeMainIntoWorktree, mergeBranch } = await import(pathToFileURL(path.join(distDir, "worktrees.js")).href);

@@ -52,6 +52,12 @@ import { mkdtempManaged, finishAndExit, useOwnLoomHome } from "./_tmp-fixture.mj
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// Isolate LOOM_HOME BEFORE any dist import below (the child-mode branch imports dist too). The parent
+// creates its own temp home; a child spawned by runChild() carries an explicit LOOM_HOME in its env, which
+// useOwnLoomHome() reuses unchanged — so this one call serves both modes.
+useOwnLoomHome("loom-mdl-parent-");
+requireHermeticEnv();
+
 // ───────────────────────── CHILD MODE ─────────────────────────
 const scenario = process.env.MDL_SCENARIO;
 if (scenario) {
@@ -135,9 +141,7 @@ if (scenario) {
 // long-lived parent (both are pure/read-only with respect to LOOM_HOME for the functions actually called
 // there — no writeMergeDangerLatch call happens in this process) — but isolate LOOM_HOME here anyway
 // rather than relying on that distinction staying true forever; every other scenario spawns its own child
-// with its own LOOM_HOME regardless.
-useOwnLoomHome("loom-mdl-parent-");
-requireHermeticEnv();
+// with its own LOOM_HOME regardless. (LOOM_HOME is isolated at the top of the file.)
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
