@@ -195,10 +195,12 @@ function spawnSpecFor(mode) {
  * outcome), and (b) the process (and, for the hard-stop 2-process-tree arms, its real child too) is
  * genuinely gone afterward, not just that stop() returned.
  */
-async function runTrial(label, { useDllFlag, mode, expectForkAtLeastOne, failOnCaught }) {
+async function runTrial(label, { useDllFlag, mode, expectForkAtLeastOne, failOnCaught, rawKill = false }) {
   if (useDllFlag) process.env.LOOM_PTY_USE_CONPTY_DLL = "1";
   else delete process.env.LOOM_PTY_USE_CONPTY_DLL;
 
+  const realProcessKill = process.kill;
+  const staleKillsRecorded = [];
   const id = `conptydll-${label.replace(/[^a-z0-9-]/gi, "")}`;
   const spec = spawnSpecFor(mode);
   host.spawnShell({ id, cwd: tmpHome, command: spec.command, args: spec.args, geometry: { cols: 120, rows: 40 }, label });
@@ -253,7 +255,12 @@ async function runTrial(label, { useDllFlag, mode, expectForkAtLeastOne, failOnC
   let parentGone = false;
   let childGone = true;
   try {
-    host.stop(id, mode, { shell: true });
+    // Card 2f7474ed: `rawKill` BYPASSES killPtyIdentitySafe (a bare node-pty kill) — the known-present control that
+    // this file's fork spy can still see node-pty's console-list fork, now that the production stop paths no longer fork.
+    // The raw kill makes node-pty schedule a REAL `process.kill(<stale spawn-time pid>)` ~5 s later; record it instead
+    // of letting it signal a possibly-reused pid inside this process (restored in the finally below, even on failure).
+    if (rawKill) { process.kill = (pid, sig) => { staleKillsRecorded.push({ pid, sig }); return true; }; host.live.get(id).pty.kill(); }
+    else host.stop(id, mode, { shell: true });
     stoppedIds.add(id);
 
     // ===== teardown: the process (and its real child, where one exists) genuinely gone, not just that
@@ -272,13 +279,18 @@ async function runTrial(label, { useDllFlag, mode, expectForkAtLeastOne, failOnC
       console.log(`   [timing] ${label} child pid gone ${Math.round(performance.now() - childKillT0)}ms after kill (budget ${teardownTimeoutMs}ms)`);
     }
   } finally {
+    if (rawKill) {
+      // Keep the recorder armed until node-pty's delayed stale kill has been observed (bounded), THEN restore.
+      try { await waitUntil(() => staleKillsRecorded.length > 0, { label: `${label} node-pty's delayed stale-pid kill recorded`, timeoutMs: 9000, intervalMs: 100 }); } catch { /* none observed: still restore */ }
+      process.kill = realProcessKill;
+    }
     child_process.fork = realFork;
     process.off("uncaughtException", onUncaught);
     process.off("unhandledRejection", onUncaught);
   }
 
   const agentForkCount = forkCalls.filter((m) => m.includes("conpty_console_list_agent")).length;
-  check(`${label} conpty_console_list_agent fork count is ${expectForkAtLeastOne ? ">=1 (crash surface exercised, as expected)" : "0 (DLL branch skips the fork entirely)"}`,
+  check(`${label} conpty_console_list_agent fork count is ${expectForkAtLeastOne ? ">=1 (crash surface exercised, as expected)" : "0 (no fork: DLL branch skips it; the non-DLL default is neutralized by killPtyIdentitySafe, card 2f7474ed)"}`,
     expectForkAtLeastOne ? agentForkCount >= 1 : agentForkCount === 0);
   if (failOnCaught) {
     check(`${label} kill() raised nothing into this process (nothing should touch the fork path here)`, caught === null);
@@ -313,7 +325,9 @@ try {
   try {
     // ===== 1) BASELINE (today's production default, flag unset) — hard stop =====
     // Proves the detector is not vacuous: the crash surface DOES fire under today's default.
-    await runTrial("[baseline-hard]", { useDllFlag: false, mode: "hard", expectForkAtLeastOne: true, failOnCaught: false });
+    await runTrial("[baseline-hard]", { useDllFlag: false, mode: "hard", expectForkAtLeastOne: false, failOnCaught: true });
+    // Card 2f7474ed: spy-liveness control — a RAW node-pty kill (helper bypassed) must still show the fork.
+    await runTrial("[rawkill-control]", { useDllFlag: false, mode: "hard", expectForkAtLeastOne: true, failOnCaught: false, rawKill: true });
 
     // ===== 2) THE FIX (flag on) — hard stop =====
     await runTrial("[dll-hard]", { useDllFlag: true, mode: "hard", expectForkAtLeastOne: false, failOnCaught: true });
@@ -326,14 +340,14 @@ try {
     // does), so this deterministically forces stop()'s escalateGracefulStop path all the way to its own
     // stage-3 `live.pty.kill()` call, ~GRACEFUL_STOP_KILL_MS (default 6000ms) after stop() is called — no
     // timeout constant touched or overridden, this arm just waits it out for real.
-    await runTrial("[baseline-graceful]", { useDllFlag: false, mode: "graceful", expectForkAtLeastOne: true, failOnCaught: false });
+    await runTrial("[baseline-graceful]", { useDllFlag: false, mode: "graceful", expectForkAtLeastOne: false, failOnCaught: true });
 
     // ===== 4) THE FIX (flag on) — graceful stop =====
     await runTrial("[dll-graceful]", { useDllFlag: true, mode: "graceful", expectForkAtLeastOne: false, failOnCaught: true });
   } finally {
     delete process.env.LOOM_PTY_USE_CONPTY_DLL;
     // Safety net only — every trial above already stops its own session in runTrial's try/finally.
-    for (const id of ["conptydll-baseline-hard", "conptydll-dll-hard", "conptydll-baseline-graceful", "conptydll-dll-graceful"]) {
+    for (const id of ["conptydll-baseline-hard", "conptydll-rawkill-control", "conptydll-dll-hard", "conptydll-baseline-graceful", "conptydll-dll-graceful"]) {
       if (stoppedIds.has(id)) continue;
       try { host.stop(id, "hard", { shell: true }); } catch { /* best-effort cleanup */ }
     }
@@ -348,6 +362,6 @@ try {
 }
 
 console.log(failures === 0
-  ? "\n✅ ALL PASS — against a REAL node-pty@1.1.0, a REAL 2-process tree (cmd.exe + ping.exe), and REAL kill() calls, with the fork spy + catch-all guard held open across the FULL teardown wait (not just the synchronous stop() call — the graceful path's real kill() is timer-deferred): on BOTH hard and graceful stop, the baseline (flag unset, today's default) forks conpty_console_list_agent as expected, LOOM_PTY_USE_CONPTY_DLL=1 skips that fork entirely, and in every trial the whole process tree is genuinely gone afterward, not just that stop() returned."
+  ? "\n✅ ALL PASS — against a REAL node-pty@1.1.0, a REAL 2-process tree (cmd.exe + ping.exe), and REAL kill() calls, with the fork spy + catch-all guard held open across the FULL teardown wait (not just the synchronous stop() call — the graceful path's real kill() is timer-deferred): on BOTH hard and graceful stop, the baseline (flag unset, today's default) no longer forks conpty_console_list_agent (card 2f7474ed; a raw-kill control still shows the fork), LOOM_PTY_USE_CONPTY_DLL=1 skips that fork entirely, and in every trial the whole process tree is genuinely gone afterward, not just that stop() returned."
   : `\n❌ ${failures} FAILURE(S).`);
 await finishAndExit(failures === 0 ? 0 : 1);

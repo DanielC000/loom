@@ -6732,6 +6732,51 @@ function timingSafeEqualToken(presented: string | undefined, expected: string | 
   return timingSafeEqual(a, b);
 }
 
+let warnedPtyConsoleListUnneutralizable = false;
+/** Test seam: reset the once-only warning latch of {@link killPtyIdentitySafe}. */
+export function _resetKillPtyIdentitySafeWarnForTest(): void { warnedPtyConsoleListUnneutralizable = false; }
+
+/**
+ * @decision 2f7474ed — THE chokepoint for every `pty.kill()` of a session pty (claude `stop()` hard branch,
+ * `escalateGracefulStop` stage 3, codex `stopCodex` hard branch + its stage-3 backstop). A bare
+ * `live.pty.kill()` anywhere else fails `test/pty-hard-stop-win32-no-stale-pid-kill.mjs`'s source scan.
+ *
+ * On win32 NON-DLL ConPTY, node-pty@1.1.0's `WindowsPtyAgent.kill()` forks `conpty_console_list_agent`
+ * asynchronously and, when it resolves, `process.kill()`s every listed pid. It also synchronously closes the
+ * pseudoconsole, so the tree is already dead when the agent runs `AttachConsole(innerPid)`; the agent then
+ * throws "AttachConsole failed", sends nothing, and after a 5 s timeout node-pty falls back to
+ * `[innerPid]` — `process.kill(<spawn-time pid>)` on a pid dead for ~5 s, which Windows may have handed to an
+ * unrelated process (measured: kill at +5015 ms, root dead at +93 ms). No identity or creation-time check
+ * exists on that path. We therefore make that instance's `_getConsoleProcessList` resolve `[]` so its
+ * delayed kill loop kills nothing; descendant cleanup stays with the identity-gated
+ * `reapOrphanedDescendants` / `verifyRootDeadOrForceKill`.
+ *
+ * Fail-closed and visible: if the private hook is missing or not a function (a node-pty bump), warn loudly
+ * ONCE and fall back to node-pty's own behaviour. Never throws on the stop path — `kill()` is always called.
+ * The `useConptyDll` path (`LOOM_PTY_USE_CONPTY_DLL=1`) never calls `_getConsoleProcessList`, so it is left
+ * untouched, as is every non-win32 platform.
+ */
+export function killPtyIdentitySafe(pty: IPty, sessionId = "?"): void {
+  if (process.platform === "win32") {
+    try {
+      const agent = (pty as unknown as { _agent?: { _useConptyDll?: boolean; _getConsoleProcessList?: unknown } })._agent;
+      if (agent && agent._useConptyDll === true) {
+        // DLL path: node-pty's kill() does not use the console-list agent — nothing to neutralize.
+      } else if (agent && typeof agent._getConsoleProcessList === "function") {
+        agent._getConsoleProcessList = () => Promise.resolve([] as number[]);
+      } else if (!warnedPtyConsoleListUnneutralizable) {
+        warnedPtyConsoleListUnneutralizable = true;
+        // eslint-disable-next-line no-console
+        console.warn(`[pty] ${sessionId} WARNING: node-pty's _getConsoleProcessList hook is missing or not a function (node-pty changed?) — cannot neutralize its delayed stale-pid kill; falling back to node-pty's own kill (card 2f7474ed). Update killPtyIdentitySafe.`);
+      }
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.warn(`[pty] ${sessionId} killPtyIdentitySafe: neutralization threw (${(err as Error).message}) — falling back to node-pty's own kill`);
+    }
+  }
+  pty.kill();
+}
+
 /**
  * Owns all interactive `claude` ptys. Independent of any browser — sessions live here.
  * Implements the spike-validated gate-free spawn recipe (acceptEdits + allowlist,
@@ -8603,7 +8648,7 @@ export class PtyHost {
     live.submitCancelGen++;
     if (mode === "hard") {
       live.killed = true;
-      live.pty.kill();
+      killPtyIdentitySafe(live.pty, sessionId);
       // Card 2897acc4 (S2), codex mirror of claude's own stop() hard branch — see its own comment.
       this.scheduleRootVerify(sessionId, live.pid, "hard-stop", live);
       return;
@@ -8623,7 +8668,7 @@ export class PtyHost {
       // eslint-disable-next-line no-console
       console.log(`[pty] ${sessionId} codex graceful stop: still live after ${GRACEFUL_STOP_KILL_MS}ms — escalating to hard kill`);
       live.killed = true;
-      live.pty.kill();
+      killPtyIdentitySafe(live.pty, sessionId);
       // Card 2897acc4 (S2): same post-kill verification as the hard branch above.
       this.scheduleRootVerify(sessionId, live.pid, "hard-stop", live);
     }, GRACEFUL_STOP_KILL_MS);
@@ -15879,7 +15924,7 @@ export class PtyHost {
       // Card bb3d9005 (S1): set BEFORE kill() — see Live.killed's own doc. `alive` won't flip to false
       // until the async 'exit' event; `killed` closes the write-after-destroy race in that window.
       live.killed = true;
-      live.pty.kill(); // TerminateProcess on Windows; node-pty's conpty kill path walks _getConsoleProcessList() to kill the tree (not a Job Object — node-pty@1.1.0 has none)
+      killPtyIdentitySafe(live.pty, sessionId); // node-pty's win32 non-DLL delayed console-list kill is neutralized there (card 2f7474ed); tree cleanup = reapOrphanedDescendants/verifyRootDeadOrForceKill (not a Job Object)
       // Card 2897acc4 (S2): a hard stop used to be pure fire-and-forget — nothing ever confirmed the kill
       // above actually took effect. Verify after a bounded settle window; force-kills + reports if not.
       this.scheduleRootVerify(sessionId, live.pid, "hard-stop", live);
@@ -15947,7 +15992,7 @@ export class PtyHost {
       console.log(`[pty] ${sessionId} graceful stop: still live after ${GRACEFUL_STOP_KILL_MS}ms — escalating to hard kill`);
       // Card bb3d9005 (S1): same ordering as the hard-stop branch above — set BEFORE kill().
       live.killed = true;
-      live.pty.kill();
+      killPtyIdentitySafe(live.pty, sessionId);
       // Card 2897acc4 (S2): same post-kill verification as stop()'s own hard branch — see its own comment.
       this.scheduleRootVerify(sessionId, live.pid, "hard-stop", live);
     }, GRACEFUL_STOP_KILL_MS);

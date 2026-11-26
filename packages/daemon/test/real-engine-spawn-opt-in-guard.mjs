@@ -111,6 +111,7 @@ const EXPECTED_FIRST_IMPORT = 'import "./_real-engine-opt-in.mjs";';
 const NON_ENGINE_ALLOWLIST = {
   "pty-root-reap-posix-lstart-real-spawn": "spawns a throwaway `node -e` process via node:child_process.spawn(process.execPath, ...) — never claude/codex.",
   "pty-root-reap-win32-ticks-real-spawn": "spawns cmd.exe directly via node-pty — never claude/codex.",
+  "pty-hard-stop-win32-no-stale-pid-kill": "spawns cmd.exe + ping via node-pty directly, with process.kill replaced by a recorder — never claude/codex.",
   "guard-child-process-wrap-fidelity": "spawns a throwaway `node -e` process (process.execPath) via spawnPty, to test the test-registry pid-wrap fidelity — never claude/codex.",
   "emfile-enfile-spawn-survival": "mocks node:child_process's own ChildProcess.spawn()/._handle.spawn to test EMFILE/ENFILE fd-exhaustion handling against git/bounded.ts — never a real OS spawn of git, let alone claude/codex.",
 };
