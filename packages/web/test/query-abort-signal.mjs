@@ -127,7 +127,7 @@ const settleWithin = (p, ms, label) =>
   const walk = (u) => readdirSync(u, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(new URL(`${e.name}/`, u)) : /\.tsx?$/.test(e.name) ? [new URL(e.name, u)] : []);
   const files = walk(src);
   assert.ok(files.length > 100, `precondition: scanned the real tree (${files.length} files)`);
-  const bare = files.flatMap((f) => unsignalledQueryFns(readFileSync(f, "utf8")).map((s) => `${f.pathname.split("/src/")[1]}: ${s}`));
+  const bare = files.flatMap((f) => unsignalledQueryFns(readFileSync(f, "utf8")).map((s) => `${f.pathname.slice(src.pathname.length)}: ${s}`));
   assert.deepEqual(bare, [
     "pages/Schedules.tsx: queryFn: () => api.previewSchedule(cron)", // POST
     "pages/Vault.tsx: queryFn: () => api.vaultRawHead(projectId, path)", // HEAD

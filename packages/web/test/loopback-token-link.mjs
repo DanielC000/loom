@@ -441,7 +441,7 @@ check("no variant promises that writes still work", () => {
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
   d.isDirectory() ? walk(new URL(`${d.name}/`, dir)) : /\.tsx?$/.test(d.name) ? [new URL(d.name, dir)] : []);
 const srcFiles = walk(new URL("../src/", import.meta.url));
-const relative = (f) => f.pathname.split("/src/")[1];
+const relative = (f) => f.pathname.slice(new URL("../src/", import.meta.url).pathname.length);
 
 check("the storage key is named in ONE file — nobody else can reach the live credential slot", () => {
   assert.ok(srcFiles.length > 20, "the scan must actually see the source tree");

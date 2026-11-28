@@ -77,6 +77,8 @@ check("errorText swaps the guard 401 for the banner pointer and passes everythin
 
 const walkTsx = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
   d.isDirectory() ? walkTsx(new URL(`${d.name}/`, dir)) : d.name.endsWith(".tsx") ? [new URL(d.name, dir)] : []);
+// Name relative to the walked src root; never split the absolute path on "/src/" (a checkout under a `src/` dir breaks that).
+const srcRelative = (f) => f.pathname.slice(new URL("../src/", import.meta.url).pathname.length);
 // Strips comments first so prose describing the rule (e.g. "window.alert()") isn't read as code.
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");
 
@@ -110,7 +112,7 @@ check("no mutation's error is rendered via a raw .message — use errorText()", 
     const names = mutationNamesIn(stripComments(raw));
     if (names.size === 0) continue;
     scanned += names.size;
-    if (rawMessageRe(names).test(raw)) bad.push(f.pathname.split("/src/")[1]);
+    if (rawMessageRe(names).test(raw)) bad.push(srcRelative(f));
   }
   assert.ok(scanned > 100, `the scan must actually see the mutations (saw ${scanned})`);
   assert.deepEqual(bad, [], "raw mutation-error .message render(s) — use errorText()");
@@ -175,7 +177,7 @@ check("no mutation alerts its own failure — main.tsx's MutationCache owns that
     for (const b of mutationBlocks(src)) {
       scanned++;
       const handler = onErrorValue(b.text);
-      if (handler && alertsSomehow(handler)) bad.push(`${f.pathname.split("/src/")[1]}: ${handler.trim().slice(0, 80)}`);
+      if (handler && alertsSomehow(handler)) bad.push(`${srcRelative(f)}: ${handler.trim().slice(0, 80)}`);
     }
   }
   assert.ok(scanned > 100, `the scan must actually see the mutations (saw ${scanned})`);
@@ -213,7 +215,7 @@ check("every mutation that surfaces its own error sets meta.inlineError", () => 
       const rendersErr = new RegExp("\\b" + name.replace(/\$/g, "\\$") + "\\.(error|isError)\\b").test(outside);
       const ownsError = /\bonError\s*:/.test(b.text);
       if (rendersErr || ownsError) {
-        bad.push(`${f.pathname.split("/src/")[1]} [${name}] ${rendersErr ? "renders .error" : "has its own onError"}`);
+        bad.push(`${srcRelative(f)} [${name}] ${rendersErr ? "renders .error" : "has its own onError"}`);
       }
     }
   }
