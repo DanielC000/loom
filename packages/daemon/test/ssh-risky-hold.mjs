@@ -304,14 +304,14 @@ try {
     // (a) a manager-shaped session with an ssh grant holds a command, then tries to question_resolve it itself
     const hm = await run("M1", rw, "reboot m1");
     check("14a the manager-shaped session's risky command is held", hm.status === "awaiting-owner-approval");
-    const resolved = resolveQuestionForAgent(db, "M1", hm.approvalRequestId, "authorize", "owner said yes", false);
+    const resolved = resolveQuestionForAgent(db, "M1", hm.approvalRequestId, "authorize", "owner said yes", null);
     check("14b question_resolve on its OWN ssh hold is refused", "error" in resolved && /owner in the decision inbox/.test(resolved.error));
     check("14c the hold is still pending and answeredVia is null", db.getQuestion(hm.approvalRequestId).state === "pending" && !db.getQuestion(hm.approvalRequestId).answeredVia);
     const again = await run("M1", rw, "reboot m1");
     check("14d the next ssh_exec still does not run (same pending hold)", again.ok !== true && again.approvalRequestId === hm.approvalRequestId && !calls.includes("reboot m1"));
     // (b) control: question_resolve works on an ordinary pending permission ask by the same session
     db.insertQuestion({ id: "q-m1-generic", sessionId: "M1", filedBySessionId: "M1", projectId: P, type: "permission", title: "G", body: "b", options: null, recommendation: null, taskId: null, permissionAction: "ordinary", state: "pending", chosenOption: null, note: null, createdAt: now, answeredAt: null, consumedAt: null, attachments: [] });
-    const okResolve = resolveQuestionForAgent(db, "M1", "q-m1-generic", "authorize", "owner said yes", false);
+    const okResolve = resolveQuestionForAgent(db, "M1", "q-m1-generic", "authorize", "owner said yes", null);
     check("14e (control) the same resolve path DOES work for an ordinary permission ask", okResolve.resolved === true);
     check("14e2 the marker stays NULL on a question_resolve answer (agent path)", !db.getQuestion("q-m1-generic").answeredVia);
     db.insertQuestion({ id: "q-m1-decision", sessionId: "M1", filedBySessionId: "M1", projectId: P, type: "decision", title: "D", body: "b", options: ["a", "b"], recommendation: null, taskId: null, permissionAction: null, state: "pending", chosenOption: null, note: null, createdAt: now, answeredAt: null, consumedAt: null, attachments: [] });

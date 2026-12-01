@@ -1328,6 +1328,12 @@ export function nextComposerLen(prevLen: number, data: string, imageKey?: string
   return len;
 }
 
+/** @decision 1262d003 — the ONLY normalisation applied when comparing a raw-terminal reconstruction with
+ *  the engine's hook.prompt: trim + CRLF→LF. Never loosen (placeholders/chips must refuse, visibly). */
+export function normalizeRawOwnerPrompt(s: string): string {
+  return s.replace(/\r\n/g, "\n").trim();
+}
+
 /**
  * Card 0f9268cc: mirrors `nextComposerLen`'s exact parsing model, but tracks the raw-terminal draft's
  * actual TEXT (not just its length) and reports a genuine SUBMIT — an Enter that frees the box OUTSIDE a
@@ -3548,6 +3554,9 @@ interface Live {
   // check. This is a UX/correctness bound, not a trust one — a stale value is always genuinely
   // human-typed text, just possibly typed for a different purpose than the turn it would land on.
   pendingRawOwnerSubmitAt: number | null;
+  // @decision 1262d003 — the `ownerAttributionSeq` rank minted when pendingRawOwnerSubmit was AUTHORED
+  // (writeStdin), never at drop time; the marker is stamped with it. Cleared with pendingRawOwnerSubmit.
+  pendingRawOwnerSubmitSeq: number | null;
   // @decision d326c3c2 — timestamp/gen ONLY (never the discarded text) of a fresh raw owner submit
   // discarded by the submitWasOutstanding race below; never widen this to carry content.
   raceDiscardedOwnerSubmitAt: number | null;
@@ -3556,6 +3565,10 @@ interface Live {
   // `attributeOwnerText` compares by RANK, never wall-clock time (millisecond ties are routine under fast,
   // synchronous execution).
   raceDiscardedOwnerSubmitSeq: number | null;
+  // @decision 1262d003 — WHY the marker above is set: "race" (a submit()'s own Enter was outstanding) or
+  // "unverified" (a raw owner submit dropped unattributed). Written only by `markOwnerRawSubmitDropped`
+  // (five call sites); read only while the marker is set, so no clear site needs to reset it.
+  raceDiscardedOwnerSubmitReason: "race" | "unverified" | null;
   // @decision 2400d0bc — a per-session monotonic counter, incremented once per genuine owner-text capture
   // or race-discard event; the ONLY source of `ownerTextSeq`/`lastPromptOwnerTextSeq`/
   // `raceDiscardedOwnerSubmitSeq`. Never read directly for anything but minting the next rank.
@@ -7167,9 +7180,11 @@ export class PtyHost {
       lastRawSubmit: null,
       pendingRawOwnerSubmit: null,
       pendingRawOwnerSubmitAt: null,
+      pendingRawOwnerSubmitSeq: null,
       raceDiscardedOwnerSubmitAt: null,
       raceDiscardedOwnerSubmitGen: null,
       raceDiscardedOwnerSubmitSeq: null,
+      raceDiscardedOwnerSubmitReason: null,
       ownerAttributionSeq: 0,
       firstTurnStarted: false, // flips true on the first UserPromptSubmit — see scheduleKickoffGuarantee/healIfStuck
       enterConfirmed: true, // no submit() outstanding yet — nothing has called submit() for this pty at spawn time — see submit()'s reset
@@ -7484,8 +7499,8 @@ export class PtyHost {
       mcpSeen: true, mcpSeenWaiters: [], mcpRouterSeenAt: new Map(), // a shell/canned entry never mounts loom-orchestration — inert/unreachable, seeded true like ready
       lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0,
       pending: [], stopping: false, drainHeld: false, rateLimited: false, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
-      pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null,
-      raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, ownerAttributionSeq: 0,
+      pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null, pendingRawOwnerSubmitSeq: null,
+      raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, raceDiscardedOwnerSubmitReason: null, ownerAttributionSeq: 0,
       firstTurnStarted: true, // not applicable (no kickoff to guarantee) — seeded true so the fresh-spawn checks are trivially satisfied
       enterConfirmed: true, // not applicable (deliverHook/submit's verify-retry never runs for a shell/canned kind)
       submitGeneration: 0,
@@ -8812,8 +8827,8 @@ export class PtyHost {
       mcpSeen: true, mcpSeenWaiters: [], mcpRouterSeenAt: new Map(), // a shell/canned entry never mounts loom-orchestration — inert/unreachable, seeded true like ready
       lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0,
       pending: [], stopping: false, drainHeld: false, rateLimited: false, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
-      pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null,
-      raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, ownerAttributionSeq: 0,
+      pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null, pendingRawOwnerSubmitSeq: null,
+      raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, raceDiscardedOwnerSubmitReason: null, ownerAttributionSeq: 0,
       firstTurnStarted: true, // not applicable (no kickoff to guarantee) — seeded true so the fresh-spawn checks are trivially satisfied
       enterConfirmed: true, // not applicable (deliverHook/submit's verify-retry never runs for a shell/canned kind)
       submitGeneration: 0,
@@ -10110,18 +10125,38 @@ export class PtyHost {
           // Card fca6af6d: fresh alone is not enough — a raced-in raw line confirmed by a submit()'s OWN
           // outstanding Enter (submitWasOutstanding) must NOT be credited to that submit-originated turn.
           if (fresh && !submitWasOutstanding) {
-            this.attributeOwnerText(live, live.pendingRawOwnerSubmit);
+            // @decision 1262d003 — a raw-terminal reconstruction is attested ONLY when the engine's own
+            // hook.prompt confirms it (trim + CRLF→LF, nothing looser); a mismatch attributes nothing.
+            const reported = typeof hook.prompt === "string" ? normalizeRawOwnerPrompt(hook.prompt) : null;
+            if (reported === null || reported === normalizeRawOwnerPrompt(live.pendingRawOwnerSubmit)) {
+              this.attributeOwnerText(live, live.pendingRawOwnerSubmit);
+            } else {
+              // Lengths only — never content (log-message-content-gate).
+              // eslint-disable-next-line no-console
+              console.warn(`[owner-text] ${sessionId} raw-terminal reconstruction not confirmed by hook.prompt (reconstructedLen=${live.pendingRawOwnerSubmit.length} reportedLen=${reported.length}) — not attributed`);
+              live.activeTurnOwnerText = null;
+              this.markOwnerRawSubmitDropped(live, "unverified");
+            }
           } else if (fresh && submitWasOutstanding) {
             // @decision d326c3c2 — a genuine owner line raced in and was discarded here by design
             // (fca6af6d); record ONLY that it happened (timestamp/gen), never the text, so
             // question_resolve's fallback can refuse instead of quoting a stale earlier owner turn.
-            live.raceDiscardedOwnerSubmitAt = Date.now();
-            live.raceDiscardedOwnerSubmitGen = live.submitGeneration;
-            // @decision 2400d0bc — the ordering rank attributeOwnerText compares against.
-            live.raceDiscardedOwnerSubmitSeq = this.nextOwnerAttributionSeq(live);
+            this.markOwnerRawSubmitDropped(live, "race");
+          } else {
+            // @decision 1262d003 — a STALE (>RAW_OWNER_SUBMIT_TTL_MS) owner raw submit is dropped unattributed;
+            // the owner's real words were never captured, so the fallback must not quote an older turn.
+            this.markOwnerRawSubmitDropped(live, "unverified");
           }
           live.pendingRawOwnerSubmit = null;
           live.pendingRawOwnerSubmitAt = null;
+          live.pendingRawOwnerSubmitSeq = null;
+        } else if (
+          !submitWasOutstanding && typeof hook.prompt === "string" && hook.prompt.trim() !== "" &&
+          !isEngineTaskNotificationReport(hook.prompt)
+        ) {
+          // @decision 1262d003 — a prompt with no submit() outstanding and no reconstruction pending is an
+          // owner terminal turn Loom never captured (history recall); mark it, never quote an older turn.
+          this.markOwnerRawSubmitDropped(live, "unverified");
         }
         // @decision 7114838d — frame-splice detector: LOG-ONLY (fixes nothing, unblocks 3ce3fa39), compares
         // hook.prompt vs live.lastPrompt, gated on submitWasOutstanding. 4 predictions pre-registered
@@ -12128,6 +12163,12 @@ export class PtyHost {
     return this.live.get(sessionId)?.raceDiscardedOwnerSubmitAt != null;
   }
 
+  /** @decision 1262d003 — why the marker is set; null when it is not. Only question_resolve's wording reads it. */
+  getOwnerSubmitDiscardReason(sessionId: string): "race" | "unverified" | null {
+    const live = this.live.get(sessionId);
+    return live?.raceDiscardedOwnerSubmitAt != null ? (live.raceDiscardedOwnerSubmitReason ?? "race") : null;
+  }
+
   /**
    * Companion Trust Window (Companion Capability & Permission-Lever Framework, card 0): the AUTHENTICATED
    * sender id of the session's IN-FLIGHT turn, for a GROUP-scope companion route only — null for a DM
@@ -13252,6 +13293,21 @@ export class PtyHost {
     return ++live.ownerAttributionSeq;
   }
 
+  /** @decision 1262d003 — the ONE writer of the owner-submit-dropped marker (timestamp/gen/rank/reason, never
+   *  text). Every owner raw submit that ends up dropped unattributed goes through here; a later marker
+   *  overwrites an earlier one (newest reason wins). RANK: the raw submit's own AUTHORING rank
+   *  (`pendingRawOwnerSubmitSeq`) when one is still captured — callers must invoke this BEFORE clearing the
+   *  pending fields — so an owner composer entry enqueued after the raw submit outranks the marker; only the
+   *  history-recall site (no pending reconstruction at all) mints at the drop point.
+   *  The marker's rank never decreases (an older captured rank cannot lower a newer marker). */
+  private markOwnerRawSubmitDropped(live: Live, reason: "race" | "unverified"): void {
+    live.raceDiscardedOwnerSubmitAt = Date.now();
+    live.raceDiscardedOwnerSubmitGen = live.submitGeneration;
+    const rank = live.pendingRawOwnerSubmitSeq ?? this.nextOwnerAttributionSeq(live);
+    live.raceDiscardedOwnerSubmitSeq = Math.max(rank, live.raceDiscardedOwnerSubmitSeq ?? 0);
+    live.raceDiscardedOwnerSubmitReason = reason;
+  }
+
   /**
    * @decision 2400d0bc — `capturedSeq` is the RANK (never wall-clock) at which `ownerText` was genuinely
    * authored; `undefined` defaults to a freshly-minted one (an ordinary, non-replay attribution). Does
@@ -13339,8 +13395,13 @@ export class PtyHost {
     // Card b4b9b707 (SECURITY INVARIANT): submit() is the SOLE gateway every Loom-originated turn goes
     // through, so clearing pendingRawOwnerSubmit HERE — before a single byte of THIS turn's text is
     // written — guarantees it can never survive into a turn submit() originates. See the field's doc.
+    // @decision 1262d003 — mark UNCONDITIONALLY (never gated on this submit carrying owner text: a multi-sender
+    // batch fails closed and a queued entry can rank older); the 2400d0bc rank rule decides whether the
+    // attribution below clears it.
+    if (live.pendingRawOwnerSubmit !== null) this.markOwnerRawSubmitDropped(live, "unverified");
     live.pendingRawOwnerSubmit = null;
     live.pendingRawOwnerSubmitAt = null;
+    live.pendingRawOwnerSubmitSeq = null;
     // Pin this turn's ORIGINATING route (Loom Companion), SYNCHRONOUSLY — before the async writeChunked, so
     // it's in place the instant the agent processes the turn and can chat_reply. null for every non-companion
     // turn (route undefined). `lastPromptRoute` mirrors `lastPrompt` so a rate-limit replay keeps the route.
@@ -13893,8 +13954,10 @@ export class PtyHost {
             // `healIfStuck`'s staleMs choice). Knock-on effect checked (UserPromptSubmit's own handler,
             // `submitWasOutstanding = !live.enterConfirmed`): a real-but-LATE hook racing this suppression
             // will see `submitWasOutstanding=false` instead of true, skipping only its OWN diagnostic-only
-            // `[submit] CONFIRMED`/`[prompt-echo]` logging for this generation — nothing correctness-
-            // relevant, since this path never calls `requeueGiveUpOrigin`, so `live.ambiguousDispatches`/
+            // `[submit] CONFIRMED`/`[prompt-echo]` logging for this generation. Its raw-owner-text confirm
+            // (card 1262d003) also reads that flag, so a pending raw owner submit hit by such a late hook
+            // is marked "unverified" instead of attributed — it fails toward refusal, never a wrong quote.
+            // This path never calls `requeueGiveUpOrigin`, so `live.ambiguousDispatches`/
             // `live.retiredGiveUpSignatures` have no entry for this generation for that late hook to find.
             l2.enterConfirmed = true;
             l2.firstTurnStarted = true;
@@ -15811,6 +15874,8 @@ export class PtyHost {
         // Card b4b9b707: same capture, SEPARATE field/lifecycle — see Live.pendingRawOwnerSubmit's doc.
         live.pendingRawOwnerSubmit = draft.submitted;
         live.pendingRawOwnerSubmitAt = Date.now();
+        // @decision 1262d003 — the rank is minted when the raw submit is AUTHORED, never at drop time.
+        live.pendingRawOwnerSubmitSeq = this.nextOwnerAttributionSeq(live);
       }
       // @decision 2521bf51 — `writeStdin` arms the hold on `draft.submitted !== null` ALONE, never
       // `wasDirty && composerLen===0`: a lone chunk (e.g. "abc\r") can dirty AND free the composer

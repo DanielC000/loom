@@ -4628,8 +4628,8 @@ export class OrchestrationMcpRouter {
         inputSchema: strictShape({ questionId: z.string(), chosenOption: z.string().optional() }),
       },
       async ({ questionId, chosenOption }) => {
-        const { ownerText, raceDiscarded } = resolveOwnerTextForQuestionResolve(pty, managerSessionId);
-        const result = resolveQuestionForAgent(db, managerSessionId, questionId, chosenOption, ownerText, raceDiscarded);
+        const { ownerText, discard } = resolveOwnerTextForQuestionResolve(pty, managerSessionId);
+        const result = resolveQuestionForAgent(db, managerSessionId, questionId, chosenOption, ownerText, discard);
         // Card 788ed7f4: resolving a pending Request is a disposition — clear any open "owner message
         // left without a disposition" episode for THIS session, by occurrence alone (no content matching).
         if (!("error" in result)) db.clearPendingOwnerMessage(managerSessionId);

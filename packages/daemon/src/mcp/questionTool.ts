@@ -744,12 +744,14 @@ export interface OwnerTextPtySource {
   getActiveTurnOwnerText(sessionId: string): string | null;
   getRecentOwnerTurns?(sessionId: string): string[];
   hasRaceDiscardedOwnerSubmit?(sessionId: string): boolean;
+  getOwnerSubmitDiscardReason?(sessionId: string): "race" | "unverified" | null;
 }
 
 /**
- * `question_resolve`'s ownerText/raceDiscarded derivation, shared verbatim by BOTH registrations
+ * `question_resolve`'s ownerText/dropped-submit derivation, shared verbatim by BOTH registrations
  * (`mcp/orchestration.ts`, `mcp/platform.ts`) so they can never drift apart on this logic the way the
- * plain inline fallback expression once could have (card d326c3c2). `raceDiscarded` is checked ONLY in
+ * plain inline fallback expression once could have (card d326c3c2). The dropped-submit marker (a race
+ * discard OR an unverified/superseded raw owner submit) is checked ONLY in
  * the fallback — see `resolveQuestionForAgent`'s own doc for why it's independent of whatever `ownerText`
  * resolves to.
  *
@@ -760,12 +762,17 @@ export interface OwnerTextPtySource {
 export function resolveOwnerTextForQuestionResolve(
   pty: OwnerTextPtySource | undefined,
   sessionId: string,
-): { ownerText: string | null; raceDiscarded: boolean } {
+): { ownerText: string | null; discard: OwnerSubmitDiscard } {
   const activeOwnerText = pty?.getActiveTurnOwnerText(sessionId) ?? null;
-  const raceDiscarded = activeOwnerText === null && (pty?.hasRaceDiscardedOwnerSubmit?.(sessionId) ?? false);
+  const marked = activeOwnerText === null && (pty?.hasRaceDiscardedOwnerSubmit?.(sessionId) ?? false);
   const ownerText = activeOwnerText ?? pty?.getRecentOwnerTurns?.(sessionId)?.[0] ?? null;
-  return { ownerText, raceDiscarded };
+  // @decision 1262d003 — the single source of the reason: a marker with no reason reader is the legacy "race".
+  const discard: OwnerSubmitDiscard = marked ? (pty?.getOwnerSubmitDiscardReason?.(sessionId) ?? "race") : null;
+  return { ownerText, discard };
 }
+
+/** @decision 1262d003 — why an owner terminal submit was dropped unattributed; null = nothing was dropped. */
+export type OwnerSubmitDiscard = null | "race" | "unverified";
 
 /**
  * `question_resolve` — the shared implementation behind BOTH manager (`mcp/orchestration.ts`) and Lead
@@ -794,8 +801,9 @@ export function resolveOwnerTextForQuestionResolve(
  * validation): an unknown session/question; a question asked by a DIFFERENT agent lineage; a
  * non-'pending' question (an answered/consumed/cancelled question is never re-answered); `null`
  * `ownerText` (no owner-authored turn at all yet this session — nothing to attest, current or recent);
- * `raceDiscarded` (card d326c3c2 — a fresh raw-terminal owner reply raced an already-outstanding submit()
- * and was discarded rather than misattributed; falling back to `getRecentOwnerTurns[0]` here would
+ * a dropped-owner-submit marker (a fresh raw-terminal owner reply raced an already-outstanding submit()
+ * and was discarded, OR was never confirmed/was superseded by a Loom submit — either way never
+ * misattributed; falling back to `getRecentOwnerTurns[0]` here would
  * silently quote a STALE, earlier owner turn as if it answered the owner's latest, lost reply — refused
  * instead, checked BEFORE the `ownerText === null` case so a stale fallback value is never reached);
  * `type:"credential"` (secrets stay on the encrypted human-only REST flow, never chat text); and a
@@ -813,9 +821,18 @@ export function resolveQuestionForAgent(
   questionId: string,
   chosenOption: string | undefined,
   ownerText: string | null,
-  raceDiscarded: boolean,
+  discard: OwnerSubmitDiscard,
 ): { resolved: true; questionId: string; chosenOption: string | null; note: string } | { error: string } {
-  if (raceDiscarded) {
+  if (discard === "unverified") {
+    return {
+      error: "a reply typed directly in the terminal could not be verified against what the engine " +
+        "actually received (the terminal's keystrokes can't be replayed exactly — e.g. after editing, " +
+        "pasting or recalling text) — rather than risk recording the wrong text, nothing was attributed. " +
+        "Ask the owner to send the reply again from the chat composer, or have them answer via the web " +
+        "Requests UI instead.",
+    };
+  }
+  if (discard === "race") {
     return {
       error: "a reply typed directly in the terminal raced an in-flight agent turn and wasn't captured " +
         "— rather than risk recording the wrong turn's text, nothing was attributed. Ask the owner to " +
