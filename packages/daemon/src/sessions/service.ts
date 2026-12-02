@@ -16,6 +16,7 @@ import {
 // Card 66b1b40d: its own statement (not folded into the import above). orchestration-mcp-role-guard.mjs now matches the
 // `usesOrchestrationMcp` import as a whole statement, so the split is no longer load-bearing for that guard.
 import { resolveHarnessConfig, harnessDefaultForRole } from "@loom/shared";
+import type { SessionModalHold } from "@loom/shared";
 import { CODEX_RESTRICTED_TOOLS_REASON, codexIncompatibilities, TRANSCRIPT_ROOT_DENY_ROLES, codexTranscriptRoleForcedClaudeReason, isForcedRoleFreshStart, type CodexCompatInput, type CodexIncompatibility } from "../profiles/codex-compat.js";
 import { agentAssignableProfileError, agentRebindRestrictedToolsWideningError, agentCredentialGrantRoleChangeOnRebindError, boundAgentCredentialGrantRoleChangeError, explicitRoleGrantCarryoverError, sessionSkillsForRole, lockedRoleSkillsDroppedReason } from "../profiles/validate.js";
 import { grantFieldsOf, PROFILE_DELETE_BACKSTOP_FIELDS, computeProfileDeleteGrantReach, fileProfileDeleteGrantReachEvent, recordAgentProfileRebindReach, rebindWideningFields, type AgentRebindReach } from "../profiles/grantReach.js";
@@ -11747,6 +11748,13 @@ export class SessionService {
     return r;
   }
 
+  /** Card 91d182c6 — the live mid-session modal hold for the `/api/sessions` + `/ws/fleet` projection;
+   *  null = not held / not live. Optional-call: test fakes of PtyHost need not implement it. */
+  peekModalHold(sessionId: string): SessionModalHold | null {
+    const held = this.pty.getMidSessionModal?.(sessionId) ?? null;
+    return held ? { since: new Date(held.since).toISOString(), signature: held.signature } : null;
+  }
+
   /** @decision 3a2dac9c — walks the recycle lineage to find a predecessor's still-running merge op
    *  (a bare peek on the successor's id goes blind to it); `predecessorSessionId` attributes a hit that
    *  isn't this session's own. */
@@ -14106,6 +14114,9 @@ export class SessionService {
    * way treating "unknown" the same as "live and stuck" previously did.
    */
   handleClaudeBootDialogStuck(sessionId: string, info: { timeoutMs: number; signatureName: string | null; role: SessionRole | null; phase?: "boot" | "mid-session"; escalation?: boolean; modeMismatch?: { target: string; landed: string } }): void {
+    // Card 91d182c6: a hold engaging changes the session's projected `modalHold`, which lives in PtyHost memory,
+    // not in a sessions-table column, so nothing else would re-push the row to /ws/fleet.
+    if (info.phase === "mid-session" && !info.modeMismatch) this.db.markSessionChanged(sessionId);
     const s = this.db.getSession(sessionId);
     if (info.modeMismatch) {
       // @decision f951417c — the boot mode-cycle never pressed (a write-blocking modal outlasted its bounded wait): file ONE
@@ -14467,6 +14478,7 @@ export class SessionService {
    */
   handleClaudeBootDialogResolved(sessionId: string): void {
     try {
+      this.db.markSessionChanged(sessionId); // card 91d182c6 — re-push the cleared `modalHold` (see handleClaudeBootDialogStuck)
       const trail = this.db.listEventsForWorkerKinds(sessionId, ["claude_boot_dialog_stuck", "claude_boot_dialog_resolved"]);
       const latest = trail[trail.length - 1];
       if (!latest || latest.kind !== "claude_boot_dialog_stuck") return; // no-op: nothing unpaired to resolve

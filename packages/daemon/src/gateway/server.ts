@@ -5279,7 +5279,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     deps.db.listAllSessions().map((s) => {
       const pm = deps.sessions.peekPendingMerge(s);
       const gatePhase = pm && pm.state === "running" ? deps.sessions.gatePhaseForOpId(pm.opId) : undefined;
-      return { ...s, pendingMerge: pm ? { opId: pm.opId, state: pm.state, startedAt: pm.startedAt, outcome: pm.outcome, gatePhase, predecessorSessionId: pm.predecessorSessionId } : null };
+      // modalHold (card 91d182c6): the live mid-session modal hold, mirrored by fleet-hub's session:upsert.
+      return { ...s, pendingMerge: pm ? { opId: pm.opId, state: pm.state, startedAt: pm.startedAt, outcome: pm.outcome, gatePhase, predecessorSessionId: pm.predecessorSessionId } : null, modalHold: deps.sessions.peekModalHold(s.id) };
     }));
 
   // Read-only vault browser (§7: no editing from the UI in phase 1).

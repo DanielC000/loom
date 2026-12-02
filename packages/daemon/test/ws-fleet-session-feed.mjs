@@ -78,7 +78,10 @@ const sessions = {
   // an id from either shape, matching the real contract this hermetic stand-in mocks.
   peekPendingMerge: (worker) => pendingMergeById.get(typeof worker === "string" ? worker : worker.id),
   gatePhaseForOpId: (opId) => gatePhaseByOpId.get(opId) ?? null,
+  // Card 91d182c6 — the in-memory mid-session modal hold, projected like pendingMerge.
+  peekModalHold: (id) => modalHoldById.get(id) ?? null,
 };
+const modalHoldById = new Map();
 
 const fleetHub = new FleetHub();
 const app = await buildServer({
@@ -192,6 +195,20 @@ try {
     upsert3?.session?.pendingMerge?.gatePhase === "queued");
   pendingMergeById.delete("S1");
   gatePhaseByOpId.delete("op-1");
+
+  // --- (4b) card 91d182c6: modalHold rides the upsert, and Db.markSessionChanged alone re-pushes the row
+  // (the hold lives in PtyHost memory, so no sessions-table write happens when it engages or clears).
+  check("(4b) modalHold is null on the upsert when the session is not held", upsert3?.session?.modalHold === null);
+  modalHoldById.set("S1", { since: now, signature: "unknown-modal" });
+  db.markSessionChanged("S1");
+  const upsertHeld = await inbox.next();
+  check("(4b) markSessionChanged alone emits an upsert carrying the engaged hold",
+    upsertHeld?.t === "session:upsert" && upsertHeld.session?.modalHold?.since === now
+      && upsertHeld.session.modalHold.signature === "unknown-modal");
+  modalHoldById.delete("S1");
+  db.markSessionChanged("S1");
+  const upsertReleased = await inbox.next();
+  check("(4b) and a second one carries the cleared hold (null)", upsertReleased?.t === "session:upsert" && upsertReleased.session?.modalHold === null);
 
   // --- (5) archiving emits session:remove (row now excluded from getSessionListItemById) --------------
   db.archiveSession("S1");

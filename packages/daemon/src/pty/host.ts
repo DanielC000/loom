@@ -12910,6 +12910,12 @@ export class PtyHost {
     return this.live.get(sessionId)?.midSessionModal?.since ?? null;
   }
 
+  /** Card 91d182c6 — the hold's start + the detector's signature, for the human session page; null = not held / not live. */
+  getMidSessionModal(sessionId: string): { since: number; signature: string | null } | null {
+    const held = this.live.get(sessionId)?.midSessionModal;
+    return held ? { since: held.since, signature: held.signature } : null;
+  }
+
   /** Manager-readable refusal for a Loom-originated interrupt/flush on a held pane; null = not held. */
   modalHoldRefusal(sessionId: string): string | null {
     const live = this.live.get(sessionId);

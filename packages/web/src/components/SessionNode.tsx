@@ -15,6 +15,8 @@ import { ReviewSurface } from "./ReviewSurface";
 import { WorkerLaneRail } from "./WorkerLaneRail";
 import { EventRow } from "./fleet";
 import { HarnessTag } from "./HarnessPicker";
+import { ModalHoldNotice } from "./ModalHold";
+import { activeModalHold } from "../lib/modalHold";
 import { Meter, Panel, StatusPill } from "./ui";
 import { color, font, fs } from "../theme";
 
@@ -35,7 +37,7 @@ import { color, font, fs } from "../theme";
  */
 export type SessionNodeRow = Pick<SessionListItem, "id"> &
   Partial<Pick<SessionListItem,
-    "role" | "busy" | "harness" | "projectId" | "projectName" | "agentName" | "taskId" | "model" | "ctxInputTokens" | "ctxTurns" | "gen" | "processState">>;
+    "role" | "busy" | "harness" | "projectId" | "projectName" | "agentName" | "taskId" | "model" | "ctxInputTokens" | "ctxTurns" | "gen" | "processState" | "modalHold">>;
 
 /**
  * Live-or-starting: the states in which this session still has a pty to reach. Everything the node
@@ -200,6 +202,10 @@ export function SessionNode({ session, tab = "terminal" }: {
         style={{ padding: "0 8px" }} />
     : undefined;
 
+  // Card 91d182c6: Loom has paused every write to this session on an on-screen prompt. The row's `modalHold`
+  // is pushed live over /ws/fleet when the hold engages or clears, so the notice comes and goes without a reload.
+  const modalHold = activeModalHold(session);
+
   return (
     <TerminalCard
       session={session}
@@ -211,6 +217,7 @@ export function SessionNode({ session, tab = "terminal" }: {
       onStop={() => stop.mutate(session.id)}
       stopPending={stop.isPending}
       actionsExtra={<>{endAction}<RepinGrantsControl session={session} /></>}
+      notice={modalHold ? <ModalHoldNotice sessionId={session.id} hold={modalHold} /> : undefined}
       readOnly={!liveish}
       maximizable
       showProject={false}

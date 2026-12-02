@@ -8738,6 +8738,11 @@ export class Db {
    * at the tail of EVERY sessions mutator (insert/archive/every `UPDATE sessions`). Best-effort, like
    * `appendEvent`'s eventListener dispatch: a listener fault must never break the mutator that triggered it.
    */
+  /** Card 91d182c6 — fire the session change-feed for a change that lives OUTSIDE the sessions table (e.g. the
+   *  in-memory modal hold projected onto `/api/sessions`). Best-effort, like every other notify. */
+  markSessionChanged(id: string): void {
+    this.notifySessionChanged(id);
+  }
   private notifySessionChanged(id: string): void {
     if (this.sessionChangeListener) {
       try { this.sessionChangeListener(id); } catch { /* listener faults never break a session write */ }

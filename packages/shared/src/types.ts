@@ -704,6 +704,14 @@ export interface RunEvent {
  * resolve normally to `"done"` — only a genuine exception settles `"failed"`), which is exactly what
  * `outcome` is for.
  */
+/** Card 91d182c6 — see `Session.modalHold`. */
+export interface SessionModalHold {
+  /** ISO instant the hold engaged. */
+  since: string;
+  /** The detector's name for the on-screen prompt (null only if none was recognized). */
+  signature: string | null;
+}
+
 export interface PendingMerge {
   /** The PendingOpRegistry op id — lets a viewer correlate this to its `worker_merge_confirm`. */
   opId: string;
@@ -1055,6 +1063,15 @@ export interface Session {
    * bottom-edge sweep/fill meter + live timer.
    */
   pendingMerge?: PendingMerge | null;
+  /**
+   * Card 91d182c6: the mid-session modal hold (card 20ff76de) — non-null while Loom has PAUSED every write
+   * to this live session because an unrecognized on-screen prompt is up. Projected onto `/api/sessions`
+   * and the `/ws/fleet` `session:upsert` from the in-memory PtyHost state (never a DB column); the daemon
+   * re-pushes the row when a hold engages or releases. Absent/null = not held (or not live). Drives the
+   * session page's "Resume deliveries" control. Read-only; the release itself is the human-only
+   * `POST /api/sessions/:id/modal-hold/release`.
+   */
+  modalHold?: SessionModalHold | null;
   /**
    * Spawn-origin marker, PINNED at spawn: true iff this manager was booted BY THE CRON SCHEDULER
    * (`Scheduler.tick()` → `startManager(agentId, prompt, {scheduled:true})`), false/absent for every

@@ -238,6 +238,7 @@ export function TerminalCard({
   atlasNode,
   renderBody,
   actionsExtra,
+  notice,
 }: {
   session: TerminalCardSession;
   height: number | string;
@@ -273,6 +274,10 @@ export function TerminalCard({
   renderBody?: (ctx: { maximized: boolean; hug: boolean; heightBudget?: number }) => ReactNode;
   /** Extra buttons appended after the standard action cluster. */
   actionsExtra?: ReactNode;
+  /** A standing notice above the panes (card 91d182c6: the session page's "deliveries paused" notice).
+   *  Absent ⇒ unchanged. Rendered by the Atlas node and the maximized overlay, not the classic HUG card,
+   *  whose height budget does not measure it. */
+  notice?: ReactNode;
 }) {
   void statusMode; // only "busy" is wired; non-busy variants carry a "title" override pill (see header note).
   // COMPANION GUARD (card 5c87f4b6) — the SURFACE half. TerminalPane self-guards its own stdin transport,
@@ -568,6 +573,7 @@ export function TerminalCard({
     <>
       {!atlasNode && task && <SessionTaskCard task={task} />}
       {tabBarNode}
+      {!hugMode && notice ? <div style={{ flexShrink: 0, marginBottom: 6 }}>{notice}</div> : null}
       {/* Terminal (default) OR — with tabs — the active pane. TerminalPane is mounted ONLY on the
           Terminal tab so a card viewing Transcript/Timeline/Diff holds no live pty websocket (single
           live terminal, mirroring the old SessionCockpit). overflow:hidden clips xterm's canvas to the
@@ -602,6 +608,7 @@ export function TerminalCard({
   const atlasMain = () => (
     <>
       {tabBarNode}
+      {notice}
       <div className="loom-atlas-nodepanes">
         {(!tabs || activeTab === "terminal") && (
           <div ref={paneWrapRef} className="loom-atlas-termbox" data-testid="session-node-pane-terminal">

@@ -164,6 +164,35 @@ try {
       ev.length === 1 && ev[0].detail.modeMismatch?.target === "default" && ev[0].detail.modeMismatch?.landed === "acceptEdits" && ev[0].detail.parentNudged === false && ev[0].detail.phase === "mid-session");
     check("(G) nobody is written to (the stuck session itself never; the parent is not nudged either)", pty.enqueueCalls.length === 0);
   }
+
+  // ===== (H) card 91d182c6: the session page's live signal. The hold lives in PtyHost memory, so the service must fire the
+  // session change-feed itself when it engages or releases; peekModalHold projects it for /api/sessions + /ws/fleet. =====
+  {
+    const pty = new PtyStub();
+    let hold = null;
+    pty.getMidSessionModal = () => hold;
+    const sessions = new SessionService(db, pty, new OrchestrationControl());
+    const wkr = `cmms-h-wkr-${sfx}`;
+    mkSession({ id: wkr, role: "worker" });
+    pty.setLive(wkr);
+    const changed = [];
+    const prevListener = db.sessionChangeListener;
+    db.sessionChangeListener = (id) => { if (id === wkr) changed.push(id); };
+    try {
+      check("(H) peekModalHold is null while not held", sessions.peekModalHold(wkr) === null);
+      hold = { since: Date.parse("2026-12-02T22:00:00.000Z"), signature: "unknown-modal" };
+      const p = sessions.peekModalHold(wkr);
+      check("(H) peekModalHold projects since (ISO) + signature", p?.since === "2026-12-02T22:00:00.000Z" && p.signature === "unknown-modal");
+      sessions.handleClaudeBootDialogStuck(wkr, { timeoutMs: 0, signatureName: "unknown-modal", role: "worker", phase: "mid-session" });
+      check("(H) engaging a mid-session hold fires the session change-feed", changed.length >= 1);
+      const n = changed.length;
+      sessions.handleClaudeBootDialogResolved(wkr);
+      check("(H) releasing it fires the change-feed again", changed.length === n + 1);
+      const m = changed.length;
+      sessions.handleClaudeBootDialogStuck(wkr, { timeoutMs: 0, signatureName: "unknown-modal", role: "worker", phase: "mid-session", modeMismatch: { target: "default", landed: "acceptEdits" } });
+      check("(H) a boot mode-cycle mismatch (not a hold) does not", changed.length === m);
+    } finally { db.sessionChangeListener = prevListener; }
+  }
 } finally {
   try { fs.rmSync(tmpHome, { recursive: true, force: true }); } catch { /* ignore */ }
 }

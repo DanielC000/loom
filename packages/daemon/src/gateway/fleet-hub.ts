@@ -146,7 +146,10 @@ export class FleetHub {
         const pendingMerge: PendingMerge | null = pm
           ? { opId: pm.opId, state: pm.state, startedAt: pm.startedAt, outcome: pm.outcome as PendingMerge["outcome"], gatePhase, predecessorSessionId: pm.predecessorSessionId }
           : null;
-        const session: SessionListItem & { pendingMerge: PendingMerge | null } = { ...row, pendingMerge };
+        // modalHold (card 91d182c6) mirrors the REST /api/sessions projection. Optional-call: a test-injected
+        // SessionService fake may not implement it.
+        const modalHold = this.sessions.peekModalHold?.(id) ?? null;
+        const session: SessionListItem & { pendingMerge: PendingMerge | null } = { ...row, pendingMerge, modalHold };
         this.broadcast({ t: "session:upsert", session });
       } catch { /* one dirty id's fault must never break the flush for the rest of the batch */ }
     }
