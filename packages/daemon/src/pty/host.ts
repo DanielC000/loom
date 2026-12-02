@@ -10129,7 +10129,12 @@ export class PtyHost {
             // hook.prompt confirms it (trim + CRLF→LF, nothing looser); a mismatch attributes nothing.
             const reported = typeof hook.prompt === "string" ? normalizeRawOwnerPrompt(hook.prompt) : null;
             if (reported === null || reported === normalizeRawOwnerPrompt(live.pendingRawOwnerSubmit)) {
-              this.attributeOwnerText(live, live.pendingRawOwnerSubmit);
+              // @decision 1405dce7 — attribute at the rank captured when the raw submit was AUTHORED, never a
+              // fresh hook-time mint: a composer entry enqueued between the raw Enter and this hook is newer
+              // than the raw submit and must outrank it. The seq is set and cleared together with the text, so a null
+              // here is unreachable; if it ever were reached it passes through as null = unknown rank (fails closed,
+              // never clears a marker), never a fresh mint.
+              this.attributeOwnerText(live, live.pendingRawOwnerSubmit, live.pendingRawOwnerSubmitSeq);
             } else {
               // Lengths only — never content (log-message-content-gate).
               // eslint-disable-next-line no-console

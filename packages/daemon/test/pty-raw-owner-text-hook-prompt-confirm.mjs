@@ -364,6 +364,21 @@ try {
     refusesUnverified("13 F", sid);
   }
   {
+    // 13 G (card 1405dce7): a CONFIRMED raw submit is attributed at its AUTHORING rank, not a fresh hook-time mint.
+    // Raw A Enter -> composer C enqueued (queued behind the active turn, newer rank) -> A's UPS confirms -> inbox_pull
+    // must attribute C (ring[0] === C); a hook-time mint ranked A above C and the pull skipped C.
+    const sid = newSession("PG");
+    activeAgentTurn(sid);
+    host.writeStdin(sid, "raw A\r");
+    host.enqueueStdin(sid, "composer C", "human", undefined, undefined, "agent", undefined, "composer C", undefined, HUMAN_COMPOSER_SENDER_ID);
+    check("13 G: precondition — C is queued and raw A is still pending", host.live.get(sid).pending.length === 1 && host.live.get(sid).pendingRawOwnerSubmit === "raw A");
+    submitHook(sid, "raw A");
+    check("13 G: raw A confirmed and attributed", host.getRecentOwnerTurns(sid)[0] === "raw A" && host.live.get(sid).pendingRawOwnerSubmit === null);
+    check("13 G: precondition — C is still queued", host.live.get(sid).pending.length === 1);
+    host.consumePending(sid);
+    check("13 G: inbox_pull attributes C — ring[0] is C, not the older raw A", host.getRecentOwnerTurns(sid)[0] === "composer C" && host.getActiveTurnOwnerText(sid) === "composer C");
+  }
+  {
     // Documented (not accidental) false-"unverified": a bare "y" typed to a TUI permission/resume prompt starts no
     // turn, so it stays pending; a later Loom submit() supersedes it and marks. Fails toward refusal.
     const sid = newSession("PY");
