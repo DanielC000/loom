@@ -50,6 +50,8 @@ export function deriveCrashOrphanedWorkers(db: Db, recovered: Session[]): CrashO
   const out: CrashOrphanedWorker[] = [];
   for (const w of recovered) {
     if (w.role !== "worker") continue;
+    // @decision e6277d9c — a PARKED worker is intentionally process-less: never auto-resumed by crash recovery.
+    if (db.isWorkerParked(w.id)) continue;
     if (!w.engineSessionId) continue;
     // A cached 'dead' stamp is RE-VERIFIED now rather than trusted outright (see above) — it
     // may be stale from an earlier watcher race on a transcript that's actually fine. A worker that was

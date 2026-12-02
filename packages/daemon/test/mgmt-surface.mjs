@@ -285,7 +285,7 @@ await M.close();
 //    (cancel only your own run_gate self-check), are the latest additions.)
 const W = await connect("mcp-orch", "W");
 const wTools = (await W.listTools()).tools.map((t) => t.name).sort();
-check(`role-gate: worker sees ONLY [directive_status, gate_cancel, gate_queue, gate_status, my_context, run_gate, worker_report] (got ${wTools.join(",")})`, wTools.join(",") === "directive_status,gate_cancel,gate_queue,gate_status,my_context,run_gate,worker_report");
+check(`role-gate: worker sees ONLY [directive_status, gate_cancel, gate_queue, gate_status, my_context, park_me, run_gate, worker_report] (got ${wTools.join(",")})`, wTools.join(",") === "directive_status,gate_cancel,gate_queue,gate_status,my_context,park_me,run_gate,worker_report");
 check("role-gate: worker sees NONE of the six management tools", six.every((t) => !wTools.includes(t)));
 await W.close();
 // A plain session gets no orchestration surface at all (404 → throw).

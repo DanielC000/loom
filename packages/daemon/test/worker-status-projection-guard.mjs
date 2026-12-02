@@ -97,7 +97,7 @@ const EXPECTED_KEYS = [
   "lastMismatchReplay", "lastMismatchFusion", "lastMismatchPastedContentWrapReplay", "lastMismatch",
   "lastMismatchNoticeSuppressed", "lastPasteTripwireGiveUp", "lastFlushAttribution", "pendingMerge", "worktreePathAliases",
   "reportedState", "awaitingReview", "staleReport", "directive", "staleDirective", "parkedDirective",
-  "archivedWithoutReport", "unresolvedCascade",
+  "archivedWithoutReport", "parked", "parkedWakeAt", "unresolvedCascade",
 ].sort();
 
 const assertKeySet = (actual, expected, label) => {

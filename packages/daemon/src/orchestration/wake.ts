@@ -80,11 +80,15 @@ export interface WakeServiceDeps {
 }
 
 /** Min delay floor (anti busy-poll: a wake is a WAIT primitive, not a poll loop). */
-const MIN_DELAY_SECONDS = 30;
+export const MIN_DELAY_SECONDS = 30;
 /** Max horizon — beyond this use a cron Schedule, not a one-shot wake. */
-const MAX_DELAY_SECONDS = 24 * 60 * 60;
+export const MAX_DELAY_SECONDS = 24 * 60 * 60;
 /** Per-session pending-wake cap (runaway guard). */
-const MAX_PENDING_PER_SESSION = 10;
+export const MAX_PENDING_PER_SESSION = 10;
+
+/** @decision e6277d9c — thrown by the injected `resume` dep when a due PARK wake finds its manager's worker
+ *  cap full: `tick` re-inserts the wake (a strict defer, like the usage-limit branch) instead of dropping it. */
+export class WakeDeferredError extends Error {}
 
 export interface ScheduleWakeInput {
   delaySeconds?: number;
@@ -241,6 +245,7 @@ export class WakeService {
           detail: { wakeId: w.id, wakeAt: w.wakeAt },
         });
       } catch (e) {
+        if (e instanceof WakeDeferredError) { this.deps.db.insertWake(w); continue; }
         // This catch covers ONLY a THROW: `isAlive` (never throws) or `resume()` (throws for an
         // unresumable/dead-transcript session — the "session is gone" case this event is named for).
         // Card 61a012ce: it does NOT, and never did, cover a held-but-undelivered delivery — `enqueueDurable`

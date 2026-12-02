@@ -74,6 +74,10 @@ worker's worktree (matched by executable path/cwd/command line, never a bare ima
 and doesn't stop the worker. Use it instead of hand-rolling a `kill`/`taskkill` yourself or asking
 the worker to (a raw kill may be blocked by Claude Code's auto-mode safety classifier).
 
+## Hold or bring back a worker: park, resume, recycle, revive, spawn
+
+Pick by what you want to keep. **`worker_park`** holds a worker through a PLANNED wait (e.g. between timed rounds): it frees the process's RAM, keeps the same conversation, task, worktree and branch, keeps its wakes, and never counts against your worker cap. Give it a timed wake (`minutes`/`wakeAt`; omitted, the 24h maximum applies, so a park is always bounded) or end the park yourself with **`worker_unpark`** (which also cancels that wake). A worker can park itself with `park_me`. Crash recovery never resumes a parked worker and its timed wake still fires; a graceful restart that lands while the park is still stopping the process can resume it once. If a due wake finds your cap full it is deferred and you get one `[loom:park-wake-deferred]` notice — free a slot or `worker_unpark` it once one frees. While a worker is parked you cannot spawn, recycle or revive onto its task; `worker_unpark` (or `worker_stop`) it first. **`worker_resume`** undoes a `worker_stop` (or brings back an unmerged exited worker): same engine session, context kept, optional `nudge`; a stop otherwise bars every automatic resume. Both resumes count against the cap like a spawn and are refused (not queued) when it is full. **`worker_recycle`** replaces a LIVE worker with a fresh-context session in the same worktree (for a bloated context). **`worker_revive`** forks a MERGED worker's history into a new worktree for a follow-up. **`worker_spawn`** starts clean. Prefer park for a known wait and resume to undo a stop; a stop-and-respawn discards recoverable context.
+
 ## A defect in an already-merged worker's commit
 
 **A defect found in an already-merged worker's commit → `worker_revive`, not a fresh guess.** After

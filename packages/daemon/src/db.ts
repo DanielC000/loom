@@ -8985,11 +8985,14 @@ export class Db {
    *  that was live across the recycle — see `resolveDispatcherSessionIds` above for the historical read
    *  that resolves the true original dispatcher instead. */
   reparentLiveWorkers(oldManagerId: string, newManagerId: string): number {
-    const ids = (this.db.prepare(
-      "SELECT id FROM sessions WHERE parent_session_id = ? AND process_state = 'live'",
-    ).all(oldManagerId) as Row[]).map((r) => r.id as string);
-    const changes = this.db.prepare("UPDATE sessions SET parent_session_id = ? WHERE parent_session_id = ? AND process_state = 'live'")
-      .run(newManagerId, oldManagerId).changes;
+    // @decision e6277d9c — a PARKED worker (exited by design, still the manager's) rides the recycle too.
+    const rows = this.db.prepare(
+      "SELECT id, process_state FROM sessions WHERE parent_session_id = ? AND (process_state = 'live' OR (role = 'worker' AND archived_at IS NULL))",
+    ).all(oldManagerId) as Row[];
+    const ids = rows.filter((r) => r.process_state === "live" || this.isWorkerParked(r.id as string)).map((r) => r.id as string);
+    const upd = this.db.prepare("UPDATE sessions SET parent_session_id = ? WHERE id = ?");
+    let changes = 0;
+    for (const id of ids) changes += upd.run(newManagerId, id).changes;
     for (const id of ids) this.notifySessionChanged(id);
     return changes;
   }
@@ -9757,6 +9760,46 @@ export class Db {
       "SELECT seq FROM orchestration_events WHERE kind = 'worker_retirement_lifted' AND worker_session_id = ? ORDER BY seq DESC LIMIT 1",
     ).get(workerSessionId) as { seq: number } | undefined;
     return !lifted || lifted.seq < retired.seq;
+  }
+  /** @decision e6277d9c — EPOCH-by-seq park check (never ts/rowid, same discipline as
+   *  {@link isWorkerRetirementActive}). Parked = the latest `worker_parked` is newer than the latest
+   *  `worker_unparked`, AND newer than the latest `worker_retired` (a worker_stop AFTER the park wins and
+   *  stays winning once the retirement is lifted), AND the row has no recycle successor. Never compare
+   *  against `isWorkerRetirementActive`. */
+  isWorkerParked(workerSessionId: string): boolean {
+    const parked = this.db.prepare(
+      "SELECT seq FROM orchestration_events WHERE kind = 'worker_parked' AND worker_session_id = ? ORDER BY seq DESC LIMIT 1",
+    ).get(workerSessionId) as { seq: number } | undefined;
+    if (!parked) return false;
+    const unparked = this.db.prepare(
+      "SELECT seq FROM orchestration_events WHERE kind = 'worker_unparked' AND worker_session_id = ? ORDER BY seq DESC LIMIT 1",
+    ).get(workerSessionId) as { seq: number } | undefined;
+    if (unparked && unparked.seq > parked.seq) return false;
+    // The park epoch ENDS at a retirement (a later worker_stop wins) and STAYS ended after the retirement
+    // is lifted: compared against the latest worker_retired seq, not "retirement currently active".
+    const retired = this.db.prepare(
+      "SELECT seq FROM orchestration_events WHERE kind = 'worker_retired' AND worker_session_id = ? ORDER BY seq DESC LIMIT 1",
+    ).get(workerSessionId) as { seq: number } | undefined;
+    if (retired && retired.seq > parked.seq) return false;
+    // A recycle successor owns the task now; the predecessor is never "parked" again.
+    return !this.hasSuccessor(workerSessionId);
+  }
+  /** The PARKED, non-live session ids bound to a task — the per-task one-worker mutex's parked half
+   *  ({@link liveSessionIdForTask} keys on process_state='live' only, which a parked worker is not). */
+  listParkedSessionsForTask(taskId: string): Session[] {
+    return (this.db.prepare("SELECT * FROM sessions WHERE task_id = ? AND process_state != 'live' AND role = 'worker' AND archived_at IS NULL AND resumability != 'dead' ORDER BY created_at")
+      .all(taskId) as Row[]).map(toSession).filter((s) => this.isWorkerParked(s.id));
+  }
+  /** The PARK's OWN pending wake for one session: the wake id the latest `worker_parked` event recorded
+   *  (never another wake kind on the same session, e.g. a wake_me). Undefined when none or already fired. */
+  getParkWakeForSession(sessionId: string): Wake | undefined {
+    const parked = this.db.prepare(
+      "SELECT detail_json FROM orchestration_events WHERE kind = 'worker_parked' AND worker_session_id = ? ORDER BY seq DESC LIMIT 1",
+    ).get(sessionId) as { detail_json: string | null } | undefined;
+    if (!parked?.detail_json) return undefined;
+    let wakeId: unknown;
+    try { wakeId = (JSON.parse(parked.detail_json) as { wakeId?: unknown }).wakeId; } catch { return undefined; }
+    return typeof wakeId === "string" ? this.getWake(wakeId) : undefined;
   }
   /**
    * EVERY orchestration event that TOUCHES a session — it appears as the manager OR the worker. The

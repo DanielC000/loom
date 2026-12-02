@@ -2320,6 +2320,30 @@ export class OrchestrationMcpRouter {
           // see sessions.workerReport's own doc for where the manager actually sees it.
           ok(await sessions.workerReport(sessionId, { status, summary, prUrl, needs, noChanges, awaiting, subagentAttribution: attributions?.get("worker_report") })),
       );
+      server.registerTool(
+        "park_me",
+        {
+          description:
+            "Park YOURSELF between rounds to free host RAM while keeping your conversation: when you have nothing to do until a known time, " +
+            "call this and END YOUR TURN immediately. Your process is stopped once your turn ends and the SAME session (same context, task, " +
+            "worktree and branch) is resumed automatically at the wake time, with `note` delivered as your next turn (your manager can also resume " +
+            "you earlier). A timed resume is REQUIRED: pass exactly one of `minutes` or `wakeAt` (ISO), between 30 seconds and 24 hours. " +
+            "`note` is what you will be re-prompted with — write what to do on wake. This is NOT a stop: you stay your manager's worker, " +
+            "nothing is retired and your wakes are kept. Do not report `done` for work you are only pausing. " +
+            "Returns `{parkScheduled:true, wakeId, wakeAt}`, or `{parkScheduled:false, refused:true, reason, message}` (nothing scheduled) when you cannot park: " +
+            "queued manager direction you have not yet acted on (`queued-direction`), a gate run or merge in flight (`gate-in-flight`/`merge-in-flight`), " +
+            "your kickoff not yet confirmed (`kickoff-confirm-pending`), you already hold the maximum pending wakes (`too-many-wakes`: `wake_cancel` one), you were stopped (`retired`), or you have no owning manager (`no-manager`). " +
+            "If a refusal appears at the moment your turn ends, the park is skipped and you simply stay live; your wake still nudges you.",
+          inputSchema: strictShape({ minutes: z.number().optional(), wakeAt: z.string().optional(), note: z.string().optional() }),
+        },
+        async ({ minutes, wakeAt, note }) => {
+          try {
+            return ok(sessions.parkSelf(sessionId, { minutes, wakeAt, note }));
+          } catch (e) {
+            return ok({ error: (e as Error).message });
+          }
+        },
+      );
       // run_gate (card 7f96aa09 — structural fix B for d5c5ccdf): run THIS gate through the daemon's
       // GateSemaphore instead of a raw Bash self-check, so N parallel workers can't structurally exceed
       // the total-lane budget. No args — it always runs YOUR OWN project's configured gateCommand in
@@ -2767,6 +2791,11 @@ export class OrchestrationMcpRouter {
     const archivedWithoutReport = (workerSessionId: string): { archivedWithoutReport: boolean } => (
       { archivedWithoutReport: sessions.isArchivedWithoutReport(workerSessionId) }
     );
+    // @decision e6277d9c — a PARKED worker is deliberately process-less; `parkedWakeAt` is its pending wake (null = parked until worker_unpark).
+    const parkedProjection = (workerSessionId: string): { parked: boolean; parkedWakeAt: string | null } => {
+      const parked = db.isWorkerParked(workerSessionId);
+      return { parked, parkedWakeAt: parked ? (db.getParkWakeForSession(workerSessionId)?.wakeAt ?? null) : null };
+    };
 
     // Card 93609ef3: a recycled SUCCESSOR manager (fresh sessionId via recycleManager) must still be able
     // to READ a worker its PREDECESSOR spawned — `recycleManager` only re-parents LIVE workers
@@ -3174,6 +3203,7 @@ export class OrchestrationMcpRouter {
           ...reportedProjection(w.id, pendingMerge),
           ...directiveProjection,
           ...archivedWithoutReport(w.id),
+          ...parkedProjection(w.id),
           // Card f797affb — see deriveUnresolvedCascade's own doc above.
           unresolvedCascade: deriveUnresolvedCascade(directiveProjection.parkedDirective, mismatch),
         };
@@ -3635,6 +3665,7 @@ export class OrchestrationMcpRouter {
           ...reportedProjection(w.id, pendingMerge),
           ...directiveProjection,
           ...archivedWithoutReport(w.id),
+          ...parkedProjection(w.id),
           // Card f797affb — see deriveUnresolvedCascade's own doc above.
           unresolvedCascade: deriveUnresolvedCascade(directiveProjection.parkedDirective, mismatch),
           ...(msgId ? { queriedDirective: directiveByMsgId(db, w.id, msgId) } : {}),
@@ -4111,6 +4142,84 @@ export class OrchestrationMcpRouter {
           const w = selfHealWorkerLink(workerSessionId!, "worker_stop");
           if (!w || !workerReadableByManager(w)) return ok(workerLookupError(workerSessionId!, w));
           return ok(await sessions.stopWorker(managerSessionId, workerSessionId!, mode ?? "graceful"));
+        } catch (e) {
+          return ok({ error: (e as Error).message });
+        }
+      },
+    );
+
+    server.registerTool(
+      "worker_park",
+      {
+        description:
+          "PARK one of your workers to free host RAM while keeping its conversation: its process is stopped gracefully but the session is NOT retired — same context, task, worktree and branch, its wakes are kept, and it stays your worker (`worker_list` shows `parked:true`). " +
+          "Unlike `worker_stop` (terminal; cancels wakes) a park resumes the SAME engine session: at its timed wake (`minutes` or `wakeAt`, 30s–24h; omit both and the maximum 24h wake is used, so a park is always bounded), or whenever you call `worker_unpark`. " +
+          "A parked worker never counts against the worker concurrency cap and crash recovery never resumes it (its timed wake still fires after a restart; a graceful daemon restart that lands in the instant the park is still stopping the process can resume it once, after which it is simply live again). " +
+          "Use it for a PLANNED wait between rounds; for a worker that is simply finished use `worker_stop`. `mode` is `graceful` (default) or `hard`. " +
+          "Returns `{parked:true, workerSessionId, wakeId, wakeAt}` (`alreadyParked:true` when it already was), or `{parked:false, refused:true, reason, message}` (nothing changed): " +
+          "`busy` (mid-turn: wait for idle, or `worker_redirect` it first), `queued-direction` (it has unconsumed direction from you), `gate-in-flight` / `merge-in-flight` (a gate or merge for it is running — a park never cancels one), `kickoff-confirm-pending`, `too-many-wakes` (it already holds the maximum pending wakes and a park always files its own: `wake_cancel` one first), `not-live`, `retired` (it was stopped — use `worker_resume`), `not-a-worker`. " +
+          "While a worker is parked, `worker_spawn`/`worker_recycle`/`worker_revive` on its task are refused (naming it); `worker_unpark` or `worker_stop` it first, and a manager that is recycled or replaced hands its parked workers on with its live ones. " +
+          "A bad wake window is an `{error}`. Not-your-worker errors as `worker_stop` does.",
+        inputSchema: strictShape({ workerSessionId: z.string(), minutes: z.number().optional(), wakeAt: z.string().optional(), mode: z.enum(["graceful", "hard"]).optional() }),
+      },
+      async ({ workerSessionId, minutes, wakeAt, mode }) => {
+        const superseded = callerSupersededError();
+        if (superseded) return ok(superseded);
+        try {
+          const w = selfHealWorkerLink(workerSessionId, "worker_park");
+          if (!w || !workerReadableByManager(w)) return ok(workerLookupError(workerSessionId, w));
+          return ok(sessions.parkWorker(managerSessionId, workerSessionId, { minutes, wakeAt, mode }));
+        } catch (e) {
+          return ok({ error: (e as Error).message });
+        }
+      },
+    );
+
+    server.registerTool(
+      "worker_unpark",
+      {
+        description:
+          "RESUME one of your PARKED workers now, as the SAME engine session (context kept; same task, worktree and branch), instead of waiting for its timed wake. Its pending park wake is cancelled so it is not nudged twice. " +
+          "`text` is an optional nudge delivered once the worker is up (a short default is sent when omitted). It resumes an existing worker only — it never spawns. " +
+          "Counts against your worker concurrency cap like a spawn and is NOT queued: a full cap refuses (free a slot, then retry). " +
+          "Returns `{resumed:true, workerSessionId, engineSessionId, taskId, branch, worktreePath, wasParked, wasRetired, nudgeQueued, capacity}`, or `{resumed:false, refused:true, reason, message}` (nothing changed): " +
+          "`not-parked` (use `worker_resume` for a worker you stopped), `already-live`, `cap-full`, `merged` (use `worker_revive`), `worktree-gone`, `branch-gone`, `merge-in-flight`, `task-claimed`, `superseded`, `other-project`, `not-a-worker`. " +
+          "An engine-level resume failure is an `{error}`.",
+        inputSchema: strictShape({ workerSessionId: z.string(), text: z.string().optional() }),
+      },
+      async ({ workerSessionId, text }) => {
+        const superseded = callerSupersededError();
+        if (superseded) return ok(superseded);
+        try {
+          const w = selfHealWorkerLink(workerSessionId, "worker_unpark");
+          if (!w || !workerReadableByManager(w)) return ok(workerLookupError(workerSessionId, w));
+          return ok(await sessions.resumeWorkerForManager(managerSessionId, workerSessionId, { source: "unpark", nudge: text }));
+        } catch (e) {
+          return ok({ error: (e as Error).message });
+        }
+      },
+    );
+
+    server.registerTool(
+      "worker_resume",
+      {
+        description:
+          "Bring back a worker YOU STOPPED (or parked, or that exited unmerged) as the SAME engine session — `--resume`, so its conversation context is kept — with the same task, worktree and branch. " +
+          "This explicitly lifts the stop's bar on automatic resume, for this one call only (a later `worker_stop` re-arms it); no automatic path ever does. `nudge` is an optional message delivered once the worker is up. " +
+          "Use it to undo a mistaken stop, or to get a worker back after freeing its RAM. To replace a LIVE worker with a fresh-context one use `worker_recycle`; to follow up on a MERGED worker use `worker_revive`; for a planned timed wait prefer `worker_park`. " +
+          "It resumes an existing worker only — it never spawns — and counts against your worker concurrency cap like a spawn (NOT queued: a full cap refuses). " +
+          "Returns `{resumed:true, workerSessionId, engineSessionId, taskId, branch, worktreePath, wasParked, wasRetired, nudgeQueued, capacity}`, or `{resumed:false, refused:true, reason, message}` (nothing changed): " +
+          "`already-live`, `cap-full`, `merged` (use `worker_revive`), `worktree-gone`, `branch-gone`, `merge-in-flight` (a merge or gate for its task is running), `task-claimed` (another live worker holds the task), `superseded` (it was recycled), `other-project`, `not-a-worker` (only a plain worker resumes this way; never a manager/lead/auditor). " +
+          "A worker that is not yours errors as `worker_stop` does (workers adopted via `session_adopt_orphaned_workers` count as yours). An engine-level resume failure (e.g. its transcript is gone) is an `{error}`.",
+        inputSchema: strictShape({ workerSessionId: z.string(), nudge: z.string().optional() }),
+      },
+      async ({ workerSessionId, nudge }) => {
+        const superseded = callerSupersededError();
+        if (superseded) return ok(superseded);
+        try {
+          const w = selfHealWorkerLink(workerSessionId, "worker_resume");
+          if (!w || !workerReadableByManager(w)) return ok(workerLookupError(workerSessionId, w));
+          return ok(await sessions.resumeWorkerForManager(managerSessionId, workerSessionId, { source: "resume_tool", nudge }));
         } catch (e) {
           return ok({ error: (e as Error).message });
         }
@@ -4714,7 +4823,7 @@ export class OrchestrationMcpRouter {
     server.registerTool(
       "worker_recycle",
       {
-        description: "Recycle a worker whose context has grown too large: closes it and spawns a FRESH worker in the SAME git worktree (code state kept) seeded with your handoff summary (intent kept). Same task + branch; gen+1. Read worker_transcript first and write the summary. REFUSED while a worker_merge_confirm or merge_batch op for this SAME task is still in flight — recycleWorker reuses the predecessor's worktree IN PLACE (no createWorktree call), so a fresh pty would otherwise race that op's own union-merge/gate against the identical directory; the error names the in-flight opId, and retrying once it settles proceeds normally. `handoffSummary` is the canonical param; `continuationPrompt` (the sibling recycle_me tool's name for the same concept) is accepted as an ALIAS — pass either one (if both are given, handoffSummary wins). FAILURE SEMANTICS: the predecessor is hard-stopped BEFORE the fresh successor is ever spawned, so a failed recycle does NOT leave the old worker alive — never re-message it or wait for it to respond. On that failure the result names what actually happened: `predecessorStopped:true`, `worktreePath`/`branch` plus `worktreeExists` (a live `fs.existsSync` check on that path, taken at the moment this call fails — not an assumption), `cancelledWakes` (the predecessor's own pending wakes, cancelled so a due one can't resurrect it), and `queuedMessages` (what became of anything still queued for it — human/agent turns are forwarded to you as a separate `[loom:recycle-failed-queue]` notice, counted here as `forwardedToManager`/`contentCut`/`notShown`; moot Loom-operational nudges are counted as `droppedAsMoot`; anything durable is `durableUndelivered`, safe but not delivered). `recovery` names your next move: re-call `worker_recycle` on this SAME workerSessionId (verified — recreates a fresh successor without touching the worktree) is the SAFER retry; `worker_spawn` on the same task also works (same worktree/branch), but `createWorktree`'s reuse path re-cuts a branch with 0 commits ahead of main via a destructive `git reset --hard` (`recutStaleReusedBranch`, gated by `mayRecutOntoMain`) — flagged via `discardedOnRecut` when it happens, never silent, but avoidable by preferring the recycle retry, which never calls that path at all. This enrichment is BEST-EFFORT and requires the teardown to have genuinely run DURING this call — an error thrown before the predecessor was ever touched (a bad workerSessionId, a blank handoffSummary), or a stale recycle_failed event left over from an EARLIER failed call on the same predecessor, both fall back to the plain `{error}` shape, since neither means this call itself did any of the above. `workerSessionId` must be the FULL session id (no prefix support). A workerSessionId matching no session anywhere in your scope errors \"no such worker session '<id>'\" with a did-you-mean hint (your own worker ids / taskIds / in-flight op ids); \"not your worker\" is reserved for a session that exists but belongs to a different manager's lineage.",
+        description: "Recycle a worker whose context has grown too large: closes it and spawns a FRESH worker in the SAME git worktree (code state kept) seeded with your handoff summary (intent kept). Same task + branch; gen+1. Read worker_transcript first and write the summary. REFUSED for a PARKED worker (see `worker_park`): `worker_unpark` it first (or `worker_stop` it), then recycle. REFUSED while a worker_merge_confirm or merge_batch op for this SAME task is still in flight — recycleWorker reuses the predecessor's worktree IN PLACE (no createWorktree call), so a fresh pty would otherwise race that op's own union-merge/gate against the identical directory; the error names the in-flight opId, and retrying once it settles proceeds normally. `handoffSummary` is the canonical param; `continuationPrompt` (the sibling recycle_me tool's name for the same concept) is accepted as an ALIAS — pass either one (if both are given, handoffSummary wins). FAILURE SEMANTICS: the predecessor is hard-stopped BEFORE the fresh successor is ever spawned, so a failed recycle does NOT leave the old worker alive — never re-message it or wait for it to respond. On that failure the result names what actually happened: `predecessorStopped:true`, `worktreePath`/`branch` plus `worktreeExists` (a live `fs.existsSync` check on that path, taken at the moment this call fails — not an assumption), `cancelledWakes` (the predecessor's own pending wakes, cancelled so a due one can't resurrect it), and `queuedMessages` (what became of anything still queued for it — human/agent turns are forwarded to you as a separate `[loom:recycle-failed-queue]` notice, counted here as `forwardedToManager`/`contentCut`/`notShown`; moot Loom-operational nudges are counted as `droppedAsMoot`; anything durable is `durableUndelivered`, safe but not delivered). `recovery` names your next move: re-call `worker_recycle` on this SAME workerSessionId (verified — recreates a fresh successor without touching the worktree) is the SAFER retry; `worker_spawn` on the same task also works (same worktree/branch), but `createWorktree`'s reuse path re-cuts a branch with 0 commits ahead of main via a destructive `git reset --hard` (`recutStaleReusedBranch`, gated by `mayRecutOntoMain`) — flagged via `discardedOnRecut` when it happens, never silent, but avoidable by preferring the recycle retry, which never calls that path at all. This enrichment is BEST-EFFORT and requires the teardown to have genuinely run DURING this call — an error thrown before the predecessor was ever touched (a bad workerSessionId, a blank handoffSummary), or a stale recycle_failed event left over from an EARLIER failed call on the same predecessor, both fall back to the plain `{error}` shape, since neither means this call itself did any of the above. `workerSessionId` must be the FULL session id (no prefix support). A workerSessionId matching no session anywhere in your scope errors \"no such worker session '<id>'\" with a did-you-mean hint (your own worker ids / taskIds / in-flight op ids); \"not your worker\" is reserved for a session that exists but belongs to a different manager's lineage.",
         inputSchema: strictShape({ workerSessionId: z.string(), handoffSummary: z.string().optional(), continuationPrompt: z.string().optional() }),
       },
       async ({ workerSessionId, handoffSummary, continuationPrompt }) => {

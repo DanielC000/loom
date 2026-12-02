@@ -82,8 +82,8 @@ export const ORCH_MANAGER_TOOLS: readonly string[] = [
   "question_cancel", "question_pull", "question_resolve", "recycle_me", "recycle_reattempt", "requests_list",
   "resume_doc_check", "schedule_create", "schedule_get", "schedule_list", "schedule_update", "served_status", "worker_flush", "worker_list", "worker_merge",
   "worker_merge_confirm", "worker_message", "worker_reap", "worker_recycle", "worker_redirect",
-  "worker_relink", "worker_report_get", "worker_restamp_cut_base", "worker_revive", "worker_set_mode", "worker_spawn", "worker_status", "worker_stop",
-  "worker_transcript",
+  "worker_park", "worker_relink", "worker_report_get", "worker_restamp_cut_base", "worker_resume", "worker_revive", "worker_set_mode", "worker_spawn", "worker_status", "worker_stop",
+  "worker_transcript", "worker_unpark",
 ];
 // The worker's tested depth-1 surface (orchestration.ts's own comment: "EXACTLY { directive_status,
 // gate_cancel, gate_queue, gate_status, my_context, run_gate, worker_report }" — pinned by hermetic tests
@@ -92,7 +92,7 @@ export const ORCH_MANAGER_TOOLS: readonly string[] = [
 // the manager-facing staleDirectiveProjection — see resolveDirectiveOutcome's doc. `gate_cancel`, card
 // a0d912f5, is a WRITE but scoped to cancelling only the caller's OWN run_gate self-check — see
 // SessionService.cancelGateOp's `params.scope`/`GateCancelScope` doc).
-export const ORCH_WORKER_TOOLS: readonly string[] = ["directive_status", "gate_cancel", "gate_queue", "gate_status", "my_context", "run_gate", "worker_report"];
+export const ORCH_WORKER_TOOLS: readonly string[] = ["directive_status", "gate_cancel", "gate_queue", "gate_status", "my_context", "park_me", "run_gate", "worker_report"];
 export const ORCH_ASSISTANT_TOOLS: readonly string[] = ["my_context", "notify_lead"];
 
 // loom-tasks: universal across every role except assistant (which loses the four write tools — card

@@ -82,6 +82,7 @@ import { armHardShutdownWatchdog, GRACEFUL_TEARDOWN_HARD_EXIT_MS } from "../grac
 import { currentDeployStalenessAsync } from "../served-status.js";
 import { advisoryBuildStamp, notApplicableDeployStaleness, type DeployStalenessResult } from "../deploy-staleness.js";
 import { computeWakeImpact } from "../orchestration/wake-impact.js";
+import { MIN_DELAY_SECONDS, MAX_DELAY_SECONDS, MAX_PENDING_PER_SESSION, WakeDeferredError } from "../orchestration/wake.js";
 import { resolveBackupConfig, takeBackup } from "../orchestration/db-backup.js";
 import { recordUndeliveredReport, isCrashRecoveryEligible, willRecoverAutomatically } from "../orchestration/crash-recovery-watcher.js";
 import { waitForMergeDangerWindowsToClear, listActiveMergeDangerWindows, MERGE_DANGER_SHUTDOWN_GRACE_MS } from "../git/merge-danger-window.js";
@@ -2768,6 +2769,22 @@ export class CodexForkUnsupportedError extends Error {
  *  flight) — the REST resume/restore routes map any message starting with it to an honest 409. */
 export const TASK_CLAIM_RESUME_REFUSAL_PREFIX = "cannot resume this worker: its task";
 
+/** Structured park refusal for a worker already holding the per-session pending-wake maximum (a park always files a wake). */
+const TOO_MANY_WAKES_REFUSAL = {
+  reason: "too-many-wakes",
+  message: "the worker already has the maximum number of pending wakes; cancel one (wake_cancel) before parking, since a park always files its own wake",
+} as const;
+
+/** @decision e6277d9c — resume()'s task-claim refusal as a typed error. `transient` is true when the claim
+ *  is a spawn/recycle or merge IN FLIGHT (it clears on its own), false for a durable holder (another live
+ *  worker). The park-wake path keys its defer-vs-drop decision on this, never on the message text. */
+export class TaskClaimResumeError extends Error {
+  constructor(message: string, readonly transient: boolean) {
+    super(message);
+    this.name = "TaskClaimResumeError";
+  }
+}
+
 /** Card 0368c784: `startNew`/`startManager` refusing a second live-or-starting manager for the same
  *  agent — thrown by `refuseSecondLiveManager`. `holderSessionId` names the session already holding
  *  the slot, so a caller can surface it without re-parsing the message text. */
@@ -3415,6 +3432,10 @@ export class SessionService {
    * and recycleWorker both call this before any side effect, so the two paths can never diverge.
    */
   private claimTaskWorktreeRefusal(taskId: string | null, excludeSessionId?: string, verifyLive?: (sessionId: string) => boolean): string | undefined {
+    return this.claimTaskWorktreeRefusalDetail(taskId, excludeSessionId, verifyLive)?.message;
+  }
+  /** The structured form of {@link claimTaskWorktreeRefusal}: `transient` marks an in-flight merge (clears itself). */
+  private claimTaskWorktreeRefusalDetail(taskId: string | null, excludeSessionId?: string, verifyLive?: (sessionId: string) => boolean): { message: string; transient: boolean } | undefined {
     if (!taskId) return undefined;
     // @decision 936dd348 — `verifyLive` is passed ONLY by resume() (real pty liveness); never pass it from
     // spawn/recycle (raw DB flag, "re-spawn" wording) and never drop it from resume().
@@ -3422,11 +3443,17 @@ export class SessionService {
       ? this.db.listLiveSessionsForTask(taskId).find((s) => s.id !== excludeSessionId && verifyLive(s.id))?.id
       : this.db.liveSessionIdForTask(taskId);
     if (liveHolder && liveHolder !== excludeSessionId) {
-      return `already has a live worker (${liveHolder}); stop or recycle it before ${verifyLive ? "resuming" : "re-spawning"}`;
+      return { message: `already has a live worker (${liveHolder}); stop or recycle it before ${verifyLive ? "resuming" : "re-spawning"}`, transient: false };
     }
     const mergeInFlightOpId = this.mergeInFlightOpIdForTask(taskId);
     if (mergeInFlightOpId) {
-      return `has a merge for this task in flight [op ${mergeInFlightOpId}]; ${verifyLive ? "resume" : "re-spawn"} after it settles`;
+      return { message: `has a merge for this task in flight [op ${mergeInFlightOpId}]; ${verifyLive ? "resume" : "re-spawn"} after it settles`, transient: true };
+    }
+    // @decision e6277d9c — a PARKED worker (not live) still owns the task; spawn/recycle/revive refuse. The
+    // resume caller passes verifyLive and is itself the parked row (excluded), so this is spawn-side only.
+    if (!verifyLive) {
+      const parked = this.db.listParkedSessionsForTask(taskId).find((s) => s.id !== excludeSessionId);
+      if (parked) return { message: `has a PARKED worker (${parked.id}); worker_unpark or worker_stop it first`, transient: false };
     }
     return undefined;
   }
@@ -3437,11 +3464,15 @@ export class SessionService {
    * resume() and for the crash-recovery watcher's no-attempt skip (via {@link findTaskClaimRefusal}).
    */
   private resumeTaskClaimRefusal(session: Session): string | undefined {
+    return this.resumeTaskClaimRefusalDetail(session)?.message;
+  }
+  /** Structured twin of {@link resumeTaskClaimRefusal}: `transient` = a spawn/recycle or merge in flight. */
+  private resumeTaskClaimRefusalDetail(session: Session): { message: string; transient: boolean } | undefined {
     if (session.role !== "worker" || !session.taskId) return undefined;
     if (this.inFlightSpawnTaskIds.has(session.taskId)) {
-      return `has a spawn or recycle in flight; resume after it settles`;
+      return { message: `has a spawn or recycle in flight; resume after it settles`, transient: true };
     }
-    return this.claimTaskWorktreeRefusal(session.taskId, session.id, (id) => this.pty.isAlive(id));
+    return this.claimTaskWorktreeRefusalDetail(session.taskId, session.id, (id) => this.pty.isAlive(id));
   }
   /** @decision 936dd348 — read-only twin of resume()'s task-claim check, for the crash-recovery watcher:
    *  a refusal here is structural (another worker / a merge holds the task), never a crash. */
@@ -5033,7 +5064,7 @@ export class SessionService {
    *  (`allowSuperseded` stays false), matching every other AUTOMATIC resume caller: a companion-triggered
    *  resume never force-resurrects a recycled session out from under its live successor. Scope/roleFilter/
    *  Primitive-A enforcement live entirely in the lever (companion/capabilities.ts). */
-  resume(sessionId: string, opts: { allowSuperseded?: boolean; deployStaleness?: DeployStalenessResult } = {}): Session {
+  resume(sessionId: string, opts: { allowSuperseded?: boolean; liftWorkerRetirement?: boolean; deployStaleness?: DeployStalenessResult } = {}): Session {
     const session = this.db.getSession(sessionId);
     if (!session) throw new Error("session not found");
     // Already-live short-circuit (latent orphan-pty guard): every automatic caller pre-checks liveness
@@ -5097,10 +5128,13 @@ export class SessionService {
     // @decision e7a9a884 — never file the lift write here: getProject/pty.spawn below can still throw,
     // re-arming automatic resume for a worker that never came back. Decide the boolean here; write it below.
     const workerRetirementActive = this.db.isWorkerRetirementActive(session.id);
-    if (!opts.allowSuperseded && workerRetirementActive) {
+    // @decision e6277d9c — liftWorkerRetirement is the NARROW lift for an explicit manager worker_resume: it
+    // skips ONLY this refusal; never fold it into allowSuperseded (that also bypasses recycle refusals).
+    if (!opts.allowSuperseded && !opts.liftWorkerRetirement && workerRetirementActive) {
       throw new Error("session was administratively retired (worker_stop/killAllWorkers/auto-retire/merge-confirm/sibling-sweep) — only a manual (human) resume may force it");
     }
-    const shouldLiftRetirement = opts.allowSuperseded && workerRetirementActive;
+    const shouldLiftRetirement = (opts.allowSuperseded || opts.liftWorkerRetirement) && workerRetirementActive;
+    const wasParked = session.role === "worker" && this.db.isWorkerParked(session.id);
     const project = this.db.getProject(session.projectId);
     if (!project) throw new Error("project not found");
     // @decision 4b2e0146 — mirrors refuseManagerIntoReservedHome's startNew/startManager chokepoint, but
@@ -5142,8 +5176,8 @@ export class SessionService {
     // @decision 936dd348 — one live worker per task holds across a resume too: the SAME predicate
     // worker_spawn/worker_recycle use, judged on VERIFIED `pty.isAlive` (like 39b58667, never the raw DB
     // flag) and never lifted by allowSuperseded — a human stops the other worker first.
-    const claimRefusal = this.resumeTaskClaimRefusal(session);
-    if (claimRefusal) throw new Error(`${TASK_CLAIM_RESUME_REFUSAL_PREFIX} ${claimRefusal}`);
+    const claimRefusal = this.resumeTaskClaimRefusalDetail(session);
+    if (claimRefusal) throw new TaskClaimResumeError(`${TASK_CLAIM_RESUME_REFUSAL_PREFIX} ${claimRefusal.message}`, claimRefusal.transient);
     const config = resolveConfig(project.config);
     // @decision e98877b1 — on agent-row-missing resume, still apply the role-keyed pin via
     // withRolePermissionModeCyclesPin(config.permission, session.role), keyed off the row's PINNED role
@@ -5271,7 +5305,20 @@ export class SessionService {
       this.db.appendEvent({
         id: randomUUID(), ts: new Date().toISOString(),
         managerSessionId: session.parentSessionId ?? "", workerSessionId: session.id, taskId: session.taskId ?? null,
-        kind: "worker_retirement_lifted", detail: { reason: "allow_superseded_resume" },
+        kind: "worker_retirement_lifted", detail: { reason: opts.allowSuperseded ? "allow_superseded_resume" : "manager_worker_resume" },
+      });
+    }
+    // @decision e6277d9c — ends the park epoch only here, past the spawn try/catch (a failed resume stays parked).
+    if (wasParked) {
+      // The park's OWN wake is read BEFORE the epoch ends (it is keyed off the latest worker_parked event) and
+      // deleted here, at the chokepoint every resume path funnels through: a human REST /resume or a restart
+      // mid-stop must not leave a pending "your timed park has ended" nudge for a worker that is no longer parked.
+      const ownWake = this.db.getParkWakeForSession(session.id);
+      if (ownWake) this.db.deleteWake(ownWake.id);
+      this.db.appendEvent({
+        id: randomUUID(), ts: new Date().toISOString(),
+        managerSessionId: session.parentSessionId ?? "", workerSessionId: session.id, taskId: session.taskId ?? null,
+        kind: "worker_unparked", detail: { reason: "resume" },
       });
     }
     // A freshly-resumed session has no turn in flight (resume injects no prompt) — clear any stale
@@ -12290,6 +12337,229 @@ export class SessionService {
       `only and did not block the stop.`;
   }
 
+  // ---- park / unpark / manager worker_resume (cards e6277d9c + 06a8eec6) -----------------------------------
+  // @decision e6277d9c — ONE resume core ({@link resumeWorkerForManager}) serves worker_unpark, worker_resume
+  // and (via {@link resumeForWake}) the timed park wake; a park is a stop WITHOUT retirement.
+  /** park_me intents waiting for the worker's turn to end (in-memory by design: lost on restart, the wake survives). */
+  private readonly parkAtTurnEnd = new Map<string, { wakeId: string; wakeAt: string }>();
+  /** Sessions already told (once per episode) that their timed park wake was deferred by a full cap. */
+  private readonly parkWakeDeferredNotified = new Set<string>();
+
+  /** Validate + insert a park wake (same window/limits as wake_me). Throws on a bad window — before any park state. */
+  private insertParkWake(sessionId: string, input: { minutes?: number; wakeAt?: string }, note: string): { wakeId: string; wakeAt: string } {
+    const hasMin = input.minutes !== undefined;
+    const hasAt = input.wakeAt !== undefined;
+    if (hasMin === hasAt) throw new Error("provide exactly one of minutes or wakeAt");
+    const now = Date.now();
+    let atMs: number;
+    if (hasMin) {
+      if (!Number.isFinite(input.minutes)) throw new Error("minutes must be a number");
+      atMs = now + input.minutes! * 60_000;
+    } else {
+      atMs = new Date(input.wakeAt!).getTime();
+      if (Number.isNaN(atMs)) throw new Error("wakeAt must be a valid ISO timestamp");
+    }
+    const deltaSec = (atMs - now) / 1000;
+    if (deltaSec < MIN_DELAY_SECONDS) throw new Error(`a park wake must be at least ${MIN_DELAY_SECONDS}s out`);
+    if (deltaSec > MAX_DELAY_SECONDS) throw new Error(`a park wake must be within ${MAX_DELAY_SECONDS}s (~24h)`);
+    if (this.db.countPendingWakes(sessionId) >= MAX_PENDING_PER_SESSION) throw new Error(`too many pending wakes (max ${MAX_PENDING_PER_SESSION}); cancel one first`);
+    const wake = { id: randomUUID(), sessionId, wakeAt: new Date(atMs).toISOString(), note, createdAt: new Date(now).toISOString() };
+    this.db.insertWake(wake);
+    this.db.appendEvent({
+      id: randomUUID(), ts: new Date(now).toISOString(), managerSessionId: sessionId, kind: "wake_scheduled",
+      detail: { wakeId: wake.id, wakeAt: wake.wakeAt, park: true },
+    });
+    return { wakeId: wake.id, wakeAt: wake.wakeAt };
+  }
+
+  /** The reason a worker cannot be parked right now, or null. `ignoreBusy` is park_me's pre-check (the caller IS mid-turn). */
+  private parkRefusal(worker: Session, opts: { ignoreBusy?: boolean } = {}): { reason: string; message: string } | null {
+    if (worker.role !== "worker") return { reason: "not-a-worker", message: "only a worker session can be parked" };
+    if (this.db.isWorkerRetirementActive(worker.id)) return { reason: "retired", message: "this worker was stopped (retired); worker_resume brings it back, a park does not apply" };
+    if (!this.pty.isAlive(worker.id)) return { reason: "not-live", message: "this worker has no live process to park" };
+    if (!opts.ignoreBusy && this.pty.isBusy(worker.id)) return { reason: "busy", message: "the worker is mid-turn; wait for it to go idle (or worker_redirect it first), or have it call park_me" };
+    const managerId = worker.parentSessionId;
+    const queued = managerId
+      ? this.db.listUnresolvedQueuedMessagesForWorker(worker.id).filter((e) => e.detail?.sender === managerId).length
+      : 0;
+    if (queued > 0 || this.pty.pendingAgentCount(worker.id) > 0) return { reason: "queued-direction", message: "the worker has queued, unconsumed direction; let it drain and act on it first" };
+    if (this.hasLiveGateForSession(worker.id)) return { reason: "gate-in-flight", message: "a gate run (self-check or merge) is live for this worker; park after it settles" };
+    if (worker.taskId && this.mergeInFlightOpIdForTask(worker.taskId)) return { reason: "merge-in-flight", message: "a merge for this worker's task is in flight; park after it settles" };
+    if (withinKickoffConfirmWindow(this.pty, worker.id, worker.turnSeq)) return { reason: "kickoff-confirm-pending", message: "the worker's kickoff has not yet confirmed; parking now could lose it" };
+    return null;
+  }
+
+  /** Shared park execution: file `worker_parked` BEFORE the stop (the exit handler's archive/strand logic reads it), then stop. */
+  private parkCore(worker: Session, managerId: string, wake: { wakeId: string; wakeAt: string } | null, mode: StopMode, source: "manager" | "self"): void {
+    this.db.appendEvent({
+      id: randomUUID(), ts: new Date().toISOString(),
+      managerSessionId: managerId, workerSessionId: worker.id, taskId: worker.taskId ?? null,
+      kind: "worker_parked", detail: { source, wakeId: wake?.wakeId ?? null, wakeAt: wake?.wakeAt ?? null },
+    });
+    this.clearKickoffConfirmRecheckTimer(worker.id);
+    this.clearWorkerReportNudgeTimer(worker.id);
+    this.pty.stop(worker.id, mode);
+  }
+
+  /** Manager `worker_park`: end the worker's process, keep the session resumable + un-retired (wakes kept). */
+  parkWorker(
+    managerSessionId: string, workerSessionId: string,
+    opts: { minutes?: number; wakeAt?: string; mode?: StopMode } = {},
+  ): { parked: true; alreadyParked?: true; workerSessionId: string; wakeId: string | null; wakeAt: string | null } | { parked: false; refused: true; reason: string; message: string } {
+    const worker = this.db.getSession(workerSessionId);
+    if (!worker || worker.parentSessionId !== managerSessionId) throw new Error("not your worker");
+    if (this.db.isWorkerParked(workerSessionId)) {
+      const w = this.db.getParkWakeForSession(workerSessionId);
+      return { parked: true, alreadyParked: true, workerSessionId, wakeId: w?.id ?? null, wakeAt: w?.wakeAt ?? null };
+    }
+    const refusal = this.parkRefusal(worker);
+    if (refusal) return { parked: false, refused: true, ...refusal };
+    if (this.db.countPendingWakes(workerSessionId) >= MAX_PENDING_PER_SESSION) return { parked: false, refused: true, ...TOO_MANY_WAKES_REFUSAL };
+    // @decision e6277d9c — a park is ALWAYS bounded: with no window given the 24h maximum applies, so a
+    // park can never strand a worker whose manager dies or forgets it.
+    const window = opts.minutes !== undefined || opts.wakeAt !== undefined ? opts : { minutes: MAX_DELAY_SECONDS / 60 - 1 };
+    const wake = this.insertParkWake(workerSessionId, window, "[loom:park-wake] your timed park has ended — you were resumed with your context intact; continue where you left off.");
+    this.parkCore(worker, managerSessionId, wake, opts.mode ?? "graceful", "manager");
+    return { parked: true, workerSessionId, wakeId: wake?.wakeId ?? null, wakeAt: wake?.wakeAt ?? null };
+  }
+
+  /** Worker `park_me` (the caller's OWN session): schedule the mandatory wake now, park when the turn ends. */
+  parkSelf(
+    workerSessionId: string, opts: { minutes?: number; wakeAt?: string; note?: string },
+  ): { parkScheduled: true; wakeId: string; wakeAt: string } | { parkScheduled: false; refused: true; reason: string; message: string } {
+    const worker = this.db.getSession(workerSessionId);
+    if (!worker) throw new Error("session not found");
+    if (!worker.parentSessionId) return { parkScheduled: false, refused: true, reason: "no-manager", message: "a worker with no owning manager cannot park (nothing could resume it early)" };
+    const refusal = this.parkRefusal(worker, { ignoreBusy: true });
+    if (refusal) return { parkScheduled: false, refused: true, ...refusal };
+    if (this.db.countPendingWakes(workerSessionId) >= MAX_PENDING_PER_SESSION) return { parkScheduled: false, refused: true, ...TOO_MANY_WAKES_REFUSAL };
+    const note = (opts.note ?? "").trim() || "your timed park has ended — you were resumed with your context intact; continue where you left off.";
+    const wake = this.insertParkWake(workerSessionId, opts, note);
+    this.parkAtTurnEnd.set(workerSessionId, wake);
+    return { parkScheduled: true, ...wake };
+  }
+
+  /** Called on a worker's busy→idle edge: run a pending park_me intent. true = the edge was consumed (a park was started). */
+  private runPendingSelfPark(sessionId: string): boolean {
+    const intent = this.parkAtTurnEnd.get(sessionId);
+    if (!intent) return false;
+    this.parkAtTurnEnd.delete(sessionId);
+    const worker = this.db.getSession(sessionId);
+    const managerId = worker?.parentSessionId;
+    if (!worker || !managerId) return false;
+    const refusal = this.parkRefusal(worker);
+    if (refusal) {
+      // The wake stays scheduled (it nudges a still-live worker); record why the park did not happen.
+      this.db.appendEvent({
+        id: randomUUID(), ts: new Date().toISOString(), managerSessionId: managerId, workerSessionId: sessionId, taskId: worker.taskId ?? null,
+        kind: "worker_park_wake_deferred", detail: { phase: "self_park_refused", reason: refusal.reason },
+      });
+      return false;
+    }
+    this.parkCore(worker, managerId, intent, "graceful", "self");
+    return true;
+  }
+
+  /**
+   * THE one resume core for an explicit manager resume (worker_unpark = source "unpark", worker_resume =
+   * source "resume_tool"). Every guard runs BEFORE any mutation. The cap check + resume() are
+   * synchronous and adjacent (after the one git await), so no in-flight cap claim is needed.
+   * @decision e6277d9c — the stop's retirement bar is lifted ONLY here, via resume()'s narrow
+   * `liftWorkerRetirement` (never allowSuperseded), and only for source "resume_tool".
+   */
+  async resumeWorkerForManager(
+    managerSessionId: string, workerSessionId: string, opts: { source: "unpark" | "resume_tool"; nudge?: string },
+  ): Promise<
+    | { resumed: true; workerSessionId: string; engineSessionId: string | null; taskId: string | null; branch: string | null; worktreePath: string | null; wasParked: boolean; wasRetired: boolean; nudgeQueued: boolean; capacity: WorkerCapacity }
+    | { resumed: false; refused: true; reason: string; message: string; capacity?: WorkerCapacity }
+  > {
+    const refuse = (reason: string, message: string, capacity?: WorkerCapacity) => ({ resumed: false as const, refused: true as const, reason, message, ...(capacity ? { capacity } : {}) });
+    const worker = this.db.getSession(workerSessionId);
+    if (!worker || worker.parentSessionId !== managerSessionId) throw new Error("not your worker");
+    const manager = this.db.getSession(managerSessionId);
+    if (!manager || manager.projectId !== worker.projectId) return refuse("other-project", "that worker belongs to a different project");
+    if (worker.role !== "worker") return refuse("not-a-worker", "only a plain worker session can be resumed this way");
+    if (this.pty.isAlive(worker.id)) return refuse("already-live", "that worker is already live");
+    const wasParked = this.db.isWorkerParked(worker.id);
+    const wasRetired = this.db.isWorkerRetirementActive(worker.id);
+    if (opts.source === "unpark" && !wasParked) return refuse("not-parked", "that worker is not parked (use worker_resume for a worker you stopped)");
+    if (this.db.listEventsForWorker(worker.id).some((e) => e.kind === "merge_done")) return refuse("merged", "that worker's task already merged; use worker_revive to follow up on it");
+    if (this.db.hasSuccessor(worker.id)) return refuse("superseded", "that worker was recycled; its successor owns the task");
+    if (!worker.worktreePath || !fs.existsSync(worker.worktreePath)) return refuse("worktree-gone", "that worker's worktree no longer exists");
+    const project = this.db.getProject(worker.projectId);
+    if (!project) return refuse("other-project", "project not found");
+    if (worker.branch) {
+      const repoPath = resolveRepoByKey(project, worker.repoKey).path;
+      if (!(await branchExistsInRepo(repoPath, worker.branch, { timeoutMs: this.gitOpMs }))) return refuse("branch-gone", "that worker's branch no longer exists");
+    }
+    if ((worker.taskId && this.mergeInFlightOpIdForTask(worker.taskId)) || this.hasLiveGateForSession(worker.id)) return refuse("merge-in-flight", "a merge or gate for that worker's task is in flight; retry after it settles");
+    const claim = this.resumeTaskClaimRefusal(worker);
+    if (claim) return refuse("task-claimed", `that worker's task ${claim}`);
+    // --- synchronous from here: cap check immediately followed by the resume (no await between) ---
+    // The git await above can interleave a second concurrent resume of this SAME worker; re-verify liveness.
+    if (this.pty.isAlive(worker.id)) return refuse("already-live", "that worker is already live");
+    const cap = this.getWorkerCapacity(managerSessionId);
+    if (cap.free <= 0) return refuse("cap-full", `worker concurrency cap reached (${cap.cap}); retry when a slot frees (a resume is not queued)`, cap);
+    this.resume(worker.id, { liftWorkerRetirement: opts.source === "resume_tool" });
+    // (a park's own timed wake was already deleted by resume() itself — it would double-nudge this worker.)
+    this.parkWakeDeferredNotified.delete(worker.id);
+    const text = (opts.nudge ?? "").trim() || (wasParked
+      ? "your manager resumed you from a park; your context is intact. Continue where you left off."
+      : "your manager resumed you after a stop; your context is intact. Continue where you left off.");
+    let nudgeQueued = false;
+    try { this.enqueueDurableNudge(worker.id, "worker", `[loom:from-manager] ${text}`, worker.taskId ?? null, { kind: "agent" }); nudgeQueued = true; } catch { /* the worker is up either way */ }
+    const after = this.db.getSession(worker.id) ?? worker;
+    return {
+      resumed: true, workerSessionId: worker.id, engineSessionId: after.engineSessionId ?? null, taskId: after.taskId ?? null,
+      branch: after.branch ?? null, worktreePath: after.worktreePath ?? null, wasParked, wasRetired, nudgeQueued,
+      capacity: this.getWorkerCapacity(managerSessionId),
+    };
+  }
+
+  /** The WakeService `resume` dep: a due wake on a PARKED worker is cap-checked (strict defer + ONE manager nudge
+   *  per episode); every other session resumes exactly as before.
+   *
+   *  @decision e6277d9c — a deferred park wake is re-inserted, never dropped. */
+  resumeForWake(sessionId: string): Session {
+    const s = this.db.getSession(sessionId);
+    if (s && s.role === "worker" && s.parentSessionId && this.db.isWorkerParked(s.id)) {
+      // @decision e6277d9c — a latched pause (global or the parent manager's) holds a park wake: it is re-inserted
+      // and retried each tick, so a pause also covers a park made AFTER the emergency kill, and an unpause releases it.
+      if (this.control.isPaused(s.parentSessionId)) throw new WakeDeferredError("park wake deferred: orchestration paused");
+      const cap = this.getWorkerCapacity(s.parentSessionId);
+      if (cap.free <= 0) {
+        if (!this.parkWakeDeferredNotified.has(s.id)) {
+          this.parkWakeDeferredNotified.add(s.id);
+          this.db.appendEvent({
+            id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s.parentSessionId, workerSessionId: s.id, taskId: s.taskId ?? null,
+            kind: "worker_park_wake_deferred", detail: { phase: "cap_full", cap: cap.cap, live: cap.live },
+          });
+          try {
+            this.enqueueDurableNudge(s.parentSessionId, this.db.getSession(s.parentSessionId)?.role ?? null,
+              `[loom:park-wake-deferred] parked worker ${s.id}${s.taskId ? ` (task ${s.taskId})` : ""} is due to resume but your worker cap (${cap.cap}) is full — its wake is deferred and retried each tick. Free a slot (worker_stop/worker_park another) or worker_unpark it once one frees.`);
+          } catch { /* best-effort */ }
+        }
+        throw new WakeDeferredError("park wake deferred: worker cap full");
+      }
+      this.parkWakeDeferredNotified.delete(s.id);
+      try {
+        return this.resume(sessionId);
+      } catch (e) {
+        const msg = (e as Error).message;
+        // A merge/gate/spawn in flight is transient (typed, never message-matched): defer (the wake is re-inserted), never drop.
+        if (e instanceof TaskClaimResumeError && e.transient) throw new WakeDeferredError(`park wake deferred: ${msg}`);
+        // Anything else drops the wake (WakeService files wake_dropped): tell the manager, who is the only
+        // party that can still bring this worker back.
+        try {
+          this.enqueueDurableNudge(s.parentSessionId, this.db.getSession(s.parentSessionId)?.role ?? null,
+            `[loom:park-wake-dropped] parked worker ${s.id}${s.taskId ? ` (task ${s.taskId})` : ""} could not be resumed at its timed wake (${msg}); the wake is gone and the worker is still parked. Fix the cause and worker_unpark it, or worker_stop it.`);
+        } catch { /* best-effort */ }
+        throw e;
+      }
+    }
+    return this.resume(sessionId);
+  }
+
   /**
    * Emergency kill switch (§17a): latch the global pause FIRST, then HARD-stop every live worker pty
    * across ALL managers. "Stop everything now" — the distinct sibling of pause ("stop taking on more").
@@ -12300,12 +12570,28 @@ export class SessionService {
    */
   async killAllWorkers(): Promise<number> {
     this.control.pause("global");
-    const live = this.db.listAllSessions().filter((s) => s.role === "worker" && s.processState === "live");
+    const all = this.db.listAllSessions();
+    const live = all.filter((s) => s.role === "worker" && s.processState === "live");
+    // @decision e6277d9c — a PARKED worker has no process but still holds a wake that would resume it and spend
+    // tokens: retire it too (retires the worker, cancels its wakes, ends the park epoch). Unlike worker_stop it
+    // does NOT run the stray worktree-process sweep: a parked worker has no process and cannot own a
+    // self-check gate, so that sweep is the only difference.
+    const parked = all.filter((s) => s.role === "worker" && s.processState !== "live" && this.db.isWorkerParked(s.id));
     for (const w of live) this.pty.stop(w.id, "hard");
-    await Promise.all(live.map(async (w) => {
-      this.retireWorkerSession(w.id, "kill_all_workers");
-      await this.cancelWorkerGateThenSweep(w);
-    }));
+    // Live workers retire first, then parked ones; all of it stays synchronous before the first await (keeps a
+    // wake tick out). Each retire is its own try/catch so one throwing row cannot strand the rest.
+    const liveRetired = live.map((w) => {
+      try { this.retireWorkerSession(w.id, "kill_all_workers"); } catch (e) {
+        console.warn(`[kill-all] retire of live worker ${w.id} failed: ${(e as Error).message}`);
+      }
+      return w;
+    });
+    for (const w of parked) {
+      try { this.retireWorkerSession(w.id, "kill_all_workers"); } catch (e) {
+        console.warn(`[kill-all] retire of parked worker ${w.id} failed: ${(e as Error).message}`);
+      }
+    }
+    await Promise.all(liveRetired.map((w) => this.cancelWorkerGateThenSweep(w)));
     return live.length;
   }
 
@@ -17163,6 +17449,8 @@ export class SessionService {
       console.error(`[busy] ${sessionId} db.setBusy(${busy}) failed — the busy DB column may now be stale (PtyHost.reconcile() heals it on its next tick):`, (err as Error)?.message ?? err);
     }
     if (!busy) {
+      // @decision e6277d9c — a worker that called park_me parks at this idle edge; skip the idle notice.
+      try { if (this.runPendingSelfPark(sessionId)) return; } catch (e) { console.error(`[park] self-park failed for ${sessionId}:`, (e as Error)?.message ?? e); }
       this.notifyManagerOfIdleWorker(sessionId);
       try { this.armWorkerReportNudge(sessionId); } catch { /* best-effort */ }
     } else {
@@ -17189,6 +17477,7 @@ export class SessionService {
    */
   notifyManagerOfExitedWorker(workerSessionId: string, intended: boolean): void {
     if (intended) return; // a deliberate Loom stop() (worker_stop / recycle / merge-stop) — not a strand
+    if (this.db.isWorkerParked(workerSessionId)) return; // @decision e6277d9c — a park is deliberate, never a strand
     const w = this.db.getSession(workerSessionId);
     // @decision 2514e6e1 — an EXITED taskless worker gets no nudge here (this guard's "still worth a
     // nudge" test needs an active-lane task); the spawning manager already owns watching it directly.
@@ -17254,6 +17543,9 @@ export class SessionService {
     // recyclePlatformLead's identical guard, card 386178a8). The whole pre-spawn block runs synchronously,
     // so this check + the retire/spawn below are one atomic guard on the event loop.
     if (this.db.hasSuccessor(workerSessionId)) throw new Error("this worker has already been recycled — its successor is live");
+    // @decision e6277d9c — a PARKED worker is not recycled (its predecessor row would be stranded parked beside
+    // the successor): worker_unpark it first, then recycle the live worker.
+    if (this.db.isWorkerParked(workerSessionId)) throw new Error("worker_recycle: this worker is PARKED; worker_unpark it first (or worker_stop it), then recycle");
     const worktreePath = old.worktreePath ?? old.cwd; // worker cwd === its worktree
     const branch = old.branch ?? null;
     const taskId = old.taskId ?? null;
@@ -18584,8 +18876,10 @@ export class SessionService {
     if (newM!.processState !== "live" || newM!.archivedAt || isSupersededByRecycle(this.db, newManagerId)) {
       refuse(`manager ${newManagerId.slice(0, 8)} is not a live, current manager of this project`);
     }
-    const workerIds = this.db.listWorkers(oldManagerId).filter((w) => w.processState === "live").map((w) => w.id);
-    if (workerIds.length === 0) refuse(`manager ${oldManagerId.slice(0, 8)} has no live workers to adopt`);
+    // @decision e6277d9c — live OR parked, the same set reparentLiveWorkers moves (a dead manager whose only
+    // workers are parked would otherwise have no adoption path and strand them forever).
+    const workerIds = this.db.listWorkers(oldManagerId).filter((w) => w.processState === "live" || this.db.isWorkerParked(w.id)).map((w) => w.id);
+    if (workerIds.length === 0) refuse(`manager ${oldManagerId.slice(0, 8)} has no live workers (and no parked ones) to adopt`);
     const steps: Array<{ name: string; run: () => void }> = [
       { name: "wakes", run: () => { this.db.reparentWakes(oldManagerId, newManagerId); } },
       { name: "questions", run: () => { this.db.reparentQuestions(oldManagerId, newManagerId); } },
@@ -20293,6 +20587,7 @@ export class SessionService {
     this.clearWorkerReportNudgeTimer(session.id);
     this.workerTurnStartedAtMs.delete(session.id);
     this.workerReportNudgedAtMs.delete(session.id);
+    this.parkAtTurnEnd.delete(session.id);
     if (session.role === "manager" || session.role === "platform") {
       const liveWorkers = this.db.listWorkers(session.id).filter((w) => w.processState === "live");
       if (liveWorkers.length > 0) {
@@ -20317,6 +20612,9 @@ export class SessionService {
         return; // do NOT archive — stay on the live rail, visible + resumable
       }
     }
+    // @decision e6277d9c — a PARKED worker stays on its manager's rail (listWorkers hides archived rows,
+    // and capacity/mutex/worker_list all read it); worker_park files worker_parked BEFORE pty.stop.
+    if (session.role === "worker" && this.db.isWorkerParked(session.id)) return;
     this.db.archiveSession(session.id);
   }
 
@@ -30879,7 +31177,10 @@ export class SessionService {
     for (const s of all) {
       if (!s.worktreePath) continue;
       const isLive = s.processState !== "exited" && s.resumability !== "dead";
-      if (protectedSessionIds.has(s.id) || isLive) protectedWorktreePaths.add(worktreeIdentityKey(s.worktreePath));
+      // @decision e6277d9c — a PARKED worker (exited by design) keeps its worktree through boot GC, or its
+      // timed resume would find the cwd gone and the row would be marked dead.
+      const isParked = s.role === "worker" && s.resumability !== "dead" && this.db.isWorkerParked(s.id);
+      if (protectedSessionIds.has(s.id) || isLive || isParked) protectedWorktreePaths.add(worktreeIdentityKey(s.worktreePath));
     }
     // @decision 21b53e6a — never key a worktree/branch-destroying decision, or a squash lookup by the
     // shared BRANCH NAME, on fs.existsSync(worktreePath) alone: a re-task reuses a PRIOR worker's exact

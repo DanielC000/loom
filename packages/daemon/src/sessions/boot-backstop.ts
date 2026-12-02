@@ -20,7 +20,10 @@ import { deriveCrashOrphanedWorkers, deriveCrashOrphanedManagers, type CrashOrph
 export function snapshotAndArchiveRecovered(db: Db, recovered: Session[]): void {
   for (const s of recovered) {
     if (s.role === "run") continue;
+    // @decision e6277d9c — a worker caught mid-park (park filed, process not yet exited) stays on the rail.
+    const parkedWorker = s.role === "worker" && db.isWorkerParked(s.id);
     try { if (s.engineSessionId) snapshotTranscript(s.cwd, s.engineSessionId, s.projectId, s.id, s.harness); } catch { /* best-effort — never gate boot */ }
+    if (parkedWorker) continue;
     try { db.archiveSession(s.id); } catch { /* best-effort — never gate boot */ }
   }
 }

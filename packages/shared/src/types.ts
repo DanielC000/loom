@@ -1246,6 +1246,11 @@ export type OrchestrationEventKind =
   // @decision 4ee527d1 — files ONLY by resume()'s own allowSuperseded override, ending the epoch the
   // worker_retired marker above started. See that record for the mechanism.
   | "worker_retirement_lifted"
+  // @decision e6277d9c — worker_parked/worker_unparked are an EPOCH-by-seq park marker, audit-only: never
+  // add them to a trigger/activity/report-resolved kind list.
+  | "worker_parked"
+  | "worker_unparked"
+  | "worker_park_wake_deferred"
   // Card dc13bcf1 — a MERGED worker's conversation was forked onto a fresh worktree/branch bound to a
   // follow-up card (`worker_revive`). `workerSessionId` = the NEW (revived) session; detail =
   // {fromSessionId, toSessionId, taskId, commitSha}. Deliberately NOT a recycle_* kind: resume()'s
@@ -2425,6 +2430,9 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   instructions_loaded: true,
   worker_retired: true,
   worker_retirement_lifted: true,
+  worker_parked: true,
+  worker_unparked: true,
+  worker_park_wake_deferred: true,
   manager_session_barred: true,
   vault_index_lock_stale: true,
   vault_index_lock_cleared: true,

@@ -950,7 +950,7 @@ async function main(): Promise<void> {
   // floor-clamped, inside resolveConfig; default 60s).
   const wakeIntervalMs = watchers.wakeMs;
   const wakes = new WakeService({
-    db, pty, resume: (id) => sessions.resume(id), intervalMs: wakeIntervalMs,
+    db, pty, resume: (id) => sessions.resumeForWake(id), intervalMs: wakeIntervalMs,
     // Card 61a012ce: durable fire dispatch — see WakeServiceDeps.enqueueDurable's own doc.
     enqueueDurable: (id, text, ctx) => sessions.enqueueSystemNudge(id, text, ctx),
     // Card 90b9e904: MCP-seen-gated dispatch — see WakeServiceDeps.enqueueDurableNudge's own doc.
