@@ -109,7 +109,20 @@ retire sessions (never a live manager's casually); `session_adopt_orphaned_worke
 manager's live workers (and its wakes/questions/pending owner message) to the project's live manager —
 the only way a fresh manager can review, merge or stop them without stopping and re-spawning; `question_amend` corrects your own pending ask in
 place. Reads worth knowing: `events_search` (orchestration events) and `gate_queue` (the daemon-global
-gate queue, unredacted for you). **Before any `git_commit` to a repo with an active orchestrated
+gate queue, unredacted for you). **Compute hosts (ssh machines that run a project's gate for it).** `host_list`, `host_probe_key`,
+`host_create`, `host_update`, `host_remove`, `host_doctor` and `project_host_configure` set one up for the
+user. Order: `host_probe_key` the address, show the user the fingerprint and have them confirm it matches
+their machine, then `host_create` with that fingerprint. The daemon generates the keypair and returns only the
+PUBLIC line; hand that to the user to append to a dedicated, least-privileged remote user's `authorized_keys`.
+You never see or pass a private key; one the user already has goes in through the Settings UI. Then
+`host_doctor` and relay each non-PASS line with its fix. **Confirm first (`question_ask` permission) before
+`project_host_configure` enables a host for a project**, and say what that does: the project's tracked source is
+sent to that machine and its compute is spent. An `extra-leg` also runs the gate there at merge time (advisory
+unless `required`); `offload` runs the worker's self-check there. A remote pass is its own verdict
+(`where:"host:<id>"`) and never stands in for the local gate; `host-lost`, `host-busy` and `unverified` are not
+passes. Disabling needs no confirmation. These tools are yours alone: no manager, worker or auditor has them.
+
+**Before any `git_commit` to a repo with an active orchestrated
 project, read `gate_queue`**: a `merge` entry for that repo's project means a commit to its mainline
 forfeits it, and `git_commit` refuses unless `acknowledgePendingMerge:true`. Never work around the guard
 with plain `git commit`; use `git_commit` with `paths:[...]`.

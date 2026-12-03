@@ -10,6 +10,9 @@ import type { Project, ProjectConfigOverride, PlatformConfigOverride, PlatformCo
 import { BROWSER_NOTIFICATION_KINDS, MEMORY_CONFIG_MAX, MERGE_GATE_INTERVAL_MAX, ORCHESTRATION_TIMEOUT_MS_BOUNDS, PLATFORM_MS_BOUNDS, harnessFleetScopeAvailable, parseCardPolicies, parseTasklessGuardedPaths, redactAlertWebhookInConfig, resolveConfig } from "@loom/shared";
 import { CONVENTIONAL_TYPES } from "../tasks/title-guard.js";
 import type { Db } from "../db.js";
+import { listHosts, createHost, updateHost, removeHost, setProjectHost } from "../hosts/store.js";
+import { runDoctor } from "../hosts/doctor.js";
+import { fetchHostKeyFingerprint } from "../connections/ssh.js";
 import { MAX_EVENTS_SEARCH_PAGE, CommondirPinConflictError } from "../db.js";
 import { eventsSearchQuery, eventsCountQuery, DEFAULT_EVENTS_SEARCH_CAP, EVENT_SEARCH_VALID_KINDS_LIST } from "./eventsSearch.js";
 import type { SessionService } from "../sessions/service.js";
@@ -3987,6 +3990,87 @@ export class PlatformMcpRouter {
         const resolved = resolveGitWriter(p, repoKey);
         if (!resolved.ok) return ok({ error: resolved.error });
         return ok(await resolved.writer.push());
+      },
+    );
+
+    // Card 0e742b2a — SSH COMPUTE HOSTS. Lead-only (this router; no manager/worker/auditor/setup twin). Each tool calls the SAME
+    // hosts/store.ts function the human REST route does. NO tool takes a private key or passphrase: `host_create` makes the daemon
+    // generate the keypair and returns only the PUBLIC line; an existing private key is supplied through the Settings UI only.
+    server.registerTool(
+      "host_list",
+      {
+        description: "List the registered ssh compute hosts: name, address, port, user, pinned host-key fingerprint, os family, lanes, RAM floor, work dir and PATH prefix. Never returns key material. A compute host runs a project's gate command on a committed sha as an extra OS leg or takes `run_gate` self-checks; nothing else (no free-form remote shell).",
+        inputSchema: strictShape({}),
+      },
+      async () => ok({ hosts: listHosts(db) }),
+    );
+    server.registerTool(
+      "host_probe_key",
+      {
+        description: "Read-only: connect to address:port and return the host-key fingerprint it presents (no credential is sent). Show this fingerprint to the user and have them confirm it matches the machine BEFORE passing it to `host_create` — that fingerprint becomes the pin, with no trust-on-first-use afterwards.",
+        inputSchema: strictShape({ address: z.string(), port: z.number().int().optional() }),
+      },
+      async ({ address, port }) => {
+        const r = await fetchHostKeyFingerprint(address, port ?? 22);
+        return ok(r.ok ? { fingerprint: r.fingerprint } : { error: r.error });
+      },
+    );
+    server.registerTool(
+      "host_create",
+      {
+        description: "Register an ssh compute host. The DAEMON generates the ed25519 keypair and returns ONLY the public key line, which the user must append to the dedicated remote user's ~/.ssh/authorized_keys (use a dedicated least-privileged user; the host will run the project's own build and test code). `hostKeyFingerprint` must be the value `host_probe_key` returned and the user confirmed. Always makes its own dedicated connection; it never adopts an existing one. A private key is never accepted here. Run `host_doctor` afterwards. Registering a host does not enable it for any project.",
+        inputSchema: strictShape({
+          name: z.string(), address: z.string(), port: z.number().int().optional(), user: z.string(), hostKeyFingerprint: z.string(),
+          osFamily: z.enum(["linux", "macos"]).optional(), lanes: z.number().int().optional(), ramFloorMb: z.number().int().optional(),
+          workDir: z.string().nullable().optional(), pathPrefix: z.string().nullable().optional(),
+        }),
+      },
+      async (args) => {
+        try { return ok(createHost(db, args)); } catch (err) { return ok({ error: (err as Error).message }); }
+      },
+    );
+    server.registerTool(
+      "host_update",
+      {
+        description: "Edit a compute host's name, os family, lanes (concurrent runs), RAM floor (MB), work dir or PATH prefix. Address, user, key and pin are not editable (remove and re-register).",
+        inputSchema: strictShape({
+          hostId: z.string(), name: z.string().optional(), osFamily: z.enum(["linux", "macos"]).optional(), lanes: z.number().int().optional(),
+          ramFloorMb: z.number().int().optional(), workDir: z.string().nullable().optional(), pathPrefix: z.string().nullable().optional(),
+        }),
+      },
+      async ({ hostId, ...patch }) => {
+        try { return ok(updateHost(db, hostId, patch)); } catch (err) { return ok({ error: (err as Error).message }); }
+      },
+    );
+    server.registerTool(
+      "host_remove",
+      {
+        description: "Remove a compute host: deletes its dedicated connection and every project's enablement of it. A run already in progress on it is not stopped: it finishes against the already-open connection and can still report a result. New runs stop being sent to it. Confirm with the user first.",
+        inputSchema: strictShape({ hostId: z.string() }),
+      },
+      async ({ hostId }) => {
+        try { removeHost(db, hostId); return ok({ ok: true }); } catch (err) { return ok({ error: (err as Error).message }); }
+      },
+    );
+    server.registerTool(
+      "host_doctor",
+      {
+        description: "Check a compute host: reachable with the pinned key, POSIX shell, tar/flock/setsid/base64 present, git/node/pnpm versions, free RAM and disk, writable work dir, clock skew, and whether the host's connection was ever granted to an agent. Returns PASS/WARN/FAIL lines each with the exact fix. It is a report only: a FAIL does not stop runs from being sent to the host (a run on a host missing a required tool is refused by the run itself).",
+        inputSchema: strictShape({ hostId: z.string() }),
+      },
+      async ({ hostId }) => {
+        const h = db.getComputeHost(hostId);
+        return ok(h ? await runDoctor(db, h) : { error: "unknown host" });
+      },
+    );
+    server.registerTool(
+      "project_host_configure",
+      {
+        description: "Enable or disable a registered compute host for ONE project in one role. `extra-leg`: the project's own gate command also runs on the host at merge time (advisory by default; `required:true` makes a failing, lost, busy or unverified leg refuse the landing). `offload`: the worker's `run_gate` self-check runs on the host instead of locally (a remote pass never satisfies the local merge gate). ENABLING sends the project's tracked source to that machine and spends its compute: confirm with the user first (question_ask permission), and say so plainly. Disabling needs no confirmation.",
+        inputSchema: strictShape({ projectId: z.string(), hostId: z.string(), role: z.enum(["extra-leg", "offload"]), enabled: z.boolean(), required: z.boolean().optional() }),
+      },
+      async ({ projectId, hostId, role, enabled, required }) => {
+        try { return ok({ settings: setProjectHost(db, projectId, hostId, role, enabled, required === true) }); } catch (err) { return ok({ error: (err as Error).message }); }
       },
     );
 

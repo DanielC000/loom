@@ -1948,6 +1948,9 @@ export type OrchestrationEventKind =
   // WORKER itself (managerSessionId = its own id — there is no separate manager owner for a self-scoped
   // op); `detail` carries { passed }.
   | "worker_gate"
+  // Card 0e742b2a: one compute-host run (an extra-leg of a merge gate). Deliberately NOT a gate_history kind: a remote
+  // verdict is never listed beside, or counted as, a local one. `detail` carries { where, outcome, passed, required, sha, treeSha, runId }.
+  | "host_gate"
   // Subordinate→lead relay (orchestration `notify_lead`, board card 2db23c4d) — an owner-facing
   // NON-manager session (role "assistant": the Companion, or any ideation/thought-partner rig sharing that
   // same role) relaying a message to ITS OWN project's live manager. The narrower, always-on sibling of
@@ -2471,7 +2474,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   rate_limit_bailed: true, usage_latch_armed: true, usage_latch_cleared: true,
   worker_spawn_usage_blocked: true, companion_alert_pushed: true, companion_alert_deferred: true,
   companion_home_cleared: true, companion_reminder_rerouted: true, companion_unbound_route_refused: true,
-  deploy: true, worker_gate: true, assistant_relay_message: true, paste_length_loss: true,
+  deploy: true, worker_gate: true, host_gate: true, assistant_relay_message: true, paste_length_loss: true,
   paste_tripwire_give_up: true, prompt_mismatch_unresolved: true, fleet_resume_failed: true,
   manager_crash_resume_failed: true, parked_manager_workers_unresumed: true, crash_recovery_nul_filled: true, fleet_resume_entry_failed: true, setup_resume_superseded: true,
   repeated_tool_call: true, batch_merge_forfeited: true, batch_merge_branch_diverted: true, batch_merge_head_moved: true, batch_merge_ff_unverified: true, batch_merge_dropped: true, batch_merge_branch_retained: true, merge_branch_retained: true, mainline_moved_outside_loom: true, watermark_finalize_withheld: true, commondir_trust_pinned: true, engine_session_rotated: true,
@@ -2707,6 +2710,12 @@ export type GateOutcome = "pass" | "reject" | "timeout" | "kill" | "cancelled" |
  *  (`worker_gate` / `build_gate` / `deploy`), enriched via a JOIN to the keyed session's project/task. */
 export interface GateHistoryRow {
   id: string;
+  /** Card 0e742b2a: `host:<id>` when the run executed on a compute host, else `null`. A host run is NEVER a local pass or a merge-gate
+   *  stand-in: read `hostOutcome` (`pass`/`fail`/`host-lost`/`host-busy`/`unverified`/`refused`) before `outcome`, which folds host-busy and
+   *  host-lost into a plain reject. `null` for every local row (never backfilled). */
+  where: string | null;
+  /** Card 0e742b2a: the compute host's own outcome when `where` is set, else `null`. */
+  hostOutcome: string | null;
   gateType: GateType;
   outcome: GateOutcome;
   projectId: string | null;

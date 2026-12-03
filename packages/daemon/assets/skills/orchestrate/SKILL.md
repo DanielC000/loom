@@ -191,6 +191,8 @@ timestamp alone, never a stale "merged but not live" claim carried forward). Rea
 `references/deployed-instance-and-restart.md` before you deploy, switch the canonical checkout's branch,
 or write a restart/redeploy note other sessions will read (scope that note to what your own tools can see).
 
+A `where:"host:…"` verdict is no local pass: `references/merge-and-gate.md`.
+
 ## How you operate
 
 - Be decisive and concise: lead with the decision, then the reasoning.

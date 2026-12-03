@@ -5410,7 +5410,10 @@ export class OrchestrationMcpRouter {
           "\"skipped\"), passed (`outcome===\"pass\"`), gateRan, durationMs, gateCap, " +
           "concurrentGates, concurrentGatesMax, endedAt, failingTest, opId, taskId, branch, workerLabel, " +
           "sessionId, projectId, projectName, retriedFile, retryPassed, retryDeclineReason, transientRetried, " +
-          "emitCompareReduced, emitCompareNotApplicableKind, emitCompareIdenticalCount, emitCompareTestFiles, fallbackOfBatchOpId}. " +
+          "emitCompareReduced, emitCompareNotApplicableKind, emitCompareIdenticalCount, emitCompareTestFiles, fallbackOfBatchOpId, " +
+          "where, hostOutcome}. `where` is non-null ONLY on a self-check that ran on a compute host (`host:<id>`; `null` means it ran locally, and `hostOutcome` is then `null` too) " +
+          "and `hostOutcome` (pass|fail|host-busy|host-lost|refused|unverified|timeout|cancelled) is the host run's own result: READ `hostOutcome` BEFORE `outcome` " +
+          "on such a row, since an infra outcome (busy, lost, refused, unverified, timeout) is not a verdict on the code, only `fail` is, and no remote row ever satisfies the local merge gate. " +
           "`fallbackOfBatchOpId`: the durable counterpart of `gate_queue`'s live-only field; non-null ONLY on " +
           "a row from `merge_batch`'s automatic per-branch fallback confirm, naming the batch op's `opId`. " +
           "`null` on the batch's own row (it self-identifies via `batched`/`batchBranches`), on solo merges, " +

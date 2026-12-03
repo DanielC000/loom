@@ -52,6 +52,7 @@ import { HARNESS_TITLE, type Harness } from "../lib/harnessFields";
 import {
   UNIT_MS, msFromUnit, msInUnit, msRangeError, msRangeErrors, msRangeHint, msStr, type Unit,
 } from "../lib/msUnits";
+import { HostsPanel, ProjectHostsPanel } from "../components/hosts";
 import { MergeGateCadencePanel, MergeGateStrip, CommitMessagePanel, cadenceDraftFrom, type CadenceDraft } from "../components/mergeGate";
 import { ReleasedSkillsPanel } from "../components/releasedSkills";
 // The project lifecycle controls (rename / vaultPath / reference repos / registered repos / archive /
@@ -149,6 +150,9 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
   // Owner-controlled encrypted credential store (agent-tooling epic, P1) — daemon-global, like the
   // tuning above. HUMAN-only; there is no agent-facing surface in this phase.
   { key: "connections", label: "Connections", scope: "workspace", render: () => <ConnectionsPanel /> },
+
+  // Compute hosts (card 0e742b2a): ssh machines that run a project's gate. HUMAN-only REST; per-project enablement is under Merge gate.
+  { key: "hosts", label: "Hosts", scope: "workspace", render: () => <HostsPanel /> },
 
   // Pending bindings (credential auto-provisioning v1 binding UX, card 12dc7fc9 — "Direction B"):
   // the queue of agent-requested profile→connection grants awaiting the owner's deliberate approval.
@@ -1275,6 +1279,7 @@ function ConfigEditor({ project }: { project: Project }) {
               multiRepo={(project.repos?.length ?? 0) > 0} />
           </div>
           <MergeGateCadencePanel projectId={project.id} draft={cadence} onChange={setCadence} />
+          <ProjectHostsPanel projectId={project.id} />
           <label style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 420, marginTop: 8 }}>
             <span style={fieldLabel}>Ungated landing check command</span>
             <Input mono value={ungatedLandingCheckCommand} onChange={(e) => setUngatedLandingCheckCommand(e.target.value)} placeholder="e.g. pnpm build (blank = no check)" />

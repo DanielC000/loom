@@ -34,6 +34,7 @@ const LABELS: Record<string, string> = {
   build_gate_retry: "Gate retried",
   build_gate_retry_attempt: "Gate retry started",
   worker_gate: "Worker gate ran",
+  host_gate: "Compute-host gate leg ran",
   deploy: "Deployed",
   recycle_begin: "Recycle started",
   recycle_complete: "Recycled",

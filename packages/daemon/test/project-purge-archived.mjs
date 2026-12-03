@@ -84,6 +84,8 @@ function seedProject(pid, { archived }) {
   seed("companion_reminders", { session_id: s });
   seed("wakes", { session_id: s });
   seed("mcp_call_log", { session_id: s });
+  // compute_hosts is GLOBAL (not project-owned, survives a purge), so ONE host is seeded outside this helper; only the per-project setting row cascades.
+  seed("project_host_settings", { project_id: pid, host_id: "shared-host", role: "extra-leg" });
   db.setMeta(`mainline-watermark:${pid}:primary`, "x");
 }
 const otherId = (pid) => `${pid}-other`;
@@ -102,7 +104,8 @@ const censusFlagged = () => tables().filter((t) => {
 }).filter((t) => t !== "projects");
 
 // ===== fixtures =====
-seedProject("pKeep", { archived: false });          // a LIVE sibling whose rows must survive
+seed("compute_hosts", { id: "shared-host", name: "shared-host" });
+seedProject("pKeep", { archived: false });        // a LIVE sibling whose rows must survive
 db.insertProject({ id: "pReserved", name: "Reserved", repoPath: loomHome, vaultPath: loomHome, config: {}, createdAt: now, archivedAt: now, reserved: true, vaultOnly: true });
 db.insertProject({ id: "pLiveSess", name: "LiveSess", repoPath: path.join(loomHome, "ls"), vaultPath: "", config: {}, createdAt: now, archivedAt: now, reserved: false });
 seed("agents", { id: "pLiveSess-agent", project_id: "pLiveSess" });

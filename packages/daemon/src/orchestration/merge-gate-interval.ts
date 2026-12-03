@@ -105,6 +105,9 @@ export function redSelfCheckOnTip(events: readonly { detail?: Record<string, unk
       if (!onHead) continue;
       if (d.cancelled === true || typeof d.error === "string" || d.landingCheckOnly === true || d.distImporterCheckOnly === true) continue;
       if (typeof d.passed !== "boolean") continue;
+      // A compute-host self-check (`where` != local) never clears a red (a remote green says nothing about the local gate) and its infra outcomes
+      // (busy, lost, refused, unverified, timeout) say nothing about the tip; only a genuine remote `fail` (the gate command exited non-zero) counts as red.
+      if (typeof d.where === "string" && d.where !== "local" && !(d.passed === false && d.hostOutcome === "fail")) continue;
       if (d.passed === false && typeof d.opId === "string" && (!best || i > best.at)) best = { opId: d.opId, head, at: i };
       break;
     }

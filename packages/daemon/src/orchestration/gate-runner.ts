@@ -910,6 +910,11 @@ export interface GateSequentialResult {
    *  observed before the first step). This value was already computed for the internal auto-extend
    *  decision and thrown away before this card — it is now forwarded, not newly derived. */
   steps: GateStepDuration[];
+  /** Card 0e742b2a: where this run executed. ABSENT means local (every pre-existing producer); `host:<id>` is a compute host.
+   *  A remote result must never be read, counted or reused as a local one. */
+  where?: string;
+  /** Card 0e742b2a: the host run's distinct outcome (`host-lost`, `host-busy`, `unverified`, …) — only `pass` is a pass. */
+  hostOutcome?: string;
 }
 
 /** Format one {@link GateStepDuration.durationMs} as `<m>m<s>s` (or bare `<s>s` under a minute) —

@@ -217,7 +217,15 @@ try {
     // agentProfileKeyError) — never to describe a capability that grants/reads one. A description
     // mentioning "connection" without also signalling rejection would mean a NEW connection-touching
     // capability slipped onto an agent-facing tool, which this still catches.
+    // EXACT-NAME allowlist (never a pattern): the Platform Lead's host_* tools manage the daemon's OWN
+    // dedicated compute-host connection (owner-allowed, request 83e240c4) — they never grant an agent
+    // a connection. Every other tool still goes through the regex, so a fourth tool still trips it.
+    const HOST_CONNECTION_ALLOWLIST = new Map([
+      ["host_create", "registers the daemon's own SSH compute-host connection; grants an agent nothing"],
+      ["host_remove", "removes the daemon's own compute-host connection; grants an agent nothing"],
+    ]);
     const grantsConnectionCapability = (tools) => tools.some((t) => {
+      if (HOST_CONNECTION_ALLOWLIST.has(t.name)) return false;
       const d = t.description ?? "";
       // `refus` joins `reject|human-only` (card afe1bc90): profile_delete's description (added by caca806c)
       // names agent-level connections only to say the delete is REFUSED because of them — a refusal signal.
@@ -244,6 +252,25 @@ try {
     const platformTools = await listOf(platform.buildServer("plat-1"));
     check("platform: NO tool name mentions 'connection'", !mentionsConnectionByName(platformTools));
     check("platform: NO tool description grants a connection capability (profile_create/update only REJECT it)", !grantsConnectionCapability(platformTools));
+
+    // Negative controls: the allowlist is exact-name only — a non-allowlisted tool (even one named like
+    // an allowlisted one) mentioning "connection" with no rejection signal still trips the check.
+    check("platform: NEG-CONTROL non-allowlisted tool with 'connection' in its description still trips",
+      grantsConnectionCapability([{ name: "grant_thing", description: "Grants the agent a connection." }]));
+    check("platform: NEG-CONTROL allowlist is exact-name (host_create_extra is NOT exempt)",
+      grantsConnectionCapability([{ name: "host_create_extra", description: "Hands out a connection." }]));
+    // STALE-ENTRY check: every allowlisted name must exist on the platform router AND its real description
+    // must still trip the regex unexempted — otherwise the entry is a silent, unneeded exemption.
+    for (const name of HOST_CONNECTION_ALLOWLIST.keys()) {
+      const tool = platformTools.find((t) => t.name === name);
+      check(`platform: allowlist entry ${name} exists on the router`, tool !== undefined);
+      check(`platform: allowlist entry ${name} is still needed (its description trips the regex unexempted)`,
+        tool !== undefined && /connection/i.test(tool.description ?? "") && !/reject|refus|human-only/i.test(tool.description ?? ""));
+    }
+    check("platform: NEG-CONTROL stale-entry predicate is false for a tool the regex does not trip",
+      !(/connection/i.test("Lists hosts.") && !/reject|refus|human-only/i.test("Lists hosts.")));
+    check("platform: allowlist exempts only its named host tools",
+      !grantsConnectionCapability([{ name: "host_create", description: "uses a connection" }]));
 
     db.close();
   }

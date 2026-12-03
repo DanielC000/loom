@@ -97,6 +97,10 @@ import { RESUME_NUDGE_TAIL, DRAFT_LOSS_NOTE, buildBlockedResumeNudgeBody, RESTAR
 import type { ShutdownMarkerRecord } from "../shutdown-marker.js";
 import { nextFireAt } from "../orchestration/cron.js";
 import { resetScheduleProvenanceOnAgentRebind } from "../orchestration/scheduler.js";
+import { HostLanes, HostLaneCancelledError } from "../hosts/lanes.js";
+import { enabledHosts, hostRunToGateResult } from "../hosts/gate-bridge.js";
+import type { ComputeHostRow } from "../hosts/types.js";
+import { runOnHost } from "../hosts/remote-run.js";
 import { runGateSequential, classifyGatePhase, extractFailingTest, classifyGateFailure, formatGateStepsDiagnostic, formatStepDurationMs, describeGateProximity, identifyRetriableTestFiles, remainingGateSteps, mergeResumedGateResult, formatWeakerPassWarning, formatRetryAlsoFailedWarning, formatRetryRescuedButGateRejectedWarning, formatTransientRetryWarning, formatReducedGateWarning, GATE_TIMEOUT_BREAKER_THRESHOLD, GATE_EXTEND_IDLE_MS, type GateSequentialResult, type GateStepDuration, type GateStepRunner, type GateLivenessHooks, type GateProximity, type RetryDeclineReason } from "../orchestration/gate-runner.js";
 import { gateSpillPath, gateOnlyListPath, pruneGateSpills, listGateSpillOpIds, GATE_SPILL_DIR, GATE_SPILL_RETAIN_COUNT, GATE_SPILL_MAX_TOTAL_BYTES, GATE_SPILL_PROTECTED_RETAIN_COUNT } from "../orchestration/gate-spill.js";
 import { decideMergeGate, redSelfCheckOnTip, applyUngatedLanding, applyGatePass, applyGateFail, applyGateNext, applyCadenceCleared, agentViewOf, statusOf, counterNote, type MergeGateDecision, type RedSelfCheck } from "../orchestration/merge-gate-interval.js";
@@ -462,6 +466,8 @@ export interface GateQueueSnapshot {
   squashing: SquashQueueEntry[];
   declarations: GateIntentEntry[];
   waitingOnSelfCheck: WaitingOnSelfCheckQueueEntry[];
+  /** Card 0e742b2a: per-compute-host lane occupancy (remote runs never appear in `running`/`queued`, which are the LOCAL lanes). */
+  hosts: Array<{ hostId: string; hostName: string; cap: number; active: number; queued: number; entries: Array<{ opId: string; projectId: string; phase: "queued" | "running"; elapsedMs: number }> }>;
   /** Card c9a21e8f: DAEMON-GLOBAL (never caller-scoped) — true iff every live thing in the five arrays above is
    *  an automatic dist-importer advisory check, i.e. a `daemon_restart` would interrupt no merge/deploy/
    *  worker-self-check work (it cancels advisories itself and re-fires one after boot). */
@@ -817,6 +823,11 @@ export type MergeBatchResult = {
    *  `mergeBatchTracked` (no gate, no fallback); classified `"canonical-repo-shallow"`, `NEVER_CACHED_OUTCOMES`.
    *  Mirrors `ConfirmMergeResult.canonicalRepoShallow`. */
   canonicalRepoShallow?: boolean;
+  /** Card 0e742b2a: set when the batch took the per-branch fallback because the merge gate is switched OFF and the project has compute-host legs: none ran. */
+  hostLegsSkipped?: string;
+  /** Card 0e742b2a: the batch refused because the project has a REQUIRED compute-host leg. That depends on config, not on any branch, so it
+   *  is classified `"host-leg-transient"` (`NEVER_CACHED_OUTCOMES`) and never replayed once a human unsets `required`. */
+  hostLegTransient?: boolean;
   /** The batch worktree's HEAD (or uncommitted state) no longer matched the tip assembly itself pinned —
    *  checked pre-gate and post-gate (see `RunBatchedMergeResult.batchHeadMoved`, git/batch-merge.ts). Same
    *  no-fallback treatment as `quarantined`/`branchDiverted`: this worktree's HEAD lives in the shared,
@@ -872,6 +883,10 @@ export type MergeBatchResult = {
 };
 
 type ConfirmMergeResult = {
+  /** Card 0e742b2a: extra-leg compute-host runs of this confirm — each its own `where`; never folded into the local verdict. */
+  hostLegs?: Array<{ where: string; outcome: string; required: boolean; passed: boolean; reason?: string }>;
+  /** Card 0e742b2a: set when the project's compute-host legs were NOT run because the human switched the merge gate OFF — never a pass of any leg. */
+  hostLegsSkipped?: string;
   /** Card cc9bce38: set when a SOLO merge landed but finalize RETAINED the branch (its tip moved after the squash) — echoed into the `[loom:merge-done]`/`[loom:already-merged]` nudge, since the sync `warning` never reaches a manager on the async path. The branch is HELD (see `isBranchHeld`). */
   branchRetainedWarning?: string;
   /** @decision f2b4d684 (round 4) — a `merged:true` retain caused by an UNVERIFIABLE landed-tip trailer,
@@ -1043,6 +1058,11 @@ type ConfirmMergeResult = {
    *  `confirmWorkerMerge` (no gate, nothing attempted); classified `"canonical-repo-shallow"`,
    *  `NEVER_CACHED_OUTCOMES`. Mirrors `MergeBatchResult.canonicalRepoShallow`. */
   canonicalRepoShallow?: boolean;
+  /** Card 0e742b2a: a REQUIRED compute-host leg refused this landing for a reason that is NOT a genuine gate failure (the host was busy,
+   *  lost, refused, unverified or timed out; the tip moved while it ran; or the project has no gateCommand to run it with). Classified
+   *  `"host-leg-transient"`, in `NEVER_CACHED_OUTCOMES`: a re-confirm mints a fresh op and re-runs the leg. A genuine remote `fail`
+   *  carries no flag and is cached like a local gate fail at the same branch and main tip. */
+  hostLegTransient?: boolean;
   /** @decision b4cc7114 (round 2, M1) — the stranded-work check ITSELF was refused (commondir-trust, not
    *  an observed branch); classified `"stranded-verification-refused"`, `NEVER_CACHED_OUTCOMES` — a
    *  cached "rejected" would replay a repaired-but-unmoved-HEAD refusal forever. */
@@ -1256,6 +1276,8 @@ type WorkerGateResult = {
    *  manager's explicit `gate_cancel`; see {@link GateCancelKind}'s own doc. */
   cancelled?: boolean;
   cancelKind?: GateCancelKind;
+  /** Card 0e742b2a: `host:<id>` when this run executed on a compute host; absent = local. Never a local pass. */
+  where?: string;
 };
 
 /** The ONE "is a retained worker self-check result worth re-serving" predicate — shared by the run_gate attach()
@@ -1304,6 +1326,12 @@ function withForcedRedNote(r: ConfirmMergeResult, d: MergeGateDecision | undefin
  *  `confirmWorkerMergeTracked`). Kept in one place so the solo and batch attach keys can never disagree. */
 function mergeGateIdentitySuffix(value: "on" | "off"): string {
   return `|mergeGate:${value}`;
+}
+/** Card 0e742b2a: the `|legs:<hostId>,…` suffix (after `|mergeGate:`) naming the project's enabled REQUIRED extra-leg hosts; empty when there are none, so a
+ *  project without one keeps its old identity. Unsetting `required`, or disabling/removing a required host, changes it, so a cached remote-fail refusal is never replayed. */
+function requiredLegIdentitySuffix(db: Db, projectId: string): string {
+  const ids = enabledHosts(db, projectId, "extra-leg").filter((e) => e.required).map((e) => e.host.id).sort();
+  return ids.length === 0 ? "" : `|legs:${ids.join(",")}`;
 }
 /** Inverse of {@link mergeGateIdentitySuffix} — for manager-facing text that should name only the commit. */
 function stripMergeGateSuffix(identity: string): string {
@@ -1603,16 +1631,19 @@ function recoverGateOpVerdict(
     if (d.cancelled === true) {
       return { kind: "cancelled", payload: { reason: typeof d.cancelDetail === "string" ? d.cancelDetail : undefined } };
     }
+    // Card 0e742b2a: a recovered remote result keeps its `where`/`hostOutcome`, so a remote pass never reads as a plain worker pass.
+    const hostFields = typeof d.where === "string" ? { where: d.where, ...(typeof d.hostOutcome === "string" ? { hostOutcome: d.hostOutcome } : {}) } : {};
     if (d.passed === true) {
       return {
         kind: "pass",
-        payload: { durationMs: typeof d.durationMs === "number" ? d.durationMs : undefined },
+        payload: { ...hostFields, durationMs: typeof d.durationMs === "number" ? d.durationMs : undefined },
       };
     }
     if (d.passed === false && typeof d.error !== "string") {
       return {
         kind: "fail",
         payload: {
+          ...hostFields,
           durationMs: typeof d.durationMs === "number" ? d.durationMs : undefined,
           outputTail: typeof d.outputTail === "string" ? d.outputTail : undefined,
           gateDetail: {
@@ -1726,7 +1757,7 @@ function formatRecoveredGateOpNudge(
 /** @decision e50600d2 — records a worker's most recent SETTLED run_gate outcome for merge-time reuse;
  *  in-memory only, so a daemon restart loses it and the reuse check must fail closed, never assume
  *  "nothing changed". */
-type LastWorkerGateCheck = { passed: boolean; headCurrent: boolean; stamp: WorktreeGateStamp; opId: string; branch: string };
+type LastWorkerGateCheck = { passed: boolean; headCurrent: boolean; stamp: WorktreeGateStamp; opId: string; branch: string; where?: string };
 
 /** @decision 59986602 — one entry in `SessionService.parkedMergeWaits`, keyed by the MERGE op's own opId.
  *  `cancel` resolves the abort race in `confirmWorkerMerge`'s pre-admission wait — idempotent (returns
@@ -1737,6 +1768,19 @@ type ParkedMergeWait = {
   taskId: string | null;
   branch: string | null;
   since: number;
+  cancel: (detail: string) => boolean;
+};
+
+/** Card 0e742b2a: one merge's extra-leg compute-host phase, keyed by the MERGE op's own opId (the leg ops are `<mergeOpId>-<host8>`).
+ *  `cancel` aborts the WHOLE phase (every leg), so `gate_cancel(<merge opId>)` stops the merge instead of one advisory leg
+ *  and letting it land. Idempotent: `false` once the phase already ended or was cancelled. */
+type MergeLegRun = {
+  sessionId: string;
+  projectId: string;
+  taskId: string | null;
+  branch: string | null;
+  since: number;
+  legOpIds: string[];
   cancel: (detail: string) => boolean;
 };
 
@@ -3054,6 +3098,8 @@ export class SessionService {
   /** @decision 59986602 — the ONE source of truth for "is this merge op parked, pre-admission, waiting on
    *  its worker's self-check" — never re-derive that question from peek()+gateSemaphore snapshots. */
   private readonly parkedMergeWaits = new Map<string, ParkedMergeWait>();
+  /** Card 0e742b2a: merges currently in their extra-leg compute-host phase, by the MERGE's opId (see {@link MergeLegRun}). */
+  private readonly mergeLegRuns = new Map<string, MergeLegRun>();
   /** Test-only override for {@link GATE_OP_RETAIN_MS} (mirrors the `wedgeSweepIntervalMs`-style seams
    *  below) — defaults to the real production constant. A hermetic test that deliberately issues several
    *  BACK-TO-BACK `runWorkerGate` calls, each expecting to trigger its OWN fresh gate invocation (e.g. the
@@ -3608,6 +3654,8 @@ export class SessionService {
    * concurrent merges/deploys can no longer pile up host load unbounded. See {@link GateSemaphore}.
    */
   private readonly gateSemaphore = new GateSemaphore();
+  /** Card 0e742b2a: per-host lane admission for compute-host runs — separate from `gateSemaphore`, so remote work neither consumes nor hides behind `maxConcurrentGates`. */
+  readonly hostLanes = new HostLanes();
   // @decision cdc262b5 — wired once at construction; both hooks only ever fire for a gate that superseded a queued advisory.
   private readonly advisorySupersedeWiring = ((): true => {
     this.gateSemaphore.onAdvisorySuperseded = (ad, key) => this.captureSupersededAdvisory(ad, key);
@@ -6971,6 +7019,9 @@ export class SessionService {
         emitCompareTestFiles: "sensitive",
         emitCompareNotHermeticExcluded: "sensitive",
         commitSubject: "sensitive",
+        // Card 0e742b2a: `where` names a specific compute host (`host:<id>`) of another tenant; `hostOutcome` is only a closed-enum class.
+        where: "sensitive",
+        hostOutcome: "structural",
         // Structural — classification, timing, and concurrency facts with no foreign content of their own.
         durationMs: "structural",
         settledAt: "structural",
@@ -7226,6 +7277,97 @@ export class SessionService {
   /** @decision 80d54122 — recentTimeoutStreak is unconditional/cross-project; only taskId/branch/
    *  workerLabel stay own-project — its old co-location with those three was an implementation accident;
    *  never re-gate it behind that same conditional */
+  /**
+   * Card 0e742b2a: a worker self-check run on the project's `offload` compute host, under that host's own lanes. Always
+   * resolves (never throws): every non-pass outcome is a non-passing result carrying `where` + `hostOutcome`.
+   */
+  private async runOffloadedSelfCheck(a: {
+    host: ComputeHostRow; opId: string; projectId: string; sessionId: string; repoPath: string; branch: string | null;
+    command: string; timeoutMs: number; spillFile: string;
+  }): Promise<GateSequentialResult> {
+    const where = `host:${a.host.id}` as const;
+    const refusal = (reason: string): GateSequentialResult => hostRunToGateResult({ outcome: "refused", passed: false, where, reason, runId: a.opId, durationMs: 0 }, a.command);
+    const sha = a.branch ? await resolveBranchTip(a.repoPath, a.branch, { timeoutMs: this.gitOpMs }).catch(() => null) : null;
+    if (!sha) return refusal("the worker branch tip could not be resolved to a committed sha");
+    try {
+      return await this.hostLanes.runExclusive(
+        { hostId: a.host.id, cap: a.host.lanes, opId: a.opId, projectId: a.projectId, sessionId: a.sessionId },
+        async (_startedAt, signal) => hostRunToGateResult(
+          await runOnHost({ db: this.db, host: this.db.getComputeHost(a.host.id) ?? a.host, repoPath: a.repoPath, sha, command: a.command, timeoutMs: a.timeoutMs, spillFile: a.spillFile, signal }),
+          a.command,
+        ),
+      );
+    } catch (err) {
+      if (err instanceof HostLaneCancelledError) return { passed: false, cancelled: true, where, hostOutcome: "cancelled", steps: [] };
+      return refusal(`host run failed to start: ${err instanceof Error ? err.message.slice(0, 200) : "unknown error"}`);
+    }
+  }
+
+  /**
+   * Card 0e742b2a: run a project's `extra-leg` compute hosts on a landing's branch tip. Each leg is its OWN `host_gate` event
+   * (never a gate_history row, never folded into the local verdict). Returns the legs and whether a REQUIRED leg did not pass.
+   */
+  private async runExtraLegs(a: {
+    projectId: string; repoPath: string; branch: string; sessionId: string; taskId: string | null; command: string; timeoutMs: number; opId: string; managerSessionId: string;
+    /** Run ONLY the project's REQUIRED legs (an interval-ungated landing: advisory legs keep their gated-landing-only behaviour). */
+    onlyRequired?: boolean;
+  }): Promise<{ legs: Array<{ where: string; outcome: string; required: boolean; passed: boolean; reason?: string }>; requiredFailed: boolean; sha: string | null; cancelDetail?: string }> {
+    const enabled = enabledHosts(this.db, a.projectId, "extra-leg").filter((e) => !a.onlyRequired || e.required);
+    const legs: Array<{ where: string; outcome: string; required: boolean; passed: boolean; reason?: string }> = [];
+    if (enabled.length === 0) return { legs, requiredFailed: false, sha: null };
+    const legOpIds = enabled.map(({ host }) => `${a.opId}-${host.id.slice(0, 8)}`);
+    // The merge-level abort: gate_cancel(<merge opId>) ends EVERY leg and the merge itself (nothing lands), never just one leg.
+    let cancelDetail: string | undefined;
+    const mergeAbort = new AbortController();
+    this.mergeLegRuns.set(a.opId, {
+      sessionId: a.sessionId, projectId: a.projectId, taskId: a.taskId, branch: a.branch, since: Date.now(), legOpIds,
+      cancel: (detail) => {
+        if (mergeAbort.signal.aborted) return false;
+        cancelDetail = detail;
+        mergeAbort.abort(detail);
+        for (const id of legOpIds) this.hostLanes.cancel(id, detail);
+        return true;
+      },
+    });
+    try {
+      const sha = await resolveBranchTip(a.repoPath, a.branch, { timeoutMs: this.gitOpMs }).catch(() => null);
+      const settled = await Promise.allSettled(enabled.map(async ({ host, required }, idx) => {
+        const legOpId = legOpIds[idx]!;
+        let r: Awaited<ReturnType<typeof runOnHost>>;
+        if (!sha) r = { outcome: "refused", passed: false, where: `host:${host.id}`, reason: "the branch tip could not be resolved to a committed sha", runId: legOpId, durationMs: 0 };
+        else if (mergeAbort.signal.aborted) r = { outcome: "cancelled", passed: false, where: `host:${host.id}`, reason: "cancelled", runId: legOpId, durationMs: 0 };
+        else {
+          // The wait for a free host lane counts against the run's own timeout: a leg still queued then ends host-busy, never waits forever.
+          let waitedOut = false;
+          const waitTimer = setTimeout(() => { if (this.hostLanes.cancelIfQueued(legOpId, "waited too long for a free lane on the host")) waitedOut = true; }, a.timeoutMs);
+          waitTimer.unref?.();
+          try {
+            r = await this.hostLanes.runExclusive(
+              { hostId: host.id, cap: host.lanes, opId: legOpId, projectId: a.projectId, sessionId: a.sessionId },
+              (_s, signal) => { clearTimeout(waitTimer); return runOnHost({ db: this.db, host: this.db.getComputeHost(host.id) ?? host, repoPath: a.repoPath, sha, command: a.command, timeoutMs: a.timeoutMs, spillFile: gateSpillPath(legOpId), signal }); },
+            );
+          } catch (err) {
+            r = {
+              outcome: waitedOut ? "host-busy" : err instanceof HostLaneCancelledError ? "cancelled" : "refused", passed: false, where: `host:${host.id}`,
+              reason: err instanceof Error ? err.message.slice(0, 200) : "failed", runId: legOpId, durationMs: 0,
+            };
+          } finally { clearTimeout(waitTimer); }
+        }
+      this.db.appendEvent({
+        id: randomUUID(), ts: new Date().toISOString(), managerSessionId: a.managerSessionId, workerSessionId: a.sessionId, taskId: a.taskId, kind: "host_gate",
+        detail: { opId: a.opId, where: r.where, outcome: r.outcome, passed: r.passed, required, sha, treeSha: r.treeSha ?? null, runId: r.runId, durationMs: r.durationMs, ...(r.reason ? { reason: r.reason } : {}), ...(r.outputTail ? { outputTail: r.outputTail } : {}) },
+      });
+        return { where: r.where, outcome: r.outcome, required, passed: r.passed, ...(r.reason ? { reason: r.reason } : {}) };
+      }));
+      // allSettled: a throw inside one leg (e.g. the audit event write) must never reject the whole set while sibling legs still run; it ends that leg as refused.
+      const results = settled.map((s, i) => s.status === "fulfilled" ? s.value : { where: `host:${enabled[i]!.host.id}`, outcome: "refused", required: enabled[i]!.required, passed: false, reason: s.reason instanceof Error ? s.reason.message.slice(0, 200) : "leg failed" });
+      legs.push(...results);
+      return { legs, requiredFailed: legs.some((l) => l.required && !l.passed), sha, ...(cancelDetail !== undefined ? { cancelDetail } : {}) };
+    } finally {
+      this.mergeLegRuns.delete(a.opId);
+    }
+  }
+
   gateQueueForManager(callerProjectId: string, opts?: { unredacted?: boolean }): GateQueueSnapshot {
     const snap = this.gateSemaphore.snapshot();
     const cap = resolveConfig({}, this.db.getPlatformConfig()).orchestration.maxConcurrentGates;
@@ -7373,7 +7515,12 @@ export class SessionService {
     // (a merge waiting on its worker's self-check holds a pending "merge" op) — kept so restartSafe stays correct
     // even if that pending-op bookkeeping ever changes. The rest is the SAME read `requestDaemonRestart` waits on.
     const restartSafe = this.liveRealWorkOps().length === 0 && waitingOnSelfCheck.length === 0;
-    return { cap, activeCount: snap.active, queuedCount: snap.queued, running, queued, repoGuardOnly, squashing, declarations, waitingOnSelfCheck, restartSafe };
+    // Card 0e742b2a: ADDITIVE per-host occupancy next to the local lanes; another project's entries keep only counts.
+    const hosts = this.hostLanes.snapshot().map((h) => ({
+      hostId: h.hostId, hostName: this.db.getComputeHost(h.hostId)?.name ?? h.hostId, cap: h.cap, active: h.active, queued: h.queued,
+      entries: h.entries.filter((e) => isCallerProject(e.projectId)).map((e) => ({ opId: e.opId, projectId: e.projectId, phase: e.phase, elapsedMs: Date.now() - (e.startedAt ?? e.enqueuedAt) })),
+    }));
+    return { cap, activeCount: snap.active, queuedCount: snap.queued, running, queued, repoGuardOnly, squashing, declarations, waitingOnSelfCheck, hosts, restartSafe };
   }
 
   /**
@@ -8436,6 +8583,35 @@ export class SessionService {
       }
     }
     if (found.kind === "none") {
+      // Card 0e742b2a: a run on a compute host lives in the per-host lanes, not the local semaphore. Same project/ownership
+      // scoping as a local self-check; cancelling it asks the run to stop and kills ONLY its recorded process group on the host.
+      // A MERGE's extra-leg phase is looked up FIRST, by the merge's own opId: the leg ops are `<merge opId>-<host8>`, so the merge id
+      // is a prefix of its legs' ids and would otherwise resolve to (and cancel) a single leg while the merge went on to land.
+      const legRunCandidates = () => [...this.mergeLegRuns.entries()].map(([id, v]) => ({ id, ...v }));
+      let legRunFound = resolveIdPrefix(legRunCandidates(), opId);
+      if (legRunFound.kind === "ambiguous") {
+        legRunFound = caller?.projectId ? resolveIdPrefix(legRunCandidates().filter((c) => c.projectId === caller.projectId), opId) : { kind: "none" };
+        if (legRunFound.kind === "ambiguous") return { outcome: "ambiguous", reason: `ambiguous opId prefix '${opId}' — it matches ${legRunFound.ids.join(", ")}; pass more characters or the full id`, opId };
+      }
+      if (legRunFound.kind === "found") {
+        const run = legRunFound.record;
+        if (!caller?.projectId || run.projectId !== caller.projectId) return { outcome: "refused", reason: "this op belongs to a different project", opId: run.id };
+        if (restrictToOwnerSessionId) return { outcome: "refused", reason: "this op is a merge-type compute-host leg phase, not your own run_gate self-check — workers may only cancel their own gate op", opId: run.id };
+        if (!run.cancel(detail)) return { outcome: "not_cancelled", reason: "its compute-host legs already ended or were cancelled — re-check the merge result", opId: run.id };
+        return { outcome: "cancelled", phase: "running", opId: run.id, gateType: "merge", note: "cancelled the MERGE while its compute-host gate legs were running: every leg was stopped and nothing is landed" };
+      }
+      const hostFound = this.hostLanes.find(opId);
+      if (hostFound.kind === "ambiguous") return { outcome: "ambiguous", reason: `ambiguous opId prefix '${opId}' — it matches ${hostFound.ids.join(", ")}; pass more characters or the full id`, opId };
+      if (hostFound.kind === "found") {
+        const he = hostFound.entry;
+        if (!caller?.projectId || he.projectId !== caller.projectId) return { outcome: "refused", reason: "this op belongs to a different project", opId: he.opId };
+        // A leg belongs to its MANAGER's merge, never to the worker's own self-check (the local path refuses merge-type ops for own scope too).
+        if (restrictToOwnerSessionId && [...this.mergeLegRuns.values()].some((r) => r.legOpIds.includes(he.opId))) return { outcome: "refused", reason: "this op is a compute-host leg of the manager's merge, not your own run_gate self-check — workers may only cancel their own gate op", opId: he.opId };
+        if (restrictToOwnerSessionId && he.sessionId !== restrictToOwnerSessionId) return { outcome: "refused", reason: "this op belongs to a different session — you may only cancel your own gate op", opId: he.opId };
+        const phase = this.hostLanes.cancel(he.opId, detail);
+        if (!phase) return { outcome: "not_cancelled", reason: "no longer live (it settled moments ago)", opId: he.opId };
+        return { outcome: "cancelled", phase, opId: he.opId, gateType: "worker" };
+      }
       // Card b9e07a4a Code Review: `findByOpId` only ever sees cap-admitted RegistryEntry rows — a
       // repo-guard-only wait (the `db9b0130` inert-diff skip's own hold, GateSemaphore.acquireRepoGuardOnly)
       // is structurally invisible to it (see that primitive's own doc). Before this fallback, such a wait
@@ -21866,6 +22042,9 @@ export class SessionService {
     // decided). Mutually exclusive with the reuse producer: checked only when reuse did NOT already apply
     // (a reused self-check is a REAL prior verdict, strictly cheaper to trust than re-deriving inertness).
     let inertSkip = false;
+    // Card 0e742b2a: the extra-leg compute-host results of THIS confirm (advisory or passing required legs), carried onto a landing's result.
+    let hostLegsForResult: Array<{ where: string; outcome: string; required: boolean; passed: boolean; reason?: string }> | undefined;
+    let hostLegsSkippedForResult: string | undefined;
     // Card 2154b6ad: whether this merge's REAL (still-spawned) gate had its ~668-test `test:daemon`
     // runtime suite swapped out for `buildReducedGateCommand`'s smaller command — `pnpm build` + the
     // static guards + any changed test/*.mjs file, run directly. Distinct from `inertSkip` above: that one
@@ -22103,6 +22282,25 @@ export class SessionService {
     // `beginSquash`/`endSquash` already rely on for the gate-ran case — see that call site's own doc.
     let releaseInertRepoGuard: (() => void) | undefined;
     try {
+    // Card 0e742b2a: a REQUIRED compute-host leg runs the project's gateCommand, so a repo with no gateCommand has nothing to run it with. Fail closed
+    // (never cached: configuring a gateCommand, or a human unsetting `required`, must be seen on the next confirm) rather than land with no leg and no note.
+    // A gate-OFF landing with no gateCommand skips the legs too, and says so exactly as the batch path does.
+    if (!gate && gateDisabled && mergeSkipReason !== "gate-interval") {
+      const legProj = this.db.getSession(workerSessionId)?.projectId;
+      if (legProj && enabledHosts(this.db, legProj, "extra-leg").length > 0) {
+        hostLegsSkippedForResult = "the project's merge gate is switched OFF (orchestration.mergeGate) — compute-host gate legs, including required ones, were not run";
+      }
+    }
+    if (!gate && !(gateDisabled && mergeSkipReason !== "gate-interval")) {
+      const legProj = this.db.getSession(workerSessionId)?.projectId;
+      if (legProj && enabledHosts(this.db, legProj, "extra-leg").some((e) => e.required)) {
+        const why = "this project has a REQUIRED compute-host gate leg but no gateCommand to run on it, so the required leg cannot run";
+        const detailText = `${why}. Nothing was landed; configure a gateCommand (or have a human unset the host's required flag) and re-run worker_merge_confirm (this refusal is never cached).`;
+        const { suppressed } = await rejectNotify("host_leg_required_failed", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
+        evt("merge_rejected", { reason: "host_leg_required_failed", legs: [], ...(suppressed ? { suppressed: true } : {}) });
+        return { merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateRan: false, hostLegTransient: true };
+      }
+    }
     if (gate) {
       // @decision c21487e8 — reap escaped worktree-rooted processes (excludePids-guarded) BEFORE the gate
       //  runs too, not just before worktree removal — an escaped vite/esbuild holding a node_modules lock
@@ -22356,7 +22554,9 @@ export class SessionService {
       // `hasLastCheck` below, including property access on `lastCheck` inside the reuse `if`.
       const hasLastCheck = lastCheck !== undefined;
       const branchMatches = hasLastCheck && lastCheck.branch === branch;
-      const checkPassed = hasLastCheck && lastCheck.passed === true;
+      // @decision 0e742b2a — a self-check that ran on a compute host is NEVER a local pass; never let it be reused to skip the local merge gate.
+      const checkLocal = hasLastCheck && (lastCheck.where === undefined || lastCheck.where === "local");
+      const checkPassed = hasLastCheck && lastCheck.passed === true && checkLocal;
       const checkHeadCurrent = hasLastCheck && lastCheck.headCurrent === true;
       const freshStamp = await computeWorktreeGateStamp(worktreePath, { timeoutMs: this.gitOpMs });
       // `computeWorktreeGateStamp` never throws (see its own doc) — an unreadable worktree settles as
@@ -22420,6 +22620,45 @@ export class SessionService {
           reusedOpId = lastCheck.opId;
         }
       }
+      // Card 0e742b2a: extra-leg compute hosts run the SAME gate command on the branch tip, here — BEFORE gate admission, so no repo
+      // guard or local slot is held during a long remote run. Advisory legs are recorded (a `host_gate` event each) and surfaced;
+      // a REQUIRED leg that is not a pass (fail, host-lost, host-busy, unverified, refused) refuses this landing. A remote pass is
+      // never a local pass: the local gate below still runs exactly as before.
+      {
+        const legProjectId = this.db.getSession(workerSessionId)?.projectId;
+        // @decision 0e742b2a — a REQUIRED leg is skipped ONLY by the human's explicit gate-OFF switch. An interval-ungated landing
+        // (`gate-interval`) still runs the required legs (advisory legs keep their gated-landing-only behaviour); a gate-OFF landing says so.
+        const intervalUngated = gateDisabled && mergeSkipReason === "gate-interval";
+        const legsApply = !!gate && (!gateDisabled || intervalUngated);
+        if (gate && gateDisabled && !intervalUngated && legProjectId && enabledHosts(this.db, legProjectId, "extra-leg").length > 0) {
+          hostLegsSkippedForResult = "the project's merge gate is switched OFF (orchestration.mergeGate) — compute-host gate legs, including required ones, were not run";
+        }
+        if (legsApply && legProjectId && enabledHosts(this.db, legProjectId, "extra-leg").some((e) => !intervalUngated || e.required)) {
+          const leg = await this.runExtraLegs({ projectId: legProjectId, repoPath, branch, sessionId: workerSessionId, taskId: taskId ?? null, command: gate, timeoutMs: gateTimeoutMs, opId: thisOpId, managerSessionId, ...(intervalUngated ? { onlyRequired: true } : {}) });
+          if (leg.cancelDetail !== undefined) {
+            // CANCELLED-DURING-LEGS: gate_cancel(<merge opId>) stopped every leg; the merge itself is cancelled, nothing lands.
+            evt("merge_cancelled", { cancelled: true, cancelKind: "manual", cancelDetail: leg.cancelDetail, duringHostLegs: true, legs: leg.legs });
+            return { merged: false, cancelled: true, cancelKind: "manual", reason: leg.cancelDetail, opId: thisOpId, hostLegs: leg.legs };
+          }
+          const tipAfter = await resolveBranchTip(repoPath, branch, { timeoutMs: this.gitOpMs }).catch(() => null);
+          const movedDuringLeg = !!leg.sha && tipAfter !== leg.sha;
+          if (leg.requiredFailed || (movedDuringLeg && leg.legs.some((l) => l.required))) {
+            // A genuine remote `fail` (the gate command itself exited non-zero) is a verdict about this branch tip and main, cached like a
+            // local gate fail. Anything else (busy, lost, refused, unverified, timeout, or the tip moving) is transient: never cached.
+            const transient = movedDuringLeg || leg.legs.some((l) => l.required && !l.passed && l.outcome !== "fail");
+            const why = leg.requiredFailed
+              ? `a REQUIRED compute-host gate leg did not pass (${leg.legs.filter((l) => l.required && !l.passed).map((l) => `${l.where}: ${l.outcome}`).join(", ")}); a host-lost, host-busy or unverified leg is never a pass`
+              : "the branch tip moved while a required compute-host leg ran, so that leg does not cover the commit that would land";
+            const detailText = transient
+              ? `${why}. Nothing was landed; re-run worker_merge_confirm (this refusal is never cached, so the leg runs again).`
+              : `${why}. Nothing was landed; the gate command failed on that host for this branch tip, so fix the branch (the same refusal is replayed until the branch or main moves).`;
+            const { suppressed } = await rejectNotify("host_leg_required_failed", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
+            evt("merge_rejected", { reason: "host_leg_required_failed", legs: leg.legs, ...(suppressed ? { suppressed: true } : {}) });
+            return { merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateRan: false, hostLegs: leg.legs, ...(transient ? { hostLegTransient: true } : {}) };
+          }
+          hostLegsForResult = leg.legs;
+        }
+      }
       gateRan = !reuseResult;
       if (!reuseResult) {
         // ALL failing conditions, not the first — see this block's own doc above for why. Each push is
@@ -22428,7 +22667,8 @@ export class SessionService {
         const reasons: string[] = [];
         if (!hasLastCheck) reasons.push("no-last-check");
         if (hasLastCheck && !branchMatches) reasons.push("branch-mismatch");
-        if (hasLastCheck && !checkPassed) reasons.push("last-check-failed");
+        if (hasLastCheck && !checkLocal) reasons.push("last-check-remote");
+        else if (hasLastCheck && !checkPassed) reasons.push("last-check-failed");
         if (hasLastCheck && !checkHeadCurrent) reasons.push("head-not-current");
         // AMBIGUOUS-ABSENCE GUARD: an unreadable worktree must never silently read as "clean" (see
         // `worktreeReadable`'s own doc above) — a distinct `-unknown` token, never a bare omission, so a
@@ -24436,8 +24676,8 @@ export class SessionService {
       // itself stays correctly omitted.
       : (gateRan && emitCompareNotApplicableKind !== undefined ? { emitCompareNotApplicableKind } : {});
     return warning
-      ? { merged: true, opId: thisOpId, warning, commitSubject: merge.subject, gateRan, ...(soloTipGuard.warning() ? { branchRetainedWarning: soloTipGuard.warning() } : {}), ...(reusedOpId ? { reusedOpId } : {}), ...(inertSkip ? { skipped: true, ...(gateDisabled ? { skipReason: mergeSkipReason } : {}) } : {}), ...(mergeGateNote ? { mergeGateNote } : {}), ...(redSelfCheckNote ? { redSelfCheckNote } : {}), ...(appliedOverrideReason !== undefined ? { overrideReason: appliedOverrideReason } : {}), ...(gateStepsResult ? { gateSteps: gateStepsResult } : {}), gateExtended, gateProximity, ...(gateOutputTailForRecord ? { outputTail: gateOutputTailForRecord } : {}), ...(gateOutputFileForRecord ? { outputFile: gateOutputFileForRecord } : {}), ...concurrencyFields, ...(retriedFile ? { retriedFile, retryPassed } : {}), ...(gateRetried ? { transientRetried: true } : {}), ...(skillWarning ? { skillWarning } : {}), ...(emitCompareWarning ? { reducedGateWarning: emitCompareWarning } : {}), ...emitCompareStructuredFields }
-      : { merged: true, opId: thisOpId, commitSubject: merge.subject, gateRan, ...(soloTipGuard.warning() ? { branchRetainedWarning: soloTipGuard.warning() } : {}), ...(reusedOpId ? { reusedOpId } : {}), ...(inertSkip ? { skipped: true, ...(gateDisabled ? { skipReason: mergeSkipReason } : {}) } : {}), ...(mergeGateNote ? { mergeGateNote } : {}), ...(redSelfCheckNote ? { redSelfCheckNote } : {}), ...(appliedOverrideReason !== undefined ? { overrideReason: appliedOverrideReason } : {}), ...(gateStepsResult ? { gateSteps: gateStepsResult } : {}), gateExtended, gateProximity, ...(gateOutputTailForRecord ? { outputTail: gateOutputTailForRecord } : {}), ...(gateOutputFileForRecord ? { outputFile: gateOutputFileForRecord } : {}), ...concurrencyFields, ...(retriedFile ? { retriedFile, retryPassed } : {}), ...(gateRetried ? { transientRetried: true } : {}), ...(skillWarning ? { skillWarning } : {}), ...(emitCompareWarning ? { reducedGateWarning: emitCompareWarning } : {}), ...emitCompareStructuredFields };
+      ? { merged: true, opId: thisOpId, warning, commitSubject: merge.subject, gateRan, ...(hostLegsForResult ? { hostLegs: hostLegsForResult } : {}), ...(hostLegsSkippedForResult ? { hostLegsSkipped: hostLegsSkippedForResult } : {}),...(soloTipGuard.warning() ? { branchRetainedWarning: soloTipGuard.warning() } : {}), ...(reusedOpId ? { reusedOpId } : {}), ...(inertSkip ? { skipped: true, ...(gateDisabled ? { skipReason: mergeSkipReason } : {}) } : {}), ...(mergeGateNote ? { mergeGateNote } : {}), ...(redSelfCheckNote ? { redSelfCheckNote } : {}), ...(appliedOverrideReason !== undefined ? { overrideReason: appliedOverrideReason } : {}), ...(gateStepsResult ? { gateSteps: gateStepsResult } : {}), gateExtended, gateProximity, ...(gateOutputTailForRecord ? { outputTail: gateOutputTailForRecord } : {}), ...(gateOutputFileForRecord ? { outputFile: gateOutputFileForRecord } : {}), ...concurrencyFields, ...(retriedFile ? { retriedFile, retryPassed } : {}), ...(gateRetried ? { transientRetried: true } : {}), ...(skillWarning ? { skillWarning } : {}), ...(emitCompareWarning ? { reducedGateWarning: emitCompareWarning } : {}), ...emitCompareStructuredFields }
+      : { merged: true, opId: thisOpId, commitSubject: merge.subject, gateRan, ...(hostLegsForResult ? { hostLegs: hostLegsForResult } : {}), ...(hostLegsSkippedForResult ? { hostLegsSkipped: hostLegsSkippedForResult } : {}),...(soloTipGuard.warning() ? { branchRetainedWarning: soloTipGuard.warning() } : {}), ...(reusedOpId ? { reusedOpId } : {}), ...(inertSkip ? { skipped: true, ...(gateDisabled ? { skipReason: mergeSkipReason } : {}) } : {}), ...(mergeGateNote ? { mergeGateNote } : {}), ...(redSelfCheckNote ? { redSelfCheckNote } : {}), ...(appliedOverrideReason !== undefined ? { overrideReason: appliedOverrideReason } : {}), ...(gateStepsResult ? { gateSteps: gateStepsResult } : {}), gateExtended, gateProximity, ...(gateOutputTailForRecord ? { outputTail: gateOutputTailForRecord } : {}), ...(gateOutputFileForRecord ? { outputFile: gateOutputFileForRecord } : {}), ...concurrencyFields, ...(retriedFile ? { retriedFile, retryPassed } : {}), ...(gateRetried ? { transientRetried: true } : {}), ...(skillWarning ? { skillWarning } : {}), ...(emitCompareWarning ? { reducedGateWarning: emitCompareWarning } : {}), ...emitCompareStructuredFields };
   }
 
   /**
@@ -24952,6 +25192,11 @@ export class SessionService {
     // manager" in the Settings UI) — same field, same resolveConfig call, never a hardcoded fallback.
     const project = this.db.getProject(finalProjectId)!;
     const orchestration = resolveConfig(project.config, this.db.getPlatformConfig()).orchestration;
+    // @decision 0e742b2a — a batch runs NO compute-host gate legs, so it must never land a project that a human made REQUIRE one:
+    //  refused whole (nothing assembled, nothing landed) until legs are supported in batches. Land each candidate with worker_merge_confirm.
+    //  A batch that would take the per-branch SOLO fallback (merge gate off or an interval skip, or no gateCommand) does not assemble, so each solo
+    //  confirm applies its own leg rules (gate-off skips legs and says so; an interval landing runs the required ones); only a gated assembly refuses.
+    const batchHasRequiredLeg = enabledHosts(this.db, finalProjectId, "extra-leg").some((e) => e.required);
 
     // @decision 42daa283 — a candidate a prior merge_batch RETAINED (commits landed on its branch after assembly, never gated) is HELD:
     //  never assembled, never stranded-checked, never fallback-confirmed (runFallback reports it `started:false`), and it counts toward
@@ -25221,7 +25466,10 @@ export class SessionService {
         ...strandedFallback,
         ...spawnConflictFallback,
       ], undefined, batchReservations);
-      return { settled: true, ok: true, value: { ok: false, landed: [], fallback, reason: mergeGateOff ? (batchDecision.skipReason === "gate-interval" ? "merge gate interval: not this landing's turn" : "merge gate disabled") : "no gateCommand configured" } };
+      return { settled: true, ok: true, value: { ok: false, landed: [], fallback, reason: mergeGateOff ? (batchDecision.skipReason === "gate-interval" ? "merge gate interval: not this landing's turn" : "merge gate disabled") : "no gateCommand configured", ...(mergeGateOff && batchDecision.skipReason !== "gate-interval" && enabledHosts(this.db, finalProjectId, "extra-leg").length > 0 ? { hostLegsSkipped: "the project's merge gate is switched OFF (orchestration.mergeGate) — compute-host gate legs, including required ones, were not run" } : {}) } };
+    }
+    if (batchHasRequiredLeg) {
+      return { settled: true, ok: true, value: { ok: false, landed: [], fallback: [], hostLegTransient: true, reason: "this project has a REQUIRED compute-host gate leg, and merge_batch does not run compute-host legs yet — nothing was landed. Land each candidate through the solo worker_merge_confirm path, which runs the required leg first (this refusal depends on the project's host settings, never on a branch, so it is not cached)." } };
     }
 
     // DEDUPE/ATTACH KEY (card f944d4e4 — rejected alternatives in this method's own header doc; card
@@ -26483,7 +26731,7 @@ export class SessionService {
         // `worker_merge_confirm` on that candidate, never a `merge_batch` re-fire.
         // @decision 57f9cdd9 — `canonicalTrustRefusal` classifies distinctly too (REUSES the solo path's
         // own never-cached "canonical-trust-refusal" string, card 08c36dae), checked before "rejected".
-        classifyOutcome: (outcome) => (!outcome.ok ? "unknown" : outcome.value.postGateThrow ? "post-gate-error" : outcome.value.cancelled ? "cancelled" : outcome.value.canonicalRepoShallow ? "canonical-repo-shallow" : outcome.value.quarantined ? "quarantined" : outcome.value.indexLockPresent ? "canonical-index-lock-present" : outcome.value.canonicalTrustRefusal ? "canonical-trust-refusal" : outcome.value.batchHeadMoved ? "batch-head-moved" : outcome.value.branchDiverted ? "branch-diverted" : outcome.value.unverified ? "ff-unverified" : outcome.value.reducedGateOnlyFileFailed ? "reduced-gate-only-file-failed" : outcome.value.ok ? "landed" : "rejected"),
+        classifyOutcome: (outcome) => (!outcome.ok ? "unknown" : outcome.value.postGateThrow ? "post-gate-error" : outcome.value.cancelled ? "cancelled" : outcome.value.canonicalRepoShallow ? "canonical-repo-shallow" : outcome.value.hostLegTransient ? "host-leg-transient" : outcome.value.quarantined ? "quarantined" : outcome.value.indexLockPresent ? "canonical-index-lock-present" : outcome.value.canonicalTrustRefusal ? "canonical-trust-refusal" : outcome.value.batchHeadMoved ? "batch-head-moved" : outcome.value.branchDiverted ? "branch-diverted" : outcome.value.unverified ? "ff-unverified" : outcome.value.reducedGateOnlyFileFailed ? "reduced-gate-only-file-failed" : outcome.value.ok ? "landed" : "rejected"),
         // @decision 81d795de — fires only once the WHOLE batch (fast-forward + every finalize) has
         //  settled, never the gate's own inner resolve.
         //
@@ -28580,7 +28828,7 @@ export class SessionService {
             const repo = resolveRepoByKey(project, worker.repoKey);
             quarantineRepoPath = repo.path;
             const sha = (await this.confirmMergeBranchTipReader(repo.path, worker.branch, { timeoutMs: this.gitOpMs })) ?? undefined;
-            mergeGateSuffix = mergeGateIdentitySuffix(mergeGateValue);
+            mergeGateSuffix = mergeGateIdentitySuffix(mergeGateValue) + requiredLegIdentitySuffix(this.db, worker.projectId);
             // @decision c06f876a — the mainline tip is part of the identity (ONE resolver, `readMainlineHead`, the same read the store side uses); any read failure ⇒ undefined ⇒ never hits ⇒ re-gate.
             const mainTip = sha ? (await this.confirmMergeMainlineHeadReader(repo.path, this.mainlineGitMs()))?.tip : undefined;
             verdictIdentity = sha && mainTip ? `${sha}${mainIdentitySegment(mainTip)}${mergeGateSuffix}` : undefined;
@@ -28885,7 +29133,7 @@ export class SessionService {
         // @decision c395b4fb — `preSquashResidueUnclearable` classifies distinctly too, same reasoning:
         // a human clearing the pre-existing residue by hand must see a fresh re-confirm, never a stale
         // cached refusal from before it was cleared.
-        classifyOutcome: (outcome) => (!outcome.ok ? (outcome.error instanceof NotYourWorkerError ? "not-your-worker" : "unknown") : outcome.value.cancelled ? "cancelled" : outcome.value.policyRefusal ? "policy-refused" : outcome.value.canonicalRepoShallow ? "canonical-repo-shallow" : outcome.value.strandedVerificationRefused ? "stranded-verification-refused" : outcome.value.branchDiverted ? "branch-diverted" : outcome.value.forkPointDiverged ? "fork-point-diverged" : outcome.value.forkPointUnverified ? "fork-point-unverified" : outcome.value.unverified ? "ff-unverified" : outcome.value.gateOwedRefusal ? "gate-owed" : outcome.value.reviewedTipMoved ? "reviewed-tip-moved" : outcome.value.gateBaseInvalidated ? "stale-base" : outcome.value.landedContentDiverged ? "landed-content-diverged" : outcome.value.branchTipUnresolvable ? "branch-tip-unresolvable" : outcome.value.canonicalTrustRefusal ? "canonical-trust-refusal" : outcome.value.headMovedUnverified ? "head-moved-unverified" : outcome.value.squashLandedUnread ? "squash-landed-unread" : outcome.value.preSquashResidueUnclearable ? "pre-squash-residue-unclearable" : outcome.value.gateWorktreeDirty ? "worktree-dirty" : outcome.value.gateTipMoved || outcome.value.gateRoundTripFail ? "gate-tip-moved" : outcome.value.squashRefused ? "squash-refused" : outcome.value.quarantined ? "quarantined" : outcome.value.indexLockPresent ? "canonical-index-lock-present" : outcome.value.unionMergeTransient ? "union-merge-transient" : outcome.value.ungatedLandingCheckFailed ? "ungated-landing-check-failed" : outcome.value.soloMergeTransient ? "solo-merge-transient" : outcome.value.reducedGateOnlyFileFailed ? "reduced-gate-only-file-failed" : outcome.value.worktreeGoneLandingUnconfirmed ? "worktree-gone-landing-unconfirmed" : outcome.value.worktreeMissingAtAdmission ? "worktree-missing-at-admission" : (outcome.value.landedTipUnverifiable || outcome.value.heldRangeUnverifiable) ? "landed-tip-unverifiable" : outcome.value.merged ? "merged" : "rejected"),
+        classifyOutcome: (outcome) => (!outcome.ok ? (outcome.error instanceof NotYourWorkerError ? "not-your-worker" : "unknown") : outcome.value.cancelled ? "cancelled" : outcome.value.policyRefusal ? "policy-refused" : outcome.value.canonicalRepoShallow ? "canonical-repo-shallow" : outcome.value.hostLegTransient ? "host-leg-transient" : outcome.value.strandedVerificationRefused ? "stranded-verification-refused" : outcome.value.branchDiverted ? "branch-diverted" : outcome.value.forkPointDiverged ? "fork-point-diverged" : outcome.value.forkPointUnverified ? "fork-point-unverified" : outcome.value.unverified ? "ff-unverified" : outcome.value.gateOwedRefusal ? "gate-owed" : outcome.value.reviewedTipMoved ? "reviewed-tip-moved" : outcome.value.gateBaseInvalidated ? "stale-base" : outcome.value.landedContentDiverged ? "landed-content-diverged" : outcome.value.branchTipUnresolvable ? "branch-tip-unresolvable" : outcome.value.canonicalTrustRefusal ? "canonical-trust-refusal" : outcome.value.headMovedUnverified ? "head-moved-unverified" : outcome.value.squashLandedUnread ? "squash-landed-unread" : outcome.value.preSquashResidueUnclearable ? "pre-squash-residue-unclearable" : outcome.value.gateWorktreeDirty ? "worktree-dirty" : outcome.value.gateTipMoved || outcome.value.gateRoundTripFail ? "gate-tip-moved" : outcome.value.squashRefused ? "squash-refused" : outcome.value.quarantined ? "quarantined" : outcome.value.indexLockPresent ? "canonical-index-lock-present" : outcome.value.unionMergeTransient ? "union-merge-transient" : outcome.value.ungatedLandingCheckFailed ? "ungated-landing-check-failed" : outcome.value.soloMergeTransient ? "solo-merge-transient" : outcome.value.reducedGateOnlyFileFailed ? "reduced-gate-only-file-failed" : outcome.value.worktreeGoneLandingUnconfirmed ? "worktree-gone-landing-unconfirmed" : outcome.value.worktreeMissingAtAdmission ? "worktree-missing-at-admission" : (outcome.value.landedTipUnverifiable || outcome.value.heldRangeUnverifiable) ? "landed-tip-unverifiable" : outcome.value.merged ? "merged" : "rejected"),
         // @decision 33172f01 — bypasses BOTH caches on an explicit `forceRemoveWorktree`, extended by
         // 1555e361 to cover the until-superseded dedupe too: that escalation must never be served from a
         // cache built by an earlier, unforced call.
@@ -29168,6 +29416,8 @@ export class SessionService {
     const gateTimeoutMs = orchestration.gateCommandTimeoutMs;
     const gateCap = orchestration.maxConcurrentGates;
     const runGateSeq = this.runGate ?? runGateSequential;
+    // Card 0e742b2a: the project's `offload` compute host (human/Lead-enabled), if any. Undefined = byte-identical local path.
+    const offloadHost = enabledHosts(this.db, worker.projectId, "offload")[0]?.host;
     const key = `gate:${workerSessionId}`;
     // @decision 2bbc0412 — refused BEFORE any op/tombstone/verdict is minted (never a red, never lastWorkerGateCheck);
     // an already-running op of this worker may still be re-attached.
@@ -29297,7 +29547,19 @@ export class SessionService {
             // one-time auto-extend since it has no outer retry-on-timeout of its own ("the worker can just
             // re-call run_gate itself" — see the `orchestration.gateRetry`-gated retry in confirmWorkerMerge
             // above, which this function deliberately does not share).
-            gateResult = await this.gateSemaphore.runExclusive(
+            if (offloadHost) gateStartedAt = Date.now();
+            // Card 0e742b2a: a project that enabled a compute host for `offload` runs this self-check THERE, under that host's own
+            // lanes (never the local semaphore). The result carries `where`; reuse at merge time refuses anything not local.
+            gateResult = offloadHost ? await (async () => {
+              // Same admission checkpoints the local branch takes inside the semaphore callback: the head-currency check reads them.
+              if (worker.branch) admitReflog = await this.snapshotReflogs(targetRepo.path, worker.branch, worktreePath, { timeoutMs: this.gitOpMs });
+              admitStamp = await computeWorktreeGateStamp(worktreePath, { timeoutMs: this.gitOpMs });
+              this.gateAdmitStamps.set(key, admitStamp);
+              return this.runOffloadedSelfCheck({
+                host: offloadHost, opId, projectId: worker.projectId, sessionId: workerSessionId, repoPath: targetRepo.path, branch: worker.branch ?? null,
+                command: gate, timeoutMs: gateTimeoutMs, spillFile: gateSpillPath(opId),
+              });
+            })() : await this.gateSemaphore.runExclusive(
               gateCap, gateDescriptor,
               async (startedAt, cancelSignal, hooks, getMaxConcurrentGates) => {
                 gateStartedAt = startedAt;
@@ -29392,7 +29654,10 @@ export class SessionService {
             evt({ cancelled: true, cancelKind: "manual", cancelDetail: runningCancelReason, gateCap, concurrentGates: concurrentAtStart, concurrentGatesMax, durationMs: Date.now() - gateStartedAt, gateSpawned: (gateResult.steps?.length ?? 0) > 0 });
             return { ran: false, cancelled: true, cancelKind: "manual", reason: runningCancelReason, opId };
           }
-          if (worker.branch) {
+          // @decision 0e742b2a — the timeout breaker and the post-timeout process sweep are LOCAL-only bookkeeping: a remote result
+          // (`where` set) must not count toward, or clear, the branch's local timeout streak, and a remote timeout must never sweep
+          // the worker's own LOCAL processes.
+          if (worker.branch && !gateResult.where) {
             if (gateResult.failedTimedOut) {
               // POST-TIMEOUT SWEEP (card 3564fd1e): same worktree-path-scoped backstop confirmWorkerMerge's
               // gate section uses, for anything that detached before gate-runner.ts's own tree-kill landed.
@@ -29424,7 +29689,7 @@ export class SessionService {
           // whatever was recorded before, so a later failing (or racy) run at the same commit always
           // supersedes an earlier green one instead of leaving it reusable.
           if (worker.branch) {
-            this.lastWorkerGateCheck.set(workerSessionId, { passed: gateResult.passed, headCurrent: headCurrency.headCurrent, stamp: settleStamp, opId, branch: worker.branch });
+            this.lastWorkerGateCheck.set(workerSessionId, { passed: gateResult.passed, headCurrent: headCurrency.headCurrent, stamp: settleStamp, opId, branch: worker.branch, ...(gateResult.where ? { where: gateResult.where } : {}) });
           }
           // @decision 4a95e9fc — the settle head + branch are stamped on every pass/fail verdict row so a merge can find a red on the
           // branch's own tip durably (the in-memory slot above dies on restart); cancelled/error rows never carry them.
@@ -29439,7 +29704,7 @@ export class SessionService {
             // `extended` (card 78214063): stamped alongside `opId` (the `evt` closure adds that
             // unconditionally) — same "answer the threading question for both fields at once" DoD this
             // card's own scope-limit section asks for. See `workerGateExtended`'s own doc above.
-            evt({ passed: true, durationMs, headCurrent: headCurrency.headCurrent, gateCap, concurrentGates: concurrentAtStart, concurrentGatesMax, extended: workerGateExtended, ...settleHeadFields });
+            evt({ passed: true, durationMs, headCurrent: headCurrency.headCurrent, gateCap, concurrentGates: concurrentAtStart, concurrentGatesMax, extended: workerGateExtended, ...settleHeadFields, ...(gateResult.where ? { where: gateResult.where, hostOutcome: gateResult.hostOutcome } : {}) });
             // Card 4c5bf820: same INJECTION HYGIENE as the failure path below — strip C0 control chars
             // before this raw process output can reach a `[loom:gate-done]` pty text or the durable
             // verdict tombstone. `steps`/a sanitized `outputTail` are forwarded on the GREEN path too —
@@ -29448,6 +29713,7 @@ export class SessionService {
             const passOutputTail = gateResult.outputTail ? gateResult.outputTail.replace(CONTROL_CHAR_RE, "") : undefined;
             return {
               ran: true, passed: true, opId, validatedHead: startStamp.head, durationMs, ...headCurrency,
+              ...(gateResult.where ? { where: gateResult.where } : {}),
               steps: gateResult.steps, outputTail: passOutputTail, outputFile: gateResult.outputFile,
               // Card 3407caad: warn-before-breach signal, set on the PASSING path too — see
               // GateProximity's own doc.
@@ -29489,10 +29755,12 @@ export class SessionService {
             // `extended` (card 78214063): same rationale as the passing path's own `evt` call above.
             extended: workerGateExtended,
             ...settleHeadFields,
+            ...(gateResult.where ? { where: gateResult.where, hostOutcome: gateResult.hostOutcome } : {}),
             ...(outputTail ? { outputTail } : {}),
           });
           return {
-            ran: true, passed: false, reason: headline, opId, validatedHead: startStamp.head, durationMs: failDurationMs,
+            ran: true, passed: false, reason: gateResult.where ? `${headline} on ${gateResult.where} (${gateResult.hostOutcome ?? "fail"}) — a remote result, never a local pass` : headline, opId, validatedHead: startStamp.head, durationMs: failDurationMs,
+            ...(gateResult.where ? { where: gateResult.where } : {}),
             ...headCurrency,
             // Card 4c5bf820: mirrors the pass path's own top-level `steps`/`outputTail` — a caller reading
             // the RESULT no longer has to reach into `gateDetail` for the tail on a failure while getting

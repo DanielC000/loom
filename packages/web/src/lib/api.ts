@@ -411,6 +411,15 @@ async function patchErr<T>(url: string, body: unknown): Promise<T> {
   return r.json() as Promise<T>;
 }
 
+// Card 0e742b2a — compute-host view types (mirror daemon/src/hosts/store.ts HostView + doctor.ts DoctorReport).
+export interface ComputeHostView {
+  id: string; name: string; kind: "ssh"; connectionId: string; osFamily: "linux" | "macos"; lanes: number; ramFloorMb: number;
+  workDir: string | null; pathPrefix: string | null; address: string; port: number; user: string; hostKeyFingerprint: string;
+}
+export interface HostDoctorCheck { id: string; status: "PASS" | "WARN" | "FAIL"; message: string; fix?: string }
+export interface HostDoctorReport { hostId: string; ok: boolean; checks: HostDoctorCheck[] }
+export interface ProjectHostSetting { projectId: string; hostId: string; role: "extra-leg" | "offload"; required: boolean }
+
 // One live worktree session blocking a repoPath rebind (the daemon's shared rebind guard). Surfaced
 // in the Settings UI so the user can name + stop them before retrying.
 // Round 2 (Code Review 70d926b8): a manager session named here (4b2e0146's checkRepoRebind gate 2) has
@@ -1586,6 +1595,20 @@ export const api = {
   createConnection: (b: { name: string; host: string; authScheme: ConnectionAuthScheme; secret: string; projectId?: string | null; allowPlainHttp?: boolean; apiKeyHeader?: string }) =>
     postErr<ConnectionMetadata>("/api/connections", b),
   deleteConnection: (id: string) => delErr<{ ok: boolean }>(`/api/connections/${encodeURIComponent(id)}`),
+  // SSH compute hosts (card 0e742b2a). Human-only REST; a host's key is never returned — create returns only the PUBLIC line.
+  hosts: (signal?: AbortSignal) => get<ComputeHostView[]>("/api/hosts", signal),
+  probeHostKey: (b: { address: string; port: number }) => postErr<{ fingerprint: string }>("/api/hosts/probe-key", b),
+  createHost: (b: {
+    name: string; address: string; port: number; user: string; hostKeyFingerprint: string; osFamily?: "linux" | "macos";
+    lanes?: number; ramFloorMb?: number; workDir?: string | null; pathPrefix?: string | null; privateKey?: string; passphrase?: string;
+  }) => postErr<{ host: ComputeHostView; publicKey: string | null }>("/api/hosts", b),
+  updateHost: (id: string, b: { name?: string; lanes?: number; ramFloorMb?: number; workDir?: string | null; pathPrefix?: string | null }) =>
+    patchErr<ComputeHostView>(`/api/hosts/${encodeURIComponent(id)}`, b),
+  deleteHost: (id: string) => delErr<{ ok: boolean }>(`/api/hosts/${encodeURIComponent(id)}`),
+  doctorHost: (id: string) => postErr<HostDoctorReport>(`/api/hosts/${encodeURIComponent(id)}/doctor`),
+  projectHosts: (projectId: string, signal?: AbortSignal) => get<ProjectHostSetting[]>(`/api/projects/${encodeURIComponent(projectId)}/hosts`, signal),
+  setProjectHost: (projectId: string, b: { hostId: string; role: "extra-leg" | "offload"; enabled: boolean; required?: boolean }) =>
+    putErr<ProjectHostSetting[]>(`/api/projects/${encodeURIComponent(projectId)}/hosts`, b),
   // SSH connections (design record a3d5c7f4, UI card b5565d4c). The private key + passphrase are WRITE-ONLY:
   // sent once on create, never returned by any read (the response is ConnectionMetadata only).
   createSshConnection: (b: {

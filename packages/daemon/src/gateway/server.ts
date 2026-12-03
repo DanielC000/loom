@@ -59,6 +59,9 @@ import { listConnections, createConnection, deleteConnection, getConnectionMetad
 import { generateCodeVerifier, codeChallengeFromVerifier, generateOAuthState, PendingOAuthConsents, exchangeAuthorizationCode } from "../connections/oauth.js";
 import { validateSonarQubeCredential } from "../connections/sonarqube.js";
 import { fetchHostKeyFingerprint } from "../connections/ssh.js";
+import { createHost, updateHost, removeHost, listHosts, setProjectHost, HostInputError, type CreateHostInput, type HostInput } from "../hosts/store.js";
+import { runDoctor } from "../hosts/doctor.js";
+import type { HostRole } from "../hosts/types.js";
 import { sshApprovalAnswerNudge, sshApprovalConnectionId, sshApprovalNudgeTarget } from "../connections/sshApproval.js";
 import { performSshExec } from "../connections/sshExec.js";
 import { isSshApprovalAction } from "../mcp/questionTool.js";
@@ -2911,6 +2914,43 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       if (err instanceof ConnectionInputError) return reply.code(err.status).send({ error: err.message });
       return reply.code(400).send({ error: (err as Error).message });
     }
+  });
+  // ---- Card 0e742b2a: SSH compute hosts. HUMAN-only REST (Tier 0 — absent from every trust-tier allowlist, so loopback only);
+  // the Platform Lead's tools reuse the SAME hosts/store.ts functions, so the rules cannot diverge. A host's key never appears in
+  // a response: create returns the daemon-generated PUBLIC line only (an existing private key may be supplied here, by the UI).
+  const sendHostError = (reply: FastifyReply, err: unknown) => {
+    if (err instanceof HostInputError) return reply.code(err.status).send({ error: err.message });
+    return reply.code(400).send({ error: (err as Error).message });
+  };
+  app.get("/api/hosts", async () => listHosts(deps.db));
+  app.post("/api/hosts/probe-key", async (req, reply) => {
+    const b = (req.body ?? {}) as { address?: unknown; port?: unknown };
+    const v = validateSshHost(b.address);
+    if (!v.ok) return reply.code(400).send({ error: v.error });
+    const port = b.port === undefined ? 22 : b.port;
+    if (typeof port !== "number") return reply.code(400).send({ error: "port must be a number" });
+    const r = await fetchHostKeyFingerprint(b.address as string, port);
+    return r.ok ? { fingerprint: r.fingerprint } : reply.code(502).send({ error: r.error });
+  });
+  app.post("/api/hosts", async (req, reply) => {
+    try { return reply.code(201).send(createHost(deps.db, (req.body ?? {}) as CreateHostInput)); } catch (err) { return sendHostError(reply, err); }
+  });
+  app.patch("/api/hosts/:id", async (req, reply) => {
+    try { return updateHost(deps.db, (req.params as { id: string }).id, (req.body ?? {}) as HostInput); } catch (err) { return sendHostError(reply, err); }
+  });
+  app.delete("/api/hosts/:id", async (req, reply) => {
+    try { removeHost(deps.db, (req.params as { id: string }).id); return { ok: true }; } catch (err) { return sendHostError(reply, err); }
+  });
+  app.post("/api/hosts/:id/doctor", async (req, reply) => {
+    const h = deps.db.getComputeHost((req.params as { id: string }).id);
+    if (!h) return reply.code(404).send({ error: "unknown host" });
+    return runDoctor(deps.db, h);
+  });
+  app.get("/api/projects/:id/hosts", async (req) => deps.db.listProjectHostSettings((req.params as { id: string }).id));
+  app.put("/api/projects/:id/hosts", async (req, reply) => {
+    const b = (req.body ?? {}) as { hostId?: unknown; role?: unknown; enabled?: unknown; required?: unknown };
+    if (typeof b.hostId !== "string" || typeof b.enabled !== "boolean") return reply.code(400).send({ error: "hostId (string) and enabled (boolean) are required" });
+    try { return setProjectHost(deps.db, (req.params as { id: string }).id, b.hostId, b.role as HostRole, b.enabled, b.required === true); } catch (err) { return sendHostError(reply, err); }
   });
   app.delete("/api/connections/:id", async (req) => {
     deleteConnection(deps.db, (req.params as { id: string }).id);

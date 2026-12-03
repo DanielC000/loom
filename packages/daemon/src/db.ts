@@ -129,6 +129,7 @@ import { edgesAfterPatch, type EdgeBits, type EdgePatch } from "./tasks/edge-sta
 import { matchingCardPolicyIds } from "./tasks/title-guard.js";
 import type { MergeGateOutcomeEntry } from "@loom/shared";
 import { emptyMergeGateState, type MergeGateState } from "./orchestration/merge-gate-interval.js";
+import type { ComputeHostRow, HostRole, ProjectHostSettingRow } from "./hosts/types.js";
 import { unionConnections, unionCapabilities, SSH_APPROVAL_ACTION_PREFIX, parseCardPolicies, stripRetiredPlatformConfigKeys } from "@loom/shared";
 import { isOwnerHeldTaskTitle, describeCron, cacheHitRatio, maskSessionEnvRecord, redactAlertWebhookInConfig, isProjectMemoryExpired, projectedAttachmentKind } from "@loom/shared";
 import { mintApiKey, parseApiKey, verifySecret, mintPairingCode as mintPairingToken, mintGatewayToken, parseGatewayToken } from "./keys/hash.js";
@@ -1048,6 +1049,32 @@ CREATE TABLE IF NOT EXISTS preset_prompts (
   updated_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_preset_prompts_position ON preset_prompts(position);
+-- Card 0e742b2a: SSH COMPUTE HOSTS (see hosts/). A host row names an ssh Connection (key, host-key pin, user live THERE —
+-- never key material in this table). Brand-new tables ⇒ CREATE TABLE IF NOT EXISTS is itself the additive migration (no
+-- ALTER, no index over a migrate*()-added column). Written only by the human REST routes and the Platform Lead's tools.
+CREATE TABLE IF NOT EXISTS compute_hosts (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE,
+  kind TEXT NOT NULL DEFAULT 'ssh',
+  connection_id TEXT NOT NULL,
+  os_family TEXT NOT NULL DEFAULT 'linux',
+  lanes INTEGER NOT NULL DEFAULT 1,
+  ram_floor_mb INTEGER NOT NULL DEFAULT 2048,
+  work_dir TEXT,
+  path_prefix TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+-- Per-project enablement: one row per (project, host, role). role is 'extra-leg' or 'offload'; required (extra-leg only) makes a
+-- failing remote leg refuse a landing, otherwise the leg is advisory. Absent row = off (the default). deleteProject cascades them.
+CREATE TABLE IF NOT EXISTS project_host_settings (
+  project_id TEXT NOT NULL,
+  host_id TEXT NOT NULL,
+  role TEXT NOT NULL,
+  required INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (project_id, host_id, role)
+);
 -- Preset Prompt SUGGESTIONS: the "Suggested from your usage" store. Candidate presets proposed by the
 -- Platform Auditor (via the role-gated preset_suggestion_suggest MCP tool) or the human/UI, awaiting an
 -- in-app Adopt/Dismiss. Mirrors preset_prompts (GLOBAL, no project/session scoping) but adds a nullable
@@ -2045,7 +2072,7 @@ const GATE_HISTORY_KINDS = ["worker_gate", "build_gate", "build_gate_retry", "de
 // projectId derivation goes unfindable the instant its session is gone (deleteProject still purges all of it).
 const DURABLE_AUDIT_EVENT_KINDS: ReadonlySet<OrchestrationEventKind> = new Set<OrchestrationEventKind>([
   // Security / trust-boundary
-  "credential_revoked", "credential_undeliverable", "manager_manage", "deploy", "worker_gate", "discovery_block_injection",
+  "credential_revoked", "credential_undeliverable", "manager_manage", "deploy", "worker_gate", "host_gate", "discovery_block_injection",
   "engine_session_rotated", "codex_auto_commit", "restart_orphaned_ops", "mainline_moved_outside_loom", "vault_autocommit_refused_code_repo",
   "vault_index_lock_stale", "vault_index_lock_cleared", "agent_profile_rebind", "grants_repinned", "orphaned_workers_adopted", "ssh_command_run", "ssh_host_key_repinned",
   // Cross-board / cross-project escalation trail
@@ -2952,6 +2979,10 @@ export type PendingGateOpVerdictKind = "pass" | "fail" | "error" | "cancelled" |
  * A row written before 4c5bf820/9f6598dd has NO payload at all — `null`, never a fabricated shape.
  */
 export interface PendingGateOpVerdict {
+  /** Card 0e742b2a: set ONLY for a result that ran on a compute host (`host:<id>`) — never a local pass/fail, never a merge-gate stand-in. */
+  where?: string;
+  /** Card 0e742b2a: the host run's distinct outcome (`pass`/`fail`/`host-lost`/`host-busy`/`unverified`/`refused`…) when `where` is set. */
+  hostOutcome?: string;
   reason?: string;
   durationMs?: number;
   validatedHead?: string;
@@ -5319,6 +5350,7 @@ export class Db {
       // deleted project's rows become an unbounded orphan class (see the schema doc).
       this.db.prepare("DELETE FROM pending_gate_ops WHERE project_id = ?").run(id);
       this.db.prepare("DELETE FROM project_merge_gate_state WHERE project_id = ?").run(id); // card 6f13746c
+      this.db.prepare("DELETE FROM project_host_settings WHERE project_id = ?").run(id); // card 0e742b2a
       this.db.prepare("DELETE FROM app_meta WHERE key LIKE ?").run(`mainline-watermark:${id}:%`); // card 4fa36502
       this.db.prepare("DELETE FROM app_meta WHERE key LIKE ?").run(`mainline-boot-alerted:${id}:%`); // card 05e7f246
       this.db.prepare("DELETE FROM app_meta WHERE key LIKE ?").run(`${MAINLINE_DIVERT_EPISODE_PREFIX}${id}:%`); // card c013e8a5
@@ -12252,6 +12284,47 @@ export class Db {
     ).get(id) as Row | undefined;
     return r ? toQuestionInboxItem(r) : undefined;
   }
+  // ---- Card 0e742b2a: SSH compute hosts (hosts/store.ts is the only caller) ----
+  listComputeHosts(): ComputeHostRow[] {
+    return (this.db.prepare("SELECT * FROM compute_hosts ORDER BY created_at, id").all() as Row[]).map(toComputeHostRow);
+  }
+  getComputeHost(id: string): ComputeHostRow | undefined {
+    const r = this.db.prepare("SELECT * FROM compute_hosts WHERE id = ?").get(id) as Row | undefined;
+    return r ? toComputeHostRow(r) : undefined;
+  }
+  getComputeHostByName(name: string): ComputeHostRow | undefined {
+    const r = this.db.prepare("SELECT * FROM compute_hosts WHERE name = ?").get(name) as Row | undefined;
+    return r ? toComputeHostRow(r) : undefined;
+  }
+  insertComputeHost(h: ComputeHostRow): void {
+    this.db.prepare(
+      "INSERT INTO compute_hosts (id, name, kind, connection_id, os_family, lanes, ram_floor_mb, work_dir, path_prefix, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    ).run(h.id, h.name, h.kind, h.connectionId, h.osFamily, h.lanes, h.ramFloorMb, h.workDir, h.pathPrefix, h.createdAt, h.updatedAt);
+  }
+  updateComputeHost(id: string, patch: { name: string; osFamily: string; lanes: number; ramFloorMb: number; workDir: string | null; pathPrefix: string | null; updatedAt: string }): void {
+    this.db.prepare("UPDATE compute_hosts SET name = ?, os_family = ?, lanes = ?, ram_floor_mb = ?, work_dir = ?, path_prefix = ?, updated_at = ? WHERE id = ?")
+      .run(patch.name, patch.osFamily, patch.lanes, patch.ramFloorMb, patch.workDir, patch.pathPrefix, patch.updatedAt, id);
+  }
+  /** Deletes the host row AND every project's enablement of it (the caller deletes the dedicated Connection). */
+  deleteComputeHost(id: string): void {
+    this.db.prepare("DELETE FROM project_host_settings WHERE host_id = ?").run(id);
+    this.db.prepare("DELETE FROM compute_hosts WHERE id = ?").run(id);
+  }
+  listProjectHostSettings(projectId: string): ProjectHostSettingRow[] {
+    return (this.db.prepare("SELECT * FROM project_host_settings WHERE project_id = ? ORDER BY host_id, role").all(projectId) as Row[]).map(toProjectHostSettingRow);
+  }
+  listHostSettingsForHost(hostId: string): ProjectHostSettingRow[] {
+    return (this.db.prepare("SELECT * FROM project_host_settings WHERE host_id = ? ORDER BY project_id, role").all(hostId) as Row[]).map(toProjectHostSettingRow);
+  }
+  putProjectHostSetting(s: ProjectHostSettingRow): void {
+    this.db.prepare(
+      `INSERT INTO project_host_settings (project_id, host_id, role, required, updated_at) VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(project_id, host_id, role) DO UPDATE SET required = excluded.required, updated_at = excluded.updated_at`,
+    ).run(s.projectId, s.hostId, s.role, s.required ? 1 : 0, s.updatedAt);
+  }
+  deleteProjectHostSetting(projectId: string, hostId: string, role: string): void {
+    this.db.prepare("DELETE FROM project_host_settings WHERE project_id = ? AND host_id = ? AND role = ?").run(projectId, hostId, role);
+  }
   /** Card 6f13746c: a (project, repo)'s durable merge-gate interval state (an all-zero state when it has no row yet). */
   getMergeGateState(projectId: string, repoKey = "primary"): MergeGateState {
     const r = this.db.prepare("SELECT * FROM project_merge_gate_state WHERE project_id = ? AND repo_key = ?").get(projectId, repoKey) as Row | undefined;
@@ -13175,6 +13248,10 @@ function toGateHistoryRow(r: GateEventJoinRow): GateHistoryRow {
     gateCap,
     concurrentGates,
     concurrentGatesMax,
+    // Card 0e742b2a: a run on a compute host carries its `where` (and the host's own outcome) so a remote pass is never read as a
+    // plain worker pass and host-busy / host-lost never read as a plain reject. `null` for every local row (never backfilled).
+    where: typeof detail.where === "string" ? detail.where : null,
+    hostOutcome: typeof detail.hostOutcome === "string" ? detail.hostOutcome : null,
     retriedFile,
     retryPassed,
     retryDeclineReason,
@@ -13859,6 +13936,22 @@ function toCompanionReminder(r0: unknown): CompanionReminder {
   };
 }
 
+function toComputeHostRow(r: Row): ComputeHostRow {
+  return {
+    id: r.id as string, name: r.name as string, kind: "ssh", connectionId: r.connection_id as string,
+    osFamily: (r.os_family === "macos" ? "macos" : "linux"), lanes: r.lanes as number, ramFloorMb: r.ram_floor_mb as number,
+    workDir: (r.work_dir as string | null) ?? null, pathPrefix: (r.path_prefix as string | null) ?? null, createdAt: r.created_at as string, updatedAt: r.updated_at as string,
+  };
+}
+/** An unknown stored role is NOT coerced to a real one (a coerced "extra-leg" could turn a row into a required gate leg): it is
+ *  kept as an unrecognised value that no `enabledHosts` role filter matches, and `required` is forced off on it. */
+function toProjectHostSettingRow(r: Row): ProjectHostSettingRow {
+  const known = r.role === "offload" || r.role === "extra-leg";
+  return {
+    projectId: r.project_id as string, hostId: r.host_id as string, role: (known ? r.role : `unknown:${String(r.role)}`) as HostRole,
+    required: known && r.required === 1, updatedAt: r.updated_at as string,
+  };
+}
 /** Card 6f13746c: a `project_merge_gate_state` row → the pure {@link MergeGateState} (tolerates a corrupt JSON cell). */
 function toMergeGateState(r: Row): MergeGateState {
   const parse = <T>(raw: unknown, fallback: T): T => { try { return typeof raw === "string" ? (JSON.parse(raw) as T) : fallback; } catch { return fallback; } };

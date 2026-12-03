@@ -16,7 +16,7 @@ export type StripPassphraseResult =
   | { ok: true; privateKeyPem: string }
   | { ok: false; error: string };
 
-function sshString(buf: Buffer): Buffer {
+export function sshString(buf: Buffer): Buffer {
   const len = Buffer.alloc(4);
   len.writeUInt32BE(buf.length, 0);
   return Buffer.concat([len, buf]);
@@ -83,7 +83,7 @@ function extractEd25519SeedFromPkcs8Pem(pem: string): Buffer {
 
 /** Build a minimal, UNENCRYPTED `openssh-key-v1` private-key container for a single Ed25519 key — see the
  *  decision note above for why this exists instead of reusing `getPrivatePEM()`'s output. */
-function rebuildUnencryptedOpenSshEd25519(seed32: Buffer, pub32: Buffer, publicKeyBlob: Buffer): string {
+export function rebuildUnencryptedOpenSshEd25519(seed32: Buffer, pub32: Buffer, publicKeyBlob: Buffer): string {
   const cipherName = sshString(Buffer.from("none"));
   const kdfName = sshString(Buffer.from("none"));
   const kdfOptions = sshString(Buffer.alloc(0));
