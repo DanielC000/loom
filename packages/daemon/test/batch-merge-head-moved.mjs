@@ -221,6 +221,7 @@ try {
     // hit the UNIQUE constraint on `projects.id`/`sessions.id`.
     const d2 = boot(async (cwd) => {
       fs.appendFileSync(path.join(cwd, "c.txt"), "tampered\n");
+      fs.writeFileSync(path.join(cwd, "gate-left-behind.txt"), "SECRET-CONTENT-MARKER\n"); // card 9b494e5b: an UNTRACKED leftover too
     });
     const w1b = await addWorker(d2.db, "c"), w2b = await addWorker(d2.db, "d");
 
@@ -230,6 +231,16 @@ try {
 
     check("(A2) the batch refuses, typed batchHeadMoved (files-only leg, HEAD unchanged)", value2.ok === false && value2.batchHeadMoved === true);
     check("(A2) reason names the tamper/uncommitted state", /uncommitted|tampered|HEAD/i.test(value2.reason ?? ""));
+    // Card 9b494e5b: the refusal NAMES the dirty paths (status code + path), content-free, in the reason AND the durable event.
+    check("(A2) reason names the tracked edit and the untracked leftover with porcelain status codes",
+      (value2.reason ?? "").includes("[ M] c.txt") && (value2.reason ?? "").includes("[??] gate-left-behind.txt"));
+    check("(A2) reason carries no file content", !(value2.reason ?? "").includes("SECRET-CONTENT-MARKER"));
+    const a2Events = d2.db.listEventsSince(0, 100000).filter((e) => e.kind === "batch_merge_head_moved" && e.detail?.projectId === P.projId);
+    // (A)'s own HEAD-swap event can also carry entries (the swapped tree reads dirty), so select THIS case's by its leftover file.
+    const a2Dirty = a2Events.map((e) => e.detail?.dirtyEntries).find((x) => x?.entries?.some((en) => en.path === "gate-left-behind.txt"));
+    check("(A2) the durable batch_merge_head_moved event carries the structured, bounded dirtyEntries",
+      !!a2Dirty && a2Dirty.truncatedCount === 0 && a2Dirty.entries.some((e) => e.path === "c.txt" && e.status === " M") && a2Dirty.entries.some((e) => e.path === "gate-left-behind.txt" && e.status === "??")
+      && !JSON.stringify(a2Events).includes("SECRET-CONTENT-MARKER"));
     check("(A2) NO per-candidate fallback was started", Array.isArray(value2.fallback) && value2.fallback.length === 2 && value2.fallback.every((f) => f.started === false));
     check("(A2) canonical mainline untouched", canonHead() === headBefore);
     d2.db.close();
@@ -529,6 +540,7 @@ try {
     check("(F) precondition: the dirty edit actually fired", dirtied === true);
     check("(F) the batch refuses, typed batchHeadMoved", result.ok === false && result.batchHeadMoved === true);
     check("(F) reason names the uncommitted/tamper state", /uncommitted|tampered/i.test(result.reason ?? ""));
+    check("(F) card 9b494e5b: reason + result name the dirty path with its status code", (result.reason ?? "").includes("[ M] f1.txt") && result.dirtyEntries?.entries?.[0]?.path === "f1.txt");
     check("(F) the gate was NEVER invoked — this is the PRE-gate dirty leg, not the post-gate one (A2) exercises", gateInvoked === false);
     check("(F) canonical main untouched", git(repo, "rev-parse", "HEAD") === baseMainSha);
   }

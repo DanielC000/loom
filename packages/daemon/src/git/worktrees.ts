@@ -4137,6 +4137,36 @@ export interface WorktreeGateStamp {
    *  were edits to an EXISTING tracked file, not a brand-new untracked one.
    */
   dirtyHash: string | null;
+  /** A BOUNDED, content-free listing of the SAME {@link filteredWorkEntries} survivors `dirtyHash` is built from (porcelain status code +
+   *  repo-relative path only — never file content or diff text). Purely descriptive: {@link gateStampsDiffer} never reads it. Absent when
+   *  clean or unreadable. */
+  dirtyEntries?: GateDirtyEntries;
+}
+
+/** Bounded listing of dirty worktree entries carried on a {@link WorktreeGateStamp} — see its `dirtyEntries`. */
+export interface GateDirtyEntries {
+  /** At most {@link GATE_DIRTY_ENTRIES_MAX} entries, in porcelain order. */
+  entries: Array<{ status: string; path: string }>;
+  /** How many further entries were cut by the bound (0 when nothing was). */
+  truncatedCount: number;
+}
+
+export const GATE_DIRTY_ENTRIES_MAX = 20;
+const GATE_DIRTY_PATH_MAX_CHARS = 200;
+
+function boundDirtyEntries(workEntries: PorcelainZEntry[]): GateDirtyEntries {
+  const entries = workEntries.slice(0, GATE_DIRTY_ENTRIES_MAX).map((e) => ({
+    status: e.status,
+    path: e.path.length > GATE_DIRTY_PATH_MAX_CHARS ? `${e.path.slice(0, GATE_DIRTY_PATH_MAX_CHARS)}…` : e.path,
+  }));
+  return { entries, truncatedCount: Math.max(0, workEntries.length - entries.length) };
+}
+
+/** One bounded, content-free line naming the dirty entries (`[??] a.txt, [ M] b.ts, … and 3 more`), or `""` when there are none. */
+export function formatGateDirtyEntries(d: GateDirtyEntries | undefined): string {
+  if (!d || d.entries.length === 0) return "";
+  const list = d.entries.map((e) => `[${e.status}] ${e.path}`).join(", ");
+  return d.truncatedCount > 0 ? `${list}, … and ${d.truncatedCount} more` : list;
 }
 
 /**
@@ -4175,7 +4205,7 @@ export async function computeWorktreeGateStamp(worktreePath: string, deps: Bound
     const diff = await withTimeout(git.raw(["diff", "HEAD", "--end-of-options", "--", ...files]), timeoutMs, "gate-stamp diff HEAD").catch(() => "");
     const canonical = workEntries.map((e) => `${e.status} ${e.oldPath ?? ""}\0${e.path}`).join("\n");
     const dirtyHash = createHash("sha256").update(canonical).update(diff).digest("hex");
-    return { head, dirty: true, dirtyHash };
+    return { head, dirty: true, dirtyHash, dirtyEntries: boundDirtyEntries(workEntries) };
   } catch {
     return { head: null, dirty: false, dirtyHash: null };
   }

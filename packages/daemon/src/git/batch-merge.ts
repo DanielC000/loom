@@ -2,7 +2,7 @@ import type { SimpleGit } from "simple-git";
 import { withTimeout, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, describeGitFailure, canonicalFailureMessage, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot } from "./bounded.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError } from "./repo-lock.js";
-import { findLandedSquashCommit, changedPathSetDigest, parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTipChecked, computeWorktreeGateStamp, gateStampsDiffer, verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
+import { findLandedSquashCommit, changedPathSetDigest, parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTipChecked, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, type GateDirtyEntries,verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
 import { readHeadShaAndBranch } from "./mainline-watch.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit } from "../vault/versioner.js";
@@ -1666,6 +1666,8 @@ export interface RunBatchedMergeResult {
    *  @decision 043d83d2 — never retry a per-candidate fallback on this outcome; it is a fact about the
    *  worker-writable worktree ref, not the resolved candidates. */
   batchHeadMoved?: boolean;
+  /** Bounded, content-free dirty-entry listing (status + path) when a `batchHeadMoved` refusal was driven by the worktree's uncommitted state. */
+  dirtyEntries?: GateDirtyEntries;
   /** @decision 57f9cdd9 — mirrors {@link FastForwardResult.canonicalTrustRefusal}. */
   canonicalTrustRefusal?: boolean;
 }
@@ -1746,10 +1748,13 @@ export async function runBatchedMerge(
   // defaultTrustedMainRoot(repoPath), never repoPath bare, or B-1 returns for a subdir-bound batch.
   const preGateStamp = await computeWorktreeGateStamp(batchWorktreePath, { timeoutMs: deps.timeoutMs, gitFactory: deps.gitFactory, trustedMainRoot: defaultTrustedMainRoot(repoPath) });
   if (preGateStamp.head !== assembledTipSha || preGateStamp.dirty) {
+    const preDirtyList = preGateStamp.dirty ? formatGateDirtyEntries(preGateStamp.dirtyEntries) : "";
+    if (preDirtyList) console.warn(`[batch-merge] pre-gate refusal — dirty batch worktree entries: ${preDirtyList}`);
     return {
       ok: false, landed, dropped, baseMainSha, assemblyMs, batchHeadMoved: true,
+      ...(preGateStamp.dirty && preGateStamp.dirtyEntries ? { dirtyEntries: preGateStamp.dirtyEntries } : {}),
       reason: preGateStamp.dirty
-        ? `the batch worktree carries uncommitted changes before the gate even runs (tip ${assembledTipSha.slice(0, 7)}) — refusing; this worktree's HEAD lives in the shared, worker-writable .git and may have been tampered with`
+        ? `the batch worktree carries uncommitted changes before the gate even runs (tip ${assembledTipSha.slice(0, 7)})${preDirtyList ? ` [dirty: ${preDirtyList}]` : ""} — refusing; this worktree's HEAD lives in the shared, worker-writable .git and may have been tampered with`
         : `the batch worktree's HEAD (${preGateStamp.head ?? "unreadable"}) no longer matches the tip assembly just built (${assembledTipSha.slice(0, 7)}) — refusing before the gate even runs; this worktree's HEAD lives in the shared, worker-writable .git and may have been tampered with`,
     };
   }
@@ -1797,9 +1802,12 @@ export async function runBatchedMerge(
   const postGateStamp = await computeWorktreeGateStamp(batchWorktreePath, { timeoutMs: deps.timeoutMs, gitFactory: deps.gitFactory, trustedMainRoot: defaultTrustedMainRoot(repoPath) });
   const pinnedPreStamp: WorktreeGateStamp = { head: assembledTipSha, dirty: preGateStamp.dirty, dirtyHash: preGateStamp.dirtyHash };
   if (gateStampsDiffer(pinnedPreStamp, postGateStamp)) {
+    const postDirtyList = postGateStamp.dirty ? formatGateDirtyEntries(postGateStamp.dirtyEntries) : "";
+    if (postDirtyList) console.warn(`[batch-merge] post-gate refusal — dirty batch worktree entries: ${postDirtyList}`);
     return {
       ok: false, landed, dropped, baseMainSha, assemblyMs, gatePassed: true, gateDetail: gate, batchHeadMoved: true,
-      reason: `the batch worktree changed during the gate — HEAD now reads ${postGateStamp.head ?? "unreadable"}, expected the gated tip ${assembledTipSha.slice(0, 7)} (or its uncommitted state changed) — refusing to fast-forward; this worktree's HEAD lives in the shared, worker-writable .git and may have been tampered with`,
+      ...(postGateStamp.dirty && postGateStamp.dirtyEntries ? { dirtyEntries: postGateStamp.dirtyEntries } : {}),
+      reason: `the batch worktree changed during the gate — HEAD now reads ${postGateStamp.head ?? "unreadable"}, expected the gated tip ${assembledTipSha.slice(0, 7)} (or its uncommitted state changed)${postDirtyList ? ` [dirty: ${postDirtyList}]` : ""} — refusing to fast-forward; this worktree's HEAD lives in the shared, worker-writable .git and may have been tampered with`,
     };
   }
   // @decision 1ac74580 — fire right here, immediately before the fast-forward: the one irreversible write

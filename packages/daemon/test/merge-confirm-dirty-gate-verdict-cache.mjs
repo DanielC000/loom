@@ -117,7 +117,8 @@ const confirm = (sessions, mgrId, workerId) => settleTracked(() => sessions.conf
   const r1 = await confirm(sessions, mgrId, workerId);
   check("(A) op 1 settled and was rejected by the contaminated gate", r1.settled === true && r1.ok === true && r1.value.merged === false);
   check("(A) op 1 carries the gateWorktreeDirty flag (phase during-gate) and no gatedIdentity stamp", r1.ok && r1.value.gateWorktreeDirty?.phase === "during-gate" && r1.value.gatedIdentity === undefined);
-  check("(A) op 1's rejection text says the verdict is not cached", r1.ok && /NOT cached/.test(r1.value.detailText ?? ""));
+  check("(A) card 9b494e5b: op 1's refusal NAMES the untracked leftover with its status code (detail + detailText)", r1.ok && /\[\?\?\] poison\.flag/.test(r1.value.gateWorktreeDirty?.detail ?? "") && /\[\?\?\] poison\.flag/.test(r1.value.detailText ?? ""));
+  check("(A) op 1's rejection text says the verdict is not cached",r1.ok && /NOT cached/.test(r1.value.detailText ?? ""));
 
   fs.rmSync(path.join(worktreePath, "poison.flag"), { force: true }); // the worker discards its edit after the gate settled
   contaminate = false;
@@ -182,6 +183,7 @@ const confirm = (sessions, mgrId, workerId) => settleTracked(() => sessions.conf
   const r1 = await confirm(sessions, mgrId, workerId);
   check("(D) op 1 refused up front with gateWorktreeDirty phase before-gate", r1.ok && r1.value.merged === false && r1.value.gateWorktreeDirty?.phase === "before-gate");
   check("(D) it was refused at CONFIRM time, before any queue turn (detail names confirm time, not the in-lane backstop)", /at confirm time/.test(r1.ok ? (r1.value.gateWorktreeDirty?.detail ?? "") : ""));
+  check("(D) card 9b494e5b: the confirm-time refusal names the dirty path with its status code", /\[\?\?\] scratch\.txt/.test(r1.ok ? (r1.value.gateWorktreeDirty?.detail ?? "") : ""));
   check("(D) the gate never spawned and nothing landed on main", gateCalls === 0 && !fs.existsSync(path.join(repo, "feature.txt")));
   fs.rmSync(path.join(worktreePath, "scratch.txt"), { force: true });
   const r2 = await confirm(sessions, mgrId, workerId);

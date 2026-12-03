@@ -38,7 +38,7 @@ import { execSync } from "node:child_process";
 process.env.LOOM_HOME = path.join(os.tmpdir(), `loom-gsnf-home-${Date.now()}-${process.pid}`);
 fs.mkdirSync(process.env.LOOM_HOME, { recursive: true });
 
-const { computeWorktreeGateStamp, gateStampsDiffer } = await import("../dist/git/worktrees.js");
+const { computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, GATE_DIRTY_ENTRIES_MAX } =await import("../dist/git/worktrees.js");
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -66,6 +66,7 @@ function addNoise(dir) {
 const repoA = path.join(os.tmpdir(), `loom-gsnf-a-${Date.now()}-${process.pid}`);
 const repoB = path.join(os.tmpdir(), `loom-gsnf-b-${Date.now()}-${process.pid}`);
 const repoD = path.join(os.tmpdir(), `loom-gsnf-d-${Date.now()}-${process.pid}`);
+const repoE = path.join(os.tmpdir(), `loom-gsnf-e-${Date.now()}-${process.pid}`);
 
 try {
   // ── (A) already-dirty tree + daemon/.claude noise ─────────────────────────────────────────────────
@@ -128,6 +129,40 @@ try {
       gateStampsDiffer(dStamp1, dStamp2) === true);
   } finally {
     try { fs.rmSync(repoD, { recursive: true, force: true }); } catch { /* best-effort */ }
+  }
+
+  // ── (E) card 9b494e5b: the stamp NAMES the dirty entries (status code + path, never content), bounded,
+  //     from the SAME filtered view the hash uses — so noise never appears and a refusal can say WHICH paths.
+  try {
+    initRepo(repoE);
+    const eClean = await computeWorktreeGateStamp(repoE);
+    check("(E) [control] a clean stamp carries no dirtyEntries", eClean.dirty === false && eClean.dirtyEntries === undefined);
+    fs.writeFileSync(path.join(repoE, "README.md"), "line one\nSECRET-CONTENT-MARKER\n");
+    fs.writeFileSync(path.join(repoE, "brand-new.txt"), "SECRET-CONTENT-MARKER\n");
+    addNoise(repoE); // filtered noise must NOT be named
+    const eStamp = await computeWorktreeGateStamp(repoE);
+    const got = (eStamp.dirtyEntries?.entries ?? []).map((e) => `${e.status}|${e.path}`).sort();
+    check("(E) names the modified tracked file and the untracked file with their porcelain status codes, and nothing else",
+      JSON.stringify(got) === JSON.stringify([" M|README.md", "??|brand-new.txt"]));
+    check("(E) no truncation under the bound", eStamp.dirtyEntries?.truncatedCount === 0);
+    const text = formatGateDirtyEntries(eStamp.dirtyEntries);
+    check("(E) formatted text names both paths + codes", text.includes("[ M] README.md") && text.includes("[??] brand-new.txt"));
+    check("(E) [content-free] neither the structured entries nor the text carry file content",
+      !JSON.stringify(eStamp.dirtyEntries).includes("SECRET-CONTENT-MARKER") && !text.includes("SECRET-CONTENT-MARKER"));
+    check("(E) [noise-filtered] no .claude/ path is named", !text.includes(".claude"));
+    check("(E) gateStampsDiffer ignores dirtyEntries (same state, entries stripped => still equal)",
+      gateStampsDiffer(eStamp, { head: eStamp.head, dirty: eStamp.dirty, dirtyHash: eStamp.dirtyHash }) === false);
+
+    // truncation: GATE_DIRTY_ENTRIES_MAX + 5 untracked files
+    const total = GATE_DIRTY_ENTRIES_MAX + 5;
+    for (let i = 0; i < total; i++) fs.writeFileSync(path.join(repoE, `bulk-${String(i).padStart(3, "0")}.txt`), "x\n");
+    const eBig = await computeWorktreeGateStamp(repoE);
+    const bigTotal = total + 2; // + README.md + brand-new.txt
+    check("(E) >N entries truncate to exactly N with the exact leftover count",
+      eBig.dirtyEntries?.entries.length === GATE_DIRTY_ENTRIES_MAX && eBig.dirtyEntries?.truncatedCount === bigTotal - GATE_DIRTY_ENTRIES_MAX);
+    check("(E) formatted text states the truncation", formatGateDirtyEntries(eBig.dirtyEntries).endsWith(`… and ${bigTotal - GATE_DIRTY_ENTRIES_MAX} more`));
+  } finally {
+    try { fs.rmSync(repoE, { recursive: true, force: true }); } catch { /* best-effort */ }
   }
 } finally {
   for (const d of [repoA, repoB]) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* best-effort */ } }

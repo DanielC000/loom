@@ -274,6 +274,12 @@ try {
     check("(F7) RELABELED + roundTrip reads as the round-trip wording, not STALE LABEL", relabelRt.headCurrent === false && /came back/i.test(relabelRt.headWarning ?? "") && !/STALE LABEL/i.test(relabelRt.headWarning ?? ""));
     const unknown = describe(clean(T1), clean(null), clean(T1), false);
     check("(F8) a null stamp is still UNKNOWN", unknown.headCurrent === false && /UNKNOWN/i.test(unknown.headWarning ?? ""));
+    // Card 9b494e5b: a settle stamp that is DIRTY names its entries (status + path, no content) in the RACY warning.
+    const dirtyAtSettle = { ...dirty(T1, "h2"), dirtyEntries: { entries: [{ status: " M", path: "src/a.ts" }, { status: "??", path: "out.log" }], truncatedCount: 3 } };
+    const named = describe(dirty(T1, "h1"), dirty(T1, "h1"), dirtyAtSettle, false);
+    check("(F9) a dirty settle stamp's entries are named in the RACY headWarning (bounded, with the truncation count)",
+      racy(named) && /\[ M\] src\/a\.ts, \[\?\?\] out\.log, … and 3 more/.test(named.headWarning ?? ""));
+    check("(F9) [control] a clean settle stamp adds no dirty note", !/\[dirty:/.test(describe(clean(T1), clean(T2), clean(T1), false).headWarning ?? ""));
   }
 } finally {
   for (const [repo, wt] of worktrees) { if (wt) { try { await removeWorktree(repo, wt); } catch { /* best-effort */ } } }

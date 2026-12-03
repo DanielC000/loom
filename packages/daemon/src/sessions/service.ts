@@ -35,7 +35,7 @@ import { resolveStartupPromptEdit, resolveAgentRename, slugifyAgentName } from "
 import { managerSessionBarredFrom, reservedProjectManagerProfileError, MANAGER_SESSION_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR } from "../agents/clone-core.js";
 import { composeRoleSessionName, composeWorkerSessionName, PLATFORM_LEAD_SESSION_NAME } from "../pty/session-name.js";
 import { nulFilledNoticeLine, type NulFilledScan } from "../git/worktrees.js";
-import { createWorktree, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findLandedSquashCommit, findIntroducingSquashCommit, findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, type CanonicalStagedDirt, type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, pathGlobToRegExp, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo } from "../git/worktrees.js";
+import { createWorktree, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findLandedSquashCommit, findIntroducingSquashCommit, findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, type CanonicalStagedDirt, type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, pathGlobToRegExp, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo } from "../git/worktrees.js";
 import { computeBatchSize, runBatchedMerge, fastForwardCanonicalMain, type BatchCandidate, type BatchGateResult, type BatchGitDeps } from "../git/batch-merge.js";
 import { resolveEscalationDestMerged } from "../orchestration/linked-fixes.js";
 import { detectUnanchoredAddedCommentBlocks, formatUnanchoredCommentBlocksAdvisory } from "../git/unanchored-comment-blocks.js";
@@ -2689,6 +2689,13 @@ class ForeignSpawnInFlightError extends Error {
  * @decision b798e706 — always a defined, observable rejection, never a silent vanish or silent proceed
  *  on the stale base, distinct from the benign `gateBaseInvalidated` staleness race reported at squash.
  */
+/** ` [dirty: [??] a.txt, [ M] b.ts]` for a dirty stamp (bounded, paths + status codes only — never content), else `""`. Appended to every
+ *  stamp-driven dirty-tree refusal text so the refusal names WHAT changed. */
+function dirtyEntriesNote(stamp: WorktreeGateStamp | undefined): string {
+  const list = stamp?.dirty ? formatGateDirtyEntries(stamp.dirtyEntries) : "";
+  return list ? ` [dirty: ${list}]` : "";
+}
+
 class GateWorktreeDirtyError extends Error {
   constructor(
     public readonly detail: string,
@@ -21375,9 +21382,11 @@ export class SessionService {
     const roundTripResult = { headCurrent: false, headWarning: "the branch/worktree HEAD moved off the admitted commit while this gate was running and came back (an ABA round trip the head stamps cannot see) — what it tested may be a mix of commits. Treat this result as UNVERIFIED and NOT reusable; re-run." };
     const nowHead = settleStamp.head.slice(0, 8);
     if (gateStampsDiffer(admitStamp, settleStamp)) {
+      const dirtyNote = dirtyEntriesNote(settleStamp);
+      if (dirtyNote) console.warn(`[run-gate] worktree changed while the gate ran (HEAD ${nowHead})${dirtyNote}`);
       return {
         headCurrent: false,
-        headWarning: `the worktree changed WHILE this gate was actively running (branch HEAD is now ${nowHead}) — this run's own execution window did not see a single stable tree, so what it tested may be an inconsistent mix of old and new files. Treat this result as UNVERIFIED for your current code.`,
+        headWarning: `the worktree changed WHILE this gate was actively running (branch HEAD is now ${nowHead})${dirtyNote} — this run's own execution window did not see a single stable tree, so what it tested may be an inconsistent mix of old and new files. Treat this result as UNVERIFIED for your current code.`,
       };
     }
     // @decision 01777ceb — a worktree HEAD that is not the BRANCH tip (detached, or on another branch) means the gate ran on content the branch does not name: never current, never reusable.
@@ -22022,6 +22031,7 @@ export class SessionService {
         ? `worktree has uncommitted changes (or an unreadable state) when the gate was about to spawn (${detail})`
         : `the worktree changed while the gate ran (${detail}), so its PASS describes files that match no commit`;
       const detailText = `${why}; squash phase never reached, canonical repo untouched, worktree retained. Commit or discard the worktree's uncommitted changes, then re-run worker_merge_confirm — this refusal is never cached, a re-call re-gates for real.`;
+      console.warn(`[merge-confirm] op ${thisOpId} (worker ${workerSessionId}) refused, ${phase}: ${why}`);
       const { suppressed, sha } = await rejectNotify("gate_worktree_dirty", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
       // `reuseRefusalReasons` (2e52bf99) rides here too: a dirty tree never reaches a `build_gate` row, so this is its only record.
       evt("merge_rejected", { reason: "gate_worktree_dirty", sha, phase, detail, ...(reuseRefusalReasons && reuseRefusalReasons.length > 0 ? { reuseRefusalReasons } : {}), ...(suppressed ? { suppressed: true } : {}) });
@@ -22770,7 +22780,7 @@ export class SessionService {
         // @decision 975c774b — a tree already known dirty (or unreadable) is refused before the queue turn, but only for a merge that
         // will actually spawn a gate (checked just before the gate section); `captureGatedTip` stays the in-lane backstop.
         // Only RECORDED here: acted on below, once the inert-skip decision is known (an inert merge spawns no gate, so it has no verdict to contaminate).
-        if (freshStamp.dirty || !worktreeReadable) confirmTimeDirty = freshStamp.dirty ? "uncommitted changes at confirm time" : "worktree stamp unreadable at confirm time";
+        if (freshStamp.dirty || !worktreeReadable) confirmTimeDirty = freshStamp.dirty ? `uncommitted changes at confirm time${dirtyEntriesNote(freshStamp)}` : "worktree stamp unreadable at confirm time";
       }
 
       // INERT-DIFF SKIP (card db9b0130 — owner-proposed: "running the full merge gate for a merge that
@@ -23201,7 +23211,7 @@ export class SessionService {
         // an unreadable stamp (fail closed). A CLEAN head move (a commit landed mid-gate) is deliberately NOT flagged here —
         // 8b1fb28f's `confirmGatedIdentity` already owns that shape (re-call re-gates, announced as identity-mismatch).
         if (!gatePreStamp || gatePreStamp.head === null || post.head === null) gateWorktreeChanged = "worktree stamp unreadable";
-        else if (post.dirty) gateWorktreeChanged = "uncommitted edits present when the gate settled";
+        else if (post.dirty) gateWorktreeChanged = `uncommitted edits present when the gate settled${dirtyEntriesNote(post)}`;
         return r;
       };
       // Card 8b1fb28f: call right before EVERY gate spawn (attempt 1, the single-file / resumed-step retries, the
@@ -23217,7 +23227,7 @@ export class SessionService {
         try { gatedMain = (await readMainlineHead(repoPath, this.mainlineGitMs()))?.tip; } catch { gatedMain = undefined; }
         if (pin) pinnedGateTip = gatedTip;
         gatePreStamp = await computeWorktreeGateStamp(worktreePath, { timeoutMs: this.gitOpMs });
-        if (gatePreStamp.dirty) throw new GateWorktreeDirtyError("the worktree carries uncommitted changes before the gate spawns");
+        if (gatePreStamp.dirty) throw new GateWorktreeDirtyError(`the worktree carries uncommitted changes before the gate spawns${dirtyEntriesNote(gatePreStamp)}`);
         if (gatePreStamp.head === null) {
           // @decision 89bc3b86 — MAJOR round-2: a worktree gone with main UNCHANGED skips
           //  `reunionAtAdmission`'s own re-union (it only runs when main moved) — disambiguate here too.
@@ -26337,7 +26347,7 @@ export class SessionService {
             // @decision 37fd19c5 — never reassert "tampered with"/"safe" as an UNCONDITIONAL verdict in
             // this tail, even for a seemingly-unrelated future edit — it must keep deferring to
             // `result.reason`, since that reason is now the only place a real refusal's own guidance lives.
-            evtBatch("batch_merge_head_moved", { repoPath: finalRepoPath, baseMainSha, reason: result.reason, fastForwardMs: result.fastForwardMs });
+            evtBatch("batch_merge_head_moved", { repoPath: finalRepoPath, baseMainSha, reason: result.reason, fastForwardMs: result.fastForwardMs, ...(result.dirtyEntries ? { dirtyEntries: result.dirtyEntries } : {}) });
             const notStarted = await runFallback([
               ...chosen.map((c) => ({ workerSessionId: c.workerSessionId, reason: ownDropReason.get(c.workerSessionId) ?? result.reason ?? "the batch worktree's HEAD moved unexpectedly" })),
               ...overflow.map((c) => ({ workerSessionId: c.workerSessionId, reason: "over the batch cap" })),
