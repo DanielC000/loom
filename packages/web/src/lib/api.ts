@@ -1,5 +1,5 @@
 import type { Project, RepoRegistryEntry, Agent, AgentListItem, AgentId, SessionRole, Session, Task, BoardTask, SessionListItem, ArchivedSessionListItem, ArchivedSessionsPage, ScheduleHistoryPage, VaultEntry, KanbanColumn, OrchestrationEvent, OrchestrationEventKind, Wake, SkillSummary, SkillPermissionVector, Profile, ProfileSummary, ProfileMergeResult, ProfileFieldMerge, Schedule, ShellTerminal, ProjectConfigOverride, PlatformConfig, PlatformConfigOverride, PlatformConfigPatch, RemoteAccessConfig, UsageLimitsStatus, UsageHistory, SessionUsageHistory, AgentRun, RunEvent, ApiKey, ApiKeyCaps, ApiKeyStatus, PresetPrompt, PresetPromptSuggestion, AuditTimeline, AuditDiff, AuditScope, CompanionConfigMasked, CompanionReplyStatus, CompanionBinding, CompanionAllowedSender, CompanionCapabilityGrant, CompanionCoGrantWarning, CompanionConversationSummary, CompanionMessage, CapabilityGrant, ConnectionMetadata, ConnectionAuthScheme, SshCommandRule, OAuthProviderSlug, CapabilitySummary, CapabilityProvisionKind, PollJob, Question, QuestionInboxItem, PendingBinding, PermissionAnswer, PermissionScope, ProjectLink, EventTrigger, EventTriggerEventKind, ProjectMemoryEntry, ProjectMemoryEntryWithBacklinks, GatesActive, GateHistoryPage, StalePromptWarning, ProfileGrantReach, PolicyRequirementKind, SessionGrantDrift } from "@loom/shared";
-import type { UsageLimitsResponse } from "@loom/shared";
+import type { UsageLimitsResponse, SessionDrainBlock } from "@loom/shared";
 import type { CardPolicyVerdict, CardPolicyCardStatus } from "./cardPolicies";
 // Type-only — the durable in-app chat history row shape, owned by the chat panel's transport module. Erased
 // at build (no runtime import of that module into the api client), and no cycle (companionChat imports nothing here).
@@ -979,7 +979,8 @@ export const api = {
     del<{ cancelled: boolean }>(`/api/sessions/${sessionId}/wakes/${wakeId}`),
   // Queued inbound messages held for a session (worker reports / turns waiting for it to free up).
   // Entries carry a stable id so the UI can address a specific one for delete/edit/reorder.
-  sessionQueue: (sessionId: string, signal?: AbortSignal) => get<{ pending: QueuedMessage[] }>(`/api/sessions/${sessionId}/queue`, signal),
+  // `drainBlock` (card c0990900): the drain gate holding this queue right now, fresh on every poll.
+  sessionQueue: (sessionId: string, signal?: AbortSignal) => get<{ pending: QueuedMessage[]; drainBlock?: SessionDrainBlock | null }>(`/api/sessions/${sessionId}/queue`, signal),
   // Bulk counterparts of the two above — ONE round-trip for a whole grid of session cards (Overview's
   // ProjectTerminals + the Terminals page) instead of 2×N per poll window. Keyed by sessionId; a
   // session absent from the response has nothing pending. Empty `ids` short-circuits to `{}` client-side

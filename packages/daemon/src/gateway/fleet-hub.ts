@@ -149,7 +149,8 @@ export class FleetHub {
         // modalHold (card 91d182c6) mirrors the REST /api/sessions projection. Optional-call: a test-injected
         // SessionService fake may not implement it.
         const modalHold = this.sessions.peekModalHold?.(id) ?? null;
-        const session: SessionListItem & { pendingMerge: PendingMerge | null } = { ...row, pendingMerge, modalHold };
+        const drainBlock = this.sessions.peekDrainBlock?.(id) ?? null; // card c0990900, same optional-call posture
+        const session: SessionListItem & { pendingMerge: PendingMerge | null } = { ...row, pendingMerge, modalHold, drainBlock };
         this.broadcast({ t: "session:upsert", session });
       } catch { /* one dirty id's fault must never break the flush for the rest of the batch */ }
     }

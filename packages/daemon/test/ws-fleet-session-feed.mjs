@@ -80,8 +80,11 @@ const sessions = {
   gatePhaseForOpId: (opId) => gatePhaseByOpId.get(opId) ?? null,
   // Card 91d182c6 — the in-memory mid-session modal hold, projected like pendingMerge.
   peekModalHold: (id) => modalHoldById.get(id) ?? null,
+  // Card c0990900 — the in-memory drain gate holding the queue, projected the same way.
+  peekDrainBlock: (id) => drainBlockById.get(id) ?? null,
 };
 const modalHoldById = new Map();
+const drainBlockById = new Map();
 
 const fleetHub = new FleetHub();
 const app = await buildServer({
@@ -209,6 +212,15 @@ try {
   db.markSessionChanged("S1");
   const upsertReleased = await inbox.next();
   check("(4b) and a second one carries the cleared hold (null)", upsertReleased?.t === "session:upsert" && upsertReleased.session?.modalHold === null);
+
+  // --- (4c) card c0990900: drainBlock rides the same upsert, read fresh at flush time.
+  check("(4c) drainBlock is null on the upsert when nothing holds the queue", upsertReleased?.session?.drainBlock === null);
+  drainBlockById.set("S1", { reason: "rate-limited" });
+  db.markSessionChanged("S1");
+  const upsertBlocked = await inbox.next();
+  check("(4c) an upsert carries the drain gate holding the queue",
+    upsertBlocked?.t === "session:upsert" && upsertBlocked.session?.drainBlock?.reason === "rate-limited");
+  drainBlockById.delete("S1");
 
   // --- (5) archiving emits session:remove (row now excluded from getSessionListItemById) --------------
   db.archiveSession("S1");

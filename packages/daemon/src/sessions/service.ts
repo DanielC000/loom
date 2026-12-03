@@ -16,7 +16,7 @@ import {
 // Card 66b1b40d: its own statement (not folded into the import above). orchestration-mcp-role-guard.mjs now matches the
 // `usesOrchestrationMcp` import as a whole statement, so the split is no longer load-bearing for that guard.
 import { resolveHarnessConfig, harnessDefaultForRole } from "@loom/shared";
-import type { SessionModalHold } from "@loom/shared";
+import type { SessionModalHold, SessionDrainBlock } from "@loom/shared";
 import { CODEX_RESTRICTED_TOOLS_REASON, codexIncompatibilities, TRANSCRIPT_ROOT_DENY_ROLES, codexTranscriptRoleForcedClaudeReason, isForcedRoleFreshStart, type CodexCompatInput, type CodexIncompatibility } from "../profiles/codex-compat.js";
 import { agentAssignableProfileError, agentRebindRestrictedToolsWideningError, agentCredentialGrantRoleChangeOnRebindError, boundAgentCredentialGrantRoleChangeError, explicitRoleGrantCarryoverError, sessionSkillsForRole, lockedRoleSkillsDroppedReason } from "../profiles/validate.js";
 import { grantFieldsOf, PROFILE_DELETE_BACKSTOP_FIELDS, computeProfileDeleteGrantReach, fileProfileDeleteGrantReachEvent, recordAgentProfileRebindReach, rebindWideningFields, type AgentRebindReach } from "../profiles/grantReach.js";
@@ -11773,6 +11773,14 @@ export class SessionService {
   peekModalHold(sessionId: string): SessionModalHold | null {
     const held = this.pty.getMidSessionModal?.(sessionId) ?? null;
     return held ? { since: new Date(held.since).toISOString(), signature: held.signature } : null;
+  }
+
+  /** Card c0990900 — the drain gate holding this session's queued messages, for the human session page's
+   *  queue strip (`/api/sessions`, `/ws/fleet`, `GET /api/sessions/:id/queue`); null = nothing queued, nothing
+   *  blocking, or not live. Optional-call: test fakes of PtyHost need not implement it. */
+  peekDrainBlock(sessionId: string): SessionDrainBlock | null {
+    const reason = this.pty.getDrainBlock?.(sessionId) ?? null;
+    return reason ? { reason } : null;
   }
 
   /** @decision 3a2dac9c — walks the recycle lineage to find a predecessor's still-running merge op

@@ -5280,7 +5280,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       const pm = deps.sessions.peekPendingMerge(s);
       const gatePhase = pm && pm.state === "running" ? deps.sessions.gatePhaseForOpId(pm.opId) : undefined;
       // modalHold (card 91d182c6): the live mid-session modal hold, mirrored by fleet-hub's session:upsert.
-      return { ...s, pendingMerge: pm ? { opId: pm.opId, state: pm.state, startedAt: pm.startedAt, outcome: pm.outcome, gatePhase, predecessorSessionId: pm.predecessorSessionId } : null, modalHold: deps.sessions.peekModalHold(s.id) };
+      // drainBlock (card c0990900): the drain gate holding the session's queue, mirrored the same way.
+      return { ...s, pendingMerge: pm ? { opId: pm.opId, state: pm.state, startedAt: pm.startedAt, outcome: pm.outcome, gatePhase, predecessorSessionId: pm.predecessorSessionId } : null, modalHold: deps.sessions.peekModalHold(s.id), drainBlock: deps.sessions.peekDrainBlock?.(s.id) ?? null };
     }));
 
   // Read-only vault browser (§7: no editing from the UI in phase 1).
@@ -7075,8 +7076,12 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // session is busy or the human is mid-compose. They drain automatically; the human can also
   // delete/edit/reorder them via the mutators below. Each entry carries a stable id so a mutation
   // targets a specific message (not a drifting array index). Shown in the UI.
-  app.get("/api/sessions/:id/queue", async (req) =>
-    ({ pending: deps.pty.getPendingEntries((req.params as { id: string }).id) }));
+  // `drainBlock` (card c0990900) rides the per-session poll so the session page's strip reads it fresh: several
+  // of its inputs change with no sessions-table write, so the /api/sessions row copy can lag them.
+  app.get("/api/sessions/:id/queue", async (req) => {
+    const id = (req.params as { id: string }).id;
+    return { pending: deps.pty.getPendingEntries(id), drainBlock: deps.sessions.peekDrainBlock?.(id) ?? null };
+  });
   // Bulk counterparts of the two endpoints above (perf profile 2026-07-16 finding #4): Overview +
   // Terminals render one card per live session, and each card independently polled its own /queue
   // (3s) + /wakes (15s) — 2×N round-trips per poll window. `ids` is a comma-separated session-id list;

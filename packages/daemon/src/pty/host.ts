@@ -8,7 +8,7 @@ import { CODEX_RESTRICTED_TOOLS_REASON, TRANSCRIPT_ROOT_DENY_ROLES, codexPermiss
 import { spawn, type IPty } from "node-pty";
 import type { PermissionPolicy, PtyGeometry, SessionRole, CompanionRoute, CapabilityGrant, CodexProvider } from "@loom/shared";
 import { CODEX_PROVIDER_KEY_ENV_VAR, isBuiltinCodexProviderId, codexProviderBindingError } from "../profiles/codex-provider.js";
-import type { TerminalControl, StopMode } from "@loom/shared";
+import type { TerminalControl, StopMode, SessionDrainBlockReason } from "@loom/shared";
 import { resolveProfileCapabilities, usesOrchestrationMcp, mountsTaskMcp, LOOM_DRIVEN_ROLES, BOOT_DIALOG_DETECTOR_ROLES, isLoomDrivenRole } from "@loom/shared";
 import { resolveExecutable, winCmdShimSpawnTarget, resolveCodexLaunchTarget, isOpenAiSpawnEnvKey } from "./resolve-bin.js";
 import { wrapStdioMountWithEnvIsolation } from "./env-isolation.js";
@@ -13003,6 +13003,44 @@ export class PtyHost {
   getMidSessionModal(sessionId: string): { since: number; signature: string | null } | null {
     const held = this.live.get(sessionId)?.midSessionModal;
     return held ? { since: held.since, signature: held.signature } : null;
+  }
+
+  /**
+   * Card c0990900 — the drain gate holding this session's queued messages right now, for the human session
+   * page; null = nothing queued, nothing blocking (the next drain will submit), or not live. A side-effect-free
+   * MIRROR of `drainPending`'s early returns (claude) and `drainCodexPending`'s (codex) plus the reconcile's
+   * codex `busy` skip, in the SAME order, so the first gate that would stop a drain is the one named. Keep it
+   * in step when a drain gate is added or reordered; `test/session-drain-block.mjs` pins each branch.
+   * One deliberate exception: the modal hold is named ahead of `busy`, because a held pane can also read
+   * busy (its parked turn) and the hold, not the turn, is what needs the human.
+   * It reads `humanSubmitHeldUntil` directly rather than calling `isHumanSubmitHeld`, which clears an
+   * expired deadline: a read for a viewer must never change delivery state.
+   */
+  getDrainBlock(sessionId: string): SessionDrainBlockReason | null {
+    const codex = this.liveCodex.get(sessionId);
+    if (codex) {
+      if (!codex.alive || codex.pending.length === 0) return null;
+      if (!codex.bootReady) return "starting";
+      if (codex.stopping) return "stopping";
+      if (codex.drainHeld) return "drain-held";
+      if (codex.busy) return "busy";
+      return null;
+    }
+    const live = this.live.get(sessionId);
+    if (!live?.alive || live.pending.length === 0) return null;
+    if (!live.ready) return "starting";
+    if (this.modalWriteBlocked(live)) return "screen-prompt";
+    if (live.busy) return "busy";
+    if (live.stopping) return "stopping";
+    if (this.isBlockedOnUnresolvedBootDialog(live)) return "boot-dialog";
+    if (live.startupCycleInFlight) return "boot-mode-cycle";
+    if (live.rateLimited) return "rate-limited";
+    if (live.humanSubmitHeldUntil !== null && Date.now() < live.humanSubmitHeldUntil) return "human-submit";
+    if (live.drainHeld) return "drain-held";
+    if (this.deferForHumanDraft(live)) return "human-draft";
+    if (live.pending.every((m) => this.isGiveUpHeld(m))) return "retry-wait";
+    if (live.contextExhausted && !live.pending.some((m) => !this.isGiveUpHeld(m) && !this.exhaustionHoldAppliesTo(m.senderId))) return "context-exhausted";
+    return null;
   }
 
   /** Manager-readable refusal for a Loom-originated interrupt/flush on a held pane; null = not held. */

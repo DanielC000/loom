@@ -14,6 +14,7 @@ import { DecisionStateChip } from "./decisions";
 import { HarnessTag } from "./HarnessPicker";
 import { useOpenRequest } from "./requests";
 import { ResumeDeliveriesButton } from "./ModalHold"; // card 91d182c6: shared with the session page
+import { ClearRateLimitButton } from "./RateLimitClear"; // card c0990900: shared with the session page's queue strip
 import { Panel, StatusPill, Chip, Meter, Button, Dot, Select } from "./ui";
 import { color, font, radius, tone, toneFill, type Tone, fs } from "../theme";
 
@@ -223,25 +224,6 @@ export function AttentionRow({ item, onOpen, onDismiss, footer, compact }: {
       <div style={{ display: "flex", alignItems: "flex-start", gap: 10, minWidth: 0 }}>{head}</div>
       {footer}
     </div>
-  );
-}
-
-// Per-session "clear / retry now" for a RATE-LIMITED attention item — mirrors the global Clear-usage-
-// hold button but scoped to one session: POST /api/sessions/:id/rate-limit/clear ends the park, drops
-// the global latch, and re-submits the held turn. HUMAN-only REST (no agent MCP surface). On success
-// we invalidate the session poll so the cleared row drops out of the queue promptly.
-function ClearRateLimitButton({ sessionId }: { sessionId: string }) {
-  const qc = useQueryClient();
-  const clear = useMutation({
-    mutationFn: () => api.clearSessionRateLimit(sessionId),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["allSessions"] }),
-  });
-  return (
-    <Button variant="default" disabled={clear.isPending}
-      title="Clear this session's rate-limit park and re-submit its held turn now"
-      onClick={() => clear.mutate()}>
-      {clear.isPending ? "Clearing…" : "Clear / retry"}
-    </Button>
   );
 }
 

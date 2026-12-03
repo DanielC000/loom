@@ -712,6 +712,33 @@ export interface SessionModalHold {
   signature: string | null;
 }
 
+/**
+ * Card c0990900 — which delivery gate is holding a live session's queued messages right now (see
+ * `Session.drainBlock`). One value per early return of the PtyHost drain (`drainPending` for claude,
+ * `drainCodexPending` for codex), checked in the same order the drain checks them, so the first gate that
+ * would stop a drain is the one named:
+ * - `starting`: the session has not reached ready yet.
+ * - `busy`: a turn is in flight; the queue drains when it ends (the ordinary case).
+ * - `stopping`: a stop is in flight.
+ * - `boot-dialog`: a recognized startup dialog is up before the engine's first SessionStart.
+ * - `boot-mode-cycle`: Loom is cycling the session's boot permission mode.
+ * - `screen-prompt`: the mid-session modal hold (card 20ff76de) or a modal Loom currently detects on screen.
+ * - `rate-limited`: parked on a usage cap.
+ * - `human-submit`: a human Enter-submit from the raw terminal awaits the engine's confirmation.
+ * - `drain-held`: a Loom caller is briefly holding the drain (e.g. a companion upgrade).
+ * - `human-draft`: the human has unsent text in the raw terminal; delivery waits so it never lands on it.
+ * - `retry-wait`: every queued entry is in its post-give-up hold window before a retry.
+ * - `context-exhausted`: the context window is full; only the human's own composer turns may drain.
+ */
+export type SessionDrainBlockReason =
+  | "starting" | "busy" | "stopping" | "boot-dialog" | "boot-mode-cycle" | "screen-prompt"
+  | "rate-limited" | "human-submit" | "drain-held" | "human-draft" | "retry-wait" | "context-exhausted";
+
+/** Card c0990900 — see `Session.drainBlock`. An object (not a bare reason) so a later field stays additive. */
+export interface SessionDrainBlock {
+  reason: SessionDrainBlockReason;
+}
+
 export interface PendingMerge {
   /** The PendingOpRegistry op id — lets a viewer correlate this to its `worker_merge_confirm`. */
   opId: string;
@@ -1072,6 +1099,16 @@ export interface Session {
    * `POST /api/sessions/:id/modal-hold/release`.
    */
   modalHold?: SessionModalHold | null;
+  /**
+   * Card c0990900: why this live session's QUEUED messages are not draining right now, computed from the
+   * drain gate that is actually blocking (see `SessionDrainBlockReason`). Null when the queue is empty,
+   * when nothing blocks it, or when the session is not live. Projected onto `/api/sessions`, the `/ws/fleet`
+   * `session:upsert`, and `GET /api/sessions/:id/queue` from in-memory PtyHost state (never a DB column).
+   * Several of its inputs (a raw-terminal draft, the transient holds) change WITHOUT a sessions-table
+   * write, so the row copy can lag; the per-session queue poll carries the fresh value, and that is what
+   * the session page's queue strip reads. Human surfaces only; excluded from every agent projection.
+   */
+  drainBlock?: SessionDrainBlock | null;
   /**
    * Spawn-origin marker, PINNED at spawn: true iff this manager was booted BY THE CRON SCHEDULER
    * (`Scheduler.tick()` → `startManager(agentId, prompt, {scheduled:true})`), false/absent for every

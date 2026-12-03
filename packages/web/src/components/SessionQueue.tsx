@@ -5,6 +5,8 @@ import {
   clearQueueDraft, getQueueDraft, getQueueEditing, isQueueExpanded, pruneQueueDrafts, setQueueDraft,
   setQueueEditing, setQueueExpanded,
 } from "../lib/queueDrafts";
+import { drainBlockReadout } from "../lib/drainBlock";
+import { ClearRateLimitButton } from "./RateLimitClear";
 import { Button, Dot } from "./ui";
 import { color, font, radius, fs } from "../theme";
 
@@ -80,6 +82,10 @@ export function SessionQueue({
   const setExpanded = (open: boolean) => { setQueueExpanded(sessionId, open); setExpandedState(open); };
   const setEditingId = (id: string | null) => { setQueueEditing(sessionId, id); setEditingIdState(id); };
   const pending = bulkMode ? bulkPending! : (q.data?.pending ?? []);
+  // Card c0990900: why the queue isn't draining, from the per-session poll only. The bulk grids (Overview,
+  // Terminals) get no readout: their batched read carries no drainBlock, and the session row's copy can lag
+  // an in-memory-only change such as a raw-terminal draft, so a stale reason there would mislead.
+  const readout = bulkMode ? null : drainBlockReadout(q.data?.drainBlock);
 
   // Reading the queue is the ONLY moment this component learns that an entry is gone — drained at a
   // turn boundary, re-minted under a fresh id, or deleted from another surface — and none of those
@@ -162,6 +168,19 @@ export function SessionQueue({
           {expanded ? "▾" : "▸"}
         </span>
       </div>
+
+      {readout && (
+        <div data-testid="queue-drain-block" data-reason={q.data?.drainBlock?.reason} role="status"
+          style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", padding: "4px 8px 0" }}>
+          <span style={{ flex: "1 1 260px", minWidth: 0, fontFamily: font.ui, fontSize: fs.xs, color: color.text3, lineHeight: 1.45 }}>
+            <span data-testid="queue-drain-block-label" style={{ color: readout.needs === "you" ? color.attnFg : color.text2, fontWeight: 600 }}>
+              Not sending: {readout.label}.
+            </span>{" "}
+            {readout.detail}
+          </span>
+          {readout.action === "clear-rate-limit" && <ClearRateLimitButton sessionId={sessionId} size="sm" />}
+        </div>
+      )}
 
       {/* Bounded, internally-scrollable drawer — the full queue with its per-entry controls. It grows the
           card (in HUG mode) rather than the terminal, then scrolls once it hits DRAWER_MAX_H. */}
