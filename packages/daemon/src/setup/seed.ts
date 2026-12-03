@@ -331,7 +331,7 @@ export function seedSetupHome(db: Db): string[] {
  * "Getting Started" → "Platform" home rename backfill (the project-level analog of
  * seedSetupAgentRename). MUST run at boot BEFORE seedSetupHome.
  *
- * @decision sha:db1e4bb8 — running this after seedSetupHome would let seedSetupHome mint a second,
+ * @decision sha:ac2ba13b — running this after seedSetupHome would let seedSetupHome mint a second,
  * empty "Platform" home beside the orphaned legacy row; scoped to the reserved home under the exact
  * legacy literal, refuses if "Platform" is already taken — see record for the full narrative.
  *
@@ -371,7 +371,7 @@ export function seedSetupProjectRename(db: Db): string | null {
  *
  * Scoped tightly so it only ever touches that one agent:
  *
- * @decision sha:aecc6551
+ * @decision sha:df3e18c6
  *
  *   - the reserved "Platform" setup home ONLY (resolved via resolveSetupHome's stable marker, falling
  *     back to a name match — never a name-agnostic reserved lookup — gotcha #1, amended by card
@@ -637,7 +637,7 @@ function freeSeededAgentName(db: Db, home: Project, name: string): string {
  * the operator (one home, two agents), SEED-IF-ABSENT BY ID MARKER (with a one-shot boot name migration for
  * a pre-marker install). Run at boot AFTER seedSetupHome.
  *
- * @decision sha:aecc6551 — scoped to the reserved home via resolveSetupHome (marker, falling back to
+ * @decision sha:df3e18c6 — scoped to the reserved home via resolveSetupHome (marker, falling back to
  * name), never a name-agnostic reserved lookup (gotcha #1, amended by card a47dd144); seeded by its own
  * separate boot-time check (id-marker-keyed since card de790214), never folded into seedSetupHome (gotcha #2).
  *
@@ -772,7 +772,7 @@ export function refreshSetupHomePromptsPristine(db: Db): string[] {
  * (one home, three standing agents), SEED-IF-ABSENT BY ID MARKER — the EXACT mirror of seedSetupAuditorAgent
  * (B4). Run at boot AFTER seedSetupHome.
  *
- * @decision sha:aecc6551 — scoped to the reserved home via resolveSetupHome (marker, falling back to
+ * @decision sha:df3e18c6 — scoped to the reserved home via resolveSetupHome (marker, falling back to
  * name), never a name-agnostic reserved lookup (gotcha #1, amended by card a47dd144); seeded by its own
  * separate boot-time check (id-marker-keyed since card de790214), never folded into seedSetupHome (gotcha #2).
  *

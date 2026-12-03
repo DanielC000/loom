@@ -339,7 +339,7 @@ export function currentColumns(db: Db, projectId: string): KanbanColumn[] {
  * behind the config-PATCH surfaces (the platform `project_configure` MCP tool + the REST
  * `PATCH /api/projects/:id/config`).
  *
- * @decision sha:e9256a4f — the blind `db.setProjectConfig` path is a two-path asymmetry hazard: it never
+ * @decision sha:0f7c6356 — the blind `db.setProjectConfig` path is a two-path asymmetry hazard: it never
  * re-keys cards, so renaming/removing a column via it ORPHANS every card left on the old key, violating
  * columns.ts's hard invariant "no task references a non-existent column" (see record for the full history).
  *

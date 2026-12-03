@@ -20,7 +20,7 @@ const ASSET_SKILLS = process.env.LOOM_ASSET_SKILLS || path.join(__dirname, "..",
  * reverse) — see injectSkills' doc comment — so bundled skill names must not collide with common
  * personal ones.
  *
- * @decision sha:93c5f26c — seeds a bundled skill ONLY IF its SKILL.md is absent, so a user's UI edits
+ * @decision sha:56475ff6 — seeds a bundled skill ONLY IF its SKILL.md is absent, so a user's UI edits
  * survive reboots; if a skill's store dir exists but is EMPTY (a hollow dir left by a since-fixed
  * junction bug), this still (re)copies the bundled asset so the store self-heals on the next boot.
  *

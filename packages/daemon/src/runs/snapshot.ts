@@ -27,7 +27,7 @@ export interface RunSnapshotGitDeps {
 /**
  * Agent Runs R2 — the disposable, read-only cwd for an ephemeral `run` session.
  *
- * @decision sha:8d49d2dd — never set a run's cwd to the live repoPath; it would let the run silently
+ * @decision sha:cba91d67 — never set a run's cwd to the live repoPath; it would let the run silently
  * write into the live working tree instead of a disposable copy (owner-approved Option A, 2026-06-05).
  *
  * Extraction is pure git plumbing (read-tree + checkout-index into a throwaway index, no `tar` dep,

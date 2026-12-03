@@ -42,7 +42,7 @@ export interface CrashOrphanedWorker {
  * VISIBILITY — reappearing in the manager's worker_list instead of sitting silently archived where the
  * manager has no reason to look for it.
  *
- * @decision sha:a9c9a342 — a cached `resumability:'dead'` stamp used to be trusted outright and could
+ * @decision sha:19db49ed — a cached `resumability:'dead'` stamp used to be trusted outright and could
  *  silently exclude a perfectly-healthy worker (and its whole manager) from crash recovery; it is now
  *  always re-verified live instead (see the self-heal below).
  */
@@ -59,7 +59,7 @@ export function deriveCrashOrphanedWorkers(db: Db, recovered: Session[]): CrashO
     // re-checks live at resume time regardless, so this only closes the "silently excluded on a stale
     // flag before ever reaching resume()" gap without adding a filesystem check to the common path.
     //
-    // @decision sha:a9c9a342
+    // @decision sha:19db49ed
     if (w.resumability === "dead") {
       if (engineTranscriptExists(w.cwd, w.engineSessionId, w.harness)) {
         db.setResumability(w.id, "resumable"); // self-heal — the stamp was wrong
@@ -257,7 +257,7 @@ export function retiredCallerMessage(db: Db, managerSessionId: string): string {
 }
 
 /**
- * @decision sha:a9c9a342 — a manager crash-orphaned in its own right, with no surviving worker to
+ * @decision sha:19db49ed — a manager crash-orphaned in its own right, with no surviving worker to
  *  ride along on, used to never get a resume attempt at all; every manager/platform row in `recovered`
  *  not covered by `orphanedWorkers` now gets ONE independent attempt via this list (`soloManagerIds`).
  *

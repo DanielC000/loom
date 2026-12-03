@@ -10,7 +10,7 @@ Loom-owned, persistent work dir instead.
 
 ## Decision 1 — sibling of `LOOM_HOME`, never nested inside it
 
-`WORKTREES_DIR` already establishes this shape (`@decision sha:e1c6ef65`): `LOOM_HOME` can itself be a
+`WORKTREES_DIR` already establishes this shape (`@decision sha:a3f9f08b`): `LOOM_HOME` can itself be a
 live git repo in the self-hosting setup, and nesting a dir a session will `cd` deep into back inside
 `LOOM_HOME` risks a stray relative `cd ..` landing back in `LOOM_HOME`'s own working tree and mutating it.
 A project work dir isn't a git worktree, but doctrine explicitly allows a transient clone to live there

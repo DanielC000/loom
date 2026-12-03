@@ -64,7 +64,7 @@ function toPublic(e: CapQueueEntry): CapQueuedSpawn {
  * BOUNDED, daemon-local, in-memory record of worker_spawn calls REJECTED purely because
  * `maxConcurrentWorkers` was at capacity.
  *
- * @decision sha:d6f3b7ab — a cap-reject once recorded nothing, so re-spawning relied on memory
+ * @decision sha:c20b7820 — a cap-reject once recorded nothing, so re-spawning relied on memory
  * (a card sat un-dispatched ~150 turns); this registry makes the rejected intent visible
  * instead.
  *

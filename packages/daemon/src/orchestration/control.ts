@@ -5,7 +5,7 @@
  * refused if the global scope is paused OR that manager's own scope is paused, so the human (or a
  * supervising process) can halt new work either fleet-wide ("global") or for one runaway manager.
  *
- * @decision sha:0db42b7f — in-memory is deliberate: resetting to "not paused" on daemon restart is
+ * @decision sha:5d398a7b — in-memory is deliberate: resetting to "not paused" on daemon restart is
  * the SAFE failure, since a restart means nothing is spawning yet and there is no in-flight loop
  * left to bound.
  *

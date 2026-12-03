@@ -278,7 +278,7 @@ function synthesizeLeadModeScope(db: Db, capability: string): ResolvedGrantScope
  * Names WHICH capability is missing (vs. a collapsed "not in your granted scope" that reads the same for
  * a fully-ungranted project as for one just missing this one lever). `label` names the project reference
  * in the message (defaults to `project "<id>"`).
- * @decision sha:f4d04609 — every per-project scope denial must route through this so the error names the
+ * @decision sha:3de4effb — every per-project scope denial must route through this so the error names the
  * missing capability, not a collapsed message; this helper is purely descriptive — it must never widen
  * or itself decide scope.
  */
@@ -1956,7 +1956,7 @@ function isDeniedVaultPath(relPath: string): boolean {
  * Per-note opt-out: `companion-read: false` (or `no`/`off`) in a leading frontmatter block excludes that
  * note from `vault_lookup`. Strips a leading BOM before matching (not at the shared `readVaultFile`
  * reader, which has other callers) since an un-stripped BOM would silently defeat the `^---` anchor.
- * @decision sha:319ae2cc — strip the BOM only here, not in `readVaultFile` (its other callers' content
+ * @decision sha:3ce358e3 — strip the BOM only here, not in `readVaultFile` (its other callers' content
  * must not be silently mutated on this file's account); a future vault-sensitivity feature should reuse
  * this `companion-read` marker, never add a second, competing one.
  */

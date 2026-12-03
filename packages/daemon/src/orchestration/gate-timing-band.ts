@@ -30,7 +30,7 @@ function readCapBytes(): number {
 }
 
 /**
- * @decision sha:7ff0722c — an EXACT `poolSize`+`testCount` match is nearly always statistically
+ * @decision sha:030e9818 — an EXACT `poolSize`+`testCount` match is nearly always statistically
  * empty in practice (measured live: 98 of 127 real strata had a clean n<5); this constant exists
  * so a near-empty stratum still widens to a usable sample instead of reporting off n=2.
  *

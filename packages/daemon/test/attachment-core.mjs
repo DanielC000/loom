@@ -569,7 +569,7 @@ try {
 } finally {
   cleanupPathSync(tmpHome);
   cleanupPathSync(scratch);
-  // WORKTREES_DIR/PROJECTS_WORK_ROOT are deliberately SIBLINGS of LOOM_HOME (card 5eace211/sha:e1c6ef65),
+  // WORKTREES_DIR/PROJECTS_WORK_ROOT are deliberately SIBLINGS of LOOM_HOME (card 5eace211/sha:a3f9f08b),
   // not nested inside it — cleanupPathSync(tmpHome) never reaches them. Both are uniquely named off this
   // run's tmpHome timestamp+pid, so removing them wholesale here is safe (nothing else uses that name).
   try { fs.rmSync(WORKTREES_DIR, { recursive: true, force: true }); } catch { /* best-effort cleanup */ }

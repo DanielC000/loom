@@ -1735,7 +1735,7 @@ export const workerDiffQuery = (sessionId: string) => ({
   staleTime: WORKER_DIFF_STALE_MS,
 });
 
-// @decision sha:a1a89b72 — LOAD-BEARING: keeps a cold orchestration-status load at ONE request
+// @decision sha:0181b018 — LOAD-BEARING: keeps a cold orchestration-status load at ONE request
 // instead of two (seed-vs-mount-fetch race; ~1000x measured margin). Don't raise for more margin;
 // don't drop to 0 assuming ordering alone covers it — mechanism 2 (seed after mount fetch) is real.
 export const ORCH_STATUS_STALE_MS = 10_000;

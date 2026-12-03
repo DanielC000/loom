@@ -8,7 +8,7 @@
 seeds the bundled Elevated Operator agent into the reserved "Platform" setup home, mirroring the
 sibling seeders (`seedSetupAuditorAgent`, `seedCompanionAgent`) — SEED-IF-ABSENT BY AGENT-NAME,
 scoped to the reserved home by name (gotcha #1, see
-[[aecc6551-reserved-home-agent-seeder-pattern]]) — except this one is additionally FLAG-GATED: it
+[[df3e18c6-reserved-home-agent-seeder-pattern]]) — except this one is additionally FLAG-GATED: it
 only seeds while `platform.operatorEnabled` is on, read LIVE via `isOperatorEnabled` — the same
 helper the router and the REST gate both use, so the seed check and the runtime-access check never
 drift independently.

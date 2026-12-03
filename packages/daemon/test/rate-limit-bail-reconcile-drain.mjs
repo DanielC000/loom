@@ -2,7 +2,7 @@
 // flag. Round 1's own fix did exactly that (a now-removed `clearRateLimitedFlag`), which let the ~10s
 // reconcile timer drain the held queue into the still-capped account and start a fresh episode instead
 // of leaving the session genuinely suppressed until a human cleared it — a regression against decision
-// sha:c6338ae1's own "Do not" (never clear `live.rateLimited` anywhere except the start of
+// sha:6198ae6a's own "Do not" (never clear `live.rateLimited` anywhere except the start of
 // `resumeAfterRateLimit`).
 //
 // This drives the REAL host path end to end: park (a StopFailure) -> bail (via `bailRateLimitEpisode`,
@@ -117,7 +117,7 @@ try {
   check("BAIL->RECONCILE: no new submit (the reconcile drain stayed suppressed)", countOf(PASTE_START) === pasteBaseline);
   check("BAIL->RECONCILE: busy stayed false (no turn was started by the reconcile)", busyLog[busyLog.length - 1] === false);
 
-  // ═══ POSITIVE CONTROL: only resumeAfterRateLimit (decision sha:c6338ae1's sole clear site) unsticks it ═══
+  // ═══ POSITIVE CONTROL: only resumeAfterRateLimit (decision sha:6198ae6a's sole clear site) unsticks it ═══
   // Proves the checks above actually discriminate — they are not vacuously true because NOTHING can
   // ever unstick this session.
   const ok = host.resumeAfterRateLimit(SID);

@@ -111,7 +111,7 @@ export class RateLimitWatcher {
   private bail(id: string, deadline: string): void {
     // Card dfef375f round 2 item 5: the SAME shared helper the loop breaker's own bail (index.ts's
     // onRateLimited) uses — see its own doc for what it does and does NOT do (deliberately never
-    // touches PtyHost's in-memory `live.rateLimited` flag; decision sha:c6338ae1).
+    // touches PtyHost's in-memory `live.rateLimited` flag; decision sha:6198ae6a).
     // Card dfef375f round 3 item 4: `reason: "watcher_deadline"` (as opposed to the loop breaker's own
     // `"loop_breaker"`) is what lets the shared helper's nudge name WHICH mechanism actually bailed.
     bailRateLimitEpisode(this.deps.db, this.deps.pty, id,

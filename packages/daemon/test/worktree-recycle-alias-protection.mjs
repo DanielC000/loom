@@ -208,7 +208,7 @@ async function setupLandedRecycleChain(tag, repo) {
 //
 // (A single worker row carrying two REAL finalizeMerge calls for itself is a THIRD, separate shape and
 // is deliberately NOT exercised here either: finalizeMerge has its OWN internal, row-id-keyed replay
-// guard — `hadPriorMergeDone`, @decision sha:61446519/daaf7fc9 — that intentionally skips re-moving the
+// guard — `hadPriorMergeDone`, @decision sha:bbffe899/daaf7fc9 — that intentionally skips re-moving the
 // task column on a SECOND call for the SAME worker id, precisely because a held branch's only real
 // finalizeMerge call is its late-range release: it is never preceded by an earlier merge_done of its
 // own. A re-task (or, as here, a held-then-released branch) mints a brand-new worker id instead, so

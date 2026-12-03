@@ -33,7 +33,7 @@ predecessor state (mirroring `recycleManager`, which never touches the predecess
 window).
 
 **(a) was chosen.** `recyclePlatformLead`'s ordering is itself a DELIBERATE, documented invariant
-(`@decision sha:1d974864`): retiring the predecessor before inserting + flipping the successor live is a
+(`@decision sha:87ca1321`): retiring the predecessor before inserting + flipping the successor live is a
 synchronous, no-`await` sequence specifically so "no concurrent watcher tick can interleave to observe BOTH
 rows of this lineage live at once (the crash-recovery/superseded checks key off this)" — its own doc names
 this as load-bearing for per-lineage atomicity now that multiple Platform Leads can coexist. Reordering it
@@ -87,7 +87,7 @@ message there would be. Symmetry with the tool's own existing live-superseded be
   at once). Use `db.getSuccessor(target.id)` for that window instead.
 - Do not reorder `recyclePlatformLead`'s `setProcessState(old.id,"exited")`-before-`insertRecycleSuccessor`
   sequence to "fix this at the source" — that ordering is a deliberate per-lineage atomicity guarantee
-  (`@decision sha:1d974864`) that other code (crash-recovery/superseded checks) depends on; this card's fix
+  (`@decision sha:87ca1321`) that other code (crash-recovery/superseded checks) depends on; this card's fix
   does not require touching it.
 - Do not let `session_steer` auto-route to the successor on a NOT-live-with-successor target — decline
   (disclose + `replacedBy`), mirroring the existing live-superseded behavior; see the DoD-3 section above.

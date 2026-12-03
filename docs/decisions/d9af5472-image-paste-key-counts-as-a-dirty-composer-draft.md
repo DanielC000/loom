@@ -10,7 +10,7 @@ The owner's Alt+V in a live session produced `[Image #N]` chips that sat unsent 
 
 ## Do not
 
-- Do not collapse the dirty signal to a bool for chips: a chip is one length unit so backspace-to-empty still releases the hold (sha:c1d71ff2).
+- Do not collapse the dirty signal to a bool for chips: a chip is one length unit so backspace-to-empty still releases the hold (sha:6ae8d0d5).
 - Do not count both OS keys. The other OS's key is not the image key on this host, so counting it only over-holds.
 - Do not read `process.platform` at the call site; go through `imagePasteKey()` so a test can cover both branches on one host.
 - Do not skip the submit-hold arm for an image-only Enter: draining right after it races the queued turn into a composer the engine is still leaving (card 2521bf51).

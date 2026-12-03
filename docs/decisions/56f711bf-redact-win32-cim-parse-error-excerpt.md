@@ -3,7 +3,7 @@
 ## Narrative
 
 `parseWin32CimStdout` (`pty/host.ts`) throws a diagnostic `Error` on a malformed CIM payload (see
-`sha:16b7c38c`) that includes an excerpt of the raw stdout around the JSON parse failure — up to 120
+`sha:7eefb745`) that includes an excerpt of the raw stdout around the JSON parse failure — up to 120
 chars, or a 120-char window around the reported position. That stdout is a `ConvertTo-Json`-rendered
 array of live OS processes carrying each one's `CommandLine` verbatim, which can itself hold an
 auth header or token passed as argv. Two call sites then log this error's `.message` straight to the

@@ -349,7 +349,7 @@ export class TaskMcpRouter {
     // tool never reaches tools/list), the same pattern already used by authenticated_request/vault_write
     // below.
     //
-    // @decision sha:9d5fd461 — tasks_create/tasks_update must stay excluded for an "assistant" (Companion)
+    // @decision sha:85c99628 — tasks_create/tasks_update must stay excluded for an "assistant" (Companion)
     // session: unlike board_create/board_update they carry no grant check, so a Companion asked to file to
     // a named project could silently misfile to its own home board instead.
     //

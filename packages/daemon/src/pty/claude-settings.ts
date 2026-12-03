@@ -10,7 +10,7 @@ import { claudeAbsoluteRules } from "./permission-rules.js";
  *  this matcher and `WATCHED_TOOL_NAMES` — widen `WATCHED_TOOLS`, not this string. See record. */
 export const PRE_TOOL_USE_ATTRIBUTION_MATCHER = WATCHED_TOOLS.map(({ tool, server }) => `mcp__${server}__${tool}`).join("|");
 
-/** @decision sha:29b22e7e — overrides both resume-gate env thresholds so the CLI's "resume from
+/** @decision sha:751b81b9 — overrides both resume-gate env thresholds so the CLI's "resume from
  *  summary" gate never renders (default choice force-compacted 3 managers at once, 2026-07-10).
  *
  *  Two independent layers — never rely on this override alone; keep host.ts's verify-retry as fallback.

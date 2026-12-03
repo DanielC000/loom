@@ -14,7 +14,7 @@ export const DEPLOY_STALENESS_NOT_MEASURED_NOTICE =
  * fully-resolved resume-doc path) into a MANAGER session's startup prompt at spawn, so a cold-boot
  * orchestrator never has to Glob for its own resume doc.
  *
- * @decision sha:4dfda727
+ * @decision sha:a067277d
  *
  * The block is a PRE-block (context first, then the agent's own doctrine/kickoff) — mirrors how
  * `composeRunStartupPrompt` wraps a run's doctrine + input. PURE-ISH (one guarded `fs.statSync` on the

@@ -22,7 +22,7 @@ drift restart itself never fired (ledger stuck at 1, not 2).
 ## Decision
 
 Added `CodescapeSupervisorOpts.healthProbeWedgeKillEnabled` (default `true`) to `supervisor.ts`. The
-probe timer keeps running unconditionally exactly as before (decision `sha:e2d23231` is untouched) — the
+probe timer keeps running unconditionally exactly as before (decision `sha:d0f25e1b` is untouched) — the
 flag gates ONLY the no-answer branch inside `probeHealth()` (`supervisor.ts`, the
 `consecutiveHealthFailures` count-and-kill logic), leaving the successful-response branch (and therefore
 `checkBuildDrift`) fully intact. Scenario (5) in `codescape-health-probe.mjs` now constructs its
@@ -39,7 +39,7 @@ assertion's ability to catch a real drift-restart bug.
 - Do not gate `startHealthMonitor()`'s arming (or the probe tick itself) on this flag — see the "first
   attempt was wrong" note above. Only the wedge-kill branch may be gated; the tick must keep running so
   `checkBuildDrift` keeps working.
-- Do not read this as reopening decision `sha:e2d23231` (health-probe arming must stay unconditional in
+- Do not read this as reopening decision `sha:d0f25e1b` (health-probe arming must stay unconditional in
   PRODUCTION, never gated on project count). `healthProbeWedgeKillEnabled` defaults to `true` and
   production code never passes `false` — this is a test-only seam on a different axis entirely.
 - Do not apply `healthProbeWedgeKillEnabled:false` to scenarios (1)-(4), (8b), (9), or any other scenario

@@ -3,7 +3,7 @@
 ## Narrative
 
 Card `7c1fc117`: `deliverHook`'s `Stop`/`StopFailure` case reads context stats every turn. Because a
-`Stop`/`StopFailure` hook only ever fires for a turn that actually ran (see `sha:c433346f`), a null read
+`Stop`/`StopFailure` hook only ever fires for a turn that actually ran (see `sha:4154e1a1`), a null read
 here is never a normal "nothing to measure yet" case — it is ALWAYS anomalous. Before this card, a null
 read was swallowed with zero signal, which permanently froze the persisted context counter (the
 recycle-nudge watcher's only input) with no trace left behind to diagnose it from.

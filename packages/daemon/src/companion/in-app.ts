@@ -22,7 +22,7 @@
  *
  * The hub (InAppChannel) is STABLE across gateway rebuilds — it must never drop live chat clients, and
  * inbound must never bind to a captured gateway reference (controller.ts's `handleInAppInbound` indirection).
- * @decision sha:1fab1dcb — the hub survives a Telegram-token-triggered gateway rebuild.
+ * @decision sha:ae22e425 — the hub survives a Telegram-token-triggered gateway rebuild.
  *
  * VOICE (Companion Voice epic, VOICE-P4): the web mic's inbound audio and Kokoro's synthesized outbound
  * replies both ride THIS SAME channel — inbound as a server-generated temp file resolved via

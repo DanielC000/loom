@@ -554,7 +554,7 @@ const durablyTombstonedTokens = new Map<string, { direct: Set<string>; literal: 
 let clearedTokensTombstoneLoadedThisBoot = false;
 
 /**
- * @decision sha:d529d42d (round 4, CR3 BLOCKER 1) — THE ONE place any token is ever added to
+ * @decision sha:e5cb5b80 (round 4, CR3 BLOCKER 1) — THE ONE place any token is ever added to
  * {@link clearedTokens}; every clear site calls this, never `clearedTokens.add` directly.
  *
  * For each of `tokens`, tombstones it ONLY IF, at the moment this is called, (a) NO surviving record —
@@ -2363,7 +2363,7 @@ function readFinalOnDiskSurvivingTokens(final: string): string[] {
  * identity, and still carries `token`. Never checks `excludeFinalPath` itself — that would
  * tautologically "confirm" a stale leftover using its own soon-to-be-destroyed/overwritten bytes.
  *
- * @decision sha:3de60f6e (0dc514dc, Round 2, CR 582ce5a9) — see the decision record's open-question follow-up: a
+ * @decision sha:a854f455 (0dc514dc, Round 2, CR 582ce5a9) — see the decision record's open-question follow-up: a
  * RESOLVABLE occupant's own content check must not flag a genuinely STALE leftover when that same
  * occupant is ALREADY durably, independently backed elsewhere (e.g. properly migrated to its own key).
  *
@@ -2574,7 +2574,7 @@ function buildReingestedEntryFromDisk(
  * genuinely unreadable FILE (not a directory) RIGHT NOW — the caller decides what that means for its own
  * write (see {@link writeMergeQuarantineLatch}'s own call site).
  *
- * @decision sha:d529d42d (round 2) — the chokepoint round 1 was missing: its union lived only inside
+ * @decision sha:e5cb5b80 (round 2) — the chokepoint round 1 was missing: its union lived only inside
  * `enterMergeQuarantine`, so a DIFFERENT writer reaching the SAME marked basename (lazy graduation, via
  * {@link consumeMatchedPendingsIntoArmedEntry}) lost whatever only `final`'s own bytes still held.
  *
@@ -2705,7 +2705,7 @@ function reconcileMarkedBasenameBeforeWrite(final: string, entry: MergeQuarantin
  * {@link writeMergeQuarantineLatch} via `reconciledAlready:true` — that is what makes this the single
  * read, not merely an additional one.
  *
- * @decision sha:d529d42d (round 2; round 3 — now a shared result, not a silent swallow)
+ * @decision sha:e5cb5b80 (round 2; round 3 — now a shared result, not a silent swallow)
  * @decision 8db913e2 (round 3) — the Round-3 half of the line above: its own Do-nots live in the core record.
  *
  * @decision 2dd97aaa (Follow-up 58957b1e) — `droppedTokens` (REQUIRED) is forwarded straight to
@@ -2748,7 +2748,7 @@ function foldInOnDiskTokensIfMarked(final: string, entry: MergeQuarantineEntry, 
  * TWO opt-out families: `bootWriteLatch` (Phase 0 already secured the at-risk content) and
  * {@link enterMergeQuarantine} (a refused raise is lost on reboot). See the decision record.
  *
- * @decision sha:d529d42d (round 2) — ALSO the ONE chokepoint for {@link reconcileMarkedBasenameBeforeWrite},
+ * @decision sha:e5cb5b80 (round 2) — ALSO the ONE chokepoint for {@link reconcileMarkedBasenameBeforeWrite},
  * run for every caller right after the guard above. Its own doc comment has the full behavior; see that
  * instead of restating it here.
  *
@@ -3056,7 +3056,7 @@ function consumeMatchedPendingsIntoArmedEntry(
     armedKeys, orphanLatchFiles: strippedOrphanLatchFiles, provenanceTracked: true,
   };
   // @decision 8db913e2 (round 3) — the Round-3 half of the anchor below: its own Do-nots live in the core record.
-  // @decision sha:d529d42d (round 2; round 3 — now also the ONE read for the write below, per
+  // @decision sha:e5cb5b80 (round 2; round 3 — now also the ONE read for the write below, per
   // foldInOnDiskTokensIfMarked's own doc) — fold on-disk tokens forward before arming, so every caller
   // here sets an in-memory record matching the durable bytes.
   // @decision 2dd97aaa (Follow-up 58957b1e) — this union only ever ADDS matched pendings' tokens, never
@@ -3224,7 +3224,7 @@ function consumeMatchedPendingsIntoArmedEntry(
  * shape this closes, and why this content-containment check differs from round 5 of `63e49ee2`'s
  * forbidden identity-only detector trust.
  *
- * @decision sha:4dba1d37 (95ea8d3f, Round 2) — corrupt/unparsable content is NO LONGER trivially covered — a corrupt
+ * @decision sha:5477a9fc (95ea8d3f, Round 2) — corrupt/unparsable content is NO LONGER trivially covered — a corrupt
  * latch can be a card-882d6cff shared backing for SEVERAL distinct claimants at once, and unparseable
  * content can never prove it holds nothing but `candidateTokens`' own tokens. See the decision record.
  *
@@ -3339,7 +3339,7 @@ export function reconcileClearedEntryIfPlaceholderTestOnly(entry: MergeQuarantin
  * parsed), for both `final` (this function's own unlink below) and a tmp residue (protected inside
  * {@link protectForeignTmpResidueBeforeSweep} itself). See the decision record.
  *
- * @decision sha:4dba1d37 (95ea8d3f, Round 2, Critical) — returns the repoPaths of every SURVIVING structural shared
+ * @decision sha:5477a9fc (95ea8d3f, Round 2, Critical) — returns the repoPaths of every SURVIVING structural shared
  * claimant ({@link survivingSharedClaimRepoPaths}) that kept `final` on disk (empty if none) — a check
  * that never yields to `provenCoverage`. See the decision record.
  */
@@ -3427,7 +3427,7 @@ function deleteMergeQuarantineLatchByKey(key: string, clearingRepoPath: string |
   const marked = keptUnreadableLatchFiles.has(finalBasename);
   const provenCoverage = marked && finalProtectOk && !!clearedEntry && markedFinalFullyCoveredByClear(final, clearedEntry.tokens);
   if (marked && !provenCoverage) finalProtectOk = false;
-  // @decision sha:4dba1d37 (95ea8d3f, Round 2, Critical, CR c9af122d) — a SURVIVING structural shared claim on this
+  // @decision sha:5477a9fc (95ea8d3f, Round 2, Critical, CR c9af122d) — a SURVIVING structural shared claim on this
   // exact file is NEVER overridden by provenCoverage (or anything else above) — see this function's own
   // doc. Checked last, after every other signal, so it can only ever narrow `finalProtectOk` further.
   const sharedClaimants = survivingSharedClaimRepoPaths(finalBasename);
@@ -3467,7 +3467,7 @@ function deleteMergeQuarantineLatchByKey(key: string, clearingRepoPath: string |
       // eslint-disable-next-line no-console
       console.error(`[merge-quarantine] ${finalBasename}'s own unlink could not be CONFIRMED (an EPERM/EBUSY-shaped failure) — it may still physically hold tokens this clear meant to remove; the caller must withhold any durable tombstone for this clear until that is resolved.`);
     }
-    // @decision sha:d529d42d (round 4, CR3 BLOCKER 1) — NEVER tombstone here: `finalProtectOk` true also
+    // @decision sha:e5cb5b80 (round 4, CR3 BLOCKER 1) — NEVER tombstone here: `finalProtectOk` true also
     // covers "copied aside, still enforced". The caller's own top-level clear tombstones once, at its own
     // end, via `tombstoneIfNotSurviving` — the only place that knows the full outcome.
   } else if (keptClaimants.length > 0) {
@@ -5118,7 +5118,7 @@ function resolveRaiseOverwrite(final: string, ownRepoPath: string, ownTokens: st
   if (typeof parsed.repoPath !== "string") return false;
   if (directPathIdentity(parsed.repoPath) === directPathIdentity(ownRepoPath)) return false; // same identity — proceed; the chokepoint unions on-disk tokens forward
   if (isRepoPathCurrentlyResolvable(parsed.repoPath)) {
-    // @decision sha:3de60f6e (0dc514dc, Round 2) — "resolvable ⇒ safe" is false on a double fault (this raise's own
+    // @decision sha:a854f455 (0dc514dc, Round 2) — "resolvable ⇒ safe" is false on a double fault (this raise's own
     // protect-copy just failed to write); gated on `!protectOk` so a transient-duplicate copy never
     // reaches it. Reuses `parsed` — never a second read.
     if (protectOk) return false;
@@ -5407,7 +5407,7 @@ function mintPendingDivert(entry: MergeQuarantineEntry): void {
  * helper {@link mergeTokenIntoPendingEntries} also uses, which already normalizes an empty union back to
  * `undefined`.
  *
- * @decision sha:d529d42d (round 2, nitpick 4) — mirrors `188b145f`'s own "collect every identity-matching
+ * @decision sha:e5cb5b80 (round 2, nitpick 4) — mirrors `188b145f`'s own "collect every identity-matching
  * index, never just the first" rule.
  */
 function divertRaiseEntry(entry: MergeQuarantineEntry): void {
@@ -5731,7 +5731,7 @@ export function enterMergeQuarantine(repoPath: string, branch: string, reason: s
   // not only on writeMergeQuarantineLatch's own serialized bytes — this is the brand-new, genuinely
   // fresh raise, so there is nothing legacy to launder: unconditionally true is correct here.
   //
-  // @decision sha:d529d42d — fold any on-disk tokens forward (same reason as the other two raise sites
+  // @decision sha:e5cb5b80 — fold any on-disk tokens forward (same reason as the other two raise sites
   // above) before this entry is armed into `activeQuarantines`.
   //
   // @decision 3be11be4 (Round 3) — stamp `identityAtRaise` (via the SAME alias-resolving primitive every
@@ -6064,7 +6064,7 @@ function clearTokenFromPendingIndices(indices: number[], token: string, writeFai
           console.warn(`[merge-quarantine] partial token clear at key ${k} also relocated ${relocated.length} foreign co-occupant(s) to their own new latch (no human route reaches this path — logging only): ${relocated.map((r) => `'${r.repoPath}' -> id '${pendingLatchIdFor(r.sourceFile)}'`).join(", ")}`);
         }
       }
-      // @decision sha:d529d42d (round 4) — tombstone `token` HERE, after the splice/delete above already
+      // @decision sha:e5cb5b80 (round 4) — tombstone `token` HERE, after the splice/delete above already
       // removed every in-memory trace of this pending entry — see `tombstoneIfNotSurviving`'s own doc.
       // @decision 0d3b64c6 (round 2, S1) — `live.entry.repoPath` (RAW), never the already-normalized
       // `identity` local — see tombstoneIfNotSurviving's own doc for why a pre-normalized value drops
@@ -6128,7 +6128,7 @@ function clearTokenFromPendingIndices(indices: number[], token: string, writeFai
     // @decision 9c681680 — mutate `live` IN PLACE (never a stale-idx array reassignment) — mirrors
     // clearMergeQuarantineByKey's own reduce branch (64119847/b47cf261): no index lookup needed at all.
     live.entry = updated;
-    // @decision sha:d529d42d (round 4) — tombstone `token` HERE, before the write loop below, same reason
+    // @decision sha:e5cb5b80 (round 4) — tombstone `token` HERE, before the write loop below, same reason
     // as `clearActiveEntryTokenAtKey`'s own identical placement.
     // @decision 0d3b64c6 (round 2, S1) — `live.entry.repoPath` (RAW), never `identity` — see the doc
     // comment on `clearTokenFromPendingIndices`'s own first tombstone call above.
@@ -6323,7 +6323,7 @@ function clearActiveEntryTokenAtKey(key: string, entry: MergeQuarantineEntry, to
   // `.set()` — a stale `armedKeys` member can, by now, genuinely belong to a DIFFERENT entry, and a bare
   // `.set()` silently clobbered that OTHER entry's in-memory slot with `updated`.
   replaceEntryEverywhere(activeQuarantines, entry, updated);
-  // @decision sha:d529d42d (round 4) — tombstone `token` HERE: the in-memory update above already reflects
+  // @decision sha:e5cb5b80 (round 4) — tombstone `token` HERE: the in-memory update above already reflects
   // its removal, so the scan correctly finds nothing surviving. Doing this BEFORE the write loop below
   // lets that write's own chokepoint union correctly exclude `token` too (closes CR2's own B1 shape).
   tombstoneIfNotSurviving([token], entry.repoPath);
@@ -6618,15 +6618,15 @@ function physicalOwnerRepoPaths(filename: string): string[] {
  * {@link markedFinalFullyCoveredByClear}) can safely bypass THAT aspirational-claim half, while NEVER
  * bypassing this one.
  *
- * @decision sha:4dba1d37 (95ea8d3f, Round 2) — a corrupt/unparsable latch can be diverted ONCE PER CLAIMANT (card
+ * @decision sha:5477a9fc (95ea8d3f, Round 2) — a corrupt/unparsable latch can be diverted ONCE PER CLAIMANT (card
  * 882d6cff); a prior round's own proven-coverage override skipped `physicalOwnerRepoPaths` entirely and
  * destroyed a sibling claimant's only backing as collateral. See the decision record.
  *
- * @decision sha:4dba1d37 (95ea8d3f, Round 2, correction) — the `sourceFile` half is gated on `entry.placeholder`: an
+ * @decision sha:5477a9fc (95ea8d3f, Round 2, correction) — the `sourceFile` half is gated on `entry.placeholder`: an
  * EVICTED, non-placeholder entry's own `sourceFile` can be a purely DEFENSIVE INFERENCE (card d163aef5
  * round 3) with its REAL backing already verified safely elsewhere. See the decision record.
  *
- * @decision sha:4dba1d37 (95ea8d3f, Round 3 — SUPERSEDES Round 2's "any orphanLatchFiles" wording) — an
+ * @decision sha:5477a9fc (95ea8d3f, Round 3 — SUPERSEDES Round 2's "any orphanLatchFiles" wording) — an
  * `orphanLatchFiles` hit counts ONLY when that SAME entry's own `sourceFile` also equals `filename`
  * (self-reference) — never a DIFFERENT entry merely LISTING `filename` (`9cabd143`'s forbidden shape).
  */
@@ -7608,14 +7608,14 @@ function sweepOwnLatchFileUnlessOwnedElsewhere(filename: string, candidateTokens
     // @decision 14bdcb2f — this keep attempts NO unlink, so it carries no `unlinkFailed`; only a REAL failed
     // unlink (the returns below) may, since that flag feeds the human clear's write-failed set.
     if (!provenCoverage) return { kept: true, referencingRepoPaths: [] };
-    // @decision sha:4dba1d37 (95ea8d3f, Round 2, Critical) — proven coverage may settle ONLY the active-armed-key/
+    // @decision sha:5477a9fc (95ea8d3f, Round 2, Critical) — proven coverage may settle ONLY the active-armed-key/
     // fresh-write-target half of physicalOwnerRepoPaths below, NEVER a surviving pending entry's own
     // sourceFile or any entry's orphanLatchFiles naming this file. See the decision record.
     const sharedClaimants = survivingSharedClaimRepoPaths(filename);
     if (sharedClaimants.length > 0) return { kept: true, referencingRepoPaths: sharedClaimants };
     const unlinkConfirmed = unlinkLatchFileConfirmed(filename);
     if (unlinkConfirmed) keptUnreadableLatchFiles.delete(filename);
-    // @decision sha:4dba1d37 (95ea8d3f, Round 2, nitpick) — an unconfirmed unlink (EPERM/EBUSY) must be reported as
+    // @decision sha:5477a9fc (95ea8d3f, Round 2, nitpick) — an unconfirmed unlink (EPERM/EBUSY) must be reported as
     // kept, never as plain success — the file is still physically there.
     return { kept: !unlinkConfirmed, referencingRepoPaths: [], ...(unlinkConfirmed ? {} : { unlinkFailed: true as const, unlinkFailedFile: filename }) };
   }
@@ -7930,7 +7930,7 @@ export function clearMergeQuarantineByKey(key: string, identityRepoPath: string,
   // Only for a clear addressed at the union's OWN identity: a foreign occupant's file (d2582692's shape) is read
   // by the protect path, whose fault-injection read counts an extra read here would shift.
   const unionedLosersBefore = entry && directPathIdentity(entry.repoPath) === directPathIdentity(identityRepoPath) ? unionedUnresolvableLoserRecords(entry) : undefined;
-  // @decision sha:d529d42d (round 4) — candidate tokens for the ONE tombstone call at the end of this
+  // @decision sha:e5cb5b80 (round 4) — candidate tokens for the ONE tombstone call at the end of this
   // function (`tombstoneIfNotSurviving`) — never tombstoned here, at this bare lookup: `entry` can be a
   // FOREIGN occupant (d2582692's shape) this clear ends up PROTECTING, not destroying.
   const candidateTokens: string[] = [...(entry?.tokens ?? [])];
@@ -7952,7 +7952,7 @@ export function clearMergeQuarantineByKey(key: string, identityRepoPath: string,
   const keysToLift = entry
     ? liveArmedKeys(key, entry).filter((k) => k === key || entryStillOwnsKey(k, entry))
     : [key];
-  // @decision sha:d529d42d (round 4) — every physical final this clear's own write path touches, for the
+  // @decision sha:e5cb5b80 (round 4) — every physical final this clear's own write path touches, for the
   // `tombstoneIfNotSurviving` call at the end — see that function's own doc, part (b).
   const touchedFinalBasenames = keysToLift.map((k) => path.basename(quarantinePathForKey(k)));
   // A pending (boot-unverifiable, no-resolvedKey) entry isn't keyed into activeQuarantines at all — see
@@ -8039,7 +8039,7 @@ export function clearMergeQuarantineByKey(key: string, identityRepoPath: string,
   // @decision 25d0d45b (Round 4) — a disclosure for a content-kept repoPath that is, right now, genuinely
   // refused by a DIFFERENT identity's own entry — never a working route for the content-kept repoPath.
   const keptContentBlockedBy = new Map<string, ContentKeptBlockedBy>();
-  // @decision sha:4dba1d37 (95ea8d3f, Round 2, nitpick) — see the matching note at this function's own sourceFilesToSweep loop below.
+  // @decision sha:5477a9fc (95ea8d3f, Round 2, nitpick) — see the matching note at this function's own sourceFilesToSweep loop below.
   let anyKeptUnattributed = false;
   // @decision b11056a9 — basenames of files whose unlink really failed in THIS call (see liveUnlinkFailedNames).
   const unlinkFailedFileNames = new Set<string>();
@@ -8224,7 +8224,7 @@ export function clearMergeQuarantineByKey(key: string, identityRepoPath: string,
   // discarded) instead of a bare unqualified success, mirroring clearMergeQuarantineByRecordedPath's own
   // `latchKept` reporting for the SAME "a sibling still needs this file" shape.
   //
-  // @decision sha:4dba1d37 (95ea8d3f, Round 2, nitpick) — `kept` with an EMPTY `referencingRepoPaths` (an unconfirmed
+  // @decision sha:5477a9fc (95ea8d3f, Round 2, nitpick) — `kept` with an EMPTY `referencingRepoPaths` (an unconfirmed
   // EPERM/EBUSY unlink, or a marked-but-unprovable-coverage keep) still means something was kept — track
   // it via `anyKeptUnattributed` so it surfaces as `latchKept:true` too, never as plain success.
   // @decision 656fdf39 (CR 66fad7ed round 2) — pass each entry's OWN reconciled tokens as
@@ -8260,7 +8260,7 @@ export function clearMergeQuarantineByKey(key: string, identityRepoPath: string,
   // @decision 59f4ebe8 — an orphan whose unlink failed still physically holds a token of this clear.
   if (orphanSweepResult.unlinkFailed) anyWriteFailed = true;
   for (const n of orphanSweepResult.unlinkFailedFiles) unlinkFailedFileNames.add(n);
-  // @decision sha:d529d42d (round 4) — THE ONE tombstone call for this clear, now that every mutation above
+  // @decision sha:e5cb5b80 (round 4) — THE ONE tombstone call for this clear, now that every mutation above
   // (deletes, the pending filter, every sweep) is done; see `tombstoneIfNotSurviving`'s own doc for why
   // this replaces round 3's own per-site, outcome-gated tombstone attempts (CR3 BLOCKER 1).
   // @decision 0d3b64c6 (round 2, S1) — `identityRepoPath` (this function's own RAW parameter), never
@@ -9198,7 +9198,7 @@ function tryClearMergeQuarantineByOwnIdentityBody(
   // @decision 8596ddfb — the file(s) each content keep above stands on (ByKey fills it for its own keeps; this
   // body notes the pending branch's), so a keep whose file a LATER step of this same call deleted can be dropped.
   const contentKeptFiles = deferred.contentKeptFiles!; // the sole caller (the wrapper) always supplies it
-  // @decision sha:4dba1d37 (95ea8d3f, Round 2, nitpick) — see the matching note at the matchedPending loop's own
+  // @decision sha:5477a9fc (95ea8d3f, Round 2, nitpick) — see the matching note at the matchedPending loop's own
   // sweepOwnLatchFileUnlessOwnedElsewhere call below: an unconfirmed EPERM/EBUSY unlink (or a
   // marked-but-unprovable-coverage keep) still means something was kept, with no repoPath to name.
   let anyKeptUnattributed = false;
@@ -9307,7 +9307,7 @@ function tryClearMergeQuarantineByOwnIdentityBody(
     // @decision 6237bef6 — sweep each dropped pending entry's OWN orphanLatchFiles too, not just its
     // sourceFile; see the decision record (site 3 of 3 — abccee85's own trace named only the other two).
     const orphanFilesToSweep = new Set<string>();
-    // @decision sha:d529d42d (round 4) — candidates + touched basenames for the ONE tombstone call below,
+    // @decision sha:e5cb5b80 (round 4) — candidates + touched basenames for the ONE tombstone call below,
     // made after every mutation in this block is already applied — see `tombstoneIfNotSurviving`'s doc.
     const pendingCandidateTokens: string[] = [];
     const pendingTouchedBasenames: string[] = [];
@@ -9511,7 +9511,7 @@ function tryClearMergeQuarantineByOwnIdentityBody(
   }
   if (keptReferencingRepoPaths.size > 0) {
     const refs = [...keptReferencingRepoPaths.keys()];
-    // @decision sha:4dba1d37 (95ea8d3f, Round 3) — generalized from "sharing this exact degraded key" (true only for
+    // @decision sha:5477a9fc (95ea8d3f, Round 3) — generalized from "sharing this exact degraded key" (true only for
     // the 882d6cff shared-corrupt-latch shape): a self-referencing protected-copy/safety-tmp keep
     // (4900c365/ef651188) is a DIFFERENT mechanism, and the old wording misdescribed its own keep cause.
     //
@@ -9546,7 +9546,7 @@ function tryClearMergeQuarantineByOwnIdentityBody(
       reason: withUnlinkFailedClause(composeReasonWithRelocated(keptReason, combinedRelocated), unlinkFailedFileNames),
     } };
   }
-  // @decision sha:4dba1d37 (95ea8d3f, Round 2, nitpick) — kept for an UNATTRIBUTED reason (an unconfirmed EPERM/EBUSY
+  // @decision sha:5477a9fc (95ea8d3f, Round 2, nitpick) — kept for an UNATTRIBUTED reason (an unconfirmed EPERM/EBUSY
   // unlink, or a marked-but-unprovable-coverage keep) still reports latchKept:true, never plain success.
   if (anyKeptUnattributed) {
     return { matched: true, result: {
@@ -10630,7 +10630,7 @@ export function clearMergeQuarantineLatchFile(id: string): { ok: true; wasQuaran
     // @decision d2592cd5 (Follow-up) — this branch's own write-success signal for the durable tombstone
     // below, mirroring clearMergeQuarantineByKey's own anyWriteFailed-combined gate.
     let pendingAnyKept = false;
-    // @decision sha:d529d42d (round 4) — candidates + touched basenames for the ONE tombstone call below,
+    // @decision sha:e5cb5b80 (round 4) — candidates + touched basenames for the ONE tombstone call below,
     // made after every mutation in this block is already applied — see `tombstoneIfNotSurviving`'s doc.
     const pendingCandidateTokens: string[] = [];
     // @decision 0a783fb2 (Code Review 47289f8d) — every identity THIS call is already

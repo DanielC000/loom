@@ -7,7 +7,7 @@ import { DB_PATH, AUTO_BACKUP_DIR, PRE_PURGE_BACKUP_DIR } from "../paths.js";
 /**
  * Automatic SQLite DB backup service, giving durable, automatic recovery for ANY cause of DB loss.
  *
- * @decision sha:8e8324cd — a 2026-06-04 prod-wipe survived only by luck (destructive DELETEs were
+ * @decision sha:0114186c — a 2026-06-04 prod-wipe survived only by luck (destructive DELETEs were
  * still in the WAL, the main file held a 23-min-old checkpoint) — a flat file-copy of an open WAL
  * DB can reproduce that exact near-loss, which is why this snapshots via the online backup API.
  *

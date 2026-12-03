@@ -93,7 +93,7 @@ export function sessionScratchDir(sessionId: string): string {
  * can itself be a live git repo (the self-hosting setup), so nesting worktrees there let a worker's
  * relative `cd ..` + git op mutate the daemon home's own working tree — this actually happened once.
  * `path.dirname`/`path.basename` (not string concatenation) avoid a malformed path on a trailing separator.
- * @decision sha:e1c6ef65 — this actually happened once; never nest worktrees back inside LOOM_HOME.
+ * @decision sha:a3f9f08b — this actually happened once; never nest worktrees back inside LOOM_HOME.
  */
 export const WORKTREES_DIR = path.join(path.dirname(LOOM_HOME), `${path.basename(LOOM_HOME)}-worktrees`);
 /**

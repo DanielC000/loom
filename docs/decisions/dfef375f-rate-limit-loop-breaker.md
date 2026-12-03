@@ -45,7 +45,7 @@ deadline (fixed from the first cap via COALESCE, so it never moves once armed) �
 unrelated mechanism bailed the episode first, before round 1's own breaker ever got the chance to.
 
 The same Code Review ALSO found round 1's fix for `RateLimitWatcher.bail()` (clearing PtyHost's
-in-memory `live.rateLimited` flag) was a CRITICAL regression against `sha:c6338ae1`'s own "Do not" —
+in-memory `live.rateLimited` flag) was a CRITICAL regression against `sha:6198ae6a`'s own "Do not" —
 see that decision record's own round-2 section.
 
 ### Round 2 decision
@@ -94,7 +94,7 @@ intentional tunable.
 - Do not call `Db.recordRateLimitResume` from `onRateLimited`, or from anywhere other than a genuine
   resume call site (`RateLimitWatcher.resume()`, the two REST clear routes) — it must record when the
   session was ACTUALLY resumed, not when it was capped.
-- Do not clear `live.rateLimited` from a bail — see `sha:c6338ae1`'s own "Do not" and its round-2 section.
+- Do not clear `live.rateLimited` from a bail — see `sha:6198ae6a`'s own "Do not" and its round-2 section.
 
 ## Round 3 — the "4 caps" figure is scoped to the NO-RESET shape; a hook-reset variant can legitimately lose the race to the watcher deadline
 

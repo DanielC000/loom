@@ -129,7 +129,7 @@ routed the own-row case through the same ungated path, widening who hits it.
 method (`finalizeWorktreeAndBranch`, `sessions/service.ts`) both `finalizeMerge` and this cleanup-only path
 call — no second copy of the delete-skip logic to drift out of sync again. `finalizeMerge` can't simply
 call it once, though: its own terminal bookkeeping (task column move + the `merge_done` event) must run
-strictly BETWEEN the removal and the delete (`@decision sha:252e57ec` — the delete is the destructive op
+strictly BETWEEN the removal and the delete (`@decision sha:ea801e4b` — the delete is the destructive op
 and must run LAST, after `merge_done` is durable), so the shared method takes a `betweenRemovalAndDelete`
 callback as the ONE interleave seam: `finalizeMerge` passes its bookkeeping block there; the cleanup-only
 path (no bookkeeping to run) omits it. The callback is invoked UN-WRAPPED (no try/catch) so a throw inside

@@ -4,7 +4,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //
 // Proves:
 //   (0) PROJECTS_WORK_ROOT is a SIBLING of LOOM_HOME (never nested inside it) by default — the
-//       @decision sha:e1c6ef65 shape WORKTREES_DIR already established, mirrored here deliberately.
+//       @decision sha:a3f9f08b shape WORKTREES_DIR already established, mirrored here deliberately.
 //   (1) `projectWorkDir(id)` is a pure join of the root + id — rename-safe (keyed on id, not name).
 //   (2) `projectWorkDirEnv(id)` is PURE — calling it never touches disk (no mkdir), unlike
 //       `ensureProjectWorkDir`, which does.

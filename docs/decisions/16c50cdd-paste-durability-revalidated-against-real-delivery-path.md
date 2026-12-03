@@ -2,7 +2,7 @@
 
 ## Narrative
 
-The original durability probe (`test/_probe-paste-resume.mjs`; see `sha:79af3725` for the underlying decision it supports) confirmed a submitted turn's pasted text is fully durable across a `--resume`, but validated that only via a single raw `writeStdin` write mimicking a human raw-terminal paste. It did NOT validate the companion/system delivery path Loom itself uses to inject messages: `enqueueStdin` → `submit()` → `writeChunked()`, which sends the bracket-paste markers as isolated `pty.write` calls rather than one raw write.
+The original durability probe (`test/_probe-paste-resume.mjs`; see `sha:a8190840` for the underlying decision it supports) confirmed a submitted turn's pasted text is fully durable across a `--resume`, but validated that only via a single raw `writeStdin` write mimicking a human raw-terminal paste. It did NOT validate the companion/system delivery path Loom itself uses to inject messages: `enqueueStdin` → `submit()` → `writeChunked()`, which sends the bracket-paste markers as isolated `pty.write` calls rather than one raw write.
 
 Task `16c50cdd` (a cross-project task; this project's board does not hold its body) re-validated the durability claim specifically against that REAL path, via a new probe (`test/_probe-paste-companion.mjs`) that also exercises the queued-while-busy/`drainPending` timing companion messages actually use. The claim still held on claude 2.1.215.
 

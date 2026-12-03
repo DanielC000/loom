@@ -207,7 +207,7 @@ export function FleetSocketProvider() {
     // arbitrary gap, so this HTTP read is what makes a change-ONLY feed complete. It stays precisely
     // because it is not a poll: it fires once per (re)connect, never on a timer.
     //
-    // @decision sha:a1a89b72 — goes through the SHARED react-query factory (fetchQuery), never a direct
+    // @decision sha:0181b018 — goes through the SHARED react-query factory (fetchQuery), never a direct
     // endpoint call, so a cold load costs ONE request instead of two; calling the endpoint directly can't
     // dedupe with the consumers' own mount fetch.
     //

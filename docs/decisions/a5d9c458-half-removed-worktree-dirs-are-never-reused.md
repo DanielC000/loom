@@ -474,7 +474,7 @@ once — verified, not assumed:
 
 - `spawnWorker` (~:8020) calls `reclaimWedgedWorktreePathForSpawn(project.id, taskId ?? claimKey, ...)`.
   A real `taskId` can't have two concurrent claimants: `inFlightSpawnTaskIds`'s atomic check-and-set
-  (`sha:93a496a0`) refuses a second concurrent spawn for the same `taskId` BEFORE this call ever runs. A
+  (`sha:b767b99a`) refuses a second concurrent spawn for the same `taskId` BEFORE this call ever runs. A
   taskless spawn mints a FRESH `randomUUID()` `claimKey` per call (`2514e6e1`) — two taskless spawns never
   share one.
 - The batch merge (~:18729) calls `reclaimWedgedWorktreePathForSpawn(finalProjectId, \`batch-${opId}\`)`.

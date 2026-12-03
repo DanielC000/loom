@@ -12,7 +12,7 @@ and (`decision_get` only) a consumed or cancelled row. The refusal is decided be
 
 ## Exception to f4d04609
 
-`@decision sha:f4d04609` routes every per-project scope denial through `scopeDenialMessage` so the error
+`@decision sha:3de4effb` routes every per-project scope denial through `scopeDenialMessage` so the error
 names the missing capability. That is right when the caller names a PROJECT it was handed. It is wrong for an
 ID-keyed lookup: a scope message on an id confirms the id exists. Id-keyed lookups therefore collapse; the
 `project`-keyed `decisions_list` selector keeps `scopeDenialMessage`.

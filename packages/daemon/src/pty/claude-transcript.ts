@@ -195,7 +195,7 @@ export function engineTranscriptExists(cwd: string, engineSessionId: string): bo
 export const TOOL_RESULT_BODY_CAP = 2048;
 
 /**
- * @decision sha:5cb98ca4 — repairs a CONFIRMED engine-side JSONL comment-marker corruption at READ
+ * @decision sha:0045c9df — repairs a CONFIRMED engine-side JSONL comment-marker corruption at READ
  * time (can't fix at the source). Do not weaken the leading `\ `/`\*` position check — it's what
  * keeps the repair from false-positiving on real content, e.g. a mid-line backslash in a Windows path.
  */

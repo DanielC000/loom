@@ -281,7 +281,7 @@ and still pass unchanged (amendment E): `merge-quarantine-orphan-sweep-content-a
 individually, serially, in both `env -u LOOM_DEV -u LOOM_SUPERVISED` and `LOOM_DEV=1 LOOM_SUPERVISED=1`,
 green. `pnpm --filter @loom/daemon guards` green.
 
-_Split out of the former single `8db913e2` record by card `3608937e` so each record's injected Do-not extract fits the per-record cap; the section below is verbatim from it (pinned blob `2f1a55286d01`). The core record keeps the card's own rounds 1 and 3 and holds the index of every split-out record (rounds 2 and 4 of the card are in `sha:d529d42d`, record `d529d42d-raise-divert-rounds-2-and-4-chokepoint-union-and-in-memory-repoint.md`): `8db913e2-raise-diverts-instead-of-overwriting-a-kept-occupant.md`._
+_Split out of the former single `8db913e2` record by card `3608937e` so each record's injected Do-not extract fits the per-record cap; the section below is verbatim from it (pinned blob `2f1a55286d01`). The core record keeps the card's own rounds 1 and 3 and holds the index of every split-out record (rounds 2 and 4 of the card are in `sha:e5cb5b80`, record `e5cb5b80-raise-divert-rounds-2-and-4-chokepoint-union-and-in-memory-repoint.md`): `8db913e2-raise-diverts-instead-of-overwriting-a-kept-occupant.md`._
 
 ## Follow-up 1dd00dca — a kept, genuinely foreign, uncovered orphan was never enforced within the SAME
 process; the next boot's own PASS 1 was the only thing that ever armed it

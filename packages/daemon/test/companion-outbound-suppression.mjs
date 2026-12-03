@@ -149,7 +149,7 @@ try {
     // constructor contract directly) would keep passing even if toSessionBinding itself regressed and
     // silently dropped the field — this section exists specifically to catch THAT regression. One gateway
     // per session, exactly like production (createCompanionGateway loads bindings SCOPED to cfg.sessionId,
-    // @decision sha:55f1b628 — one companion's gateway can never hold another's binding).
+    // @decision sha:a2addfbb — one companion's gateway can never hold another's binding).
     const submitted2 = [];
     const submit2 = (sid, text) => { submitted2.push({ sid, text }); return { delivered: true }; };
     const cfgSess = { botToken: "fake-token", allowedChatId: "100100111", sessionId: sess, chatScope: "dm", homeChannel: TELEGRAM_CHANNEL, homeChatId: "100100111", heartbeatIntervalMinutes: 0, heartbeatPrompt: "" };

@@ -120,7 +120,7 @@ const CODEX_ENGINE_ID_RETRY_MS = Number(process.env.LOOM_CODEX_ENGINE_ID_RETRY_M
  */
 const CODEX_ENGINE_ID_MAX_ATTEMPTS = Number(process.env.LOOM_CODEX_ENGINE_ID_MAX_ATTEMPTS) || 40;
 /**
- * @decision sha:ab549920 — busy is FRESHNESS-based (a bounded per-session timer rearmed by each sighting
+ * @decision sha:c03559f3 — busy is FRESHNESS-based (a bounded per-session timer rearmed by each sighting
  * of codex's busy marker); never recompute it from one output chunk/snapshot — a stale match lingers past
  * completion, and a chunk merely missing the marker reads as a false idle edge.
  */
@@ -1283,7 +1283,7 @@ const RESUME_GATE_MAX_POLLS = Number(process.env.LOOM_RESUME_GATE_MAX_POLLS) || 
  * Best-effort BY DESIGN — it can't perfectly mirror Claude's Ink editor (e.g. cursor-mid-line edits),
  * but it only ever errs toward HOLDING a delivery, never toward clobbering the human's text.
  *
- * @decision sha:c1d71ff2 — LENGTH not a bool (a full backspace-to-empty must still release the hold),
+ * @decision sha:6ae8d0d5 — LENGTH not a bool (a full backspace-to-empty must still release the hold),
  * and never a whole-chunk short-circuit on a freeing control (a paste's own \r/\n is draft content,
  * not a free).
  *
@@ -1621,7 +1621,7 @@ const MODAL_CARRY_CHARS = 400;
  * `❯N.` match (`resumeGateScan` is a CUMULATIVE rolling buffer — old frames stay concatenated in front
  * of the current one), same "last occurrence wins" reasoning as `detectPermissionMode`'s footer-mode
  * `lastIndexOf` scan above.
- * @decision sha:29b22e7e — never fire Enter against the resume-summary gate without first confirming,
+ * @decision sha:751b81b9 — never fire Enter against the resume-summary gate without first confirming,
  * via a fresh cursor-position read, that the preceding Down press landed — a blind Down+Enter pair can
  * confirm the wrong (default) option under restart load (2026-07-10 incident).
  */
@@ -2269,7 +2269,7 @@ let markitdownProvisioner: MarkitdownProvisioner = ensurePythonPackageAsync;
  * the resolved binary into the `markitdownBin` memo (subsequent spawns inject it) and the status → `ready`;
  * on failure it warn-logs the SPECIFIC classified reason + captured tail and the status → `failed`
  * (documentConversion sessions keep spawning WITHOUT the MCP, best-effort).
- * @decision sha:918bd712 — never reintroduce a permanent one-shot "already tried" flag here: the dedupe
+ * @decision sha:f2f2e472 — never reintroduce a permanent one-shot "already tried" flag here: the dedupe
  * guard must stay scoped to a genuinely in-flight install, or every retry dead-ends until a daemon
  * restart (the prior defect this replaces).
  */
@@ -5047,8 +5047,8 @@ let openAiScrubLogged = false;
  * PURE, testable seam mirroring buildMcpServers / buildSpawnArgs. The `openAi` mode is codex-only: createCodexPty
  * passes "scrub"/"pass", claude leaves the default "off" (byte-identical). All vars below are set BEFORE the sessionEnv merge, so a deliberate
  * project override still wins.
- * @decision sha:28985a08 — GIT_PAGER/PAGER/GIT_TERMINAL_PROMPT close the unattended pty pager/auth wedge.
- * @decision sha:6e6399fa — LOOM_WORKTREE is a known-good cwd anchor, not a cwd reset.
+ * @decision sha:709211f2 — GIT_PAGER/PAGER/GIT_TERMINAL_PROMPT close the unattended pty pager/auth wedge.
+ * @decision sha:da51631b — LOOM_WORKTREE is a known-good cwd anchor, not a cwd reset.
  * @decision 5d8888b6 — PYTHONIOENCODING/PYTHONUTF8 force UTF-8 for every child Python interpreter, told
  * to every session (not gated behind browserTesting/mcpServers). */
 /**
@@ -5613,7 +5613,7 @@ export function reapOrphanedDescendants(
           console.error(`[pty-reap] root=${rootPid}: enumeration helper timed out after ${REAP_ENUMERATION_TIMEOUT_MS}ms — found/killed NOTHING (fail-closed, best-effort, never throws)`);
         }, REAP_ENUMERATION_TIMEOUT_MS);
         // Card 7d58a1aa: mirrors the same fix reapProcessesRootedInWorktree already got (decision
-        // sha:16b7c38c) — an enumeration-helper spawn failure used to be silent, indistinguishable from
+        // sha:7eefb745) — an enumeration-helper spawn failure used to be silent, indistinguishable from
         // "nothing needed killing". Still best-effort, still never throws past this handler.
         cmd.on("error", (err) => {
           if (settled) return;
@@ -5726,7 +5726,7 @@ export function parsePsLstartTimestamp(raw: string): number | null {
 const PS_LSTART_MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** @decision 2897acc4 — parses ONE `ps -axwwo pid=,ppid=,lstart=,command=` line. NEVER drops a row for
- *  failing to parse the `lstart` sub-field (sha:16b7c38c's fail-open family) — degrades to
+ *  failing to parse the `lstart` sub-field (sha:7eefb745's fail-open family) — degrades to
  *  `creationTime:null` instead. A missing/non-numeric leading pid+ppid pair DOES drop the row. */
 export function parsePsPidLstartCommandLine(line: string): { pid: number; ppid: number; creationTime: number | null; commandLine: string } | null {
   const outer = /^\s*(\d+)\s+(\d+)\s+(.*)$/.exec(line);
@@ -5754,7 +5754,7 @@ export function parsePsPidPpidLstartLine(line: string): OrphanSweepRow | null {
 const POSIX_PS_UTC_ENV = { ...process.env, TZ: "UTC", LC_ALL: "C" };
 
 /** @decision 2897acc4 — `/proc`-less POSIX (macOS) falls back to `ps`, never silently returns `[]`
- *  (that used to read identical to "everything confirmed gone" — the sha:16b7c38c silent-collapse).
+ *  (that used to read identical to "everything confirmed gone" — the sha:7eefb745 silent-collapse).
  *
  * Round 3 (M7): self-bounded + self-killing on `timeoutMs`, mirroring {@link enumerateProcessesWin32}'s
  * own posture — before this round a wedged `ps` could hang this call (and therefore
@@ -5795,7 +5795,7 @@ async function enumerateProcessesPosixViaPs(timeoutMs: number): Promise<Worktree
         if (!parsed) continue;
         procs.push({ pid: parsed.pid, ppid: parsed.ppid, exePath: null, cwd: null, commandLine: parsed.commandLine || null, creationTime: parsed.creationTime, creationTicks: null });
       }
-      // A live host always has at least the `ps` process itself (mirrors sha:266afe3f's win32 reasoning)
+      // A live host always has at least the `ps` process itself (mirrors sha:be121104's win32 reasoning)
       // — zero rows, or a non-zero exit with nothing parsed, is anomalous, never "nothing running".
       if (procs.length === 0) {
         fail(new Error(`posix enumeration fallback (ps) produced no usable rows (exit ${code}): ${errOut.trim() || "(no stderr)"}`));
@@ -6186,7 +6186,7 @@ export async function enumerateProcessesPosix(timeoutMs: number, deps: PosixEnum
  *  (exported) in sessions/service.ts to sanitize gate output before it's piped through `enqueueStdin`. */
 export const CONTROL_CHAR_RE = new RegExp(`[${String.fromCharCode(0)}-${String.fromCharCode(31)}]`, "g");
 
-/** @decision sha:16b7c38c — THROWS on a malformed CIM payload, never silently drops to `[]`: a non-UTF8
+/** @decision sha:7eefb745 — THROWS on a malformed CIM payload, never silently drops to `[]`: a non-UTF8
  * console codepage once corrupted ConvertTo-Json's own output mid-array, so the query now forces UTF8 —
  * any remaining surprise must still throw, or 7 sessions/service.ts call sites no-op as "nothing to kill".
  * @decision 56f711bf — the parse-failure excerpt is redacted at this one source, not at each logger. */
@@ -6229,7 +6229,7 @@ function parseWin32CimDate(value: unknown): number | null {
  *  the ~4KB output-tail discipline `codescape/supervisor.ts`'s `runBounded` already uses. */
 const STDERR_TAIL_BYTES = 4096;
 
-/** @decision sha:266afe3f — a `powershell.exe` closing CLEANLY with EMPTY CIM stdout is ALWAYS anomalous
+/** @decision sha:be121104 — a `powershell.exe` closing CLEANLY with EMPTY CIM stdout is ALWAYS anomalous
  * (the querying process is always in its own result set), never legitimate "nothing running" — same
  * severity as a parse error; stderr (previously discarded) is now captured and folded into the failure. */
 export function classifyWin32EnumerationClose(stdout: string, stderrTail: string): WorktreeProcess[] {
@@ -6246,9 +6246,9 @@ export function classifyWin32EnumerationClose(stdout: string, stderrTail: string
   }
 }
 
-/** @decision sha:459e9dab — queries ExecutablePath+CommandLine+CreationDate (never cwd, unavailable via
+/** @decision sha:21b8b097 — queries ExecutablePath+CommandLine+CreationDate (never cwd, unavailable via
  * win32 CIM); SELF-BOUNDED — arms its own timer and force-kills its `powershell.exe` child itself, unlike
- * the outer caller race which only stops the CALLER waiting (per sha:16b7c38c/266afe3f). */
+ * the outer caller race which only stops the CALLER waiting (per sha:7eefb745/266afe3f). */
 function enumerateProcessesWin32(timeoutMs: number): Promise<WorktreeProcess[]> {
   return new Promise((resolve, reject) => {
     const cmd = spawnProcess("powershell.exe", [
@@ -6325,7 +6325,7 @@ function killProcessById(pid: number): void {
 }
 
 /** @decision 2897acc4 — `verifyRootDeadOrForceKill`'s own kill seam: unlike {@link killProcessById}
- *  above (a deliberate WHOLE-SUBTREE kill, accepted risk sha:d8395f4e), this kills ONLY `pid` — no `/T` —
+ *  above (a deliberate WHOLE-SUBTREE kill, accepted risk sha:19aacb13), this kills ONLY `pid` — no `/T` —
  *  since the identity/respawn guards feeding it verify the ROOT alone, never its descendants. */
 function killSingleProcessById(pid: number): void {
   if (!assertReapTargetIsOwnLiveDescendantUnderTest(pid, "killSingleProcessById")) return;
@@ -6431,7 +6431,7 @@ export interface RootSurvivalCheck {
  * — same cost shape, same timeout/retry/failure classification, same `totalBudgetMs` arithmetic
  * ({@link REAP_ENUMERATE_MAX_ATTEMPTS}/{@link REAP_ENUMERATE_RETRY_DELAY_MS}). Never throws: an
  * enumeration failure is reported via `enumerationFailed`, never silently folded into "not alive" (that
- * would be the exact silent-collapse `sha:16b7c38c` closed for the worktree reaper — a broken enumerator
+ * would be the exact silent-collapse `sha:7eefb745` closed for the worktree reaper — a broken enumerator
  * must never look identical to a genuinely dead process). `enumerate` is an injectable seam for hermetic
  * tests only — production never passes it.
  */
@@ -6502,9 +6502,9 @@ export interface RootReapResult {
  * @decision 8e5a7a5e — kill any process still rooted in a worktree BEFORE removal (closes the
  * ERROR_SHARING_VIOLATION window rather than reacting to it); scoped to exactly that worktree, daemon's
  * own pid never a kill candidate.
- * @decision sha:16b7c38c — an enumeration failure is logged + reported `enumerationFailed: true`, never
+ * @decision sha:7eefb745 — an enumeration failure is logged + reported `enumerationFailed: true`, never
  * silently identical to "nothing to kill" (same P1 fix as `enumerateProcessesWin32`).
- * @decision sha:d8395f4e — ACCEPTED RISK, reviewed and kept: the command-line match over-matches by
+ * @decision sha:19aacb13 — ACCEPTED RISK, reviewed and kept: the command-line match over-matches by
  * design (win32 CIM exposes no per-process cwd); a win32 kill takes the matched pid's whole subtree.
  * @decision 864e79fe — `deps.excludePids`: a caller-named survivor (e.g. a still-live worker's own pty
  * during confirmWorkerMerge's pre-gate sweep) beyond the always-on daemon-pid self-exclusion above.
@@ -11246,7 +11246,7 @@ export class PtyHost {
         // │ turns into one session and breaking FIFO serialization. The `finalizingSessions` tripwire│
         // │ below makes that regression LOUD: enqueueStdin asserts it is never seen true (see there).│
         // └────────────────────────────────────────────────────────────────────────────────────────┘
-        // @decision sha:c433346f — a Stop/StopFailure is itself proof the outstanding submit()'s Enter
+        // @decision sha:4154e1a1 — a Stop/StopFailure is itself proof the outstanding submit()'s Enter
         // registered (even if UserPromptSubmit's own hook was lost); neutralize any pending verify-retry
         // before the M2 window below.
         live.enterConfirmed = true;
@@ -11447,7 +11447,7 @@ export class PtyHost {
             const det = detectUsageLimit(hook);
             if (det.limited) {
               const until = rateLimitedUntil(det.resetsAtSeconds);
-              // @decision sha:c6338ae1 — suppress drain/submit until resume; skipping only the synchronous
+              // @decision sha:6198ae6a — suppress drain/submit until resume; skipping only the synchronous
               // drain here is not enough since the ~10s reconcile timer would otherwise drain pending into
               // the capped account and CLOBBER lastPrompt, losing the killed turn we must replay.
               live.rateLimited = true;
@@ -12744,7 +12744,7 @@ export class PtyHost {
 
   /**
    * Clear a phantom 'busy' (busy with no engine output for a stale window) so its queue can drain.
-   * @decision sha:309d3ded — a session's FIRST turn uses the much shorter FIRST_TURN_STALE_MS, not
+   * @decision sha:52018dc1 — a session's FIRST turn uses the much shorter FIRST_TURN_STALE_MS, not
    * busyStaleMs, so a broken pre-first-turn kickoff surfaces fast instead of masked as ordinary "busy".
    * @decision b64b3726 — Half 2: clear a stale-busy stranded injection off the composer via the SAME
    * backspace-burst mechanism sendEnterAndVerify's give-up path uses; never invent a second clear path.
@@ -13384,7 +13384,7 @@ export class PtyHost {
   /**
    * Write text as a turn and arm busy (the immediate path and the Stop-drain share this).
    *
-   * @decision sha:f5cdceac — submit() delivers a turn as a BRACKETED PASTE + delayed Enter, never
+   * @decision sha:062dd23a — submit() delivers a turn as a BRACKETED PASTE + delayed Enter, never
    * raw fire-and-forget lines — reverting reopens "reports stuck un-submitted in the box".
    */
   // M1 INVARIANT: setBusy(true) is submit()'s LAST, SYNCHRONOUS statement (before any await) — this
@@ -14650,7 +14650,7 @@ export class PtyHost {
    * above, then applies that same single-`batchId` rule across the whole set — not just the first hit in
    * `Map` insertion order, which is what this method did before this fix (a real, since-fixed bug).
    *
-   * @decision sha:88f11385 — a match spanning more than one batch resolves to null (refuse to guess), so
+   * @decision sha:f92cd1cc — a match spanning more than one batch resolves to null (refuse to guess), so
    * a resend with no reliable target self-roots a fresh chain rather than being silently joined to the
    * wrong one — this project's "fail toward a duplicate, never a loss" principle.
    *
@@ -15496,7 +15496,7 @@ export class PtyHost {
   /**
    * Resolve the resume-summary gate (see `isResumeSummaryGate`/`resumeGateCursorOption`).
    *
-   * @decision sha:29b22e7e — resolveResumeGate must press Down EXACTLY ONCE and confirm the ❯ cursor
+   * @decision sha:751b81b9 — resolveResumeGate must press Down EXACTLY ONCE and confirm the ❯ cursor
    * landed on option 2 before ever sending Enter, or if it reads "3" instead correct with one Up and
    * never confirm — a blind Down+Enter can confirm the wrong default option under restart load.
    *

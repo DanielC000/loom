@@ -407,7 +407,7 @@ below with extra emphasis.
    - **Recycle only CARRIES a `role:"platform"` forward, never originates it.** `recyclePlatformLead`
      (`sessions/service.ts:3829`→`:15168-15227`) throws `"not a platform session"` (`:15170`) unless the
      OLD session passed in already has `role === "platform"`; its own doc comment (anchor
-     `@decision sha:b346f2c8`) states this and `startPlatformLead` are "exactly two sanctioned paths that
+     `@decision sha:09b4f214`) states this and `startPlatformLead` are "exactly two sanctioned paths that
      mint a platform session" and warns never to widen beyond them.
    - **`startPlatformLead` (`sessions/service.ts:3829-3840`) is the one true mint path**, and its own
      surrounding comment (`:3823-3828`, `@decision 26aa4322`) states platform-spawn is human-REST-only.

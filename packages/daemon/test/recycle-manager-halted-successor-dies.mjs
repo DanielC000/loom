@@ -963,7 +963,7 @@ try {
 
     // Code Review follow-up (1): the crash-orphan derivation NOW sees the reparented worker naming M1 as
     // its manager — proving the worktree-protection wiring (index.ts's protectedSessionIds, card 9fc41af5)
-    // reaches it for free. Pre-card-4775165f, the manager-first resume order (sha:b65d9a5e) meant NEITHER
+    // reaches it for free. Pre-card-4775165f, the manager-first resume order (sha:b9c5512a) meant NEITHER
     // M1 nor the worker was ever actually resumed, but M1's own resumeOne attempt WAS genuinely made (and
     // failed, filing manager_crash_resume_failed). Card 4775165f's own `consolidatedPredecessorIds` skip-set
     // now short-circuits BEFORE that attempt entirely — M1 already has its own dedicated owner page

@@ -1,7 +1,7 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
 // Card e34d475c, Round 4 — EXCEPTION-SEMANTICS PIN for the `finalizeMerge` tail extraction.
 //
-// `@decision sha:252e57ec` mandates deleteBranch run LAST, strictly AFTER the durable terminal
+// `@decision sha:ea801e4b` mandates deleteBranch run LAST, strictly AFTER the durable terminal
 // bookkeeping (task column move + the `merge_done` event) is committed — so a crash/throw during that
 // bookkeeping must leave the branch ref UNTOUCHED (never deleted), and the whole `finalizeMerge` call
 // must reject (never silently swallow the throw and continue to the delete). Round 4 extracted

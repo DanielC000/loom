@@ -38,7 +38,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //   (A)+(B) each inject the recreation (as a bare, NOT-checked-out ref — see SEVERITY above) at the ONE
 //       point `finalizeWorktreeAndBranch`'s own doc guarantees runs strictly BEFORE `deleteBranch`
 //       (`betweenRemovalAndDelete`'s `merge_done` append —
-//       `@decision sha:252e57ec`'s "ORDER IS CRASH-CRITICAL"), via a `Db.appendEvent` monkeypatch (the
+//       `@decision sha:ea801e4b`'s "ORDER IS CRASH-CRITICAL"), via a `Db.appendEvent` monkeypatch (the
 //       same injection technique `merge-finalize-bookkeeping-throw-skips-delete.mjs` already uses for
 //       this exact bookkeeping write) — never a `gitFactory` seam, since `finalizeMerge`'s own args type
 //       has none (confirmed: only `finalizeWorktreeAndBranch`'s OWN `gitFactory` param exists, and only

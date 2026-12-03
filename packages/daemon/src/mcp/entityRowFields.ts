@@ -12,7 +12,7 @@ import { redactAlertWebhookInConfig, redactSessionEnvInConfig, type Agent, type 
  * etc.), not a hand-typed object literal — `keyof T` forces BOTH required and optional keys, so a
  * field added to `Project`/`Agent`/`Profile` in `@loom/shared`, required OR optional, breaks the build
  * at the matching sentinel below until it's a deliberate, reviewed addition.
- * @decision sha:529b6f41 — do not replace with a hand-typed `const x: T = {...}` literal; TypeScript
+ * @decision sha:5952c795 — do not replace with a hand-typed `const x: T = {...}` literal; TypeScript
  * only forces such a literal to name REQUIRED fields, so it would compile fine while silently
  * dropping a future OPTIONAL field from the projection.
  *
@@ -20,7 +20,7 @@ import { redactAlertWebhookInConfig, redactSessionEnvInConfig, type Agent, type 
  * keys.mjs` (G3) textually scans every compiled `dist/mcp/*.js` file's raw source for a colon-then-
  * boolean sequence on the `endpoint` field (an Agent Runs trust-boundary guard: no MCP path may flip
  * an agent's `endpoint` field or mint an API key). Never "tidy" this value back to a boolean.
- * @decision sha:529b6f41 — a boolean sentinel here collides, purely textually, with G3's pattern and
+ * @decision sha:5952c795 — a boolean sentinel here collides, purely textually, with G3's pattern and
  * silently re-breaks that guard on the next merge, with nothing failing locally unless you run G3.
  *
  * BEHAVIOUR-PRESERVING, not a trim: every field on each type is projected, including ones no tool

@@ -322,7 +322,7 @@ function computeTriggerGateStatus(entry: ProjectMemoryEntry): TriggerGateSignal 
 /**
  * UPSERT by `key` — a second write to the same key updates the note in place.
  *
- * @decision sha:5a7c88e4 — always-update in place (owner decision #2), never a hard reject or a
+ * @decision sha:badba412 — always-update in place (owner decision #2), never a hard reject or a
  * second row; every write also enforces `memory.maxNotes` (resolveConfig), pinned notes exempt.
  *
  * @decision a5f98bb4 — updating an existing key requires `baseVersion` to match the row's current

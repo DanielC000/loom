@@ -21,7 +21,7 @@ Consider batch A (older) and batch B (younger), both genuinely ambiguous and hel
 
 When a content match spans more than one `batchId`, `purgeConfirmedGiveUpRequeue` purges NONE of the matched entries — each is left exactly as it was, to be resolved later once the competing batch has separately resolved (making a future same-content hook a single-`batchId` match again) or via its own bounded give-up hold. It still returns `true` rather than falling through to the FIFO-position fallback: that fallback is content-blind (purges by queue position alone) and running it here could purge a `live.pending` entry whose text doesn't even match `reportedPrompt` (the confirming hook's own reported prompt) — strictly worse than resolving nothing.
 
-Per this project's own "fail toward a duplicate, never a loss" principle (`sha:88f11385`): resolving nothing here is the unconditional-safe choice over a heuristic that is right most of the time — worst case, both batches eventually redrain on their own bounded holds and one becomes a genuine duplicate delivery, never a silently resolved-and-dropped row.
+Per this project's own "fail toward a duplicate, never a loss" principle (`sha:f92cd1cc`): resolving nothing here is the unconditional-safe choice over a heuristic that is right most of the time — worst case, both batches eventually redrain on their own bounded holds and one becomes a genuine duplicate delivery, never a silently resolved-and-dropped row.
 
 ## Do not (2)
 

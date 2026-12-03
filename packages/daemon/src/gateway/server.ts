@@ -2483,7 +2483,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // data model every opt-in Companion lever (session-status, decisions-relay, …) is gated on. HUMAN-ONLY
   // loopback REST — INTENTIONALLY NO MCP path (of ANY router) — an injection-exposed companion agent must
   // never widen its own capability.
-  // @decision sha:e6042f2f — ADD/upgrade needs a respawn (the companion PROCESS only fetches `tools/list`
+  // @decision sha:30e21585 — ADD/upgrade needs a respawn (the companion PROCESS only fetches `tools/list`
   // once); REVOKE/downgrade is already live server-side with none needed. Never skip
   // `closeCompanionTrustWindow` on a grant write — a Tier-A warm window can otherwise outlive the change.
   //

@@ -16,7 +16,7 @@ A lingering `chat_reply` call on a running session AFTER its teardown still rout
 
 ## Cost and failure handling
 
-Real, honest cost, paid ONLY on this previously-silently-broken path: worst case ~13s (see [[5a9ad7fd-conversation-preserving-respawn-consequences]] for `upgrade()`'s own global-chain blocking trade-off, which this auto-trigger also incurs). Best-effort: a failed auto-respawn is logged, not thrown; the session stays enabled either way (the owner can retry via the same REST upgrade route), matching `reconcile`'s own best-effort contract.
+Real, honest cost, paid ONLY on this previously-silently-broken path: worst case ~13s (see [[ed315e31-conversation-preserving-respawn-consequences]] for `upgrade()`'s own global-chain blocking trade-off, which this auto-trigger also incurs). Best-effort: a failed auto-respawn is logged, not thrown; the session stays enabled either way (the owner can retry via the same REST upgrade route), matching `reconcile`'s own best-effort contract.
 
 ## Do not
 

@@ -5818,7 +5818,7 @@ export class Db {
    * channel — the other channels' bindings are untouched. Idempotent either way. CASCADE-clears that
    * scope's allowlisted senders AND unconsumed pairing codes in the SAME transaction: a re-bind of the
    * same (session, channel) must start with an EMPTY allowlist, never inherit a prior grant. See
-   * (@decision sha:e6042f2f) for the full-vs-per-channel grant-cascade distinction.
+   * (@decision sha:30e21585) for the full-vs-per-channel grant-cascade distinction.
    */
   deleteCompanionBinding(sessionId: string, channel?: string): void {
     if (channel !== undefined) {
@@ -9277,7 +9277,7 @@ export class Db {
    * never a per-row lookup — this DB is synchronous, so a 100-row page resolved one-query-per-row would be
    * 100 blocking round-trips stalling every other concurrent handler (the N+1 trap).
    *
-   * @decision sha:51970e9a
+   * @decision sha:63d6f613
    */
   listScheduleHistory(opts: { scheduleId?: string; kind?: ScheduleHistoryEntry["kind"]; limit: number; offset?: number }): ScheduleHistoryPage {
     const lim = Math.max(1, Math.min(opts.limit, MAX_SCHEDULE_HISTORY_PAGE));
@@ -11649,7 +11649,7 @@ export class Db {
    * Cancel a still-'pending' request — the terminal, retained-in-history counterpart to answerQuestion/
    * answerCredentialQuestion.
    *
-   * @decision sha:becc7581
+   * @decision sha:b89531d1
    *
    * The UPDATE's own `AND state = 'pending'` guard is what actually protects the DATA (never relies
    * solely on the pre-check above being uncontended) — and its outcome is OBSERVED, not assumed:

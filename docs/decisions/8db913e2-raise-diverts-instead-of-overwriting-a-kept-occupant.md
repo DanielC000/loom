@@ -237,14 +237,14 @@ All 33 `merge-quarantine*.mjs` files re-verified individually, each exit 0. All 
 
 Card `3608937e` split the former single record (pinned blob `2f1a55286d01`) into one record per follow-up id, so no record's Do-not extract exceeds the per-record cap. This file keeps the card's own Round 1 and Round 3 (with their Do-not bullets). Every other section, each with its own Do-not bullets, lives in the record named here (section text and ids unchanged; relative references like "the section above" now point into these files):
 
-- `sha:d529d42d` — `docs/decisions/d529d42d-raise-divert-rounds-2-and-4-chokepoint-union-and-in-memory-repoint.md`
+- `sha:e5cb5b80` — `docs/decisions/e5cb5b80-raise-divert-rounds-2-and-4-chokepoint-union-and-in-memory-repoint.md`
 - `d6efbc9b` — `docs/decisions/d6efbc9b-by-token-release-of-the-owners-last-token-tombstone.md`
 - `dd34da46` — `docs/decisions/dd34da46-three-fail-closed-residuals-marked-final-divert-safety-tmp.md`
 - `7a7e041b` — `docs/decisions/7a7e041b-protect-occupant-content-on-disk-token-read-never-subtracted-cleared-tokens.md`
 - `95ea8d3f` — `docs/decisions/95ea8d3f-diverted-occupant-clear-by-path-never-durably-persisted.md`
-- `sha:4dba1d37` — `docs/decisions/4dba1d37-clear-by-path-diverted-occupant-rounds-2-and-3-ownership-skip-regressions.md`
+- `sha:5477a9fc` — `docs/decisions/5477a9fc-clear-by-path-diverted-occupant-rounds-2-and-3-ownership-skip-regressions.md`
 - `0dc514dc` — `docs/decisions/0dc514dc-latches-a-surviving-entry-still-needed-content-based-not-reference-based.md`
-- `sha:3de60f6e` — `docs/decisions/3de60f6e-round-2-two-path-asymmetry-in-resolve-raise-overwrite.md`
+- `sha:a854f455` — `docs/decisions/a854f455-round-2-two-path-asymmetry-in-resolve-raise-overwrite.md`
 - `5b55149b` — `docs/decisions/5b55149b-shared-token-reader-legacy-token-fallback-on-empty-tokens.md`
 - `25f6a7dc` — `docs/decisions/25f6a7dc-inline-token-parsers-bypassing-the-shared-reader.md`
 - `6c04633d` — `docs/decisions/6c04633d-divert-union-arbitrary-winner-and-orphan-rewrite-blind-write.md`

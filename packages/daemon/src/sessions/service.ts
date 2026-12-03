@@ -9099,8 +9099,8 @@ export class SessionService {
       }
     };
 
-    // @decision sha:974017b4 — replay a session's pre-restart pending FIFO in order, before its continuation nudge (enqueueStdin is ready-gated, so it queues until boot).
-    // @decision sha:ab65c2ac — the replayed snapshot carries no per-entry warning/agent kind; bias an
+    // @decision sha:6c039197 — replay a session's pre-restart pending FIFO in order, before its continuation nudge (enqueueStdin is ready-gated, so it queues until boot).
+    // @decision sha:a08c790e — the replayed snapshot carries no per-entry warning/agent kind; bias an
     //  ambiguous entry to "agent", never "warning" — a coalesced-away agent message is a worse loss than
     //  the few extra benign turns a wrongly-"agent"-classified warning costs.
     // @decision 9e27f4d2 — replay side: restore giveUpHeldUntil via enqueueStdin so the hold survives resume; every restored hold is logged, since its eventual delivery is a certain duplicate.
@@ -9687,7 +9687,7 @@ export class SessionService {
    * regardless of which of these two fired.
    * @decision 9fc41af5 — do not call this on a boot where a RestartIntent was captured (or
    *  resumeFleetOnBoot on one that wasn't) — both would double-nudge the same candidate fleet on one boot.
-   *  @decision sha:b65d9a5e — resume each candidate's MANAGER before its own workers (an unresumed manager
+   *  @decision sha:b9c5512a — resume each candidate's MANAGER before its own workers (an unresumed manager
    *  leaves a worker orphaned); withhold the nudge from a `done`/awaiting-review worker and from any parked
    *  (rate-limited) session; still send the per-manager summary nudge even when every worker failed to resume.
    *  @decision 9f7c59f1 — one of three resume-and-nudge paths converged onto `enqueueDurableNudge`; never
@@ -11164,7 +11164,7 @@ export class SessionService {
     if (profileRole === "manager" || profileRole === "platform" || profileRole === "auditor" || profileRole === "run") {
       throw new Error(`cannot spawn a worker under the '${workerAgent.name}' agent (a ${profileRole}-role profile); pick a worker agent (Dev/Bugfix/QA/Docs)`);
     }
-    // @decision sha:c56ba944 — validate taskId BEFORE any side effect (worktree/session/branch); a
+    // @decision sha:ec9671cc — validate taskId BEFORE any side effect (worktree/session/branch); a
     // truncated id + a placeholder kickoff once bound a live worker to a bogus task (a zombie).
     // @decision 3e9e1d9f — taskId accepts a full id OR an unambiguous 8-char prefix, scanning only
     // this manager's OWN project.
@@ -11345,7 +11345,7 @@ export class SessionService {
       throw new UsageLimitError(retryAfter);
     }
 
-    // @decision sha:93a496a0 — the per-taskId spawn claim is a TRUE mutex (test-and-set with no `await`
+    // @decision sha:b767b99a — the per-taskId spawn claim is a TRUE mutex (test-and-set with no `await`
     // between .has()/.add()), not a narrower TOCTOU window; claimed BEFORE createWorktree so a loser
     // never creates an orphan worktree/branch.
     // @decision 2514e6e1 — a taskless spawn claims a FRESH per-call id, never `taskId`, so distinct
@@ -11354,7 +11354,7 @@ export class SessionService {
     if (this.inFlightSpawnTaskIds.has(claimKey)) {
       throw new Error(`worker_spawn taskId '${claimKey}' already has a spawn or recycle in flight; wait for it to finish before re-spawning`);
     }
-    // @decision sha:173fdf61 — the concurrency-cap admit counts in-flight claims too, checked BEFORE
+    // @decision sha:17786a63 — the concurrency-cap admit counts in-flight claims too, checked BEFORE
     // .add(), so N concurrent spawns for different taskIds can't all observe a stale liveWorkers and
     // overshoot the cap.
     // @decision 7234688b — the in-flight count summed here must be scoped PER-MANAGER, matching
@@ -12467,7 +12467,7 @@ export class SessionService {
   }
 
   /**
-   * @decision sha:ea61b16c — drains this manager's cap-queue by replaying each popped entry through the
+   * @decision sha:e1f97180 — drains this manager's cap-queue by replaying each popped entry through the
    *  same spawnWorker a manual worker_spawn uses (never re-implementing its atomic guarantees),
    *  fire-and-forget, suppressed during recycleWorker's own slot-reclaim, bounded by construction.
    */
@@ -15630,7 +15630,7 @@ export class SessionService {
       // may have closed it because the issue genuinely resolved. Reopened-ness is surfaced in the body
       // instead (the distinct heading below), letting the Lead decide whether to move it.
       const reusedTask = this.db.getTask(taskId);
-      // @decision sha:dffd5534 — error explicitly if the reused task vanished between resolution and
+      // @decision sha:8b8a9f68 — error explicitly if the reused task vanished between resolution and
       // this re-read, rather than fall through to a false "appended" success with no body write, no flag.
       if (!reusedTask) throw new Error(`escalation target task ${taskId} no longer exists (deleted concurrently)`);
       this.appendEscalationDetail(reusedTask, managerSessionId, originName, severity, input.detail, now, targetWasTerminal);
@@ -17287,7 +17287,7 @@ export class SessionService {
   }
 
   /**
-   * @decision sha:3675b6a7 — inbox_pull lets a manager consume+clear its own busy-gated inbox in one
+   * @decision sha:5052f23c — inbox_pull lets a manager consume+clear its own busy-gated inbox in one
    * call (mirrors recordIdleReport's role gate) instead of waiting for drainPending's coalesced turn;
    * the audit log (worker_report events) is untouched — only the in-memory delivery queue is cleared.
    */
@@ -19916,11 +19916,11 @@ export class SessionService {
   }
 
   /**
-   * @decision sha:b346f2c8 — recyclePlatformLead boots a FRESH successor (never `--resume`), carrying
+   * @decision sha:09b4f214 — recyclePlatformLead boots a FRESH successor (never `--resume`), carrying
    *  the predecessor's wakes + queue; it is one of exactly two sanctioned paths that mint a platform
    *  session — never widen this beyond the platform MCP router + the human-REST startPlatformLead path.
    *
-   * @decision sha:1d974864 — the retire→insert→flip-live handoff here is PER-LINEAGE atomicity, NOT a
+   * @decision sha:87ca1321 — the retire→insert→flip-live handoff here is PER-LINEAGE atomicity, NOT a
    *  global singleton: multiple live Platform Leads may coexist post-1d974864; this synchronous,
    *  no-`await` sequence only guarantees THIS predecessor/successor pair is never both live at once.
    */
@@ -30862,7 +30862,7 @@ export class SessionService {
    * the branch present-and-squash-landed, which Pass A idempotently re-finalizes; a crash after it can only
    * happen once merge_done is already durable.
    *
-   * @decision sha:252e57ec — a crash between deleteBranch and merge_done used to lose the terminal
+   * @decision sha:ea801e4b — a crash between deleteBranch and merge_done used to lose the terminal
    * event and prune the branch, leaving a merge_request dangling forever (the lingering-MERGE-REQUEST-
    * alert root cause); the mandated order above closes that window.
    *
@@ -31022,7 +31022,7 @@ export class SessionService {
         // worktree-GC retry, or a reconnect/boot reconciliation re-run finding the merge already landed) must
         // never force the column back over a manual move a human made AFTER the merge landed.
         //
-        // @decision sha:61446519 — a REPLAY silently resetting a manually-moved-to-non-terminal card
+        // @decision sha:bbffe899 — a REPLAY silently resetting a manually-moved-to-non-terminal card
         // back to terminal made worker_spawn wrongly refuse it as a terminal-column task; that was the bug.
         //
         // REPLAY DETECTION (card daaf7fc9): `hadPriorMergeDone` is TRUE the moment ANY earlier finalizeMerge

@@ -148,7 +148,7 @@ export function writeCrashlog(input: CrashlogInput): void {
  * needs to overwrite a slot it hasn't already vacated, then promotes the live log to generation 1 —
  * correct whether 0, some, or all N generations already exist. Idempotent (no crash.log ⇒ no-op),
  * best-effort, NEVER throws.
- * @decision sha:e26fa369 — why this exists and why rotating only-if-present is safe under both callers.
+ * @decision sha:d8a7188d — why this exists and why rotating only-if-present is safe under both callers.
  */
 export function rotateCrashlog(): void {
   try {
@@ -225,7 +225,7 @@ export function installEpipeTolerantStdio(): void {
  * shared shutdown-cleanup (only the exit-75 restart path does); a crash here leaves any unflushed vault
  * edit pending until a human re-runs the daemon (no supervisor auto-relaunch on crash).
  *
- * @decision sha:8ced1ce2 — a bounded flush here was considered and rejected: a timed-out `git add -A`
+ * @decision sha:d927d3c3 — a bounded flush here was considered and rejected: a timed-out `git add -A`
  * abandons the real git.exe child (which keeps holding `.git/index.lock`) rather than stopping it, and
  * crash paths already accept the deferred-commit cost since nothing auto-relaunches to race against.
  */

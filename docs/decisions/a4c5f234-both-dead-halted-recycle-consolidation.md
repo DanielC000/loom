@@ -50,7 +50,7 @@ surface in `crashOrphanedWorkers` naming P as `managerSessionId` — a genuine s
 crash-recovery candidate derivation.
 
 On the CRASH path (no `RestartIntent`, `recoverCrashOrphanedWorkers`) this is NOT a resurrection:
-`recoverCrashOrphanedWorkers` is manager-first by design (`@decision sha:b65d9a5e`) — it attempts
+`recoverCrashOrphanedWorkers` is manager-first by design (`@decision sha:b9c5512a`) — it attempts
 `resume(managerId)` BEFORE any of that manager's workers, and if the manager's own attempt fails it never
 attempts the workers at all (`failed.push(...workers...)`, no `resumeOne` call on any of them). `resume()`'s
 own preconditions (`!session.engineSessionId` throw, `!engineTranscriptExists(...)` throw,

@@ -196,7 +196,7 @@ try {
 
     // Generation 1: the real kickoff write — never confirmed (no UserPromptSubmit hook for it; mirrors
     // the real specimens, where Loom gave up before any engine confirmation arrived). The Stop below
-    // ends gen=1's turn WITHOUT confirming it (card sha:c433346f: Stop needs no preceding
+    // ends gen=1's turn WITHOUT confirming it (card sha:4154e1a1: Stop needs no preceding
     // UserPromptSubmit), clearing busy so the give-up re-mint below can write as its own, new generation.
     host.enqueueStdin(sid, kickoffText);
     host.deliverHook(sid, { hook_event_name: "Stop" });

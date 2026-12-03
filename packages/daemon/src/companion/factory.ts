@@ -127,7 +127,7 @@ export function createCompanionGateway(cfg: CompanionConfig, submitTurn: SubmitT
   // routing map can NEVER contain another companion's binding, even when multiple companions are armed
   // concurrently (each gets its own ChatGateway instance via the controller's per-session map).
   //
-  // @decision sha:55f1b628 — the bootstrap-seed guard below checks "this session has NO bindings yet"; a
+  // @decision sha:a2addfbb — the bootstrap-seed guard below checks "this session has NO bindings yet"; a
   // GLOBAL binding read can't tell that apart from "a DIFFERENT companion already has some", so it would
   // wrongly make companion B skip seeding its own binding.
   //

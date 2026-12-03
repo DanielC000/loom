@@ -92,7 +92,7 @@ and observing all six of test (1)'s checks still pass.
 `LOOM_SUBMIT_ENTER_DELAY_MS`/`LOOM_PTY_WRITE_CHUNK_DELAY_MS` zeroed so the real chunked-write pipeline
 settles fast), polls (`waitUntil`, an OBSERVABLE-condition wait, never a blind sleep) for
 `getPendingConfirmMs` to actually go non-null, then deliberately SKIPS delivering `UserPromptSubmit`
-(simulating "the kickoff Enter landed but the confirming hook got lost" — `sha:c433346f`'s own documented
+(simulating "the kickoff Enter landed but the confirming hook got lost" — `sha:4154e1a1`'s own documented
 case: a Stop is itself proof the outstanding submit's Enter registered, even when UserPromptSubmit never
 arrived) before delivering `Stop` directly. Because `hasFirstTurnStarted` is set ONLY by a real
 `UserPromptSubmit` and would otherwise stay `false` forever here, the test ALSO writes a real on-disk

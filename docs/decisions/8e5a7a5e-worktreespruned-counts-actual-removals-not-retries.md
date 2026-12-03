@@ -56,7 +56,7 @@ wedge-retry sweep) already upholds that invariant for `removeWorktree` itself, s
 before that same call inherits the same guarantee for free, without this function needing to know
 anything about session liveness itself.
 
-BOUNDED + BEST-EFFORT (original design; the P1 logging fix is `sha:16b7c38c`): time-boxed both by the
+BOUNDED + BEST-EFFORT (original design; the P1 logging fix is `sha:7eefb745`): time-boxed both by the
 outer `withReapTimeout` race AND, for the real win32 enumerator, by its OWN internal timer that
 force-kills its spawned helper — so a wedged query can never leak a helper process. Failures are
 swallowed (never throw/block teardown). Injectable via `deps` (enumerate/kill/timeoutMs) — a test can

@@ -14,7 +14,7 @@
  * retire the watermark past a reused id and drop a real alert forever; `seq` is never-reused and monotonic
  * — see its doc in db.ts's SCHEMA).
  *
- * @decision sha:31ca9b5d
+ * @decision sha:af29ce10
  *
  * Also NOT the single-slot
  * `Db.setEventListener` the alert-webhook emitter (orchestration/alert-webhook.ts) already occupies — that
@@ -1013,7 +1013,7 @@ export class AttentionPushWatcher {
    * a later tick) — so the watermark always advances to the LAST SCANNED row's seq, even when `qualifying`
    * is empty. Never revert to advancing only past DELIVERED rows.
    *
-   * @decision sha:31ca9b5d
+   * @decision sha:af29ce10
    *
    * Only a TRANSIENT
    * defer (rate-limit park / no-stacking) may hold the watermark, and both of those bail the whole tick
@@ -1145,7 +1145,7 @@ export class AttentionPushWatcher {
    * companion re-armed after a restart re-seeds to the CURRENT max, not its original start() max — a
    * narrow, accepted window.
    *
-   * @decision sha:31ca9b5d
+   * @decision sha:af29ce10
    *
    * Also reconstructs `escalationSurfaced` from the SAME scan (no second read, no new table): each
    * `companion_alert_pushed` row's `escalationTaskId`/`escalationSignature` (stamped by `stampEscalation` at

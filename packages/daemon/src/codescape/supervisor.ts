@@ -34,7 +34,7 @@ const DEFAULT_INGEST_TIMEOUT_MS = 120_000;
 const DEFAULT_REGISTER_TIMEOUT_MS = 10_000;
 /**
  * Bound (ms) for reingest-main.
- * @decision sha:e8354b5e — measured BIMODAL (~13-19s warm, ~24-29s cold); never retune tighter than
+ * @decision sha:954e9f80 — measured BIMODAL (~13-19s warm, ~24-29s cold); never retune tighter than
  * {@link DEFAULT_INGEST_TIMEOUT_MS} without re-measuring, and never trust these percentiles once this
  * repo's corpus has grown materially past measurement time.
  */
@@ -1899,7 +1899,7 @@ export class CodescapeSupervisor {
   /**
    * Start the periodic `GET /graph/health` liveness probe — idempotent, and ARMED UNCONDITIONALLY
    * whenever {@link start} spawns `serve`, including with ZERO codescape-enabled projects.
-   * @decision sha:e2d23231 — a prior project-count gate left a zero-project boot with this probe
+   * @decision sha:d0f25e1b — a prior project-count gate left a zero-project boot with this probe
    * never armed at all for its entire lifetime.
    */
   private startHealthMonitor(): void {

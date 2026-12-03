@@ -1,7 +1,7 @@
 /**
  * Loom Companion — the HOT LIFECYCLE controller (Companion epic Phase 3 backend, generalized to
  * MULTI-companion by the multi-companion runtime card).
- * @decision sha:262ecfbc — closes the PL ruling's "no .env, no restart" gap: REST config writes
+ * @decision sha:9ee5f7a0 — closes the PL ruling's "no .env, no restart" gap: REST config writes
  * (POST/PUT/DELETE at /api/companion/config) drive the RUNNING gateway(s) live, not just the next boot.
  *
  * It owns — as ONE stable facade the REST + MCP hooks hold across gateway rebuilds — ONE live ChatGateway
@@ -133,7 +133,7 @@ export interface CompanionControl {
    *
    * @decision 134368ac — also re-arms any still-LIVE same-home sibling this exited session's heartbeat win was
    * suppressing, so a suppressed survivor doesn't stay disarmed until the next boot or unrelated config write.
-   * @decision sha:5a9ad7fd — a STALE exit event (already alive again by the time this runs) is a no-op instead
+   * @decision sha:ed315e31 — a STALE exit event (already alive again by the time this runs) is a no-op instead
    * of a teardown, since `upgrade()` below's own stop()/resume() also fires this same handler on this session.
    */
   onSessionExit(sessionId: string): Promise<void>;
@@ -154,7 +154,7 @@ export interface CompanionControl {
    * throwing — a bad request (unknown session, wrong role, no engine id, the pty didn't stop in time) is a
    * normal, expected outcome for a REST caller to relay, not an exceptional one.
    *
-   * @decision sha:5a9ad7fd — KNOWN TRADE-OFF (CR-confirmed acceptable): `this.chain` is GLOBAL, not per-session,
+   * @decision sha:ed315e31 — KNOWN TRADE-OFF (CR-confirmed acceptable): `this.chain` is GLOBAL, not per-session,
    * so a slow upgrade briefly blocks every OTHER live companion's reconcile too, not just this session's.
    */
   upgrade(sessionId: string): Promise<{ ok: true; session: Session } | { ok: false; error: string }>;
@@ -655,7 +655,7 @@ export class CompanionController implements CompanionControl {
    *   - a session in `desired` that's ALREADY live → UPDATE (apply only what changed, exactly like the
    *     single-companion ON→ON diff below, now scoped to that one map entry).
    *
-   * @decision sha:b2ff5b8c — `onlySessionId`, when given, narrows both the STOP scan and the START/UPDATE pass
+   * @decision sha:1c328d74 — `onlySessionId`, when given, narrows both the STOP scan and the START/UPDATE pass
    * to that one session, leaving every other live session's map entry untouched (the fix for the cross-companion
    * rearm-all bug); omitted (boot / no known origin) ⇒ every live+desired session is visited, as before.
    */
@@ -824,7 +824,7 @@ export class CompanionController implements CompanionControl {
    *  this path makes — no watcher is built or started, so DEFAULT-OFF stays truly byte-identical. NEVER
    *  touches another session's reminder watcher.
    *
-   *  @decision sha:b2ff5b8c — this rearm is UNGATED and resets ITS OWN in-memory tick PHASE on every visit
+   *  @decision sha:1c328d74 — this rearm is UNGATED and resets ITS OWN in-memory tick PHASE on every visit
    *  (accepted, intra-session-only jitter); applyDesired's `onlySessionId` scoping means an UNRELATED live
    *  sibling's tick phase is never perturbed by another session's write (the cross-companion bug this fixed).
    */

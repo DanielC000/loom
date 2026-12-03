@@ -953,7 +953,7 @@ export interface Session {
   /**
    * Card dfef375f round 3 item 1: the ISO instant the loop breaker (or the independent watcher deadline)
    * abandoned auto-resume for this session's usage-limit episode — null = never bailed, or a bail was
-   * since cleared by a human. A bail NULLs `rateLimitedUntil` (decision sha:c6338ae1's "do not clear
+   * since cleared by a human. A bail NULLs `rateLimitedUntil` (decision sha:6198ae6a's "do not clear
    * `live.rateLimited` on a bail" applies to the in-memory flag, not this durable column), so this field
    * is the ONLY durable signal that a LIVE session's auto-resume has been abandoned and genuinely needs a
    * human to clear it — stays set until an explicit human clear (the per-session REST route or the global
@@ -2773,7 +2773,7 @@ export interface GateHistoryRow {
   /** Whether a gate PROCESS actually spawned for this op — exists so a duration series can exclude
    *  non-runs (a reused/never-spawned row's `durationMs` reflects bookkeeping overhead, not real gate
    *  work) without a per-row pivot to `gate_status(opId)`.
-   *  @decision sha:cc086436 — DERIVED, not a raw stamp everywhere; exactness depends on which signal was
+   *  @decision sha:a29f0068 — DERIVED, not a raw stamp everywhere; exactness depends on which signal was
    *   available when the row was written (exact for `reused:true` and any explicitly-stamped row, a
    *   `durationMs`-presence heuristic otherwise, which can read `true` for a row where nothing actually
    *   spawned). */

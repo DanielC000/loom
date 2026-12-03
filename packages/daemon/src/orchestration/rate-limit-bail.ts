@@ -13,7 +13,7 @@ export interface RateLimitBailPty {
  * pre-existing deadline-based give-up). Clears the DB park state + loop-breaker counters, records
  * `rate_limit_bailed`, and best-effort nudges the owning parent (manager/lead) session if one exists.
  *
- * @decision sha:c6338ae1 — deliberately does NOT touch PtyHost's in-memory `live.rateLimited` flag. A
+ * @decision sha:6198ae6a — deliberately does NOT touch PtyHost's in-memory `live.rateLimited` flag. A
  * round-1 version of this routine did, and that was the CRITICAL bug a Code Review caught (see this
  * decision record's round-2 section).
  */
@@ -28,7 +28,7 @@ export function bailRateLimitEpisode(
   // so without this a bailed LIVE session is unreachable from the UI and skipped by the clear-usage-hold
   // cascade (both keyed on rate_limited_until). Cleared only by an explicit human clear (the two REST
   // clear routes) or onExit — never by this function again, and never by resumeAfterRateLimit's in-memory
-  // flag clear (decision sha:c6338ae1), which is a separate, in-memory-only concern.
+  // flag clear (decision sha:6198ae6a), which is a separate, in-memory-only concern.
   db.setRateLimitBailedAt(sessionId, new Date().toISOString());
   db.appendEvent({
     id: randomUUID(), ts: new Date().toISOString(), managerSessionId: sessionId,

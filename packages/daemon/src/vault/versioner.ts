@@ -2272,7 +2272,7 @@ export const OPERATIONAL_HOME_GIT_WRITE_ERROR =
 
 /**
  * Boot wiring for the vault auto-committer: start ONE `VaultVersioner` per UNIQUE live project vault.
- * @decision sha:de33d76e — never treat this class's own unit tests as proof it is live — VaultVersioner
+ * @decision sha:6cb7c925 — never treat this class's own unit tests as proof it is live — VaultVersioner
  *  was fully unit-tested while never wired into the daemon's boot sequence, so vault doc edits accrued NO
  *  git history, silently. Keep boot wiring in its own testable function, not an untested tail of index.ts.
  *

@@ -399,7 +399,7 @@ function credentialAck(q: Question): string {
  * `permissionExpiresAt` hint. Shared by `questionPullItem` and `questionAnswerByType` so the two read
  * surfaces can never drift. NULL-SAFE for a pre-card row (both `decided*` fields null): surfaces
  * `{scope:null, expiresAt:null, lapsed:false}`, never mistaken for an expired one.
- * @decision sha:df2f5e17 — advisory-display only: Loom never itself enforces, revokes, or re-checks a
+ * @decision sha:61533eab — advisory-display only: Loom never itself enforces, revokes, or re-checks a
  * live grant against `lapsed` — the manager holding the grant must read it and honor it.
  */
 export function permissionGrant(q: Question): { scope: PermissionScope | null; expiresAt: string | null; lapsed: boolean } {
@@ -542,7 +542,7 @@ export function pullQuestionsForAgent(
  * share this ONE branching implementation instead of drifting apart. The permission branch also surfaces
  * `permissionGrant`'s structured `{scope, expiresAt, lapsed}` and `fulfillment` (card 3880f783) regardless
  * of `hasAnswer` — an authorization can be declared as a checkable target before it's even answered.
- * @decision sha:becc7581 — do not derive a pending/cancelled row's answer fields as a false-ish value
+ * @decision sha:b89531d1 — do not derive a pending/cancelled row's answer fields as a false-ish value
  * (`approved:false`, a fabricated credential ack) — surface `null`, so "never answered" is never misread
  * as "denied" or an empty ack.
  */
@@ -652,7 +652,7 @@ export function auditRequestItem(q: Question & { agentId: string | null; stale: 
  * callers' ownership-check + error-shaping can never drift apart, mirroring how `buildQuestionAsk` is
  * shared for the ask side. Rejects a question asked by a DIFFERENT agent lineage, a genuinely unknown id,
  * and (via `Db.cancelQuestion`'s throw) one that already left 'pending'.
- * @decision sha:becc7581 — scope the ownership check to `sessions.agent_id`, never the exact asking
+ * @decision sha:b89531d1 — scope the ownership check to `sessions.agent_id`, never the exact asking
  * session id, so a recycle successor can still cancel a predecessor's still-pending ask; and never throw
  * a generic rejection on a race — name the row's actual current state (e.g. "already answered").
  */
@@ -891,7 +891,7 @@ export function resolveQuestionForAgent(
 /**
  * `question_ask`'s optional `supersedes:<questionId>` handling — the asker names the exact prior ask
  * it's replacing, explicitly, at the moment it knows; never an auto-detected "obviously replaces" guess.
- * @decision sha:fe2c1c6b — do not build an auto-detected "this ask obviously replaces that one"
+ * @decision sha:8839da43 — do not build an auto-detected "this ask obviously replaces that one"
  * heuristic — it will eventually guess wrong and silently cancel a live owner ask; require an explicit
  * `supersedes:<id>` instead.
  *

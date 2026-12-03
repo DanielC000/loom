@@ -47,7 +47,7 @@ export const RESTART_ORIGIN_UNKNOWN =
  * PtyHost.isComposerDirty in liveFleetResumeSet). Unlike RESUME_NUDGE_TAIL's two facts (always true of
  * every resume), this one is true only for THAT session, so it is NOT folded into the shared tail.
  *
- * @decision sha:79af3725 — a SUBMITTED paste is durable across `--resume`; only a never-submitted draft
+ * @decision sha:a8190840 — a SUBMITTED paste is durable across `--resume`; only a never-submitted draft
  *  is genuinely, silently lost — never conflate the two, and never guess at what a lost draft said.
  *  @decision 16c50cdd — durability re-validated against the REAL companion/system delivery path
  *  (`enqueueStdin`→`submit()`→`writeChunked()`), not just a raw-terminal write — the raw-write probe

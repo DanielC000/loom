@@ -523,7 +523,7 @@ export interface CapabilityGrantBindingDbStore {
 }
 
 /**
- * @decision sha:8fbb634c — an oauth2 connection's secret can never resolve as a static env var, so
+ * @decision sha:809ef37e — an oauth2 connection's secret can never resolve as a static env var, so
  * binding one to a `requiresConnection` capability grant must be rejected here, not left to silently
  * spawn a session credential-less.
  *

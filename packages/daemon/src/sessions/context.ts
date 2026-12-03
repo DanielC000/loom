@@ -237,7 +237,7 @@ function statsFromAccumulator(acc: UsageAccumulator): RunUsageStats {
  * exactly once. Lines without an id (shouldn't happen) fall back to counting individually. Returns null
  * if the file is missing or no assistant line carries usage.
  *
- * @decision sha:8591caf8 — still used by the boot backfill + Agent-Runs cost readout (NOT the sampler hot
+ * @decision sha:8187b407 — still used by the boot backfill + Agent-Runs cost readout (NOT the sampler hot
  * path); the sampler tick uses {@link IncrementalRunUsageReader} instead, which returns a cumulative
  * byte-identical to this via the shared {@link accumulateUsageLine} fold.
  */
@@ -345,7 +345,7 @@ export interface IncrementalTailReadResult {
  * that — the RED-proof is a mutant that keeps this function's own API but disables one piece of its
  * logic (e.g. skip the truncation reset), which must turn BOTH readers' tests red.
  *
- * @decision sha:8591caf8 — byte-identical cumulative is load-bearing; any mutant here must redden both
+ * @decision sha:8187b407 — byte-identical cumulative is load-bearing; any mutant here must redden both
  * readers' tests, proving both route through this one function.
  */
 export async function readIncrementalTail(
@@ -405,7 +405,7 @@ export async function readIncrementalTail(
  * re-reading + re-parsing every live session's WHOLE transcript synchronously each tick (the fleet-scale
  * event-loop stall this replaces).
  *
- * @decision sha:8591caf8 — byte-identical to a full parse by construction (same {@link accumulateUsageLine}
+ * @decision sha:8187b407 — byte-identical to a full parse by construction (same {@link accumulateUsageLine}
  * fold), so the sampler's delta layer (`recordDelta`), including the restart-double-count fix, is
  * preserved unchanged.
  *

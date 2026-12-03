@@ -694,7 +694,7 @@ export function ensureTrustedResilient(dir: string): EnsureTrustedResult {
 // Only the PLAIN per-worktree key ensureTrusted writes (see `key` above) is ever a prune candidate. The
 // `canonicalKey` entry (claudeCliProjectKey — the project's MAIN CHECKOUT root) is shared across every
 // worktree of a project and is structurally outside WORKTREES_DIR (worktrees are always a sibling of
-// LOOM_HOME, never nested inside it — see docs/decisions/e1c6ef65-worktrees-dir-lives-outside-loom-home-sibling-not-nested.md),
+// LOOM_HOME, never nested inside it — see docs/decisions/a3f9f08b-worktrees-dir-lives-outside-loom-home-sibling-not-nested.md),
 // so it can never be classified as worktree-scoped by pathOverlapKind(WORKTREES_DIR, key) below; it is
 // excluded by construction, not by a special case here.
 //

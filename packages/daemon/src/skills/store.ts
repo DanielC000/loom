@@ -584,7 +584,7 @@ function pickRenameAsideName(base: string): string | null {
  *  decision record on {@link renameAsideAgentCollision} below. Content with no frontmatter `name:` line
  *  is returned unchanged. Strips a leading UTF-8 BOM before matching (re-prepended to the result if
  *  present) — an un-stripped BOM defeats the absolute-start `^---` anchor below, same hazard and fix as
- *  companion/capabilities.ts's `hasCompanionReadOptOut` (decision record sha:319ae2cc). */
+ *  companion/capabilities.ts's `hasCompanionReadOptOut` (decision record sha:3ce358e3). */
 export function renameFrontmatterName(content: string, newName: string): string {
   const hasBom = content.charCodeAt(0) === 0xfeff;
   const body0 = hasBom ? content.slice(1) : content;
@@ -878,7 +878,7 @@ export type SkillFileResolveOutcome =
 
 /**
  * Resolve ONE diverged reference/script file, per the user's explicit choice — the non-destructive
- * escape hatch for a file that is BOTH customized AND has a shipped update (see @decision sha:54ce583a
+ * escape hatch for a file that is BOTH customized AND has a shipped update (see @decision sha:a6185a78
  * for the gap this closes: previously the only remedy was Reset, a whole-directory discard).
  *
  *  take:"mine"    — leave `mine` BYTE-IDENTICAL; advance base := shipped ONLY. "I've seen the shipped
@@ -893,7 +893,7 @@ export type SkillFileResolveOutcome =
  *                   under `.pre-ff-backups` first. Destructive to THIS ONE FILE, never the directory,
  *                   and the REST layer only ever reaches it from a row already showing this file's diff.
  *
- * @decision sha:54ce583a — `expectedShippedHash` is a REQUIRED TOCTOU guard, not an optimization:
+ * @decision sha:a6185a78 — `expectedShippedHash` is a REQUIRED TOCTOU guard, not an optimization:
  * `assets/**` is read LIVE with no restart needed, so `shipped` can change between the user reading
  * the diff and clicking a button; guards both take:"mine" (a base recorded for content the user never
  * saw) and take:"shipped" (a discard behind a diff that's gone stale).

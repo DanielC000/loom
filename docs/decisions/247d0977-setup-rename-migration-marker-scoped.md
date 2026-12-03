@@ -5,7 +5,7 @@
 `seedSetupProjectRename` (`packages/daemon/src/setup/seed.ts`) is the one-shot boot migration that
 renames an existing install's reserved setup home from the legacy literal
 (`LEGACY_SETUP_PROJECT_NAME`, "Getting Started") to the current name (`SETUP_PROJECT_NAME`,
-"Platform") — see [[db1e4bb8-setup-home-rename-must-run-before-seed]] for why it must run before
+"Platform") — see [[ac2ba13b-setup-home-rename-must-run-before-seed]] for why it must run before
 `seedSetupHome`.
 
 Before this card it identified "the setup home" purely by NAME — `hasReservedProjectNamed` /

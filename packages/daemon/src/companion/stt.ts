@@ -15,7 +15,7 @@
  * printing a JSON transcript to stdout. Bounded by its OWN subprocess timeout (STT_SUBPROCESS_TIMEOUT_MS),
  * independent of the pip-install bound, so a stuck/slow decode can never wedge the daemon.
  *
- * @decision sha:066a953b — package-installed is NOT model-ready: without a prefetch, the owner's first
+ * @decision sha:da0a2077 — package-installed is NOT model-ready: without a prefetch, the owner's first
  * real voice note after a fresh deploy can fail "unavailable" while the model download still runs past
  * STT_SUBPROCESS_TIMEOUT_MS.
  *
