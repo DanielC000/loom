@@ -35,7 +35,7 @@ import { resolveStartupPromptEdit, resolveAgentRename, slugifyAgentName } from "
 import { managerSessionBarredFrom, reservedProjectManagerProfileError, MANAGER_SESSION_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR } from "../agents/clone-core.js";
 import { composeRoleSessionName, composeWorkerSessionName, PLATFORM_LEAD_SESSION_NAME } from "../pty/session-name.js";
 import { nulFilledNoticeLine, type NulFilledScan } from "../git/worktrees.js";
-import { createWorktree, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findLandedSquashCommit, findIntroducingSquashCommit, findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, type CanonicalStagedDirt, type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, pathGlobToRegExp, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo } from "../git/worktrees.js";
+import { createWorktree, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findLandedSquashCommit, findIntroducingSquashCommit, findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, type CanonicalStagedDirt, type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, pathGlobToRegExp, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo } from "../git/worktrees.js";
 import { computeBatchSize, runBatchedMerge, fastForwardCanonicalMain, type BatchCandidate, type BatchGateResult, type BatchGitDeps } from "../git/batch-merge.js";
 import { resolveEscalationDestMerged } from "../orchestration/linked-fixes.js";
 import { detectUnanchoredAddedCommentBlocks, formatUnanchoredCommentBlocksAdvisory } from "../git/unanchored-comment-blocks.js";
@@ -8456,10 +8456,14 @@ export class SessionService {
       const targetTip = (await withTimeout(git.raw(["rev-parse", "HEAD"]), ms, "git rev-parse HEAD (cut-base restamp target tip)")).trim();
       // @decision 56c10535 — resolveBranchTip (exact for-each-ref match), never a bare `rev-parse
       // refs/heads/<branch>` (DWIM-ambiguous against a same-named tag/decoy).
-      const branchTip = await resolveBranchTip(repoPath, worker.branch, { trustedMainRoot: defaultTrustedMainRoot(repoPath), gitFactory: this.cutBaseRestampGitFactory ?? canonicalGit });
-      if (branchTip === null) {
-        return { ok: false, error: `branch "${worker.branch}" no longer exists in the canonical repo — nothing to restamp` };
+      const tipRead = await resolveBranchTipChecked(repoPath, worker.branch, { trustedMainRoot: defaultTrustedMainRoot(repoPath), gitFactory: this.cutBaseRestampGitFactory ?? canonicalGit });
+      if (!tipRead.ok) {
+        // `detail` is canonicalFailureMessage's own rendering, uncapped for a refusal (its escalation guidance must survive).
+        return { ok: false, error: tipRead.kind === "missing"
+          ? `branch "${worker.branch}" no longer exists in the canonical repo — nothing to restamp`
+          : `could not read branch "${worker.branch}" in the canonical repo (a git failure, not a missing branch) — nothing restamped: ${tipRead.detail}` };
       }
+      const branchTip = tipRead.sha;
       const oldCutBaseSha = worker.cutBaseSha ?? null;
       if (oldCutBaseSha === targetTip) {
         // Still re-verify (cheap) before reporting a no-op — a stale match must not short-circuit past a
@@ -11243,10 +11247,13 @@ export class SessionService {
       // Session-scoped repo resolution uses the session's OWN stamped repoKey (never a fresh task read) —
       // see resolveRepoByKey's doc: the worktree is physically rooted in whatever repo it was cut from.
       const reviewRepo = resolveRepoByKey(project, reviewed.repoKey);
-      const headSha = await resolveBranchTip(reviewRepo.path, reviewed.branch);
-      if (!headSha) {
-        throw new Error(`worker_spawn reviewOfWorkerSessionId '${opts.reviewOfWorkerSessionId}' names branch '${reviewed.branch}' which does not exist in ${reviewRepo.path}`);
+      const tipRead = await resolveBranchTipChecked(reviewRepo.path, reviewed.branch);
+      if (!tipRead.ok) {
+        throw new Error(tipRead.kind === "missing"
+          ? `worker_spawn reviewOfWorkerSessionId '${opts.reviewOfWorkerSessionId}' names branch '${reviewed.branch}' which does not exist in ${reviewRepo.path}`
+          : `worker_spawn reviewOfWorkerSessionId '${opts.reviewOfWorkerSessionId}': could not read branch '${reviewed.branch}' in ${reviewRepo.path} (a git failure, not a missing branch): ${tipRead.detail}`);
       }
+      const headSha = tipRead.sha;
       reviewForkFrom = { branch: reviewed.branch, repo: reviewRepo, headSha };
       reviewOfTaskIdToStamp = reviewed.taskId ?? null;
     } else if (opts.reviewOfTaskId) {
@@ -11266,10 +11273,13 @@ export class SessionService {
       // session lookup needed, so this also works for a task whose worker has since exited/recycled.
       const reviewBranch = `loom/${taskKey(reviewedTask.id)}`;
       const reviewRepo = resolveRepo(project, reviewedTask);
-      const headSha = await resolveBranchTip(reviewRepo.path, reviewBranch);
-      if (!headSha) {
-        throw new Error(`worker_spawn reviewOfTaskId '${reviewRef}' resolves to branch '${reviewBranch}' which does not exist in ${reviewRepo.path} — has a worker been spawned on it yet?`);
+      const tipRead = await resolveBranchTipChecked(reviewRepo.path, reviewBranch);
+      if (!tipRead.ok) {
+        throw new Error(tipRead.kind === "missing"
+          ? `worker_spawn reviewOfTaskId '${reviewRef}' resolves to branch '${reviewBranch}' which does not exist in ${reviewRepo.path} — has a worker been spawned on it yet?`
+          : `worker_spawn reviewOfTaskId '${reviewRef}': could not read branch '${reviewBranch}' in ${reviewRepo.path} (a git failure, not a missing branch): ${tipRead.detail}`);
       }
+      const headSha = tipRead.sha;
       reviewForkFrom = { branch: reviewBranch, repo: reviewRepo, headSha };
       reviewOfTaskIdToStamp = reviewedTask.id;
     }
@@ -24217,9 +24227,16 @@ export class SessionService {
     if (owedAtSquash) return owedAtSquash;
     // Card bbccf470: the SAME reviewed-tip check, against the tip the squash is pinned to (every landing kind: gated, reuse, inert, gate-interval/gate-disabled; a
     // no-gate-configured landing has no pin, so it is checked — and then pinned — at the tip read here, which the squash then freezes).
-    const squashTip = expectedTipForLanding(landingPin) ?? (await resolveBranchTip(repoPath, branch, { timeoutMs: this.gitOpMs })) ?? undefined;
+    let squashTip: string | undefined = expectedTipForLanding(landingPin) ?? undefined;
+    let squashTipFailure: string | undefined;
+    if (squashTip === undefined) {
+      // The ONE pre-squash read, typed: a git failure's cause rides into the verdict's `why` instead of a second read inside the guard.
+      const tipRead = await resolveBranchTipChecked(repoPath, branch, { timeoutMs: this.gitOpMs });
+      if (tipRead.ok) squashTip = tipRead.sha;
+      else if (tipRead.kind === "git-failed") squashTipFailure = tipRead.detail;
+    }
     {
-      const rt = await this.reviewedTipVerdict(branch, repoPath, worker.repoKey ?? null, squashTip ?? null, project.id);
+      const rt = await this.reviewedTipVerdict(branch, repoPath, worker.repoKey ?? null, squashTip ?? null, project.id, squashTipFailure);
       if (rt.state === "moved" && !(await findLandedSquashCommit(repoPath, branch, expectedMainlineRef ?? "HEAD", { timeoutMs: this.gitOpMs, goneBranchLedger, workerTipLedger }))) return refuseReviewedTipMoved(rt, "pre-squash");
     }
     // CARD-POLICY PRE-SQUASH RE-CHECK (card 9623e943): the merge-phase evidence is re-read against the tip the squash is PINNED to (`squashTip`), so a commit or
@@ -24878,12 +24895,20 @@ export class SessionService {
    *  - reviewed tip unreadable (`tip:null`), tip unreadable, or any git error in the walk ⇒ `moved` (fail CLOSED).
    * @decision bbccf470 — one resolver; state is derived from git, never stored (no agent-writable edge); never re-derive "reviewed tip" at a call site.
    */
-  private async reviewedTipVerdict(branch: string, repoPath: string, repoKey: string | null, tip?: string | null, projectId?: string): Promise<ReviewedTipVerdict> {
+  private async reviewedTipVerdict(branch: string, repoPath: string, repoKey: string | null, tip?: string | null, projectId?: string, tipFailure?: string): Promise<ReviewedTipVerdict> {
     const last = this.db.listEventsForBranch(branch, "merge_request").filter((e) => (e.detail?.repoKey ?? null) === repoKey).at(-1);
-    const live = tip !== undefined ? tip : await resolveBranchTip(repoPath, branch, { timeoutMs: this.gitOpMs });
+    let live: string | null;
+    let tipGitFailure = tipFailure;
+    if (tip !== undefined) live = tip;
+    else {
+      // Only when the caller passed no tip at all: this is THE read (never a second one after a caller's own failed read), typed so an unreadable tip names its cause.
+      const tr = await resolveBranchTipChecked(repoPath, branch, { timeoutMs: this.gitOpMs });
+      live = tr.ok ? tr.sha : null;
+      if (!tr.ok && tr.kind === "git-failed") tipGitFailure = tr.detail;
+    }
     if (!last || !Object.prototype.hasOwnProperty.call(last.detail ?? {}, "tip")) return { state: "never-reviewed", tip: live };
     const recorded = typeof last.detail?.tip === "string" && last.detail.tip ? last.detail.tip : null;
-    let why = recorded === null ? "the reviewed tip could not be read at review time" : live === null ? "the branch tip could not be read" : "";
+    let why = recorded === null ? "the reviewed tip could not be read at review time" : live === null ? (tipGitFailure ? `the branch tip could not be read — git failed while reading it: ${tipGitFailure}` : "the branch tip could not be read") : "";
     if (recorded !== null && live !== null) {
       // Card 13fc5227 / bd9a483b (round 4): a held branch's union of main is built over its owed base (see
       // mergeMainIntoWorktree's `owedBase`), so the walk must accept that base too — derived through the

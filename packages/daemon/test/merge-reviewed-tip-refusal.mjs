@@ -322,6 +322,23 @@ for (const mode of ["lt2", "gate-off"]) {
   check("(fail-closed) a review whose tip could not be read refuses rather than assuming unchanged", r?.merged === false && /re-review with worker_merge/.test(r.reason ?? "") && !onMain(W.repo, "feature-a.txt"));
 }
 
+// ── (6b) card b5ac18fe: the verdict's `why` names a git failure only when the CALLER's own (single) read failed; a missing ref keeps the plain wording.
+{
+  const W = await world("whyfail", ["a"]);
+  W.db.appendEvent({ id: `mrt-evw-${sfx}`, ts: new Date().toISOString(), managerSessionId: W.mgrId, workerSessionId: W.w.a.sid, taskId: W.w.a.taskId, kind: "merge_request", detail: { branch: W.w.a.branch, filesChanged: 1, tip: git(W.w.a.worktreePath, "rev-parse HEAD") } });
+  const failed = await W.sessions.reviewedTipVerdict(W.w.a.branch, W.repo, null, null, W.projId, "git for-each-ref (exact branch tip) exceeded 15000ms");
+  check("(why) a caller-supplied git failure is named in the verdict why", failed.state === "moved" && failed.why.includes("git failed while reading it: git for-each-ref (exact branch tip) exceeded 15000ms") && failed.text.includes("git failed while reading it"));
+  const longGuide = "refused, nothing changed: " + "z".repeat(450) + ". HUMAN escalation — ask the Platform Lead; do not retry.";
+  const guided = await W.sessions.reviewedTipVerdict(W.w.a.branch, W.repo, null, null, W.projId, longGuide);
+  check("(why) a long refusal rendering reaches the verdict text uncapped (guidance tail intact)", guided.state === "moved" && guided.text.includes("do not retry.") && guided.why.includes(longGuide));
+  const plain = await W.sessions.reviewedTipVerdict(W.w.a.branch, W.repo, null, null, W.projId);
+  check("(why) no failure given ⇒ the plain 'could not be read' wording, never 'git failed'", plain.state === "moved" && plain.why === "the branch tip could not be read");
+  // A review IS on record for the missing branch (so the verdict gets past never-reviewed), but its ref is gone.
+  W.db.appendEvent({ id: `mrt-evw2-${sfx}`, ts: new Date().toISOString(), managerSessionId: W.mgrId, workerSessionId: W.w.a.sid, taskId: W.w.a.taskId, kind: "merge_request", detail: { branch: "loom/no-such-branch-b5ac", filesChanged: 1, tip: git(W.w.a.worktreePath, "rev-parse HEAD") } });
+  const missingRef = await W.sessions.reviewedTipVerdict("loom/no-such-branch-b5ac", W.repo, null, undefined, W.projId);
+  check("(why) a missing ref read inside the verdict keeps the plain wording", missingRef.state === "moved" && missingRef.why === "the branch tip could not be read");
+}
+
 // ── (7) NEVER-REVIEWED solo confirm is unaffected.
 {
   const W = await world("never", ["a"]);

@@ -336,6 +336,41 @@ try {
     check("(17) refused — task already proven merged (trailers off, ledger-backed)", result.ok === false && /already proven merged/i.test(result.error ?? ""));
     check("(17) the session is untouched", db.getSession(fx.worker.workerId).cutBaseSha === fx.worker.cutBaseSha);
   }
+
+  // ===================================================================================
+  // SCENARIO 18 (card b5ac18fe) — restampWorkerCutBase's own resolveBranchTipChecked caller, through the
+  // cutBaseRestampGitFactory seam: a factory that delegates to real git EXCEPT `for-each-ref`, which throws.
+  //   (a) a CanonicalGitCommondirRefusal keeps its "do not retry" + escalation guidance in the tool result;
+  //   (b) a plain failure names the git failure and NEVER says the branch "no longer exists".
+  // Known gap (untested at caller level, no git seam, deliberately not added here): the pre-squash
+  // `tipFailure` wiring in sessions/service.ts and the two worker_spawn reviewOf* branch-tip reads.
+  // ===================================================================================
+  {
+    const { CanonicalGitCommondirRefusal } = await import("../dist/git/bounded.js");
+    const failingFactory = (err) => (cwd) => ({
+      raw: async (args) => {
+        if (args[0] === "for-each-ref") throw err;
+        return execFileSync("git", args, { cwd, stdio: ["ignore", "pipe", "pipe"] }).toString();
+      },
+    });
+    for (const [tag, err] of [
+      ["a", new CanonicalGitCommondirRefusal("planted commondir " + "y".repeat(600))],
+      ["b", new Error("fatal: simulated for-each-ref failure (exit 128)")],
+    ]) {
+      const fx = await makeFixture(`tipfail-${tag}`);
+      const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { syncAttachBudgetMs: 60_000, runGate: async () => PASS_GATE, reapWorktreeProcesses: noReap, cutBaseRestampGitFactory: failingFactory(err) });
+      const orch = new OrchestrationMcpRouter(db, sessions);
+      const result = await callTool(orch.buildServer(fx.mgrId, "manager"), "worker_restamp_cut_base", { workerSessionId: fx.worker.workerId });
+      const msg = result.error ?? "";
+      check(`(18${tag}) refused, not restamped`, result.ok === false && db.getSession(fx.worker.workerId).cutBaseSha === fx.worker.cutBaseSha);
+      check(`(18${tag}) says a git failure, never "no longer exists"`, /a git failure, not a missing branch/.test(msg) && !/no longer exists/i.test(msg));
+      if (tag === "a") {
+        check("(18a) 'do not retry' + escalation guidance survive into the tool result, uncapped", msg.includes("do not retry") && msg.includes("Platform Lead") && msg.includes("HUMAN escalation"));
+      } else {
+        check("(18b) the failure cause is named", msg.includes("simulated for-each-ref failure"));
+      }
+    }
+  }
 } finally {
   // registerForCleanup-tracked dirs are swept by the harness; LOOM_HOME itself is cleaned by useOwnLoomHome.
   // db.close() first — an open sqlite handle otherwise leaves loom.db locked when the harness tries to

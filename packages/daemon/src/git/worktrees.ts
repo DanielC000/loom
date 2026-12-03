@@ -574,6 +574,24 @@ export async function resolveGitRef(repoPath: string, ref: string, deps: Bounded
  * equality instead, never a prefix/startsWith check (it also pattern-matches sub-paths).
  */
 export async function resolveBranchTip(repoPath: string, branch: string, deps: BoundedGitDeps = {}): Promise<string | null> {
+  const r = await resolveBranchTipChecked(repoPath, branch, deps);
+  return r.ok ? r.sha : null;
+}
+
+/** {@link resolveBranchTipChecked}'s result: a resolved `sha`, a ref that really is absent (`missing`), or a git call that
+ *  FAILED (`git-failed` — timeout, non-zero exit, spawn failure, canonical-git trust refusal). `detail` is already rendered
+ *  through the shared canonical-git failure wording: a refusal (`refusal:true`) keeps its full guidance (never capped); any
+ *  other failure is its first line, ≤300 chars. */
+export type BranchTipResult = { ok: true; sha: string } | { ok: false; kind: "missing" } | { ok: false; kind: "git-failed"; detail: string; refusal: boolean };
+
+const BRANCH_TIP_DETAIL_MAX_CHARS = 300;
+
+/**
+ * Typed sibling of {@link resolveBranchTip} (same exact `for-each-ref` lookup, same canonicalGit path) that tells "no such
+ * ref" apart from "git failed", so a caller that surfaces a reason can name the real cause. Both non-`ok` kinds are
+ * still failures a caller must treat fail-closed; `resolveBranchTip` collapses them to `null` for callers that only want a sha.
+ */
+export async function resolveBranchTipChecked(repoPath: string, branch: string, deps: BoundedGitDeps = {}): Promise<BranchTipResult> {
   const wanted = `refs/heads/${branch}`;
   try {
     const { git, timeoutMs } = boundedGit(repoPath, deps);
@@ -591,12 +609,16 @@ export async function resolveBranchTip(repoPath: string, branch: string, deps: B
       if (sepIdx === -1) continue;
       if (line.slice(0, sepIdx) === wanted) {
         const sha = line.slice(sepIdx + 1).trim();
-        return sha || null;
+        return sha ? { ok: true, sha } : { ok: false, kind: "missing" };
       }
     }
-    return null;
-  } catch {
-    return null;
+    return { ok: false, kind: "missing" };
+  } catch (e) {
+    const f = describeGitFailure(e);
+    // @decision 3a5c5d4a — a refusal renders through the shared template UNCAPPED (its escalation/"do not retry"/"do not re-pin" guidance lives there; never slice the rendered string).
+    // The raw part is already bounded by describeGitFailure; only the non-refusal fallback is capped here.
+    const detail = f.refusal ? canonicalFailureMessage(f, f.text) : f.text.slice(0, BRANCH_TIP_DETAIL_MAX_CHARS);
+    return { ok: false, kind: "git-failed", detail, refusal: f.refusal };
   }
 }
 

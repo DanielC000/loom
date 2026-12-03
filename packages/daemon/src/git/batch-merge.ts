@@ -2,7 +2,7 @@ import type { SimpleGit } from "simple-git";
 import { withTimeout, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, describeGitFailure, canonicalFailureMessage, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot } from "./bounded.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError } from "./repo-lock.js";
-import { findLandedSquashCommit, changedPathSetDigest, parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTip, computeWorktreeGateStamp, gateStampsDiffer, verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
+import { findLandedSquashCommit, changedPathSetDigest, parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTipChecked, computeWorktreeGateStamp, gateStampsDiffer, verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
 import { readHeadShaAndBranch } from "./mainline-watch.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit } from "../vault/versioner.js";
@@ -402,8 +402,17 @@ async function landBranchCommitsIndividually(
     // @decision 56c10535 — a bare (or even refs/heads/-qualified, DWIM-reachable-when-missing) branch
     // revision resolves a decoy ahead of the real branch; use resolveBranchTip's exact lookup instead,
     // whenever there is no already-resolved `pinnedTip` sha to use directly.
-    const resolved = pinnedTip ?? (await resolveBranchTip(batchWorktreePath, branch, deps));
-    if (!resolved) return { ok: false, reason: `failed to resolve branch tip: ${branch} does not resolve to an exact refs/heads/${branch}` };
+    let resolved = pinnedTip;
+    if (resolved === undefined) {
+      const tipRes = await resolveBranchTipChecked(batchWorktreePath, branch, deps);
+      // Fail-closed either way; only the reason differs. The "missing" text is kept byte-identical deliberately, for log/grep continuity.
+      if (!tipRes.ok) {
+        return { ok: false, reason: tipRes.kind === "missing"
+          ? `failed to resolve branch tip: ${branch} does not resolve to an exact refs/heads/${branch}`
+          : `failed to resolve branch tip: git failed while reading refs/heads/${branch} (this is a git failure, not a missing branch): ${tipRes.detail}` };
+      }
+      resolved = tipRes.sha;
+    }
     branchTip = (await withTimeout(
       // @decision 868e0135 — `--end-of-options` added: round-2 CR retracted the compound-suffix exemption this relied on.
       git.raw(["rev-parse", "--verify", "--end-of-options", `${resolved}^{commit}`]), timeoutMs, "git rev-parse branch (batch land)",
