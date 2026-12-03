@@ -8,6 +8,8 @@
 //   3. DOCTOR is honest: against a server that accepts no key it prints a FAIL with its fix, never a green.
 //   4. ENABLING is deliberate: a project's extra-leg checkbox asks for confirmation, and the stored setting is read back from the
 //      daemon (default off, advisory unless "required" is ticked).
+//   5. "REQUIRED" NEEDS A GATE COMMAND: the daemon refuses it for a project with no gateCommand (the page shows that refusal
+//      verbatim and stores nothing); once the project has one, it checks and persists.
 // ⛔ NO REAL HOST: a throwaway ssh2.Server on 127.0.0.1 inside this test process; nothing is ever executed over ssh.
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
@@ -102,9 +104,22 @@ test("register a compute host, run the doctor, enable it for a project", async (
     expect(dialogs.join("\n"), "enabling asks first and says what it does").toContain("sends the project's tracked source");
     let s = await apiJson<{ hostId: string; role: string; required: boolean }[]>(`${base}/api/projects/${project.id}/hosts`);
     expect(s).toEqual([expect.objectContaining({ hostId, role: "extra-leg", required: false })]);
-    await ph.getByLabel(`${name} required`).click();
-    await expect(ph.getByLabel(`${name} required`)).toBeChecked();
+    // 5a. A required leg runs the project's gateCommand, so the daemon REFUSES "required" while the project has none
+    //     (setProjectHost, card 58ecf47c). The page shows that refusal verbatim, the box stays unticked, and nothing is stored.
+    const required = ph.getByLabel(`${name} required`);
+    const refusal = "a required leg runs the target repo's gateCommand, and this repo has none configured: primary. Set a gateCommand on it first";
+    await required.click();
+    await expect(page.getByTestId("project-hosts").getByText(refusal, { exact: true })).toBeVisible();
+    await expect(required, "a refused setting never shows as on").not.toBeChecked();
+    s = await apiJson(`${base}/api/projects/${project.id}/hosts`);
+    expect(s, "a refused setting writes nothing").toEqual([expect.objectContaining({ hostId, role: "extra-leg", required: false })]);
+
+    // 5b. Once the project has a gateCommand, "required" checks and persists, and the refusal clears.
+    await apiJson(`${base}/api/projects/${project.id}/config`, { method: "PATCH", body: JSON.stringify({ config: { orchestration: { gateCommand: "pnpm build" } } }) });
+    await required.click();
+    await expect(required).toBeChecked();
     await expect.poll(async () => (await apiJson<{ required: boolean }[]>(`${base}/api/projects/${project.id}/hosts`))[0]?.required).toBe(true);
+    await expect(page.getByTestId("project-hosts").getByText(refusal, { exact: true })).toHaveCount(0);
     await ph.getByLabel(`${name} extra leg`).click();
     await expect.poll(async () => (await apiJson<unknown[]>(`${base}/api/projects/${project.id}/hosts`)).length).toBe(0);
     s = await apiJson(`${base}/api/projects/${project.id}/hosts`);
