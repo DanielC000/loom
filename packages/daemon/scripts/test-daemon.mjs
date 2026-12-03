@@ -1487,7 +1487,7 @@ function writeFullySync(fd, text) {
   }
 }
 
-// @decision sha:cad5d5d6 — four honest buckets, never a fifth: "assertionFailed" stays the PRIMARY signal
+// @decision cad5d5d6 — four honest buckets, never a fifth: "assertionFailed" stays the PRIMARY signal
 // even when a file ALSO throws uncaught after a failed check() — attach a bounded `stderrExcerpt`
 // alongside it instead (present only when both FAIL lines and stderr exist), never reclassify or drop it.
 //
