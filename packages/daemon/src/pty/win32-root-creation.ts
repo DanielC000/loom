@@ -121,6 +121,9 @@ export function isHelperPidCollision(helperPid: number, queriedPid: number): boo
  * A genuine CIM failure now REJECTS instead — "null on any failure" was the pre-fix contract and is
  * now false (see {@link win32SweepFilteredCommand}'s own doc). */
 export function enumerateWin32SweepRowForPid(pid: number, timeoutMs = 10_000): Promise<OrphanSweepRow | null> {
+  // pid 0 is the System Idle Process on Windows (a real CIM row) — a not-yet-reported node-pty pid must never match it.
+  // (A non-integer such as NaN is deliberately NOT caught here: it still reaches the CIM filter and REJECTS, per the leaf contract.)
+  if (Number.isInteger(pid) && pid <= 0) return Promise.resolve(null);
   return new Promise((resolve, reject) => {
     const cmd = spawnProcess("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", win32SweepFilteredCommand(pid)], { stdio: ["ignore", "pipe", "pipe"] });
     // @decision 87691385 (round 3, MINOR 3a) — the OS freed `pid` and could hand it straight to THIS

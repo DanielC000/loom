@@ -4,6 +4,12 @@ All notable changes to Loom (the umbrella `loom` package) are recorded here. The
 
 ## [Unreleased]
 
+### Fixed
+- **The daemon no longer crashes with an access violation (exit 0xC0000005) when a session is stopped on Windows.** node-pty 1.1.0 kept an unlocked global list of its pseudo-terminals that one session's exit-watcher thread edited while another session's stop read it, a use-after-free inside the daemon itself. Loom now ships node-pty 1.2.0-beta.18, which locks that list.
+
+### Changed
+- **node-pty 1.2.0-beta.18 has no winpty fallback**, so spawning fails outright on a Windows host below build 17763, and builds 17763-18308 have ConPTY but are untested and unsupported. The 18309 floor itself is unchanged, and the installer and README now say so.
+
 ## [0.33.0] — 2026-11-17
 
 **A security-hardening and session-reliability release, and the first since the 0.32.0 Atlas UI.** It tightens what a worker's shell and the daemon's internal routes can reach, retires the Operator role, adds the worker lane rail, a backed-up purge for archived projects and a manager-to-manager worker handover, and fixes a run of boot-dialog, permission-mode and vault-safety edge cases. One change is breaking for anyone who used the Operator role — read the first item under *Changed*.

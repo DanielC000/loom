@@ -3259,7 +3259,11 @@ function isUntaggedSystemNudge(text: string, kind: QueuedMessageKind): boolean {
 
 interface Live {
   pty: IPty;
-  pid: number;
+  /** The OS pid of the pty's root process, or `null` until it is known. On win32 node-pty's ConPTY connect
+   *  is deferred, so `pty.pid` reads 0 for a few ms after `spawn()`; it is backfilled exactly once by
+   *  {@link PtyHost.pidOf}. NEVER read `pty.pid` directly (use {@link readPtyPid}) and never hand a null/0
+   *  pid to `process.kill` (POSIX `kill(0)` signals the daemon's own process group). */
+  pid: number | null;
   cwd: string;
   // Discriminates the two pty species sharing this map. "claude" = an interactive Claude session
   // (the full machinery below: readiness gate, hook-driven busy, injection queue, mode-cycles…).
@@ -4037,7 +4041,8 @@ export interface CodexLive {
   heldFyi?: HeldFyi[]; // @decision b9a7b5eb — never populated for codex (claude-only); declared so shared reads typecheck
   kind: "codex";
   pty: IPty;
-  pid: number;
+  /** Same contract as `Live.pid`: `null` until node-pty reports a real pid. */
+  pid: number | null;
   cwd: string;
   geometry: PtyGeometry;
   /** Codex has no hook relay (MCP tool calls arrive over HTTP, never a hook POST) — empty and never
@@ -4567,6 +4572,10 @@ export interface PtyHostEvents {
    *  change what counts as a successful/intended stop. signal is ALWAYS undefined on Windows/conpty. */
   onExit(sessionId: string, code: number | null, info: {
     intended: boolean;
+    /** True when the pty exited without ever reporting a pid and nobody asked it to stop: node-pty's
+     *  deferred ConPTY connect failed (win32), the async counterpart of a synchronous `createPty` throw.
+     *  The consumer records the same last-error the synchronous reconcile path would have written. */
+    spawnFailed?: boolean;
     signal?: number;
     codexStopDiag?: {
       secondSigintSent: boolean;
@@ -5890,9 +5899,23 @@ async function readLinuxStartTicks(pid: number): Promise<number | null> {
   }
 }
 
+/**
+ * @decision 026d5f81 — never read `pty.pid` anywhere else, and never pass a null/0 pid to a kill or a reap.
+ *
+ * THE only place a node-pty `pid` is read (a grep test fails on any other `pty.pid`/`.pty.pid` read in
+ * `pty/`). On win32 node-pty >= 1.2 defers the ConPTY connect, so `pid` is 0 right after `spawn()`; a pid
+ * that is not a positive integer is "not known yet" and returns `null`, so a 0 can never reach
+ * `process.kill` (on POSIX `kill(0)` signals the daemon's own process group), the reaper, or a pid map.
+ */
+export function readPtyPid(pty: { pid: number }): number | null {
+  const pid = pty.pid;
+  return Number.isInteger(pid) && pid > 0 ? pid : null;
+}
+
 /** @decision 2897acc4 — fire-and-forget, never awaited on the spawn hot path: populates
  *  `live.startTicksLinux` once the single-pid read above resolves (or stays `null` on any failure). */
 function armLinuxStartTicks(live: Live | CodexLive): void {
+  if (live.pid === null) return; // never read /proc/null — the pid backfill arms this once it is real
   readLinuxStartTicks(live.pid).then((ticks) => { live.startTicksLinux = ticks; }).catch(() => {});
 }
 
@@ -6754,7 +6777,7 @@ export function _resetKillPtyIdentitySafeWarnForTest(): void { warnedPtyConsoleL
  * `escalateGracefulStop` stage 3, codex `stopCodex` hard branch + its stage-3 backstop). A bare
  * `live.pty.kill()` anywhere else fails `test/pty-hard-stop-win32-no-stale-pid-kill.mjs`'s source scan.
  *
- * On win32 NON-DLL ConPTY, node-pty@1.1.0's `WindowsPtyAgent.kill()` forks `conpty_console_list_agent`
+ * On win32 NON-DLL ConPTY, node-pty 1.2's `WindowsPtyAgent.kill()` forks `conpty_console_list_agent`
  * asynchronously and, when it resolves, `process.kill()`s every listed pid. It also synchronously closes the
  * pseudoconsole, so the tree is already dead when the agent runs `AttachConsole(innerPid)`; the agent then
  * throws "AttachConsole failed", sends nothing, and after a 5 s timeout node-pty falls back to
@@ -7119,7 +7142,7 @@ export class PtyHost {
     // effort from the fields spawn() already has, not a dedicated plumbed-through label.
     const spawnLogReason = opts.fork ? "fork" : opts.resumeId ? "resume" : "fresh spawn";
     const live: Live = {
-      pty, pid: pty.pid, cwd: opts.cwd,
+      pty, pid: readPtyPid(pty), cwd: opts.cwd,
       kind: "claude",
       geometry: opts.geometry,
       hookToken,
@@ -7243,8 +7266,7 @@ export class PtyHost {
     // Card dfef375f round 4 item 2 — see onFreshLive's own doc above for why this fires HERE, at the ONE
     // chokepoint every spawn/resume/fork/recycle passes through.
     this.events.onFreshLive?.(opts.sessionId);
-    armLinuxStartTicks(live);
-    this.armRootCreationTime(live);
+    this.armPidIdentity(live); // no-op while pid is null (win32 deferred connect) — pidOf() arms it once real
     // Card 019d2e7a — carry any attached viewer across the respawn. `findAnyLive` rather than `outgoing`
     // above: that one is deliberately `this.live`-only (it exists to clear claude-specific timers), while
     // a viewer can equally be sitting in a codex entry this session is respawning away from. Done after
@@ -7255,6 +7277,7 @@ export class PtyHost {
 
     pty.onData((d) => {
       const buf = Buffer.from(d, "utf-8");
+      if (live.pid === null) this.pidOf(live); // win32 deferred connect: first output proves the pid is real — backfill + arm identity
       live.lastOutputAt = Date.now(); // engine is producing → not stuck (feeds the BUSY_STALE_MS heal)
       // Card 01160ae3: feed the boot-dialog-stuck scan for the WHOLE pre-SessionStart window — gated on
       // `dialogStuckTimer` being armed (i.e. this is an unattended-role session the detector watches at
@@ -7361,7 +7384,8 @@ export class PtyHost {
       // containment — the durable backstop for board card 621ef252. Fires on EVERY exit path, including
       // an unexpected crash that never went through stop(). Routed through the `reapExitedDescendants`
       // seam (card d634cd2e), not the free function directly — see that method's own doc.
-      this.reapExitedDescendants(live.pid, opts.sessionId, live);
+      const exitedRootPid = this.pidOf(live);
+      if (exitedRootPid !== null) this.reapExitedDescendants(exitedRootPid, opts.sessionId, live);
       // Card aed28554: bound the subagent-drift `live` leak (a SubagentStart with no matching SubagentStop
       // would otherwise strand `live > 0` for this session forever) to the session's own lifetime — see
       // SubagentDriftTracker.evict's own doc. Fires on EVERY exit path, same as the cleanup above.
@@ -7392,7 +7416,16 @@ export class PtyHost {
       this.broadcastControl(live, { type: "exit", code: exitCode });
       // `intended` = a deliberate Loom stop() was issued (live.stopping). An UNEXPECTED death never went
       // through stop(), so stopping stays false — the signal the crash-recovery watchdog keys off.
-      this.events.onExit(opts.sessionId, exitCode, { intended: live.stopping });
+      // A root pid that never became real means node-pty's deferred ConPTY connect failed (the async twin of
+      // the old synchronous createPty throw, e.g. CreateProcess error 206/ENOENT) — surface it as such so the
+      // consumer records the same "spawn failed before it could start" reason (see PtyHostEvents.onExit).
+      if (exitedRootPid === null && !live.stopping) {
+        // node-pty 1.2 fails a spawn whose conout worker isn't ready within a fixed 5000ms (untunable); the
+        // elapsed time tells that apart from an immediate CreateProcess failure on a RAM-pressured host.
+        // eslint-disable-next-line no-console
+        console.warn(`[pty] spawn failed ${opts.sessionId}: exit code=${exitCode} with no pid ever reported, ${Date.now() - live.startedAt}ms after spawn`);
+      }
+      this.events.onExit(opts.sessionId, exitCode, { intended: live.stopping, ...(exitedRootPid === null && !live.stopping ? { spawnFailed: true } : {}) });
     });
 
     // A new session's kickoff turn doesn't actually submit() until `ready` (SessionStart + mode-cycles —
@@ -7474,7 +7507,7 @@ export class PtyHost {
   spawnShell(opts: { id: string; cwd: string; command: string; args: string[]; geometry: PtyGeometry; label: string }): void {
     const pty = this.createShellPty(opts);
     const live: Live = {
-      pty, pid: pty.pid, cwd: opts.cwd,
+      pty, pid: readPtyPid(pty), cwd: opts.cwd,
       kind: "shell", command: opts.command, label: opts.label,
       geometry: opts.geometry,
       hookToken: "", // a shell has no hook relay; unreachable anyway (deliverHook/verifyHookToken gate on kind==="claude")
@@ -7538,6 +7571,7 @@ export class PtyHost {
     // Shell onData is minimal: NO boot-prompt / resume-gate scanning (those are Claude-TUI artifacts).
     pty.onData((d) => {
       const buf = Buffer.from(d, "utf-8");
+      if (live.pid === null) this.pidOf(live); // win32 deferred connect — see the claude onData's own note
       live.lastOutputAt = Date.now();
       this.appendRing(live, buf);
       writeLog(live, buf);
@@ -7914,7 +7948,7 @@ export class PtyHost {
     const previousLive = this.findAnyLive(opts.sessionId);
     const pty = this.createCodexPty(opts, mcpToken);
     const live: CodexLive = {
-      kind: "codex", pty, pid: pty.pid, cwd: opts.cwd, geometry: opts.geometry,
+      kind: "codex", pty, pid: readPtyPid(pty), cwd: opts.cwd, geometry: opts.geometry,
       hookToken: "", // codex has no hook relay — never checked (mirrors shell/canned's own convention)
       mcpToken,
       // @decision 60aff555 — seeds from opts.resumeId for a resume (never fork), closing a sibling-
@@ -7952,8 +7986,7 @@ export class PtyHost {
       submitOutstanding: false, // set true by submitCodex, cleared by CASE 2 — see the field's own doc
     };
     this.liveCodex.set(opts.sessionId, live);
-    armLinuxStartTicks(live);
-    this.armRootCreationTime(live);
+    this.armPidIdentity(live); // no-op while pid is null (win32 deferred connect) — pidOf() arms it once real
     this.adoptSubscribers(previousLive, live); // card 019d2e7a — see spawn()'s own call site
     attachLogErrorGuard(opts.sessionId, live);
 
@@ -7999,6 +8032,7 @@ export class PtyHost {
 
     pty.onData((d) => {
       const buf = Buffer.from(d, "utf-8");
+      if (live.pid === null) this.pidOf(live); // win32 deferred connect — see the claude onData above
       this.appendRing(live, buf);
       writeLog(live, buf);
       for (const s of live.subscribers) { try { s.onData(buf); } catch { /* ignore */ } }
@@ -8219,7 +8253,8 @@ export class PtyHost {
         for (const w of waiters) w(false);
       }
       live.pending.length = 0;
-      this.reapExitedDescendants(live.pid, opts.sessionId, live);
+      const exitedCodexRootPid = this.pidOf(live);
+      if (exitedCodexRootPid !== null) this.reapExitedDescendants(exitedCodexRootPid, opts.sessionId, live);
       this.toolAttribution.forget(opts.sessionId);
       this.repeatedCalls.forget(opts.sessionId);
       // Card 176bdb0c: diagnostic-only — see `secondSigintWrittenAt`'s own doc. Computed unconditionally
@@ -8235,7 +8270,11 @@ export class PtyHost {
       this.broadcastControl(live, { type: "exit", code: exitCode });
       // A codex session IS a real DB Session (unlike a shell) — persist the exit exactly as claude's own
       // spawn() onExit does, so SessionService/boot-reconcile see it the same way regardless of harness.
-      this.events.onExit(opts.sessionId, exitCode, { intended: live.stopping, signal, codexStopDiag });
+      if (exitedCodexRootPid === null && !live.stopping) {
+        // eslint-disable-next-line no-console
+        console.warn(`[pty] spawn failed ${opts.sessionId}: codex exit code=${exitCode} with no pid ever reported, ${Date.now() - live.startedAt}ms after spawn`);
+      }
+      this.events.onExit(opts.sessionId, exitCode, { intended: live.stopping, signal, codexStopDiag, ...(exitedCodexRootPid === null && !live.stopping ? { spawnFailed: true } : {}) });
     });
   }
 
@@ -8692,13 +8731,22 @@ export class PtyHost {
   /** Shared by every hard-kill call site (claude's `stop()`/`escalateGracefulStop`, codex's `stopCodex`):
    *  fire a bounded, delayed {@link verifyRootDeadOrForceKill} after a kill — never let a crashed check
    *  become a second failure mode on top of whatever stop/exit is already in flight. */
-  private scheduleRootVerify(sessionId: string, rootPid: number, trigger: RootReapTrigger, liveRef: Live | CodexLive): void {
+  private scheduleRootVerify(sessionId: string, rootPidAtKill: number | null, trigger: RootReapTrigger, liveRef: Live | CodexLive): void {
+    // A kill issued BEFORE the pty's pid is known (win32 deferred connect): node-pty itself defers the
+    // kill until the shell is live, so the pid is resolved lazily when this timer fires, never read as 0.
+    let rootPid = rootPidAtKill;
     // eslint-disable-next-line no-console
-    console.log(`[pty-reap] ${sessionId} pid=${rootPid} trigger=${trigger}: root-verify scheduled in ${ROOT_REAP_KILL_VERIFY_DELAY_MS}ms`);
+    console.log(`[pty-reap] ${sessionId} pid=${rootPid ?? "unknown-yet"} trigger=${trigger}: root-verify scheduled in ${ROOT_REAP_KILL_VERIFY_DELAY_MS}ms`);
     // @decision 2897acc4 (round 3, nit) — unref'd: this timer's own firing is a best-effort diagnostic
     // follow-up, never something the process should stay alive JUST to run (mirrors every other bounded
     // best-effort timer in this file, e.g. the win32 CIM enumerator's own self-timeout).
     const timer = setTimeout(() => {
+      rootPid = rootPid ?? this.pidOf(liveRef);
+      if (rootPid === null) {
+        // eslint-disable-next-line no-console
+        console.log(`[pty-reap] ${sessionId} trigger=${trigger}: root-verify skipped — the pty never reported a pid (no process was ever launched, or node-pty's deferred kill has not run yet)`);
+        return;
+      }
       this.verifyRootDeadOrForceKill(sessionId, rootPid, trigger, liveRef).catch((err: unknown) => {
         // eslint-disable-next-line no-console
         console.error(`[pty-reap] ${sessionId} pid=${rootPid} trigger=${trigger}: root-verify crashed: ${(err as Error).message}`);
@@ -9036,6 +9084,44 @@ export class PtyHost {
     return this.resolveRootReapPlatform() === "win32" ? enumerateWin32SweepRowForPid(pid) : enumeratePosixSweepRowForPid(pid);
   }
 
+  /** Sessions whose root-identity capture (Linux start ticks / non-Linux creation time) was armed — exactly
+   *  once per Live, whenever its pid first became real (at spawn on POSIX, at backfill on win32). */
+  private identityArmed = new WeakSet<object>();
+  /** Per-Live upper bound (ms) for the root's creation time when the pid only became known AFTER spawn(). */
+  private identityBaselineMs = new WeakMap<object, number>();
+
+  /** Arms the pid-keyed identity capture once, and only for a real pid of a claude/codex session (a shell
+   *  or canned entry is never a root-verify target). Idempotent. */
+  private armPidIdentity(live: Live | CodexLive, pidWasDeferred = false): void {
+    if (live.pid === null || this.identityArmed.has(live)) return;
+    if ("kind" in live && (live.kind === "shell" || live.kind === "canned")) return;
+    this.identityArmed.add(live);
+    // The root-creation-time check requires the root to have been created no later than a baseline + slack.
+    // With a deferred connect the root is launched AFTER spawn() (startedAt), so the baseline is the moment
+    // the pid became known — the root necessarily predates it. An immediate pid keeps `startedAt` exactly.
+    if (pidWasDeferred) this.identityBaselineMs.set(live, Date.now());
+    armLinuxStartTicks(live);
+    this.armRootCreationTime(live);
+  }
+
+  /**
+   * THE pid accessor for a session. Returns `null` until node-pty reports a real pid (win32 deferred
+   * connect), then backfills `live.pid` exactly once and arms the identity capture at THAT moment. Every
+   * pid consumer must go through this and handle `null` explicitly — a null/0 pid never reaches
+   * `process.kill`, the reaper, `verifyRootDeadOrForceKill` or a pid-keyed map.
+   */
+  protected pidOf(live: Live | CodexLive): number | null {
+    if (live.pid !== null) return live.pid;
+    const pid = readPtyPid(live.pty);
+    if (pid === null) return null;
+    live.pid = pid;
+    // Never arm an identity capture for a root that is already dead (the first backfill happening in the
+    // exit handler): its baseline would be the exit time, so a pid reused by a daemon child in the capture
+    // window would pass verification. creationTime stays null → the orphan-sweep planner FAILS CLOSED.
+    if (live.alive) this.armPidIdentity(live, true);
+    return pid;
+  }
+
   /** @decision 87691385 — fire-and-forget; only a {@link resolveVerifiedRootCreationTime}-approved row
    *  is trusted. Always routed through {@link captureRootCreationRow}, so a test can drive this through
    *  the real `spawn()` path.
@@ -9046,6 +9132,7 @@ export class PtyHost {
    */
   private armRootCreationTime(live: Live | CodexLive): void {
     if (this.resolveRootReapPlatform() === "linux") return;
+    if (live.pid === null) return; // identity can only be captured for a real pid — armPidIdentity gates this
     // @decision 2897acc4 — replaces the construction-time `Promise.resolve()` stub with the real
     // in-flight chain, so `verifyRootDeadOrForceKill`'s guard-2 branch can await an in-flight capture
     // (bounded) rather than reading a pre-resolution `null` as "unknown forever".
@@ -9071,8 +9158,10 @@ export class PtyHost {
   private async armRootCreationTimeWithRetry(live: Live | CodexLive, slackMs: number): Promise<void> {
     for (let attempt = 1; attempt <= ROOT_CREATION_CAPTURE_RETRY_ATTEMPTS; attempt++) {
       let row: OrphanSweepRow | null;
+      const capturePid = live.pid;
+      if (capturePid === null) return; // unreachable (armRootCreationTime gates on a real pid) — never enumerate a null pid
       try {
-        row = await this.captureRootCreationRow(live.pid);
+        row = await this.captureRootCreationRow(capturePid);
       } catch (err) {
         // @decision 0bc86798 — shared with `armWitnessWithFreshRetry` (one source): repeats the last
         // ladder slot past its length, +/-25% jitter against fleet-wide lockstep retries.
@@ -9093,7 +9182,7 @@ export class PtyHost {
       // every path that leaves `live.creationTime` null is logged once, under a single fixed, greppable
       // tag — a silent null here is exactly what later reads as "owner-creation-time-unavailable" at
       // guard 2, with no way to tell a genuine capture failure from a row the OS never produced.
-      const verified = resolveVerifiedRootCreationTime(row, process.pid, live.startedAt, slackMs);
+      const verified = resolveVerifiedRootCreationTime(row, process.pid, this.identityBaselineMs.get(live) ?? live.startedAt, slackMs);
       live.creationTime = verified;
       if (verified == null) {
         const reason = row == null ? "no row found"
@@ -16028,7 +16117,7 @@ export class PtyHost {
    * the way to `exited`, so a graceful stop ALWAYS terminates and never leaves a "stopped" session live.
    *   • Stage 2 (RETRY): still alive → the turn has unwound to an idle prompt; re-send the exit sequence.
    *   • Stage 3 (KILL): STILL alive at the hard bound → a wedged turn that ignores Ctrl-C; hard-kill the
-   *     pty (node-pty's conpty kill path, orphan-free — not a Job Object, node-pty@1.1.0 has none). This
+   *     pty (node-pty's conpty kill path, orphan-free — not a Job Object, node-pty 1.2 has none). This
    *     is the backstop that makes "graceful" deterministic.
    * Every timer captures the SAME `live` and guards on `live.alive` (write-gating timers ALSO check
    * `live.killed` — see Live.killed's own doc; card bb3d9005 S1 — since stage 3's kill() can fire while
@@ -16321,7 +16410,9 @@ export class PtyHost {
    *  the session's own still-live process from that sweep — see {@link reapProcessesRootedInWorktree}'s
    *  `excludePids`. */
   getPid(sessionId: string): number | undefined {
-    return this.findAnyLive(sessionId)?.pid;
+    const live = this.findAnyLive(sessionId);
+    const pid = live ? this.pidOf(live) : null;
+    return pid !== null && pid > 0 ? pid : undefined; // a canned stub's -1 never leaks out
   }
 
   /** @decision 2897acc4 — let an external caller with no live-map access capture its own `expectedOwner`

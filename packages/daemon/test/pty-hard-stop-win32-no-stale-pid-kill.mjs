@@ -138,6 +138,8 @@ process.kill =(pid, sig) => { kills.push({ pid, sig, t: performance.now() - t0 }
 
 async function spawnTree() {
   const p = spawnPty(process.env.ComSpec, ["/d", "/c", "ping -n 120 127.0.0.1 >nul"], { name: "x", cols: 80, rows: 24, useConpty: true, cwd: tmpHome });
+  // node-pty >= 1.2 defers the win32 ConPTY connect: `pid` is 0 until the first output.
+  await waitUntil(() => p.pid > 0, { timeoutMs: 15000, label: "node-pty reports the root pid" });
   const rootPid = p.pid;
   let tree = [];
   await waitUntil(async () => {
@@ -160,11 +162,20 @@ async function survivors(tree) {
 }
 
 try {
-  const [ctl, fixed] = await Promise.all([spawnTree(), spawnTree()]);
-  check(`[D sanity] both own trees enumerated with >=2 members (control=${ctl.tree.length}, fixed=${fixed.tree.length})`, ctl.tree.length >= 2 && fixed.tree.length >= 2);
+  const [ctl, fixed, raw] = await Promise.all([spawnTree(), spawnTree(), spawnTree()]);
+  check(`[D sanity] all own trees enumerated with >=2 members (control=${ctl.tree.length}, fixed=${fixed.tree.length}, raw=${raw.tree.length})`, ctl.tree.length >= 2 && fixed.tree.length >= 2 && raw.tree.length >= 2);
+
+  // node-pty >= 1.2.0-beta.18's console-list agent catches AttachConsole's failure and answers [], so its own
+  // kill() no longer falls back to the dead spawn-time pid after 5 s (the 1.1.0 behaviour this card's hazard
+  // came from). The CONTROL therefore re-creates the 1.1.0 outcome on its own instance — the delayed list
+  // resolves [innerPid] after ~5 s, exactly what 1.1.0's timeout fallback produced — so the recorder is still
+  // proven able to see a stale kill, and the helper is still proven to prevent one. The `raw` tree is the
+  // UNMODIFIED installed node-pty with the helper bypassed: its outcome is reported, not asserted.
+  ctl.p._agent._getConsoleProcessList = () => new Promise((resolve) => setTimeout(() => resolve([ctl.rootPid]), 5000));
 
   const killedAt = performance.now() - t0;
   ctl.p.kill();                                    // BYPASS the helper = pre-fix behaviour (positive control)
+  raw.p.kill();                                    // installed node-pty, helper bypassed (informational)
   killPtyIdentitySafe(fixed.p, "fixed-session");   // the production chokepoint
 
   const staleKill = (pid) => kills.some((k) => k.pid === pid && k.t > killedAt);
@@ -175,6 +186,10 @@ try {
   const ctlEvt = kills.find((k) => k.pid === ctl.rootPid && k.t > killedAt);
   const ctlExit = await ctl.exited;
   check(`[D control] that kill landed AFTER the root had already exited (exit +${Math.round(ctlExit - killedAt)}ms, stale kill +${ctlEvt ? Math.round(ctlEvt.t - killedAt) : "?"}ms)`, !!ctlEvt && ctlEvt.t > ctlExit);
+
+  await raw.exited;
+  const rawStale = kills.some((k) => k.pid === raw.rootPid && k.t > killedAt);
+  check(`[D upstream] (informational) installed node-pty with the helper bypassed ${rawStale ? "STILL issues a delayed stale-pid kill" : "issues no delayed stale-pid kill (observed up to the control's window)"}`, true);
 
   const fixedExit = await fixed.exited;
   check("[D THE FIX] through the helper NO process.kill was attempted on the fixed session's root pid after the kill (control's window has elapsed)", !staleKill(fixed.rootPid));

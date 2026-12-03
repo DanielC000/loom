@@ -1005,6 +1005,7 @@ const TEST_TIMEOUT_MS = 120_000;
 // splits did not stop the kills); the no-blanket-raise principle above stands. The nine 300s entries below
 // carrying "card a9119abf" are sized off in-suite max pass + tail, NOT off a solo-times-N factor.
 const TEST_TIMEOUT_OVERRIDES = {
+  "pty-conpty-churn-smoke": 150_000, // win32 stress smoke: 2 real-ConPTY churn runs x 208 cycles. Solo, foreground, single lane: 61s (n=1, 2026-12-03, one host) — 2.5x = 150s; non-win32 prints a WARN SKIP and exits at once.
   "taskless-landing-guard": 170_000, // card a880c391: ~11 real-git worker landings (solo confirms + a 3-candidate merge_batch) plus the fix-round (F) cases and the human-only trust-boundary checks. Measured solo, foreground, single lane: 71.0s (n=1, 2026-11-05, one host; was 57.6s before section F) — 170k is ~2.4x that run.
   "card-policy-enforcement": 260_000, // card 9623e943: ~15 scenario groups through the real SessionService with real git on a temp repo (spawn, solo merge, recycle lineage, landed re-confirm, pinned-tip re-check). Measured solo, foreground, single lane: 74.3s then 103.3s after the sticky-match scenarios (n=1 each, 2026-11-05, one host) — past the ~60s new-file-timing guidance and 86% of the 120s blanket ceiling. 260k gives ~2.5x the slower measured solo run.
   "merge-confirm-verdict-cache-union-merge-refusal": 240_000, // card 3573d2fb: no prior override, measured

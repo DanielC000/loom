@@ -21,6 +21,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { spawn, fork, exec, execFile } from "node:child_process";
 import { spawn as spawnPty } from "node-pty";
+import { waitUntil } from "./_wait.mjs";
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -115,9 +116,13 @@ await new Promise((resolve) => {
 // =======================================================================================================
 {
   const child = spawnPty(process.execPath, ["-e", "setTimeout(() => {}, 2000)"], {});
-  check("(E) node-pty's spawn(...) returns a real numeric pid", typeof child.pid === "number" && child.pid > 0);
+  // node-pty >= 1.2 defers the win32 ConPTY connect: `pid` reads 0 right after spawn() and becomes real a few ms
+  // later, so the wrap registers it LAZILY (resolved at lookup) and must NEVER register 0.
+  await waitUntil(() => typeof child.pid === "number" && child.pid > 0, { timeoutMs: 10_000, label: "node-pty pid becomes real" });
+  check("(E) node-pty's spawn(...) returns a real numeric pid (once the connect completes)", typeof child.pid === "number" && child.pid > 0);
   check("(E) node-pty spawn(...)'s pid was recorded into the test-spawn registry",
     globalThis.__LOOM_TEST_SPAWNED_PIDS__?.has(child.pid) === true);
+  check("(E) a non-positive pid is NEVER registered (lazy registration, not add(0))", globalThis.__LOOM_TEST_SPAWNED_PIDS__?.has(0) === false);
   child.kill();
 }
 

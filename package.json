@@ -34,7 +34,7 @@
       "esbuild"
     ],
     "patchedDependencies": {
-      "node-pty@1.1.0": "patches/node-pty@1.1.0.patch"
+      "node-pty@1.2.0-beta.18": "patches/node-pty@1.2.0-beta.18.patch"
     }
   }
 }

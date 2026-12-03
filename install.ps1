@@ -16,7 +16,7 @@
 
   What it does (IDEMPOTENT - safe to re-run; `npm i -g` upgrades in place):
     1. On Windows, check the build is 18309+ (version 1903, May 2019, or later, or Windows 11) - the
-       floor node-pty needs to use ConPTY instead of falling back to winpty. Below that, exits with a
+       floor Loom declares for ConPTY (node-pty no longer has a winpty fallback). Below that, exits with a
        guide instead of installing; skipped entirely on non-Windows hosts.
     2. Ensure Node 22+ is on PATH. It DETECTS Node and, if missing/too old, prints a guide and exits
        (it does NOT download or bundle a pinned Node - that is a deferred future enhancement).
@@ -64,11 +64,9 @@ function Show-WindowsBuildGuide([int] $build) {
   Write-Warn "Loom needs Windows 10 version 1903 (May 2019) or later, Windows 11, or Windows Server 2022+ (build $WindowsBuildFloor+) - this host reports build $build."
   Write-Host @"
 
-Loom drives 'claude' through node-pty, which only uses ConPTY (Windows' modern pty API) starting at
-build $WindowsBuildFloor - that threshold is node-pty's own, not where Windows itself introduced ConPTY.
-Below it, node-pty falls back to its winpty backend - a path Loom has never tested or claimed to support.
-A future node-pty upgrade removes winpty entirely, so on this build every session spawn (not just a rare
-crash) would fail outright once that lands.
+Loom drives 'claude' through node-pty, which now uses ONLY ConPTY (Windows' modern pty API); node-pty
+removed its winpty fallback. $WindowsBuildFloor is Loom's declared floor, not where Windows itself introduced
+ConPTY. Below build 17763 every session spawn fails outright; 17763-18308 has ConPTY but is untested and unsupported.
 
 Loom does not install on this Windows build. Update to Windows 10 version 1903 (May 2019) or later,
 Windows 11, or Windows Server 2022+ (Settings > Windows Update on client SKUs; Windows Update / sconfig

@@ -90,6 +90,32 @@ const nodePtyVersion = require("node-pty/package.json").version;
 
 const NODE_PTY_THRESHOLD_RE = /_getWindowsBuildNumber\(\)\s*>=\s*(\d+)/g;
 const nodePtyMatches = [...windowsPtyAgentSource.matchAll(NODE_PTY_THRESHOLD_RE)];
+// node-pty >= 1.2.0-beta.7 REMOVED winpty and with it the `_getWindowsBuildNumber() >= 18309` ConPTY-vs-winpty
+// gate (ConPTY is the only backend now, so there is no node-pty threshold left to mirror). In that world the
+// 18309 floor is Loom's OWN owner-declared minimum (README / CHANGELOG / install.ps1), no longer a copy of
+// node-pty's number, so this test pins install.ps1 to that declared constant instead, and asserts the
+// premise that made a node-pty threshold meaningful is really gone (no winpty backend left to fall back to).
+// A zero-match is accepted ONLY on that proven premise; anything else still fails loudly.
+const OWNER_DECLARED_FLOOR = 18309;
+// (a bare "winpty" word still appears in node-pty's own license-attribution comment, so match the CODE: the
+// `winptyNative` binding and a `loadNativeModule('pty')` — the winpty addon — must both be gone.)
+const winptyCodeRe = /winptyNative|loadNativeModule\)?\(\s*['"]pty['"]/;
+const nodePtyHasNoWinpty = !winptyCodeRe.test(windowsPtyAgentSource);
+if (nodePtyMatches.length === 0 && nodePtyHasNoWinpty) {
+  console.log(`[windows-build-floor-parity] node-pty@${nodePtyVersion} has no ConPTY/winpty threshold (winpty removed); pinning install.ps1 $WindowsBuildFloor=${installFloor} to the owner-declared ${OWNER_DECLARED_FLOOR}`);
+  // REAL control: feed the SAME extract-and-compare path (regex over install.ps1 text -> compare to the declared
+  // floor) a drifted copy of install.ps1 and a winpty-bearing agent source, and require them to be caught.
+  const floorAgrees = (src) => { const m = [...src.matchAll(INSTALL_FLOOR_RE)]; return m.length === 1 && Number(m[0][1]) === OWNER_DECLARED_FLOOR; };
+  const drifted = installPs1Source.replace(INSTALL_FLOOR_RE, "$WindowsBuildFloor = 18310");
+  check("control: the drifted copy really differs from the real install.ps1 text", drifted !== installPs1Source);
+  check("control: floorAgrees REJECTS an install.ps1 whose floor drifted to 18310", floorAgrees(drifted) === false);
+  check("control: floorAgrees ACCEPTS the real install.ps1", floorAgrees(installPs1Source) === true);
+  check("control: the winpty detector FIRES on an agent source that loads the winpty addon", winptyCodeRe.test("const winptyNative = loadNativeModule('pty');") === true);
+  check(`node-pty@${nodePtyVersion} no longer has a winpty fallback (its WindowsPtyAgent never loads pty.node / names winpty)`, nodePtyHasNoWinpty);
+  check(`install.ps1's $WindowsBuildFloor (${installFloor}) equals the owner-declared floor (${OWNER_DECLARED_FLOOR})`, installFloor === OWNER_DECLARED_FLOOR);
+  console.log(failures === 0 ? "\n✅ ALL PASS — install.ps1's Windows build floor still equals the owner-declared floor." : `\n❌ ${failures} FAILURE(S) — install.ps1's $WindowsBuildFloor drifted from the owner-declared ${OWNER_DECLARED_FLOOR}.`);
+  process.exit(failures === 0 ? 0 : 1);
+}
 if (nodePtyMatches.length === 0) {
   fail(
     `found ZERO "_getWindowsBuildNumber() >= <N>" comparisons in ${windowsPtyAgentPath} (node-pty@` +

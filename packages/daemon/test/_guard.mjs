@@ -51,7 +51,24 @@ import { ambientScaledBudget } from "./_wait.mjs";
 // `globalThis.__LOOM_TEST_SPAWNED_PIDS__` is simply absent in a real daemon process, where the consuming
 // lookup is itself gated behind `inTestMode()` and never runs anyway. No test author has to do anything —
 // every test that imports this file first (the project-wide convention) gets this for free.
-const LOOM_TEST_SPAWNED_PIDS = new Set();
+// node-pty >= 1.2 reports `pid` as 0 synchronously on win32 (deferred ConPTY connect) and fills it in later,
+// so a pty root is registered LAZILY: the IPty is kept and its `.pid` resolved at lookup time (`has`), and a
+// non-positive pid is NEVER added.
+class LazyPidSet extends Set {
+  pendingPtys = [];
+  addPid(pid) { if (typeof pid === "number" && pid > 0) super.add(pid); }
+  deferPty(pty) { this.pendingPtys.push(pty); }
+  flush() {
+    this.pendingPtys = this.pendingPtys.filter((pty) => {
+      let pid;
+      try { pid = pty.pid; } catch { return false; }
+      if (typeof pid === "number" && pid > 0) { super.add(pid); return false; }
+      return true;
+    });
+  }
+  has(pid) { this.flush(); return super.has(pid); }
+}
+const LOOM_TEST_SPAWNED_PIDS = new LazyPidSet();
 globalThis.__LOOM_TEST_SPAWNED_PIDS__ = LOOM_TEST_SPAWNED_PIDS;
 
 // @decision 85ae7768 — companion registry: pid -> the VERIFIED OS creation time captured at registration,
@@ -396,8 +413,12 @@ function wrapSpawnLikeForTestRegistry(moduleExports, name, captureCreationTime =
     // must never prevent the REAL result from reaching the real caller.
     try {
       if (result && typeof result.pid === "number") {
-        LOOM_TEST_SPAWNED_PIDS.add(result.pid);
-        if (captureCreationTime) captureTestRegistryCreationTime(result.pid, registeredAt);
+        if (result.pid > 0) {
+          LOOM_TEST_SPAWNED_PIDS.addPid(result.pid);
+          if (captureCreationTime) captureTestRegistryCreationTime(result.pid, registeredAt);
+        } else {
+          LOOM_TEST_SPAWNED_PIDS.deferPty(result); // pid not known yet (node-pty 1.2 win32) — resolve at lookup
+        }
       }
     } catch { /* best-effort */ }
     return result;

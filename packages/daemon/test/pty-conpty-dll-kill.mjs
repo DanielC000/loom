@@ -204,6 +204,8 @@ async function runTrial(label, { useDllFlag, mode, expectForkAtLeastOne, failOnC
   const id = `conptydll-${label.replace(/[^a-z0-9-]/gi, "")}`;
   const spec = spawnSpecFor(mode);
   host.spawnShell({ id, cwd: tmpHome, command: spec.command, args: spec.args, geometry: { cols: 120, rows: 40 }, label });
+  // node-pty >= 1.2 defers the win32 ConPTY connect, so the shell's pid is null until its first output.
+  await waitUntil(() => host.live.get(id)?.pid != null, { label: `${label} spawnShell reports its real pid`, timeoutMs: 15000 });
   const parentPid = host.live.get(id)?.pid;
   check(`${label} spawnShell produced a real parent pid`, typeof parentPid === "number" && parentPid > 0);
 

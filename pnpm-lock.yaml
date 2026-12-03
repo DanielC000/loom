@@ -5,9 +5,9 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  node-pty@1.1.0:
-    hash: d7ae651c01ae4ad707ce46be4bb45ef1bac7f270d76e6faa1fc80f284344e594
-    path: patches/node-pty@1.1.0.patch
+  node-pty@1.2.0-beta.18:
+    hash: f02767818907313623599e37901d51640512a3161de9516761a23410db010509
+    path: patches/node-pty@1.2.0-beta.18.patch
 
 importers:
 
@@ -62,8 +62,8 @@ importers:
         specifier: ^3.1.2
         version: 3.2.1
       node-pty:
-        specifier: ^1.1.0
-        version: 1.1.0(patch_hash=d7ae651c01ae4ad707ce46be4bb45ef1bac7f270d76e6faa1fc80f284344e594)
+        specifier: 1.2.0-beta.18
+        version: 1.2.0-beta.18(patch_hash=f02767818907313623599e37901d51640512a3161de9516761a23410db010509)
       simple-git:
         specifier: ^3.27.0
         version: 3.36.0
@@ -1650,8 +1650,8 @@ packages:
       encoding:
         optional: true
 
-  node-pty@1.1.0:
-    resolution: {integrity: sha512-20JqtutY6JPXTUnL0ij1uad7Qe1baT46lyolh2sSENDd4sTzKZ4nmAFkeAARDKwmlLjPx6XKRlwRUxwjOy+lUg==}
+  node-pty@1.2.0-beta.18:
+    resolution: {integrity: sha512-3Rej3788OnasAwoSmTZhlCeUraJ9CQldtL5b571b9+3Nv47+PaxA5VPIGOOs+16OYQePTrC1Lrs8a9/df5WPRg==}
 
   node-releases@2.0.46:
     resolution: {integrity: sha512-GYVXHE2KnrzAfsAjl4uP++evGFCrAU1jta4ubEjIG7YWt/64Gqv66a30yKwWczVjA6j3bM4nBwH7Pk1JmDHaxQ==}
@@ -3767,7 +3767,7 @@ snapshots:
     dependencies:
       whatwg-url: 5.0.0
 
-  node-pty@1.1.0(patch_hash=d7ae651c01ae4ad707ce46be4bb45ef1bac7f270d76e6faa1fc80f284344e594):
+  node-pty@1.2.0-beta.18(patch_hash=f02767818907313623599e37901d51640512a3161de9516761a23410db010509):
     dependencies:
       node-addon-api: 7.1.1
 

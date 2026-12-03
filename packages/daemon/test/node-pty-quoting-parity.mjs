@@ -63,7 +63,7 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
 // DoD 6: record the exact node-pty version this run validated against, in the test's own output — so
 // a dependency bump is legible straight in a CI log, not something a reader has to go infer from
 // package.json separately.
-console.log(`[node-pty-quoting-parity] validating windowsCommandLine against the REAL node-pty@${nodePtyVersion} argsToCommandLine (installed) — daemon package.json currently pins "node-pty": "^1.1.0"`);
+console.log(`[node-pty-quoting-parity] validating windowsCommandLine against the REAL node-pty@${nodePtyVersion} argsToCommandLine (installed) — daemon package.json currently pins "node-pty": "1.2.0-beta.18"`);
 
 // --- DoD 4: positive-control the comparator BEFORE trusting any of its "match" verdicts below. An
 // always-equal comparator would pass every case silently — this card's own failure shape, reproduced

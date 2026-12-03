@@ -5767,6 +5767,19 @@ export class SessionService {
     // transcript so the context watcher cannot re-read it and re-flag exhaustion before the new
     // SessionStart lands, then spawn. A throw restores the engine id (and its prior resumability and
     // archive state) so a later resume still has something.
+    // The SAME restore a synchronous spawn throw runs, also run by an ASYNC spawn failure (win32 deferred
+    // connect: the failure arrives as an exit flagged spawnFailed — see onPtyExit). Declared BEFORE the
+    // live-flip so no statement sits between the flip and its reconciling try.
+    const restorePreRecycleState = (): void => {
+      if (previousEngineId) {
+        try { this.db.setEngineSessionId(sessionId, previousEngineId); this.db.setResumability(sessionId, previousResumability ?? "unknown"); } catch { /* best-effort — never mask the spawn failure */ }
+      }
+      // Restore the PRE-RECYCLE archive state verbatim (original timestamp, or null for a previously-live row).
+      try {
+        if (preArchivedAt != null) this.db.archiveSession(sessionId, preArchivedAt);
+        else if (this.db.getSession(sessionId)?.archivedAt != null) this.db.restoreSession(sessionId);
+      } catch { /* best-effort — never mask the spawn failure */ }
+    };
     this.db.setProcessState(sessionId, "live");
     try {
       this.db.clearEngineSessionId(sessionId);
@@ -5793,16 +5806,10 @@ export class SessionService {
         sessionName: composeRoleSessionName("assistant", project.name),
         harness: spawn.harness,
       });
+      this.asyncSpawnFailureCompensations.set(sessionId, restorePreRecycleState);
     } catch (e) {
       this.reconcileFailedSpawn(sessionId, e);
-      if (previousEngineId) {
-        try { this.db.setEngineSessionId(sessionId, previousEngineId); this.db.setResumability(sessionId, previousResumability ?? "unknown"); } catch { /* best-effort — never mask the spawn failure */ }
-      }
-      // Restore the PRE-RECYCLE archive state verbatim (original timestamp, or null for a previously-live row).
-      try {
-        if (preArchivedAt != null) this.db.archiveSession(sessionId, preArchivedAt);
-        else if (this.db.getSession(sessionId)?.archivedAt != null) this.db.restoreSession(sessionId);
-      } catch { /* best-effort — never mask the spawn failure */ }
+      restorePreRecycleState();
       // S-b: the old pty is dead, so non-durable carried alerts can only be re-queued if a live pty exists
       // (reconcileFailedSpawn/the failed spawn may have left none). With none they are DROPPED (durable
       // entries are re-driven from the DB on the next resume; the non-durable ones have no other home).
@@ -9940,11 +9947,24 @@ export class SessionService {
    * method — rather than left as separate statements in `index.ts` — so a test can drive the real
    * onExit-facing entry point instead of reaching into `clearRedriveInFlightForExit` directly.
    */
-  onPtyExit(sessionId: string): void {
+  onPtyExit(sessionId: string, info?: { spawnFailed?: boolean; code?: number | null }): void {
     this.db.setProcessState(sessionId, "exited");
     this.db.setBusy(sessionId, false);
     try { this.clearRedriveInFlightForExit(sessionId); } catch { /* never disturb the exit path */ }
+    // Take (and so clear) any pending compensation on EVERY exit; run it only for a spawn that failed
+    // asynchronously (win32 deferred connect: the failure arrives as an exit with no pid ever reported),
+    // so it gets the same compensation the synchronous-throw path runs.
+    const compensate = this.asyncSpawnFailureCompensations.get(sessionId);
+    this.asyncSpawnFailureCompensations.delete(sessionId);
+    if (info?.spawnFailed) {
+      try { this.db.setLastError(sessionId, `session spawn failed before it could start: the pty exited (code ${info.code ?? "unknown"}) before reporting a process id`); } catch { /* never disturb the exit path */ }
+      if (compensate) { try { compensate(); } catch { /* never disturb the exit path */ } }
+    }
   }
+
+  /** Restore steps for a spawn that returned successfully but may still fail ASYNCHRONOUSLY (exit with no pid).
+   *  Keyed by session id; consumed by the next {@link onPtyExit} for that session. */
+  private asyncSpawnFailureCompensations = new Map<string, () => void>();
 
   /**
    * Re-drive ONE still-undelivered durable `session_message_queued` event onto its recipient, idempotently.
@@ -17652,9 +17672,15 @@ export class SessionService {
       // false-exit-shaped `isAlive===false` must not skip this. `verifyRootDeadOrForceKill` confirms
       // the predecessor's own command line before force-killing (never a bare pid match — see
       // docs/decisions/2897acc4-command-line-identity-before-force-kill.md).
-      const verify = predecessorPid != null
-        ? await this.pty.verifyRootDeadOrForceKill(workerSessionId, predecessorPid, "recycle-predecessor", predecessorOwner)
-        : { pid: null, dead: true, identityConfirmed: null, forceKilled: false, checkFailed: false, identity: "mismatch" as const };
+      // A null pid before stop() (win32 deferred connect, a recycle within seconds of the predecessor's
+      // spawn) is re-resolved after the poll — getPid backfills lazily. Still alive with NO pid ⇒ nothing
+      // to verify against, so fail closed ("unreadable"), never proceed as dead.
+      const verifyPid = predecessorPid ?? this.pty.getPid(workerSessionId);
+      const verify = verifyPid != null
+        ? await this.pty.verifyRootDeadOrForceKill(workerSessionId, verifyPid, "recycle-predecessor", predecessorOwner)
+        : this.pty.isAlive(workerSessionId)
+          ? { pid: null, dead: false, identityConfirmed: null, forceKilled: false, checkFailed: true, identity: "unreadable" as const }
+          : { pid: null, dead: true, identityConfirmed: null, forceKilled: false, checkFailed: false, identity: "mismatch" as const };
       // Round 3 (M5): gate on `verify.identity` directly — the caller-facing three-way verdict — rather
       // than re-deriving one from `dead`/`identityConfirmed`/`checkFailed` by hand. REFUSE only on
       // "unreadable" (check-failed, or win32's creation-time-missing anomaly — genuinely unknown) or a
@@ -20495,7 +20521,7 @@ export class SessionService {
    * Stop ANY session by id (loom-platform `session_stop`; the cross-project analogue of
    * POST /api/sessions/:id/stop). graceful (Ctrl-C ×2, clean, default) | hard (pty.kill) — both
    * resumable + orphan-free (node-pty's conpty kill path walking _getConsoleProcessList() — not a Job
-   * Object, node-pty@1.1.0 has none). Unlike stopWorker this is NOT parent-scoped: the
+   * Object, node-pty 1.2 has none). Unlike stopWorker this is NOT parent-scoped: the
    * platform-lead is human-equivalent, above the manager/worker tree. Also reused, unmodified, as the
    * STOP half of the companion session-control ACT lever (card 305a54fb, `session_stop`) —
    * scope/roleFilter/Primitive-A enforcement live entirely in the lever (companion/capabilities.ts); this
@@ -21184,7 +21210,7 @@ export class SessionService {
    * Best-effort worktree-path-scoped process sweep for a worker being stopped (card 3564fd1e — the reap
    * gap: `stopWorker`/`killAllWorkers` used to do nothing beyond `pty.stop()`, which only kills the
    * worker's own pty tree — node-pty's conpty kill path walking _getConsoleProcessList() on Windows (not
-   * a Job Object, node-pty@1.1.0 has none) / node-pty's own containment on POSIX — plus, on exit,
+   * a Job Object, node-pty 1.2 has none) / node-pty's own containment on POSIX — plus, on exit,
    * `reapOrphanedDescendants`'s PID-tree walk, which only catches a survivor still parented under that
    * tree. Anything that already detached/re-parented away from it entirely (the same gap
    * `reapProcessesRootedInWorktree` exists to close for worktree removal and the pre-gate sweep) was never

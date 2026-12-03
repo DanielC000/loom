@@ -672,7 +672,11 @@ async function main(): Promise<void> {
       // Card cd390610: setProcessState/setBusy + clearing this recipient's own redrive-in-flight marks are
       // grouped into ONE SessionService entry point (onPtyExit) — see that method's own doc — so a test can
       // drive the real onExit-facing call rather than reaching into clearRedriveInFlightForExit directly.
-      sessions.onPtyExit(sessionId);
+      // node-pty's win32 ConPTY connect is deferred, so a launch failure (CreateProcess error, bad binary
+      // path) arrives HERE as an exit with no pid ever reported (`info.spawnFailed`) instead of as a
+      // synchronous createPty throw; onPtyExit records the same last-error and runs the same compensation
+      // (e.g. the companion in-place recycle's restore) the synchronous reconcile path does.
+      sessions.onPtyExit(sessionId, { spawnFailed: info.spawnFailed, code });
       // Read the exited row ONCE (null for non-DB shell terminals) — reused by the auto-archive
       // decision AND the transcript snapshot below. Best-effort: never disturb the exit path.
       let exited;

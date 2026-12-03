@@ -97,8 +97,16 @@ try {
     // `startedAt` is stamped only AFTER — never the reverse, which would wrongly expect the OS creation
     // time to precede a stamp taken before the process even existed.
     child = spawnPty("cmd.exe", [], { name: "xterm-color", cols: 80, rows: 30, cwd: tmpHome, env: process.env });
+    // node-pty 1.2's ConPTY connect is deferred: `child.pid` is 0 right after spawn. Pid 0 is the System Idle
+    // Process (a real CIM row with a non-null creationTime), so enumerating it early would "find" the wrong process.
+    await waitUntil(() => child.pid > 0, { timeoutMs: 10000, label: "node-pty deferred pid" }).catch(() => {});
+    check("[armWin32RootCreationTime wiring] the deferred pid became real (> 0) before any enumeration", child.pid > 0);
+    // Mirrors production's deferred-pid baseline (`armPidIdentity`'s identityBaselineMs): the moment the pid became known.
     const startedAt = Date.now();
+    check("[armWin32RootCreationTime wiring] enumerating pid 0 (System Idle Process) resolves null, never a row",
+      (await enumerateWin32SweepRowForPid(0)) === null);
     const row = await enumerateWin32SweepRowForPid(child.pid);
+    check("[armWin32RootCreationTime wiring] the enumerated row's own pid equals child.pid (never a wrong-process row)", row?.pid === child.pid);
     check("[armWin32RootCreationTime wiring] the filtered single-pid query found the real conpty child's row", row !== null);
     check("[armWin32RootCreationTime wiring] the row's own creationTime is non-null", row?.creationTime != null);
     // The empirical anchor this whole predicate rests on: a real conpty-spawned child's CIM-reported
