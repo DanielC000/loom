@@ -1574,6 +1574,10 @@ export const api = {
   // Recycle an exhausted Companion onto a FRESH engine session under the SAME session id (bindings, memory
   // and durable grants kept; queued alerts delivered; in-memory trust closed). Human-only loopback, no MCP
   // path. 409 with a reason (e.g. codex harness, not stopping in time).
+  // Card 3a21b728: human recycle of a context-exhausted manager / Platform Lead. `halted` = the ownership
+  // handoff did not fully transfer (the predecessor stays live); `failedSteps` names what did not move.
+  recycleExhaustedSession: (sessionId: string) =>
+    postErr<{ sessionId: string; session: Session; halted: boolean; failedSteps: string[] }>(`/api/sessions/${encodeURIComponent(sessionId)}/recycle`),
   recycleCompanionSession: (sessionId: string) =>
     postErr<{ sessionId: string; session: Session }>(`/api/companion/${encodeURIComponent(sessionId)}/recycle`),
   // Owner opt-in (card 1837a542): recycle this Companion automatically when its context is exhausted. Human-only

@@ -46,6 +46,29 @@ check("only the rate-limit park offers an action, and it is Clear / retry", () =
   }
 });
 
+check("context-exhausted offers the recycle action only to a manager or Platform Lead (card 3a21b728)", () => {
+  const exhausted = (role) => drainBlockReadout({ reason: "context-exhausted" }, role);
+  for (const role of ["manager", "platform"]) {
+    const r = exhausted(role);
+    assert.equal(r.action, "recycle-exhausted", role);
+    assert.equal(r.needs, "you", role);
+  }
+  // Every other role, and a role still unknown, gets no button.
+  for (const role of ["worker", "assistant", "auditor", "run", null, undefined]) assert.equal(exhausted(role).action, null, String(role));
+  assert.match(exhausted("worker").detail, /Its manager recycles it\./);
+  assert.match(exhausted(null).detail, /Spawn \+/, "a plain session is pointed at the real spawn control");
+  assert.match(exhausted("assistant").detail, /Companion page/);
+  // Same wording rules as every other readout; the role text must not read as the generic one.
+  for (const role of ["manager", "worker", "assistant", null]) {
+    const d = exhausted(role).detail;
+    assert.ok(!/[—–]/.test(d) && d.endsWith("."), `${role}: no dashes, ends in a full stop`);
+  }
+  assert.notEqual(exhausted("worker").detail, exhausted(null).detail);
+  // The role never changes any OTHER reason.
+  assert.equal(drainBlockReadout({ reason: "rate-limited" }, "manager").action, "clear-rate-limit");
+  assert.equal(drainBlockReadout({ reason: "busy" }, "manager").action, null);
+});
+
 check("the raw-terminal draft is named as the human's own unsent text, with no discard action", () => {
   const r = drainBlockReadout({ reason: "human-draft" });
   assert.match(r.detail, /You have unsent text in the terminal/);

@@ -789,7 +789,10 @@ check("the exact read/write split is unchanged by card 66b9e590's fail-closed fi
   // Card 0e742b2a added EIGHT compute-host members (human-only loopback REST, no MCP path): TWO READS (`hosts`, `projectHosts`) and
   // SIX WRITES (`probeHostKey`, `createHost`, `updateHost`, `deleteHost`, `doctorHost`, `setProjectHost`): 247→255 total,
   // 105→107 reads, 142→148 writes.
-  assert.equal(API_MEMBERS.total, 255, `api.ts now has ${API_MEMBERS.total} members, not 255`);
+  // Card 3a21b728 added ONE WRITE member, `recycleExhaustedSession` (POST /api/sessions/:id/recycle, human-only
+  // loopback REST, no MCP path): 255→256 total, 148→149 writes, reads unchanged.
+  assert.equal(API_MEMBERS.total, 256, `api.ts now has ${API_MEMBERS.total} members, not 256`);
+  assert.ok(API_MEMBERS.writes.has("recycleExhaustedSession"), "api.recycleExhaustedSession must classify as a WRITE (card 3a21b728)");
   for (const m of ["hosts", "projectHosts"]) assert.ok(API_MEMBERS.reads.has(m), `api.${m} must classify as a READ (card 0e742b2a)`);
   for (const m of ["probeHostKey", "createHost", "updateHost", "deleteHost", "doctorHost", "setProjectHost"]) assert.ok(API_MEMBERS.writes.has(m), `api.${m} must classify as a WRITE (card 0e742b2a)`);
   assert.ok(API_MEMBERS.reads.has("gitMainlineTrust"), "api.gitMainlineTrust must classify as a READ (card ab5b7f05)");
@@ -806,7 +809,7 @@ check("the exact read/write split is unchanged by card 66b9e590's fail-closed fi
   assert.ok(API_MEMBERS.writes.has("dismissNotices"), "api.dismissNotices must classify as a WRITE (card f549a0ae)");
   assert.ok(API_MEMBERS.writes.has("updateConnection"), "api.updateConnection must classify as a WRITE (card 923dfc9d)");
   assert.equal(API_MEMBERS.reads.size, 107, `api.ts now has ${API_MEMBERS.reads.size} reads, not 107`);
-  assert.equal(API_MEMBERS.writes.size, 148, `api.ts now has ${API_MEMBERS.writes.size} writes, not 148`);
+  assert.equal(API_MEMBERS.writes.size, 149, `api.ts now has ${API_MEMBERS.writes.size} writes, not 149`);
   assert.ok(API_MEMBERS.writes.has("addAgentConnection"), "api.addAgentConnection must classify as a WRITE (card b1df40f2)");
   // Card 61d32daf, pinned by name: the two reads are Tier-1 routes (gateway/trust-tier.ts) and the waiver pair is
   // the human-only escape from a card policy. A flipped verdict means re-reviewing that route's trust posture.

@@ -3,10 +3,11 @@
 // server-side by PtyHost.getDrainBlock). Unit-tested by test/drainBlock.mjs.
 import type { SessionDrainBlock, SessionDrainBlockReason } from "@loom/shared";
 
-/** A human action that already exists for a reason. Only the rate-limit park has a human route today
- *  (`POST /api/sessions/:id/rate-limit/clear`); the modal hold's Resume lives in its own notice above the
- *  terminal, and every other reason either clears on its own or is answered in the terminal itself. */
-export type DrainBlockAction = "clear-rate-limit" | null;
+/** A human action that already exists for a reason. The rate-limit park has `POST /api/sessions/:id/rate-limit/clear`,
+ *  and a context-exhausted manager or Platform Lead has `POST /api/sessions/:id/recycle` (card 3a21b728). The
+ *  modal hold's Resume lives in its own notice above the terminal, and every other reason either clears on
+ *  its own or is answered in the terminal itself. */
+export type DrainBlockAction = "clear-rate-limit" | "recycle-exhausted" | null;
 
 export interface DrainBlockReadout {
   /** Short state name, shown first. */
@@ -68,7 +69,21 @@ const READOUT: Record<SessionDrainBlockReason, DrainBlockReadout> = {
 
 /** The readout for a block, or null when nothing is holding the queue. An unknown reason (a newer daemon
  *  than this page) still says the queue is held rather than going silent. */
-export function drainBlockReadout(block: SessionDrainBlock | null | undefined): DrainBlockReadout | null {
+export function drainBlockReadout(block: SessionDrainBlock | null | undefined, role?: string | null): DrainBlockReadout | null {
   if (!block) return null;
-  return READOUT[block.reason] ?? { label: "Held", detail: "Loom is holding this session's queue.", needs: "self", action: null };
+  const base = READOUT[block.reason] ?? { label: "Held", detail: "Loom is holding this session's queue.", needs: "self", action: null };
+  if (block.reason !== "context-exhausted" || role === undefined) return base;
+  return { ...base, ...exhaustedByRole(role) };
+}
+
+/** Card 3a21b728: what a human can DO about a full context window depends on the session's role. Only a manager
+ *  or Platform Lead has a human recycle route. `role === undefined` (not loaded yet) keeps the generic text. */
+function exhaustedByRole(role: string | null): Pick<DrainBlockReadout, "detail" | "action"> {
+  const full = "The session's context window is full. Agent messages wait; your own messages still send.";
+  if (role === "manager" || role === "platform") {
+    return { detail: `${full} Recycle it onto a fresh session to carry on.`, action: "recycle-exhausted" };
+  }
+  if (role === "worker") return { detail: `${full} Its manager recycles it.`, action: null };
+  if (role === "assistant") return { detail: `${full} Recycle it from the Companion page.`, action: null };
+  return { detail: `${full} Start a fresh session with Spawn + at the top of the project page.`, action: null };
 }

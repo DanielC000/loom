@@ -151,8 +151,11 @@ authority either way).
   real residual risk — `TRANSCRIPT_ROOT_DENY_ROLES` already forces any re-resolved `"codex"` back to
   `"claude"` for those two roles unconditionally.
 - Do not add `spawnHumanAuthorized` threading to `spawnWorker` or any of the three recycle methods — none
-  has a human-REST caller (verified: `spawnWorker` has none; recycle is only reachable from
-  `worker_recycle`/`recycle_me` on the manager/platform MCP surfaces), so there is nothing to bypass for.
+  needs it. `spawnWorker` has no human-REST caller. `recycleManager`/`recyclePlatformLead` are reachable
+  from `recycle_me` on the manager/platform MCP surfaces AND, since card `3a21b728`, from the human-only
+  loopback route `POST /api/sessions/:id/recycle` (context-exhausted sessions only). That route passes no
+  override either: a recycle carries every forbidden-key field from the OLD row, so a human caller has
+  nothing to widen and nothing to bypass for. `recycleWorker` is still MCP-only (`worker_recycle`).
 - Do not drop `explicitRoleGrantCarryoverError`'s `TRANSCRIPT_ROOT_DENY_ROLES`-conditional `harness`
   filter, and do not widen it to exclude `harness` UNCONDITIONALLY for every explicit role — the
   conditional form is load-bearing in BOTH directions: dropping it entirely reopens

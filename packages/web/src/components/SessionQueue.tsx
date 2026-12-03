@@ -7,6 +7,7 @@ import {
 } from "../lib/queueDrafts";
 import { drainBlockReadout } from "../lib/drainBlock";
 import { ClearRateLimitButton } from "./RateLimitClear";
+import { RecycleExhaustedButton } from "./RecycleExhausted";
 import { Button, Dot } from "./ui";
 import { color, font, radius, fs } from "../theme";
 
@@ -85,7 +86,12 @@ export function SessionQueue({
   // Card c0990900: why the queue isn't draining, from the per-session poll only. The bulk grids (Overview,
   // Terminals) get no readout: their batched read carries no drainBlock, and the session row's copy can lag
   // an in-memory-only change such as a raw-terminal draft, so a stale reason there would mislead.
-  const readout = bulkMode ? null : drainBlockReadout(q.data?.drainBlock);
+  // Card 3a21b728: what a human can do about a full context depends on the session's role, which this strip
+  // only needs (and so only fetches, off the shared allSessions key) while the block IS context-exhausted.
+  const exhausted = !bulkMode && q.data?.drainBlock?.reason === "context-exhausted";
+  const roleQ = useQuery({ queryKey: ["allSessions"], queryFn: ({ signal }) => api.allSessions(signal), enabled: exhausted });
+  const role = exhausted && roleQ.data ? (roleQ.data.find((s) => s.id === sessionId)?.role ?? null) : undefined;
+  const readout = bulkMode ? null : drainBlockReadout(q.data?.drainBlock, role);
 
   // Reading the queue is the ONLY moment this component learns that an entry is gone — drained at a
   // turn boundary, re-minted under a fresh id, or deleted from another surface — and none of those
@@ -179,6 +185,7 @@ export function SessionQueue({
             {readout.detail}
           </span>
           {readout.action === "clear-rate-limit" && <ClearRateLimitButton sessionId={sessionId} size="sm" />}
+          {readout.action === "recycle-exhausted" && <RecycleExhaustedButton sessionId={sessionId} />}
         </div>
       )}
 

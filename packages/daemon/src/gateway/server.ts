@@ -137,6 +137,25 @@ const REMOTE_REPAINT_MIN_INTERVAL_MS = 1000;
 // guessing one (same reasoning as fleet-hub.ts's exported DIRTY_FLUSH_MS/MAX_EVENT_SUBSCRIPTIONS_PER_SOCKET).
 export const WS_MAX_PAYLOAD_BYTES = 8 * 1024 * 1024;
 
+/**
+ * The fixed handoff a HUMAN-triggered recycle seeds the successor with (`POST /api/sessions/:id/recycle`).
+ * The human writes no summary, so this states no session state: it only tells the successor where to
+ * re-orient. Rides inside recycleManager/recyclePlatformLead's own `[loom:continuation]` frame.
+ * @decision 3a21b728 — never put invented or derived state in here; a stale-looking handoff is worse than none.
+ */
+export function humanRecycleHandoff(role: "manager" | "platform"): string {
+  const reorient = role === "manager"
+    ? "Re-orient from your resume doc (its path is in your 'Where things live' block) and the board (tasks_list), " +
+      "run worker_list for any workers re-parented to you, and read their transcripts before acting."
+    : "Re-orient from your living resume doc and the platform board (a normal pickup) before acting.";
+  return (
+    "A human recycled your predecessor from the UI because its context was exhausted, so it wrote NO handoff " +
+    "summary and did not run /loom-session-end. Nothing in this note describes current state. " +
+    `${reorient} Do not assume the resume doc is current. ` +
+    "If your resume doc's newest entry predates this recycle, record that it may be stale before acting on it."
+  );
+}
+
 /** Unsent-bytes ceiling per /ws/term viewer socket (card 1baf6fb6). The replay ring is 256 KiB and a normal
  *  burst is well under 1 MiB, so 4 MiB leaves a busy-but-reading viewer far from it; a viewer past it has
  *  stopped reading and is closed (1013) — never the pty. Soft by one chunk (the check runs before the send). */
@@ -7233,6 +7252,50 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     } catch (e) {
       if (e instanceof RepinGrantsRefusalError) return reply.code(409).send({ error: e.message });
       throw e;
+    }
+  });
+  // Human recycle of a CONTEXT-EXHAUSTED manager / Platform Lead onto a fresh successor (card 3a21b728).
+  // HUMAN-only loopback REST, deliberately NO MCP tool (unlisted in trust-tier.ts, so Tier-0 loopback). It
+  // reuses recycleManager / recyclePlatformLead UNCHANGED (their own guards still refuse: barred project,
+  // halted successor, already recycled) and seeds the successor with a fixed, state-free handoff because the
+  // human writes no summary. A worker is its manager's to recycle; a companion has its own route above; a
+  // plain session has no recycle primitive.
+  // @decision 3a21b728 — never add an MCP tool for this, and never relax the exhausted/live/superseded refusals.
+  app.post("/api/sessions/:id/recycle", async (req, reply) => {
+    const id = (req.params as { id: string }).id;
+    const session = deps.db.getSession(id);
+    if (!session) return reply.code(404).send({ error: "session not found" });
+    if (session.role === "assistant") {
+      return reply.code(409).send({ error: "a companion recycles through POST /api/companion/:sessionId/recycle" });
+    }
+    if (session.role === "worker") {
+      return reply.code(409).send({ error: "a worker is recycled by its manager (worker_recycle), not from here" });
+    }
+    if (session.role !== "manager" && session.role !== "platform") {
+      return reply.code(409).send({ error: `a ${session.role ?? "plain"} session cannot be recycled; start a fresh session instead` });
+    }
+    if (session.contextExhaustedAt == null) {
+      return reply.code(409).send({ error: "this session's context is not exhausted; recycle is only offered to recover an exhausted session (nothing was changed)" });
+    }
+    if (session.archivedAt || session.processState !== "live") {
+      return reply.code(409).send({ error: "this session is not live; nothing to recycle (nothing was changed)" });
+    }
+    if (deps.db.hasSuccessor(id)) {
+      return reply.code(409).send({ error: "this session has already been recycled; its successor is live (nothing was changed)" });
+    }
+    try {
+      if (session.role === "manager") {
+        const fresh = await deps.sessions.recycleManager(id, humanRecycleHandoff("manager"));
+        const haltEvent = deps.db.listEventsForSession(fresh.id).find((e) => e.kind === "recycle_ownership_transfer_failed");
+        if (haltEvent) {
+          return { sessionId: id, session: fresh, halted: true, failedSteps: haltEvent.detail?.failedSteps ?? [] };
+        }
+        return { sessionId: id, session: fresh, halted: false, failedSteps: [] };
+      }
+      const fresh = await deps.sessions.recyclePlatformLead(id, humanRecycleHandoff("platform"));
+      return { sessionId: id, session: fresh, halted: false, failedSteps: [] };
+    } catch (e) {
+      return reply.code(409).send({ error: (e as Error).message });
     }
   });
   // Manual per-session rate-limit override + retry-now (HUMAN/REST only — trust boundary like
