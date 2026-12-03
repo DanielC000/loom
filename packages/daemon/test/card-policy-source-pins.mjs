@@ -91,7 +91,7 @@ const throwsLoudly = (fn) => { try { fn(); return false; } catch (e) { return /a
     const runningGuard = gi >= 0 && tracked.slice(key + gi + RUNNING_GUARD.length, call).length < 80;
     const conf = methodSlice(text, "  async confirmWorkerMerge(");
     const backstop = locate(conf, "mergePolicyRefusal(") < locate(conf, "resolveConfig(");
-    const squash = locate(conf, "const squashTip =");
+    const squash = locate(conf, "let squashTip: string | undefined =");
     const pre = locate(conf, "mergePolicyRefusal(workerSessionId, { pinnedTip: squashTip })", squash);
     const preSquashPinned = pre > squash && pre < locate(conf, "this.checkMainlineMove(", squash);
     const def = methodSlice(text, "  async mergePolicyRefusal(");
@@ -108,9 +108,24 @@ const throwsLoudly = (fn) => { try { fn(); return false; } catch (e) { return /a
     if (at < start) throw new Error("anchor not found: running guard before the policy call");
     return text.slice(0, at) + "true" + text.slice(at + RUNNING_GUARD.length);
   };
+  // Control mutant: inside confirmWorkerMerge only, swap the pinned re-check for a no-op token and re-insert it right after the first checkMainlineMove( that follows the squashTip declaration.
+  const PINNED_RECHECK = "mergePolicyRefusal(workerSessionId, { pinnedTip: squashTip })";
+  const movePinnedRecheckAfterMainlineMove = (text) => {
+    const start = locate(text, "  async confirmWorkerMerge(");
+    const decl = locate(text, "let squashTip: string | undefined =", start);
+    const pre = locate(text, PINNED_RECHECK, decl);
+    const mv = locate(text, "this.checkMainlineMove(", decl);
+    const noop = text.slice(0, pre) + "noopToken(workerSessionId)" + text.slice(pre + PINNED_RECHECK.length);
+    const mv2 = locate(noop, "this.checkMainlineMove(", decl);
+    if (!(pre < mv)) throw new Error("anchor order unexpected");
+    const eol = locate(noop, "\n", mv2);
+    return noop.slice(0, eol) + " " + PINNED_RECHECK + ";" + noop.slice(eol);
+  };
   const r2 = p2(svc);
   check(`(P2) mergePolicyRefusal( occurs 5 times in service.ts: the definition + the 3 merge sites + the pre-squash pinned-tip re-check (got ${r2.calls})`, r2.calls === 5);
-  check("(P2) the pre-squash re-check passes the PINNED squash tip and sits between `const squashTip` and checkMainlineMove", r2.preSquashPinned);
+  check("(P2) the pre-squash re-check passes the PINNED squash tip and sits between `let squashTip` and checkMainlineMove", r2.preSquashPinned);
+  check("(c2) CONTROL (positive): moving the pinned re-check after checkMainlineMove flips the pre-squash predicate to false", p2(movePinnedRecheckAfterMainlineMove(svc)).preSquashPinned === false);
+  check("(c2) CONTROL (positive): dropping `pinnedTip:` from the re-check flips the pre-squash predicate to false", throwsLoudly(() => p2(svc.replace("mergePolicyRefusal(workerSessionId, { pinnedTip: squashTip })", "mergePolicyRefusal(workerSessionId)"))) || p2(svc.replace("mergePolicyRefusal(workerSessionId, { pinnedTip: squashTip })", "mergePolicyRefusal(workerSessionId)")).preSquashPinned === false);
   check("(P2) the batch loop judges each candidate at the tip its reviewed-tip verdict read (verifiedTip), mirroring the solo pin", r2.batchPinned);
   check("(P2) mergePolicyRefusal exempts on the worker's own proven-landed branch, and reads neither mergedSha nor the column", r2.noCardLevelExemption);
   check("(P2) the tracked wrapper runs it after the lineage key and BEFORE pendingOps.attach (so a refusal mints no op)", r2.trackedOrder);
