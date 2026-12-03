@@ -8,6 +8,7 @@ import {
 import { drainBlockReadout } from "../lib/drainBlock";
 import { ClearRateLimitButton } from "./RateLimitClear";
 import { RecycleExhaustedButton } from "./RecycleExhausted";
+import { DiscardDraftButton } from "./DiscardDraft";
 import { Button, Dot } from "./ui";
 import { color, font, radius, fs } from "../theme";
 
@@ -189,6 +190,7 @@ export function SessionQueue({
           </span>
           {readout.action === "clear-rate-limit" && <ClearRateLimitButton sessionId={sessionId} size="sm" />}
           {readout.action === "recycle-exhausted" && !hideRecycle && <RecycleExhaustedButton sessionId={sessionId} />}
+          {readout.action === "discard-draft" && <DiscardDraftButton sessionId={sessionId} />}
         </div>
       )}
 

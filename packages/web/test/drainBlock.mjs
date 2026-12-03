@@ -3,8 +3,8 @@
 // helper and are asserted here:
 //   - no block → no readout;
 //   - every daemon reason has its own plain-words readout (no em-dashes, ends in a full stop);
-//   - only the rate-limit park offers an action (the one human route that exists);
-//   - the human-draft readout tells the human about their own unsent text and offers NO discard action;
+//   - only the rate-limit park and the unsent terminal draft offer an action (card a33bdfc0 added the draft's);
+//   - the human-draft readout tells the human about their own unsent text and offers the confirm-gated discard;
 //   - the reasons that need the human are marked so, the self-clearing ones are not;
 //   - an unknown reason from a newer daemon still reads as held rather than going silent.
 // Run standalone: node --experimental-strip-types packages/web/test/drainBlock.mjs
@@ -39,10 +39,11 @@ check("every reason has a plain-words readout", () => {
   assert.equal(labels.size, REASONS.length, "each reason reads differently");
 });
 
-check("only the rate-limit park offers an action, and it is Clear / retry", () => {
+check("only the rate-limit park and the terminal draft offer an action", () => {
   for (const reason of REASONS) {
     const r = drainBlockReadout({ reason });
-    assert.equal(r.action, reason === "rate-limited" ? "clear-rate-limit" : null, reason);
+    const expected = reason === "rate-limited" ? "clear-rate-limit" : reason === "human-draft" ? "discard-draft" : null;
+    assert.equal(r.action, expected, reason);
   }
 });
 
@@ -69,10 +70,10 @@ check("context-exhausted offers the recycle action only to a manager or Platform
   assert.equal(drainBlockReadout({ reason: "busy" }, "manager").action, null);
 });
 
-check("the raw-terminal draft is named as the human's own unsent text, with no discard action", () => {
+check("the raw-terminal draft is named as the human's own unsent text, with the discard action (card a33bdfc0)", () => {
   const r = drainBlockReadout({ reason: "human-draft" });
   assert.match(r.detail, /You have unsent text in the terminal/);
-  assert.equal(r.action, null);
+  assert.equal(r.action, "discard-draft");
   assert.equal(r.needs, "you");
 });
 

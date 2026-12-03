@@ -1396,6 +1396,113 @@ export function nextRawDraftState(
   return { text, submitted: null, images, imageSubmit: false };
 }
 
+/** Escape sequences that never change the composer's text, so they leave a draft's reconstruction exact:
+ *  focus-in / focus-out reports (xterm sends them on focus change) and Shift+Tab (the permission-mode cycle). */
+const DRAFT_NEUTRAL_SEQUENCES = ["\x1b[I", "\x1b[O", "\x1b[Z"];
+let draftGraphemeSegmenter: Intl.Segmenter | null = null;
+/** True when `prev` and `ch` (adjacent draft characters) fall in ONE grapheme: the engine erases them with one
+ *  backspace, so one tracked unit is not one backspace. Covers combining marks, ZWJ, halfwidth voiced marks,
+ *  conjoining jamo and Prepend characters alike. Two ASCII characters never join (CR LF is never tracked text). */
+function draftCharsJoin(prev: string, ch: string): boolean {
+  if (prev.charCodeAt(0) < 0x80 && ch.charCodeAt(0) < 0x80) return false;
+  draftGraphemeSegmenter ??= new Intl.Segmenter(undefined, { granularity: "grapheme" });
+  return draftGraphemeSegmenter.segment(prev + ch).containing(0)!.segment.length > 1;
+}
+
+/**
+ * Card a33bdfc0: is `rawDraftText` still an EXACT copy of what sits in the engine's composer, one tracked
+ * unit per engine backspace? Inexact after: any key that edits by position or pulls text in (arrow / Home /
+ * End / history keys, Tab completion, readline Ctrl or Alt edits); bytes after a free in the same chunk (the
+ * parser reports only the first free); ANY bracketed paste (the engine can collapse it to a `[Pasted text #N
+ * +M lines]` placeholder, and keeps the C0 bytes inside it that both trackers drop); ANY UTF-16 surrogate (an
+ * emoji is 2 units but 1 backspace); ANY typed character that joins the one before it into one grapheme
+ * (`draftCharsJoin`: a combining mark, ZWJ, halfwidth voiced mark, conjoining jamo, …). `prevText` is the draft
+ * text before this chunk, so a joiner typed in its own chunk is checked against the character it lands after.
+ * PURE + exported for the test.
+ *
+ * Sticky until a real free (Enter / Ctrl-C / kill-line outside a paste, or a lone Esc): NOT reset by a
+ * backspace-to-empty, because an Up-arrow history recall fills the composer without moving `composerLen`.
+ * Errs toward true: an inexact draft is refused for discard, never cleared on a guess.
+ */
+export function nextRawDraftInexact(prev: boolean, data: string, imageKey?: string, prevText = ""): boolean {
+  if (data === ESC_KEY) return false;
+  let inexact = prev;
+  let inPaste = false;
+  // The draft's tail as backspaces and typing move it, without copying `prevText`: its first `kept` units, then `added`.
+  let kept = prevText.length;
+  const added: string[] = [];
+  for (let i = 0; i < data.length; i++) {
+    const c = data.charCodeAt(i);
+    if (!inPaste && imageKey && data.startsWith(imageKey, i)) { i += imageKey.length - 1; continue; }
+    if (c >= 0xd800 && c <= 0xdfff) { inexact = true; continue; }
+    if (c === 0x1b) {
+      if (data.startsWith(BRACKET_PASTE_START, i)) { inPaste = true; inexact = true; i += BRACKET_PASTE_START.length - 1; continue; }
+      if (data.startsWith(BRACKET_PASTE_END, i)) { inPaste = false; i += BRACKET_PASTE_END.length - 1; continue; }
+      if (inPaste) continue;
+      const neutral = DRAFT_NEUTRAL_SEQUENCES.find((s) => data.startsWith(s, i));
+      if (neutral) { i += neutral.length - 1; continue; }
+      return true;
+    }
+    if (inPaste) continue;
+    if (c === 0x0d || c === 0x0a || c === 0x03 || c === 0x15) {
+      // A free: the draft starts over. The parser ignores everything after the first free in a chunk, so
+      // any trailing byte means the reconstruction already disagrees with the terminal.
+      if (i < data.length - 1) return true;
+      inexact = false;
+      continue;
+    }
+    if (c === 0x7f || c === 0x08) {
+      if (added.length > 0) added.pop();
+      else if (kept > 0) kept--;
+      continue;
+    }
+    if (c >= 0x20) {
+      const ch = data[i]!;
+      const before = added.length > 0 ? added[added.length - 1]! : kept > 0 ? prevText[kept - 1]! : "";
+      if (before && draftCharsJoin(before, ch)) inexact = true;
+      added.push(ch);
+      continue;
+    }
+    return true; // any other C0 control: Tab, Ctrl-A/E/K/W/Y, …
+  }
+  return inexact;
+}
+
+/** Card a33bdfc0: `PtyHost.peekHumanDraft`'s shape (served by `POST /api/sessions/:id/draft/peek`). */
+export interface HumanDraftPeek {
+  harness: "claude" | "codex" | "shell" | "canned";
+  present: boolean;
+  /** Draft units the daemon counts (characters plus image chips): what a discard erases. */
+  units: number;
+  exact: boolean;
+  /** The draft verbatim; "" unless `exact`. */
+  text: string;
+  images: number;
+  /** `humanDraftHash` of the shown draft; null unless `exact`. */
+  hash: string | null;
+  /** Why a present draft is not `exact`; null when it is exact or absent. */
+  inexactReason: HumanDraftInexactReason | null;
+}
+
+/** Card a33bdfc0: "untracked-input" = a key or character the tracker can't replay one-for-one (see
+ *  `nextRawDraftInexact`); "typed-during-clear" / "prompt-during-clear" = a discard burst stopped part-way. */
+export type HumanDraftInexactReason = "untracked-input" | "typed-during-clear" | "prompt-during-clear";
+
+/** Card a33bdfc0: why `discardHumanDraft` refused. Each maps to a 409 on the route; none carries text. */
+export type HumanDraftDiscardRefusal =
+  | "codex" | "shell" | "not-live" | "not-ready" | "screen-prompt" | "in-progress"
+  | "no-draft" | "draft-inexact" | "draft-changed";
+
+export type HumanDraftDiscardResult =
+  | { ok: true; units: number; textLength: number; images: number }
+  | { ok: false; reason: HumanDraftDiscardRefusal };
+
+/** Card a33bdfc0: the fingerprint the session page's discard confirm sends back, so the daemon clears only
+ *  the exact draft the human was shown. Hashes the text and the image-chip count together. */
+export function humanDraftHash(text: string, images: number): string {
+  return createHash("sha256").update(JSON.stringify({ text, images }), "utf8").digest("hex");
+}
+
 /**
  * The CLI's "paste image from clipboard" key as the DAEMON host's OS delivers it: the CLI reads the
  * clipboard of the machine the daemon runs on, and binds Alt+V (ESC v) on Windows, Ctrl+V (0x16)
@@ -3395,8 +3502,20 @@ interface Live {
                         // The PRECISE collision signal (supersedes the old keystroke time-grace). Tracked in writeStdin.
   // Card 0f9268cc: the TEXT-carrying twin of `composerLen` — same lifecycle (nextRawDraftState mirrors
   // nextComposerLen's parsing), tracked ONLY so writeStdin can capture the composed text into
-  // `lastRawSubmit` at the moment of a genuine Enter-submit. Never read outside writeStdin.
+  // `lastRawSubmit` at the moment of a genuine Enter-submit. Read outside writeStdin by exactly one
+  // reader: the human discard-draft route (`peekHumanDraft` / `discardHumanDraft`, card a33bdfc0), which
+  // shows it in a confirm and clears it only while `rawDraftInexact` is false.
   rawDraftText: string;
+  // Card a33bdfc0: true once a key arrived that `rawDraftText` cannot replay (arrow / history / Tab /
+  // Ctrl-edit) — see `nextRawDraftInexact`. Sticky until a real free. An inexact draft is never discarded.
+  rawDraftInexact: boolean;
+  // Card a33bdfc0: the discard burst currently being written, null otherwise. `writeStdin` flips
+  // `aborted` when the human types mid-burst so the remaining backspaces are never written over new text.
+  draftDiscard?: { aborted: boolean } | null;
+  // Card a33bdfc0: why a discard burst stopped early ("typed": a human keystroke; "prompt": a write ptyWrite would
+  // drop). The DELs already written are not tracked, so the draft stays inexact (held, never zeroed); this only
+  // names that cause for the confirm. Cleared whenever `rawDraftInexact` returns to false (a real free).
+  rawDraftDiscardStopped?: "typed" | "prompt" | null;
   // Card d9af5472: count of image-paste chips (`[Image #N]`) in the raw draft, each tracked as ONE unit — the
   // text-less companion of `rawDraftText`, so an image-only Enter can still arm the human-submit hold.
   rawDraftImages: number;
@@ -7183,6 +7302,7 @@ export class PtyHost {
       composerOwnerLineage: null,
       rawDraftText: "",
       rawDraftImages: 0,
+      rawDraftInexact: false,
       pending: [],
       stopping: false,
       drainHeld: false,
@@ -7535,7 +7655,7 @@ export class PtyHost {
       // hook/readiness/drain paths), but the Live shape is shared, so seed neutral values.
       busy: false, busyPersistDirty: false, ready: true, readyFallbackTimer: null, busySince: null, contextExhausted: false, // a shell is ready immediately — no fallback timer is ever armed for it
       mcpSeen: true, mcpSeenWaiters: [], mcpRouterSeenAt: new Map(), // a shell/canned entry never mounts loom-orchestration — inert/unreachable, seeded true like ready
-      lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0,
+      lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false,
       pending: [], stopping: false, drainHeld: false, rateLimited: false, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
       pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null, pendingRawOwnerSubmitSeq: null,
       raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, raceDiscardedOwnerSubmitReason: null, ownerAttributionSeq: 0,
@@ -8880,7 +9000,7 @@ export class PtyHost {
       logBroken: false,
       busy: false, busyPersistDirty: false, ready: true, readyFallbackTimer: null, busySince: null, contextExhausted: false, // a canned entry is ready immediately — no fallback timer is ever armed for it
       mcpSeen: true, mcpSeenWaiters: [], mcpRouterSeenAt: new Map(), // a shell/canned entry never mounts loom-orchestration — inert/unreachable, seeded true like ready
-      lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0,
+      lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false,
       pending: [], stopping: false, drainHeld: false, rateLimited: false, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
       pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null, pendingRawOwnerSubmitSeq: null,
       raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, raceDiscardedOwnerSubmitReason: null, ownerAttributionSeq: 0,
@@ -12743,6 +12863,87 @@ export class PtyHost {
   }
 
   /**
+   * Card a33bdfc0: the human's raw-terminal draft as the session page's discard confirm shows it. `text`
+   * is "" whenever the reconstruction is not exact (see `nextRawDraftInexact`): the confirm must show the
+   * exact text it would discard, so an inexact draft shows none. `null` for an unknown or dead session.
+   */
+  peekHumanDraft(sessionId: string): HumanDraftPeek | null {
+    if (this.liveCodex.has(sessionId)) return { harness: "codex", present: false, text: "", images: 0, units: 0, exact: false, hash: null, inexactReason: null };
+    const live = this.live.get(sessionId);
+    if (!live?.alive || live.killed) return null;
+    // A host shell has no composer. A "canned" entry (the web e2e's test-only seed) tracks a draft exactly as
+    // a claude one does, through the same writeStdin path, so it is treated the same.
+    if (live.kind === "shell") return { harness: "shell", present: false, text: "", images: 0, units: 0, exact: false, hash: null, inexactReason: null };
+    const present = live.composerLen > 0;
+    const exact = present && !live.rawDraftInexact && live.composerLen === live.rawDraftText.length + live.rawDraftImages;
+    const stopped = live.rawDraftDiscardStopped;
+    return {
+      harness: live.kind, present, units: live.composerLen, exact,
+      text: exact ? live.rawDraftText : "", images: exact ? live.rawDraftImages : 0,
+      hash: exact ? humanDraftHash(live.rawDraftText, live.rawDraftImages) : null,
+      inexactReason: !present || exact ? null
+        : stopped === "typed" ? "typed-during-clear" : stopped === "prompt" ? "prompt-during-clear" : "untracked-input",
+    };
+  }
+
+  /**
+   * Card a33bdfc0: clear the human's raw-terminal draft, HUMAN-only (the loopback REST route; never an MCP
+   * tool). Refuses unless the current draft is exact and hashes to `hash`, the one the human was shown.
+   * Writes only DEL bytes, one per draft unit, so it cannot submit. Delivery stays held until the burst has
+   * been written, then the draft state is zeroed and the queue drains as after a human's own clear. A
+   * human keystroke or an on-screen prompt mid-burst stops it, leaving the draft held and inexact.
+   */
+  discardHumanDraft(sessionId: string, hash: string): HumanDraftDiscardResult {
+    if (this.liveCodex.has(sessionId)) return { ok: false, reason: "codex" };
+    const live = this.live.get(sessionId);
+    if (!live?.alive || live.killed) return { ok: false, reason: "not-live" };
+    if (live.kind === "shell") return { ok: false, reason: "shell" };
+    // A session being stopped or mid startup cycle is not-ready whatever its screen shows.
+    if (live.stopping || live.startupCycleInFlight) return { ok: false, reason: "not-ready" };
+    // The burst is written as "chunk" writes: refuse exactly when ptyWrite would drop them, so an all-dropped
+    // burst can never reach `done` and zero the draft. A read-only check: a refused discard never engages a hold
+    // (no owner alert, no escalation timer). Checked before the remaining not-ready tests, whose boot-dialog
+    // test also reads `modalWriteBlocked` and would call a held prompt "starting".
+    if (this.loomWriteDropped(live, "chunk")) return { ok: false, reason: "screen-prompt" };
+    if (!live.ready || this.isBlockedOnUnresolvedBootDialog(live)) return { ok: false, reason: "not-ready" };
+    if (live.draftDiscard) return { ok: false, reason: "in-progress" };
+    const peek = this.peekHumanDraft(sessionId);
+    if (!peek?.present) return { ok: false, reason: "no-draft" };
+    if (!peek.exact) return { ok: false, reason: "draft-inexact" };
+    if (peek.hash !== hash) return { ok: false, reason: "draft-changed" };
+    const units = live.composerLen;
+    const textLength = live.rawDraftText.length;
+    const images = live.rawDraftImages;
+    const token = { aborted: false };
+    live.draftDiscard = token;
+    // eslint-disable-next-line no-console
+    console.log(`[draft-discard] ${sessionId} clearing the human's terminal draft: units=${units} images=${images}`);
+    const stop = (): boolean => {
+      if (!token.aborted && this.loomWriteDropped(live, "chunk")) {
+        token.aborted = true;
+        live.rawDraftInexact = true;
+        live.rawDraftDiscardStopped = "prompt";
+      }
+      return token.aborted;
+    };
+    this.writeChunked(sessionId, BACKSPACE.repeat(units), () => {
+      if (live.draftDiscard === token) live.draftDiscard = null;
+      if (token.aborted) {
+        // eslint-disable-next-line no-console
+        console.log(`[draft-discard] ${sessionId} stopped before the end (new input or an on-screen prompt); the draft stays held`);
+        return;
+      }
+      live.composerLen = 0;
+      live.rawDraftText = "";
+      live.rawDraftImages = 0;
+      live.rawDraftInexact = false;
+      live.rawDraftDiscardStopped = null;
+      if (this.live.get(sessionId) === live && live.alive && !live.killed) this.drainPending(sessionId);
+    }, false, stop);
+    return { ok: true, units, textLength, images };
+  }
+
+  /**
    * Clear a phantom 'busy' (busy with no engine output for a stale window) so its queue can drain.
    * @decision sha:52018dc1 — a session's FIRST turn uses the much shorter FIRST_TURN_STALE_MS, not
    * busyStaleMs, so a broken pre-first-turn kickoff surfaces fast instead of masked as ordinary "busy".
@@ -12999,6 +13200,16 @@ export class PtyHost {
   private modalWriteBlocked(live: Live): boolean {
     if (live.midSessionModal) return true;
     return !!live.modalCandidate && !!live.role && (BOOT_DIALOG_DETECTOR_ROLES as readonly string[]).includes(live.role) && this.isPastBoot(live);
+  }
+
+  /** True when `ptyWrite` drops a NON-human write with this tag: `modalWriteBlocked`, or the generation whose body
+   *  was refused (below). ptyWrite's chokepoint and the discard burst's refusal and stop all read this, so they agree.
+   *  @decision 20ff76de — once a generation's body paste was refused, EVERY later write of that generation is refused too, even if the
+   *  settle already dropped the candidate: a torn body, a stray Enter into the empty composer or a duplicate otherwise. Cleared per new generation. */
+  private loomWriteDropped(live: Live, tag: string): boolean {
+    if (MODAL_HOLD_EXEMPT_TAGS.has(tag)) return false;
+    const bodyRefused = live.modalBodyRefusedGen != null && live.modalBodyRefusedGen === live.submitGeneration;
+    return this.modalWriteBlocked(live) || bodyRefused;
   }
 
   /** Epoch-ms the live session has been held on a mid-session modal; null = not held / not live. */
@@ -13407,10 +13618,7 @@ export class PtyHost {
     // A refused write on a candidate-only session (a modal Loom currently detects) ENGAGES the hold, parking
     // the delivery that tried to write (unless the candidate's dismissal is settling: refused, not engaged), so no path
     // (drain/requeue/heal/retry/kickoff) can type into it.
-    // @decision 20ff76de — once a generation's body paste was refused, EVERY later write of that generation is refused too, even if the
-    // settle already dropped the candidate: a torn body, a stray Enter into the empty composer or a duplicate otherwise. Cleared per new generation.
-    const bodyRefused = live.modalBodyRefusedGen != null && live.modalBodyRefusedGen === live.submitGeneration;
-    if (!human && !MODAL_HOLD_EXEMPT_TAGS.has(tag) && (this.modalWriteBlocked(live) || bodyRefused)) {
+    if (!human && this.loomWriteDropped(live, tag)) {
       if (tag === "bracket-start") live.modalBodyRefusedGen = live.submitGeneration;
       this.modalBlockedEngaging(sessionId, live);
       // eslint-disable-next-line no-console
@@ -16011,9 +16219,20 @@ export class PtyHost {
       // doc. A genuine Enter-submit freezes the composed text into lastRawSubmit for the paste-tripwire;
       // any OTHER free (Ctrl-C/kill-line/Esc/backspace-to-empty) just resets the accumulator, same as
       // composerLen, with no tripwire baseline captured (nothing will be recorded to the transcript).
+      const prevDraftText = live.rawDraftText;
       const draft = nextRawDraftState(live.rawDraftText, data, imageKey, live.rawDraftImages);
       live.rawDraftText = draft.text;
       live.rawDraftImages = draft.images;
+      // Card a33bdfc0: a human keystroke mid-way through a discard burst stops the rest of the burst (the
+      // human's new bytes are already behind the chunks written so far) and leaves the draft inexact, so
+      // delivery stays held and nothing is cleared on a guess.
+      if (live.draftDiscard && !live.draftDiscard.aborted) {
+        live.draftDiscard.aborted = true;
+        live.rawDraftInexact = true;
+        live.rawDraftDiscardStopped = "typed";
+      }
+      live.rawDraftInexact = nextRawDraftInexact(live.rawDraftInexact, data, imageKey, prevDraftText);
+      if (!live.rawDraftInexact) live.rawDraftDiscardStopped = null; // a real free: the stopped draft is gone
       if (draft.submitted !== null) {
         live.lastRawSubmit = draft.submitted;
         // Card b4b9b707: same capture, SEPARATE field/lifecycle — see Live.pendingRawOwnerSubmit's doc.
@@ -16049,8 +16268,10 @@ export class PtyHost {
    * input buffer (long worker reports / pastes arrived cut off), so split large writes and let the
    * console host drain between them. Keystroke-sized writes go in a single chunk; `done` fires
    * after the last chunk (submit() uses it to send Enter only once the whole turn has landed).
+   * `abort` (card a33bdfc0, optional, default none) is checked before each chunk; once it returns true no
+   * further chunk is written and `done` fires as on any other exit. Omitted, every write is unchanged.
    */
-  private writeChunked(sessionId: string, text: string, done?: () => void, human = false): void {
+  private writeChunked(sessionId: string, text: string, done?: () => void, human = false, abort?: () => boolean): void {
     const pinned = this.live.get(sessionId);
     // Card 9ed20572: `done` must fire on every exit path of the SAME Live (death/kill/empty) — a
     // skipped `done` here would leave the caller's own busy/cleanup bookkeeping stuck forever if the
@@ -16077,6 +16298,7 @@ export class PtyHost {
     const step = (): void => {
       if (this.live.get(sessionId) !== pinned) return; // respawned — stale chunks never reach the new pty
       if (!pinned.alive || pinned.killed) { finish(); return; }
+      if (abort?.()) { finish(); return; }
       const end = surrogateSafeChunkEnd(text, i, PTY_WRITE_CHUNK_UNITS);
       this.ptyWrite(sessionId, pinned, text.slice(i, end), "chunk", human);
       i = end;

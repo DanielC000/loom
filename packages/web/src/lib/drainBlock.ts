@@ -4,10 +4,11 @@
 import type { SessionDrainBlock, SessionDrainBlockReason } from "@loom/shared";
 
 /** A human action that already exists for a reason. The rate-limit park has `POST /api/sessions/:id/rate-limit/clear`,
- *  and a context-exhausted manager or Platform Lead has `POST /api/sessions/:id/recycle` (card 3a21b728). The
- *  modal hold's Resume lives in its own notice above the terminal, and every other reason either clears on
- *  its own or is answered in the terminal itself. */
-export type DrainBlockAction = "clear-rate-limit" | "recycle-exhausted" | null;
+ *  a context-exhausted manager or Platform Lead has `POST /api/sessions/:id/recycle` (card 3a21b728), and an unsent
+ *  terminal draft has a confirm-gated discard (`POST /api/sessions/:id/draft/discard`, card a33bdfc0). The modal
+ *  hold's Resume lives in its own notice above the terminal, and every other reason either clears on its own or is
+ *  answered in the terminal itself. */
+export type DrainBlockAction = "clear-rate-limit" | "recycle-exhausted" | "discard-draft" | null;
 
 export interface DrainBlockReadout {
   /** Short state name, shown first. */
@@ -54,7 +55,7 @@ const READOUT: Record<SessionDrainBlockReason, DrainBlockReadout> = {
   "human-draft": {
     label: "Unsent text",
     detail: "You have unsent text in the terminal. Queued messages wait until you send it or clear it.",
-    needs: "you", action: null,
+    needs: "you", action: "discard-draft",
   },
   "retry-wait": {
     label: "Retry pending", detail: "A message may not have arrived. Loom waits a few seconds, then retries it.",

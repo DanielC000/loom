@@ -28,7 +28,7 @@ import { sweepDeadSessions } from "../sessions/liveness.js";
 import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
 import type { Db, StoredQuestionAttachment } from "../db.js";
 import { inTestMode, PENDING_OWNER_MSG_EXCERPT_MAX_CHARS, CommondirPinConflictError } from "../db.js";
-import type { PtyHost } from "../pty/host.js";
+import type { PtyHost, HumanDraftDiscardRefusal } from "../pty/host.js";
 import { detectDefaultShell, HUMAN_COMPOSER_SENDER_ID } from "../pty/host.js";
 import type { SessionService } from "../sessions/service.js";
 import { filterRetainedWorktreesByProject, CodexForkUnsupportedError, SETUP_SESSION_FORK_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR, TASK_CLAIM_RESUME_REFUSAL_PREFIX, PLATFORM_SESSION_FORK_BARRED_ERROR, SecondLiveManagerError, ForkLiveManagerError, RepinGrantsRefusalError, AdoptOrphanedWorkersRefusalError } from "../sessions/service.js";
@@ -205,6 +205,19 @@ export const LOOPBACK_GUARD_KEY_AUTHED_EXEMPT: readonly string[] = ["/api/runs",
 // @decision a31b18fa — the ONLY /internal/* routes exempt from the loopback-secret guard; never add one
 // without an equivalent credential. /internal/hook carries its own per-session hookToken.
 export const INTERNAL_BEARER_EXEMPT: readonly string[] = ["/internal/hook"];
+
+/** Card a33bdfc0: the human-facing sentence for each discard-draft refusal. Never includes the draft text. */
+const HUMAN_DRAFT_REFUSAL_TEXT: Record<HumanDraftDiscardRefusal, string> = {
+  codex: "Loom doesn't track a Codex terminal draft, so it can't clear one. Clear it in the terminal.",
+  shell: "This is a host shell, not an agent session.",
+  "not-live": "This session isn't running.",
+  "not-ready": "The session is still starting, so Loom won't type into it yet.",
+  "screen-prompt": "A prompt is waiting in the terminal. Answer it there first.",
+  "in-progress": "This draft is already being cleared.",
+  "no-draft": "There's no unsent text in this terminal any more.",
+  "draft-inexact": "Loom can't read this draft exactly, so it won't clear it. Clear it in the terminal.",
+  "draft-changed": "The draft changed. Review it again.",
+};
 
 /** Upper bound for the raw vault-file serving route. Vault attachments are normally small (images,
  *  PDFs); this is a guard against streaming a pathologically large file, not a real working limit —
@@ -7366,6 +7379,35 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       } catch { /* best-effort audit trail — never break the clear itself */ }
     }
     return reply.send(deps.db.getSession(id));
+  });
+  // Card a33bdfc0: the human's unsent raw-terminal draft, for the session page's discard confirm. HUMAN-only
+  // and Tier 0 (loopback): never an MCP tool and not in trust-tier.ts's Tier-1 list, since a remote peer
+  // cannot type into /ws/term at all (decision 710a34fa). `peek` is a POST, not a GET, on purpose: the
+  // loopback-secret guard covers only non-GET /api/* routes and leaves GET reads open to any loopback caller
+  // (decision 214caa53), but this returns a person's typed text, which exists only in memory and which only
+  // the bearer-gated /ws/term otherwise shows. The text is never logged or put in an event or an error body.
+  app.post("/api/sessions/:id/draft/peek", async (req, reply) => {
+    const id = (req.params as { id: string }).id;
+    if (!deps.db.getSession(id)) return reply.code(404).send({ error: "session not found" });
+    const peek = deps.pty.peekHumanDraft(id);
+    if (!peek) return reply.code(409).send({ error: "This session isn't running.", reason: "not-live" });
+    return reply.send(peek);
+  });
+  app.post("/api/sessions/:id/draft/discard", async (req, reply) => {
+    const id = (req.params as { id: string }).id;
+    const { hash } = (req.body as { hash?: unknown }) ?? {};
+    if (typeof hash !== "string" || !/^[0-9a-f]{64}$/.test(hash)) return reply.code(400).send({ error: "hash required" });
+    if (!deps.db.getSession(id)) return reply.code(404).send({ error: "session not found" });
+    const result = deps.pty.discardHumanDraft(id, hash);
+    if (!result.ok) return reply.code(409).send({ error: HUMAN_DRAFT_REFUSAL_TEXT[result.reason], reason: result.reason });
+    try {
+      deps.db.appendEvent({
+        id: randomUUID(), ts: new Date().toISOString(), managerSessionId: id,
+        kind: "human_draft_discarded",
+        detail: { actor: "human_rest", units: result.units, textLength: result.textLength, images: result.images },
+      });
+    } catch { /* best-effort audit trail — never break the discard itself */ }
+    return reply.send({ discarded: true, units: result.units });
   });
   // Send a turn to a session through the busy-gated queue, so a human composer and the
   // programmatic worker_report enqueue share ONE coordinated submission path (the daemon owns

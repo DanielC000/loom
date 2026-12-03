@@ -53,11 +53,12 @@ test.describe("session page: why the queue isn't sending (card c0990900)", () =>
     await expect(readout).toContainText("Sends when the current turn ends.");
     await expect(page.getByTestId("clear-rate-limit")).toHaveCount(0);
 
-    // The human's own raw draft: named as theirs, and no control that could discard it.
+    // The human's own raw draft: named as theirs; its only control is the confirm-gated discard (card a33bdfc0).
     override = { reason: "human-draft" };
     await expect(readout).toHaveAttribute("data-reason", "human-draft", { timeout: 10_000 });
     await expect(readout).toContainText("You have unsent text in the terminal.");
-    await expect(readout.getByRole("button")).toHaveCount(0);
+    await expect(readout.getByRole("button")).toHaveCount(1);
+    await expect(readout.getByTestId("discard-draft-start")).toHaveText("Discard draft…");
 
     // A rate-limit park: Clear / retry sits right in the strip, and clicking it ends the park.
     override = { reason: "rate-limited" };
@@ -77,7 +78,7 @@ test.describe("session page: why the queue isn't sending (card c0990900)", () =>
     await expect(page.getByTestId("queue-ledger-bar")).toBeVisible();
   });
 
-  test("a REAL raw-terminal draft holds the queue, is named as the human's own text, and is left alone", async ({ page, loomDaemon }) => {
+  test("a REAL raw-terminal draft holds the queue and is named as the human's own text", async ({ page, loomDaemon }) => {
     test.setTimeout(120_000);
     const s = await loomDaemon.seedLiveSession({
       role: "worker", agentName: "DraftWkr", id: `e2e-draft-${Date.now()}`,
@@ -104,7 +105,8 @@ test.describe("session page: why the queue isn't sending (card c0990900)", () =>
     await expect(readout).toHaveAttribute("data-reason", "human-draft", { timeout: 10_000 });
     await expect(page.getByTestId("queue-drain-block-label")).toHaveText("Not sending: Unsent text.");
     await expect(readout).toContainText("You have unsent text in the terminal.");
-    // Nothing on the strip can discard it.
-    await expect(readout.getByRole("button")).toHaveCount(0);
+    // Nothing on the strip discards it without a confirm: its one control only opens the dialog.
+    await expect(readout.getByRole("button")).toHaveCount(1);
+    await expect(readout.getByTestId("discard-draft-start")).toHaveText("Discard draft…");
   });
 });

@@ -1866,6 +1866,10 @@ export type OrchestrationEventKind =
   // state machine (they clear the park AND the episode deadline in one step), so they're recorded here
   // rather than as a separate `rate_limit_resumed`.
   | "rate_limit_recovered"
+  // Card a33bdfc0: a human discarded a session's unsent raw-terminal draft from the session page
+  // (`POST /api/sessions/:id/draft/discard`). `detail` is { actor: "human_rest", units, textLength, images }:
+  // sizes only, never the draft's text.
+  | "human_draft_discarded"
   // The episode's give-up deadline was exceeded before it ever cleared (RateLimitWatcher.bail() — either
   // still parked past the deadline, or recovering-but-hung past it) — auto-resume was abandoned; the
   // session is left with `lastError` naming the abandonment. The MOST INVISIBLE and MOST CONSEQUENTIAL
@@ -2478,7 +2482,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   poll_id_guard_tripped: true, event_trigger_fired: true, event_trigger_throttled: true,
   end_me_refused: true, end_me_complete: true, question_asked: true, question_amended: true,
   request_escalated: true, board_quiet_cause: true, task_held_cleared: true,
-  session_rate_limited: true, rate_limit_resumed: true, rate_limit_recovered: true,
+  session_rate_limited: true, rate_limit_resumed: true, rate_limit_recovered: true, human_draft_discarded: true,
   rate_limit_bailed: true, usage_latch_armed: true, usage_latch_cleared: true,
   worker_spawn_usage_blocked: true, companion_alert_pushed: true, companion_alert_deferred: true,
   companion_home_cleared: true, companion_reminder_rerouted: true, companion_unbound_route_refused: true,
