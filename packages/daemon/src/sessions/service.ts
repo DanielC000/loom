@@ -6690,7 +6690,9 @@ export class SessionService {
       this.gateSemaphore.snapshot().entries.some((e) => e.sessionId === sessionId) ||
       this.gateSemaphore.squashOnlySnapshot().some((e) => e.sessionId === sessionId) ||
       this.gateSemaphore.repoGuardOnlySnapshot().some((e) => e.sessionId === sessionId) ||
-      this.peekPendingMerge(sessionId)?.state === "running"
+      this.peekPendingMerge(sessionId)?.state === "running" ||
+      // @decision 0e742b2a — an offloaded self-check never enters the gate semaphore (it holds a host lane); a park would kill it at session end.
+      this.hostLanes.hasSession(sessionId, "self-check")
     );
   }
 
@@ -7334,7 +7336,7 @@ export class SessionService {
     if (!sha) return refusal("the worker branch tip could not be resolved to a committed sha");
     try {
       return await this.hostLanes.runExclusive(
-        { hostId: a.host.id, cap: a.host.lanes, opId: a.opId, projectId: a.projectId, sessionId: a.sessionId },
+        { hostId: a.host.id, cap: a.host.lanes, opId: a.opId, projectId: a.projectId, sessionId: a.sessionId, tag: "self-check" },
         async (_startedAt, signal) => hostRunToGateResult(
           await runOnHost({ db: this.db, host: this.db.getComputeHost(a.host.id) ?? a.host, repoPath: a.repoPath, sha, command: a.command, timeoutMs: a.timeoutMs, spillFile: a.spillFile, signal }),
           a.command,
@@ -10176,6 +10178,8 @@ export class SessionService {
     try { this.clearRedriveInFlightForExit(sessionId); } catch { /* never disturb the exit path */ }
     // Every pty death (stop, auto-retire, recycle's hard-stop, merge finalize) converges here: a worker that ended must not leave a named job holding a host lane.
     try { this.jobRunsInst?.cancelSession(sessionId, "the worker session ended"); } catch { /* never disturb the exit path */ }
+    // @decision 0e742b2a — an offloaded self-check is never reusable at merge, so it must not hold a host lane after its worker ended (a local one stays: its verdict is reusable).
+    try { this.hostLanes.cancelSession(sessionId, "self-check", "the worker session ended"); } catch { /* never disturb the exit path */ }
     // Take (and so clear) any pending compensation on EVERY exit; run it only for a spawn that failed
     // asynchronously (win32 deferred connect: the failure arrives as an exit with no pid ever reported),
     // so it gets the same compensation the synchronous-throw path runs.

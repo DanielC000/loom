@@ -16,6 +16,8 @@ export interface HostLaneEntry {
   hostId: string;
   projectId: string;
   sessionId: string | null;
+  /** What kind of op holds the lane; `cancelSession` selects on it so it never touches a merge extra-leg. */
+  tag: "self-check" | null;
   phase: "queued" | "running";
   enqueuedAt: number;
   startedAt: number | null;
@@ -39,12 +41,12 @@ export class HostLanes {
   }
 
   async runExclusive<T>(
-    desc: { hostId: string; cap: number; opId: string; projectId: string; sessionId?: string | null; priority?: "high" | "normal" },
+    desc: { hostId: string; cap: number; opId: string; projectId: string; sessionId?: string | null; priority?: "high" | "normal"; tag?: "self-check" },
     fn: (startedAt: number, signal: AbortSignal) => Promise<T>,
   ): Promise<T> {
     this.caps.set(desc.hostId, Math.max(1, desc.cap));
     const entry: HostLaneEntry = {
-      opId: desc.opId, hostId: desc.hostId, projectId: desc.projectId, sessionId: desc.sessionId ?? null,
+      opId: desc.opId, hostId: desc.hostId, projectId: desc.projectId, sessionId: desc.sessionId ?? null, tag: desc.tag ?? null,
       phase: "queued", enqueuedAt: Date.now(), startedAt: null,
     };
     const act = this.activeFor(desc.hostId);
@@ -98,6 +100,23 @@ export class HostLanes {
       if (a) { a.controller.abort(detail); return "running"; }
     }
     return null;
+  }
+
+  /** True while `sessionId` has a queued or running op carrying `tag` (the same maps `cancelSession` walks). */
+  hasSession(sessionId: string, tag: "self-check"): boolean {
+    for (const q of this.queues.values()) if (q.some((w) => w.entry.sessionId === sessionId && w.entry.tag === tag)) return true;
+    for (const act of this.active.values()) for (const a of act.values()) if (a.entry.sessionId === sessionId && a.entry.tag === tag) return true;
+    return false;
+  }
+
+  /** Cancel every queued or running op of `sessionId` carrying `tag` (same per-op cancel as `cancel`). Returns how many were cancelled. */
+  cancelSession(sessionId: string, tag: "self-check", detail: string): number {
+    const ids: string[] = [];
+    for (const q of this.queues.values()) for (const w of q) if (w.entry.sessionId === sessionId && w.entry.tag === tag) ids.push(w.entry.opId);
+    for (const act of this.active.values()) for (const a of act.values()) if (a.entry.sessionId === sessionId && a.entry.tag === tag) ids.push(a.entry.opId);
+    let n = 0;
+    for (const id of ids) if (this.cancel(id, detail) !== null) n++;
+    return n;
   }
 
   /** Withdraw a op ONLY while it still waits for a lane (never aborts a running one). True when it was withdrawn. */

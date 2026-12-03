@@ -401,6 +401,63 @@ async function addSecondWorker(p, db, label) {
   db.close();
 }
 
+// ── (M) SESSION END: onPtyExit cancels a worker's RUNNING and QUEUED offloaded self-check, frees the lane, never a red; a local one keeps running ──
+{
+  const { p, db, sessions, host } = await scenario("mend", "echo m-up; sleep 60; exit 1");
+  setProjectHost(db, p.projId, host.id, "offload", true);
+  const w2 = await addSecondWorker(p, db, "mend");
+  const running = sessions.runWorkerGate(p.workerId);
+  check("(M) the first offloaded self-check holds the only lane", await until(() => sessions.gateQueueForManager(p.projId).hosts.some((h) => h.active === 1)));
+  const queued = sessions.runWorkerGate(w2);
+  check("(M) the second offloaded self-check queues behind it", await until(() => sessions.gateQueueForManager(p.projId).hosts.some((h) => h.queued === 1)));
+  sessions.onPtyExit(w2); // the QUEUED one's worker ends first
+  const q = await queued;
+  check("(M) a queued offloaded self-check is cancelled when its worker's session ends (never a pass)", q.ok && q.value?.cancelled === true && q.value?.passed !== true);
+  check("(M) the other worker's running self-check is untouched by that exit", sessions.gateQueueForManager(p.projId).hosts.some((h) => h.active === 1));
+  sessions.onPtyExit(p.workerId);
+  const r = await running;
+  check("(M) a RUNNING offloaded self-check is cancelled when its worker's session ends (never a pass)", r.ok && r.value?.cancelled === true && r.value?.passed !== true);
+  check("(M) the host lane is freed", await until(() => sessions.gateQueueForManager(p.projId).hosts.length === 0));
+  const rows = db.listEvents(p.workerId).filter((e) => e.kind === "worker_gate");
+  check("(M) the cancelled run settles as a `cancelled` worker_gate row, with no pass/fail verdict (so it can never count as red)", rows.some((e) => e.detail?.cancelled === true) && !rows.some((e) => e.detail?.hostOutcome === "fail" || e.detail?.passed === true || e.detail?.passed === false));
+  db.close();
+}
+{
+  // (N) a park stops the pty, which now cancels the offloaded self-check, so park_me / worker_park REFUSE while one is queued or running.
+  const { p, db, host } = await scenario("park", "echo n-up; sleep 60; exit 1");
+  setProjectHost(db, p.projId, host.id, "offload", true);
+  const w2 = await addSecondWorker(p, db, "park");
+  const livePty = { stop() {}, isAlive() { return true; }, isBusy() { return false; }, pendingAgentCount() { return 0; }, enqueueStdin() {} };
+  const sessions = new SessionService(db, livePty, new OrchestrationControl(), { runGate: async () => ({ passed: true, steps: [] }), syncAttachBudgetMs: GENEROUS });
+  const refusedBoth = (id) => { const a = sessions.parkWorker(p.mgrId, id, { minutes: 10 }); const b = sessions.parkSelf(id, { minutes: 10 }); return a.parked === false && a.reason === "gate-in-flight" && b.parkScheduled === false && b.reason === "gate-in-flight"; };
+  const running = sessions.runWorkerGate(p.workerId);
+  check("(N) the first offloaded self-check holds the lane", await until(() => sessions.gateQueueForManager(p.projId).hosts.some((h) => h.active === 1)));
+  const queued = sessions.runWorkerGate(w2);
+  check("(N) the second queues behind it", await until(() => sessions.gateQueueForManager(p.projId).hosts.some((h) => h.queued === 1)));
+  check("(N) park_me and worker_park refuse `gate-in-flight` while the self-check RUNS", refusedBoth(p.workerId));
+  check("(N) park_me and worker_park refuse `gate-in-flight` while the self-check is merely QUEUED", refusedBoth(w2));
+  sessions.onPtyExit(w2); sessions.onPtyExit(p.workerId); // (the exit is what a park would have caused)
+  await queued; await running;
+  check("(N) once both settle, a park is no longer refused for a gate", await until(() => sessions.parkWorker(p.mgrId, p.workerId, { minutes: 10 }).reason !== "gate-in-flight"));
+  db.close();
+}
+{
+  // A LOCAL self-check is deliberately NOT cancelled at session end: its verdict stays reusable by worker_merge_confirm.
+  const { p, db, host } = await scenario("lend", "exit 0");
+  let release; const held = new Promise((res) => { release = res; }); let started = false;
+  const sessions = new SessionService(db, { stop() {}, isAlive() { return false; }, enqueueStdin() {} }, new OrchestrationControl(), { runGate: async () => { started = true; await held; return { passed: true, steps: [] }; }, syncAttachBudgetMs: GENEROUS });
+  const run = sessions.runWorkerGate(p.workerId);
+  check("(M) the local self-check is running", await until(() => started));
+  sessions.onPtyExit(p.workerId);
+  let settled = false; run.then(() => { settled = true; });
+  await new Promise((res) => setTimeout(res, 300));
+  check("(M) a local self-check is still running after its worker's session ended", settled === false);
+  release();
+  const r = await run;
+  check("(M) and it settles green (verdict kept)", r.value?.passed === true);
+  db.close();
+}
+
 await fx.close();
 console.log(failures === 0 ? "\nALL PASS" : `\n${failures} FAILED`);
 process.exit(failures === 0 ? 0 : 1);
