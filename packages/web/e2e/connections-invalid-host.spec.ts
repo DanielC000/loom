@@ -26,7 +26,7 @@ test("a url-in-host connection is refused at create, and an existing one is badg
   const goodName = uniq("plex-good");
 
   // Create-time refusal: a clear 400 naming the scheme, and nothing persisted.
-  const refused = await postConnection(loomDaemon.baseURL, { name: uniq("refused"), host: "http://192.168.178.136:32400", authScheme: "api-key", secret: "s" });
+  const refused = await postConnection(loomDaemon.baseURL, { name: uniq("refused"), host: "http://192.168.1.136:32400", authScheme: "api-key", secret: "s" });
   expect(refused.status).toBe(400);
   const refusedText = await refused.text();
   expect(refusedText).toMatch(/remove the scheme/);
@@ -38,7 +38,7 @@ test("a url-in-host connection is refused at create, and an existing one is badg
 
   const db = new Database(path.join(loomDaemon.loomHome, "loom.db"));
   try {
-    db.prepare("UPDATE connections SET host = ? WHERE id = ?").run("http://192.168.178.136:32400", bad.id);
+    db.prepare("UPDATE connections SET host = ? WHERE id = ?").run("http://192.168.1.136:32400", bad.id);
   } finally {
     db.close();
   }

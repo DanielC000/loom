@@ -18,7 +18,7 @@ Owner decision 2026-11-06 (request bf39ab98, option A). The first consumer is th
 
 ## The owner's existing Plex row (b169800a)
 
-It stores `http://192.168.178.136:32400` in `host`. It is NOT migrated: it is already flagged `invalidHost`, and rewriting a credential row's scheme and turning on an egress relaxation would be a trust change made for the owner. The owner's edit (Settings → Connections → Plex → Edit): set Host to `192.168.178.136:32400`, tick "Allow plain HTTP (LAN only)", Save. Plex still needs card 0683ac4d (a per-connection header name) because an api-key connection sends `X-API-Key`, not `X-Plex-Token`.
+It stores `http://192.168.1.136:32400` in `host`. It is NOT migrated: it is already flagged `invalidHost`, and rewriting a credential row's scheme and turning on an egress relaxation would be a trust change made for the owner. The owner's edit (Settings → Connections → Plex → Edit): set Host to `192.168.1.136:32400`, tick "Allow plain HTTP (LAN only)", Save. Plex still needs card 0683ac4d (a per-connection header name) because an api-key connection sends `X-API-Key`, not `X-Plex-Token`.
 
 ## Do not
 

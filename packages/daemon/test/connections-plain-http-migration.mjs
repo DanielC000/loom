@@ -28,7 +28,7 @@ const legacyId = "legacy-plex-row";
   const raw = new Database(dbFile);
   raw.exec(`CREATE TABLE connections (id TEXT PRIMARY KEY, name TEXT NOT NULL, host TEXT NOT NULL, auth_scheme TEXT NOT NULL, secret_blob TEXT NOT NULL, created_at TEXT NOT NULL);`);
   raw.prepare("INSERT INTO connections (id, name, host, auth_scheme, secret_blob, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-    .run(legacyId, "Plex", "http://192.168.178.136:32400", "api-key", "v1:AAAA:BBBB:CCCC", "2026-01-01T00:00:00.000Z");
+    .run(legacyId, "Plex", "http://192.168.1.136:32400", "api-key", "v1:AAAA:BBBB:CCCC", "2026-01-01T00:00:00.000Z");
   check("(setup) the synthesized table has no allow_plain_http column", !raw.prepare("PRAGMA table_info(connections)").all().some((c) => c.name === "allow_plain_http"));
   raw.close();
 }
@@ -48,7 +48,7 @@ if (db) {
 
   const row = db.getConnection(legacyId);
   check("(3) the legacy row is https-only and its host text is untouched (NOT silently migrated)",
-    row.allowPlainHttp === false && row.host === "http://192.168.178.136:32400" && row.name === "Plex" && row.secretBlob === "v1:AAAA:BBBB:CCCC");
+    row.allowPlainHttp === false && row.host === "http://192.168.1.136:32400" && row.name === "Plex" && row.secretBlob === "v1:AAAA:BBBB:CCCC");
   const meta = getConnectionMetadata(db, legacyId);
   check("(3) it is flagged invalidHost for the owner to fix, and carries no allowPlainHttp key", meta.invalidHost === true && !("allowPlainHttp" in meta));
 

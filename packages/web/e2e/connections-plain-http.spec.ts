@@ -41,11 +41,11 @@ test("the edit form opts a connection into plain http for a LAN host, badges it,
     expect((await rowsOf(loomDaemon.baseURL)).find((r) => r.id === lan.id)?.allowPlainHttp).toBeUndefined();
 
     // A private host:port with the opt-in saves; the row is badged; the daemon agrees.
-    await form.getByLabel("Connection host").fill("192.168.178.136:32400");
+    await form.getByLabel("Connection host").fill("192.168.1.136:32400");
     await form.getByRole("button", { name: "Save changes" }).click();
     await expect(page.getByTestId(`connection-row-${lan.id}`).getByTestId("connection-plain-http")).toHaveText("HTTP (LAN)");
     const after = (await rowsOf(loomDaemon.baseURL)).find((r) => r.id === lan.id);
-    expect(after).toMatchObject({ host: "192.168.178.136:32400", allowPlainHttp: true });
+    expect(after).toMatchObject({ host: "192.168.1.136:32400", allowPlainHttp: true });
 
     // The other, ordinary https row never gets the badge.
     await expect(page.getByTestId(`connection-row-${plain.id}`).getByTestId("connection-plain-http")).toHaveCount(0);

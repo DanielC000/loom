@@ -43,7 +43,7 @@ const GUARD = { requestTimeoutMs: 5000, maxResponseBytes: 1000, rateLimitMax: 10
 {
   const want = {
     "10.0.0.1": "private", "10.255.255.255": "private", "172.16.0.1": "private", "172.31.255.255": "private",
-    "192.168.178.136": "private", "127.0.0.1": "loopback", "127.9.9.9": "loopback", "169.254.169.254": "link-local",
+    "192.168.1.136": "private", "127.0.0.1": "loopback", "127.9.9.9": "loopback", "169.254.169.254": "link-local",
     "172.15.255.255": "other", "172.32.0.1": "other", "192.169.0.1": "other", "11.0.0.1": "other", "8.8.8.8": "other",
     "100.64.0.1": "other", "0.0.0.0": "other", "224.0.0.1": "other", "255.255.255.255": "other",
     "::1": "loopback", "fd00::1": "private", "fc00::1": "private", "fe80::1": "link-local", "febf::1": "link-local",
@@ -61,7 +61,7 @@ const app = await buildServer({
   db, pty: { enqueueStdin: () => ({ delivered: true }) }, sessions: stub, mcp: stub, orchMcp: stub, platformMcp: stub, auditMcp: stub,
   userAuditMcp: stub, setupMcp: stub, runMcp: stub, control: stub, usageStatus: stub,
 });
-const mk = (over) => createConnection(db, { name: `c${Math.random().toString(36).slice(2, 8)}`, host: "192.168.178.136:32400", authScheme: "api-key", secret: SECRET, ...over });
+const mk = (over) => createConnection(db, { name: `c${Math.random().toString(36).slice(2, 8)}`, host: "192.168.1.136:32400", authScheme: "api-key", secret: SECRET, ...over });
 const throws = (fn) => { try { fn(); return false; } catch { return true; } };
 
 {
@@ -69,7 +69,7 @@ const throws = (fn) => { try { fn(); return false; } catch { return true; } };
   check("B: default is OFF (metadata has no allowPlainHttp key)", !("allowPlainHttp" in plain) && db.getConnection(plain.id).allowPlainHttp === false);
   const lan = mk({ allowPlainHttp: true });
   check("B: opt-in with a private literal + port is stored and reads back true", lan.allowPlainHttp === true && db.getConnection(lan.id).allowPlainHttp === true);
-  check("B: the host is stored as host:port, scheme never in it", db.getConnection(lan.id).host === "192.168.178.136:32400");
+  check("B: the host is stored as host:port, scheme never in it", db.getConnection(lan.id).host === "192.168.1.136:32400");
   check("B: a public IP literal is refused at save even with the opt-in", throws(() => mk({ host: "8.8.8.8:80", allowPlainHttp: true })) && throws(() => mk({ host: "8.8.8.8:8080", allowPlainHttp: true })));
   check("B: ':80' is refused for plain http (URL drops the default port)", !validateConnectionHost("192.168.1.5:80", "http").ok && validateConnectionHost("192.168.1.5:8080", "http").ok);
   check("B: ':443' stays refused for https but is a plain port for http", !validateConnectionHost("api.example.com:443", "https").ok && validateConnectionHost("192.168.1.5:443", "http").ok);
@@ -92,12 +92,12 @@ const throws = (fn) => { try { fn(); return false; } catch { return true; } };
   check("B: a non-boolean edit is refused", throws(() => updateConnection(db, e.id, { allowPlainHttp: 1 })));
 
   // The owner's Plex shape: a legacy row whose host text carries a scheme (db layer, bypassing today's validator).
-  const legacy = db.createConnection({ name: "Plex", host: "http://192.168.178.136:32400", authScheme: "api-key", secretBlob: "v1:AAAA:BBBB:CCCC" });
+  const legacy = db.createConnection({ name: "Plex", host: "http://192.168.1.136:32400", authScheme: "api-key", secretBlob: "v1:AAAA:BBBB:CCCC" });
   const lm = getConnectionMetadata(db, legacy.id);
-  check("B: the legacy Plex row is flagged invalidHost and NOT silently migrated", lm.invalidHost === true && db.getConnection(legacy.id).host === "http://192.168.178.136:32400" && db.getConnection(legacy.id).allowPlainHttp === false);
+  check("B: the legacy Plex row is flagged invalidHost and NOT silently migrated", lm.invalidHost === true && db.getConnection(legacy.id).host === "http://192.168.1.136:32400" && db.getConnection(legacy.id).allowPlainHttp === false);
   check("B: ticking the flag alone on that row is refused (the host is still invalid)", throws(() => updateConnection(db, legacy.id, { allowPlainHttp: true })));
-  check("B: resending the invalid host while flipping the flag is refused too", throws(() => updateConnection(db, legacy.id, { host: "http://192.168.178.136:32400", allowPlainHttp: true })));
-  const fixed = updateConnection(db, legacy.id, { host: "192.168.178.136:32400", allowPlainHttp: true });
+  check("B: resending the invalid host while flipping the flag is refused too", throws(() => updateConnection(db, legacy.id, { host: "http://192.168.1.136:32400", allowPlainHttp: true })));
+  const fixed = updateConnection(db, legacy.id, { host: "192.168.1.136:32400", allowPlainHttp: true });
   check("B: the owner's edit (host:port + flag) clears the flag and keeps the row id", fixed.metadata.id === legacy.id && !fixed.metadata.invalidHost && fixed.metadata.allowPlainHttp === true);
 
   // oauth2 / ssh never carry the flag
@@ -121,7 +121,7 @@ const okFetch = (calls) => async (url, init) => { calls.push({ url: String(url),
 
   // An unfixed legacy row (the Plex shape: a scheme inside the host text, no opt-in).
   __resetConnectionsRateLimitState();
-  const stored = db.createConnection({ name: "PlexOld", host: "http://192.168.178.136:32400", authScheme: "api-key", secretBlob: "v1:AAAA:BBBB:CCCC" });
+  const stored = db.createConnection({ name: "PlexOld", host: "http://192.168.1.136:32400", authScheme: "api-key", secretBlob: "v1:AAAA:BBBB:CCCC" });
   const calls3 = [];
   const r3 = await performAuthenticatedRequest(reqDeps({ fetchImpl: okFetch(calls3), pinnedFetchFactory: () => { factoryCalls++; return okFetch(calls3); } }), [stored.id], GUARD, { connection: stored.id, path: "/x" });
   check("C: a stored `http://…` host without the opt-in is refused before any dispatch", r3.ok === false && calls3.length === 0 && factoryCalls === 0);
@@ -142,9 +142,9 @@ const run = async (host, resolved, extra = {}) => {
   return { r, seen };
 };
 {
-  const lit = await run("192.168.178.136:32400", []);
-  check("D: a private IP literal with the opt-in is allowed, no DNS at all", lit.r.ok && lit.seen.lookups === 0 && lit.seen.targets[0].address === "192.168.178.136" && lit.seen.targets[0].port === 32400);
-  check("D: the request URL is http:// with the original path+query, Host header = the configured host", lit.seen.fetches[0].url === "http://192.168.178.136:32400/status?x=1" && lit.seen.targets[0].hostHeader === "192.168.178.136:32400");
+  const lit = await run("192.168.1.136:32400", []);
+  check("D: a private IP literal with the opt-in is allowed, no DNS at all", lit.r.ok && lit.seen.lookups === 0 && lit.seen.targets[0].address === "192.168.1.136" && lit.seen.targets[0].port === 32400);
+  check("D: the request URL is http:// with the original path+query, Host header = the configured host", lit.seen.fetches[0].url === "http://192.168.1.136:32400/status?x=1" && lit.seen.targets[0].hostHeader === "192.168.1.136:32400");
   check("D: the secret is injected server-side and never in the agent-visible result (echo header redacted)", lit.seen.fetches[0].init.headers["X-API-Key"] === SECRET && !JSON.stringify(lit.r).includes(SECRET));
 
   const pubLit = await run("8.8.8.8:8080", []);
@@ -156,8 +156,8 @@ const run = async (host, resolved, extra = {}) => {
   const v6Lit = await run("[fd00::5]:8080", []);
   check("D: a ULA IPv6 literal is allowed and pinned unbracketed", v6Lit.r.ok && v6Lit.seen.targets[0].address === "fd00::5" && v6Lit.seen.targets[0].port === 8080);
 
-  const named = await run("plex.local:32400", ["192.168.178.136"]);
-  check("D: a name -> RFC1918 is allowed, looked up exactly ONCE, pinned to that address", named.r.ok && named.seen.lookups === 1 && named.seen.lookedUp === "plex.local" && named.seen.targets[0].address === "192.168.178.136" && named.seen.targets[0].hostHeader === "plex.local:32400");
+  const named = await run("plex.local:32400", ["192.168.1.136"]);
+  check("D: a name -> RFC1918 is allowed, looked up exactly ONCE, pinned to that address", named.r.ok && named.seen.lookups === 1 && named.seen.lookedUp === "plex.local" && named.seen.targets[0].address === "192.168.1.136" && named.seen.targets[0].hostHeader === "plex.local:32400");
   const ula = await run("nas.lan:8080", ["fd12:3456::9"]);
   check("D: a name -> ULA is allowed", ula.r.ok && ula.seen.targets[0].address === "fd12:3456::9");
   const pubName = await run("evil.example:8080", ["93.184.216.34"]);

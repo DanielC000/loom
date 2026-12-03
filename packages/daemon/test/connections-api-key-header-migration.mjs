@@ -26,7 +26,7 @@ const legacyId = "legacy-plex-row";
   const raw = new Database(dbFile);
   raw.exec(`CREATE TABLE connections (id TEXT PRIMARY KEY, name TEXT NOT NULL, host TEXT NOT NULL, auth_scheme TEXT NOT NULL, secret_blob TEXT NOT NULL, created_at TEXT NOT NULL);`);
   raw.prepare("INSERT INTO connections (id, name, host, auth_scheme, secret_blob, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-    .run(legacyId, "Plex", "192.168.178.136:32400", "api-key", "v1:AAAA:BBBB:CCCC", "2026-01-01T00:00:00.000Z");
+    .run(legacyId, "Plex", "192.168.1.136:32400", "api-key", "v1:AAAA:BBBB:CCCC", "2026-01-01T00:00:00.000Z");
   check("(setup) the synthesized table has no api_key_header column", !raw.prepare("PRAGMA table_info(connections)").all().some((c) => c.name === "api_key_header"));
   raw.close();
 }
@@ -46,7 +46,7 @@ if (db) {
 
   const row = db.getConnection(legacyId);
   check("(3) the legacy row has a NULL header and is otherwise untouched",
-    row.apiKeyHeader === null && row.host === "192.168.178.136:32400" && row.name === "Plex" && row.secretBlob === "v1:AAAA:BBBB:CCCC");
+    row.apiKeyHeader === null && row.host === "192.168.1.136:32400" && row.name === "Plex" && row.secretBlob === "v1:AAAA:BBBB:CCCC");
   check("(3) its metadata carries no apiKeyHeader key", !("apiKeyHeader" in getConnectionMetadata(db, legacyId)));
 
   // (4) no base-SCHEMA index may reference a migration-added column.

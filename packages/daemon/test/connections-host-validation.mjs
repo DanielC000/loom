@@ -36,13 +36,13 @@ try {
 
   // ---- https kinds (api-key / bearer / oauth2) ----
   check("https: bare host accepted", okH("api.example.com"));
-  check("https: bare IPv4 accepted", okH("192.168.178.136"));
-  check("https: host:port accepted", okH("192.168.178.136:32400"));
+  check("https: bare IPv4 accepted", okH("192.168.1.136"));
+  check("https: host:port accepted", okH("192.168.1.136:32400"));
   check("https: bracketed IPv6 with port accepted", okH("[fd00::1]:8443"));
   check("https: surrounding whitespace is trimmed, not refused", okH("  api.example.com  "));
   check("https: 'http://x' refused as a URL, message says to remove the scheme", badH("http://x", "https", /remove the scheme/));
   check("https: 'https://x' refused", badH("https://api.example.com", "https", /remove the scheme/));
-  check("https: the Plex row's exact value 'http://192.168.178.136:32400' refused", badH("http://192.168.178.136:32400", "https", /host\[:port\]/));
+  check("https: the Plex row's exact value 'http://192.168.1.136:32400' refused", badH("http://192.168.1.136:32400", "https", /host\[:port\]/));
   check("https: 'x/path' refused", badH("api.example.com/v1", "https", /path/));
   check("https: query / fragment / userinfo / backslash refused",
     badH("x?y=1", "https", /path/) && badH("x#f", "https", /path/) && badH("u@x", "https", /path/) && badH("x\\y", "https", /path/));
@@ -90,7 +90,7 @@ try {
       db.deleteConnection(stored.id);
     }
     check("https: control — compressed IPv6 with port, plain IPv4, lowercase host:port and a punycode name are ACCEPTED",
-      okH("[fd00::1]:8443") && okH("192.168.178.136") && okH("plex.lan:32400") && okH("xn--bcher-kva.de"));
+      okH("[fd00::1]:8443") && okH("192.168.1.136") && okH("plex.lan:32400") && okH("xn--bcher-kva.de"));
     check("https: control — a bracketed IPv6 in upper case is accepted only when it is already canonical", okH("[FD00::1]:8443"));
     check("ssh: the https-only round-trip does not apply (a bare ssh host that URL would rewrite is not newly refused)", okH("0x7f.1", "ssh"));
   }
@@ -98,7 +98,7 @@ try {
   check("https: over-long refused", !okH("a".repeat(301)));
 
   // ---- ssh kind ----
-  check("ssh: bare host and bare IPv4 accepted", okH("pve.lan", "ssh") && okH("192.168.178.10", "ssh"));
+  check("ssh: bare host and bare IPv4 accepted", okH("pve.lan", "ssh") && okH("192.168.1.10", "ssh"));
   check("ssh: unbracketed IPv6 accepted", okH("fd00::1", "ssh"));
   check("ssh: a host carrying a port refused, message points at the port field", badH("pve.lan:22", "ssh", /port field/));
   check("ssh: a bracketed host carrying a port refused", badH("[fd00::1]:22", "ssh", /port field/));
@@ -131,10 +131,10 @@ try {
   check("createOAuthConnection refuses a scheme in host", /remove the scheme/.test(threw));
 
   // ---- an EXISTING bad row (written before the validator) is flagged, not rewritten ----
-  const stored = db.createConnection({ name: "Plex", host: "http://192.168.178.136:32400", authScheme: "api-key", secretBlob: "x", projectId: null });
+  const stored = db.createConnection({ name: "Plex", host: "http://192.168.1.136:32400", authScheme: "api-key", secretBlob: "x", projectId: null });
   const meta = getConnectionMetadata(db, stored.id);
   check("a stored url-in-host row reads back invalidHost:true with a fixed reason", meta.invalidHost === true && /host\[:port\]/.test(meta.invalidHostReason) && /HTTPS by default/.test(meta.invalidHostReason) && /Allow plain HTTP/.test(meta.invalidHostReason));
-  check("the stored host is left exactly as it was", meta.host === "http://192.168.178.136:32400");
+  check("the stored host is left exactly as it was", meta.host === "http://192.168.1.136:32400");
   check("the reason never echoes the host", !String(meta.invalidHostReason).includes("192.168"));
   check("listConnections flags the bad row and not the good one",
     listConnections(db).find((c) => c.name === "Plex")?.invalidHost === true && listConnections(db).find((c) => c.name === "good")?.invalidHost === undefined);

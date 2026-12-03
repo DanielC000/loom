@@ -62,13 +62,13 @@ const sshOk = await putSsh(ssh.id, { host: "nas2.lan", hostKeyFingerprint: FP })
 check("ssh PUT a valid bare-host edit is accepted and stored", sshOk.statusCode === 200 && getConnectionMetadata(db, ssh.id).host === "nas2.lan");
 
 // ---- a stored legacy-invalid host resent UNCHANGED must not block the rest of the edit ----
-const legacy = db.createConnection({ name: "Legacy", host: "http://192.168.178.136:32400", authScheme: "api-key", secretBlob: "x", projectId: null });
-const resend = await patch(legacy.id, { name: "Legacy renamed", host: "http://192.168.178.136:32400" });
+const legacy = db.createConnection({ name: "Legacy", host: "http://192.168.1.136:32400", authScheme: "api-key", secretBlob: "x", projectId: null });
+const resend = await patch(legacy.id, { name: "Legacy renamed", host: "http://192.168.1.136:32400" });
 check("PATCH resending an unchanged invalid host still saves the other fields", resend.statusCode === 200 && getConnectionMetadata(db, legacy.id).name === "Legacy renamed");
 check("…and the row stays flagged invalidHost", getConnectionMetadata(db, legacy.id).invalidHost === true);
-const fixIt = await patch(legacy.id, { host: "192.168.178.136:32400" });
+const fixIt = await patch(legacy.id, { host: "192.168.1.136:32400" });
 check("PATCH replacing it with a valid host:port clears the flag", fixIt.statusCode === 200 && getConnectionMetadata(db, legacy.id).invalidHost === undefined);
-const stillBad = await patch(legacy.id, { host: "https://192.168.178.136:32400" });
+const stillBad = await patch(legacy.id, { host: "https://192.168.1.136:32400" });
 check("PATCH changing it to ANOTHER invalid host is refused", stillBad.statusCode === 400);
 
 await app.close();

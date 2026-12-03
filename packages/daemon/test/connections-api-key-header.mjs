@@ -201,7 +201,7 @@ const app = await buildServer({
   userAuditMcp: stub, setupMcp: stub, runMcp: stub, control: stub, usageStatus: stub,
 });
 {
-  const base = { host: "192.168.178.136:32400", authScheme: "api-key", secret: SECRET, allowPlainHttp: true };
+  const base = { host: "192.168.1.136:32400", authScheme: "api-key", secret: SECRET, allowPlainHttp: true };
   const ok = await app.inject({ method: "POST", url: "/api/connections", payload: { name: "rest-plex", ...base, apiKeyHeader: "X-Plex-Token" } });
   check("F: loopback REST create accepts the header and echoes no secret", ok.statusCode === 201 && ok.json().apiKeyHeader === "X-Plex-Token" && !ok.body.includes(SECRET));
   const bad = await app.inject({ method: "POST", url: "/api/connections", payload: { name: "rest-bad", ...base, apiKeyHeader: "Authorization" } });

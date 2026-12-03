@@ -80,7 +80,7 @@ test("the create form carries the header field for api-key only and sends it", a
     await expect(input).toBeVisible();
 
     await field(page, "Name").fill(name);
-    await field(page, "Host").fill("192.168.178.136:32400");
+    await field(page, "Host").fill("192.168.1.136:32400");
     await field(page, "Secret").fill("e2e-secret");
     await page.getByTestId("connection-create-plain-http").check();
     await input.fill("X-Plex-Token");
