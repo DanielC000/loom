@@ -1,0 +1,39 @@
+SMOKE-START commit ee0e45e6fac05ca2c035134ac915088359875a43 tree 40af3ac3db751ab13ceecee2eb76109cabbab2a1 host-alias judgebox port 48713 at 2026-12-03T07:30:24.668Z
+UPLOAD ok
+STEP 0 box facts
+node v22.23.5 npm 10.9.9 git 2.43.0 kernel 6.14.0-37-generic Linux Mint 22.3
+MemAvailable 11240412 kB at start
+RAM-OK MemAvailable 11240412 kB >= 6815744 kB
+BUILD-LOCK held after 0s
+STEP 1 pnpm install --frozen-lockfile
+PASS pnpm install (12 log lines)
+STEP 2 pnpm pack:npm
+PASS pack:npm -> loomctl-0.33.0.tgz (7525407 bytes)
+STEP 3 npm install --global --prefix <run>/prefix
+PASS npm i -g into the prefix (2 npm warn lines)
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+STEP 4a throwaway home, pre-stamped first-run marker, fixture repo
+PASS 4a throwaway home, pre-stamped first-run marker, fixture repo: marker stamped and read back
+STEP 4b loom --version and `loom start --detach`
+start exit 0: Starting Loom v0.33.0 in the background … |  |   Loom is running at http://127.0.0.1:48713  (first visit: append ?token=<redacted> where <value> is the contents of <BOX_HOME>/loom-judge/r-ls-40af3ac3-ec33ab4a/h/gateway-loopback.key — the browser remembers it after)  (detached, PID 1472195) |   Stop it with 'loom stop'.
+PASS 4b loom --version and `loom start --detach`: version 0.33.0, daemon pid 1472195
+STEP 5 ready: /api/version, /api/projects, web shell
+PASS 5 ready: /api/version, /api/projects, web shell: version 0.33.0, 0 project(s), shell 1535 bytes, bundle 2029446 bytes
+STEP 6 project + agent + session against the fake engine
+session start response: 200 {"id":"772eff14-a60f-4404-967e-db19fc7ed0bb","projectId":"b9ae2dcf-2bf8-424d-a1ed-aa56382c92c2","agentId":"ecbf2e05-68f8-4d14-b4b8-744e7ed6cbc6","engineSessionId":null,"title":null,"cwd":"<BOX_HOME>/loom-judge/r-ls-40af3ac3-ec33ab4a/repo","processState":"live","resumability":"unknown","busy":false,"createdAt":"2026-12-03T07:31:21.164Z","lastActivity":"2026-12-03T07:31:21.164Z","lastError":null,"browserTesting":false,"documentConversion":false,"capabilities":[],"restrictedTools":false,"noCommit":false,"skills":null,"connections":[],"vaultWrite":false,"forcedPlain":false}
+GET /api/sessions/:id -> 404 {"error":"not found"}; GET /api/sessions -> 200 1 row(s)
+session list: 200 1 row(s)
+session row: processState=live status=- fake-engine events: boot,hook-relay-exit,hook,prompt,hook-relay-exit,hook,hook-relay-exit,hook
+PASS 6 project + agent + session against the fake engine: session 772eff14-a60f-4404-967e-db19fc7ed0bb live, kickoff received, hooks SessionStart,UserPromptSubmit,Stop
+STEP 7a loom status
+status exit 0: loom: running — v0.33.0 at http://127.0.0.1:48713  (detached, PID 1472195)
+PASS 7a loom status: process scan sees 2 process(es) of this run while it is up (positive control), engine pids 1472230
+STEP 7b loom stop
+stop exit 0: loom: daemon stopped (graceful).
+PASS 7b loom stop: exit 0
+STEP 8 no process of this run survives
+PASS 8 no process of this run survives: 0 process(es) by LOOM_HOME scan, captured pids 1472195,1472230 gone, port closed
+SMOKE-PASS
+SMOKE-EXIT box job exit 0
+CLEANUP box folder removed
