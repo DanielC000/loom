@@ -17,6 +17,27 @@ async function forceContextExhausted(page: Page, sessionId: string) {
   });
 }
 
+// Card 5b26d672: the session ROW's own `contextExhaustedAt` (what the daemon stamps on a real exhaustion),
+// independent of the queue. Rewrites only that one field of the real /api/sessions answer for this session.
+async function forceExhaustedRow(page: Page, sessionId: string) {
+  await page.route("**/api/sessions", async (route: Route) => {
+    if (route.request().method() !== "GET") return route.continue();
+    const res = await route.fetch();
+    const rows = (await res.json()) as Array<{ id: string }>;
+    await route.fulfill({
+      response: res,
+      json: rows.map((r) => (r.id === sessionId ? { ...r, contextExhaustedAt: new Date().toISOString() } : r)),
+    });
+  });
+}
+
+async function seedEmptyQueue(loomDaemon: Parameters<Parameters<typeof test>[2]>[0]["loomDaemon"], role: "manager" | "worker" | "plain") {
+  return loomDaemon.seedLiveSession({
+    role, agentName: `ExhEmpty-${role}`, id: `e2e-exh-empty-${role}-${Date.now()}`,
+    ptyGeometry: { cols: 80, rows: 24 }, ptyBytes: "ready\r\n",
+  });
+}
+
 async function seedWithHeldMessage(loomDaemon: Parameters<Parameters<typeof test>[2]>[0]["loomDaemon"], role: "manager" | "worker" | "plain") {
   const s = await loomDaemon.seedLiveSession({
     role, agentName: `Exh-${role}`, id: `e2e-exh-${role}-${Date.now()}`,
@@ -83,6 +104,55 @@ test.describe("session page: recycling a context-exhausted session (card 3a21b72
     await page.goto(`${loomDaemon.baseURL}/session/${plain.sessionId}`);
     await expect(readout).toHaveAttribute("data-reason", "context-exhausted", { timeout: 15_000 });
     await expect(readout).toContainText("Spawn +");
+    await expect(page.getByTestId("recycle-exhausted-start")).toHaveCount(0);
+  });
+
+  test("an exhausted manager with an EMPTY queue still gets the recycle control (card 5b26d672)", async ({ page, loomDaemon }) => {
+    test.setTimeout(120_000);
+    const s = await seedEmptyQueue(loomDaemon, "manager");
+    await forceExhaustedRow(page, s.sessionId);
+    const posts: string[] = [];
+    await page.route(`**/api/sessions/${s.sessionId}/recycle`, async (route) => {
+      posts.push(route.request().method());
+      await route.fulfill({ json: { sessionId: s.sessionId, session: { id: "fresh" }, halted: false, failedSteps: [] } });
+    });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${loomDaemon.baseURL}/session/${s.sessionId}`);
+    await expect(page.getByTestId("context-exhausted-notice")).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByTestId("queue-drain-block")).toHaveCount(0);
+    await expect(page.getByTestId("recycle-exhausted-start")).toHaveCount(1);
+    await page.getByTestId("recycle-exhausted-start").click();
+    expect(posts).toEqual([]);
+    await page.getByTestId("recycle-exhausted-go").click();
+    await expect(page.getByTestId("recycle-exhausted-done")).toBeVisible();
+    expect(posts).toEqual(["POST"]);
+  });
+
+  test("with a NON-empty queue there is exactly ONE recycle control, owned by the page notice", async ({ page, loomDaemon }) => {
+    test.setTimeout(120_000);
+    const s = await seedWithHeldMessage(loomDaemon, "manager");
+    await forceContextExhausted(page, s.sessionId);
+    await forceExhaustedRow(page, s.sessionId);
+    await page.goto(`${loomDaemon.baseURL}/session/${s.sessionId}`);
+    await expect(page.getByTestId("queue-drain-block")).toHaveAttribute("data-reason", "context-exhausted", { timeout: 15_000 });
+    await expect(page.getByTestId("context-exhausted-notice")).toBeVisible();
+    await expect(page.getByTestId("recycle-exhausted-start")).toHaveCount(1);
+    await expect(page.getByTestId("queue-drain-block").getByTestId("recycle-exhausted-start")).toHaveCount(0);
+  });
+
+  test("an exhausted worker and plain session with an empty queue get their text and NO button", async ({ page, loomDaemon }) => {
+    test.setTimeout(150_000);
+    const worker = await seedEmptyQueue(loomDaemon, "worker");
+    await forceExhaustedRow(page, worker.sessionId);
+    await page.goto(`${loomDaemon.baseURL}/session/${worker.sessionId}`);
+    const notice = page.getByTestId("context-exhausted-notice");
+    await expect(notice).toContainText("Its manager recycles it.", { timeout: 15_000 });
+    await expect(page.getByTestId("recycle-exhausted-start")).toHaveCount(0);
+
+    const plain = await seedEmptyQueue(loomDaemon, "plain");
+    await forceExhaustedRow(page, plain.sessionId);
+    await page.goto(`${loomDaemon.baseURL}/session/${plain.sessionId}`);
+    await expect(notice).toContainText("Spawn +", { timeout: 15_000 });
     await expect(page.getByTestId("recycle-exhausted-start")).toHaveCount(0);
   });
 

@@ -54,9 +54,12 @@ const isEditable = (m: QueuedMessage) => m.source === "human";
 const DRAWER_MAX_H = 118;
 
 export function SessionQueue({
-  sessionId, pending: bulkPending, onMutated,
+  sessionId, pending: bulkPending, onMutated, hideRecycle,
 }: {
   sessionId: string;
+  /** The page already owns the recycle control (SessionNode's context-exhausted notice, card 5b26d672), so the
+   *  readout keeps its wording but renders no second button. */
+  hideRecycle?: boolean;
   /** Pre-fetched pending list from a shared parent-level bulk query (Overview/Terminals batching — see
    * useSessionQueuesBulk). When supplied, this card skips its own per-session 3s poll entirely. */
   pending?: QueuedMessage[];
@@ -185,7 +188,7 @@ export function SessionQueue({
             {readout.detail}
           </span>
           {readout.action === "clear-rate-limit" && <ClearRateLimitButton sessionId={sessionId} size="sm" />}
-          {readout.action === "recycle-exhausted" && <RecycleExhaustedButton sessionId={sessionId} />}
+          {readout.action === "recycle-exhausted" && !hideRecycle && <RecycleExhaustedButton sessionId={sessionId} />}
         </div>
       )}
 

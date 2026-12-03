@@ -80,10 +80,17 @@ export function drainBlockReadout(block: SessionDrainBlock | null | undefined, r
  *  or Platform Lead has a human recycle route. `role === undefined` (not loaded yet) keeps the generic text. */
 function exhaustedByRole(role: string | null): Pick<DrainBlockReadout, "detail" | "action"> {
   const full = "The session's context window is full. Agent messages wait; your own messages still send.";
+  const step = exhaustedNextStep(role);
+  return { detail: `${full} ${step.text}`, action: step.action };
+}
+
+/** The role-dependent half of the context-exhausted wording, shared by the queue strip's readout and the session
+ *  page's standing notice (card 5b26d672), so the two can never disagree about who can recycle. */
+export function exhaustedNextStep(role: string | null): { text: string; action: DrainBlockAction } {
   if (role === "manager" || role === "platform") {
-    return { detail: `${full} Recycle it onto a fresh session to carry on.`, action: "recycle-exhausted" };
+    return { text: "Recycle it onto a fresh session to carry on.", action: "recycle-exhausted" };
   }
-  if (role === "worker") return { detail: `${full} Its manager recycles it.`, action: null };
-  if (role === "assistant") return { detail: `${full} Recycle it from the Companion page.`, action: null };
-  return { detail: `${full} Start a fresh session with Spawn + at the top of the project page.`, action: null };
+  if (role === "worker") return { text: "Its manager recycles it.", action: null };
+  if (role === "assistant") return { text: "Recycle it from the Companion page.", action: null };
+  return { text: "Start a fresh session with Spawn + at the top of the project page.", action: null };
 }

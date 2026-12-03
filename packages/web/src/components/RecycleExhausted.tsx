@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "../lib/api";
 import { errorText } from "../lib/loopbackCredential";
+import { exhaustedNextStep } from "../lib/drainBlock";
 import { Button } from "./ui";
 import { color, font, fs } from "../theme";
 
@@ -10,6 +11,24 @@ import { color, font, fs } from "../theme";
 // queue strip only when the readout offers the "recycle-exhausted" action, so it never shows for a
 // non-exhausted session, a worker, a companion or a plain session. Confirm-gated: the old session is retired.
 // The human writes no summary, so the successor re-orients from its resume doc and the board.
+// Card 5b26d672: the session page's standing notice for a context-exhausted session, keyed on the session ROW's
+// `contextExhaustedAt` rather than on the queue (the daemon only reports the `context-exhausted` drain block while
+// messages are held, so an exhausted manager with an empty queue showed no control). It is the page's ONE owner of
+// the recycle button: the queue strip beside it is told (`hideRecycle`) not to render a second one. Role rules
+// come from drainBlock.ts's `exhaustedNextStep`, the same function the strip's wording uses.
+export function ContextExhaustedNotice({ sessionId, role }: { sessionId: string; role: string | null }) {
+  const step = exhaustedNextStep(role);
+  return (
+    <div data-testid="context-exhausted-notice" role="status"
+      style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", fontFamily: font.ui, fontSize: fs.xs, color: color.text3, lineHeight: 1.45 }}>
+      <span>
+        <span style={{ color: color.attnFg, fontWeight: 600 }}>Context full.</span> {step.text}
+      </span>
+      {step.action === "recycle-exhausted" && <RecycleExhaustedButton sessionId={sessionId} />}
+    </div>
+  );
+}
+
 export function RecycleExhaustedButton({ sessionId }: { sessionId: string }) {
   const qc = useQueryClient();
   const [confirming, setConfirming] = useState(false);

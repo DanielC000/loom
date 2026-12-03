@@ -239,6 +239,7 @@ export function TerminalCard({
   renderBody,
   actionsExtra,
   notice,
+  hideRecycle,
 }: {
   session: TerminalCardSession;
   height: number | string;
@@ -278,6 +279,9 @@ export function TerminalCard({
    *  Absent ⇒ unchanged. Rendered by the Atlas node and the maximized overlay, not the classic HUG card,
    *  whose height budget does not measure it. */
   notice?: ReactNode;
+  /** The caller already renders the context-exhausted recycle control (card 5b26d672), so the queue strip keeps
+   *  its wording but renders no second button. Absent ⇒ the strip owns it, as before. */
+  hideRecycle?: boolean;
 }) {
   void statusMode; // only "busy" is wired; non-busy variants carry a "title" override pill (see header note).
   // COMPANION GUARD (card 5c87f4b6) — the SURFACE half. TerminalPane self-guards its own stdin transport,
@@ -556,7 +560,8 @@ export function TerminalCard({
           wrapper would collapse that margin through its top edge and under-measure the ledger). */}
       {subPanels?.queue && (
         <div ref={queueRef} style={{ display: "flex", flexDirection: "column" }}>
-          <SessionQueue sessionId={session.id} pending={subPanels.queueData} onMutated={subPanels.onQueueMutated} />
+          <SessionQueue sessionId={session.id} pending={subPanels.queueData} onMutated={subPanels.onQueueMutated}
+            hideRecycle={hideRecycle} />
         </div>
       )}
       {atlasNode && composerNode ? (
