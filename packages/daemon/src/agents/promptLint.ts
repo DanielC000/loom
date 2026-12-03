@@ -36,7 +36,7 @@ import { resolveUsableSshConnections } from "../connections/store.js";
 export const PLATFORM_TOOLS: readonly string[] = [
   "agent_clone", "agent_clone_batch", "agent_create", "agent_delete", "agent_get", "agent_prompt_search",
   "agent_update", "daemon_restart", "end_me", "events_search", "gate_queue", "git_checkout", "git_commit",
-  "git_create_branch", "git_push", "host_create", "host_doctor", "host_list", "host_probe_key", "host_remove", "host_update", "idle_report", "list_all_agents", "list_all_profiles",
+  "git_create_branch", "git_push", "host_create", "host_doctor", "host_job_define", "host_job_list", "host_job_remove", "host_list", "host_probe_key", "host_remove", "host_update", "idle_report", "list_all_agents", "list_all_profiles",
   "list_all_projects", "list_all_schedules", "list_all_sessions", "list_all_tasks",
   "platform_config_get", "profile_assign", "profile_create", "profile_delete",
   "profile_get", "profile_update", "project_archive", "project_configure", "project_create",
@@ -92,7 +92,7 @@ export const ORCH_MANAGER_TOOLS: readonly string[] = [
 // the manager-facing staleDirectiveProjection — see resolveDirectiveOutcome's doc. `gate_cancel`, card
 // a0d912f5, is a WRITE but scoped to cancelling only the caller's OWN run_gate self-check — see
 // SessionService.cancelGateOp's `params.scope`/`GateCancelScope` doc).
-export const ORCH_WORKER_TOOLS: readonly string[] = ["directive_status", "gate_cancel", "gate_queue", "gate_status", "my_context", "park_me", "run_gate", "worker_report"];
+export const ORCH_WORKER_TOOLS: readonly string[] = ["directive_status", "gate_cancel", "gate_queue", "gate_status", "job_cancel", "job_list", "job_result", "job_run", "my_context", "park_me", "run_gate", "worker_report"];
 export const ORCH_ASSISTANT_TOOLS: readonly string[] = ["my_context", "notify_lead"];
 
 // loom-tasks: universal across every role except assistant (which loses the four write tools — card

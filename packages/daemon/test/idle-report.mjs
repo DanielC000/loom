@@ -337,7 +337,7 @@ const { InMemoryTransport } = await import("@modelcontextprotocol/sdk/inMemory.j
   // read-only, own-lineage-scoped delivery-history complement; gate_cancel (card a0d912f5) is a WRITE but
   // scoped to the caller's own gateType:"worker" op only — all added since this anchor was first written.
   check("(T) worker surface is exactly { directive_status, gate_cancel, gate_queue, gate_status, my_context, park_me, run_gate, worker_report }",
-    workerTools.slice().sort().join(",") === "directive_status,gate_cancel,gate_queue,gate_status,my_context,park_me,run_gate,worker_report");
+    workerTools.slice().sort().join(",") === "directive_status,gate_cancel,gate_queue,gate_status,job_cancel,job_list,job_result,job_run,my_context,park_me,run_gate,worker_report");
   // Sanity: idle_report sits ALONGSIDE its siblings recycle_me / worker_report-less manager tools.
   check("(T) manager surface also carries its siblings (recycle_me, worker_spawn)",
     managerTools.includes("recycle_me") && managerTools.includes("worker_spawn"));

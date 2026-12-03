@@ -394,8 +394,8 @@ const { OrchestrationMcpRouter } = await import("../dist/mcp/orchestration.js");
   // 35c96aa6, read-only + own-lineage-scoped), and gate_cancel (card a0d912f5, a WRITE but scoped to the
   // caller's own gateType:"worker" op only) are the deliberate additions since this assertion was first
   // written; anything else would be a surface leak.
-  check("(S) worker surface is STILL exactly { directive_status, gate_cancel, gate_queue, gate_status, my_context, park_me, run_gate, worker_report }",
-    workerTools.slice().sort().join(",") === "directive_status,gate_cancel,gate_queue,gate_status,my_context,park_me,run_gate,worker_report");
+  check("(S) worker surface is exactly { directive_status, gate_cancel, gate_queue, gate_status, job_cancel, job_list, job_result, job_run, my_context, park_me, run_gate, worker_report }",
+    workerTools.slice().sort().join(",") === "directive_status,gate_cancel,gate_queue,gate_status,job_cancel,job_list,job_result,job_run,my_context,park_me,run_gate,worker_report");
   // my_context is present on BOTH role branches (it's the tool the gate is folded into).
   check("(S) my_context registered on both manager + worker surfaces",
     managerTools.includes("my_context") && workerTools.includes("my_context"));

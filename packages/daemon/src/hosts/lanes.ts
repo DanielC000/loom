@@ -4,6 +4,8 @@
  * and remote work must neither consume nor hide behind that budget. One lane set per host id, cap = the host's
  * declared lanes, read fresh on every call (a human edit applies to the next run). FIFO within a host. A queued
  * entry is cancellable before it ever starts; a running entry is asked to stop through its AbortSignal.
+ * Two tiers: a queued `priority:"high"` op (a merge extra-leg) is admitted ahead of queued normal ops (named jobs, offloaded
+ * self-checks), mirroring the gate semaphore's merge-before-worker tiering; an op already holding a lane is never preempted.
  *
  * Process-local only; the REMOTE flock lane lock (runner-script.ts) is what stops a second client — or a human
  * running the same box by hand — from oversubscribing the machine.
@@ -19,7 +21,7 @@ export interface HostLaneEntry {
   startedAt: number | null;
 }
 
-interface Waiter { entry: HostLaneEntry; grant: (c: AbortController) => void; cancel: (detail: string) => void }
+interface Waiter { entry: HostLaneEntry; high: boolean; grant: (c: AbortController) => void; cancel: (detail: string) => void }
 
 export class HostLaneCancelledError extends Error {
   constructor(public readonly detail: string) { super(`host run cancelled before it started: ${detail}`); this.name = "HostLaneCancelledError"; }
@@ -37,7 +39,7 @@ export class HostLanes {
   }
 
   async runExclusive<T>(
-    desc: { hostId: string; cap: number; opId: string; projectId: string; sessionId?: string | null },
+    desc: { hostId: string; cap: number; opId: string; projectId: string; sessionId?: string | null; priority?: "high" | "normal" },
     fn: (startedAt: number, signal: AbortSignal) => Promise<T>,
   ): Promise<T> {
     this.caps.set(desc.hostId, Math.max(1, desc.cap));
@@ -53,7 +55,11 @@ export class HostLanes {
       controller = await new Promise<AbortController>((resolve, reject) => {
         const q = this.queues.get(desc.hostId) ?? [];
         this.queues.set(desc.hostId, q);
-        q.push({ entry, grant: resolve, cancel: (d) => reject(new HostLaneCancelledError(d)) });
+        const high = desc.priority === "high";
+        const w: Waiter = { entry, high, grant: resolve, cancel: (d) => reject(new HostLaneCancelledError(d)) };
+        // "high" (a merge extra-leg) goes ahead of every queued "normal" (worker job / offload self-check), FIFO within a tier.
+        // Never preempts a running op: only queue order changes.
+        if (high) { const at = q.findIndex((x) => !x.high); if (at < 0) q.push(w); else q.splice(at, 0, w); } else q.push(w);
       });
     } else {
       controller = new AbortController();

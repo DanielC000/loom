@@ -102,6 +102,7 @@ import { HostLanes, HostLaneCancelledError } from "../hosts/lanes.js";
 import { enabledHosts, hostRunToGateResult } from "../hosts/gate-bridge.js";
 import type { ComputeHostRow } from "../hosts/types.js";
 import { runOnHost } from "../hosts/remote-run.js";
+import { JobRunRegistry, jobCatalog, type JobCatalogEntry, type JobRunSummary } from "../hosts/jobs.js";
 import { runGateSequential, classifyGatePhase, extractFailingTest, classifyGateFailure, formatGateStepsDiagnostic, formatStepDurationMs, describeGateProximity, identifyRetriableTestFiles, remainingGateSteps, mergeResumedGateResult, formatWeakerPassWarning, formatRetryAlsoFailedWarning, formatRetryRescuedButGateRejectedWarning, formatTransientRetryWarning, formatReducedGateWarning, GATE_TIMEOUT_BREAKER_THRESHOLD, GATE_EXTEND_IDLE_MS, type GateSequentialResult, type GateStepDuration, type GateStepRunner, type GateLivenessHooks, type GateProximity, type RetryDeclineReason } from "../orchestration/gate-runner.js";
 import { gateSpillPath, gateOnlyListPath, pruneGateSpills, listGateSpillOpIds, GATE_SPILL_DIR, GATE_SPILL_RETAIN_COUNT, GATE_SPILL_MAX_TOTAL_BYTES, GATE_SPILL_PROTECTED_RETAIN_COUNT } from "../orchestration/gate-spill.js";
 import { decideMergeGate, redSelfCheckOnTip, applyUngatedLanding, applyGatePass, applyGateFail, applyGateNext, applyCadenceCleared, agentViewOf, statusOf, counterNote, type MergeGateDecision, type RedSelfCheck } from "../orchestration/merge-gate-interval.js";
@@ -3657,6 +3658,47 @@ export class SessionService {
   private readonly gateSemaphore = new GateSemaphore();
   /** Card 0e742b2a: per-host lane admission for compute-host runs — separate from `gateSemaphore`, so remote work neither consumes nor hides behind `maxConcurrentGates`. */
   readonly hostLanes = new HostLanes();
+  private jobRunsInst: JobRunRegistry | undefined;
+  /** Cluster card 2: named-job runs (lazy: needs `this.db`). Reuses `hostLanes` and card 1's `runOnHost`; see hosts/jobs.ts. */
+  private get jobRuns(): JobRunRegistry {
+    return this.jobRunsInst ??= new JobRunRegistry({
+      db: this.db, hostLanes: this.hostLanes, resolveTip: (repoPath, branch) => resolveBranchTip(repoPath, branch, { timeoutMs: this.gitOpMs }), spillPath: gateSpillPath,
+    });
+  }
+
+  /** `job_list`: the named jobs this worker's project may run (names, descriptions, arg bounds; never command text). */
+  workerJobList(workerSessionId: string): { jobs: JobCatalogEntry[] } {
+    this.requireWorker(workerSessionId, "job_list");
+    const worker = this.db.getSession(workerSessionId)!;
+    return { jobs: jobCatalog(this.db, worker.projectId) };
+  }
+
+  /** `job_run`: start a named job on a compute host and wait (bounded) for it. The worker supplies only a name, an optional host name and integers. */
+  async workerJobRun(workerSessionId: string, p: { name: string; host?: string; args?: unknown }): Promise<JobRunSummary | { error: string }> {
+    this.requireWorker(workerSessionId, "job_run");
+    const worker = this.db.getSession(workerSessionId)!;
+    const project = this.db.getProject(worker.projectId);
+    if (!project) return { error: "project not found" };
+    const repoPath = resolveRepoByKey(project, worker.repoKey).path;
+    const started = await this.jobRuns.start({
+      projectId: worker.projectId, sessionId: workerSessionId, managerSessionId: worker.parentSessionId ?? "", taskId: worker.taskId ?? null,
+      repoPath, branch: worker.branch ?? null, jobName: p.name, ...(p.host !== undefined ? { hostName: p.host } : {}), args: p.args,
+    });
+    if ("refused" in started) return { error: started.refused };
+    return this.jobRuns.await(started.opId, workerSessionId);
+  }
+
+  /** `job_result`: fetch (bounded wait) the settled result of a job this worker started. */
+  async workerJobResult(workerSessionId: string, opId: string): Promise<JobRunSummary | { error: string }> {
+    this.requireWorker(workerSessionId, "job_result");
+    return this.jobRuns.await(opId, workerSessionId);
+  }
+
+  /** `job_cancel`: stop a still-running job this worker started (kills only that run's remote process group). */
+  workerJobCancel(workerSessionId: string, opId: string): { cancelled: boolean } {
+    this.requireWorker(workerSessionId, "job_cancel");
+    return { cancelled: this.jobRuns.cancel(opId, workerSessionId) };
+  }
   // @decision cdc262b5 — wired once at construction; both hooks only ever fire for a gate that superseded a queued advisory.
   private readonly advisorySupersedeWiring = ((): true => {
     this.gateSemaphore.onAdvisorySuperseded = (ad, key) => this.captureSupersededAdvisory(ad, key);
@@ -7344,7 +7386,7 @@ export class SessionService {
           waitTimer.unref?.();
           try {
             r = await this.hostLanes.runExclusive(
-              { hostId: host.id, cap: host.lanes, opId: legOpId, projectId: a.projectId, sessionId: a.sessionId },
+              { hostId: host.id, cap: host.lanes, opId: legOpId, projectId: a.projectId, sessionId: a.sessionId, priority: "high" },
               (_s, signal) => { clearTimeout(waitTimer); return runOnHost({ db: this.db, host: this.db.getComputeHost(host.id) ?? host, repoPath: a.repoPath, sha, command: a.command, timeoutMs: a.timeoutMs, spillFile: gateSpillPath(legOpId), signal }); },
             );
           } catch (err) {
@@ -10128,6 +10170,8 @@ export class SessionService {
     this.db.setProcessState(sessionId, "exited");
     this.db.setBusy(sessionId, false);
     try { this.clearRedriveInFlightForExit(sessionId); } catch { /* never disturb the exit path */ }
+    // Every pty death (stop, auto-retire, recycle's hard-stop, merge finalize) converges here: a worker that ended must not leave a named job holding a host lane.
+    try { this.jobRunsInst?.cancelSession(sessionId, "the worker session ended"); } catch { /* never disturb the exit path */ }
     // Take (and so clear) any pending compensation on EVERY exit; run it only for a spawn that failed
     // asynchronously (win32 deferred connect: the failure arrives as an exit with no pid ever reported),
     // so it gets the same compensation the synchronous-throw path runs.
@@ -12611,6 +12655,8 @@ export class SessionService {
     if (queued > 0 || this.pty.pendingAgentCount(worker.id) > 0) return { reason: "queued-direction", message: "the worker has queued, unconsumed direction; let it drain and act on it first" };
     if (this.hasLiveGateForSession(worker.id)) return { reason: "gate-in-flight", message: "a gate run (self-check or merge) is live for this worker; park after it settles" };
     if (worker.taskId && this.mergeInFlightOpIdForTask(worker.taskId)) return { reason: "merge-in-flight", message: "a merge for this worker's task is in flight; park after it settles" };
+    // A park stops the pty, and a session end cancels its jobs; refuse rather than silently kill the job.
+    if (this.jobRuns.runningFor(worker.id) > 0) return { reason: "job-running", message: "a named job is running or queued for this worker; wait for it with job_result or cancel it with job_cancel, then park" };
     if (withinKickoffConfirmWindow(this.pty, worker.id, worker.turnSeq)) return { reason: "kickoff-confirm-pending", message: "the worker's kickoff has not yet confirmed; parking now could lose it" };
     return null;
   }

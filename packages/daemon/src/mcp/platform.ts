@@ -11,6 +11,7 @@ import { BROWSER_NOTIFICATION_KINDS, MEMORY_CONFIG_MAX, MERGE_GATE_INTERVAL_MAX,
 import { CONVENTIONAL_TYPES } from "../tasks/title-guard.js";
 import type { Db } from "../db.js";
 import { listHosts, createHost, updateHost, removeHost, setProjectHost } from "../hosts/store.js";
+import { defineJob, removeJob } from "../hosts/jobs.js";
 import { runDoctor } from "../hosts/doctor.js";
 import { fetchHostKeyFingerprint } from "../connections/ssh.js";
 import { MAX_EVENTS_SEARCH_PAGE, CommondirPinConflictError } from "../db.js";
@@ -4066,11 +4067,48 @@ export class PlatformMcpRouter {
     server.registerTool(
       "project_host_configure",
       {
-        description: "Enable or disable a registered compute host for ONE project in one role. `extra-leg`: the project's own gate command also runs on the host at merge time (advisory by default; `required:true` makes a failing, lost, busy or unverified leg refuse the landing). `offload`: the worker's `run_gate` self-check runs on the host instead of locally (a remote pass never satisfies the local merge gate). ENABLING sends the project's tracked source to that machine and spends its compute: confirm with the user first (question_ask permission), and say so plainly. Disabling needs no confirmation.",
-        inputSchema: strictShape({ projectId: z.string(), hostId: z.string(), role: z.enum(["extra-leg", "offload"]), enabled: z.boolean(), required: z.boolean().optional() }),
+        description: "Enable or disable a registered compute host for ONE project in one role. `extra-leg`: the project's own gate command also runs on the host at merge time (advisory by default; `required:true` makes a failing, lost, busy or unverified leg refuse the landing). `offload`: the worker's `run_gate` self-check runs on the host instead of locally (a remote pass never satisfies the local merge gate). `jobs`: the project's workers may run the host's named jobs (see `host_job_define`) with integer args. ENABLING sends the project's tracked source to that machine and spends its compute: confirm with the user first (question_ask permission), and say so plainly. Disabling needs no confirmation.",
+        inputSchema: strictShape({ projectId: z.string(), hostId: z.string(), role: z.enum(["extra-leg", "offload", "jobs"]), enabled: z.boolean(), required: z.boolean().optional() }),
       },
       async ({ projectId, hostId, role, enabled, required }) => {
         try { return ok({ settings: setProjectHost(db, projectId, hostId, role, enabled, required === true) }); } catch (err) { return ok({ error: (err as Error).message }); }
+      },
+    );
+
+    // Cluster card 2 — NAMED JOBS. Lead-only writers (hosts/jobs.ts `defineJob`/`removeJob`, the same functions the human REST route calls). A project agent
+    // can only list/run jobs by name with integer args; it has no tool to define or change one. The command text comes from the user, via the Lead.
+    server.registerTool(
+      "host_job_list",
+      {
+        description: "List a compute host's named jobs with their full definitions (name, description, command, integer arg bounds, timeout).",
+        inputSchema: strictShape({ hostId: z.string() }),
+      },
+      async ({ hostId }) => ok(db.getComputeHost(hostId) ? { jobs: db.listHostJobs(hostId) } : { error: "unknown host" }),
+    );
+    server.registerTool(
+      "host_job_define",
+      {
+        description: "Create or replace a named job on a compute host (by host + name). A job is the ONLY command a project's workers can run there: `command` is shell text YOU write with the user (it runs on the remote host as the dedicated user, in the extracted source tree), " +
+          "and `args` declares the bounded integers a worker may vary: [{name:'shards', min:1, max:8, default:4}] - the command reads them as `$LOOM_ARG_SHARDS` (always quote it). Workers cannot pass strings or change the command. " +
+          "Show the user the exact command text and get their approval BEFORE defining it (question_ask permission): it runs project code on their machine. A worker can use a job only on a host enabled for its project with role `jobs` (`project_host_configure`).",
+        inputSchema: strictShape({
+          hostId: z.string(), name: z.string(), description: z.string().optional(), command: z.string(),
+          args: z.array(z.object({ name: z.string(), min: z.number().int(), max: z.number().int(), default: z.number().int().nullable().optional() }).strict()).optional(),
+          timeoutSec: z.number().int().optional(),
+        }),
+      },
+      async ({ hostId, ...def }) => {
+        try { return ok({ job: defineJob(db, hostId, def) }); } catch (err) { return ok({ error: (err as Error).message }); }
+      },
+    );
+    server.registerTool(
+      "host_job_remove",
+      {
+        description: "Delete a named job from a compute host. A run already in progress finishes; new runs of that name are refused.",
+        inputSchema: strictShape({ hostId: z.string(), name: z.string() }),
+      },
+      async ({ hostId, name }) => {
+        try { removeJob(db, hostId, name); return ok({ ok: true }); } catch (err) { return ok({ error: (err as Error).message }); }
       },
     );
 

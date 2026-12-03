@@ -7,7 +7,37 @@
 /** Where a verdict ran. `local` is the only value an existing row can mean; `host:<id>` is a compute host. */
 export type GateWhere = "local" | `host:${string}`;
 
-export type HostRole = "extra-leg" | "offload";
+export type HostRole = "extra-leg" | "offload" | "jobs";
+
+/** One declared integer argument of a named job. The ONLY thing a worker can vary; its value is checked against these bounds before anything is built. */
+export interface JobArgSpec {
+  /** `[a-z][a-z0-9_]{0,23}`; the command reads it as `$LOOM_ARG_<NAME upper-cased>`. */
+  name: string;
+  min: number;
+  max: number;
+  /** Used when the worker omits the arg; null = the arg is required. */
+  default: number | null;
+}
+
+/** A human/Platform-Lead-defined named job on a host. `command` is the ONLY command text that ever runs for it. */
+export interface HostJobRow {
+  id: string;
+  hostId: string;
+  name: string;
+  description: string;
+  command: string;
+  args: JobArgSpec[];
+  timeoutSec: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export const JOB_NAME_MAX = 48;
+export const JOB_COMMAND_MAX = 8000;
+export const JOB_ARGS_MAX = 8;
+export const JOB_TIMEOUT_MAX_SEC = 4 * 3600;
+/** Integer args are bounded to a range the shell and any common tool parse without surprise. */
+export const JOB_INT_LIMIT = 2_147_483_647;
 
 export interface ComputeHostRow {
   id: string;

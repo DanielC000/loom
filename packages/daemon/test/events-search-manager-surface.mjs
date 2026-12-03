@@ -188,8 +188,8 @@ function seed(db) {
     const wkr = await connect(w1, "worker");
     const wTools = Object.keys(wkr.server._registeredTools);
     check("(4) events_search is NOT on the worker's surface", !wTools.includes("events_search"));
-    check("(4) worker surface is STILL EXACTLY the pinned 8-tool set (unchanged by this card)",
-      wTools.slice().sort().join(",") === "directive_status,gate_cancel,gate_queue,gate_status,my_context,park_me,run_gate,worker_report");
+    check("(4) worker surface is STILL EXACTLY the pinned 12-tool set (8 base + the 4 named-job tools of cluster card 2; unchanged by this card)",
+      wTools.slice().sort().join(",") === "directive_status,gate_cancel,gate_queue,gate_status,job_cancel,job_list,job_result,job_run,my_context,park_me,run_gate,worker_report");
     await wkr.client.close();
   } finally {
     for (const db of dbs) try { db.close(); } catch { /* ignore */ }

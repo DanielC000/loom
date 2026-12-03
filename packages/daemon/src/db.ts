@@ -129,7 +129,7 @@ import { edgesAfterPatch, type EdgeBits, type EdgePatch } from "./tasks/edge-sta
 import { matchingCardPolicyIds } from "./tasks/title-guard.js";
 import type { MergeGateOutcomeEntry } from "@loom/shared";
 import { emptyMergeGateState, type MergeGateState } from "./orchestration/merge-gate-interval.js";
-import type { ComputeHostRow, HostRole, ProjectHostSettingRow } from "./hosts/types.js";
+import type { ComputeHostRow, HostJobRow, HostRole, JobArgSpec, ProjectHostSettingRow } from "./hosts/types.js";
 import { unionConnections, unionCapabilities, SSH_APPROVAL_ACTION_PREFIX, parseCardPolicies, stripRetiredPlatformConfigKeys } from "@loom/shared";
 import { isOwnerHeldTaskTitle, describeCron, cacheHitRatio, maskSessionEnvRecord, redactAlertWebhookInConfig, isProjectMemoryExpired, projectedAttachmentKind } from "@loom/shared";
 import { mintApiKey, parseApiKey, verifySecret, mintPairingCode as mintPairingToken, mintGatewayToken, parseGatewayToken } from "./keys/hash.js";
@@ -1074,6 +1074,21 @@ CREATE TABLE IF NOT EXISTS project_host_settings (
   required INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT NOT NULL,
   PRIMARY KEY (project_id, host_id, role)
+);
+-- Cluster card 2 (fac2ad30): NAMED JOBS on a compute host. A job is a human/Platform-Lead-defined command + declared bounded
+-- integer args; a worker can only name one and pass integers. Brand-new table ⇒ CREATE TABLE IF NOT EXISTS is the additive
+-- migration. Written ONLY by hosts/jobs.ts (human REST + the Lead's tools); never by a project agent. Cascades with its host.
+CREATE TABLE IF NOT EXISTS host_jobs (
+  id TEXT PRIMARY KEY,
+  host_id TEXT NOT NULL,
+  name TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  command TEXT NOT NULL,
+  args_json TEXT NOT NULL DEFAULT '[]',
+  timeout_sec INTEGER NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  UNIQUE (host_id, name)
 );
 -- Preset Prompt SUGGESTIONS: the "Suggested from your usage" store. Candidate presets proposed by the
 -- Platform Auditor (via the role-gated preset_suggestion_suggest MCP tool) or the human/UI, awaiting an
@@ -2072,7 +2087,7 @@ const GATE_HISTORY_KINDS = ["worker_gate", "build_gate", "build_gate_retry", "de
 // projectId derivation goes unfindable the instant its session is gone (deleteProject still purges all of it).
 const DURABLE_AUDIT_EVENT_KINDS: ReadonlySet<OrchestrationEventKind> = new Set<OrchestrationEventKind>([
   // Security / trust-boundary
-  "credential_revoked", "credential_undeliverable", "manager_manage", "deploy", "worker_gate", "host_gate", "discovery_block_injection",
+  "credential_revoked", "credential_undeliverable", "manager_manage", "deploy", "worker_gate", "host_gate", "host_job_run", "discovery_block_injection",
   "engine_session_rotated", "codex_auto_commit", "restart_orphaned_ops", "mainline_moved_outside_loom", "vault_autocommit_refused_code_repo",
   "vault_index_lock_stale", "vault_index_lock_cleared", "agent_profile_rebind", "grants_repinned", "orphaned_workers_adopted", "ssh_command_run", "ssh_host_key_repinned",
   // Cross-board / cross-project escalation trail
@@ -12308,7 +12323,25 @@ export class Db {
   /** Deletes the host row AND every project's enablement of it (the caller deletes the dedicated Connection). */
   deleteComputeHost(id: string): void {
     this.db.prepare("DELETE FROM project_host_settings WHERE host_id = ?").run(id);
+    this.db.prepare("DELETE FROM host_jobs WHERE host_id = ?").run(id);
     this.db.prepare("DELETE FROM compute_hosts WHERE id = ?").run(id);
+  }
+  listHostJobs(hostId: string): HostJobRow[] {
+    return (this.db.prepare("SELECT * FROM host_jobs WHERE host_id = ? ORDER BY name").all(hostId) as Row[]).map(toHostJobRow);
+  }
+  getHostJobByName(hostId: string, name: string): HostJobRow | undefined {
+    const r = this.db.prepare("SELECT * FROM host_jobs WHERE host_id = ? AND name = ?").get(hostId, name) as Row | undefined;
+    return r ? toHostJobRow(r) : undefined;
+  }
+  /** Insert or replace-by-(host,name). Reached ONLY from hosts/jobs.ts after validation. */
+  putHostJob(j: HostJobRow): void {
+    this.db.prepare(
+      `INSERT INTO host_jobs (id, host_id, name, description, command, args_json, timeout_sec, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(host_id, name) DO UPDATE SET description = excluded.description, command = excluded.command, args_json = excluded.args_json, timeout_sec = excluded.timeout_sec, updated_at = excluded.updated_at`,
+    ).run(j.id, j.hostId, j.name, j.description, j.command, JSON.stringify(j.args), j.timeoutSec, j.createdAt, j.updatedAt);
+  }
+  deleteHostJob(hostId: string, name: string): boolean {
+    return this.db.prepare("DELETE FROM host_jobs WHERE host_id = ? AND name = ?").run(hostId, name).changes > 0;
   }
   listProjectHostSettings(projectId: string): ProjectHostSettingRow[] {
     return (this.db.prepare("SELECT * FROM project_host_settings WHERE project_id = ? ORDER BY host_id, role").all(projectId) as Row[]).map(toProjectHostSettingRow);
@@ -13943,10 +13976,18 @@ function toComputeHostRow(r: Row): ComputeHostRow {
     workDir: (r.work_dir as string | null) ?? null, pathPrefix: (r.path_prefix as string | null) ?? null, createdAt: r.created_at as string, updatedAt: r.updated_at as string,
   };
 }
+function toHostJobRow(r: Row): HostJobRow {
+  let args: JobArgSpec[] = [];
+  try { const p = JSON.parse(String(r.args_json)); if (Array.isArray(p)) args = p as JobArgSpec[]; } catch { /* a corrupt cell yields no args; a job with required-arg-less command still validates */ }
+  return {
+    id: r.id as string, hostId: r.host_id as string, name: r.name as string, description: (r.description as string) ?? "", command: r.command as string,
+    args, timeoutSec: r.timeout_sec as number, createdAt: r.created_at as string, updatedAt: r.updated_at as string,
+  };
+}
 /** An unknown stored role is NOT coerced to a real one (a coerced "extra-leg" could turn a row into a required gate leg): it is
  *  kept as an unrecognised value that no `enabledHosts` role filter matches, and `required` is forced off on it. */
 function toProjectHostSettingRow(r: Row): ProjectHostSettingRow {
-  const known = r.role === "offload" || r.role === "extra-leg";
+  const known = r.role === "offload" || r.role === "extra-leg" || r.role === "jobs";
   return {
     projectId: r.project_id as string, hostId: r.host_id as string, role: (known ? r.role : `unknown:${String(r.role)}`) as HostRole,
     required: known && r.required === 1, updatedAt: r.updated_at as string,

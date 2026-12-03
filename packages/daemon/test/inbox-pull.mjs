@@ -173,7 +173,7 @@ process.env.LOOM_HOME = tmpHome;
   // own gateType:"worker" op only) were added to the worker surface since this anchor was first
   // written — the depth-1 gate now holds at seven tools, not two.
   check("(T) the worker surface is still exactly { directive_status, gate_cancel, gate_queue, gate_status, my_context, park_me, run_gate, worker_report } (depth-1 gate held)",
-    workerTools.slice().sort().join(",") === "directive_status,gate_cancel,gate_queue,gate_status,my_context,park_me,run_gate,worker_report");
+    workerTools.slice().sort().join(",") === "directive_status,gate_cancel,gate_queue,gate_status,job_cancel,job_list,job_result,job_run,my_context,park_me,run_gate,worker_report");
 
   db.close();
   for (const ext of ["", "-wal", "-shm"]) { try { fs.rmSync(dbFile + ext, { force: true }); } catch { /* ignore */ } }

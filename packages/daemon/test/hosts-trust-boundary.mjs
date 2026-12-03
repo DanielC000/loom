@@ -88,7 +88,67 @@ check("(1) POSITIVE CONTROL: the sweep catches host_create / project_host_config
 check("(1) POSITIVE CONTROL: the widened pattern catches offload / extra_leg / compute shaped names", sweep(["worker_offload_gate", "gate_extra_leg_run", "run_on_compute"]).length === 3 && sweep(["gate_status", "worker_report"]).length === 0);
 const { tools: leadTools, client: leadClient } = await listOf(platform.buildServer("plat-1"));
 const leadHost = leadTools.map((t) => t.name).filter((n) => HOSTISH.test(n)).sort();
-check(`(1) the Lead surface carries exactly the host tools: ${leadHost.join(",")}`, leadHost.join(",") === "host_create,host_doctor,host_list,host_probe_key,host_remove,host_update,project_host_configure");
+check(`(1) the Lead surface carries exactly the host tools: ${leadHost.join(",")}`, leadHost.join(",") === "host_create,host_doctor,host_job_define,host_job_list,host_job_remove,host_list,host_probe_key,host_remove,host_update,project_host_configure");
+
+// ---- (1b) NAMED JOBS (cluster card 2): the job TABLE is writable by the Lead only; a worker can only list/run/cancel by name -----------
+// A job-shaped name that is NOT one of the worker's four read/run tools is a job-table writer or a free-form runner and must not exist on any non-Lead router.
+const JOBISH = /job/i;
+const WORKER_JOB_TOOLS = ["job_cancel", "job_list", "job_result", "job_run"];
+const jobStray = (names) => names.filter((n) => JOBISH.test(n));
+for (const role of ["manager", "assistant"]) {
+  const { tools, client } = await listOf(orch.buildServer(`sj-${role}`, role));
+  check(`(1b) orchestration/${role}: no job-shaped tool at all (${tools.length} tools swept)`, jobStray(tools.map((t) => t.name)).length === 0);
+  await client.close();
+}
+{
+  const calls = [];
+  const jobSvc = { gateQueueForManager: () => ({}), workerJobRun: async (...a) => { calls.push(a); return { opId: "x" }; }, workerJobList: () => ({ jobs: [] }) };
+  const jobOrch = new OrchestrationMcpRouter(db, jobSvc);
+  const { tools, client } = await listOf(jobOrch.buildServer("sj-worker", "worker"));
+  const wj = jobStray(tools.map((t) => t.name)).sort();
+  check(`(1b) orchestration/worker: its job tools are EXACTLY ${WORKER_JOB_TOOLS.join(",")} (got ${wj.join(",")})`, wj.join(",") === WORKER_JOB_TOOLS.join(","));
+  check("(1b) orchestration/worker: no job-table writer name (define/create/update/set/write/edit/register/configure/add/remove/delete)", !wj.some((n) => /define|create|update|set|write|edit|regist|config|add|remov|delet|command|exec|shell/i.test(n)));
+  const run = tools.find((t) => t.name === "job_run");
+  check("(1b) job_run is strict (additionalProperties:false) with only name/host/args", run.inputSchema.additionalProperties === false && Object.keys(run.inputSchema.properties).sort().join() === "args,host,name");
+  const argsSchema = run.inputSchema.properties.args;
+  check("(1b) job_run `args` accepts INTEGER values only (no string/array/object value type)", argsSchema.type === "object" && argsSchema.additionalProperties?.type === "integer");
+  for (const [label, argv] of [["a string value", { name: "j", args: { n: "1; touch /tmp/x" } }], ["an array value", { name: "j", args: { n: [1] } }], ["a float value", { name: "j", args: { n: 1.5 } }], ["a command field", { name: "j", command: "id" }], ["a shell field", { name: "j", shell: "id" }], ["a path field", { name: "j", path: "/etc" }]]) {
+    let rejected = false;
+    try { const r = await client.callTool({ name: "job_run", arguments: argv }); rejected = r.isError === true || /invalid|unrecognized|expected/i.test(JSON.stringify(r.content)); } catch { rejected = true; }
+    check(`(1b) job_run rejects ${label} at the schema, before the service is called`, rejected);
+  }
+  check("(1b) none of those hostile calls reached the service", calls.length === 0);
+  const okCall = await client.callTool({ name: "job_run", arguments: { name: "j", args: { n: 3 } } });
+  check("(1b) POSITIVE CONTROL: a well-formed call DOES reach the service (so the rejections above are the schema's doing)", calls.length === 1 && calls[0][1].args.n === 3 && !okCall.isError);
+  await client.close();
+}
+{
+  const { tools, client } = await listOf(setup.buildServer());
+  check("(1b) setup: no job-shaped tool", jobStray(tools.map((t) => t.name)).length === 0);
+  await client.close();
+}
+{
+  const taskRouter = new TaskMcpRouter(db, {}, async () => { throw new Error("no fetch"); });
+  const { tools, client } = await listOf(taskRouter.buildServer("pT", "sT2"));
+  check("(1b) core-tasks: no job-shaped tool", jobStray(tools.map((t) => t.name)).length === 0);
+  await client.close();
+}
+for (const [label, build] of [
+  ["audit", () => new AuditMcpRouter(db, {}).buildServer("sj-auditor")],
+  ["workspace-audit", () => new WorkspaceAuditMcpRouter(db, {}).buildServer("sj-workspace-auditor")],
+  ["run", () => new RunMcpRouter(db, {}).buildServer("sj-run")],
+]) {
+  const { tools, client } = await listOf(build());
+  check(`(1b) ${label}: no job-shaped tool (${tools.length} tools swept)`, tools.length > 0 && jobStray(tools.map((t) => t.name)).length === 0);
+  await client.close();
+}
+check("(1b) POSITIVE CONTROL: the job sweep catches define/create-style names and the worker names", jobStray(["job_define", "host_job_define", "run_job_command", "gate_status"]).length === 3 && jobStray(WORKER_JOB_TOOLS).length === 4);
+{
+  const lj = leadTools.filter((t) => /^host_job_/.test(t.name));
+  const def = lj.find((t) => t.name === "host_job_define");
+  check("(1b) the Lead's host_job_define is strict and carries no key/secret/password parameter", def.inputSchema.additionalProperties === false && !Object.keys(def.inputSchema.properties).some((p) => /key|secret|pass|token/i.test(p)));
+  check("(1b) host_job_define says the user approves the command first", /approval|approve|question_ask/i.test(def.description));
+}
 
 // ---- (2) no key material in, none out -------------------------------------------------------------------------------------
 const create = leadTools.find((t) => t.name === "host_create");
@@ -114,18 +174,18 @@ for (const bad of ["privateKey", "passphrase", "password", "secret"]) {
 await leadClient.close();
 
 // ---- (3) config validators ----------------------------------------------------------------------------------------------------
-const HOST_KEYS = [{ hosts: [{ id: "h" }] }, { computeHosts: ["h"] }, { hostLegs: [] }, { orchestration: { hosts: ["h"] } }, { orchestration: { extraLegHosts: ["h"] } }, { orchestration: { offloadHost: "h" } }];
+const HOST_KEYS = [{ hosts: [{ id: "h" }] }, { computeHosts: ["h"] }, { hostLegs: [] }, { orchestration: { hosts: ["h"] } }, { orchestration: { extraLegHosts: ["h"] } }, { orchestration: { offloadHost: "h" } }, { hostJobs: [{ name: "j", command: "id" }] }, { orchestration: { jobs: [{ name: "j", command: "id" }] } }, { jobs: [{ name: "j", command: "id" }] }];
 for (const k of HOST_KEYS) {
   const label = JSON.stringify(k);
   const a = validateAgentProjectConfigOverride(k);
   const f = validateProjectConfigOverride(k);
-  const stored = (r) => r.ok && /host/i.test(JSON.stringify(r.value));
+  const stored = (r) => r.ok && /host|job/i.test(JSON.stringify(r.value));
   check(`(3) agent validator rejects or strips ${label}, never keeps it`, !stored(a));
   check(`(3) full (human/Lead) validator rejects or strips ${label}, never keeps it`, !stored(f));
 }
 
 // ---- (4) REST trust tier ---------------------------------------------------------------------------------------------------------
-for (const [m, p] of [["GET", "/api/hosts"], ["POST", "/api/hosts"], ["PATCH", "/api/hosts/:id"], ["DELETE", "/api/hosts/:id"], ["POST", "/api/hosts/:id/doctor"], ["POST", "/api/hosts/probe-key"], ["GET", "/api/projects/:id/hosts"], ["PUT", "/api/projects/:id/hosts"]]) {
+for (const [m, p] of [["GET", "/api/hosts"], ["POST", "/api/hosts"], ["PATCH", "/api/hosts/:id"], ["DELETE", "/api/hosts/:id"], ["POST", "/api/hosts/:id/doctor"], ["POST", "/api/hosts/probe-key"], ["GET", "/api/projects/:id/hosts"], ["PUT", "/api/projects/:id/hosts"], ["GET", "/api/hosts/:id/jobs"], ["PUT", "/api/hosts/:id/jobs"], ["DELETE", "/api/hosts/:id/jobs/:name"]]) {
   check(`(4) ${m} ${p} is Tier 0 (loopback only)`, routeTier(m, p) === 0);
 }
 check("(4) POSITIVE CONTROL: routeTier does return a non-zero tier for a known Tier-1 read", routeTier("GET", "/api/projects") !== 0 || routeTier("GET", "/api/sessions") !== 0);

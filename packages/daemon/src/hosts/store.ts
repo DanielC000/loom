@@ -125,7 +125,7 @@ export function removeHost(db: Db, id: string): void {
 export function setProjectHost(db: Db, projectId: string, hostId: string, role: HostRole, enabled: boolean, required = false): ProjectHostSettingRow[] {
   if (!db.getComputeHost(hostId)) throw new HostInputError("unknown host", 404);
   if (!db.getProject(projectId)) throw new HostInputError("unknown project", 404);
-  if (role !== "extra-leg" && role !== "offload") throw new HostInputError('role must be "extra-leg" or "offload"');
+  if (role !== "extra-leg" && role !== "offload" && role !== "jobs") throw new HostInputError('role must be "extra-leg", "offload" or "jobs"');
   if (required && role !== "extra-leg") throw new HostInputError("only an extra-leg can be required");
   // A required leg runs the TARGET repo's gateCommand (the landing refuses fail-closed when that repo has none), so EVERY registered repo must have one:
   // refuse the setting rather than let a later landing in the one gateless repo be refused forever.

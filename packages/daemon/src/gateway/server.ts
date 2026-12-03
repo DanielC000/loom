@@ -60,6 +60,7 @@ import { generateCodeVerifier, codeChallengeFromVerifier, generateOAuthState, Pe
 import { validateSonarQubeCredential } from "../connections/sonarqube.js";
 import { fetchHostKeyFingerprint } from "../connections/ssh.js";
 import { createHost, updateHost, removeHost, listHosts, setProjectHost, HostInputError, type CreateHostInput, type HostInput } from "../hosts/store.js";
+import { defineJob, removeJob, type JobInput } from "../hosts/jobs.js";
 import { runDoctor } from "../hosts/doctor.js";
 import type { HostRole } from "../hosts/types.js";
 import { sshApprovalAnswerNudge, sshApprovalConnectionId, sshApprovalNudgeTarget } from "../connections/sshApproval.js";
@@ -2964,6 +2965,18 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     const h = deps.db.getComputeHost((req.params as { id: string }).id);
     if (!h) return reply.code(404).send({ error: "unknown host" });
     return runDoctor(deps.db, h);
+  });
+  // Cluster card 2: named jobs on a host. HUMAN-only REST like the rest of /api/hosts (Tier 0); the Lead's host_job_* tools call the same hosts/jobs.ts functions.
+  app.get("/api/hosts/:id/jobs", async (req, reply) => {
+    const id = (req.params as { id: string }).id;
+    return deps.db.getComputeHost(id) ? deps.db.listHostJobs(id) : reply.code(404).send({ error: "unknown host" });
+  });
+  app.put("/api/hosts/:id/jobs", async (req, reply) => {
+    try { return defineJob(deps.db, (req.params as { id: string }).id, (req.body ?? {}) as JobInput); } catch (err) { return sendHostError(reply, err); }
+  });
+  app.delete("/api/hosts/:id/jobs/:name", async (req, reply) => {
+    const p = req.params as { id: string; name: string };
+    try { removeJob(deps.db, p.id, p.name); return { ok: true }; } catch (err) { return sendHostError(reply, err); }
   });
   app.get("/api/projects/:id/hosts", async (req) => deps.db.listProjectHostSettings((req.params as { id: string }).id));
   app.put("/api/projects/:id/hosts", async (req, reply) => {
