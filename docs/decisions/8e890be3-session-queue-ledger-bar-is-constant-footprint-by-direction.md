@@ -1,6 +1,6 @@
-# eb96f3e4 — the SessionQueue ledger bar's constant footprint is a chosen direction, not a default
+# 8e890be3 — the SessionQueue ledger bar's constant footprint is a chosen direction, not a default
 
-Source: commit eb96f3e481, no board card
+Source: commit 8e890be3 (originally cited as `eb96f3e4`, a pre-rewrite sha of the same commit that no longer resolves), no board card
 
 ## Narrative
 

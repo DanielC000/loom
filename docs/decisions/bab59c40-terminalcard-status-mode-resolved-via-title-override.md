@@ -1,6 +1,6 @@
-# a5544837 — a non-Session terminal's status resolves via `title` override, not new `statusMode` branches
+# bab59c40 — a non-Session terminal's status resolves via `title` override, not new `statusMode` branches
 
-Source: commit a5544837a4, no board card
+Source: commit bab59c40 (originally cited as `a5544837`, a pre-rewrite sha of the same commit that no longer resolves), no board card
 
 ## Narrative
 

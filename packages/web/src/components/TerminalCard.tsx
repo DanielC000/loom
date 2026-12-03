@@ -37,7 +37,7 @@ import { font, color, radius, fs } from "../theme";
 // Overview `SessionCockpit` is its first consumer (lifted from its old hand-rolled inline tab bar).
 // No-tabs stays byte-identical.
 //
-// @decision sha:a5544837 — STAGE 4 resolved the non-"busy" status question via a `title` OVERRIDE, never
+// @decision sha:bab59c40 — STAGE 4 resolved the non-"busy" status question via a `title` OVERRIDE, never
 // by implementing the `statusMode` "static"/"conn" branches — a raw shell / read-only companion isn't a
 // DB Session with a live busy signal, so each supplies its own header node instead.
 //

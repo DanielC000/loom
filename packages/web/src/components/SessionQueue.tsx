@@ -13,7 +13,7 @@ import { color, font, radius, fs } from "../theme";
 
 // ── SessionQueue — the "ledger bar" for a session's QUEUED inbound messages ─────────────────────────
 //
-// @decision sha:eb96f3e4 — the ledger bar's CONSTANT footprint (never growing with backlog depth) is a
+// @decision sha:8e890be3 — the ledger bar's CONSTANT footprint (never growing with backlog depth) is a
 // deliberately chosen direction (owner-approved 2026-07-06), not an incidental default — don't let it
 // grow/shrink with queue depth.
 //
