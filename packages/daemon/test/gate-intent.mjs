@@ -273,8 +273,8 @@ const now = new Date().toISOString();
     check("(e2e, MCP worker) gateType/firesAt still visible to the worker caller (the sanctioned cross-project set)", wEntry.gateType === "merge" && typeof wEntry.firesAt === "string");
     check("(e2e, MCP worker) worker surface does NOT register gate_intent_declare/withdraw — manager-only",
       !Object.keys(wkr.server._registeredTools).includes("gate_intent_declare") && !Object.keys(wkr.server._registeredTools).includes("gate_intent_withdraw"));
-    check("(e2e, MCP worker) worker surface is UNCHANGED — still EXACTLY the pinned 7-tool set",
-      Object.keys(wkr.server._registeredTools).slice().sort().join(",") === "directive_status,gate_cancel,gate_queue,gate_status,my_context,run_gate,worker_report");
+    check("(e2e, MCP worker) worker surface is UNCHANGED — still EXACTLY the pinned 8-tool set",
+      Object.keys(wkr.server._registeredTools).slice().sort().join(",") === "directive_status,gate_cancel,gate_queue,gate_status,my_context,park_me,run_gate,worker_report");
     await wkr.client.close();
 
     const withdrawn = await mgr.call("gate_intent_withdraw");

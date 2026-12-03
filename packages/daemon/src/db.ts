@@ -4754,7 +4754,7 @@ export class Db {
    */
   resetMainlineWatermark(projectId: string, repoKey: string, adopt?: { branch: string; sha: string }): { reset: boolean } {
     // One transaction: a crash between the purge and the write must not leave W without trust (or the reverse).
-    return this.db.transaction(() => this.resetMainlineWatermarkInner(projectId, repoKey, adopt))();
+    return this.runInTransaction(() => this.resetMainlineWatermarkInner(projectId, repoKey, adopt));
   }
   private resetMainlineWatermarkInner(projectId: string, repoKey: string, adopt?: { branch: string; sha: string }): { reset: boolean } {
     const { hadAnything, previousWatermark, previousWatermarkRaw, unread } = this.purgeMainlineWatermarkState(projectId, repoKey);
@@ -4780,7 +4780,7 @@ export class Db {
    * "manager-checkout" section for why this is still a trusted-signal act, not an absorbed divert.
    */
   repointMainlineWatermark(projectId: string, repoKey: string, branch: string, sha: string, actorSessionId: string): void {
-    this.db.transaction(() => this.repointMainlineWatermarkInner(projectId, repoKey, branch, sha, actorSessionId))();
+    this.runInTransaction(() => this.repointMainlineWatermarkInner(projectId, repoKey, branch, sha, actorSessionId));
   }
   private repointMainlineWatermarkInner(projectId: string, repoKey: string, branch: string, sha: string, actorSessionId: string): void {
     const { previousWatermark, previousWatermarkRaw, unread } = this.purgeMainlineWatermarkState(projectId, repoKey);

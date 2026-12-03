@@ -367,8 +367,8 @@ function makeRepo(repo) {
     const wkr = await connect(w1, "worker");
     const wTools = Object.keys(wkr.server._registeredTools);
     check("(e2e, MCP) gate_queue IS on the worker surface (read-only, project-scoped)", wTools.includes("gate_queue"));
-    check("(e2e, MCP) worker surface is EXACTLY the pinned 7-tool set",
-      wTools.slice().sort().join(",") === "directive_status,gate_cancel,gate_queue,gate_status,my_context,run_gate,worker_report");
+    check("(e2e, MCP) worker surface is EXACTLY the pinned 8-tool set",
+      wTools.slice().sort().join(",") === "directive_status,gate_cancel,gate_queue,gate_status,my_context,park_me,run_gate,worker_report");
     await wkr.client.close();
   } finally {
     for (const db of dbs) try { db.close(); } catch { /* ignore */ }
