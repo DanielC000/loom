@@ -676,7 +676,7 @@ async function main(): Promise<void> {
       // path) arrives HERE as an exit with no pid ever reported (`info.spawnFailed`) instead of as a
       // synchronous createPty throw; onPtyExit records the same last-error and runs the same compensation
       // (e.g. the companion in-place recycle's restore) the synchronous reconcile path does.
-      sessions.onPtyExit(sessionId, { spawnFailed: info.spawnFailed, code });
+      sessions.onPtyExit(sessionId, { spawnFailed: info.spawnFailed, code, spawnFailure: info.spawnFailure });
       // Read the exited row ONCE (null for non-DB shell terminals) — reused by the auto-archive
       // decision AND the transcript snapshot below. Best-effort: never disturb the exit path.
       let exited;

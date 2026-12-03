@@ -26,6 +26,7 @@ import type { PtyHost, QueuedMessage, LandedMode, EnqueueDeliveryReason, Enqueue
 import type { PasteLengthLossCandidate } from "../orchestration/paste-tripwire.js";
 import { modeAfterCyclesFromAcceptEdits, cyclesToReachFromAcceptEdits, reapProcessesRootedInWorktree, CONTROL_CHAR_RE, disallowedToolsForRole, GIVE_UP_HOLD_MS, giveUpHoldExtraMs, withinKickoffConfirmWindow, kickoffConfirmWindowMs, SUBMIT_MAX_ATTEMPTS, GIVE_UP_REQUEUE_LIMIT, framePossibleDuplicate, stripPossibleDuplicateFrame, redactedExcerpt, PROMPT_MISMATCH_NOTICE_TAG, PROMPT_MISMATCH_UNRESOLVED_NOTICE_TAG, PROMPT_MISMATCH_UNMATCHED_NOTICE_TAG, READY_FALLBACK_ABSOLUTE_CEILING_MS, CODEX_BOOT_READY_TIMEOUT_MS } from "../pty/host.js";
 import { removeClaudeConfigEntryForWorktree } from "../pty/claude-config.js";
+import { describeSpawnFailure, type SpawnFailureInfo } from "../pty/spawn-failure.js";
 import { MODAL_RESOLVE_STEPS } from "../pty/modal-hold-text.js";
 import { contextTelemetryFor } from "../pty/adapter.js";
 import { isConfirmedSubagent, type ToolAttributionState } from "../pty/tool-attribution.js";
@@ -10123,7 +10124,7 @@ export class SessionService {
    * method — rather than left as separate statements in `index.ts` — so a test can drive the real
    * onExit-facing entry point instead of reaching into `clearRedriveInFlightForExit` directly.
    */
-  onPtyExit(sessionId: string, info?: { spawnFailed?: boolean; code?: number | null }): void {
+  onPtyExit(sessionId: string, info?: { spawnFailed?: boolean; code?: number | null; spawnFailure?: SpawnFailureInfo }): void {
     this.db.setProcessState(sessionId, "exited");
     this.db.setBusy(sessionId, false);
     try { this.clearRedriveInFlightForExit(sessionId); } catch { /* never disturb the exit path */ }
@@ -10133,7 +10134,20 @@ export class SessionService {
     const compensate = this.asyncSpawnFailureCompensations.get(sessionId);
     this.asyncSpawnFailureCompensations.delete(sessionId);
     if (info?.spawnFailed) {
-      try { this.db.setLastError(sessionId, `session spawn failed before it could start: the pty exited (code ${info.code ?? "unknown"}) before reporting a process id`); } catch { /* never disturb the exit path */ }
+      const failure = info.spawnFailure;
+      try { this.db.setLastError(sessionId, `session spawn failed before it could start: the pty exited (code ${info.code ?? "unknown"}) before reporting a process id${failure ? ` (${describeSpawnFailure(failure)})` : ""}`); } catch { /* never disturb the exit path */ }
+      if (failure) {
+        // Durable, countable record (audit-only, like process_survived_kill): elapsed ms + host free memory.
+        try {
+          const s = this.db.getSession(sessionId);
+          this.db.appendEvent({
+            id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s?.parentSessionId ?? sessionId,
+            workerSessionId: sessionId, taskId: s?.taskId ?? null,
+            kind: "spawn_failed_no_pid",
+            detail: { code: info.code ?? null, elapsedMs: failure.elapsedMs, freeMemBytes: failure.freeMemBytes, possibleConptyTimeout: failure.possibleConptyTimeout },
+          });
+        } catch { /* never disturb the exit path */ }
+      }
       if (compensate) { try { compensate(); } catch { /* never disturb the exit path */ } }
     }
   }

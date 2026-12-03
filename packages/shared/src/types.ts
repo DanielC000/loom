@@ -1170,6 +1170,11 @@ export type OrchestrationEventKind =
   // REPORT_RESOLVED_EVENT_KINDS — same reasoning as `codex_auto_commit` above: an audit-only marker, not
   // a worker/manager lifecycle signal any of those four track.
   | "process_survived_kill"
+  // A pty exited with no pid ever reported and no stop requested (node-pty's deferred ConPTY connect failed;
+  // 1.2 enforces a fixed 5000 ms connect timeout). `detail` carries {code, elapsedMs, freeMemBytes,
+  // possibleConptyTimeout}. Audit-only like `process_survived_kill` above: deliberately NOT added to the four
+  // lifecycle kind sets.
+  | "spawn_failed_no_pid"
   // Card 5b97da80: `ensureTrusted` degraded to writing the ~/.claude.json trust flags WITHOUT the
   // cross-process trust lock — its acquire attempt gave up (the lock stayed held by a confirmed-alive
   // holder, or an unexpected FS error), so the write proceeded unlocked (a possible-clobber risk, never
@@ -2495,6 +2500,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   vault_index_lock_cleared: true,
   profile_grant_reach: true, agent_profile_rebind: true, grants_repinned: true, orphaned_workers_adopted: true,
   process_survived_kill: true,
+  spawn_failed_no_pid: true,
   trust_lock_degraded: true,
   wake_target_redirected: true,
   spawn_target_redirected: true,

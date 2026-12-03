@@ -12,6 +12,7 @@ import type { TerminalControl, StopMode, SessionDrainBlockReason } from "@loom/s
 import { resolveProfileCapabilities, usesOrchestrationMcp, mountsTaskMcp, LOOM_DRIVEN_ROLES, BOOT_DIALOG_DETECTOR_ROLES, isLoomDrivenRole } from "@loom/shared";
 import { resolveExecutable, winCmdShimSpawnTarget, resolveCodexLaunchTarget, isOpenAiSpawnEnvKey } from "./resolve-bin.js";
 import { wrapStdioMountWithEnvIsolation } from "./env-isolation.js";
+import { buildSpawnFailureInfo, describeSpawnFailure, type SpawnFailureInfo } from "./spawn-failure.js";
 import {
   type OrphanSweepRow, parseWin32SweepTicks, parseOrphanSweepLine, WIN32_SWEEP_PS_COMMAND,
   isHelperPidCollision, enumerateWin32SweepRows, enumerateWin32SweepRowForPid,
@@ -4576,6 +4577,8 @@ export interface PtyHostEvents {
      *  deferred ConPTY connect failed (win32), the async counterpart of a synchronous `createPty` throw.
      *  The consumer records the same last-error the synchronous reconcile path would have written. */
     spawnFailed?: boolean;
+    /** Present with `spawnFailed`: elapsed ms + host free memory at the failure, and the possible-5s-timeout hint. */
+    spawnFailure?: SpawnFailureInfo;
     signal?: number;
     codexStopDiag?: {
       secondSigintSent: boolean;
@@ -7419,13 +7422,15 @@ export class PtyHost {
       // A root pid that never became real means node-pty's deferred ConPTY connect failed (the async twin of
       // the old synchronous createPty throw, e.g. CreateProcess error 206/ENOENT) — surface it as such so the
       // consumer records the same "spawn failed before it could start" reason (see PtyHostEvents.onExit).
+      let spawnFailure: SpawnFailureInfo | undefined;
       if (exitedRootPid === null && !live.stopping) {
         // node-pty 1.2 fails a spawn whose conout worker isn't ready within a fixed 5000ms (untunable); the
         // elapsed time tells that apart from an immediate CreateProcess failure on a RAM-pressured host.
+        spawnFailure = buildSpawnFailureInfo(Date.now() - live.startedAt, os.freemem());
         // eslint-disable-next-line no-console
-        console.warn(`[pty] spawn failed ${opts.sessionId}: exit code=${exitCode} with no pid ever reported, ${Date.now() - live.startedAt}ms after spawn`);
+        console.warn(`[pty] spawn failed ${opts.sessionId}: exit code=${exitCode} with no pid ever reported, ${describeSpawnFailure(spawnFailure)}`);
       }
-      this.events.onExit(opts.sessionId, exitCode, { intended: live.stopping, ...(exitedRootPid === null && !live.stopping ? { spawnFailed: true } : {}) });
+      this.events.onExit(opts.sessionId, exitCode, { intended: live.stopping, ...(spawnFailure ? { spawnFailed: true, spawnFailure } : {}) });
     });
 
     // A new session's kickoff turn doesn't actually submit() until `ready` (SessionStart + mode-cycles —
@@ -8270,11 +8275,13 @@ export class PtyHost {
       this.broadcastControl(live, { type: "exit", code: exitCode });
       // A codex session IS a real DB Session (unlike a shell) — persist the exit exactly as claude's own
       // spawn() onExit does, so SessionService/boot-reconcile see it the same way regardless of harness.
+      let codexSpawnFailure: SpawnFailureInfo | undefined;
       if (exitedCodexRootPid === null && !live.stopping) {
+        codexSpawnFailure = buildSpawnFailureInfo(Date.now() - live.startedAt, os.freemem());
         // eslint-disable-next-line no-console
-        console.warn(`[pty] spawn failed ${opts.sessionId}: codex exit code=${exitCode} with no pid ever reported, ${Date.now() - live.startedAt}ms after spawn`);
+        console.warn(`[pty] spawn failed ${opts.sessionId}: codex exit code=${exitCode} with no pid ever reported, ${describeSpawnFailure(codexSpawnFailure)}`);
       }
-      this.events.onExit(opts.sessionId, exitCode, { intended: live.stopping, signal, codexStopDiag, ...(exitedCodexRootPid === null && !live.stopping ? { spawnFailed: true } : {}) });
+      this.events.onExit(opts.sessionId, exitCode, { intended: live.stopping, signal, codexStopDiag, ...(codexSpawnFailure ? { spawnFailed: true, spawnFailure: codexSpawnFailure } : {}) });
     });
   }
 
