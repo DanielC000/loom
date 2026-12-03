@@ -418,7 +418,14 @@ export interface ComputeHostView {
 }
 export interface HostDoctorCheck { id: string; status: "PASS" | "WARN" | "FAIL"; message: string; fix?: string }
 export interface HostDoctorReport { hostId: string; ok: boolean; checks: HostDoctorCheck[] }
-export interface ProjectHostSetting { projectId: string; hostId: string; role: "extra-leg" | "offload"; required: boolean }
+export type ProjectHostRole = "extra-leg" | "offload" | "jobs";
+export interface ProjectHostSetting { projectId: string; hostId: string; role: ProjectHostRole; required: boolean }
+// Card 652104d7 — a host's named job (mirror daemon/src/hosts/types.ts HostJobRow / JobArgSpec). Human-only REST.
+export interface HostJobArgSpec { name: string; min: number; max: number; default: number | null }
+export interface HostJobView {
+  id: string; hostId: string; name: string; description: string; command: string; args: HostJobArgSpec[]; timeoutSec: number;
+  createdAt: string; updatedAt: string;
+}
 
 // One live worktree session blocking a repoPath rebind (the daemon's shared rebind guard). Surfaced
 // in the Settings UI so the user can name + stop them before retrying.
@@ -1611,7 +1618,13 @@ export const api = {
   deleteHost: (id: string) => delErr<{ ok: boolean }>(`/api/hosts/${encodeURIComponent(id)}`),
   doctorHost: (id: string) => postErr<HostDoctorReport>(`/api/hosts/${encodeURIComponent(id)}/doctor`),
   projectHosts: (projectId: string, signal?: AbortSignal) => get<ProjectHostSetting[]>(`/api/projects/${encodeURIComponent(projectId)}/hosts`, signal),
-  setProjectHost: (projectId: string, b: { hostId: string; role: "extra-leg" | "offload"; enabled: boolean; required?: boolean }) =>
+  // Named jobs (card 652104d7): PUT creates or replaces by host+name; the daemon's validateJobInput error comes back verbatim.
+  // Untyped fields (`unknown`) are deliberate: a value the form could not parse reaches the server as typed, so its own message names it.
+  hostJobs: (hostId: string, signal?: AbortSignal) => get<HostJobView[]>(`/api/hosts/${encodeURIComponent(hostId)}/jobs`, signal),
+  putHostJob: (hostId: string, b: { name: string; description: string; command: string; args: { name: string; min: unknown; max: unknown; default: unknown }[]; timeoutSec: unknown }) =>
+    putErr<HostJobView>(`/api/hosts/${encodeURIComponent(hostId)}/jobs`, b),
+  deleteHostJob: (hostId: string, name: string) => delErr<{ ok: boolean }>(`/api/hosts/${encodeURIComponent(hostId)}/jobs/${encodeURIComponent(name)}`),
+  setProjectHost: (projectId: string, b: { hostId: string; role: ProjectHostRole; enabled: boolean; required?: boolean }) =>
     putErr<ProjectHostSetting[]>(`/api/projects/${encodeURIComponent(projectId)}/hosts`, b),
   // SSH connections (design record a3d5c7f4, UI card b5565d4c). The private key + passphrase are WRITE-ONLY:
   // sent once on create, never returned by any read (the response is ConnectionMetadata only).
