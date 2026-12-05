@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit  every /ws/term viewer attached before a stop and resume gets, in this order, a reset, the session's engine id and the project's pinned grid, then the successor's own output, and none of them is told the session exited after the successor is up; the stop itself is announced to them with an exit frame first  (19 checks, 11039ms)
+        x (3)(4)(4b) viewer 0: the control frames from the reset on are reset, then the engine id, then the pinned grid -- expected [{"type":"reset"},{"type":"sessionId","id":"bfcd84f0-b6cb-4036-bb8b-182e2c34a657"},{"type":"geometry","cols":70,"rows":20}] got [{"type":"reset"},{"type":"sessionId","id":"bfcd84f0-b6cb-4036-bb8b-182e2c34a657"}]
+        x (3)(4)(4b) viewer 1: the control frames from the reset on are reset, then the engine id, then the pinned grid -- expected [{"type":"reset"},{"type":"sessionId","id":"bfcd84f0-b6cb-4036-bb8b-182e2c34a657"},{"type":"geometry","cols":70,"rows":20}] got [{"type":"reset"},{"type":"sessionId","id":"bfcd84f0-b6cb-4036-bb8b-182e2c34a657"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 19 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:5188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit: kept <home>\AppData\Local\Temp\judge-failures\ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session--1795978178182.log
+
+EXIT=1

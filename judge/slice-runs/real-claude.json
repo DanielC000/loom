@@ -1,0 +1,39 @@
+{
+  "exitCode": 0,
+  "excerpt": [
+    {
+      "toolCall": "ToolSearch",
+      "input": {
+        "query": "select:mcp__loom-tasks__tasks_list,mcp__loom-tasks__tasks_get",
+        "max_results": 2
+      }
+    },
+    {
+      "toolResult": "",
+      "isError": false
+    },
+    {
+      "toolCall": "mcp__loom-tasks__tasks_list",
+      "input": {}
+    },
+    {
+      "toolResult": "{\"id\":\"dc17f9ea-a599-4124-a29d-788559b807b2\",\"title\":\"feat(slice): epic card\",\"columnKey\":\"backlog\",\"position\":1794808055992,\"priority\":\"p1\",\"updatedAt\":\"2026-11-16T05:47:35.992Z\",\"merged\":null,\"repoKey\":null,\"deferred\":false,\"deferredUntilTaskId\":null,\"deferredStuck\":false,\"deferredAt\":null,\"deferredReason\":null,\"held\":false,\"heldBy\":null,\"parentId\":null}\n{\"id\":\"115165d0-be49-4463-bed2-e6e98037b9de\",\"title\":\"fix(slice): child two\",\"columnKey\":\"backlog\",\"position\":1794808056015,\"priority\":\"p3\",\"updatedAt\":\"2026-11-16T05:47:36.015Z\",\"merged\":null,\"repoKey\":null,\"deferred\":false,\"deferredUntilTaskId\":null,\"deferredStuck\":false,\"deferredAt\":null,\"deferredReason\":null,\"held\":false,\"heldBy\":null,\"parentId\":\"dc17f9ea-a599-4124-a29d-788559b807b2\"}\n{\"id\":\"953cbba8-d1be-459c-b5c5-245fabe155af\",\"title\":\"feat(slice): child one\",\"columnKey\":\"in_progress\",\"position\":1794808056005,\"priority\":\"p2\",\"updatedAt\":\"2026-11-16T05:47:36.086Z\",\"merged\":null,\"repoKey\":null,\"deferred\":false,\"deferredUntilTaskId\":null,\"deferredStuck\":false,\"deferredAt\":null,\"deferredReason\":null,\"held\":true,\"heldBy\":\"human\",\"parentId\":\"dc17f9ea-a599-4124-a29d-788559b807b2\"}\n{\"id\":\"70cf70b2-d614-4829-9eb1-a861a635b003\",\"title\":\"chore(slice): blocker\",\"columnKey\":\"todo\",\"position\":1794808056028,\"priority\":\"p0\",\"updatedAt\":\"2026-11-16T05:47:36.058Z\",\"merged\":null,\"repoKey\":null,\"deferred\":false,\"deferredUntilTaskId\":null,\"deferredStuck\":false,\"deferredAt\":null,\"deferredReason\":null,\"held\":false,\"heldBy\":null,\"parentId\":null}\n{\"id\":\"95b5ac7c-0aa6-495c-86f4-299da44ad909\",\"title\":\"docs(slice): dependent\",\"columnKey\":\"todo\",\"position\":1794808056041,\"priority\":\"p2\",\"updatedAt\":\"2026-11-16T05:47:36.061Z\",\"merged\":null,\"repoKey\":null,\"deferred\":false,\"deferredUntilTaskId\":null,\"deferredStuck\":false,\"deferredAt\":null,\"deferredReason\":null,\"held\":false,\"heldBy\":null,\"parentId\":null}\n{\"id\":\"44b117ec-9dd6-4dcc-ab55-ab67c000c3ee\",\"title\":\"test(slice): related\",\"columnKey\":\"todo\",\"position\":1794808056051,\"priority\":\"p2\",\"updatedAt\":\"2026-11-16T05:47:36.064Z\",\"merged\":null,\"repoKey\":null,\"deferred\":false,\"deferredUntilTaskId\":null,\"deferredStuck\":false,\"deferredAt\":null,\"deferredReason\":null,\"held\":false,\"heldBy\":null,\"parentId\":null}",
+      "isError": false
+    },
+    {
+      "toolCall": "mcp__loom-tasks__tasks_get",
+      "input": {
+        "id": "dc17f9ea-a599-4124-a29d-788559b807b2"
+      }
+    },
+    {
+      "toolResult": "{\"id\":\"dc17f9ea-a599-4124-a29d-788559b807b2\",\"projectId\":\"c0730529-3668-4792-8442-e8724f6bcf5b\",\"title\":\"feat(slice): epic card\",\"body\":\"Epic body.\\nSecond line with unicode: café ✓\",\"columnKey\":\"backlog\",\"position\":1794808055992,\"priority\":\"p1\",\"held\":false,\"deferred\":false,\"deferredUntilTaskId\":null,\"parentId\":null,\"deferredStuck\":false,\"deferredAt\":null,\"deferredReason\":null,\"deferredItems\":[],\"deferredUntilEvent\":null,\"heldBy\":null,\"heldRequestId\":null,\"repoKey\":null,\"mergedSha\":null,\"mergedRepoKey\":null,\"mergedDate\":null,\"createdAt\":\"2026-11-16T05:47:35.992Z\",\"updatedAt\":\"2026-11-16T05:47:35.992Z\",\"version\":1,\"merged\":null,\"mergedVerificationAtMerge\":null,\"mergeGate\":null,\"parent\":null,\"children\":{\"done\":0,\"total\":2,\"items\":[{\"id\":\"115165d0-be49-4463-bed2-e6e98037b9de\",\"title\":\"fix(slice): child two\",\"columnKey\":\"backlog\",\"priority\":\"p3\"},{\"id\":\"953cbba8-d1be-459c-b5c5-245fabe155af\",\"title\":\"feat(slice): child one\",\"columnKey\":\"in_progress\",\"priority\":\"p2\"}]},\"relations\":{\"blockedBy\":[],\"blocks\":[],\"related\":[],\"discoveredFrom\":[],\"discoveries\":[]},\"requests\":{\"total\":0,\"pending\":0,\"answered\":0,\"cancelled\":0,\"notices\":0,\"items\":[]},\"incomingDeferredItems\":{\"total\":0,\"open\":0,\"acknowledged\":0,\"declined\":0,\"items\":[]},\"heldRequestState\":null}",
+      "isError": false
+    },
+    {
+      "finalAnswer": "feat(slice): epic card",
+      "isError": false,
+      "turns": 4
+    }
+  ]
+}

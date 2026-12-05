@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13703924KB min=2621440KB waited=3s at 2026-12-05T11:56:55.472Z
+OK   m4990-control-identity-task-claim-scenarios  exit=0  (control: must be green)  225s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

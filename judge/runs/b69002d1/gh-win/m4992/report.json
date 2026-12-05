@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4992-allow-superseded-lifts-the-task-claim",
+  "firstPass": "killed",
+  "scenario": "db-task-claim-restore-and-resume-of-a-stopped-worker-are-refused-while-another-worker-holds-its-task-and-allowed-once-it-stops",
+  "check": "(restore) the archived worker is refused with 409 and the whole reason naming the holder -- expected [409,\"cannot resume this worker: its task already has a live worker (a86ddcaa-cf51-4e7e-a374-b113a7c374e9); stop or recycle it before resuming\"] got [200,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(restore) the archived worker is refused with 409 and the whole reason naming the holder -- expected [409,\"cannot resume this worker: its task already has a live worker (0f1aa0ac-be43-4c31-b0bb-cd1a8e2e7ce0); stop or recycle it before resuming\"] got [200,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(restore) the archived worker is refused with 409 and the whole reason naming the holder -- expected [409,\"cannot resume this worker: its task already has a live worker (2aabe0c1-f623-4b58-a3f4-b1eeb9f5a9cd); stop or recycle it before resuming\"] got [200,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "03c4378d17cf34761790fe5ee1adfd45bfeb3268",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T11:56:30.695Z"
+ }
+]

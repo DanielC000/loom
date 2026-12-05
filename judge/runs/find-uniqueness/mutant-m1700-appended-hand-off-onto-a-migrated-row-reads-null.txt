@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-legacy-tasks-deferral-columns-keep-their-rows  a tasks table without deferred_items and deferred_until_event opens in place: every populated column survives, the new ones read [] and null, appended hand-offs and a set trigger persist, and a corrupt stored trigger reads as null  (8 checks, 8620ms)
+        x a hand-off appends to the migrated row and starts open -- expected ["open","e485b7bd-7ee2-45eb-a386-8bca3fac3608"] got [null,null]
+        x the stored row round-trips the item -- expected [[null,"open","carry this over"]] got []
+        x the list read carries it too -- expected [null] got []
+        ! TypeError: Cannot read properties of undefined (reading 'status') |     at Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/bd35c3ddc1f1/judge/scenarios/b1-db-r1-tasks.mjs:76:116) |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/bd35c3ddc1f1/judge/lib/runner.mjs:212:9)
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:19708) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

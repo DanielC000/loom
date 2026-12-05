@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=1242296KB min=524288KB waited=0s at 2026-12-05T22:48:47.510Z
+# MemAvailable=10933200kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 5baa9f737f20e928150dcd670432a4a7ea128b10
+# leg: mutantstilde  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 6e22deec49df68bd4c00dc48453d35227089244a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 25ccf702081d2d563481e0efbef7e65340e519f2e4d8ac3d65e0c63eef26f740
+== control (unmutated): scenarios rest-project-paths-expand-a-leading-tilde-against-the-daemons-home  ran=1 failed=0
+== m5118 a-vault-only-create-is-not-an-intentional-pairing  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=rest-project-paths-expand-a-leading-tilde-against-the-daemons-home
+-  pairing_is_intentional: vault_only,
++  pairing_is_intentional: false,
+m5118 KILLED ran=1 failed=1
+FAIL  rest-project-paths-expand-a-leading-tilde-against-the-daemons-home  POST /api/projects and PATCH /api/projects/:id expand a leading ~ in repoPath, vaultPath and referenceRepos against the daemon
+        x (B4) a vault-only create with a ~/ path is 201 and pairs repoPath and vaultPath at the expanded path -- expected [201,"<home>/loom-judge/r-cc7649ae-g2/t/lj-fpvObC/u/projects/refrepo","<home>/loom-judge/r-cc7649ae-g2/t/lj-fpvObC/u/projects/refrepo"] got [400,null,null]
+== m5136 a-vault-only-patch-is-not-an-intentional-pairing  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=rest-project-paths-expand-a-leading-tilde-against-the-daemons-home
+-  (state.projects.probe.clone(), p.vault_only);
++  (state.projects.probe.clone(), false);
+m5136 KILLED ran=1 failed=1
+FAIL  rest-project-paths-expand-a-leading-tilde-against-the-daemons-home  POST /api/projects and PATCH /api/projects/:id expand a leading ~ in repoPath, vaultPath and referenceRepos against the daemon
+        x (C1) a PATCH with ~/ paths is 200 and stores the expanded paths -- expected [200,null,"<home>/loom-judge/r-cc7649ae-g2/t/lj-5Tw6Az/u/projects/relocrepo","<home>/loom-judge/r-cc7649ae-g2/t/lj-5Tw6Az/u/projects/relocrepo"] got [400,"vaultPath equals/aliases the code repo at <home>/loom-judge
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 6e22deec49df68bd4c00dc48453d35227089244a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 25ccf702081d2d563481e0efbef7e65340e519f2e4d8ac3d65e0c63eef26f740
+EXIT=0

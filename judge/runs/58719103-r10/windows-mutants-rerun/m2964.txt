@@ -1,0 +1,3 @@
+OK   m2964-refusal-omits-the-queue-depth-note  exit=1  killed (rule-3 confirmed) by mcp-refused-done-report-previews-queued-direction-as-a-marked-fragment-without-the-delivery-header-and-leaves-the-queue-untouched: x (4) the error names the live queue depth and the entries beyond the manager's -- worker_report(done) REFUSED — you have 2 UNRESOLVED instruction(s)   105s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

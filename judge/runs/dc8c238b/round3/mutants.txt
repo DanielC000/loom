@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=2797720KB min=2621440KB waited=1s at 2026-12-05T11:30:32.196Z
+JUDGE-SOURCE-SHA=dd4153b14d639f6003e823eb8b1527686e648363
+m5050-trailing-dot-of-a-derived-name-kept -> tools/gated-run-selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL  remoteScrubEnv: a trailing-dot name from ssh -G is kept without the dot, so gated-run, scrub-log and collect all see the one value
+m5051-an-invalid-derived-host-dropped-silently -> tools/gated-run-selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL  remoteScrubEnv refuses (null, so exit 2) a derived hostname that is no IP address or host name, rather than dropping it silently
+m5053-check-public-cli-skips-the-malformed-check -> ci/selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL check-public CLI: a malformed JUDGE_SCRUB_EXTRA_HOSTS is refused with exit 2 and not echoed, a good one passes 
+EXIT=0

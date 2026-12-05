@@ -1,0 +1,101 @@
+RAM-GATE FreePhysicalMemory=2315108KB min=524288KB waited=1s at 2026-12-05T15:29:29.997Z
+# MemAvailable=11042420kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 3e50e4e49170879a1be52769b08a2e34fad5ab57
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 636333b8a1c8e6879226c6ca8fbeb97f4caf63f4
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 1b2f48b98eaf445f7b16547b2edd5c7874476be503c6d1058f6b33d67f9aa8af
+== control (unmutated): -p loom-gateway --lib project_dirs::
++ cargo test -j 4 --locked -p loom-gateway --lib project_dirs:: -- --test-threads=4
+control ran=10 failed=0
+== control (unmutated): -p loom-gateway --lib vault_guard::
++ cargo test -j 4 --locked -p loom-gateway --lib vault_guard:: -- --test-threads=4
+control ran=14 failed=0
+== m39  file=crates/loom-gateway/src/vault_guard.rs  filter=-p loom-gateway --lib vault_guard::
++ patch -p2 --binary < m39-the-collapsed-path-is-not-checked-against-the-root.diff
++ cargo test -j 4 --locked -p loom-gateway --lib vault_guard:: -- --test-threads=4
+m39 KILLED ran=14 failed=1
+test vault_guard::tests::only_the_collapsed_path_has_to_lie_inside_the_root ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 271 filtered out; finished in 0.20s
+thread 'vault_guard::tests::only_the_collapsed_path_has_to_lie_inside_the_root' (2155615) panicked at crates/loom-gateway/src/vault_guard/tests.rs:181:9:
+  left: Some("/")
+ right: None
+== m40  file=crates/loom-gateway/src/vault_guard.rs  filter=-p loom-gateway --lib vault_guard::
++ patch -p2 --binary < m40-the-tree-order-never-folds-case.diff
++ cargo test -j 4 --locked -p loom-gateway --lib vault_guard:: -- --test-threads=4
+m40 KILLED ran=14 failed=1
+test vault_guard::tests::the_windows_order_folds_case_with_an_ordinal_tie_break_and_the_unix_order_does_not ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 271 filtered out; finished in 0.20s
+thread 'vault_guard::tests::the_windows_order_folds_case_with_an_ordinal_tie_break_and_the_unix_order_does_not' (2155948) panicked at crates/loom-gateway/src/vault_guard/tests.rs:209:5:
+  left: ["UPPER.MD", "Zed.md", "apple.md", "note.MD", "note.md"]
+ right: ["apple.md", "note.MD", "note.md", "UPPER.MD", "Zed.md"]
+== m42  file=crates/loom-gateway/src/project_dirs.rs  filter=-p loom-gateway --lib project_dirs::
++ patch -p2 --binary < m42-the-remover-canonicalises-and-follows-the-link.diff
++ cargo test -j 4 --locked -p loom-gateway --lib project_dirs:: -- --test-threads=4
+m42 KILLED ran=10 failed=1
+test project_dirs::tests::a_link_at_the_project_name_is_unlinked_not_followed ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 275 filtered out; finished in 0.05s
+thread 'project_dirs::tests::a_link_at_the_project_name_is_unlinked_not_followed' (2156266) panicked at crates/loom-gateway/src/project_dirs/tests.rs:156:5:
+== m43  file=crates/loom-gateway/src/vault_guard.rs  filter=-p loom-gateway --lib vault_guard::
++ patch -p2 --binary < m43-an-intermediate-dotdot-past-the-root-is-refused.diff
++ cargo test -j 4 --locked -p loom-gateway --lib vault_guard:: -- --test-threads=4
+m43 KILLED ran=14 failed=2
+test vault_guard::tests::a_path_that_steps_out_of_the_vault_and_back_in_is_served_as_in_ts ... FAILED
+test vault_guard::tests::only_the_collapsed_path_has_to_lie_inside_the_root ... FAILED
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 271 filtered out; finished in 0.20s
+thread 'vault_guard::tests::a_path_that_steps_out_of_the_vault_and_back_in_is_served_as_in_ts' (2156602) panicked at crates/loom-gateway/src/vault_guard/tests.rs:194:9:
+  left: None
+ right: Some("hello\n")
+thread 'vault_guard::tests::only_the_collapsed_path_has_to_lie_inside_the_root' (2156606) panicked at crates/loom-gateway/src/vault_guard/tests.rs:184:9:
+== m44  file=crates/loom-gateway/src/vault_guard.rs  filter=-p loom-gateway --lib vault_guard::
++ patch -p2 --binary < m44-the-tree-order-folds-to-lower-case.diff
++ cargo test -j 4 --locked -p loom-gateway --lib vault_guard:: -- --test-threads=4
+m44 KILLED ran=14 failed=1
+test vault_guard::tests::the_windows_order_folds_case_with_an_ordinal_tie_break_and_the_unix_order_does_not ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 271 filtered out; finished in 0.20s
+thread 'vault_guard::tests::the_windows_order_folds_case_with_an_ordinal_tie_break_and_the_unix_order_does_not' (2156939) panicked at crates/loom-gateway/src/vault_guard/tests.rs:213:5:
+  left: ["[x].md", "^c.md", "_Index.md", "`d.md", "apple.md", "b.md", "note.md", "UPPER.MD", "Zed.md", "~t.md"]
+ right: ["apple.md", "b.md", "note.md", "UPPER.MD", "Zed.md", "[x].md", "^c.md", "_Index.md", "`d.md", "~t.md"]
+== m14  file=crates/loom-gateway/src/vault_guard.rs  filter=-p loom-gateway --lib vault_guard::
++ patch -p2 --binary < m14-the-vault-guard-never-canonicalises.diff
++ cargo test -j 4 --locked -p loom-gateway --lib vault_guard:: -- --test-threads=4
+m14 KILLED ran=14 failed=2
+test vault_guard::tests::a_link_that_leaves_the_vault_is_refused_and_one_that_stays_is_served ... FAILED
+test vault_guard::tests::a_vault_path_that_is_itself_a_link_serves_its_own_files_only ... FAILED
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 271 filtered out; finished in 0.21s
+thread 'vault_guard::tests::a_link_that_leaves_the_vault_is_refused_and_one_that_stays_is_served' (2157257) panicked at crates/loom-gateway/src/vault_guard/tests.rs:77:9:
+  left: Some("sibling")
+ right: None
+thread 'vault_guard::tests::a_vault_path_that_is_itself_a_link_serves_its_own_files_only' (2157262) panicked at crates/loom-gateway/src/vault_guard/tests.rs:104:5:
+== m15  file=crates/loom-gateway/src/vault_guard.rs  filter=-p loom-gateway --lib vault_guard::
++ patch -p2 --binary < m15-containment-by-string-prefix.diff
++ cargo test -j 4 --locked -p loom-gateway --lib vault_guard:: -- --test-threads=4
+m15 KILLED ran=14 failed=1
+test vault_guard::tests::a_link_that_leaves_the_vault_is_refused_and_one_that_stays_is_served ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 271 filtered out; finished in 0.20s
+thread 'vault_guard::tests::a_link_that_leaves_the_vault_is_refused_and_one_that_stays_is_served' (2157586) panicked at crates/loom-gateway/src/vault_guard/tests.rs:77:9:
+  left: Some("sibling")
+ right: None
+== m16  file=crates/loom-gateway/src/vault_guard.rs  filter=-p loom-gateway --lib vault_guard::
++ patch -p2 --binary < m16-an-absolute-path-is-accepted.diff
++ cargo test -j 4 --locked -p loom-gateway --lib vault_guard:: -- --test-threads=4
+m16 KILLED ran=14 failed=1
+test vault_guard::tests::a_path_that_leaves_the_vault_names_nothing ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 271 filtered out; finished in 0.20s
+thread 'vault_guard::tests::a_path_that_leaves_the_vault_names_nothing' (2157917) panicked at crates/loom-gateway/src/vault_guard/tests.rs:45:9:
+  left: Some("hello\n")
+ right: None
+== m17  file=crates/loom-gateway/src/vault_guard.rs  filter=-p loom-gateway --lib vault_guard::
++ patch -p2 --binary < m17-the-vault-root-is-not-canonicalised.diff
++ cargo test -j 4 --locked -p loom-gateway --lib vault_guard:: -- --test-threads=4
+m17 KILLED ran=14 failed=1
+test vault_guard::tests::a_vault_path_that_is_itself_a_link_serves_its_own_files_only ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 271 filtered out; finished in 0.20s
+thread 'vault_guard::tests::a_vault_path_that_is_itself_a_link_serves_its_own_files_only' (2158249) panicked at crates/loom-gateway/src/vault_guard/tests.rs:104:5:
+  left: None
+ right: Some("hello\n")
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 636333b8a1c8e6879226c6ca8fbeb97f4caf63f4
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 1b2f48b98eaf445f7b16547b2edd5c7874476be503c6d1058f6b33d67f9aa8af
+EXIT=0

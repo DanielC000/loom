@@ -1,0 +1,3 @@
+OK   m1098-lead-refused-replace-still-stores-its-sibling-keys  exit=1  killed by rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change: x none of the refusals changed the stored config, a replace that carried docLint:false included -- expected "{\"orchestration\":{\"mergeGateInterval\"  13s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

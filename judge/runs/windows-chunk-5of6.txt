@@ -1,0 +1,81 @@
+chunk 5/6: 38 of 230 scenarios
+gateway-tokens-lifecycle
+audit-and-card-policy-reads
+oauth-callback-refuses-bad-requests
+audit-requests-list
+companion-lead-mode-flag-rules
+worker-run-gate-result-detail-and-manager-surface
+orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause
+orch-worker-message-idle-delivers-and-busy-queues-at-position-one
+merge-gate-interval-owed-state-last-failure-and-gate-next
+connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest
+orch-worker-message-delivery-itself-arms-busy
+setup-templates-bind-bundled-profiles-and-gate-collisions
+tasks-version-counter-is-content-only
+companion-board-writes-confirm-and-authored-content
+companion-prompt-skills-memory-reminders
+requests-decision-ask-answer-pull
+requests-attachments-serve-and-track-opens
+mcp-initialize-and-tools
+mcp-engine-driven-tool-call
+orch-gate-observability-and-intents
+orch-escalation-and-refusals
+orch-companion-chat-reply-and-notify-lead
+orch-merge-batch
+worker-merge-subject-is-coerced
+session-manager-and-worker-role-guards
+platform-git-checkout-refuses-unsafe-names
+platform-schedules-and-requests
+rest-loopback-write-guard
+rest-task-relations
+rest-preset-prompts-crud
+session-diff-of-worker-branch
+queue-agent-entries-are-read-only
+session-spawn-recipe
+session-stop-resume
+setup-agents-profiles-and-reads
+tasks-defer-items-handoff
+hook-token-bound-to-session
+config-tiers-human-elevated-agent
+
+PASS  gateway-tokens-lifecycle  a gateway token is minted with its plaintext once, listed without a secret, paused, rotated and hard-deleted  (17 checks, 1755ms)
+PASS  audit-and-card-policy-reads  audit timelines and card-policy views answer 404 for unknown ids and an empty shape for a card with no policy, and waivers validate their body  (13 checks, 186ms)
+PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 7ms)
+PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (14 checks, 16686ms)
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 11749ms)
+PASS  worker-run-gate-result-detail-and-manager-surface  run_gate results carry timing, steps and the op id for pass and fail, a failing run records its exit status and output, the op shows in the manager's gate history, and run_gate is not on the manager surface  (8 checks, 48253ms)
+PASS  orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause  two worker_spawn calls fired together get distinct sessions, worktrees and branches, and the kill switch latches the global pause until resume  (7 checks, 8819ms)
+PASS  orch-worker-message-idle-delivers-and-busy-queues-at-position-one  a message to an idle worker is delivered at once, a message to a busy worker is queued at position 1  (2 checks, 26070ms)
+PASS  merge-gate-interval-owed-state-last-failure-and-gate-next  a red periodic gate refuses the landing without advancing the counter and leaves a gate owed and the failure on the status route, the owed gate runs on the next landing and clears both, and gate-next owes the next landing a gate under a wide interval  (14 checks, 85463ms)
+PASS  connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest  no agent surface (worker, assistant, setup, platform) exposes a connection or host-key tool, and a stored connection secret appears nowhere in the daemon's data directory  (32 checks, 22521ms)
+PASS  orch-worker-message-delivery-itself-arms-busy  a worker_message that starts a long turn makes the very next worker_message queue at position 1, with no separate REST turn in between  (2 checks, 24531ms)
+PASS  setup-templates-bind-bundled-profiles-and-gate-collisions  applied template agents are bound to the existing bundled profiles with their roles, a human apply is allowed a field-carrying profile collision but never an elevated role, and a refused apply writes nothing  (13 checks, 2132ms)
+PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 5108ms)
+PASS  companion-board-writes-confirm-and-authored-content  board_create and board_update act only on act-granted projects from the owner's own turn with the owner's own words, confirm once then stay warm, authored_content_grant lets one write author its own text, and board_relocate always confirms  (27 checks, 17258ms)
+PASS  companion-prompt-skills-memory-reminders  a companion's prompt is editable with a length cap and the base brief shown, and its skills, memory and reminders list empty with 404 for a name that is not there  (16 checks, 5285ms)
+PASS  requests-decision-ask-answer-pull  a decision ask is listed, the human's answer is validated against the offered options, and the manager's pull returns it once  (22 checks, 6106ms)
+PASS  requests-attachments-serve-and-track-opens  a file attached to an ask is served with a sandbox policy, HEAD answers headers only, ids are shape-checked, and the first open is stamped once  (20 checks, 5971ms)
+PASS  mcp-initialize-and-tools  loom-tasks answers initialize and lists exactly its documented tool set  (5 checks, 4997ms)
+PASS  mcp-engine-driven-tool-call  a prompt typed into the engine PTY drives a real MCP tool call that lands on the REST board  (3 checks, 5304ms)
+PASS  orch-gate-observability-and-intents  gate_queue, gate_status, gate_history and gate_cancel report an empty gate, and a declared gate intent shows in the queue until it is withdrawn  (15 checks, 6085ms)
+PASS  orch-escalation-and-refusals  platform_escalate files a card on the Platform board and escalation_status tracks it; inbox_pull, resume_doc_check and recycle_reattempt answer or refuse as documented  (9 checks, 6016ms)
+PASS  orch-companion-chat-reply-and-notify-lead  chat_reply reaches a connected in-app chat and says so when nobody is listening; notify_lead files a durable message for the lead  (7 checks, 9616ms)
+PASS  orch-merge-batch  merge_batch lands several reviewed worker branches in one pass with one commit each, runs the gate once, and refuses an empty or single-branch batch  (12 checks, 76477ms)
+PASS  worker-merge-subject-is-coerced  a card title that is not a conventional commit is coerced to chore: and the review says so  (3 checks, 29423ms)
+PASS  session-manager-and-worker-role-guards  a second live manager on one agent is a 409, and a worker cannot be ended by the human composer route  (5 checks, 12312ms)
+PASS  platform-git-checkout-refuses-unsafe-names  the Platform Lead's git_checkout refuses option-like, reflog and ref-path branch names itself and leaves HEAD where it was  (5 checks, 6950ms)
+PASS  platform-schedules-and-requests  schedule_update validates and applies edits, and the Lead's question tools ask, amend, resolve with the owner's words, cancel and pull  (25 checks, 11664ms)
+PASS  rest-loopback-write-guard  writes need the loopback bearer secret; reads do not  (4 checks, 14ms)
+PASS  rest-task-relations  task parent/blockedBy relations are validated and reported  (3 checks, 196ms)
+PASS  rest-preset-prompts-crud  preset prompt create/list/delete  (6 checks, 15ms)
+PASS  session-diff-of-worker-branch  a worker's diff shows its committed change as a patch, a session with no branch is 404, and an unknown session is 404  (7 checks, 6704ms)
+PASS  queue-agent-entries-are-read-only  a manager's queued direction cannot be edited, reordered or deleted by the human  (5 checks, 24762ms)
+PASS  session-spawn-recipe  the engine is spawned interactively with the load-bearing flag set (never headless)  (9 checks, 5029ms)
+PASS  session-stop-resume  graceful stop leaves a resumable session; resume restarts the engine with --resume <engine id>  (4 checks, 6471ms)
+PASS  setup-agents-profiles-and-reads  agent_create, agent_update, profile_create, profile_update and profile_assign build rigs inside the least-privilege envelope; the list and get reads page and resolve prefixes  (53 checks, 6857ms)
+PASS  tasks-defer-items-handoff  tasks_defer_item records a hand-off that the receiving card sees as incoming until it is acknowledged, declined or reopened  (12 checks, 5169ms)
+PASS  hook-token-bound-to-session  a hook credential drives only its own session, is not an MCP credential, and is never logged  (11 checks, 1186ms)
+PASS  config-tiers-human-elevated-agent  human-only config keys are accepted over REST, refused to the elevated platform agent, and unreachable to managers  (6 checks, 12306ms)
+
+38/38 scenarios green, 450 checks, 0 skipped
+CHUNK 5/6 EXIT=0

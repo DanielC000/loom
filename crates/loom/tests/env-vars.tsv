@@ -1,0 +1,196 @@
+# LOOM_* names in the TS reference, one row each. Scope: packages/daemon/src and packages/shared/src at reference 92f20ca11 only; bin/loom.mjs, the supervisor and packages/daemon/assets are out of scope.
+# name	status	reason
+LOOM_AGENT_COALESCE_MAX_BYTES	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_AGENT_COALESCE_MAX_COUNT	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_ALLOW_REAL_HOME_IN_SESSION	later	P8-2 boot precheck (card 18ee9e32, the real-home refusal; boot-order.md:77): read by the TS boot precheck as the human-only opt-in; scrubbed from a session's spawn env (host.ts:5179) and from a gate child's env (gate-runner.ts:687); never forwarded into an agent session
+LOOM_ARG_SHARDS	comment-only	only an example in the host_job_define tool description (mcp/platform.ts:4092); the real family `LOOM_ARG_<NAME>` is built in hosts/jobs.ts:115 and written into a compute-host job's command text; Rust owner card 41f7e9cc
+LOOM_ASSET_SKILLS	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_AUDIT_SERVER_ID	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_AUTO_RETIRE_IDLE_WAIT_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_BACKUP_INTERVAL_MINUTES	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_BACKUP_INTERVAL_MS	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_CAPABILITY_SECRET	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_CLAUDE_BIN	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_CLAUDE_BOOT_DIALOG_STUCK_TIMEOUT_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_CODESCAPE_BIN	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_CODEX_BIN	later	H02 codex harness is port-later (P8-12); the codex card adds the Env field
+LOOM_CODEX_BOOT_READY_TIMEOUT_MS	read	Env.codex_boot_ready_timeout_ms: also the codex term of the LOOM_RECYCLE_SUCCESSOR_SETTLE_TIMEOUT_MS default (host.ts:151, service.ts), so it is read although the codex harness (H02) is later
+LOOM_CODEX_BUSY_STALE_MS	later	H02 codex harness is port-later (P8-12); the codex card adds the Env field
+LOOM_CODEX_ENGINE_ID_MAX_ATTEMPTS	later	H02 codex harness is port-later (P8-12); the codex card adds the Env field
+LOOM_CODEX_ENGINE_ID_RETRY_MS	later	H02 codex harness is port-later (P8-12); the codex card adds the Env field
+LOOM_CODEX_MTIME_SKEW_TOLERANCE_MS	later	H02 codex harness is port-later (P8-12); the codex card adds the Env field
+LOOM_CODEX_PROVIDER_KEY	dropped	H04 codex provider endpoint is dropped; the name only ever rode a codex child's env
+LOOM_CODEX_ROLLOUT_ARCHIVE_AGE_MS	later	H02 codex harness is port-later (P8-12); the codex card adds the Env field
+LOOM_CODEX_STOP_GAP_MS	later	H02 codex harness is port-later (P8-12); the codex card adds the Env field
+LOOM_CODEX_SUBMIT_ENTER_DELAY_MS	later	H02 codex harness is port-later (P8-12); the codex card adds the Env field
+LOOM_CODEX_SUBMIT_MAX_RETRIES	later	H02 codex harness is port-later (P8-12); the codex card adds the Env field
+LOOM_CODEX_TRUST_DIFF_POLL_DEADLINE_MS	later	H02 codex harness is port-later (P8-12); the codex card adds the Env field
+LOOM_CODEX_TRUST_DIFF_POLL_INTERVAL_MS	later	H02 codex harness is port-later (P8-12); the codex card adds the Env field
+LOOM_COMPANION_BOT_TOKEN	later	P8-10 companion: single-companion bootstrap config read by readCompanionConfig; the companion card adds the Env field with its trim rules
+LOOM_COMPANION_CHAT_ID	later	P8-10 companion: single-companion bootstrap config read by readCompanionConfig; the companion card adds the Env field with its trim rules
+LOOM_COMPANION_CHAT_SCOPE	later	P8-10 companion: single-companion bootstrap config read by readCompanionConfig; the companion card adds the Env field with its trim rules
+LOOM_COMPANION_DEBUG	later	P8-10 companion: single-companion bootstrap config read by readCompanionConfig; the companion card adds the Env field with its trim rules
+LOOM_COMPANION_HEARTBEAT_INTERVAL_MINUTES	later	P8-10 companion: single-companion bootstrap config read by readCompanionConfig; the companion card adds the Env field with its trim rules
+LOOM_COMPANION_HEARTBEAT_PROMPT	later	P8-10 companion: single-companion bootstrap config read by readCompanionConfig; the companion card adds the Env field with its trim rules
+LOOM_COMPANION_HOME_CHANNEL	later	P8-10 companion: single-companion bootstrap config read by readCompanionConfig; the companion card adds the Env field with its trim rules
+LOOM_COMPANION_HOME_CHAT_ID	later	P8-10 companion: single-companion bootstrap config read by readCompanionConfig; the companion card adds the Env field with its trim rules
+LOOM_COMPANION_SESSION_ID	later	P8-10 companion: single-companion bootstrap config read by readCompanionConfig; the companion card adds the Env field with its trim rules
+LOOM_CONTEXT_WATCH_INTERVAL_MS	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_DAEMON_HOME	later	P8-2 boot precheck (card 18ee9e32, the real-home refusal): READ by the TS boot precheck (the stamped daemon home compared against LOOM_HOME), WRITTEN into each agent spawn env (paths.ts:195 daemonHomeEnv, re-stamped at host.ts:5179) and scrubbed at boot; the scheme has no status for both read and written, so `later` carries the whole obligation
+LOOM_DEV	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_DRIVEN_ROLES	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_EXCLUDE_HEADER	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_FIRST_PARTY_SERVER_IDS	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_FIRST_TURN_STALE_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_FLUSH_CONFIRM_MAX_POLLS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_FLUSH_CONFIRM_POLL_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GATE_BATCH_SIZE	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_GATE_CONCURRENT_CAP	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_GATE_EXTEND_IDLE_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GATE_ISOLATED_REAL_SPAWN_PHASE	ts-test-seam	a seam for a TS-only test guard or gate phase; Rust tests build their own state and have no such guard
+LOOM_GATE_KIND	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_GATE_OP_ID	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_GATE_RETRY_ENABLED	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_GATE_RETRY_SETTLE_MS	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_GATE_TEST_CONCURRENCY	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_GATE_TIMEOUT_BREAKER_THRESHOLD	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GATE_TIMEOUT_EXTEND_ENABLED	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_GATE_TIMING_READ_CAP_BYTES	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_GHMCP_ARCHIVE	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_GHMCP_EXTRACT_DIR	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_GITHUB_MCP_BIN	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_GITHUB_MCP_NO_PROVISION	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_GIVE_UP_CONFIRM_SETTLE_MAX_POLLS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GIVE_UP_CONFIRM_SETTLE_POLL_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GIVE_UP_HOLD_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GIVE_UP_HOLD_SCALE_ABOVE_CHARS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GIVE_UP_HOLD_SCALE_BYTES_PER_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GIVE_UP_HOLD_SCALE_MAX_EXTRA_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GIVE_UP_RECOVERY_ALARM_THRESHOLD	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GIVE_UP_RECOVERY_ALARM_WINDOW_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GIVE_UP_REMINT_LIMIT	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GIVE_UP_REQUEUE_LIMIT	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GIVE_UP_TRANSCRIPT_READ_CAP_BYTES	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GRACEFUL_GAP_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GRACEFUL_KILL_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_GRACEFUL_RETRY_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_HOME	read	Env path or port; empty falls back (`||`), LOOM_PORT=0 is a port
+LOOM_HOME_CANON_KEY	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_HOME_INSTRUCTION_WRITE_DENY_REGISTRY	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_HOME_REAL	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_HOME_WRITE_DENY_REGISTRY	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_HOST_RUN_ID	child-output	set in the compute-host run's environment by hosts/runner-script.ts and matched in /proc/$PID/environ for cancel; the daemon never reads it back; Rust owner card 41f7e9cc
+LOOM_HUMAN_SUBMIT_CONFIRM_HOLD_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_IDLE_NUDGE_MINUTES	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_IDLE_WATCH_INTERVAL_MS	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_KICKOFF_CONFIRM_WINDOW_MAX_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_KICKOFF_CONFIRM_WINDOW_SCALE_BYTES_PER_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_LOG_MESSAGE_CONTENT	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_MARKITDOWN_BIN	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_MCP_DISMISS_INITIAL_DELAY_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_MCP_READY_TIMEOUT_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_MCP_TOKEN	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_MEMORY_DEDUP_WATCH_INTERVAL_MS	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_MODAL_DISMISS_SETTLE_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_MODAL_HOLD_ESCALATE_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_MODE_CYCLE_FALLBACK_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_MODE_LOG_POLL_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_MODE_OVERRIDE_MAX_ATTEMPTS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_NETWORK_SMOKE	comment-only	named only in comments or strings of the TS source; nothing reads it
+LOOM_NPM_PINNED_NO_PROVISION	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_NPM_REGISTRY	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_OBSIDIAN_AUTOSTART	read	Env: the child environment is built from the daemon's own, and host.ts:7612 and :9711 read both back from it, so a value in the daemon's environment turns the preflight on
+LOOM_OBSIDIAN_PATH	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_OBSIDIAN_PREFLIGHT	read	Env: the child environment is built from the daemon's own, and host.ts:7612 and :9711 read both back from it, so a value in the daemon's environment turns the preflight on
+LOOM_ORCHESTRATION_SERVER_ID	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_PACKAGED	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_PASS_ANTHROPIC_ENV	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_PASS_OPENAI_ENV	later	H02 codex harness is port-later (P8-12); the codex card adds the Env field
+LOOM_PASTED_CONTENT_SYSTEM_PROMPT	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_PATHS_IMPORT_SNAPSHOT	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_PLACED_FINGERPRINTS_MAX_CWDS	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_PLATFORM_SERVER_ID	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_POLL_INTERVAL_MS	read	Env.layer. C05 poll jobs are dropped, but the web Settings form (Settings.tsx:1545) still sends the pollMs watcher key and config_vectors pin it, so the variable stays read until that key is removed from both
+LOOM_PORT	read	Env path or port; empty falls back (`||`), LOOM_PORT=0 is a port
+LOOM_POSIX_CREATION_TIME_MATCH_TOLERANCE_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_POSIX_ROOT_CREATION_CAPTURE_SLACK_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_PREFIX	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_PRIOR_CRASHLOG	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_PROJECT_WORK_DIR	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_PROJECT_WORK_ROOT	read	Env path or port; empty falls back (`||`), LOOM_PORT=0 is a port
+LOOM_PROMPT_MISMATCH_RESOLVE_WINDOW_MS	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_PTY_USE_CONPTY_DLL	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_PTY_WRITE_CHUNK_BYTES	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_PTY_WRITE_CHUNK_DELAY_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_PYTHON_INTERPRETER	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_PYTHON_NO_PROVISION	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_RATE_LIMIT_WATCH_INTERVAL_MS	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_RAW_OWNER_SUBMIT_TTL_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_READY_FALLBACK_ABSOLUTE_CEILING_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_READY_FALLBACK_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_REAL_HOME	comment-only	named only in comments or strings of the TS source; nothing reads it
+LOOM_REAP_TEST_GUARD_ENUMERATION_FAILED	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_REAP_TEST_GUARD_LINEAGE_REFUSED	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_REASSERT_SETTLE_MAX_POLLS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_REASSERT_SETTLE_POLL_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_RECONCILE_INTERVAL_MS	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_RECYCLE_CONTEXT_RATIO	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_RECYCLE_SUCCESSOR_SETTLE_FLUSH_DELAY_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_RECYCLE_SUCCESSOR_SETTLE_POLL_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_RECYCLE_SUCCESSOR_SETTLE_SLOW_POLL_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_RECYCLE_SUCCESSOR_SETTLE_TIMEOUT_MS	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_REDIRECT_SETTLE_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_REPO_ROOT	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_RESUME_GATE_MAX_POLLS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_RESUME_GATE_POLL_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_RESUME_MODE_MAX_POLLS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_RESUME_MODE_MAX_PRESSES	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_RESUME_MODE_POLL_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_ROOT_CREATION_CAPTURE_AWAIT_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_ROOT_CREATION_CAPTURE_RETRY_ATTEMPTS	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_ROOT_CREATION_CAPTURE_SLACK_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_ROOT_CREATION_MATCH_TOLERANCE_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_ROOT_REAP_CREATION_TIME_SLACK_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_ROOT_REAP_ENUMERATION_CONCURRENCY	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_ROOT_REAP_ENUMERATION_QUEUE_TIMEOUT_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_ROOT_REAP_KILL_VERIFY_DELAY_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_RUNDIR	child-output	set in the compute-host run's environment by hosts/runner-script.ts; the daemon never reads it back; Rust owner card 41f7e9cc
+LOOM_RUN_SERVER_ID	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_SCHEDULER_ENABLED	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_SCHEDULER_INTERVAL_MS	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_SCRATCH_DIR	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_SESSION_LOG_ROTATE_BYTES	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_SETUP_SERVER_ID	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_SNAPSHOT_INTERVAL_MS	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_SRC	child-output	set in the compute-host run's environment by hosts/runner-script.ts; the daemon never reads it back; Rust owner card 41f7e9cc
+LOOM_STARTUP_PROMPT_GRACE_MS	comment-only	named only in comments or strings of the TS source; nothing reads it
+LOOM_STT_MODEL_SIZE	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_SUBMIT_ENTER_DELAY_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_SUBMIT_MAX_ATTEMPTS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_SUBMIT_VERIFY_TIMEOUT_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_SUPERVISED	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_SUPERVISOR_ITERATION	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_SUPPRESS_FIRST_RUN_LAUNCH	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_SUPPRESS_USAGE_POLLER	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_TASKS_SERVER_ID	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_TEST	read	Env flag; `=== "1"` (LOOM_GATE_TIMEOUT_EXTEND_ENABLED is `!== "0"`, LOOM_TEST also accepts NODE_ENV=test)
+LOOM_TEST_GUARD_ENUMERATION_TIMEOUT_MS	ts-test-seam	a seam for a TS-only test guard or gate phase; Rust tests build their own state and have no such guard
+LOOM_TEST_REAP_LINEAGE_REFUSALS	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_TEST_SPAWNED_PIDS	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_TEST_SPAWNED_PID_CREATION_TIMES	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_TRANSIENT_FS_RETRY_LIMIT	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_TREE	child-output	set in the compute-host run's environment by hosts/runner-script.ts; the daemon never reads it back; Rust owner card 41f7e9cc
+LOOM_TRUST_LOCK_MS	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_TTS_CACHE_DIR	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_TTS_MODEL_PRECISION	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_UPDATE_CHECK_INTERVAL_MS	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_UPGRADE_BUSY_WAIT_MS	read	Env.knobs: `Number(x) || default` in the session, pty and gate code; blank, 0 and NaN fall back to the default
+LOOM_USAGE_POLL_INTERVAL_MS	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_USER_AUDIT_SERVER_ID	internal	a TS constant, global or error code that merely contains the prefix; not an environment variable
+LOOM_VAULT_PUSH_CHECK_INTERVAL_MS	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_VERSION	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_WAKE_INTERVAL_MS	read	Env.layer (loom-contract EnvLayer): the config layer between the platform default and the override
+LOOM_WEB_DIST	read	Env override with its own TS parse rule (see the Env field and its test)
+LOOM_WORKTREE	child-output	set by the daemon in a child process's environment; the daemon never reads it back
+LOOM_WRAP	internal	a heredoc delimiter in hosts/runner-script.ts; not an environment variable

@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib link_routes::
+diff --git a/a/crates/loom-gateway/src/link_routes.rs b/b/crates/loom-gateway/src/link_routes.rs
+index ebcdfdf..94f317b 100644
+--- a/a/crates/loom-gateway/src/link_routes.rs
++++ b/b/crates/loom-gateway/src/link_routes.rs
+@@ -68,7 +68,7 @@ pub async fn create(State(state): State<AppState>, headers: axum::http::HeaderMa
+     }
+     match state.store.project_link_create(a.clone(), b.clone()).await {
+         Ok(Some(link)) => (StatusCode::CREATED, Json(link)).into_response(),
+-        Ok(None) => invalid(ALREADY_LINKED),
++        Ok(None) => (StatusCode::CREATED, Json(json!({}))).into_response(),
+         Err(e) => failed(&e),
+     }
+ }

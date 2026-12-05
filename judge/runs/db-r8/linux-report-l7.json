@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m2309-a-refused-fork-files-its-bar-event-with-another-source",
+  "firstPass": "killed",
+  "scenario": "db-a-a-fork-of-a-manager-in-a-barred-project-is-refused-before-a-row-is-made-and-a-non-manager-fork-is-not",
+  "check": "one manager_session_barred event with source fork names the project and path and no live workers -- expected [1,\"fork\",\"b8447185-f0d3-4b9b-ae0f-17e554a302c4\",\"/tmp/lj-RewoIq/h\",null] got [1,\"resume\",\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one manager_session_barred event with source fork names the project and path and no live workers -- expected [1,\"fork\",\"a1fb6a99-ef7f-4f5b-b5c3-b6eaa5703a6a\",\"/tmp/lj-5Nqqog/h\",null] got [1,\"resume\",\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one manager_session_barred event with source fork names the project and path and no live workers -- expected [1,\"fork\",\"00ec2644-2baf-45d1-b828-2ff5b46abb1d\",\"/tmp/lj-eUbgy9/h\",null] got [1,\"resume\",\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2310-a-manager-in-a-barred-project-is-recycled-anyway",
+  "firstPass": "killed",
+  "scenario": "db-a-a-recycle-of-a-manager-in-a-barred-project-is-refused-before-anything-changes-and-works-once-the-project-is-unbarred",
+  "check": "recycle_me answers the bar's text -- expected [\"string\",true] got [\"undefined\",false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "recycle_me answers the bar's text -- expected [\"string\",true] got [\"undefined\",false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "recycle_me answers the bar's text -- expected [\"string\",true] got [\"undefined\",false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2311-a-manager-in-a-barred-project-is-resumed-anyway",
+  "firstPass": "killed",
+  "scenario": "db-a-a-resume-of-an-exited-manager-in-a-barred-project-is-refused-and-leaves-its-live-worker-alone",
+  "check": "the resume is refused as a 409 with the bar's text -- expected [409,true] got [200,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the resume is refused as a 409 with the bar's text -- expected [409,true] got [200,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the resume is refused as a 409 with the bar's text -- expected [409,true] got [200,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2312-a-manager-in-a-barred-project-is-forked-anyway",
+  "firstPass": "killed",
+  "scenario": "db-a-a-fork-of-a-manager-in-a-barred-project-is-refused-before-a-row-is-made-and-a-non-manager-fork-is-not",
+  "check": "the fork is refused as a 409 with the bar's text -- expected [409,true] got [409,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the fork is refused as a 409 with the bar's text -- expected [409,true] got [409,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the fork is refused as a 409 with the bar's text -- expected [409,true] got [409,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2313-a-rebind-onto-the-workspace-home-path-is-allowed-with-a-live-manager",
+  "firstPass": "killed",
+  "scenario": "db-a-a-rebind-onto-the-workspace-home-path-is-refused-while-a-manager-is-live-and-allowed-once-none-is",
+  "check": "a rebind onto the workspace home path is refused -- expected 400 got 200",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a rebind onto the workspace home path is refused -- expected 400 got 200",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a rebind onto the workspace home path is refused -- expected 400 got 200",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2314-the-rebind-refusal-names-no-live-manager",
+  "firstPass": "killed",
+  "scenario": "db-a-a-rebind-onto-the-workspace-home-path-is-refused-while-a-manager-is-live-and-allowed-once-none-is",
+  "check": "the refusal names the live manager in its list and in its text -- expected [true,true] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the refusal names the live manager in its list and in its text -- expected [true,true] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the refusal names the live manager in its list and in its text -- expected [true,true] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ }
+]

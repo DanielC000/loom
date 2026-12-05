@@ -1,0 +1,61 @@
+chunk 3/12: 22 of 266 scenarios
+setup-home-templates-and-init
+mainline-watermark-reset-and-commondir-repin
+board-explicit-columns-override-the-default
+session-kickoff-once-never-on-resume-and-handoff-on-recycle
+platform-git-branch-name-shape-and-pathspec-refusals
+connections-are-not-a-project-config-field
+tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap
+companion-bindings-senders-home-pairing
+contract-responses-setup
+contract-platform-handoff-text
+requests-permission-and-credential-answers
+mcp-rest-board-parity
+merge-quarantine-latch-survives-a-restart
+orch-schedule-tools
+gate-concurrency-is-bounded-by-the-cap
+orchestration-pause-resume-kill
+platform-session-levers
+rest-board-defaults
+rest-vault-write-read
+session-mcp-call-audit
+setup-project-create-init-and-reads
+tasks-authenticated-request
+
+PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 2189ms)
+PASS  mainline-watermark-reset-and-commondir-repin  the watermark reset answers reset:true, repin refuses a toplevel that is not the live one by naming it, and accepts the live one  (10 checks, 269ms)
+PASS  board-explicit-columns-override-the-default  a project's explicit column layout replaces the platform default and a fresh project still reads the default  (4 checks, 378ms)
+PASS  session-kickoff-once-never-on-resume-and-handoff-on-recycle  a worker's kickoff reaches its engine exactly once, a resume delivers nothing new, and a recycled manager's successor receives its continuation exactly once  (8 checks, 49991ms)
+PASS  platform-git-branch-name-shape-and-pathspec-refusals  git_checkout and git_create_branch refuse unsafe names, pathspec lookalikes never touch a dirty tracked file or detach HEAD, and the branch set never grows from a refusal  (24 checks, 7722ms)
+PASS  connections-are-not-a-project-config-field  a project config PATCH carrying a connections key is refused with a 400 and stores nothing  (3 checks, 172ms)
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/adr/aadd1122-adr.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/55554444-mid.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/94904ae2-real.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/99998888-huge.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/deadc0de-fake.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/investigations/bbcc3344-incident/findings.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/bar.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/huge.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/mid.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/s.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/z.txt', LF will be replaced by CRLF the next time Git touches it
+PASS  tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap  decisions_for verifies sha: anchors against real history, refuses a path escape, reads the adr and investigations stores, resolves a symbol to its file, and names a file too large to scan  (15 checks, 6991ms)
+PASS  companion-bindings-senders-home-pairing  a chat binding needs a companion, a channel, a numeric DM chat id and a scope, a route binds once, allowed senders and pairing codes validate, and a home needs a live binding  (33 checks, 5684ms)
+PASS  contract-responses-setup  the setup operator's list, create, template and skill tools answer with their full pinned response shapes  (8 checks, 7044ms)
+PASS  contract-platform-handoff-text  the continuation a recycled platform lead's successor receives is pinned in full  (4 checks, 15630ms)
+PASS  requests-permission-and-credential-answers  a permission answer is validated and records scope and expiry, and a credential answer is acknowledged without ever echoing the secret  (15 checks, 5989ms)
+PASS  mcp-rest-board-parity  REST and MCP read and write the same task store, including a column move  (4 checks, 5119ms)
+PASS  merge-quarantine-latch-survives-a-restart  a latch outlives a daemon restart with the same fields and is cleared only by a human  (5 checks, 72731ms)
+PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 6044ms)
+PASS  gate-concurrency-is-bounded-by-the-cap  worker self-check gates from different workers never run more at once than gate_queue's cap  (1 checks, 73175ms)
+PASS  orchestration-pause-resume-kill  pause blocks worker spawns fleet-wide, resume reopens them, kill stops every live worker  (7 checks, 8306ms)
+PASS  platform-session-levers  the Lead spawns plain and manager sessions, reads their transcript, messages, stops and reaps them, and refuses the roles it may never mint  (27 checks, 9243ms)
+PASS  rest-board-defaults  a fresh project's board has the default columns and roles  (2 checks, 158ms)
+PASS  rest-vault-write-read  vault file write/read/list round trip within the project vault  (4 checks, 593ms)
+PASS  session-mcp-call-audit  every MCP tool call a session makes is recorded and readable over REST with its router, tool and outcome  (3 checks, 5097ms)
+PASS  setup-project-create-init-and-reads  project_create and project_init bind a project through the agent validator and refuse bad paths and human-only config; project_get and list_all_projects read it back  (18 checks, 5721ms)
+PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 9786ms)
+
+22/22 scenarios green, 238 checks, 0 skipped
+CHUNK 3/12 EXIT=0

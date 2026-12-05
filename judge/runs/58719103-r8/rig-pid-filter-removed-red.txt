@@ -1,0 +1,10 @@
+(node:20116) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-companion-rig-reads-each-companions-own-tool-result-while-another-companion-answers-the-same-tool-first  two companions on one daemon each ask for their own my_context in the same period while the first one's engine is held in a long turn: the second one's answer lands first and names the second one, the first one's later answer names the first one, and the rig never hands one companion the other's result  (4 checks, 11925ms)
+        x (2) the first companion's later answer names the first companion, not the one that answered before it -- expected "40d51cc2-4153-42bc-b7d6-aae8b113a344" got "dca6ab63-dd45-4b6f-a86e-68a213618070"
+        x (3) the first companion's own engine produced its result after the second's -- [null,1795638733470]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck

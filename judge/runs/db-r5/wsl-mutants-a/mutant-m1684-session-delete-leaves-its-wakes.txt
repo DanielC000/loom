@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-deleting-a-session-removes-what-it-owns-and-clears-what-only-targets-it  the database holds exactly the known set of foreign keys onto sessions, and deleting an archived worker, an agent with an archived worker or a whole project removes the session's pending wakes and the session itself while a poll job, an event trigger and a webhook endpoint that targeted it survive with their session reference cleared  (18 checks, 16381ms)
+        x deleting the archived session -> HTTP 200 -- got 400: {"error":"FOREIGN KEY constraint failed"}
+        x the session is gone from the archive and its wakes with it -- expected [404,[]] got [200,[{"id":"wake-62306f3b-6adb-4873-a726-8f1472f2d2b6","sessionId":"62306f3b-6adb-4873-a726-8f1472f2d2b6","wakeAt":"2099-01-01T00:00:00.000Z","note":"planted","createdAt":"2026-01-01T00:00:00.000Z"}]]
+        x after a session delete: the poll job, the trigger and the webhook survive with their session cleared -- expected [null,null,null] got ["62306f3b-6adb-4873-a726-8f1472f2d2b6","62306f3b-6adb-4873-a726-8f1472f2d2b6","62306f3b-6adb-4873-a726-8f1472f2d2b6"]
+        x deleting the worker's agent -- expected [200,1] got [400,null]
+        x the worker session and its wakes are gone -- expected [404,[]] got [200,[{"id":"wake-451c4c41-0101-415f-a591-4cc6569ad132","sessionId":"451c4c41-0101-415f-a591-4cc6569ad132","wakeAt":"2099-01-01T00:00:00.000Z","note":"planted","createdAt":"2026-01-01T00:00:00.000Z"}]]
+        x after an agent delete: the poll job, the trigger and the webhook survive with their session cleared -- expected [null,null,null] got ["451c4c41-0101-415f-a591-4cc6569ad132","451c4c41-0101-415f-a591-4cc6569ad132","451c4c41-0101-415f-a591-4cc6569ad132"]
+        x deleting the whole project -> HTTP 200 -- got 500: {"statusCode":500,"code":"SQLITE_CONSTRAINT_FOREIGNKEY","error":"Internal Server Error","message":"FOREIGN KEY constraint failed"}
+        x the worker session and its wakes are gone -- expected [404,[]] got [200,[{"id":"wake-34d50228-1982-4407-8fc1-7bee53c57583","sessionId":"34d50228-1982-4407-8fc1-7bee53c57583","wakeAt":"2099-01-01T00:00:00.000Z","note":"planted","createdAt":"2026-01-01T00:00:00.000Z"}]]
+        x after a project delete: the poll job, the trigger and the webhook survive with their session cleared -- expected [null,null,null] got ["34d50228-1982-4407-8fc1-7bee53c57583","34d50228-1982-4407-8fc1-7bee53c57583","34d50228-1982-4407-8fc1-7bee53c57583"]
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:4226) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,67 @@
+RAM-GATE FreePhysicalMemory=13800556KB min=2621440KB waited=3s at 2026-12-04T03:01:57.217Z
+chunk 38/40: 27 of 1118 scenarios
+board-columns-stale-save-protocol
+db-resume-lets-a-human-force-a-retired-recycle-successor-once-and-the-next-automatic-wake-refuses-it-again
+db-recycle-resolved-an-unresolved-alert-naming-an-unrelated-successor-is-not-resolved-by-a-clean-recycle
+db-delivered-message-index-is-recreated-at-boot-once
+db-a-resume-that-throws-keeps-an-unarchived-session-unarchived
+db-setup-home-lead-pin-of-a-deleted-operator-is-repaired-onto-the-one-agent-the-owner-rebinds
+periodic-snapshot-tick-leaves-an-archive-that-is-already-current-alone
+vault-routes-refuse-an-overwrite-of-a-hard-linked-file-but-delete-unlinks-a-hard-link-or-a-link-without-following-it
+merge-batch-retained-branch-with-an-unusable-hold-record-is-refused-naming-what-is-missing
+git-canonical-calls-ignore-a-replace-ref-planted-in-the-shared-repo
+idle-notice-queued-behind-the-turn-a-delivered-report-starts-is-dropped-when-the-manager-replies-and-kept-when-it-does-not
+mcp-a-question-keeps-its-filer-through-two-manager-recycles-while-its-routing-session-moves-and-both-requests-lists-show-both-fields
+mcp-worker-lookups-that-miss-hint-at-the-right-id-and-never-leak-another-manager
+mcp-escalation-status-is-scoped-to-the-managers-own-project-resolves-an-id-prefix-and-collapses-a-re-escalated-card-to-one-row
+orch-manager-writes-stay-inside-its-own-project
+pty-kickoff-memory-floor-notes-ride-as-their-rule-line-unless-short-or-cited
+pty-two-daemon-notices-of-the-agent-kind-queued-for-a-busy-manager-reach-it-as-two-turns
+worker-run-gate-pins-the-test-concurrency-env
+ws-companion-survives-malformed-frames
+rest-remote-head-is-admitted-for-two-reads-only
+rest-agent-rename-checks-names-and-keeps-built-in-agents-pinned
+rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live
+contract-worker-kickoff-full-text
+e2e-settings-platform-bounds-and-merge
+merge-quarantine-leaked-index-lock-removed-and-retried
+platform-lead-manages-projects-agents-and-cards
+queue-human-entries-edit-reorder-delete
+
+(node:8632) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  board-columns-stale-save-protocol  a stale column editor gets a 409 naming added and removed keys with the current layout and moves nothing, a clean save re-homes removed columns' cards, and baseKeys is validated  (21 checks, 2606ms)
+PASS  db-resume-lets-a-human-force-a-retired-recycle-successor-once-and-the-next-automatic-wake-refuses-it-again  a retired recycle successor is resumed by a human once its predecessor is stopped: it heals to resumable and loses its archive stamp but keeps the retirement on record, and after it exits again an event trigger wake is refused while an ordinary manager is still woken by the same door  (18 checks, 85155ms)
+PASS  db-recycle-resolved-an-unresolved-alert-naming-an-unrelated-successor-is-not-resolved-by-a-clean-recycle  a manager whose log holds an unresolved alert naming a successor it never had, and which then recycles cleanly into a real successor that reaches ready, gets no resolved event; the control, the same alert naming the real successor, gets exactly one  (4 checks, 11587ms)
+PASS  db-delivered-message-index-is-recreated-at-boot-once  the partial index over delivered message ids exists on a fresh DB, comes back at the next boot after it was dropped, and a further boot does not duplicate it  (3 checks, 4833ms)
+PASS  db-a-resume-that-throws-keeps-an-unarchived-session-unarchived  a session that is exited and not archived (an archived one un-archived in the stopped DB) whose resume cannot start its engine answers 500 and stays exited and not archived with the failed-start error, and the next resume once the engine launches goes live  (6 checks, 11615ms)
+PASS  db-setup-home-lead-pin-of-a-deleted-operator-is-repaired-onto-the-one-agent-the-owner-rebinds  after the upgrade boot pins the operator, deleting the operator leaves the home with no lead and the pin dangling, and once the owner rebinds a different agent of the home to the platform-lead profile the home reports it, a Lead start works and the pin moves to it  (6 checks, 8082ms)
+PASS  periodic-snapshot-tick-leaves-an-archive-that-is-already-current-alone  with a 5 s snapshot tick, an archive whose mtime is newer than its transcript's keeps a sentinel written into it across a tick that is proven to have run, while the same tick archived a second session's transcript  (4 checks, 11538ms)
+PASS  vault-routes-refuse-an-overwrite-of-a-hard-linked-file-but-delete-unlinks-a-hard-link-or-a-link-without-following-it  the vault write route refuses to overwrite a file that shares its inode with a file outside the vault and leaves both untouched while an ordinary overwrite works, the delete route removes a hard-linked vault path and only the vault's own entry, removes an in-vault alias link and a dangling link by unlinking them while the real file stays, a write through that alias is still refused, and a write under a parent that is a dangling directory link creates nothing outside  (16 checks, 3669ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:67 merge_batch: answered 6355ms
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:76 merge_batch: answered 6817ms
+PASS  merge-batch-retained-branch-with-an-unusable-hold-record-is-refused-naming-what-is-missing  a retained branch whose retain event records an assembled tip that is not a commit, or records no tip at all, is refused as held, naming the cause and leaving main and the branch alone  (14 checks, 106374ms)
+PASS  git-canonical-calls-ignore-a-replace-ref-planted-in-the-shared-repo  a refs/replace entry planted over a worker's tip does not change the review's changed files or its own-tip subject  (3 checks, 26453ms)
+PASS  idle-notice-queued-behind-the-turn-a-delivered-report-starts-is-dropped-when-the-manager-replies-and-kept-when-it-does-not  with the manager busy only because the worker's own progress report was delivered live and started its turn, the worker's parked-awaiting-your-reply notice is queued behind that turn; the manager's reply to that worker, sent mid-turn, drops the notice at once, while a second manager that sends no reply keeps its worker's notice untouched and its worker stays idle  (14 checks, 58392ms)
+PASS  mcp-a-question-keeps-its-filer-through-two-manager-recycles-while-its-routing-session-moves-and-both-requests-lists-show-both-fields  a question's filing session never changes across two manager recycles while its routing session moves to each successor in turn, and the successor's requests_list and the auditor's requests_list both show the routing session as loomSessionId and the original filer as filedBySessionId  (7 checks, 53961ms)
+PASS  mcp-worker-lookups-that-miss-hint-at-the-right-id-and-never-leak-another-manager  worker_status, worker_transcript, worker_report_get and the write tools answer an unknown id with 'no such worker session', a task id or its 8-character prefix with a did-you-mean naming the worker, another manager's worker with exactly 'not your worker', another manager's task id with no hint, and never reach the service for a miss  (55 checks, 38157ms)
+PASS  mcp-escalation-status-is-scoped-to-the-managers-own-project-resolves-an-id-prefix-and-collapses-a-re-escalated-card-to-one-row  escalation_status never shows another project's escalation (a real foreign id, an 8-character prefix of it and an unknown id all read found false, with an empty list for a manager that filed nothing), an 8-character prefix of an own card resolves to the same escalation as its full id, and a card re-escalated ten times is one row with a count of 11 in the list, by prefix and by full id  (14 checks, 17193ms)
+PASS  orch-manager-writes-stay-inside-its-own-project  a manager's agent, schedule and profile writes refuse a foreign project's agent or schedule, name the blocking foreign or archived reference on profile_delete, and leave the foreign state untouched  (25 checks, 7371ms)
+PASS  pty-kickoff-memory-floor-notes-ride-as-their-rule-line-unless-short-or-cited  a never-drop pinned note longer than the short-note size reaches a kickoff as its header, its first eligible line and a memory_read pointer, with the rule line taken from the first plain or quoted line after any provenance line and heading, a short never-drop note and one the kickoff cites by key reach it whole, and the floor notes come before the other pinned notes  (8 checks, 15349ms)
+PASS  pty-two-daemon-notices-of-the-agent-kind-queued-for-a-busy-manager-reach-it-as-two-turns  with the manager busy, two merges of different workers whose gates fail after the synchronous wait queue one merge-rejected note each, both sent by the daemon itself as agent messages, and the manager receives them in two separate turns, one each, never joined into one  (5 checks, 106140ms)
+PASS  worker-run-gate-pins-the-test-concurrency-env  the gate command a worker's run_gate runs sees exactly three test lanes in its environment  (3 checks, 28010ms)
+PASS  ws-companion-survives-malformed-frames  a /ws/companion socket that sends a bare null, number, string or array keeps its socket, and the next chat frame is still recorded in the companion's log, as is a later one  (7 checks, 1604ms)
+PASS  rest-remote-head-is-admitted-for-two-reads-only  through the proxy listener a HEAD of the raw vault file and of a question attachment reaches its Tier-1 read (with the real Content-Length), no other HEAD does, and neither route is opened to another method  (11 checks, 4140ms)
+PASS  rest-agent-rename-checks-names-and-keeps-built-in-agents-pinned  a human agent rename trims, refuses empty, duplicate-name and duplicate-slug names with nothing written, allows an own-name re-save and a case-only change and a rename in another project, lets the seeded Companion be renamed without a second one seeding at the next boot, and refuses to rename or to take the name of the setup home's built-in Platform agent  (10 checks, 3418ms)
+PASS  rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live  forking the live setup session or an exited one beside a live sibling and resuming an exited one beside a live sibling are 409s with the singleton message that change nothing, while a fork or resume with no live setup session succeeds and a non-setup fork is untouched by the rule  (21 checks, 34648ms)
+PASS  contract-worker-kickoff-full-text  the kickoff of a worker whose agent has a startupPrompt, on a project with a reference repo, a registered second repo and a pinned memory note, is pinned in full  (6 checks, 32246ms)
+PASS  e2e-settings-platform-bounds-and-merge  platform config PATCH: bounds in raw ms, whole-ms integers, sibling preservation, group clear, mutes, clamped resolve  (45 checks, 1367ms)
+PASS  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (8 checks, 72439ms)
+PASS  platform-lead-manages-projects-agents-and-cards  the Platform Lead creates and edits projects, agents, cards, profiles and schedules over MCP and REST sees every change  (47 checks, 6938ms)
+PASS  queue-human-entries-edit-reorder-delete  the human's queued composer messages can be edited, reordered and deleted while the session is busy, and edits of missing things say so  (19 checks, 47923ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+27/27 scenarios green, 400 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 38/40 EXIT=0
+EXIT=0

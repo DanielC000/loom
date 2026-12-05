@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m119-squash-refusal-drops-git-error",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-behind-main-needs-a-git-identity",
+  "check": "the reason starts with the failing step and carries git's identity error -- git merge --squash failed",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the reason starts with the failing step and carries git's identity error -- git merge --squash failed",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the reason starts with the failing step and carries git's identity error -- git merge --squash failed",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m187-green-periodic-gate-keeps-the-ungated-counter",
+  "firstPass": "killed",
+  "scenario": "merge-gate-interval-counter-resets-after-a-green-periodic-gate",
+  "check": "ungated, ungated, gated, ungated again -- expected [[true,false,\"gate-interval\"],[true,false,\"gate-interval\"],[true,true,null],[true,false,\"gate-interval\"]] got [[true,false,\"gate-interval\"],[true,false,\"gate-interval\"],[true,true,null],[true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "ungated, ungated, gated, ungated again -- expected [[true,false,\"gate-interval\"],[true,false,\"gate-interval\"],[true,true,null],[true,false,\"gate-interval\"]] got [[true,false,\"gate-interval\"],[true,false,\"gate-interval\"],[true,true,null],[true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "ungated, ungated, gated, ungated again -- expected [[true,false,\"gate-interval\"],[true,false,\"gate-interval\"],[true,true,null],[true,false,\"gate-interval\"]] got [[true,false,\"gate-interval\"],[true,false,\"gate-interval\"],[true,true,null],[true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m226-docs-only-diff-is-no-longer-inert",
+  "firstPass": "killed",
+  "scenario": "merge-gate-skips-a-docs-only-diff-and-records-it-as-skipped",
+  "check": "(A) the gate command never ran -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the gate command never ran -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the gate command never ran -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m242-batch-index-lock-refusal-unflagged",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-present-index-lock",
+  "check": "the batch is refused as an index-lock refusal, landing nothing -- expected [false,true,null,[]] got [false,null,null,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch is refused as an index-lock refusal, landing nothing -- expected [false,true,null,[]] got [false,null,null,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch is refused as an index-lock refusal, landing nothing -- expected [false,true,null,[]] got [false,null,null,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m316-batch-landing-trailer-order-swapped",
+  "firstPass": "killed",
+  "scenario": "contract-batch-landing-commit-messages",
+  "check": "golden messages -- contract-batch-landing-commit-messages.messages.txt",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden messages -- contract-batch-landing-commit-messages.messages.txt",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden messages -- contract-batch-landing-commit-messages.messages.txt",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ }
+]

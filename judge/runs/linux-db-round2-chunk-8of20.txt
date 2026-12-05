@@ -1,0 +1,53 @@
+chunk 8/20: 22 of 445 scenarios
+platform-housekeeping-routes
+companion-auto-recycle-flag-rules
+db-legacy-capability-rows-are-rewritten-only-when-pristine
+db-delivered-credentials-outlive-their-asking-session-and-agent-but-not-their-project
+mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup
+mcp-tasks-create-guards-titles-priority-and-columns
+mcp-daemon-env-token-does-not-reach-a-spawned-engine
+orch-worker-message-idle-delivers-and-busy-queues-at-position-one
+orch-worker-message-delivery-itself-arms-busy
+hook-tool-attribution-joins-a-subagent-pre-tool-hook-to-the-mcp-call-it-names
+setup-templates-roster-board-seed-and-apply-effects
+connections-api-key-crud-and-validation
+contract-platform-handoff-text
+e2e-card-policies-match-unmet-waive
+e2e-project-lifecycle-vault-move-and-repo-entries
+mcp-rest-board-parity
+merge-quarantine-git-writer-raise
+orch-merge-batch
+platform-agent-clone-and-profile-assign
+rest-platform-config
+session-wake-roundtrip
+rest-parameterless-reads-answer
+
+(node:21231) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  platform-housekeeping-routes  clearing the usage hold, the provisioning retries and the worktree reclaimers answer their documented shapes on an empty host  (10 checks, 885ms)
+PASS  companion-auto-recycle-flag-rules  the auto-recycle flag defaults off, persists both ways, refuses non-booleans, unknown, non-companion and unconfigured targets, and the ordinary config PUT can neither set nor clear it  (18 checks, 4653ms)
+PASS  db-legacy-capability-rows-are-rewritten-only-when-pristine  at boot a github capability row still on the old npx shape moves to the managed binary, an image-gen row on the old npx shape moves to the pinned npm install, a hand-customised or differently-kinded row is left byte for byte as it was, and a second boot changes nothing  (7 checks, 4213ms)
+PASS  db-delivered-credentials-outlive-their-asking-session-and-agent-but-not-their-project  a delivered credential keeps delivering, unrevoked and byte-for-byte the same sealed value, after the session or the agent that asked for it is deleted (its Request goes, the delivery stays); deleting the whole project removes it  (13 checks, 15279ms)
+PASS  mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup  skill_write and skill_edit on the Platform Lead and skill_write on the Setup Assistant refuse allowed-tools, hooks, inline shell and fenced shell content (and their spelling variants) naming the vector and writing nothing, while a clean skill is written and confirm is still required  (18 checks, 10027ms)
+PASS  mcp-tasks-create-guards-titles-priority-and-columns  tasks_create refuses an unknown column leaving no card, defaults to the default lane and to p2, stores titles and bodies byte for byte, and tasks_list filters by minPriority  (15 checks, 4700ms)
+PASS  mcp-daemon-env-token-does-not-reach-a-spawned-engine  a token variable inherited by the daemon's own environment is not passed on to a session's engine  (3 checks, 1336ms)
+PASS  orch-worker-message-idle-delivers-and-busy-queues-at-position-one  a message to an idle worker is delivered at once, a message to a busy worker is queued at position 1  (2 checks, 23048ms)
+PASS  orch-worker-message-delivery-itself-arms-busy  a worker_message that starts a long turn makes the very next worker_message queue at position 1, with no separate REST turn in between  (2 checks, 22449ms)
+PASS  hook-tool-attribution-joins-a-subagent-pre-tool-hook-to-the-mcp-call-it-names  a PreToolUse hook from a subagent naming mcp__loom-tasks__memory_write makes that session's next loom-tasks memory_write refuse naming the subagent type, while the same hook naming the other router's memory_write does not  (6 checks, 8885ms)
+PASS  setup-templates-roster-board-seed-and-apply-effects  the bundled presets have exactly their documented names, rosters and starter card, apply creates those agents and that card, and a refused apply writes nothing  (13 checks, 35ms)
+PASS  connections-api-key-crud-and-validation  a bearer connection is created, listed, edited and deleted with field validation, and the secret is never returned  (20 checks, 18ms)
+PASS  contract-platform-handoff-text  the continuation a recycled platform lead's successor receives is pinned in full  (2 checks, 13938ms)
+PASS  e2e-card-policies-match-unmet-waive  a stored policy marks only matching cards unmet, a waiver needs a reason and flips the verdict, revoking restores it, and card ids are resolved to full ids or refused  (19 checks, 50ms)
+PASS  e2e-project-lifecycle-vault-move-and-repo-entries  moving the vault round-trips and reports agents whose startup prompt names the old path; a vault inside the repo and bad repo entries are refused with named causes  (17 checks, 156ms)
+PASS  mcp-rest-board-parity  REST and MCP read and write the same task store, including a column move  (4 checks, 4558ms)
+PASS  merge-quarantine-git-writer-raise  an unconfirmed kill of the human git commit latches the repo: the commit is refused, later git writes are refused by the latch, and once the held process is gone the latch lifts and the commit lands  (11 checks, 35725ms)
+fatal: unknown rev --write-tree
+PARTIAL  orch-merge-batch  merge_batch lands several reviewed worker branches in one pass with one commit each, runs the gate once, and refuses an empty or single-branch batch  (6 checks, 1 SKIPPED, 59580ms)
+        ~ SKIPPED the two-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  platform-agent-clone-and-profile-assign  agent_clone and agent_clone_batch copy an agent across projects and refuse a human-only rig; profile_assign binds a rig and refuses elevated or human-only ones  (19 checks, 5663ms)
+PASS  rest-platform-config  platform config resolves defaults and records overrides with history  (4 checks, 9ms)
+PASS  session-wake-roundtrip  wake_me schedules a one-shot wake that REST lists and can cancel, and bad input is refused  (7 checks, 4582ms)
+PASS  rest-parameterless-reads-answer  every parameterless GET route in the reference inventory answers without a server error, with a pinned status and body kind  (3 checks, 333ms)
+
+22/22 scenarios green, 219 checks, 1 skipped
+CHUNK 8/20 EXIT=0

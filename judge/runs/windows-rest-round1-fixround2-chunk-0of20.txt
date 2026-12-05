@@ -1,0 +1,47 @@
+chunk 0/20: 20 of 389 scenarios
+project-rename-archive-restore
+audit-surface-and-role-gate
+db-project-memory-version-gate-ignores-an-updated-at-collision
+mcp-setup-surface-is-a-strict-subset-of-the-platform-surface
+mcp-tasks-get-and-list-reads-projection-excerpt-alias-and-filters
+merge-gate-interval-owed-state-last-failure-and-gate-next
+rest-git-writes-refuse-the-operational-home-and-leave-it-alone
+rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one
+companion-tools-appear-with-their-grant
+contract-responses-auditor
+contract-tools-list-setup
+e2e-gateway-remote-vault-and-attachments
+requests-cancel-amend-and-dismiss
+main-moved-outside-loom-files-a-high-alert-at-the-next-landing
+orch-escalation-and-refusals
+worker-redirect-flushes-queue
+rest-version
+seq-gate-queue
+session-hook-token-required
+hook-token-bound-to-session
+
+(node:3616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-rename-archive-restore  PATCH renames a project, archive hides it into the archived list, restore brings it back, and unknown ids are 404  (16 checks, 2049ms)
+PASS  audit-surface-and-role-gate  an auditor session mounts exactly the audit tools, and no other role reaches the audit router  (12 checks, 25134ms)
+PASS  db-project-memory-version-gate-ignores-an-updated-at-collision  a stale writer is refused on the version alone even when the stored updated_at is rewritten to equal the time of the version it read, the newer text survives the attempt, and the holder of the current version still lands  (5 checks, 14055ms)
+PASS  mcp-setup-surface-is-a-strict-subset-of-the-platform-surface  every tool on the Setup Assistant's router is also on the Platform Lead's, the Lead has more, and the elevated git, vault and session tools stay off the Setup surface  (6 checks, 11769ms)
+PASS  mcp-tasks-get-and-list-reads-projection-excerpt-alias-and-filters  tasks_get takes id or taskId (id wins), excerpts the body by grep or slice before any spill, projects exact key sets; tasks_list hides done cards by default, filters by columns, idPrefix, titleContains and parentId prefix, projects fields and pages with an envelope only when asked  (43 checks, 5793ms)
+PASS  merge-gate-interval-owed-state-last-failure-and-gate-next  a red periodic gate refuses the landing without advancing the counter and leaves a gate owed and the failure on the status route, the owed gate runs on the next landing and clears both, and gate-next owes the next landing a gate under a wide interval  (14 checks, 93753ms)
+PASS  rest-git-writes-refuse-the-operational-home-and-leave-it-alone  the human git routes (checkout, branch, commit, push) refuse a project whose repo is Loom's own data directory or lives inside a git repo rooted there, naming the operational home, creating no branch, staging nothing and keeping HEAD, while an ordinary project's writes work  (12 checks, 3868ms)
+PASS  rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one  a project that already stores a dotted sessionEnv key (planted as an older release could have stored it) can rotate that key's value over the config PATCH and the engine sees the new value, while a new dotted key, alone or beside the rotation, is still refused naming it and nothing of that write is stored  (10 checks, 10509ms)
+PASS  companion-tools-appear-with-their-grant  a companion's MCP surface is its base tools until a capability is granted, each capability adds exactly its own tools, read mode withholds the act tools, and revoking a grant removes them again  (17 checks, 6295ms)
+PASS  contract-responses-auditor  the auditor's session, request, repo and transcript reads answer with their full pinned response shapes  (7 checks, 12654ms)
+PASS  contract-tools-list-setup  a setup operator's loom-tasks and loom-setup tools/list are pinned in full  (7 checks, 5385ms)
+PASS  e2e-gateway-remote-vault-and-attachments  vault raw files and request attachments are refused without a gateway token and served with exact bytes and hardening headers with one; HEAD sizes without a body  (23 checks, 11703ms)
+PASS  requests-cancel-amend-and-dismiss  a manager amends then cancels its own pending ask, the human dismisses another, and neither can clobber an answer  (16 checks, 6396ms)
+PASS  main-moved-outside-loom-files-a-high-alert-at-the-next-landing  a commit made on main outside Loom after a landing leaves the next landing in place but files one high mainline_moved_outside_loom alert naming the branch  (7 checks, 57229ms)
+PASS  orch-escalation-and-refusals  platform_escalate files a card on the Platform board and escalation_status tracks it; inbox_pull, resume_doc_check and recycle_reattempt answer or refuse as documented  (9 checks, 6373ms)
+PASS  worker-redirect-flushes-queue  worker_redirect discards superseded queued direction and leaves exactly one authoritative entry  (3 checks, 31550ms)
+PASS  rest-version  GET /api/version reports a semver string  (3 checks, 15ms)
+PASS  seq-gate-queue  seeded gate-queue sequences (seeds 20261122,20261123, one fixed round plan per seed, every command kind per seed): the cap, arrival order, a strict cancel of a queued op, the retain-window replay, a merge reusing a worker's own green self-check, and a merge racing a run for the cap  (46 checks, 201414ms)
+PASS  session-hook-token-required  POST /internal/hook refuses a missing or wrong per-session token  (3 checks, 5056ms)
+PASS  hook-token-bound-to-session  a hook credential drives only its own session, is not an MCP credential, and is never logged  (11 checks, 1396ms)
+
+20/20 scenarios green, 270 checks, 0 skipped
+CHUNK 0/20 EXIT=0

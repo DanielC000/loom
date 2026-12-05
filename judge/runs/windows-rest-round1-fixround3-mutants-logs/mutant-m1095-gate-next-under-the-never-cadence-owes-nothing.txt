@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change  mergeGateInterval accepts 1..1000 integers over the human PATCH and refuses 0, 1001, 1.5, a string and null without changing the stored value, neither operator surface may set it or clear it by unset, prefix or replace, the status reports the resulting cadence, and a human cadence change (but not a no-op or an interval edit while the gate is on) clears a gate-next owed  (45 checks, 12184ms)
+        x gate-next works under the never cadence too: it owes the next landing a gate -- expected [true,true,"never"] got [false,false,"never"]
+
+0/1 scenarios green (stopped at first red: --bail), 45 checks, 0 skipped
+
+--- stderr ---
+(node:17516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

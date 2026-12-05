@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag  a store copy that differs from its shipped text only by line endings reads unedited; a real edit reads edited; publish copies it over the asset and reset takes the shipped text back, both clearing the flag; a user-made skill cannot be published  (14 checks, 1820ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1139521) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

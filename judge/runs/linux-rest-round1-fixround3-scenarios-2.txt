@@ -1,0 +1,65 @@
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 158 pinned rows checked, 100 incomplete (0 in strict rounds)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:2722) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  cli-parses-its-arguments-and-refuses-bad-ones  loom --help and -h list the commands, --version and -v print the daemon's version, and an unknown command or flag, a port outside 1-65535 or not a number, and an unknown or empty update channel exit 2 with a message naming the problem and nothing on stdout  (33 checks, 2076ms)
+PASS  cli-resolves-its-port-from-the-home-env-file-when-the-environment-names-none  with LOOM_PORT absent from the environment, loom open --print-url builds its URL from the LOOM_PORT line of the data directory's .env file, and a LOOM_PORT in the environment wins over that file  (2 checks, 105ms)
+PASS  cli-open-print-url-prints-the-credential-url-only-on-request  loom open --print-url prints exactly one line, the tokenized URL for the chosen host and port with the token URL-encoded, and warns on stderr that it is a live credential, refuses any host but 127.0.0.1 and localhost with exit 2, exits 1 with nothing on stdout when the credential is missing or unreadable, and loom status never prints the token  (39 checks, 1814ms)
+PASS  cli-stop-presents-the-loopback-secret-and-falls-back-to-a-signal-when-refused  loom stop sends the loopback secret as a bearer credential on POST /internal/shutdown, reports a graceful stop and removes its PID file when the daemon accepts it, and when the daemon refuses it with 401 says so and still ends the recorded process  (9 checks, 448ms)
+PASS  cli-update-refuses-while-a-daemon-with-no-pid-record-will-not-stop  loom update against a daemon that answers on the port, has no PID record and ignores the shutdown hook exits 1 refusing to update and naming the still-running daemon, never reaches the npm install step and never signals the daemon  (6 checks, 106ms)
+PARTIAL  cli-stop-identifies-a-daemon-launched-through-a-cmd-shim  on Windows a stand-in daemon launched through a hand-written .cmd shim whose directory prefix doubles the path separator in its live command line, with its own PID record and a shutdown hook that always answers 401, is identified by loom stop, reported as refused with 401, ended by the signal fallback and exit 0  (1 checks, 1 SKIPPED, 3ms)
+        ~ SKIPPED the cmd-shim launched stand-in daemon -- cmd shims and their doubled path separator exist only on Windows
+PASS  hook-instructions-loaded-files-one-event-per-distinct-load  an InstructionsLoaded hook files one instructions_loaded event naming the session, its manager and card with exactly the loaded file's fields, a repeat of the same file, memory type and reason files nothing, a different reason or file files another, optional fields the hook omits are absent, and a parentless session is its own manager  (22 checks, 18305ms)
+PASS  hook-tool-attribution-joins-a-subagent-pre-tool-hook-to-the-mcp-call-it-names  a PreToolUse hook from a subagent naming mcp__loom-tasks__memory_write makes that session's next loom-tasks memory_write refuse naming the subagent type, while the same hook naming the other router's memory_write does not  (6 checks, 8934ms)
+PASS  e2e-gateway-remote-vault-and-attachments  vault raw files and request attachments are refused without a gateway token and served with exact bytes and hardening headers with one; HEAD sizes without a body  (23 checks, 6925ms)
+PASS  e2e-gateway-token-gate-and-tiers  a remote request needs a valid gateway token (absent and wrong look identical), Tier-0 routes stay refused to a token holder, and the host must be the trusted one  (23 checks, 3977ms)
+PASS  e2e-gateway-token-lifecycle-closes-sockets  revoke, pause, rotate and delete each close a token's live sockets with 1008 and a named reason; a name edit closes nothing; the dead credential is refused afterwards  (47 checks, 7880ms)
+PASS  e2e-gateway-remote-terminal-is-view-only  a remote /ws/term viewer is told readOnly first, its stdin never reaches the engine while a loopback viewer's does, and host shells are refused outright  (10 checks, 7479ms)
+PASS  e2e-gateway-per-token-rate-limit  a remote token past its per-minute cap gets 429 with a Retry-After in 1..60s while other tokens and the loopback surface are untouched  (7 checks, 62449ms)
+PASS  session-hook-token-required  POST /internal/hook refuses a missing or wrong per-session token  (3 checks, 4602ms)
+PASS  session-input-busy-cycle  composer input reaches the engine and the hook-driven busy flag cycles true -> false  (4 checks, 4832ms)
+PASS  hook-token-bound-to-session  a hook credential drives only its own session, is not an MCP credential, and is never logged  (11 checks, 503ms)
+
+16/16 scenarios green, 246 checks, 1 skipped
+EXIT=0

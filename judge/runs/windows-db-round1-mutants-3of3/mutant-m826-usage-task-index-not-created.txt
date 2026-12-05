@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-legacy-usage-samples-task-id-column-and-index  a usage-samples table without task_id opens in place: the old sample keeps its numbers with a null task, the task index exists once on the right table, and a further boot adds neither twice  (4 checks, 5087ms)
+        x the task index exists exactly once, on the samples table -- expected ["session_usage_samples"] got []
+        x a further boot adds neither the column nor the index twice and keeps the sample -- expected [1,1,100,null] got [1,0,100,null]
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped
+
+--- stderr ---
+(node:4432) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

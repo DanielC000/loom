@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3417-the-ambiguity-error-names-one-candidate",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T02:08:34.674Z"
+ },
+ {
+  "id": "m3418-a-short-prefix-reads-not-found",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T02:08:34.674Z"
+ },
+ {
+  "id": "m3419-an-unknown-id-reads-ambiguous",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T02:08:34.674Z"
+ },
+ {
+  "id": "m3420-memory-list-never-spills",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory",
+  "check": "(a) the store spilled before the loop ran out",
+  "error": "TypeError: Cannot read properties of null (reading 'notesChars') |     at Object.run (fil<repo>/judge/scenarios/b1-mcp-r12-memory-spill.mjs:36:71) |     at process.processTicksAndRejections (node:inte",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the store spilled before the loop ran out",
+     "error": "TypeError: Cannot read properties of null (reading 'notesChars') |     at Object.run (fil<repo>/judge/scenarios/b1-mcp-r12-memory-spill.mjs:36:71) |     at process.processTicksAndRejections (node:inte"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the store spilled before the loop ran out",
+     "error": "TypeError: Cannot read properties of null (reading 'notesChars') |     at Object.run (fil<repo>/judge/scenarios/b1-mcp-r12-memory-spill.mjs:36:71) |     at process.processTicksAndRejections (node:inte"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T02:08:34.674Z"
+ }
+]

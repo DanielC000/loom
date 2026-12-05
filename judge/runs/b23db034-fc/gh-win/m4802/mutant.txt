@@ -1,0 +1,30 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled contract.mjs:19<-contract-responses-orchestration.mjs:56 worker_merge_confirm: answered 4895ms
+FAIL  contract-responses-orchestration-fleet-and-landing  worker_spawn, worker_list, worker_status, the merge review, worker_merge_confirm and the worker's own run_gate, gate_status, worker_report and directive_status answer with their full pinned response shapes  (17 checks, 34645ms)
+        x golden worker-list -- contract-responses-orchestration-fleet-and-landing.worker-list.json
+golden 62 lines, actual 60 lines; first difference at line 50
+          "parkedDirective": null,
+          "archivedWithoutReport": false,
+  -       "parked": false,
+  -       "parkedWakeAt": null,
+          "unresolvedCascade": null,
+          "capacity": {
+        x golden worker-status -- contract-responses-orchestration-fleet-and-landing.worker-status.json
+golden 84 lines, actual 82 lines; first difference at line 79
+        "parkedDirective": null,
+        "archivedWithoutReport": false,
+  -     "parked": false,
+  -     "parkedWakeAt": null,
+        "unresolvedCascade": null
+      }
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 17 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1076) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-responses-orchestration-fleet-and-landing: kept <home>\AppData\Local\Temp\judge-failures\contract-responses-orchestration-fleet-and-landing-1796412714936.log
+
+EXIT=1

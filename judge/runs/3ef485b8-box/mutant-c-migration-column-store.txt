@@ -1,0 +1,19 @@
+MemAvailable=11385208
+--- diff
+111d110
+<     ("merged_stamp_source", "TEXT"),
+test migrate::tests::merged_stamp_source_is_added_to_the_reference_daemons_older_tasks_table_and_leaves_its_rows_unmarked ... FAILED
+test tasks::tests::a_card_in_a_registered_repo_is_refused_even_when_the_primary_is_not_a_repository ... FAILED
+test tasks::tests::a_card_on_a_project_bound_to_a_path_that_exists_is_refused_because_merged_needs_git ... FAILED
+test tasks::tests::a_path_that_does_not_exist_has_no_ship_state_to_scan ... FAILED
+test tasks::tests::a_plain_card_is_supported ... FAILED
+test tasks::tests::a_project_bound_to_a_subdirectory_of_a_repository_is_refused_because_git_walks_up ... FAILED
+test tasks::tests::a_project_with_card_policies_refuses_every_card ... FAILED
+test tasks::tests::a_repo_registry_that_does_not_parse_is_refused_not_ignored ... FAILED
+test tasks::tests::each_state_the_slice_cannot_resolve_is_refused ... FAILED
+test tasks::tests::the_deferral_alias_is_a_bare_id_for_one_blocker_and_an_array_for_several ... FAILED
+test tasks::tests::the_stamp_source_marker_reads_back_as_stored_and_null_when_unset ... FAILED
+test result: FAILED. 408 passed; 11 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.11s
+error: test failed, to rerun pass `-p loom-store --lib`
+TEST-EXIT=101
+restored

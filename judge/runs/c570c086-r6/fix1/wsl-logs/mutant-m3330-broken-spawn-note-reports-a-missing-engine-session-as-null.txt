@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card  a worker with a card and a worker spawned without one, each started while the engine withholds SessionStart, go idle with no engine session and each draw exactly one broken-spawn note on the busy manager that names the worker, says it is not a benign idle park and that no engine session was ever established, reports engineSessionId=none, does not claim it will not resolve on its own, tells the manager not to message the worker before verifying and to check the status first and the transcript as the decisive check, and names the card only for the worker that has one  (5 checks, 32889ms)
+        x the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- expected [true,true,true,true,false,true,true,true] got [true,true,true,false,false,true,true,true]
+        x the note of the worker without a card says the same, with no card named -- expected [true,true,true,true,false,true,true,true,false] got [true,true,true,false,false,true,true,true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:76595) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card: kept /tmp/judge-failures/pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with--1795967246104.log
+
+EXIT=1

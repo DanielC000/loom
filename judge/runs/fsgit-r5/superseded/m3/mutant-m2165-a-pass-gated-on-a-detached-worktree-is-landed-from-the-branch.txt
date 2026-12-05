@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate  a worker whose worktree was detached and committed to before the confirm gets its passing gate refused as gateTipMoved with headOffBranch, naming the worktree's own head apart from the branch tip, with nothing landed, the detached commit kept and the worktree retained, and once the worktree is back on its branch a re-call gates again and lands  (5 checks, 32619ms)
+        x (D) the gate ran once and its PASS was refused: nothing merged -- expected [1,false] got [1,true]
+        x (D) refused as gateTipMoved headOffBranch, with live and gated the branch tip and the worktree's own head named separately -- expected [true,"31573e9175ceae0f7de25bc3008531904bd9803b","1e702952f8c1dd9ea4561766999e70a79a935681","1e702952f8c1dd9ea4561766999e70a79a935681"] got [null,null,null,null]
+        x (D) main did not receive the branch's never-gated work -- expected false got true
+        x (D) the detached commit still exists and the worktree is retained -- expected ["commit",true] got ["commit",false]
+        ! Error: spawnSync git ENOENT |     at Object.spawnSync (node:internal/child_process:1120:20) |     at spawnSync (node:child_process:868:24) |     at execFileSync (node:child_process:911:15)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:23040) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

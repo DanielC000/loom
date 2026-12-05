@@ -1,0 +1,926 @@
+[
+ {
+  "id": "m3145-foreign-in-app-home-passes-the-guard",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=e86b1d5e-0a6e-41a0-ae2d-ccd66cbf7abd) on session 86a3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=b00d68d5-0d0e-4a03-95f5-fe9a0adc69ed) on session 9eb5",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=2105eb65-edf9-4978-bdf2-76492a7ac7a5) on session 020e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3146-config-home-field-skips-the-guard",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(2a) a config POST carrying a foreign in-app home is a 400 with the same message -- expected [400,{\"error\":\"(channel=in-app, chatId=50d9bd36-a33b-4954-b5a8-ab41b7bf8e62) on session 147c8702 names a ro",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2a) a config POST carrying a foreign in-app home is a 400 with the same message -- expected [400,{\"error\":\"(channel=in-app, chatId=9c2c8f11-a4c8-41e7-a329-05a92f36bdc5) on session d3bba6ed names a ro",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2a) a config POST carrying a foreign in-app home is a 400 with the same message -- expected [400,{\"error\":\"(channel=in-app, chatId=a8e862d8-3c5b-4762-9543-1b5eacfdcc26) on session b1c049e3 names a ro",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3147-put-home-skips-the-guard",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=6cac645b-06f1-4d0a-87d4-89d2c4efd9ac) on session cede",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=9931f674-c3a7-4d90-a427-9c7b2b1a4fc2) on session 1740",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=a0c0f751-c6e8-43fc-8619-9e7df69bf504) on session 0136",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3148-foreign-home-message-reworded",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=96526bac-34bb-4733-9682-5afe65e79964) on session 7e92",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=e9cc2ec4-44d3-46b6-883c-39c779b72d0e) on session 6b03",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=e81cc67a-ccda-4895-bb53-14c8bce607fe) on session 301b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3164-config-post-validates-the-home-but-never-stores-it",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(2a control) a config POST carrying the session's own in-app home is a 200 and the home now reads back as the own chat, where it was cleared before -- expected [200,{\"channel\":\"in-app\",\"chatId\":\"5f780",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2a control) a config POST carrying the session's own in-app home is a 200 and the home now reads back as the own chat, where it was cleared before -- expected [200,{\"channel\":\"in-app\",\"chatId\":\"33bbc",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2a control) a config POST carrying the session's own in-app home is a 200 and the home now reads back as the own chat, where it was cleared before -- expected [200,{\"channel\":\"in-app\",\"chatId\":\"3a1e6",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3260-binding-post-skips-the-reconcile",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(7) the home that named the old chat is cleared, not left on a chat nothing routes to -- expected null got {\"channel\":\"telegram\",\"chatId\":\"777888999\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) the home that named the old chat is cleared, not left on a chat nothing routes to -- expected null got {\"channel\":\"telegram\",\"chatId\":\"777888999\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) the home that named the old chat is cleared, not left on a chat nothing routes to -- expected null got {\"channel\":\"telegram\",\"chatId\":\"777888999\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3261-binding-delete-skips-the-reconcile",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(1) the home naming the revoked chat is cleared -- expected null got {\"channel\":\"telegram\",\"chatId\":\"444555666\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the home naming the revoked chat is cleared -- expected null got {\"channel\":\"telegram\",\"chatId\":\"444555666\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the home naming the revoked chat is cleared -- expected null got {\"channel\":\"telegram\",\"chatId\":\"444555666\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3262-in-app-route-needs-a-binding-row",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(4) the in-app home survives a full unbind, since in-app has no unbound state -- expected {\"channel\":\"in-app\",\"chatId\":\"d9d0cf2d-4bd8-414e-adb6-0e7cf22fde33\"} got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) the in-app home survives a full unbind, since in-app has no unbound state -- expected {\"channel\":\"in-app\",\"chatId\":\"c27c37a9-015b-42ae-ae7e-cd3745770fb7\"} got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) the in-app home survives a full unbind, since in-app has no unbound state -- expected {\"channel\":\"in-app\",\"chatId\":\"9b194348-580c-4b08-b8c0-3cfc4610c61e\"} got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3263-input-refusal-for-companion-off",
+  "firstPass": "killed",
+  "scenario": "rest-session-input-refuses-a-companion-session-and-delivers-to-a-manager",
+  "check": "(1) the companion session's composer input is a 403 with the whole owner-facing text -- expected [403,{\"error\":\"This is a Companion session — it's driven through Chat, not a raw terminal. Message it f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the companion session's composer input is a 403 with the whole owner-facing text -- expected [403,{\"error\":\"This is a Companion session — it's driven through Chat, not a raw terminal. Message it f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the companion session's composer input is a 403 with the whole owner-facing text -- expected [403,{\"error\":\"This is a Companion session — it's driven through Chat, not a raw terminal. Message it f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3264-input-refusal-text-reworded",
+  "firstPass": "killed",
+  "scenario": "rest-session-input-refuses-a-companion-session-and-delivers-to-a-manager",
+  "check": "(1) the companion session's composer input is a 403 with the whole owner-facing text -- expected [403,{\"error\":\"This is a Companion session — it's driven through Chat, not a raw terminal. Message it f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the companion session's composer input is a 403 with the whole owner-facing text -- expected [403,{\"error\":\"This is a Companion session — it's driven through Chat, not a raw terminal. Message it f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the companion session's composer input is a 403 with the whole owner-facing text -- expected [403,{\"error\":\"This is a Companion session — it's driven through Chat, not a raw terminal. Message it f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3265-twelve-hex-repo-key-accepted",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one",
+  "check": "(A1) a twelve-hex repos key on create is a 400 with the whole task-worktree-key message -- expected [400,{\"error\":\"repos entry key \\\"fa6c83240b61\\\" matches the shape of a task worktree key (12 hex cha",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A1) a twelve-hex repos key on create is a 400 with the whole task-worktree-key message -- expected [400,{\"error\":\"repos entry key \\\"fa6c83240b61\\\" matches the shape of a task worktree key (12 hex cha",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A1) a twelve-hex repos key on create is a 400 with the whole task-worktree-key message -- expected [400,{\"error\":\"repos entry key \\\"fa6c83240b61\\\" matches the shape of a task worktree key (12 hex cha",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3266-stored-twelve-hex-key-not-grandfathered",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one",
+  "check": "(A5) re-submitting the stored twelve-hex key with a new field is a 200 -- expected 200 got 400",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A5) re-submitting the stored twelve-hex key with a new field is a 200 -- expected 200 got 400",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A5) re-submitting the stored twelve-hex key with a new field is a 200 -- expected 200 got 400",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3267-task-key-shape-allows-thirteen-chars",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one",
+  "check": "(A3) a thirteen-hex key is created, 201 -- expected 201 got 400",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A3) a thirteen-hex key is created, 201 -- expected 201 got 400",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A3) a thirteen-hex key is created, 201 -- expected 201 got 400",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3268-task-key-shape-is-case-sensitive",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one",
+  "check": "(A1) the same key in upper case is the same 400 for its own spelling -- expected [400,{\"error\":\"repos entry key \\\"FA6C83240B61\\\" matches the shape of a task worktree key (12 hex characters) — this sha",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A1) the same key in upper case is the same 400 for its own spelling -- expected [400,{\"error\":\"repos entry key \\\"FA6C83240B61\\\" matches the shape of a task worktree key (12 hex characters) — this sha",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A1) the same key in upper case is the same 400 for its own spelling -- expected [400,{\"error\":\"repos entry key \\\"FA6C83240B61\\\" matches the shape of a task worktree key (12 hex characters) — this sha",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3269-task-key-shape-matches-eleven-chars",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one",
+  "check": "(A2) an eleven-hex key is created, 201 -- expected 201 got 400",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A2) an eleven-hex key is created, 201 -- expected 201 got 400",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A2) an eleven-hex key is created, 201 -- expected 201 got 400",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3275-home-cleared-event-never-written",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3276-home-cleared-event-filed-under-the-reminder-kind",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3277-home-cleared-event-names-the-wrong-route",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got [{\"channel\":\"telegram\",\"chatId\":\"9d53fe00-33a3-4e4b-ad6b-b776b2d7b62e\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got [{\"channel\":\"telegram\",\"chatId\":\"4b4b1224-ca3f-4193-a5e1-109ea6972fe2\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got [{\"channel\":\"telegram\",\"chatId\":\"67147873-cdcd-4e3b-877b-f2a672856a22\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3278-input-enqueues-to-the-companion-before-the-refusal",
+  "firstPass": "killed",
+  "scenario": "rest-session-input-refuses-a-companion-session-and-delivers-to-a-manager",
+  "check": "(1) the companion's engine stdin, read after that delivery, carries neither the refused text nor the manager's -- expected [false,false] got [true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the companion's engine stdin, read after that delivery, carries neither the refused text nor the manager's -- expected [false,false] got [true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the companion's engine stdin, read after that delivery, carries neither the refused text nor the manager's -- expected [false,false] got [true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3279-flagged-non-private-binding-is-not-a-block-reason",
+  "firstPass": "killed",
+  "scenario": "rest-companion-status-and-home-put-refuse-a-home-on-a-binding-flagged-non-private-by-plant",
+  "check": "(3a) with the binding PLANTED as flagged non-private the status read says the home route is refused -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3a) with the binding PLANTED as flagged non-private the status read says the home route is refused -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3a) with the binding PLANTED as flagged non-private the status read says the home route is refused -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3280-flagged-home-put-gets-the-unbound-message",
+  "firstPass": "killed",
+  "scenario": "rest-companion-status-and-home-put-refuse-a-home-on-a-binding-flagged-non-private-by-plant",
+  "check": "(3b) the same home PUT is a 400 naming the flag, not a missing binding -- expected [400,{\"error\":\"(channel=telegram, chatId=131131131) on session 97b94114 is flagged non-private — delivery to it is re",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3b) the same home PUT is a 400 naming the flag, not a missing binding -- expected [400,{\"error\":\"(channel=telegram, chatId=131131131) on session 6bdefab9 is flagged non-private — delivery to it is re",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3b) the same home PUT is a 400 naming the flag, not a missing binding -- expected [400,{\"error\":\"(channel=telegram, chatId=131131131) on session cdff144b is flagged non-private — delivery to it is re",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "40bd91301f1eab9f2b6fd71070839a09a8db851e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ }
+]

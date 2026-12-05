@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3980-task-rows-carry-a-fixed-column",
+  "firstPass": "killed",
+  "scenario": "rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed",
+  "check": "(2) byTask ranks the tasks by cost with each title and column, the review worker's usage summed into the task it reviewed -- expected [{\"taskId\":\"c47226bc-c3db-45b6-8f8e-9612b4a5fd73\",\"taskTitle\":\"feat(judge): usage task two\",\"taskColumnKey\":\"in_progress\",\"samples\":1,\"inputTokens\":4000,\"outputTokens\":1000,\"cacheCreationToke",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) byTask ranks the tasks by cost with each title and column, the review worker's usage summed into the task it reviewed -- expected [{\"taskId\":\"e4d9bb9c-e13b-4e9e-9381-26177126793b\",\"taskTitle\":\"feat(judge): usage task two\",\"taskColumnKey\":\"in_progress\",\"samples\":1,\"inputTokens\":4000,\"outputTokens\":1000,\"cacheCreationToke",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) byTask ranks the tasks by cost with each title and column, the review worker's usage summed into the task it reviewed -- expected [{\"taskId\":\"df08696d-700d-4b47-a2ec-d3cdc4d7f16b\",\"taskTitle\":\"feat(judge): usage task two\",\"taskColumnKey\":\"in_progress\",\"samples\":1,\"inputTokens\":4000,\"outputTokens\":1000,\"cacheCreationToke",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a7b3005bbf215046205feef7c226cac69b54f80d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ },
+ {
+  "id": "m3981-unattributed-counts-tasked-sessions-too",
+  "firstPass": "killed",
+  "scenario": "rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed",
+  "check": "(3) the plain session's usage is the whole unattributed bucket -- expected {\"samples\":1,\"inputTokens\":800,\"outputTokens\":100,\"cacheCreationTokens\":0,\"cacheReadTokens\":0,\"costUsd\":0.0039,\"cacheHitRatio\":0} got {\"samples\":4,\"inputTokens\":7800,\"outputTokens\":1700,\"cach",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the plain session's usage is the whole unattributed bucket -- expected {\"samples\":1,\"inputTokens\":800,\"outputTokens\":100,\"cacheCreationTokens\":0,\"cacheReadTokens\":0,\"costUsd\":0.0039,\"cacheHitRatio\":0} got {\"samples\":4,\"inputTokens\":7800,\"outputTokens\":1700,\"cach",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the plain session's usage is the whole unattributed bucket -- expected {\"samples\":1,\"inputTokens\":800,\"outputTokens\":100,\"cacheCreationTokens\":0,\"cacheReadTokens\":0,\"costUsd\":0.0039,\"cacheHitRatio\":0} got {\"samples\":4,\"inputTokens\":7800,\"outputTokens\":1700,\"cach",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a7b3005bbf215046205feef7c226cac69b54f80d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ },
+ {
+  "id": "m3982-session-roles-always-null",
+  "firstPass": "killed",
+  "scenario": "rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed",
+  "check": "(5) bySession reports each session with its role, tokens and cache hit ratio -- expected {\"888b7a1f-2438-41b3-9b07-8f84309b40d2\":{\"role\":\"manager\",\"samples\":1,\"inputTokens\":5000,\"cacheHitRatio\":0},\"9feebb89-b64d-4fd6-884e-35a1171fddc6\":{\"role\":\"worker\",\"samples\":1,\"inputTokens\":2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) bySession reports each session with its role, tokens and cache hit ratio -- expected {\"83b17675-e145-4fbb-a2af-bac4e9daf933\":{\"role\":\"manager\",\"samples\":1,\"inputTokens\":5000,\"cacheHitRatio\":0},\"bc8e49ff-31fb-4c2b-a385-a4f0422423f4\":{\"role\":\"worker\",\"samples\":1,\"inputTokens\":2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) bySession reports each session with its role, tokens and cache hit ratio -- expected {\"67f6b05f-64ac-4d56-b03b-a0ac3ee5c131\":{\"role\":\"manager\",\"samples\":1,\"inputTokens\":5000,\"cacheHitRatio\":0},\"c0b9ead3-c337-47d2-bc83-bddb36c663f2\":{\"role\":\"worker\",\"samples\":1,\"inputTokens\":2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a7b3005bbf215046205feef7c226cac69b54f80d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ }
+]

@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib vault_guard::
+diff --git a/a/crates/loom-gateway/src/vault_guard.rs b/b/crates/loom-gateway/src/vault_guard.rs
+index c9caa14..f82ac4a 100644
+--- a/a/crates/loom-gateway/src/vault_guard.rs
++++ b/b/crates/loom-gateway/src/vault_guard.rs
+@@ -80,7 +80,7 @@ fn order_key(name: &std::ffi::OsStr, case_insensitive: bool) -> (std::ffi::OsStr
+ }
+ 
+ fn fold_upper(c: char) -> char {
+-    let mut upper = c.to_uppercase();
++    let mut upper = c.to_lowercase();
+     match (upper.next(), upper.next()) {
+         (Some(one), None) => one,
+         _ => c,

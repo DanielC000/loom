@@ -1,0 +1,10 @@
+TREE-EQUIVALENT files=8576 sha256=88fd7d433eea5a8ab7b68d6f26562895c31f659c796f31902f7444b038af787c
+INSTALL=0
+BUILD=0
+JUDGE=0
+PASS  rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot  for the bundled Dev profile with a PLANTED base snapshot the list and get rows read customize
+PASS  hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript  a second SessionStart hook with a different engine session id moves the session's t
+PASS  rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape  a manager session claims a project's d
+PASS  rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-as-a-verification-refusal  after a restart the retained list names a stopped worker's committed worktree and a stag
+PASS  rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one  a skill written over REST carries a permissionWidening array on the list and single 
+6/6 scenarios green, 258 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries

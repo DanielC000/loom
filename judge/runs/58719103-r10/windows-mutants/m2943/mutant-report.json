@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2943-memory-accepts-an-unparseable-expires-at",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-expires-at-is-validated-patched-annotated-and-never-hides-the-note-from-reads",
+  "check": "(1) an unparseable date is refused naming expiresAt -- {\"id\":\"9cbd2612-6e03-40ae-b8fc-dfb7a5aef583\",\"projectId\":\"19f9b510-7b92-42e4-94d8-f9b38918343d\",\"key\":\"bad-date\",\"title\":\"\",\"text\":\"clean\",\"pinne",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) an unparseable date is refused naming expiresAt -- {\"id\":\"1407d96d-5fd0-4bb3-b362-fd77a02bd7df\",\"projectId\":\"818d562c-cbc7-45f9-a879-3189dab91881\",\"key\":\"bad-date\",\"title\":\"\",\"text\":\"clean\",\"pinne",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) an unparseable date is refused naming expiresAt -- {\"id\":\"3e9d3042-ba15-4ff0-9bad-19c2cd8d5cf5\",\"projectId\":\"86c08744-b810-4301-9f38-56389f44ace4\",\"key\":\"bad-date\",\"title\":\"\",\"text\":\"clean\",\"pinne",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3c5669c583f23a1be5cff3cb573fd6f3b95bb178",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:06.710Z"
+ }
+]

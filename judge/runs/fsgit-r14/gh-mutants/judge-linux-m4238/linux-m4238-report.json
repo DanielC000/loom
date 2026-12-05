@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4238-a-failed-backup-stops-the-boot",
+  "firstPass": "killed",
+  "scenario": "db-backup-c-a-backup-directory-that-cannot-be-made-does-not-stop-the-daemon",
+  "check": "(blocked) the daemon comes up although its backup directory cannot be made",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(blocked) the daemon comes up although its backup directory cannot be made",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(blocked) the daemon comes up although its backup directory cannot be made",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bc41944950d877c047ee6a4f2e4f3b02902c229",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-03T05:46:03.144Z"
+ }
+]

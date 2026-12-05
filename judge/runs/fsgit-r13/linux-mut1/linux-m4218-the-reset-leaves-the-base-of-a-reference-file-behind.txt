@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9797776KB min=2621440KB waited=0s at 2026-12-03T01:24:47.527Z
+OK   m4218-the-reset-leaves-the-base-of-a-reference-file-behind  exit=1  killed (rule-3 confirmed) by skill-reset-refreshes-the-base-of-every-file-and-adopt-is-allowed-when-only-a-reference-file-has-an-update: x (reset) the reference file and its base are both the shipped text -- expected ["SHIPPED reset content.\n","SHIPPED reset content.\n"] got ["SHIPPED   15s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

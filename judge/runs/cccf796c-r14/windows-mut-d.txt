@@ -1,0 +1,5 @@
+OK   m3176-the-reclaim-files-its-event-under-another-kind  exit=1  killed (rule-3 confirmed) by db-halted-recycle-a-halted-successor-that-never-started-and-is-stopped-hands-the-fleet-back-to-the-live-predecessor: x exactly one fleet-recovered event is filed under the predecessor naming the dead successor and the one worker moved back -- expected [1,1,true] got   161s
+OK   m3179-any-resolved-marker-for-the-predecessor-stands-the-watch-down  exit=1  killed (rule-3 confirmed) by db-halted-recycle-a-resolved-marker-for-an-unrelated-successor-does-not-stand-the-watch-down: x exactly one fleet-recovered event is filed under the predecessor naming the dead successor and the one worker moved back -- expected [1,1,true] got   145s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

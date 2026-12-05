@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m2919-a-dropped-batch-candidate-files-its-event-under-another-kind",
+  "firstPass": "killed",
+  "scenario": "merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict",
+  "check": "(2) one drop event per candidate, both carrying the batch op id and the candidate's own branch -- expected [1,1,\"a1da5084-5145-4475-b366-36bcdca5cc49\",\"a1da5084-5145-4475-b366-36bcdca5cc49\",\"loom/8a41",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) one drop event per candidate, both carrying the batch op id and the candidate's own branch -- expected [1,1,\"cf2d5161-bb6c-44e1-9cac-3cb7c726b85f\",\"cf2d5161-bb6c-44e1-9cac-3cb7c726b85f\",\"loom/9f25",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) one drop event per candidate, both carrying the batch op id and the candidate's own branch -- expected [1,1,\"6b17e84b-d81b-4de7-87d3-67c6675eda26\",\"6b17e84b-d81b-4de7-87d3-67c6675eda26\",\"loom/89c5",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ce3e97eb9a3e19708fb23f03a3791985481f69ca",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2920-the-drop-event-never-flags-a-conflict",
+  "firstPass": "killed",
+  "scenario": "merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict",
+  "check": "(3) the conflicting candidate's event is flagged conflict:true under the second batch's op id and names the cherry-pick conflict -- expected [1,true,true,true,true] got [1,false,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the conflicting candidate's event is flagged conflict:true under the second batch's op id and names the cherry-pick conflict -- expected [1,true,true,true,true] got [1,false,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the conflicting candidate's event is flagged conflict:true under the second batch's op id and names the cherry-pick conflict -- expected [1,true,true,true,true] got [1,false,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ce3e97eb9a3e19708fb23f03a3791985481f69ca",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2921-the-drop-event-carries-a-generic-reason",
+  "firstPass": "killed",
+  "scenario": "merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict",
+  "check": "(2) the manager's settle note carries each candidate's event reason (clipped as the note clips it), and the two reasons differ -- expected [true,true,\"string\",true] got [false,false,\"string\",false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the manager's settle note carries each candidate's event reason (clipped as the note clips it), and the two reasons differ -- expected [true,true,\"string\",true] got [false,false,\"string\",false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the manager's settle note carries each candidate's event reason (clipped as the note clips it), and the two reasons differ -- expected [true,true,\"string\",true] got [false,false,\"string\",false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ce3e97eb9a3e19708fb23f03a3791985481f69ca",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2922-a-second-merge-batch-gets-its-own-op",
+  "firstPass": "killed",
+  "scenario": "merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result",
+  "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+  "error": "Error: the replay of settled merge_batch op ddc7e0d3-776c-4e0d-ad4d-637af363547a answered {\"ok\":false,\"opId\":\"b047e8a9-82f3-4688-8d54-398e4ae6c45a\",\"landed\":[],\"fallback\":[{\"workerSessionId\":\"7ea48fa6",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": "Error: the replay of settled merge_batch op d4a3652d-492e-46e3-846e-70e456f63eca answered {\"ok\":false,\"opId\":\"f5dbb247-41b3-45f1-b133-c5ae3b68c3c0\",\"landed\":[],\"fallback\":[{\"workerSessionId\":\"a493c742"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": "Error: the replay of settled merge_batch op 9b849611-98c6-44f4-a0f7-e5714da8d407 answered {\"ok\":false,\"opId\":\"23f9e102-8e4f-4773-addf-25a855678d9d\",\"landed\":[],\"fallback\":[{\"workerSessionId\":\"8845a68b"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ce3e97eb9a3e19708fb23f03a3791985481f69ca",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2928-a-repeat-merge-batch-call-gets-a-counter-keyed-op-of-its-own",
+  "firstPass": "killed",
+  "scenario": "merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result",
+  "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+  "error": "Error: the replay of settled merge_batch op 16c3de27-6188-40de-a569-d9650b3deff6 answered {\"ok\":false,\"opId\":\"fb838615-b234-4d8f-99b9-dca5526e8a79\",\"landed\":[],\"fallback\":[{\"workerSessionId\":\"380f3ad2",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": "Error: the replay of settled merge_batch op 6becfb97-aaa5-413a-b44c-cef683f6eaa7 answered {\"ok\":false,\"opId\":\"9f32a695-317d-4c03-8b9a-269449ef3261\",\"landed\":[],\"fallback\":[{\"workerSessionId\":\"db8c5098"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": "Error: the replay of settled merge_batch op ef622f4e-ebd4-499d-a9cf-67db81afdadd answered {\"ok\":false,\"opId\":\"da9677a4-ba36-4c8d-8b5d-baa98ddb5e7e\",\"landed\":[],\"fallback\":[{\"workerSessionId\":\"a4de3a37"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ce3e97eb9a3e19708fb23f03a3791985481f69ca",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ }
+]

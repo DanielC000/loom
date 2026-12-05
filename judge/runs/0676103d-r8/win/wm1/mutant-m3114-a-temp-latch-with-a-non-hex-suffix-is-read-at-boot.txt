@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix  two leftover temp latches of one repository, one holding a shared and a foreign token and one holding only the shared token, are folded at boot into one final latch holding the union of their tokens with no temp left, whichever of the two sorts first, while a lone temp whose suffix is not hex is neither armed nor touched and the same bytes under a hex suffix are armed  (8 checks, 3773ms)
+        x (zzzz) a lone temp whose suffix is not hex is not armed: the repository is not listed -- expected undefined got {"id":"f58bcc51a5211d27f422af4e","ids":["f58bcc51a5211d27f422af4e"],"repoPath":"<home>\\AppData\\Local\\Temp\\ljr-EodLA2","branch":"p","reason":"non-hex name","opId":null,"enteredAt":1795865042073,"orphanLatchFiles":[],"placeholder":false,"registered":false}
+        x (zzzz) and it is left on disk byte for byte, as the only file for that repository -- expected [["f58bcc51a5211d27f422af4e.json.tmp-9999-zzzz"],"{\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-EodLA2\",\"branch\":\"p\",\"reason\":\"non-hex name\",\"enteredAt\":1795865042073,\"tokens\":[\"tok-zzzz\"]}"] got [["f58bcc51a5211d27f422af4e.json"],null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:31596) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-ord-1795865043650.log
+
+EXIT=1

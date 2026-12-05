@@ -1,0 +1,27 @@
+# card 016eacf5 run 'm1-platform-stale-read', commit b5b10ab7a57f98078caac1c818f99700ad9446f0, patch mutant-m1-platform-stale-read.diff
+# box MemAvailable: 11219000 kB
+## cargo test --locked -p loom-gateway --lib config_routes::tests::two_
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.88s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-1701025958-target/debug/deps/loom_gateway-e7bb8a8a3364a3d8)
+
+running 2 tests
+test config_routes::tests::two_platform_patches_of_different_keys_both_survive ... FAILED
+test config_routes::tests::two_project_patches_of_different_keys_both_survive ... ok
+
+failures:
+
+---- config_routes::tests::two_platform_patches_of_different_keys_both_survive stdout ----
+
+thread 'config_routes::tests::two_platform_patches_of_different_keys_both_survive' (545297) panicked at crates/loom-gateway/src/config_routes.rs:559:9:
+a lost update: {"coalesceAgentMessages":true}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    config_routes::tests::two_platform_patches_of_different_keys_both_survive
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 124 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test exit=101
+# run dir removed

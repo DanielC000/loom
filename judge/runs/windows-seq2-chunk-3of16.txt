@@ -1,0 +1,43 @@
+chunk 3/16: 19 of 303 scenarios
+setup-home-templates-and-init
+session-adopt-orphaned-workers-refusals
+worker-run-gate-result-detail-and-manager-surface
+platform-git-branch-name-shape-and-pathspec-refusals
+session-spawn-disallowed-tools-run-role
+companion-board-writes-confirm-and-authored-content
+contract-responses-setup
+contract-tools-list-platform
+e2e-connections-edit-and-oauth-scopes
+e2e-project-lifecycle-vault-move-and-repo-entries
+mcp-conformance-suite
+merge-quarantine-latch-survives-a-restart
+orch-deploy-runs-the-human-set-command
+worker-worktree-is-provisioned-per-worktree-without-secrets
+platform-cross-project-reads
+rest-profiles-seeded
+session-rest-merge-lands-worker-branch
+session-input-busy-cycle
+tasks-vault-write-grant
+
+PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 2061ms)
+PASS  session-adopt-orphaned-workers-refusals  the human adopt route needs a newManagerId and refuses unknown sessions and the same session  (4 checks, 5037ms)
+PASS  worker-run-gate-result-detail-and-manager-surface  run_gate results carry timing, steps and the op id for pass and fail, a failing run records its exit status and output, the op shows in the manager's gate history, and run_gate is not on the manager surface  (8 checks, 47873ms)
+PASS  platform-git-branch-name-shape-and-pathspec-refusals  git_checkout and git_create_branch refuse unsafe names, pathspec lookalikes never touch a dirty tracked file or detach HEAD, and the branch set never grows from a refusal  (24 checks, 7956ms)
+PASS  session-spawn-disallowed-tools-run-role  a run started through a project key and an endpoint agent spawns with only the human-prompt tools disallowed, before --strict-mcp-config  (6 checks, 949ms)
+PASS  companion-board-writes-confirm-and-authored-content  board_create and board_update act only on act-granted projects from the owner's own turn with the owner's own words, confirm once then stay warm, authored_content_grant lets one write author its own text, and board_relocate always confirms  (27 checks, 17907ms)
+PASS  contract-responses-setup  the setup operator's list, create, template and skill tools answer with their full pinned response shapes  (8 checks, 7149ms)
+PASS  contract-tools-list-platform  a platform lead's loom-tasks and loom-platform tools/list are pinned in full  (7 checks, 5070ms)
+PASS  e2e-connections-edit-and-oauth-scopes  a bearer edit moving the host persists without leaking the secret; an oauth2 google connection stores exactly the ticked scopes; an ssh edit of only the user keeps the pin while a host move needs a new one  (18 checks, 79ms)
+PASS  e2e-project-lifecycle-vault-move-and-repo-entries  moving the vault round-trips and reports agents whose startup prompt names the old path; a vault inside the repo and bad repo entries are refused with named causes  (17 checks, 1075ms)
+PASS  mcp-conformance-suite  the pinned MCP conformance suite's per-check results against each router mount match the recorded baseline  (9 checks, 30724ms)
+PASS  merge-quarantine-latch-survives-a-restart  a latch outlives a daemon restart with the same fields and is cleared only by a human  (7 checks, 76129ms)
+PASS  orch-deploy-runs-the-human-set-command  deploy exists only while a human has set orchestration.deployCommand, runs it, reports success or the failing exit code with its output tail, is rate limited per manager and settles in gate_status  (12 checks, 8368ms)
+PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 18470ms)
+PASS  platform-cross-project-reads  list_all_schedules, events_search, agent_prompt_search, project_memory_search and gate_queue read across projects with their filters and refusals  (22 checks, 12504ms)
+PASS  rest-profiles-seeded  bundled profiles are seeded with stable names and roles  (2 checks, 14ms)
+PASS  session-rest-merge-lands-worker-branch  the human merge route lands a worker's commit on the project repo, and refuses a session that is not a worker or does not exist  (6 checks, 15692ms)
+PASS  session-input-busy-cycle  composer input reaches the engine and the hook-driven busy flag cycles true -> false  (4 checks, 5736ms)
+PASS  tasks-vault-write-grant  vault_write appears only under a profile that grants it, writes and commits a note inside the project's vault, and refuses escapes, backslashes, directories and a project with no vault  (15 checks, 15696ms)
+
+19/19 scenarios green, 232 checks, 0 skipped
+CHUNK 3/16 EXIT=0

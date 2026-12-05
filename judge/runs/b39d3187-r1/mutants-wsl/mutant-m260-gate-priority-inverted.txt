@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-reach.mjs:270<-runner.mjs:278 worker_merge_confirm: went pending (op eefd7bbc-2541-4af4-b852-603d96e29c3e)
+FAIL  gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check  with one gate slot a worker's run_gate waits behind the one already running, and a merge confirm that arrives after a queued self-check is admitted before it  (6 checks, 88397ms)
+        x they ran one at a time: the first self-check, then the merge, then the queued self-check -- expected [["worker","loom/7db4019d4b2b"],["merge","loom/72b9ba5e685b"],["worker","loom/9951edd6b874"]] got [["worker","loom/7db4019d4b2b"],["worker","loom/9951edd6b874"],["merge","loom/72b9ba5e685b"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1232) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check: kept /tmp/judge-failures/gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-sel-1796078202956.log
+
+EXIT=1

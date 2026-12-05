@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9376668KB min=2621440KB waited=0s at 2026-12-03T01:22:17.914Z
+OK   m4209-the-seed-overwrites-an-existing-skill-md  exit=1  killed (rule-3 confirmed) by skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-without-touching-an-edited-skill-md: x (edited) the edited SKILL.md is byte for byte what the user left -- expected "---\nname: edited-b\ndescription: edited\n---\nMY LOCAL EDIT" got "---  11s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

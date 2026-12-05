@@ -1,0 +1,39 @@
+// Scratch preload (kept as the record of the instrumentation, never imported by the judge): at every call of the routed Ctx readers, computes the previous
+// pid-keyed result and the new per-boot result from ONE frozen snapshot of the fake log, and counts per call site how often they differ.
+import fs from "node:fs";
+import { pathToFileURL } from "node:url";
+const { Ctx } = await import(pathToFileURL(`${process.env.PRELOAD_JUDGE_ROOT}/judge/lib/runner.mjs`).href);
+const isBootOf = (e, id) => e.ev === "boot" && Object.values(e.mcpServers ?? {}).some((u) => u.includes(id));
+const key = (e) => JSON.stringify(e);
+const old = {
+  eventsOf: (ev, id) => { const pids = new Set(ev.filter((e) => isBootOf(e, id)).map((e) => e.pid)); return ev.filter((e) => pids.has(e.pid)); },
+  eventsOfBoot: (ev, boot) => ev.filter((e) => e.pid === boot.pid),
+  promptsOf: (ev, id) => { const pids = new Set(ev.filter((e) => isBootOf(e, id)).map((e) => e.pid)); return ev.filter((e) => e.ev === "prompt" && pids.has(e.pid)).map((e) => e.prompt); },
+  bootOf: (ev, id) => ev.filter((e) => isBootOf(e, id)).pop(),
+  bootCount: (ev, id) => ev.filter((e) => isBootOf(e, id)).length,
+};
+const sites = new Map();
+const site = (name) => (new Error().stack.split("\n").slice(3).map((l) => /(judge[\\/][^:)]+:\d+)/.exec(l)?.[1]).find(Boolean) ?? "?").replace(/\\/g, "/").replace(/^.*?(judge\/)/, "$1") + ` ${name}`;
+for (const name of Object.keys(old)) {
+  const orig = Ctx.prototype[name];
+  Ctx.prototype[name] = function (arg) {
+    const snap = this.fakeEvents.call(this);
+    const s = site(name);
+    this.fakeEvents = () => snap;
+    let next;
+    try { next = orig.call(this, arg); } finally { delete this.fakeEvents; }
+    if (arg === undefined && name === "eventsOfBoot") return next;
+    const prev = old[name](snap, arg);
+    const row = sites.get(s) ?? { calls: 0, differing: 0, reuseCalls: 0, example: null };
+    row.calls++;
+    const pidBoots = new Map();
+    for (const e of snap) if (e.ev === "boot") pidBoots.set(e.pid, (pidBoots.get(e.pid) ?? 0) + 1);
+    if ([...pidBoots.values()].some((n) => n > 1)) row.reuseCalls++;
+    const a = Array.isArray(prev) ? prev.map(key) : [key(prev)];
+    const b = Array.isArray(next) ? next.map(key) : [key(next)];
+    if (JSON.stringify(a) !== JSON.stringify(b)) { row.differing++; row.example ??= { oldLen: a.length, newLen: b.length, onlyOld: a.filter((x) => !b.includes(x)).slice(0, 3).map((x) => x.slice(0, 160)) }; }
+    sites.set(s, row);
+    return next;
+  };
+}
+process.on("exit", () => fs.appendFileSync(process.env.PRELOAD_OUT, JSON.stringify({ sites: Object.fromEntries(sites) }) + "\n"));

@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/remote_guard.rs b/crates/loom-gateway/src/remote_guard.rs
+index 84c93e21e..e1ecf8291 100644
+--- a/crates/loom-gateway/src/remote_guard.rs
++++ b/crates/loom-gateway/src/remote_guard.rs
+@@ -226,7 +226,7 @@ pub async fn wall(mut req: Request, next: Next) -> Response {
+         if let Some(refusal) = wall.refuse_over_token_cap(&verified.id) {
+             return refusal;
+         }
+-        if pattern.as_deref().is_some_and(is_ws_route) {
++        if pattern.is_some() {
+             req.extensions_mut().insert(VerifiedGatewayToken { id: verified.id, generation });
+         }
+         req.extensions_mut().insert(WallPassed);

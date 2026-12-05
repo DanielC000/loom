@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2581-a-redirected-wake-leaves-its-trigger-pointed-at-the-old-target",
+  "firstPass": "killed",
+  "scenario": "db-resume-a-wake-aimed-at-a-recycled-manager-is-redirected-to-its-newest-live-successor-and-never-resumes-the-stale-row",
+  "check": "it fired into the successor, the trigger is now pointed at the successor and the recycled manager was not resumed -- expected [\"da58a169-d4a5-40e4-b39d-349feccc86e1\",\"da58a169-d4a5-40e4-b39d-349feccc8",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it fired into the successor, the trigger is now pointed at the successor and the recycled manager was not resumed -- expected [\"c377dd64-6543-4486-9d6a-064804e41c47\",\"c377dd64-6543-4486-9d6a-064804e41",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it fired into the successor, the trigger is now pointed at the successor and the recycled manager was not resumed -- expected [\"cdcfa549-3fcb-4b92-9b32-fee8fa994bc6\",\"cdcfa549-3fcb-4b92-9b32-fee8fa994",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3d9df88bbb3ed838b24391866d65d6d146dec623",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T21:52:44.688Z"
+ }
+]

@@ -1,0 +1,131 @@
+# card b62dfa08 (P8-0 card 2), fix round 1: checks on the Linux laptop (judgebox) at committed tip 54abd317372c83eb86aa2a0cf7557a5b3afce5f5, rustc 1.99.0
+Every command ran niced, `-j 4`, in a `git archive` of that tip under ~/loom-judge, after the box's RAM floor (MemAvailable >= 6815744 kB); the dirs were deleted afterwards. Nothing was pushed or fetched.
+Windows leg: only `cargo check --workspace --all-targets -j 2` ran on the owner's Windows host (FreePhysicalMemory 3434296 kB >= 2621440), exit 0, rustc 1.99.0. fmt, clippy, test, `cargo xtask ci` and the RED proofs did NOT run on Windows: a named gap.
+Not done: the `rust-toolchain.toml` pin (finding 6). On the Windows host `channel = "1.99.0"` makes rustup try to download (its installed toolchain is named `stable`, not `1.99.0`); reported up, awaiting a decision.
+
+## part 1: fmt, `cargo xtask ci -j 4` (xtask check, each loom-authz dependent alone, the mint-absent fixture, clippy), `cargo test --workspace`, TS reference build, Rust build, slice-compare
+MemAvailable kB: 11045688
+## fmt --check
+RAM-OK MemAvailable 11042828 kB >= 6815744 kB
+RUN-START shared
+exit=0
+## xtask ci -j 4 (check, per-crate, fixture, clippy)
+RAM-OK MemAvailable 11039636 kB >= 6815744 kB
+RUN-START shared
+exit=0
+## cargo test --workspace -j 4
+RAM-OK MemAvailable 10996224 kB >= 6815744 kB
+RUN-START shared
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+## build TS reference (pnpm install + build)
+RAM-OK MemAvailable 10890940 kB >= 6815744 kB
+RUN-START exclusive
+exit=0
+## build Rust loom
+RAM-OK MemAvailable 10666320 kB >= 6815744 kB
+RUN-START exclusive
+exit=0
+## slice-compare (TS reference vs Rust loom)
+RAM-OK MemAvailable 10720292 kB >= 6815744 kB
+RUN-START shared
+reference: tools/list names = tasks_list,tasks_get,task_requests_list,task_request_get,tasks_create,tasks_update,tasks_defer_item,tasks_defer_item_ack,memory_write,memory_forget,memory_list,memory_read,memory_history,dec
+candidate: tools/list names = tasks_list,tasks_get
+compared 36 responses (reference TS daemon vs candidate, same fixture DB, judge normaliser)
+reference: 34 raw bodies scanned for non-JS number tokens, 0 with some
+candidate: 34 raw bodies scanned for non-JS number tokens, 0 with some
+raw text compared for 34 responses (keys NOT sorted): 34 equal, 0 differ
+GIT-BACKED OK (the reference computes merged; the candidate refuses instead of answering null)
+exit=0
+
+slice-compare: 36 EQUAL lines, 0 differing (full per-response list in the box log; the git-backed phase printed GIT-BACKED OK)
+
+## part 2: seeded violations, each run at that tip (`exit=` is the exit code of the command named; control rows must NOT fail)
+MemAvailable kB: 10974456
+## baseline
+baseline cargo xtask check                                 exit=0  xtask check: ok
+baseline cargo xtask ci -j 4                               exit=0  xtask ci: ok
+## round-0 checks, re-taken
+layer-up: loom-authz depends on loom-store                 exit=1  loom-authz (L0) depends on loom-store (L1): only lower layers, or a listed same-layer edge
+same-layer: loom-contract depends on loom-authz            exit=1  loom-contract (L0) depends on loom-authz (L0): only lower layers, or a listed same-layer edge
+unknown crate loom-surprise                                exit=1  loom-surprise: not in the layer table (xtask/src/layers.rs)
+tool dep: loom-store depends on xtask                      exit=1  loom-store: depends on the tool crate xtask
+rmcp in loom-store                                         exit=1  loom-store: declares rmcp, which only loom-mcp may
+loom-mcp enables loom-authz/mint-human                     exit=1  loom-mcp: enables loom-authz/mint-human, which only loom-gateway may
+loom-authz/testing as a release dependency                 exit=1  loom-mcp: enables loom-authz/testing outside dev-dependencies
+#![allow(unsafe_code)] in loom-mcp                         exit=1  loom-mcp: crates/loom-mcp/src/lib.rs:1 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+workspace unsafe_code = forbid                             exit=1  Cargo.toml: [workspace.lints.rust] must set unsafe_code = "deny"
+## windows-sys target (finding 11), in an allowed owner crate
+CONTROL windows-sys under cfg(windows)                     exit=0  xtask check: ok
+windows-sys under cfg(unix)                                exit=1  loom-pty: windows-sys (Normal) must sit under a target table that is true only on Windows, such as [target.'cfg(windows)'.dependencies]
+windows-sys under cfg(all())                               exit=1  loom-pty: windows-sys (Normal) must sit under a target table that is true only on Windows, such as [target.'cfg(windows)'.dependencies]
+windows-sys DEV dep under cfg(unix)                        exit=1  loom-pty: windows-sys (Dev) must sit under a target table that is true only on Windows, such as [target.'cfg(windows)'.dependencies]
+windows-sys BUILD dep under cfg(unix)                      exit=1  loom-pty: windows-sys (Build) must sit under a target table that is true only on Windows, such as [target.'cfg(windows)'.dependencies]
+windows-sys DEV dep with no target                         exit=1  loom-pty: windows-sys (Dev) must sit under a target table that is true only on Windows, such as [target.'cfg(windows)'.dependencies]
+## same-layer edges git->store and keys->store (finding 10)
+loom-git -> loom-store is a listed edge                    exit=0  xtask check: ok
+loom-keys -> loom-store is a listed edge                   exit=0  xtask check: ok
+## finding 1: mint feature from the crate's own [features]
+loom-mcp default = [loom-authz/mint-human]                 exit=1  loom-mcp: enables, from its own [features] `default`, loom-authz/mint-human, which only loom-gateway may
+loom-mcp x = [loom-authz?/mint-human]                      exit=1  loom-mcp: enables, from its own [features] `x`, loom-authz/mint-human, which only loom-gateway may
+loom-mcp renamed dep: x = [auth/mint-human]                exit=1  loom-mcp: enables, from its own [features] `x`, loom-authz/mint-human, which only loom-gateway may
+## finding 2: feature unification (a plain dependent forges a Human)
+CONTROL cargo check --workspace (unified: passes)          exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.64s
+cargo check -p loom-mcp alone                              exit=101  error[E0599]: no associated function or constant named `mint` found for struct `loom_authz::Human` in the current scope
+xtask check: source scan                                   exit=1  loom-mcp: crates/loom-mcp/src/lib.rs:13 calls or imports a mint of `Human`, which only loom-gateway may
+scan removed from xtask: isolated check still RED          exit=1  loom-mcp: does not compile on its own features
+aliased receiver H::mint()                                 exit=1  loom-mcp: crates/loom-mcp/src/lib.rs:14 calls or imports a mint of `H`, which only no crate (unrecognised receiver) may
+CONTROL loom-mcp minting Elevated (its own witness)        exit=0  xtask check: ok
+CONTROL gateway enabling mint-human (owner)                exit=0  xtask check: ok
+## finding 3: mint absent without its feature (fixture)
+MUTANT delete the cfg line in loom-authz                   exit=1  loom-authz: `mint` exists without any mint feature (fixture mint-absent compiled)
+...and cargo test -p loom-authz stays GREEN (old gap)      exit=0  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+## finding 4 and 5: rule 5
+CONTROL no [lints]: unsafe {} compiles                     exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.31s
+loom-mcp without [lints] workspace = true                  exit=1  loom-mcp: Cargo.toml must have [lints] workspace = true
+loom-gateway without [lints]                               exit=1  loom-gateway: Cargo.toml must have [lints] workspace = true
+xtask without [lints]                                      exit=1  xtask: Cargo.toml must have [lints] workspace = true
+cfg_attr(all(), deny(unused_unsafe), allow(unsafe_code))   exit=1  loom-mcp: crates/loom-mcp/src/lib.rs:1 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+deny( in a comment does not hide cfg_attr allow            exit=1  loom-mcp: crates/loom-mcp/src/lib.rs:2 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+xtask is under rule 5: allow(unsafe_code)                  exit=1  xtask: xtask/src/main.rs:1 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+.cargo/config.toml rustflags -A unsafe_code                exit=1  the workspace root: .cargo/config.toml lowers lints with `-A`; no config may
+crate-local .cargo/config.toml --cap-lints allow           exit=1  loom-mcp: crates/loom-mcp/.cargo/config.toml lowers lints with `--cap-lints`; no config may
+.cargo/config.toml -Aunsafe_code                           exit=1  the workspace root: .cargo/config.toml lowers lints with `-Aunsafe_code`; no config may
+deny elsewhere in the root manifest (workspace forbid)     exit=1  Cargo.toml: [workspace.lints.rust] must set unsafe_code = "deny"
+## finding 6, 8, 9: rule 14
+clippy alone on a typo entry (old gap): exit code          exit=0  warning: `std::fs::read_to_strin` does not refer to a reachable function
+xtask ci on the typo entry                                 exit=1  clippy.toml is not clean; clippy exits 0 on these:
+xtask ci on a glob entry                                   exit=1  clippy.toml is not clean; clippy exits 0 on these:
+crate-local clippy.toml in loom-contract                   exit=1  crates/loom-contract/clippy.toml: a crate-local clippy config replaces the workspace disallowed-methods list; only the root and xtask/ may have one
+crate-local .clippy.toml in loom-gateway                   exit=1  crates/loom-gateway/.clippy.toml: a crate-local clippy config replaces the workspace disallowed-methods list; only the root and xtask/ may have one
+clippy: async fn calling std::fs::create_dir_all           exit=101  error: use of a disallowed method `std::fs::create_dir_all`
+clippy: async fn calling std::fs::File::open               exit=101  error: use of a disallowed method `std::fs::File::open`
+clippy: async fn calling std::fs::OpenOptions::open        exit=101  error: use of a disallowed method `std::fs::OpenOptions::open`
+clippy: async fn calling std::fs::read                     exit=101  error: use of a disallowed method `std::fs::read`
+clippy: async fn calling std::fs::metadata                 exit=101  error: use of a disallowed method `std::fs::metadata`
+clippy: async fn calling std::fs::rename                   exit=101  error: use of a disallowed method `std::fs::rename`
+clippy: async fn calling std::fs::copy                     exit=101  error: use of a disallowed method `std::fs::copy`
+clippy: async fn calling std::fs::remove_file              exit=101  error: use of a disallowed method `std::fs::remove_file`
+clippy: async fn calling std::process::Command::spawn      exit=101  error: use of a disallowed method `std::process::Command::spawn`
+clippy: async fn calling std::process::Command::output     exit=101  error: use of a disallowed method `std::process::Command::output`
+clippy: async fn calling std::process::Command::status     exit=101  error: use of a disallowed method `std::process::Command::status`
+clippy: async fn calling std::net::TcpStream::connect      exit=101  error: use of a disallowed method `std::net::TcpStream::connect`
+clippy: Child::wait                                        exit=101  error: use of a disallowed method `std::process::Child::wait`
+CONTROL real tree boot-time allows in loom-gateway         exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.60s
+loom-gateway secret.rs without its boot-time allow         exit=101  error: use of a disallowed method `std::fs::create_dir_all`
+## job limit
+cargo xtask ci -j 2                                        exit=0  xtask ci: ok
+cargo xtask ci -j 0 is refused                             exit=1  usage: cargo xtask ci [-j N]
+DONE

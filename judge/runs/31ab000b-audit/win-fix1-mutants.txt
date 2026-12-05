@@ -1,0 +1,4 @@
+OK   m3313-solo-landing-advances-the-watermark-to-the-pre-landing-tip  exit=1  killed (rule-3 confirmed) by merge-solo-landing-commit-message-follows-the-two-project-switches: x (1) both on: the mainline watermark, read as the start of a created branch, is the landed sha on the landed branch -- expected [true,"6ac6a458273259  657s
+OK   m3314-solo-landing-does-not-advance-the-watermark  exit=1  killed (rule-3 confirmed) by merge-solo-landing-commit-message-follows-the-two-project-switches: x (1) both on: the mainline watermark, read as the start of a created branch, is the landed sha on the landed branch -- expected [true,"917bfac6e98b6c  393s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

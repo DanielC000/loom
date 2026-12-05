@@ -1,0 +1,43 @@
+chunk 0/16: 19 of 303 scenarios
+project-rename-archive-restore
+shell-terminals-lifecycle
+connections-ssh-repin-refusals-and-manual-edit-audit
+platform-cross-project-task-defaults-guards-and-paging
+setup-templates-agent-surface-refuses-a-field-carrying-profile-collision
+companion-tools-appear-with-their-grant
+contract-solo-landing-commit-message
+contract-tools-list-plain
+e2e-card-policies-match-unmet-waive
+e2e-settings-platform-bounds-and-merge
+skills-user-skill-lifecycle
+merge-confirm-behind-main-needs-a-git-identity
+orch-schedule-tools
+orch-worker-recycle-and-revive
+platform-git-checkout-refuses-unsafe-names
+rest-board-defaults
+seq-session-lifecycle
+session-kickoff-delivered-after-ready
+tasks-defer-items-handoff
+
+PASS  project-rename-archive-restore  PATCH renames a project, archive hides it into the archived list, restore brings it back, and unknown ids are 404  (16 checks, 1613ms)
+PASS  shell-terminals-lifecycle  a plain shell terminal needs a project, is listed alive, and deleting it removes it from the list; the default shell is reported  (9 checks, 47ms)
+PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 63ms)
+PASS  platform-cross-project-task-defaults-guards-and-paging  project_task_create lands on the default lane, refuses an unknown project, project_task_get and project_task_update refuse a card of another project, and list_all_tasks pages with a stable envelope  (9 checks, 5912ms)
+PASS  setup-templates-agent-surface-refuses-a-field-carrying-profile-collision  through the setup assistant's tool a template apply is refused when a profile of a bundled name carries vaultWrite, and nothing is written  (4 checks, 5661ms)
+PASS  companion-tools-appear-with-their-grant  a companion's MCP surface is its base tools until a capability is granted, each capability adds exactly its own tools, read mode withholds the act tools, and revoking a grant removes them again  (17 checks, 5374ms)
+PASS  contract-solo-landing-commit-message  a solo-landed worker branch becomes one squash commit whose full message (card title subject, worker-commit body, reserved trailers) is pinned  (3 checks, 25655ms)
+PASS  contract-tools-list-plain  a plain session's loom-tasks tools/list is pinned in full  (4 checks, 4587ms)
+PASS  e2e-card-policies-match-unmet-waive  a stored policy marks only matching cards unmet, a waiver needs a reason and flips the verdict, revoking restores it, and card ids are resolved to full ids or refused  (19 checks, 60ms)
+PASS  e2e-settings-platform-bounds-and-merge  platform config PATCH: bounds in raw ms, whole-ms integers, sibling preservation, group clear, mutes, clamped resolve  (42 checks, 1378ms)
+PASS  skills-user-skill-lifecycle  a user skill is created, read, edited and deleted, names are validated, and the bundled-only operations refuse it  (23 checks, 62ms)
+PASS  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere is refused with git's own identity error while the canonical repo has no git identity, leaves main untouched, and merges once it has one  (6 checks, 25298ms)
+PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 4997ms)
+PASS  orch-worker-recycle-and-revive  worker_recycle hands a worker's worktree to a fresh generation, and worker_revive forks a merged worker onto a follow-up card; bad targets are refused  (11 checks, 41653ms)
+PASS  platform-git-checkout-refuses-unsafe-names  the Platform Lead's git_checkout refuses option-like, reflog and ref-path branch names itself and leaves HEAD where it was  (5 checks, 5891ms)
+PASS  rest-board-defaults  a fresh project's board has the default columns and roles  (2 checks, 31ms)
+PASS  seq-session-lifecycle  seeded random session lifecycle sequences (seeds 20261111,20261112, 10 steps each): worker spawn/stop/recycle/resume and plain start/stop/resume/fork keep one live worker per task, the cap, and engine processes in step with the model  (33 checks, 152811ms)
+PASS  session-kickoff-delivered-after-ready  a worker's kickoff reaches the engine as its first prompt after the SessionStart hook, never on argv  (6 checks, 22386ms)
+PASS  tasks-defer-items-handoff  tasks_defer_item records a hand-off that the receiving card sees as incoming until it is acknowledged, declined or reopened  (12 checks, 4635ms)
+
+19/19 scenarios green, 249 checks, 0 skipped
+CHUNK 0/16 EXIT=0

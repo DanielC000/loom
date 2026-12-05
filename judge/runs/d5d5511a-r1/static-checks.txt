@@ -1,0 +1,46 @@
+## node judge/tools/check-row-notes.mjs
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 660 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+## node judge/traceability/map-b1.mjs --check
+(node:25296) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 738, covered-by 82, candidate 0, not yet 768, dropped 35; reviewed 918, round rows 693
+exit=0
+## node judge/traceability/build-matrix.mjs --check
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 738, covered-by 82, candidate 0, not yet 768, dropped 35; reviewed 918, round rows 693
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 660 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+## node judge/mutants/run-mutants.mjs --check-finds
+2414 mutant(s): every find matches exactly once
+exit=0
+## node judge/tools/check-label-length.mjs
+ok: no new check label over 150 characters, no stale allowlist entry
+exit=0
+## node judge/tools/start-retries-selftest.mjs
+start-retries selftest: ok
+exit=0
+## node judge/tools/mutant-verdict-selftest.mjs
+PASS  a noop at exit 0 is ok, at exit 1 with only a notes failure is not
+
+mutant verdict selftest green
+exit=0
+## node judge/tools/check-row-notes-selftest.mjs
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+exit=0
+## node judge/tools/scrub-selftest.mjs
+PASS  scrubCheck keeps a 202-char label whole and cuts only the detail
+PASS  scrubCheck passes null through and keeps a detail-less label whole
+scrub selftest ok
+exit=0
+## node judge/tools/guard-selftest.mjs
+guard-selftest OK: flags enabled+token only
+exit=0
+## node judge/tools/confirm-selftest.mjs
+PASS  git ignores the baseline copy path
+
+confirm selftest green
+exit=0

@@ -1,0 +1,31 @@
+# card 016eacf5 run 'resolver-scope-any-policy', commit b5b10ab7a57f98078caac1c818f99700ad9446f0, patch mutant-resolver-scope-any-policy.diff
+# box MemAvailable: 11139644 kB
+## cargo test --locked -p loom-contract --lib card_policy_ids
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.91s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-299965572-target/debug/deps/loom_contract-f8b4bf3d13ef0ac3)
+
+running 6 tests
+test config::card_policy_ids::tests::an_override_with_no_list_or_an_unparseable_one_passes_through ... ok
+test config::card_policy_ids::tests::a_prefix_resolves_to_the_full_id_and_duplicates_collapse ... ok
+test config::card_policy_ids::tests::an_ambiguous_or_unknown_entry_refuses_the_whole_list ... ok
+test config::card_policy_ids::tests::a_dead_full_id_stored_by_another_policy_is_not_carried_forward ... FAILED
+test config::card_policy_ids::tests::the_stored_policy_has_the_parsers_key_order ... ok
+test config::card_policy_ids::tests::a_dead_full_id_survives_only_when_the_same_policy_already_stored_it ... ok
+
+failures:
+
+---- config::card_policy_ids::tests::a_dead_full_id_stored_by_another_policy_is_not_carried_forward stdout ----
+
+thread 'config::card_policy_ids::tests::a_dead_full_id_stored_by_another_policy_is_not_carried_forward' (546399) panicked at crates/loom-contract/src/config/card_policy_ids.rs:171:9:
+policy p never stored it; only q did
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    config::card_policy_ids::tests::a_dead_full_id_stored_by_another_policy_is_not_carried_forward
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 78 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-contract --lib`
+test exit=101
+# run dir removed

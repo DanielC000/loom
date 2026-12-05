@@ -1,0 +1,5 @@
+OK   m744-manager-barred-predicate-ignores-the-operational-home-path  exit=1  killed by mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home: x agent_update refuses a manager-role profile on an agent of the operational-home-path project -- {"id":"a370a47d-e523-4965-b8a5-db604b283a2a","projec  14s
+OK   m745-git-write-guard-skips-the-toplevel-probe  exit=1  killed by mcp-lead-git-writes-refuse-a-project-whose-repo-is-the-operational-home: x git_create_branch on a project whose repo path is a folder inside the operational home (its git toplevel is the home) is refused naming the operatio  10s
+OK   m746-git-write-guard-off-on-both-layers  exit=1  killed by mcp-lead-git-writes-refuse-a-project-whose-repo-is-the-operational-home: x git_checkout is refused naming the operational home directory -- {"ok":true,"branch":"main","sha":"97ac51c26b43f73100d4802dd96687b624936752"}  11s
+
+3/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

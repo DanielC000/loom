@@ -1,0 +1,43 @@
+chunk 17/24: 17 of 403 scenarios
+oauth-callback-refuses-bad-requests
+db-legacy-card-policy-waivers-created-at-boot
+merge-forged-landing-with-the-right-trailer-and-the-wrong-content-is-not-read-as-merged
+mcp-tasks-relations-parents-blocks-related-and-discovered-from
+mcp-operators-cannot-widen-a-grant-carrying-agent-by-dropping-restricted-tools
+event-triggers-watermark-seed-allowlist-and-atomic-edits
+session-spawn-disallowed-tools-run-role
+ws-companion-in-app-chat
+contract-tools-list-worker
+e2e-gates-history-rows-filter-and-paging
+presets-crud-and-validation
+merge-quarantine-batch-present-index-lock
+orch-worker-self-check-gate
+platform-lead-own-lifecycle
+seq-board-state-machine
+session-unknown-ids
+vault-write-tree-raw-and-guards
+
+(node:4819) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 1055ms)
+PASS  db-legacy-card-policy-waivers-created-at-boot  method: drop-table. A DB with none of the four card-policy tables gets them at boot with the project-scoped shapes, a waiver can be set, re-set with a new reason, revoked and set again, a retitle records the old title's match, and a further boot keeps the waiver and the match  (10 checks, 3491ms)
+PASS  merge-forged-landing-with-the-right-trailer-and-the-wrong-content-is-not-read-as-merged  a commit on main that carries one card's Loom-Worker-Branch trailer but another branch's content leaves that card reading not merged while its branch is live, and a commit with the card's own content under its trailer reads merged by content  (6 checks, 40669ms)
+PASS  mcp-tasks-relations-parents-blocks-related-and-discovered-from  tasks_update refuses a parent that is too deep, cyclic, self, in another project or that carries too tall a subtree, and rejects a whole patch with an unresolvable relation; blocks refuse 2- and 3-node cycles and self-blocks, resolve when the blocker is done and re-open when it moves back; related is symmetric and discoveredFrom lists its discoveries  (29 checks, 5137ms)
+PASS  mcp-operators-cannot-widen-a-grant-carrying-agent-by-dropping-restricted-tools  the Lead, the Setup Assistant and a manager each refuse to relax restrictedTools, rebind, clear or delete the profile of an agent that carries its own connection grant, with the end state unchanged, while grant-free agents, narrowing and unrelated patches still work and the human routes are exempt  (101 checks, 15359ms)
+PASS  event-triggers-watermark-seed-allowlist-and-atomic-edits  an event trigger's watermark is seeded to the bus max on create and re-enable and not on a no-op enable, rate_limit_bailed is allowed while its siblings are not, rejected edits change nothing, and target normalisation follows the mode  (21 checks, 25497ms)
+PASS  session-spawn-disallowed-tools-run-role  a run started through a project key and an endpoint agent spawns with only the human-prompt tools disallowed, before --strict-mcp-config  (6 checks, 313ms)
+PASS  ws-companion-in-app-chat  an authenticated in-app chat socket records a user message in the companion log, and an unauthenticated upgrade is refused  (3 checks, 380ms)
+PASS  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 5166ms)
+PASS  e2e-gates-history-rows-filter-and-paging  gate history lists a green and a red worker gate newest first with outcome, session, task, branch, duration and gateRan, filters by project and pages with a true total  (11 checks, 41612ms)
+PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 17ms)
+PARTIAL  merge-quarantine-batch-present-index-lock  a real .git/index.lock in the canonical repo refuses a batch before anything is assembled, raises no latch, and the same batch lands both branches once the lock is gone  (1 checks, 1 SKIPPED, 4932ms)
+        ~ SKIPPED the batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  orch-worker-self-check-gate  run_gate runs the project's gate command in the worker's worktree and records it; without a gate command it says nothing ran; gate_status, gate_history, gate_queue and gate_cancel read it back  (19 checks, 42414ms)
+PASS  platform-lead-own-lifecycle  idle_report snoozes, resume_doc_check contains its paths, recycle_me hands the seat to a successor and end_me stops the Lead  (14 checks, 17837ms)
+PASS  seq-board-state-machine  seeded random board sequences (seeds 101,102,103,104, 40 commands each, every command kind per seed): every accepted and refused write matches the model, versions only move on title/body writes, and the dependency graph stays acyclic  (116 checks, 21479ms)
+PASS  session-unknown-ids  unknown session ids are refused cleanly across session routes  (3 checks, 13ms)
+PASS  vault-write-tree-raw-and-guards  vault files are created, overwritten, read, served raw under a sandbox policy and deleted, each write commits to the vault's git, and escapes and gaps are refused  (26 checks, 467ms)
+
+17/17 scenarios green, 391 checks, 1 skipped
+CHUNK 17/24 EXIT=0
+SCRIPT_EXIT=0

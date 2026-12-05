@@ -1,0 +1,51 @@
+chunk 1/12: 23 of 266 scenarios
+board-column-order
+released-skills-views
+audit-file-finding-on-the-dev-platform-home
+merge-review-diff-green-cleanup-and-conflict-path
+platform-list-all-sessions-summary-full-paging-and-state
+platform-cross-project-task-unknown-column-unknown-project-and-prefix
+session-spawn-disallowed-tools-per-role
+companion-media-and-git-levers
+contract-batch-landing-commit-messages
+contract-manager-startup-text
+requests-decision-ask-answer-pull
+mcp-initialize-and-tools
+merge-quarantine-raise-refuse-and-clear
+orch-agent-and-profile-admin
+merge-gate-runs-refuses-red-and-can-be-switched-off
+worker-redirect-flushes-queue
+platform-agent-clone-and-profile-assign
+rest-project-lifecycle
+rest-git-readonly
+session-wake-roundtrip
+ws-term-attach
+tasks-requests-reads-and-decision-index
+git-writes-branch-checkout-commit-push
+
+PASS  board-column-order  PUT columns/order reorders the columns by key, refuses a stale or malformed list, and an unknown project is 404  (9 checks, 1780ms)
+PASS  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 244ms)
+PASS  audit-file-finding-on-the-dev-platform-home  audit_file_finding files a severity-tagged card onto the reserved Platform board once per title, refuses nothing it should accept, and an end_me with no scan report files its own low-severity finding  (11 checks, 20414ms)
+PASS  merge-review-diff-green-cleanup-and-conflict-path  worker_merge reports the branch's files and diff, a green confirm removes the worktree and moves the card to done, and a conflicting branch is refused with the repo clean, nothing landed and the worktree kept  (12 checks, 55175ms)
+PASS  platform-list-all-sessions-summary-full-paging-and-state  list_all_sessions returns bounded summaries newest first, full:true restores the heavy fields, limit and offset page one stable order, and state selects live, exited or all  (12 checks, 22309ms)
+PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 7140ms)
+PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list in a fixed order placed before --strict-mcp-config, and a resumed session keeps it  (15 checks, 28272ms)
+PASS  companion-media-and-git-levers  send_media delivers only files inside the configured roots, git_commit commits the granted repo with the owner's own message, and git_push confirms first and publishes the branch to its remote  (24 checks, 27280ms)
+PASS  contract-batch-landing-commit-messages  a batch landing keeps each branch's own commits, and the full message of every landed commit (the tip with its reserved trailers) is pinned  (3 checks, 51585ms)
+PASS  contract-manager-startup-text  the startup prompt a manager's engine receives when its session starts is pinned in full  (3 checks, 10615ms)
+PASS  requests-decision-ask-answer-pull  a decision ask is listed, the human's answer is validated against the offered options, and the manager's pull returns it once  (22 checks, 6041ms)
+PASS  mcp-initialize-and-tools  loom-tasks answers initialize and lists exactly its documented tool set  (5 checks, 5048ms)
+PASS  merge-quarantine-raise-refuse-and-clear  an unconfirmed kill of the squash raises a quarantine: the confirm says so, the list route names it, every merge (solo code, solo docs-only, batch) is refused with the exact reason and never cached, a review still works, and a credentialed clear lets the very same confirms land  (26 checks, 130649ms)
+PASS  orch-agent-and-profile-admin  a manager lists, reads, edits, profiles and deletes agents in its own project, and refuses the unsafe cases  (18 checks, 6235ms)
+PASS  merge-gate-runs-refuses-red-and-can-be-switched-off  a confirmed merge runs the project's gate command and lands only on green; a red gate leaves main and the worktree untouched; with the human-only merge gate off the landing is recorded as ungated  (6 checks, 81031ms)
+PASS  worker-redirect-flushes-queue  worker_redirect discards superseded queued direction and leaves exactly one authoritative entry  (3 checks, 31482ms)
+PASS  platform-agent-clone-and-profile-assign  agent_clone and agent_clone_batch copy an agent across projects and refuse a human-only rig; profile_assign binds a rig and refuses elevated or human-only ones  (19 checks, 7276ms)
+PASS  rest-project-lifecycle  project create/list/archive/restore/delete lifecycle  (7 checks, 181ms)
+PASS  rest-git-readonly  git log/branches read-only views reflect the repo  (6 checks, 237ms)
+PASS  session-wake-roundtrip  wake_me schedules a one-shot wake that REST lists and can cancel, and bad input is refused  (7 checks, 5108ms)
+PASS  ws-term-attach  /ws/term streams the engine's PTY bytes and control frames to an authenticated viewer  (3 checks, 5072ms)
+PASS  tasks-requests-reads-and-decision-index  task_requests_list and task_request_get read a card's Requests without consuming them and scope by task and project, and decisions_for indexes the anchors and records in the project's own repo  (19 checks, 11830ms)
+PASS  git-writes-branch-checkout-commit-push  the human git writes create and switch branches, commit the working tree and push to a remote, and report a refusal as ok:false rather than an HTTP error  (21 checks, 2377ms)
+
+23/23 scenarios green, 277 checks, 0 skipped
+CHUNK 1/12 EXIT=0

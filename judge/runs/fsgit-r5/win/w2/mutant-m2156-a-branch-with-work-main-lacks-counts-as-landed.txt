@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks  a branch landed by hand that then gains a commit on a new path still runs the gate and is not a gate-skipped finish, and one that gains a new edit of a landed path is not finished as already landed, with its branch and worktree untouched  (3 checks, 62157ms)
+        x (B1) a late commit on a new path still gates, lands, and files one merge_done that is not a gate-skipped finish -- expected [true,true,null,1,true] got [false,true,"already-landed",1,false]
+        x (B2) a late edit of an already-landed path is not finished as already landed: nothing finishes -- expected [null,false,0] got ["already-landed",true,1]
+        x (B2) the branch and its worktree are untouched -- expected [true,true] got [false,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:18172) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

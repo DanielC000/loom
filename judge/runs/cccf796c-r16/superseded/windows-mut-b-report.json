@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3545-a-skipped-check-deletes-the-watermark",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it",
+  "check": "the skipped check leaves its watermark where it was and files nothing -- expected [\"c4aaf4ada232a3c4fea67f4ce058f21b7f32871c\",0] got [null,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the skipped check leaves its watermark where it was and files nothing -- expected [\"89ca1d021d701110a323e4256d146420b24f9c63\",0] got [null,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the skipped check leaves its watermark where it was and files nothing -- expected [\"2f2bacfc73b0c2fc2795b67df1a68efa41da7f82\",0] got [null,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7506ae2576f9b28a38d8e2a9f6937f8e8be6b71c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3546-a-declined-boot-first-sight-files-nothing",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-first-sight-on-a-stray-branch-with-a-resolvable-default-stays-unseeded-and-files-one-low-event-once",
+  "check": "the stray first sight stays unseeded and files ONE low event naming the stray branch as seen and the default as expected -- expected [null,1,\"low\",true,\"boot-stray\",\"master\",\"boot\"] got [null,0,null,n",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the stray first sight stays unseeded and files ONE low event naming the stray branch as seen and the default as expected -- expected [null,1,\"low\",true,\"boot-stray\",\"master\",\"boot\"] got [null,0,null,n",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the stray first sight stays unseeded and files ONE low event naming the stray branch as seen and the default as expected -- expected [null,1,\"low\",true,\"boot-stray\",\"master\",\"boot\"] got [null,0,null,n",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7506ae2576f9b28a38d8e2a9f6937f8e8be6b71c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3547-a-delivered-boot-alert-is-worded-as-a-landing-one",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing",
+  "check": "the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected [\"8c25af7dd920a1f1d05d032de559dd844edfd418\",1,true] got [\"8c25af7dd920a1f1d05d032",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected [\"1e6b240061fdabbc861ade8c55793a24601aa1ab\",1,true] got [\"1e6b240061fdabbc861ade8",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected [\"dc6e69e4f77ddb68bf714fb8734157e37dee7c2f\",1,true] got [\"dc6e69e4f77ddb68bf714fb",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7506ae2576f9b28a38d8e2a9f6937f8e8be6b71c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ }
+]

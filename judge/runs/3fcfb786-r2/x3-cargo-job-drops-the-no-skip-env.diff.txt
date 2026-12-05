@@ -1,0 +1,11 @@
+--- a/judge/ci/job-steps.mjs
++++ b/judge/ci/job-steps.mjs
+@@ -9,7 +9,7 @@
+ export const RUST_JUDGE_S = 3600;
+ const CARGO_ENV = { CARGO_TERM_COLOR: "never", CARGO_TERM_PROGRESS_WHEN: "never" };
+ // a test that would SKIP for a missing host capability (a refused junction, 8.3 names off) fails instead, so an `... ok` of an expected test is never a hidden skip
+-const TEST_ENV = { ...CARGO_ENV, LOOM_TEST_NO_SKIP: "1" };
++const TEST_ENV = { ...CARGO_ENV };
+ 
+ /** The Rust daemon the scenarios of a target-rust job drive; the build below produces it. */
+ export const rustBinary = (root, platform) => path.join(root, "target", "debug", platform === "win32" ? "loom.exe" : "loom");

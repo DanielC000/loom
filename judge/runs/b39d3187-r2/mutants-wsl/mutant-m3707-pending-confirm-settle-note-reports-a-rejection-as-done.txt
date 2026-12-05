@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-db-r2-landing.mjs:62<-runner.mjs:280 worker_merge_confirm: went pending (op 6e19e367-cd59-423d-a9d6-528026563fac) 32ms
+FAIL  db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused  a solo landing writes exactly one merge_landing_started with no branch field before its one merge_done; a landing the gate refuses writes none; a batch landing writes one per landed worker, marked as a batch, before that worker's own merge_done  (7 checks, 1 SKIPPED, 43973ms)
+        ~ SKIPPED the batch landing's markers -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+        x a landing whose gate fails is refused -- expected false got true
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:5594) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+fatal: unknown rev --write-tree
+[diag] db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused: kept /tmp/judge-failures/db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refu-1796157921493.log
+
+EXIT=1

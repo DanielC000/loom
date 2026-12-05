@@ -1,0 +1,53 @@
+chunk 2/20: 23 of 445 scenarios
+project-links-lifecycle
+audit-repo-reads
+db-legacy-schedules-created-by-reads-null-not-human
+db-board-read-snapshots-are-purged-with-their-session
+db-idle-nudge-columns-are-added-to-an-old-sessions-table-with-watching-defaults
+mcp-lead-cannot-clear-a-stored-gate-command-by-any-spelling
+mcp-operators-cannot-widen-a-grant-carrying-agent-by-dropping-restricted-tools
+orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause
+gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check
+cli-resolves-its-port-from-the-home-env-file-when-the-environment-names-none
+ws-fleet-ignores-malformed-and-unknown-frames-and-keeps-serving
+companion-provision-config-and-status
+contract-responses-tasks-board
+e2e-board-position-priority-writes
+e2e-profile-harness-persistence
+skills-bundled-edit-and-reset
+merge-quarantine-present-index-lock
+orch-companion-chat-reply-and-notify-lead
+persist-restart-keeps-state
+rest-board-defaults
+session-grant-drift-and-repin
+setup-project-create-init-and-reads
+config-tiers-human-elevated-agent
+
+(node:9168) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-links-lifecycle  a link joins two distinct existing projects once, is listed, and deleting it is idempotent  (11 checks, 1913ms)
+PASS  audit-repo-reads  repo_read_file, repo_grep and repo_glob read the source repo with bounds and refuse paths that leave it, binary files and bad patterns  (20 checks, 5734ms)
+PASS  db-legacy-schedules-created-by-reads-null-not-human  a schedules table without created_by opens in place: the old schedule keeps its name, cron, kind and enabled flag, its author reads null and is never invented, and a schedule created afterwards records its author  (7 checks, 5258ms)
+PASS  db-board-read-snapshots-are-purged-with-their-session  a retired session's board-read snapshots never outlive it, whichever way it goes: archived when its engine exits, permanently deleted from the archive, or taken by an agent or project delete; a live session's snapshot survives all four  (12 checks, 30152ms)
+PASS  db-idle-nudge-columns-are-added-to-an-old-sessions-table-with-watching-defaults  a sessions table without the four idle-nudge columns opens in place: each is added once, the old row reads the watching policy, zero unanswered nudges and no snooze or nudge time, its other fields are untouched, and a further boot adds nothing twice  (4 checks, 9694ms)
+PASS  mcp-lead-cannot-clear-a-stored-gate-command-by-any-spelling  the Lead's project_configure refuses a blank, whitespace or non-string gateCommand and every unset or replace spelling that would drop a stored one, naming the key and the human Settings route, while changing it and unrelated unsets still work  (29 checks, 7088ms)
+PASS  mcp-operators-cannot-widen-a-grant-carrying-agent-by-dropping-restricted-tools  the Lead, the Setup Assistant and a manager each refuse to relax restrictedTools, rebind, clear or delete the profile of an agent that carries its own connection grant, with the end state unchanged, while grant-free agents, narrowing and unrelated patches still work and the human routes are exempt  (101 checks, 18152ms)
+PASS  orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause  two worker_spawn calls fired together get distinct sessions, worktrees and branches, and the kill switch latches the global pause until resume  (7 checks, 8743ms)
+PASS  gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check  with one gate slot a worker's run_gate waits behind the one already running, and a merge confirm that arrives after a queued self-check is admitted before it  (6 checks, 90546ms)
+PASS  cli-resolves-its-port-from-the-home-env-file-when-the-environment-names-none  with LOOM_PORT absent from the environment, loom open --print-url builds its URL from the LOOM_PORT line of the data directory's .env file, and a LOOM_PORT in the environment wins over that file  (2 checks, 176ms)
+PASS  ws-fleet-ignores-malformed-and-unknown-frames-and-keeps-serving  /ws/fleet greets with hello v1 and keeps the socket open and pushing after a bare null, number, string, array, an unknown type, and sub/unsub frames with wrong field types  (29 checks, 1687ms)
+PASS  companion-provision-config-and-status  provisioning makes a companion with an in-app route, config reads mask the token, edits validate and keep the stored token, status lists it, and deleting the config retires the session  (22 checks, 6080ms)
+PASS  contract-responses-tasks-board  tasks_create, tasks_get, tasks_list and tasks_update answer with their full pinned response shapes  (8 checks, 5219ms)
+PASS  e2e-board-position-priority-writes  POST /api/tasks/:id persists position and priority, refuses a non-finite position or unknown priority, and leaves neighbours alone  (11 checks, 182ms)
+PASS  e2e-profile-harness-persistence  a profile's harness persists, a partial PUT omitting it keeps it with its siblings, codex is refused alongside restrictedTools, and a clear-then-switch lands atomically  (16 checks, 38ms)
+PASS  skills-bundled-edit-and-reset  editing a bundled skill marks it customized, reset restores the shipped text, and its update diff is readable  (9 checks, 2094ms)
+PASS  merge-quarantine-present-index-lock  a real .git/index.lock in the canonical repo refuses the confirm as a lock refusal, not a quarantine, raises no latch, and the same confirm lands once the lock is gone  (6 checks, 32340ms)
+PASS  orch-companion-chat-reply-and-notify-lead  chat_reply reaches a connected in-app chat and says so when nobody is listening; notify_lead files a durable message for the lead  (7 checks, 9657ms)
+PASS  persist-restart-keeps-state  projects, agents, tasks and config survive a graceful daemon restart  (4 checks, 3409ms)
+PASS  rest-board-defaults  a fresh project's board has the default columns and roles  (2 checks, 157ms)
+PASS  session-grant-drift-and-repin  grant drift and re-pin are for manager, worker and lead sessions only: a plain session is a 409, an unknown one a 404, and a manager reports no drift and re-pins  (8 checks, 10614ms)
+PASS  setup-project-create-init-and-reads  project_create and project_init bind a project through the agent validator and refuse bad paths and human-only config; project_get and list_all_projects read it back  (18 checks, 5820ms)
+PASS  config-tiers-human-elevated-agent  human-only config keys are accepted over REST, refused to the elevated platform agent, and unreachable to managers  (6 checks, 12270ms)
+
+23/23 scenarios green, 345 checks, 0 skipped
+CHUNK 2/20 EXIT=0

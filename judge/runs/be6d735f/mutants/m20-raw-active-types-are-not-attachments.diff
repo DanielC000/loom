@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib vault_routes::
+diff --git a/a/crates/loom-gateway/src/vault_routes.rs b/b/crates/loom-gateway/src/vault_routes.rs
+index 0ac4292..7313ccc 100644
+--- a/a/crates/loom-gateway/src/vault_routes.rs
++++ b/b/crates/loom-gateway/src/vault_routes.rs
+@@ -137,7 +137,7 @@ pub async fn raw(
+     } else {
+         headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("sandbox; default-src 'none'"));
+     }
+-    if vault_guard::is_active_document(content_type) {
++    if false {
+         headers.insert(header::CONTENT_DISPOSITION, HeaderValue::from_static("attachment"));
+     }
+     let body = if method == Method::HEAD {

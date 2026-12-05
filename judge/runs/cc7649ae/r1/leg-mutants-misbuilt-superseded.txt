@@ -1,0 +1,64 @@
+RAM-GATE FreePhysicalMemory=1218268KB min=524288KB waited=1s at 2026-12-05T17:49:55.571Z
+# MemAvailable=11218220kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 35143e0781e1b9e8836e4f5a9ab0f75012d93e77
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 89be02ed889f2369c4951eb0a6aee340e5ef6abc
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 0f4d514f2272deb49a4ad090a65ddbdf8c665392e038b5a796f27e540c3aa077
+== control (unmutated): loom-gateway project_validate::probe  ran=6 failed=0
+== m01 a-git-dir-counts-as-a-work-tree  file=crates/loom-gateway/src/project_validate/probe.rs  filter=project_validate::probe
+-  out.trim() == "true"
++  !out.trim().is_empty()
+m01 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m02 a-verbatim-volume-prefix-is-stripped  file=crates/loom-gateway/src/project_validate/probe.rs  filter=project_validate::probe
+-  Some(rest) if rest.as_bytes().get(1) == Some(&b':') => rest.to_owned(),
++  Some(rest) => rest.to_owned(),
+m02 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== control (unmutated): loom-gateway project_validate::paths  ran=8 failed=0
+== m03 a-dotdot-named-child-is-under  file=crates/loom-gateway/src/project_validate/paths.rs  filter=project_validate::paths
+-   && !rel.to_string_lossy().starts_with("..")
++  
+m03 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m04 equal-paths-are-properly-under  file=crates/loom-gateway/src/project_validate/paths.rs  filter=project_validate::paths
+-  !rel.as_os_str().is_empty()
++  true
+m04 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m05 an-nt-namespace-form-is-safe  file=crates/loom-gateway/src/project_validate/paths.rs  filter=project_validate::paths
+-  p.starts_with(r"\??\")
++  false
+m05 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m06 the-missing-tail-is-joined-reversed  file=crates/loom-gateway/src/project_validate/paths.rs  filter=project_validate::paths
+-  for segment in tail.iter().rev() {
++  for segment in tail.iter() {
+m06 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== control (unmutated): loom-gateway project_validate::lists  ran=6 failed=0
+== m07 reference-repos-need-no-absolute-path  file=crates/loom-gateway/src/project_validate/lists.rs  filter=project_validate::lists
+-  if !node_is_absolute(p, WINDOWS) {
++  if false {
+m07 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m08 reference-repos-need-no-git-repo  file=crates/loom-gateway/src/project_validate/lists.rs  filter=project_validate::lists
+-  if !probe.is_git_repo(p) {
++  if false {
+m08 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m09 reference-repos-are-not-tilde-expanded  file=crates/loom-gateway/src/project_validate/lists.rs  filter=project_validate::lists
+-  entries.iter().map(|p| expand_tilde(p, host.home, WINDOWS)).collect()
++  entries.iter().map(|p| (*p).to_owned()).collect()
+m09 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m10 a-blank-deny-glob-only-fails-when-empty  file=crates/loom-gateway/src/project_validate/lists.rs  filter=project_validate::lists
+-  js_trim(g).is_empty()
++  g.is_empty()
+m10 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== control (unmutated): loom-gateway project_validate::repos  ran=13 failed=0
+== m11 primary-is-an-allowed-registry-key  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if key == "primary" {
++  if false {
+m11 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+== m12 any-characters-are-allowed-in-a-registry-key  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  if !key_charset_ok(key) {
++  if false {
+m12 MISBUILT error: test failed, to rerun pass `-p loom-gateway --lib`
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 89be02ed889f2369c4951eb0a6aee340e5ef6abc
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 0f4d514f2272deb49a4ad090a65ddbdf8c665392e038b5a796f27e540c3aa077
+EXIT=0

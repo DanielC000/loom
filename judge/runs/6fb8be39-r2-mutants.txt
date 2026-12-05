@@ -1,0 +1,24 @@
+NOTE: mutant pass of round 2, one source mutation each against the committed tree named on the HEAD line; includes m14 re-run (mC) as RED.
+HEAD 549f3042f32fb1ee6301c6a1b926a2ccf649ae34 tree 1efbb2f038d5c0002cff312d4b58d91af2895de8
+MUTANT mA-starting-not-counted: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 0.05s
+    RED test projects::tests::a_starting_session_counts_as_live_and_an_exited_one_does_not ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 0.05s
+MUTANT mB-wrong-shape-pin-is-absent: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 0.05s
+    RED test commondir::tests::a_pin_that_parses_but_is_not_a_pin_is_a_foreign_holder_and_one_that_does_not_parse_is_absent ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 0.05s
+MUTANT mC-repin-skips-conflict-check: test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.66s
+    RED test commondir::tests::repin_discloses_every_other_live_holder_and_refuses_a_foreign_owner ... FAILED
+    RED test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.66s
+MUTANT mD-delete-not-one-tx: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 0.05s
+    RED test project_write::tests::a_failure_at_the_final_row_rolls_the_whole_delete_back ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 0.05s
+MUTANT mE-delete-keeps-key-families: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 0.05s
+    RED test project_write::tests::delete_removes_every_row_the_schema_keys_to_the_project_and_nothing_of_another ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 0.05s
+MUTANT mF-delete-skips-pin-release: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 0.05s
+    RED test project_write::tests::delete_hands_a_pin_it_owned_to_another_project_still_at_the_path ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 0.05s
+MUTANT mG-delete-not-checked-by-fk: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 0.05s
+    RED test project_write::tests::delete_removes_every_row_the_schema_keys_to_the_project_and_nothing_of_another ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 0.05s
+DONE

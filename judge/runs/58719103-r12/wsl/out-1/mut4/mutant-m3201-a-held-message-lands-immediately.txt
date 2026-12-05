@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields  worker_message to an idle worker answers delivered with no reason, position, queued flag or landing time, to a worker mid-turn answers undelivered, held, position one, queued and landing at the next turn boundary with a busy time, and the human input route to an id that is no session answers undelivered, session-dead and not queued with no position or landing time  (5 checks, 25530ms)
+        x (busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,"held",1,true,"next-turn-boundary","number"] got [false,"held",1,true,"immediately","number"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:57049) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields: kept /tmp/judge-failures/mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with--1795981953226.log
+
+EXIT=1

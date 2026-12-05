@@ -1,0 +1,55 @@
+chunk 11/16: 19 of 303 scenarios
+audit-and-card-policy-reads
+board-explicit-columns-override-the-default
+orch-escalation-appends-links-and-never-clobbers
+connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest
+tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap
+ws-companion-in-app-chat
+contract-responses-tasks-memory-wake
+e2e-board-done-window
+e2e-gateway-remote-terminal-is-view-only
+requests-cancel-amend-and-dismiss
+mcp-engine-driven-tool-call
+merge-quarantine-corrupt-latch-still-refuses-after-a-restart
+merge-gate-interval-and-ungated-landing-check
+persist-crash-recovers-in-flight-worker
+rest-unknown-route-404
+rest-orchestration-status
+session-fork-resumes-a-copy
+setup-templates-and-end-me
+mcp-agent-surfaces-omit-human-only-tools
+
+PASS  audit-and-card-policy-reads  audit timelines and card-policy views answer 404 for unknown ids and an empty shape for a card with no policy, and waivers validate their body  (13 checks, 1794ms)
+PASS  board-explicit-columns-override-the-default  a project's explicit column layout replaces the platform default and a fresh project still reads the default  (4 checks, 317ms)
+PASS  orch-escalation-appends-links-and-never-clobbers  a re-escalation appends dated detail beside the original and a Lead's triage note, a retitled follow-up links both ways when exactly one card is open and lists candidates when several are, and a severity bump appends its payload  (15 checks, 6227ms)
+PASS  connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest  no agent surface (worker, assistant, setup, platform) exposes a connection or host-key tool, and a stored connection secret appears nowhere in the daemon's data directory  (32 checks, 23147ms)
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/adr/aadd1122-adr.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/55554444-mid.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/99998888-huge.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/deadc0de-fake.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/f4708c8b-real.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/investigations/bbcc3344-incident/findings.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/bar.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/huge.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/mid.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/s.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/z.txt', LF will be replaced by CRLF the next time Git touches it
+PASS  tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap  decisions_for verifies sha: anchors against real history, refuses a path escape, reads the adr and investigations stores, resolves a symbol to its file, and names a file too large to scan  (15 checks, 7064ms)
+PASS  ws-companion-in-app-chat  an authenticated in-app chat socket records a user message in the companion log, and an unauthenticated upgrade is refused  (3 checks, 597ms)
+PASS  contract-responses-tasks-memory-wake  the project memory tools, the wake timers, the card's requests and the decision lookup answer with their full pinned response shapes  (13 checks, 5347ms)
+PASS  e2e-board-done-window  GET board?doneLimit=N windows only the done lane, reports the true doneTotal and effective doneLimit, and fails open on garbage  (11 checks, 347ms)
+PASS  e2e-gateway-remote-terminal-is-view-only  a remote /ws/term viewer is told readOnly first, its stdin never reaches the engine while a loopback viewer's does, and host shells are refused outright  (10 checks, 9076ms)
+PASS  requests-cancel-amend-and-dismiss  a manager amends then cancels its own pending ask, the human dismisses another, and neither can clobber an answer  (16 checks, 5973ms)
+PASS  mcp-engine-driven-tool-call  a prompt typed into the engine PTY drives a real MCP tool call that lands on the REST board  (3 checks, 5337ms)
+PASS  merge-quarantine-corrupt-latch-still-refuses-after-a-restart  a latch file truncated to zero bytes while the daemon is down still quarantines that repo at the next boot (fail closed), and a human clear lifts it  (4 checks, 66005ms)
+PASS  merge-gate-interval-and-ungated-landing-check  with a merge-gate interval N the first N landings skip the gate and the next runs it; the ungated-landing safety net can refuse an ungated landing without spending its turn  (9 checks, 83463ms)
+PASS  persist-crash-recovers-in-flight-worker  after a daemon crash the manager and its in-flight worker are resumed by boot reconcile and the worker is back in worker_list  (5 checks, 30125ms)
+PASS  rest-unknown-route-404  unknown route returns 404 JSON error  (2 checks, 13ms)
+PASS  rest-orchestration-status  orchestration status and gate queue report an idle fresh daemon  (3 checks, 11ms)
+PASS  session-fork-resumes-a-copy  fork starts a second session for the same agent that resumes the source's engine conversation  (5 checks, 5305ms)
+PASS  setup-templates-and-end-me  template_list and template_apply stand up a template in a user project once and refuse the reserved home; end_me stops the calling session  (12 checks, 10882ms)
+PASS  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 17398ms)
+
+19/19 scenarios green, 184 checks, 0 skipped
+CHUNK 11/16 EXIT=0

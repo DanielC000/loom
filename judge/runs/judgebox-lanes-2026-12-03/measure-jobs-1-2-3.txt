@@ -1,0 +1,114 @@
+RAM-GATE FreePhysicalMemory=2158824KB min=524288KB waited=1s at 2026-12-03T00:54:51.774Z
+=== JOBS 1
+SAMPLE t=0s procs=1 groupRssKb=33948 groupCpuPct=0 memAvailableKb=10746496 load1=3.72
+SAMPLE t=10s procs=2 groupRssKb=119416 groupCpuPct=1 memAvailableKb=10869484 load1=3.30
+SAMPLE t=20s procs=2 groupRssKb=119556 groupCpuPct=0 memAvailableKb=10721580 load1=2.79
+SAMPLE t=30s procs=1 groupRssKb=68672 groupCpuPct=0 memAvailableKb=10663564 load1=2.60
+SAMPLE t=40s procs=2 groupRssKb=299424 groupCpuPct=18 memAvailableKb=9441640 load1=3.31
+SAMPLE t=50s procs=2 groupRssKb=253780 groupCpuPct=12 memAvailableKb=9405176 load1=5.20
+SAMPLE t=60s procs=2 groupRssKb=276320 groupCpuPct=14 memAvailableKb=8132640 load1=7.38
+SAMPLE t=71s procs=2 groupRssKb=284724 groupCpuPct=11 memAvailableKb=9373336 load1=7.46
+SAMPLE t=81s procs=2 groupRssKb=312784 groupCpuPct=12 memAvailableKb=9746948 load1=6.94
+SAMPLE t=91s procs=2 groupRssKb=321548 groupCpuPct=11 memAvailableKb=10281944 load1=5.95
+SAMPLE t=101s procs=2 groupRssKb=354916 groupCpuPct=10 memAvailableKb=10095072 load1=5.42
+SAMPLE t=111s procs=3 groupRssKb=547032 groupCpuPct=31 memAvailableKb=10068868 load1=4.74
+SAMPLE t=121s procs=3 groupRssKb=562540 groupCpuPct=20 memAvailableKb=9170640 load1=4.55
+SAMPLE t=131s procs=3 groupRssKb=470420 groupCpuPct=82 memAvailableKb=9512720 load1=5.58
+SAMPLE t=141s procs=4 groupRssKb=470168 groupCpuPct=164 memAvailableKb=9829340 load1=5.54
+SAMPLE t=151s procs=3 groupRssKb=441640 groupCpuPct=21 memAvailableKb=9864500 load1=5.23
+SAMPLE t=162s procs=3 groupRssKb=486960 groupCpuPct=22 memAvailableKb=9815644 load1=4.82
+SAMPLE t=172s procs=3 groupRssKb=473228 groupCpuPct=90 memAvailableKb=9922392 load1=4.24
+SAMPLE t=182s procs=3 groupRssKb=479672 groupCpuPct=18 memAvailableKb=9946384 load1=3.91
+SAMPLE t=192s procs=3 groupRssKb=473400 groupCpuPct=134 memAvailableKb=9866184 load1=3.70
+SAMPLE t=202s procs=3 groupRssKb=478092 groupCpuPct=25 memAvailableKb=9770008 load1=3.75
+SAMPLE t=212s procs=4 groupRssKb=465944 groupCpuPct=170 memAvailableKb=9916832 load1=3.57
+SAMPLE t=222s procs=2 groupRssKb=284832 groupCpuPct=5 memAvailableKb=10209032 load1=4.27
+SAMPLE t=232s procs=2 groupRssKb=300964 groupCpuPct=4 memAvailableKb=10134332 load1=3.91
+SAMPLE t=242s procs=2 groupRssKb=312764 groupCpuPct=4 memAvailableKb=10045884 load1=3.77
+SAMPLE t=252s procs=2 groupRssKb=331204 groupCpuPct=5 memAvailableKb=9776168 load1=3.82
+SAMPLE t=263s procs=2 groupRssKb=293436 groupCpuPct=5 memAvailableKb=9698580 load1=3.54
+SAMPLE t=273s procs=2 groupRssKb=320608 groupCpuPct=5 memAvailableKb=10084436 load1=3.22
+SAMPLE t=283s procs=3 groupRssKb=527144 groupCpuPct=24 memAvailableKb=9905076 load1=2.72
+SAMPLE t=293s procs=3 groupRssKb=509096 groupCpuPct=15 memAvailableKb=9908144 load1=2.54
+SAMPLE t=303s procs=2 groupRssKb=334324 groupCpuPct=4 memAvailableKb=9998368 load1=2.31
+SAMPLE t=313s procs=2 groupRssKb=344892 groupCpuPct=5 memAvailableKb=9917140 load1=2.26
+SAMPLE t=323s procs=3 groupRssKb=539992 groupCpuPct=17 memAvailableKb=9714796 load1=2.44
+SAMPLE t=333s procs=3 groupRssKb=505060 groupCpuPct=12 memAvailableKb=9711908 load1=2.60
+SAMPLE t=343s procs=3 groupRssKb=454280 groupCpuPct=10 memAvailableKb=9743792 load1=2.75
+SAMPLE t=353s procs=3 groupRssKb=436084 groupCpuPct=9 memAvailableKb=9893028 load1=2.71
+SAMPLE t=364s procs=3 groupRssKb=466608 groupCpuPct=18 memAvailableKb=9925840 load1=2.91
+SAMPLE t=374s procs=3 groupRssKb=431236 groupCpuPct=11 memAvailableKb=9945356 load1=2.70
+SAMPLE t=384s procs=3 groupRssKb=443188 groupCpuPct=9 memAvailableKb=9760184 load1=3.06
+SAMPLE t=394s procs=3 groupRssKb=443532 groupCpuPct=8 memAvailableKb=9391036 load1=3.91
+SAMPLE t=404s procs=2 groupRssKb=292300 groupCpuPct=4 memAvailableKb=9693860 load1=4.14
+SAMPLE t=414s procs=3 groupRssKb=551048 groupCpuPct=107 memAvailableKb=9215832 load1=3.81
+SAMPLE t=424s procs=2 groupRssKb=354152 groupCpuPct=4 memAvailableKb=9281728 load1=3.84
+SAMPLE t=434s procs=3 groupRssKb=554112 groupCpuPct=41 memAvailableKb=9833472 load1=3.63
+SAMPLE t=444s procs=3 groupRssKb=396040 groupCpuPct=115 memAvailableKb=9960564 load1=3.91
+SAMPLE t=455s procs=2 groupRssKb=322868 groupCpuPct=4 memAvailableKb=9895520 load1=3.46
+SAMPLE t=465s procs=2 groupRssKb=367796 groupCpuPct=5 memAvailableKb=8940188 load1=4.73
+SAMPLE t=475s procs=3 groupRssKb=565528 groupCpuPct=24 memAvailableKb=8265432 load1=4.94
+SAMPLE t=485s procs=2 groupRssKb=368364 groupCpuPct=5 memAvailableKb=9273148 load1=5.52
+SAMPLE t=495s procs=2 groupRssKb=372656 groupCpuPct=5 memAvailableKb=9315608 load1=4.98
+46/46 scenarios green, 529 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+PEAK groupRssKb=565528 groupCpuPct=237 minMemAvailableKb=7634208 elapsedS=505 exit=0
+=== JOBS 2
+SAMPLE t=0s procs=1 groupRssKb=41960 groupCpuPct=0 memAvailableKb=9295000 load1=4.37
+SAMPLE t=10s procs=2 groupRssKb=119388 groupCpuPct=2 memAvailableKb=9453924 load1=4.09
+SAMPLE t=20s procs=2 groupRssKb=119540 groupCpuPct=0 memAvailableKb=9580728 load1=4.64
+SAMPLE t=30s procs=1 groupRssKb=90568 groupCpuPct=1 memAvailableKb=9493348 load1=4.09
+SAMPLE t=41s procs=5 groupRssKb=634016 groupCpuPct=48 memAvailableKb=8806172 load1=4.21
+SAMPLE t=51s procs=5 groupRssKb=628716 groupCpuPct=33 memAvailableKb=8898112 load1=3.72
+SAMPLE t=61s procs=6 groupRssKb=683812 groupCpuPct=30 memAvailableKb=9058736 load1=3.38
+SAMPLE t=71s procs=7 groupRssKb=1045976 groupCpuPct=199 memAvailableKb=8771476 load1=3.17
+SAMPLE t=81s procs=7 groupRssKb=1030456 groupCpuPct=47 memAvailableKb=8809352 load1=3.20
+SAMPLE t=91s procs=7 groupRssKb=1058956 groupCpuPct=114 memAvailableKb=8684376 load1=3.10
+SAMPLE t=101s procs=7 groupRssKb=950732 groupCpuPct=167 memAvailableKb=8631632 load1=2.84
+SAMPLE t=111s procs=7 groupRssKb=974052 groupCpuPct=65 memAvailableKb=8415688 load1=3.17
+SAMPLE t=121s procs=7 groupRssKb=939872 groupCpuPct=155 memAvailableKb=8448468 load1=3.53
+SAMPLE t=132s procs=5 groupRssKb=644632 groupCpuPct=13 memAvailableKb=8832124 load1=3.99
+SAMPLE t=142s procs=5 groupRssKb=714936 groupCpuPct=13 memAvailableKb=8791028 load1=3.62
+SAMPLE t=152s procs=6 groupRssKb=908104 groupCpuPct=80 memAvailableKb=8816868 load1=3.30
+SAMPLE t=162s procs=6 groupRssKb=925236 groupCpuPct=21 memAvailableKb=8764676 load1=3.34
+SAMPLE t=172s procs=6 groupRssKb=895272 groupCpuPct=18 memAvailableKb=8702504 load1=3.60
+SAMPLE t=182s procs=7 groupRssKb=1046296 groupCpuPct=46 memAvailableKb=8585232 load1=3.58
+SAMPLE t=192s procs=7 groupRssKb=968024 groupCpuPct=22 memAvailableKb=8686036 load1=3.27
+SAMPLE t=202s procs=7 groupRssKb=1038552 groupCpuPct=174 memAvailableKb=8573340 load1=3.07
+SAMPLE t=212s procs=6 groupRssKb=868440 groupCpuPct=18 memAvailableKb=8728992 load1=3.61
+SAMPLE t=222s procs=7 groupRssKb=1050012 groupCpuPct=41 memAvailableKb=8531464 load1=3.44
+SAMPLE t=233s procs=4 groupRssKb=533344 groupCpuPct=10 memAvailableKb=8860308 load1=3.06
+SAMPLE t=243s procs=3 groupRssKb=358708 groupCpuPct=4 memAvailableKb=9068768 load1=3.05
+SAMPLE t=253s procs=4 groupRssKb=615220 groupCpuPct=64 memAvailableKb=8893124 load1=2.81
+SAMPLE t=263s procs=5 groupRssKb=614648 groupCpuPct=183 memAvailableKb=8683556 load1=2.83
+SAMPLE t=273s procs=3 groupRssKb=452396 groupCpuPct=5 memAvailableKb=8824596 load1=2.63
+SAMPLE t=283s procs=4 groupRssKb=648548 groupCpuPct=31 memAvailableKb=8742700 load1=2.92
+SAMPLE t=293s procs=3 groupRssKb=450400 groupCpuPct=5 memAvailableKb=8894216 load1=2.62
+46/46 scenarios green, 529 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries (2 shards)
+PEAK groupRssKb=1104848 groupCpuPct=211 minMemAvailableKb=8395768 elapsedS=303 exit=0
+=== JOBS 3
+SAMPLE t=0s procs=1 groupRssKb=35048 groupCpuPct=100 memAvailableKb=9079980 load1=2.29
+SAMPLE t=10s procs=2 groupRssKb=119480 groupCpuPct=2 memAvailableKb=9243456 load1=2.18
+SAMPLE t=20s procs=2 groupRssKb=119616 groupCpuPct=0 memAvailableKb=9668640 load1=2.47
+SAMPLE t=31s procs=4 groupRssKb=261916 groupCpuPct=467 memAvailableKb=9310332 load1=2.70
+SAMPLE t=41s procs=7 groupRssKb=979428 groupCpuPct=75 memAvailableKb=8688644 load1=3.49
+SAMPLE t=51s procs=8 groupRssKb=1222224 groupCpuPct=71 memAvailableKb=8766100 load1=3.26
+SAMPLE t=61s procs=9 groupRssKb=1273936 groupCpuPct=189 memAvailableKb=8578612 load1=3.98
+SAMPLE t=71s procs=9 groupRssKb=1283840 groupCpuPct=62 memAvailableKb=8681884 load1=3.91
+SAMPLE t=81s procs=9 groupRssKb=1338976 groupCpuPct=106 memAvailableKb=8429892 load1=4.07
+SAMPLE t=91s procs=10 groupRssKb=1560492 groupCpuPct=90 memAvailableKb=8409912 load1=3.99
+SAMPLE t=101s procs=10 groupRssKb=1479596 groupCpuPct=49 memAvailableKb=8173080 load1=4.12
+SAMPLE t=111s procs=10 groupRssKb=1448240 groupCpuPct=63 memAvailableKb=8300688 load1=3.79
+SAMPLE t=122s procs=9 groupRssKb=1245116 groupCpuPct=30 memAvailableKb=8792380 load1=3.67
+SAMPLE t=132s procs=9 groupRssKb=1281188 groupCpuPct=94 memAvailableKb=8601056 load1=3.95
+SAMPLE t=142s procs=8 groupRssKb=1130292 groupCpuPct=20 memAvailableKb=8758232 load1=3.65
+SAMPLE t=152s procs=9 groupRssKb=1390712 groupCpuPct=157 memAvailableKb=8444296 load1=3.09
+SAMPLE t=162s procs=8 groupRssKb=1113328 groupCpuPct=152 memAvailableKb=8742008 load1=3.08
+SAMPLE t=172s procs=5 groupRssKb=687860 groupCpuPct=10 memAvailableKb=8995292 load1=3.52
+SAMPLE t=182s procs=3 groupRssKb=414044 groupCpuPct=5 memAvailableKb=8840516 load1=4.03
+SAMPLE t=192s procs=3 groupRssKb=421436 groupCpuPct=5 memAvailableKb=9022652 load1=3.88
+SAMPLE t=203s procs=4 groupRssKb=438184 groupCpuPct=58 memAvailableKb=9122404 load1=4.13
+SAMPLE t=213s procs=4 groupRssKb=630588 groupCpuPct=40 memAvailableKb=8805676 load1=4.73
+SAMPLE t=223s procs=3 groupRssKb=442440 groupCpuPct=7 memAvailableKb=8955432 load1=4.54
+46/46 scenarios green, 529 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries (3 shards)
+PEAK groupRssKb=1560492 groupCpuPct=530 minMemAvailableKb=8159564 elapsedS=227 exit=0
+EXIT=0

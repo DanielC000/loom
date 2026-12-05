@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2141-a-branch-that-moved-during-the-batch-gate-is-finalized",
+  "firstPass": "killed",
+  "scenario": "merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it",
+  "check": "(retain) A's row carries branchAdvancedDuringGate and B's does not -- expected [\"pre-stop\",null] got [\"at-finalize\",null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(retain) A's row carries branchAdvancedDuringGate and B's does not -- expected [\"pre-stop\",null] got [\"at-finalize\",null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(retain) A's row carries branchAdvancedDuringGate and B's does not -- expected [\"pre-stop\",null] got [\"at-finalize\",null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2142-the-retain-event-is-filed-under-another-kind",
+  "firstPass": "killed",
+  "scenario": "merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it",
+  "check": "(retain) exactly one batch_merge_branch_retained event names A, with its branch and both tips, and none names B -- expected [1,\"loom/039c05a83e38\",\"string\",\"string\",false] got [0,null,\"undefined\",\"und",
+  "error": "Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false log loom/039c05a83e38 --format=%s | fatal: ambiguous argument 'loom/039c05a83e38': unknown revision ",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(retain) exactly one batch_merge_branch_retained event names A, with its branch and both tips, and none names B -- expected [1,\"loom/a54f2071b42a\",\"string\",\"string\",false] got [0,null,\"undefined\",\"und",
+     "error": "Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false log loom/a54f2071b42a --format=%s | fatal: ambiguous argument 'loom/a54f2071b42a': unknown revision "
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(retain) exactly one batch_merge_branch_retained event names A, with its branch and both tips, and none names B -- expected [1,\"loom/fcdf80a0b13d\",\"string\",\"string\",false] got [0,null,\"undefined\",\"und",
+     "error": "Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false log loom/fcdf80a0b13d --format=%s | fatal: ambiguous argument 'loom/fcdf80a0b13d': unknown revision "
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2143-a-retained-branch-is-never-held",
+  "firstPass": "killed",
+  "scenario": "merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it",
+  "check": "(again) A is reported held, not started, its reason naming worker_merge and that its commits were never gated -- [{\"workerSessionId\":\"45279687-895c-4a9b-a130-b59361794dba\",\"reason\":\"loom/408aaf7a7b1f:",
+  "error": "Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false log loom/408aaf7a7b1f --format=%s | fatal: ambiguous argument 'loom/408aaf7a7b1f': unknown revision ",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(again) A is reported held, not started, its reason naming worker_merge and that its commits were never gated -- [{\"workerSessionId\":\"509c70df-f209-4375-8f98-c57668c287ec\",\"reason\":\"loom/27f5d6050741:",
+     "error": "Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false log loom/27f5d6050741 --format=%s | fatal: ambiguous argument 'loom/27f5d6050741': unknown revision "
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(again) A is reported held, not started, its reason naming worker_merge and that its commits were never gated -- [{\"workerSessionId\":\"9c21b8f9-8ce0-4c7b-931a-7b72bbd7d430\",\"reason\":\"loom/e91806ad3bcf:",
+     "error": "Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false log loom/e91806ad3bcf --format=%s | fatal: ambiguous argument 'loom/e91806ad3bcf': unknown revision "
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ }
+]

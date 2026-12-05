@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2436-merge-warning-ignores-the-project-flag",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-confirm-warns-about-a-missing-gate-unless-the-project-is-gateless-by-design",
+  "check": "(2) a project flagged gateless by design lands with no gate sentence and no other warning but the fake engine's own note -- expected [true,null,\"none\"] got [true,\"unverified: no gateCommand is configu",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) a project flagged gateless by design lands with no gate sentence and no other warning but the fake engine's own note -- expected [true,null,\"none\"] got [true,\"unverified: no gateCommand is configu",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) a project flagged gateless by design lands with no gate sentence and no other warning but the fake engine's own note -- expected [true,null,\"none\"] got [true,\"unverified: no gateCommand is configu",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ea90f5f534415468733759dc187d1912513abe49",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:20.100Z"
+ },
+ {
+  "id": "m2437-merge-warning-ignores-the-entry-flag",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-confirm-warns-about-a-missing-gate-per-registry-entry-and-the-project-flag-silences-every-repo",
+  "check": "(4) a flagged registry entry lands with no gate sentence and no other warning but the fake engine's own note -- expected [true,null,\"none\"] got [true,\"unverified: no gateCommand is configured for repo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) a flagged registry entry lands with no gate sentence and no other warning but the fake engine's own note -- expected [true,null,\"none\"] got [true,\"unverified: no gateCommand is configured for repo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) a flagged registry entry lands with no gate sentence and no other warning but the fake engine's own note -- expected [true,null,\"none\"] got [true,\"unverified: no gateCommand is configured for repo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ea90f5f534415468733759dc187d1912513abe49",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:20.100Z"
+ },
+ {
+  "id": "m2438-merge-warning-any-entry-flag-silences-every-repo",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-confirm-warns-about-a-missing-gate-per-registry-entry-and-the-project-flag-silences-every-repo",
+  "check": "(5) its unflagged sibling still warns, naming its own repo key, with nothing else -- expected [true,\"unverified: no gateCommand is configured for repo \\\"sibling\\\" — the merge was NOT checked by any bu",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) its unflagged sibling still warns, naming its own repo key, with nothing else -- expected [true,\"unverified: no gateCommand is configured for repo \\\"sibling\\\" — the merge was NOT checked by any bu",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) its unflagged sibling still warns, naming its own repo key, with nothing else -- expected [true,\"unverified: no gateCommand is configured for repo \\\"sibling\\\" — the merge was NOT checked by any bu",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ea90f5f534415468733759dc187d1912513abe49",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:20.100Z"
+ },
+ {
+  "id": "m2439-merge-warning-names-the-project-for-every-repo",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-confirm-warns-about-a-missing-gate-per-registry-entry-and-the-project-flag-silences-every-repo",
+  "check": "(5) its unflagged sibling still warns, naming its own repo key, with nothing else -- expected [true,\"unverified: no gateCommand is configured for repo \\\"sibling\\\" — the merge was NOT checked by any bu",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) its unflagged sibling still warns, naming its own repo key, with nothing else -- expected [true,\"unverified: no gateCommand is configured for repo \\\"sibling\\\" — the merge was NOT checked by any bu",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) its unflagged sibling still warns, naming its own repo key, with nothing else -- expected [true,\"unverified: no gateCommand is configured for repo \\\"sibling\\\" — the merge was NOT checked by any bu",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ea90f5f534415468733759dc187d1912513abe49",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:20.100Z"
+ }
+]

@@ -1,0 +1,4 @@
+OK   m3302-the-stray-branch-nudge-is-enqueued-twice-on-the-first-landing  exit=1  killed (rule-3 confirmed) by db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once: x one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [2,true,true,true]  304s
+OK   m3303-a-deduped-second-first-sight-landing-nudges-again  exit=1  killed (rule-3 confirmed) by db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once: x and files no second event or nudge for the same fact -- expected [1,1] got [1,2]  177s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

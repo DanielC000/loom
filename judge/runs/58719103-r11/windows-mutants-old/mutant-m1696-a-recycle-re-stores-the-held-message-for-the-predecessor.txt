@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor  a worker's done report held behind a busy manager that then recycles itself is re-stored as a queued message naming the successor with the worker still the sender, the old stored message is marked delivered as superseded, and the successor receives the report exactly once while the predecessor never does after its recycle  (7 checks, 67468ms)
+        x a stored message names the successor as recipient with the worker as sender and the report event's id -- expected [true,"dcef2ff1-434a-4033-8f08-c8f8f6e7f12a","agent",true] got [false,null,null,false]
+        x the successor received the report exactly once and the predecessor never did -- expected [1,0] got [0,1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:49056) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor: kept <home>\AppData\Local\Temp\judge-failures\db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor-1795894295821.log
+
+EXIT=1

@@ -1,0 +1,29 @@
+# card 016eacf5 run 'echo-non-string-prior-as-empty', commit 533305d38347e7d2eb128401dd442c2568e39901, patch mutant-echo-non-string-prior-as-empty.diff
+# box MemAvailable: 11144936 kB
+## cargo test --locked -p loom-store --lib project_config_safe
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.34s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-1302525365-target/debug/deps/loom_store-5e6a83adb296e1ab)
+
+running 4 tests
+test project_config_safe::tests::the_post_step_result_comes_back_and_a_caller_refusal_is_wrapped ... ok
+test project_config_safe::tests::a_masked_echo_is_refused_before_anything_is_written ... ok
+test project_config_safe::tests::a_masked_echo_over_a_legacy_numeric_value_is_refused ... FAILED
+test project_config_safe::tests::a_changed_key_set_re_keys_the_cards_and_stores_the_columns_last ... ok
+
+failures:
+
+---- project_config_safe::tests::a_masked_echo_over_a_legacy_numeric_value_is_refused stdout ----
+
+thread 'project_config_safe::tests::a_masked_echo_over_a_legacy_numeric_value_is_refused' (617399) panicked at crates/loom-store/src/project_config_safe.rs:120:9:
+Replaced { before: Object {"sessionEnv": Object {"K": Number(123456)}}, after: Object {"sessionEnv": Object {"K": String("••••••")}}, out: () }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    project_config_safe::tests::a_masked_echo_over_a_legacy_numeric_value_is_refused
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 410 filtered out; finished in 0.27s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+test exit=101
+# run dir removed

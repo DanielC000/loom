@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-project-repos-registry-round-trips-and-refuses-bad-entries-on-create-update-and-init  the human project create and update routes store a repos registry with per-entry gate settings and answer it back, default it to empty, and refuse a non-repo or relative path, the reserved or malformed keys, duplicates, a case-only twin, a path that aliases the project's own repo, vault or another entry, and a bad per-entry gate setting, each with a 400 naming the rule and no project written  (21 checks, 1687ms)
+        x (A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [["A4 a path that is not a git repository",201,"got undefined",false]]
+        x (A12) an update with a non-repo entry is a 400 and the registry is unchanged -- expected [400,2] got [200,1]
+        x (A13) an update that omits repos leaves them and still renames -- expected [200,2,"Renamed"] got [200,1,"Renamed"]
+        x (A16) project-init with a non-repo entry is a 400 and creates no project -- expected [400,10] got [201,11]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:14699) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

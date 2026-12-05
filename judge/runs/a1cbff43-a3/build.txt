@@ -1,0 +1,20 @@
+RAM-GATE FreePhysicalMemory=1661356KB min=524288KB waited=0s at 2026-12-05T11:44:05.391Z
+# command: nice -n 10 bash <home>/loom-judge/build-a1cbff43.sh r-a1cbff43-47091925061
+# cwd: <home>/loom-judge/r-a1cbff43-47091925061
+# TMPDIR: <home>/loom-judge/r-a1cbff43-47091925061-tmp
+# source sha: 7a1bff8530d44afdc34f4469f705f30532c3f242 tree: 9fded9c61bf37587bfc244b34fc2e5ec43cb5d4a
+# MemAvailable kB at start: 10484704
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.2s using pnpm v10.6.4
+Cached:    0 cached, 7 total
+  Time:    28.869s 
+
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/r-a1cbff43-47091925061/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-a1cbff43-47091925061/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/r-a1cbff43-47091925061/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.99s
+built
+EXIT=0
+EXIT=0

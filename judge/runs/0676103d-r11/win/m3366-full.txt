@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=3690512KB min=2621440KB waited=115s at 2026-12-01T15:23:39.578Z
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!
+OK   m3366-a-stale-key-latch-of-a-path-that-does-not-resolve-is-migrated-at-boot  exit=1  killed (FIRST-PASS, unconfirmed) by merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second: x (boot) two items are listed at E's key: D with its own branch and not a placeholder, and E as a placeholder for its torn latch -- expected [2,["9dc0  5s
+
+1/1 mutants killed FIRST-PASS ONLY (NOT confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!
+EXIT=0

@@ -1,0 +1,16 @@
+{
+  "mode": "scenarios",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "target": "rust",
+  "scenarios": [
+    "rest-daemon-without-a-web-dist-still-serves-its-api",
+    "rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json"
+  ],
+  "tag": "be6d-scen",
+  "retention_days": 7,
+  "sourceTip": "dac1748fffeae260ba59e2a87df56591a1674e08",
+  "sourceTree": "5559d60a669dea304436821f9c16b5f22583a4c5"
+}

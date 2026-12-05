@@ -1,0 +1,117 @@
+{
+  "recordings": {
+    "linux-acceptEdits.bin": {
+      "collapse_boot": "<redacted len=1697 hash=57312a96>",
+      "mode": "acceptEdits",
+      "dialog": "enter-esc-footer"
+    },
+    "linux-auto.bin": {
+      "collapse_boot": "<redacted len=825 hash=093a5dac>",
+      "mode": "auto",
+      "dialog": null
+    },
+    "linux-plan.bin": {
+      "collapse_boot": "<redacted len=511 hash=af6bb132>",
+      "mode": "plan",
+      "dialog": null
+    },
+    "windows-acceptEdits.bin": {
+      "collapse_boot": "<redacted len=1540 hash=5ee548e1>",
+      "mode": "acceptEdits",
+      "dialog": null
+    },
+    "windows-auto.bin": {
+      "collapse_boot": "<redacted len=954 hash=d723c94b>",
+      "mode": "auto",
+      "dialog": null
+    },
+    "windows-plan.bin": {
+      "collapse_boot": "<redacted len=509 hash=fa48590c>",
+      "mode": "plan",
+      "dialog": null
+    }
+  },
+  "synthetic_screens": [
+    {
+      "collapse_boot": "<redacted len=36 hash=db6e83f2>",
+      "mode": "acceptEdits",
+      "dialog": null
+    },
+    {
+      "collapse_boot": "<redacted len=32 hash=5a007c3d>",
+      "mode": "acceptEdits",
+      "dialog": null
+    },
+    {
+      "collapse_boot": "<redacted len=39 hash=4421ef7d>",
+      "mode": "plan",
+      "dialog": null
+    },
+    {
+      "collapse_boot": "<redacted len=36 hash=3965c3fc>",
+      "mode": "bypassPermissions",
+      "dialog": null
+    },
+    {
+      "collapse_boot": "<redacted len=17 hash=33c53803>",
+      "mode": "default",
+      "dialog": null
+    },
+    {
+      "collapse_boot": "<redacted len=52 hash=32ee2107>",
+      "mode": "default",
+      "dialog": null
+    },
+    {
+      "collapse_boot": "<redacted len=49 hash=28b27fcb>",
+      "mode": "unknown",
+      "dialog": "workspace-trust"
+    },
+    {
+      "collapse_boot": "<redacted len=52 hash=2335c9ac>",
+      "mode": "unknown",
+      "dialog": null
+    },
+    {
+      "collapse_boot": "<redacted len=60 hash=b89777a7>",
+      "mode": "unknown",
+      "dialog": "enter-esc-footer"
+    },
+    {
+      "collapse_boot": "<redacted len=29 hash=b0e18b04>",
+      "mode": "unknown",
+      "dialog": "mcp-server-enable"
+    },
+    {
+      "collapse_boot": "<redacted len=25 hash=bff45222>",
+      "mode": "unknown",
+      "dialog": "enter-esc-footer"
+    },
+    {
+      "collapse_boot": "<redacted len=14 hash=808fd39a>",
+      "mode": "unknown",
+      "dialog": null
+    },
+    {
+      "collapse_boot": "<redacted len=0>",
+      "mode": "unknown",
+      "dialog": null
+    },
+    {
+      "collapse_boot": "<redacted len=18 hash=4a36a423>",
+      "mode": "plan",
+      "dialog": null
+    }
+  ],
+  "echo": [
+    "<redacted len=43 hash=ec7a3d67>",
+    "<redacted len=5>",
+    "<redacted len=8 hash=4a862e11>",
+    "<redacted len=29 hash=da145a62>",
+    "<redacted len=37 hash=f49e5847>",
+    "<redacted len=32 hash=f8954d0b>",
+    "<redacted len=45 hash=dcef9be1>",
+    "<redacted len=43 hash=fcd23905>",
+    "<redacted len=66 hash=99986def>"
+  ]
+}

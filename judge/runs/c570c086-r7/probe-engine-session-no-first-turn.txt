@@ -1,0 +1,19 @@
+RAM gate passed: FreePhysicalMemory=3703148 KB at 2026-12-01T03:50:47Z
+engine-events selftest: all checks passed
+all fake-claude stdin checks passed
+start-retries selftest: ok
+scrub selftest ok
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 665 pinned rows checked, 100 incomplete (0 in strict rounds)
+ok: no new check label over 150 characters, no stale allowlist entry
+(node:35448) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+[diag] idle-notice-of-a-taskless-worker-with-an-engine-session-and-no-confirmed-first-turn-is-one-broken-spawn-note: kept <home>\AppData\Local\Temp\judge-failures\idle-notice-of-a-taskless-worker-with-an-engine-session-and-no-confirmed-first-t-1796097218186.log
+FAIL  idle-notice-of-a-taskless-worker-with-an-engine-session-and-no-confirmed-first-turn-is-one-broken-spawn-note  a worker spawned without a card whose engine reported its session but never confirmed its kickoff turn draws exactly one broken-spawn note on its busy manager, which names the engine session it did establish and no other nudge  (5 checks, 154485ms)
+        x (a) the manager holds exactly one nudge about the worker and it is a broken-spawn note -- expected ["[loom:worker-spawn-broken]"] got []
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries

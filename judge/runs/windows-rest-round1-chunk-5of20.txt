@@ -1,0 +1,46 @@
+chunk 5/20: 19 of 381 scenarios
+gateway-tokens-lifecycle
+audit-file-finding-on-the-dev-platform-home
+db-legacy-card-policy-sticky-matches-and-waivers-carry-over
+mcp-tasks-held-flag-request-link-and-terminal-move-warning
+batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves
+requests-amend-lead-surface-and-foreign-refusal
+cli-stop-presents-the-loopback-secret-and-falls-back-to-a-signal-when-refused
+session-spawn-disallowed-tools-per-role
+connections-oauth-create-and-consent-url
+contract-tools-list-plain
+e2e-companion-heartbeat-default
+e2e-terminal-pinned-geometry
+mcp-project-scoping
+merge-quarantine-corrupt-latch-still-refuses-after-a-restart
+orch-worker-reads-and-recovery
+platform-cross-project-reads
+rest-project-config-override
+session-fork-resumes-a-copy
+tasks-update-guards-and-versioning
+
+(node:23568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  gateway-tokens-lifecycle  a gateway token is minted with its plaintext once, listed without a secret, paused, rotated and hard-deleted  (17 checks, 2208ms)
+PASS  audit-file-finding-on-the-dev-platform-home  audit_file_finding files a severity-tagged card onto the reserved Platform board once per title, refuses nothing it should accept, and an end_me with no scan report files its own low-severity finding  (11 checks, 21401ms)
+PASS  db-legacy-card-policy-sticky-matches-and-waivers-carry-over  card-policy matches and waivers recorded in the pre-project-scope tables are carried once into the project-scoped ones: a retitled card keeps its sticky policy and its waiver, a row with no card is not carried, a retitle after the upgrade records its own match, and a further boot keeps everything  (9 checks, 6641ms)
+PASS  mcp-tasks-held-flag-request-link-and-terminal-move-warning  held and heldBy project on tasks_list, heldRequestId accepts only a real request of the project and resolves live through answering, and moving a card to done names its still-pending requests without blocking  (19 checks, 13481ms)
+warning: in the working copy of 'moved.txt', LF will be replaced by CRLF the next time Git touches it
+PASS  batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves  merge_batch lands branches oldest author date first whatever order they are named in, a branch carrying only a main-forward merge lands without it, a branch carrying a merge of other content is dropped, and a batch whose main moved during the gate is forfeited and lands nothing  (11 checks, 243401ms)
+PASS  requests-amend-lead-surface-and-foreign-refusal  the Platform Lead amends its own ask and a project manager cannot amend the Lead's  (5 checks, 13639ms)
+PASS  cli-stop-presents-the-loopback-secret-and-falls-back-to-a-signal-when-refused  loom stop sends the loopback secret as a bearer credential on POST /internal/shutdown, reports a graceful stop and removes its PID file when the daemon accepts it, and when the daemon refuses it with 401 says so and still ends the recorded process  (9 checks, 1181ms)
+PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list in a fixed order placed before --strict-mcp-config, and a resumed session keeps it  (15 checks, 30600ms)
+PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 66ms)
+PASS  contract-tools-list-plain  a plain session's loom-tasks tools/list is pinned in full  (4 checks, 5365ms)
+PASS  e2e-companion-heartbeat-default  an unset heartbeat prompt reads back as raw null beside the resolved default and an explicit one is stored and clearable; a token is stored masked while the companion stays disabled  (11 checks, 642ms)
+PASS  e2e-terminal-pinned-geometry  a viewer attached to a session is told the project's resolved pty grid, and a project override changes what the next attach is told  (4 checks, 10221ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 10200ms)
+PASS  merge-quarantine-corrupt-latch-still-refuses-after-a-restart  a latch file truncated to zero bytes while the daemon is down still quarantines that repo at the next boot (fail closed), and a human clear lifts it  (4 checks, 69608ms)
+PASS  orch-worker-reads-and-recovery  a manager reads a worker's transcript and filed reports and runs the recovery levers on it, and cannot reach another project's worker  (23 checks, 36355ms)
+PASS  platform-cross-project-reads  list_all_schedules, events_search, agent_prompt_search, project_memory_search and gate_queue read across projects with their filters and refusals  (22 checks, 12843ms)
+PASS  rest-project-config-override  project config PATCH deep-merges, unsets, validates and is history-tracked  (11 checks, 239ms)
+PASS  session-fork-resumes-a-copy  fork starts a second session for the same agent that resumes the source's engine conversation  (5 checks, 5608ms)
+PASS  tasks-update-guards-and-versioning  tasks_update moves fields without a version, demands baseVersion for a title or body write, appends instead of replacing, and refuses a truncating write, a bad title, an unknown lane and an unreasoned deferral  (38 checks, 5524ms)
+
+19/19 scenarios green, 236 checks, 0 skipped
+CHUNK 5/20 EXIT=0

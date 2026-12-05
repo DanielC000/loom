@@ -1,0 +1,4 @@
+OK   m2379-the-live-worker-list-leaves-out-sessions-with-no-role  exit=1  killed (rule-3 confirmed) by idle-watcher-renudges-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-after-its-idle-window: x the periodic watcher's pass reaches the role-less child: its notice is queued on the sleeping manager  665s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0 secs=666 freeBefore=3647228

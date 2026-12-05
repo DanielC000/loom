@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  ws-frame-size-cap-closes-an-oversized-frame-with-1009  a /ws/fleet or /ws/term frame over 8 MiB is closed 1009 and its payload never acted on, a frame just under it is processed and the socket stays open, and the daemon serves a new socket afterwards  (9 checks, 42509ms)
+        x an over-cap /ws/term frame is closed with 1009 -- expected 1009 got undefined
+        x the over-cap payload never reached the engine -- the over-cap stdin was delivered
+        x an over-cap /ws/fleet frame is closed with 1009 -- expected 1009 got undefined
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped
+
+--- stderr ---
+(node:25376) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

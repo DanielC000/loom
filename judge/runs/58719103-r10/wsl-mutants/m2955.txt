@@ -1,0 +1,3 @@
+OK   m2955-end-me-ignores-a-queued-inbound-message  exit=1  killed (rule-3 confirmed) by mcp-end-me-refuses-while-an-inbound-message-is-queued-or-a-worker-is-live-and-records-each-outcome: x (1) end_me with a message queued is refused as queued-inbound with one pending -- expected [false,"queued-inbound",1] got [true,null,null]  252s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

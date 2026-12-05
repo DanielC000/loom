@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded  a send_media that runs after the last owner chat socket closed is reported sent and writes nothing to the chat history, a viewer attaching later is not replayed it, and the next send_media to that viewer is the only media frame it ever receives  (4 checks, 14621ms)
+        x (3) neither media delivery is recorded: the chat history holds only the owner's three lines -- expected [["user","FAKE:SLEEP 4000"],["user","FAKE:MCP loom-orchestration send_media {\"pathOrName\":\"first.png\"}"],["user","FAKE:MCP loom-orchestration send_media {\"pathOrName\":\"second.png\"}"]] got [["user","FAKE:SLEEP 4000"],["user","FAKE:MCP loom-orchestration send_media {\"pathOrName\":\"first.png\"}"],["companion","first.png"],["user","FAKE:MCP loom-orchestration send_media {\"pathOrName\":\"second.png\"}"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:15541) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded: kept /tmp/judge-failures/ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and--1796183449109.log
+
+EXIT=1

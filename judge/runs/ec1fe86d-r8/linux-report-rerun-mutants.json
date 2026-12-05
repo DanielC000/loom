@@ -1,0 +1,442 @@
+[
+ {
+  "id": "m3060-a-slash-command-turn-carries-the-held-fyi-block",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn",
+  "check": "(slash) the turns since the worker's edge are the slash command alone, bare: no block ahead of it, and the notice started no turn of its own -- expected [\"/compact\"] got [\"[loom:fyi, no action needed]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(slash) the turns since the worker's edge are the slash command alone, bare: no block ahead of it, and the notice started no turn of its own -- expected [\"/compact\"] got [\"[loom:fyi, no action needed]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(slash) the turns since the worker's edge are the slash command alone, bare: no block ahead of it, and the notice started no turn of its own -- expected [\"/compact\"] got [\"[loom:fyi, no action needed]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c219a960f1b918575db0920f5e0906fa43ab5624",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-26T15:32:02.818Z"
+ },
+ {
+  "id": "m3061-a-workers-new-turn-leaves-its-held-fyi-notice-in-place",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-is-dropped-when-its-worker-starts-another-turn-while-another-workers-copy-stays-held",
+  "check": "(purge) the block counts ONE held notice: the first worker's -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational only, nothing below this block asks you to repl",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(purge) the block counts ONE held notice: the first worker's -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational only, nothing below this block asks you to repl",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(purge) the block counts ONE held notice: the first worker's -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational only, nothing below this block asks you to repl",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c219a960f1b918575db0920f5e0906fa43ab5624",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-26T15:32:02.818Z"
+ },
+ {
+  "id": "m3062-the-fyi-block-header-counts-one-notice-too-many",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn",
+  "check": "(rides) the ordinary turn starts with the block header counting one held notice -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational only, nothing below this blo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(rides) the ordinary turn starts with the block header counting one held notice -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational only, nothing below this blo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(rides) the ordinary turn starts with the block header counting one held notice -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational only, nothing below this blo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c219a960f1b918575db0920f5e0906fa43ab5624",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-26T15:32:02.818Z"
+ },
+ {
+  "id": "m3063-the-fyi-block-follows-the-turns-own-text",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn",
+  "check": "(rides) the ordinary turn starts with the block header counting one held notice -- ORD-20516-mx0xlsf8-3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(rides) the ordinary turn starts with the block header counting one held notice -- ORD-20760-mx0xmkp3-3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(rides) the ordinary turn starts with the block header counting one held notice -- ORD-20996-mx0xnd0v-3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c219a960f1b918575db0920f5e0906fa43ab5624",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-26T15:32:02.818Z"
+ },
+ {
+  "id": "m3064-a-drained-turn-takes-the-held-fyi-and-drops-it",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-rides-the-drained-turn-of-a-busy-manager-first-with-the-queued-text-last",
+  "check": "(drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-21233-mx0xo56s-3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-21467-mx0xp6qp-3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-21716-mx0xq8aa-3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c219a960f1b918575db0920f5e0906fa43ab5624",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-26T15:32:02.818Z"
+ },
+ {
+  "id": "m3065-a-fyi-notice-is-delivered-as-an-ordinary-turn",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn",
+  "check": "(rides) the ordinary turn starts with the block header counting one held notice -- ORD-22441-mx0xtdbf-3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(rides) the ordinary turn starts with the block header counting one held notice -- ORD-22675-mx0xu5n8-3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(rides) the ordinary turn starts with the block header counting one held notice -- ORD-22909-mx0xuy06-3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c219a960f1b918575db0920f5e0906fa43ab5624",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-26T15:32:02.818Z"
+ },
+ {
+  "id": "m3070-a-project-window-of-zero-no-longer-turns-the-busy-worker-watchdog-off",
+  "firstPass": "killed",
+  "scenario": "pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none",
+  "check": "(off) nothing the second manager received names its worker's long turn",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(off) nothing the second manager received names its worker's long turn",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(off) nothing the second manager received names its worker's long turn",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c219a960f1b918575db0920f5e0906fa43ab5624",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-26T15:32:02.818Z"
+ },
+ {
+  "id": "m3071-the-busy-worker-watcher-flags-the-same-long-turn-on-every-pass",
+  "firstPass": "killed",
+  "scenario": "pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none",
+  "check": "(advisory) exactly one advisory for the worker reached its manager, however many watcher passes followed -- expected 1 got 8",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(advisory) exactly one advisory for the worker reached its manager, however many watcher passes followed -- expected 1 got 8",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(advisory) exactly one advisory for the worker reached its manager, however many watcher passes followed -- expected 1 got 8",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c219a960f1b918575db0920f5e0906fa43ab5624",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-26T15:32:02.818Z"
+ },
+ {
+  "id": "m3072-the-worker-stuck-event-records-one-minute-too-many",
+  "firstPass": "killed",
+  "scenario": "pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none",
+  "check": "(event) one worker_stuck event, for the long-turn worker, filed under its manager, with the reason, the minutes and the context -- expected [[\"09f47439-d5ae-42ab-8bb0-2a8f8c37ab39\",\"404455d6-13b5-48d6",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(event) one worker_stuck event, for the long-turn worker, filed under its manager, with the reason, the minutes and the context -- expected [[\"ffbeb8f7-886b-46ba-bc33-430c4c1ddddd\",\"ac8c3656-c965-4bf8",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(event) one worker_stuck event, for the long-turn worker, filed under its manager, with the reason, the minutes and the context -- expected [[\"e1bc786b-2389-4168-9088-daa3285e58d4\",\"25d87ce6-b338-4cd1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c219a960f1b918575db0920f5e0906fa43ab5624",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-26T15:32:02.818Z"
+ },
+ {
+  "id": "m3073-the-busy-worker-advisory-is-never-queued-to-the-manager",
+  "firstPass": "killed",
+  "scenario": "pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none",
+  "check": "(advisory) exactly one advisory for the worker reached its manager, however many watcher passes followed -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(advisory) exactly one advisory for the worker reached its manager, however many watcher passes followed -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(advisory) exactly one advisory for the worker reached its manager, however many watcher passes followed -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c219a960f1b918575db0920f5e0906fa43ab5624",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-26T15:32:02.818Z"
+ }
+]

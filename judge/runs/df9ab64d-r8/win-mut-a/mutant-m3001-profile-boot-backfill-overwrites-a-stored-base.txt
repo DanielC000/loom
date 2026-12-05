@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot  for the bundled Dev profile with a PLANTED base snapshot the list and get rows read customized and updateAvailable from mine against base against shipped (pristine, customized only, update only, both), update-diff lists exactly the base-to-shipped field changes, a clean merge-preview adopts the shipped text and keeps an edit it did not collide with, a conflict is refused with its field until resolved and then takes the chosen side, a repeat is refused with no update available, reset restores the shipped fields and base including the four capability flags and the harness, the harness is compared and the name is not, a boot stores the shipped fields as a missing base for a bundled profile only and never overwrites a stored one, a user-made profile has no state and every one of these routes 404s for it, and a GET body PUTs back  (52 checks, 5209ms)
+        x (8) a second boot never overwrites a stored base -- expected ["CUSTOM BASE",[true,true,true]] got ["Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.",[true,true,false]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 52 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:27680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot: kept <home>\AppData\Local\Temp\judge-failures\rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-pl-1795793395718.log
+
+EXIT=1

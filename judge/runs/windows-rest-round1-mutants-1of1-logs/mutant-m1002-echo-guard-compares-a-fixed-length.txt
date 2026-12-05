@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-sessionenv-masked-echo-write-is-refused-and-the-secret-survives  a masked sessionEnv value fed back as a write (merge or replace) is refused naming the key and the stored secret is unchanged, a different-length mask too, while a real rotation, a brand-new all-filler key and a value merely containing filler are accepted  (18 checks, 5109ms)
+        x its mask echoed is refused as well -> HTTP 400 -- got 200: {"id":"e9ae7559-9e85-46f7-95e9-3cd5a1536fd7","name":"p-18636-mwkhb1vh-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-zoLRDJ","vaultPath":"","config":{"sessionEnv":{"JUDGE_PROBE_A":"•••••••••••••••••••••••••••••","JUDGE_PROBE_LONG":"••••••••••••••••••••••••••••••••••••••••••••••••••"}},"c
+        x and both secrets are intact -- expected ["sk-judge-throwaway-a-much-longer-secret-value-0003","sk-judge-throwaway-alpha-0001"] got ["••••••••••••••••••••••••••••••••••••••••••••••••••","sk-judge-throwaway-alpha-0001"]
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped
+
+--- stderr ---
+(node:18636) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

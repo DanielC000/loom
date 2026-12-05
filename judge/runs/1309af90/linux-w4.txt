@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  role-less-session-busy-flag-and-last-activity-follow-its-turns  a session with no role has its row's busy flag set while a turn runs and cleared when it ends, and its last activity moves forward across the turn  (5 checks, 11105ms)
+PASS  idle-watcher-renudges-an-unreported-worker-after-its-idle-window-and-not-one-whose-own-report-is-queued  with a one-minute idle-worker window, a worker idle and unreported past it draws the did-NOT-report notice from the periodic watcher and not before the window, while a worker whose own progress report sits in the busy manager's queue is evaluated in the same pass and draws none  (11 checks, 143566ms)
+PASS  worker-report-repeated-byte-for-byte-after-a-crash-recovery-resume-is-dropped-but-not-one-that-changes-its-flag  after its worker crashed and the watchdog resumed it, an identical re-report is acknowledged and dropped without a second notice to the manager, while the same report re-sent with only the background flag added is accepted and delivered, and an identical re-report with no resume between is delivered too  (8 checks, 36506ms)
+PASS  worker-turn-end-without-a-report-draws-a-reminder-written-to-the-worker-after-two-minutes-and-not-for-a-reported-parked-or-taskless-worker  a worker whose turn ended on an in-progress card with no report is told by Loom itself, once and not through its manager, two minutes later to call worker_report, while a worker that reported done, one parked after a progress report and a taskless one are told nothing  (13 checks, 201801ms)
+PASS  idle-watcher-renudges-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-after-its-idle-window  a child stored with the retired operator role and a task, demoted to no role at the next boot and resumed, is on the live-worker list the periodic watcher walks: with a one-minute window it draws the did-NOT-report notice from the watcher while it sits idle  (11 checks, 128460ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+5/5 scenarios green, 48 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck

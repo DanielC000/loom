@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3744-status-home-refusal-never-read",
+  "firstPass": "killed",
+  "scenario": "rest-companion-status-of-a-disabled-companion-never-reads-alerting-or-home-refused-and-reads-both-again-when-re-enabled",
+  "check": "(setup) the enabled companion reads alerting with twenty owed and its planted-flagged home refused -- expected [true,true,20,true] got [true,true,20,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the enabled companion reads alerting with twenty owed and its planted-flagged home refused -- expected [true,true,20,true] got [true,true,20,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the enabled companion reads alerting with twenty owed and its planted-flagged home refused -- expected [true,true,20,true] got [true,true,20,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e240da9b0d3baf150d1d6442a174910134036ee7",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T07:57:12.645Z"
+ },
+ {
+  "id": "m3746-watcher-marks-a-companion-busy-for-six-seconds",
+  "firstPass": "killed",
+  "scenario": "rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine",
+  "check": "(1 setup) the first companion, busy through that tick with no rejection record in its transcript, is not marked exhausted -- expected [true,null] got [false,\"2026-12-01T09:54:50.795Z\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1 setup) the first companion, busy through that tick with no rejection record in its transcript, is not marked exhausted -- expected [true,null] got [false,\"2026-12-01T09:55:42.709Z\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1 setup) the first companion, busy through that tick with no rejection record in its transcript, is not marked exhausted -- expected [true,null] got [false,\"2026-12-01T09:56:34.225Z\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e240da9b0d3baf150d1d6442a174910134036ee7",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T07:57:12.645Z"
+ },
+ {
+  "id": "m3747-status-always-reads-voice-replies-off",
+  "firstPass": "killed",
+  "scenario": "ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command",
+  "check": "(/status) reads back what /voice and /lang set -- expected \"🔎 Voice replies: on · Language: pt-BR\" got \"🔎 Voice replies: off · Language: pt-BR\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(/status) reads back what /voice and /lang set -- expected \"🔎 Voice replies: on · Language: pt-BR\" got \"🔎 Voice replies: off · Language: pt-BR\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(/status) reads back what /voice and /lang set -- expected \"🔎 Voice replies: on · Language: pt-BR\" got \"🔎 Voice replies: off · Language: pt-BR\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e240da9b0d3baf150d1d6442a174910134036ee7",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T07:57:12.645Z"
+ }
+]

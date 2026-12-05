@@ -1,0 +1,398 @@
+[
+ {
+  "id": "m3080-an-answer-five-minutes-old-is-already-stuck",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "(later ticks) the first manager is still told each stuck question once, the young, pending, consumed and notice ones never -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was an",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(later ticks) the first manager is still told each stuck question once, the young, pending, consumed and notice ones never -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was an",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(later ticks) the first manager is still told each stuck question once, the young, pending, consumed and notice ones never -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was an",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3081-the-answered-stuck-watchdog-nudges-the-same-question-on-every-tick",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "(later ticks) the first manager is still told each stuck question once, the young, pending, consumed and notice ones never -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was an",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(later ticks) the first manager is still told each stuck question once, the young, pending, consumed and notice ones never -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was an",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(later ticks) the first manager is still told each stuck question once, the young, pending, consumed and notice ones never -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was an",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3082-the-answered-stuck-watchdog-ignores-a-managers-snooze",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "the snoozed, paused and done managers are told nothing though a tick judged their stuck questions -- expected [0,0,0] got [1,0,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the snoozed, paused and done managers are told nothing though a tick judged their stuck questions -- expected [0,0,0] got [1,0,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the snoozed, paused and done managers are told nothing though a tick judged their stuck questions -- expected [0,0,0] got [1,0,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3083-the-answered-stuck-nudge-names-the-question-id-in-place-of-its-title",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3222-the-answered-stuck-watchdog-ignores-a-human-pause",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "the snoozed, paused and done managers are told nothing though a tick judged their stuck questions -- expected [0,0,0] got [0,1,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the snoozed, paused and done managers are told nothing though a tick judged their stuck questions -- expected [0,0,0] got [0,1,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the snoozed, paused and done managers are told nothing though a tick judged their stuck questions -- expected [0,0,0] got [0,1,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3224-the-answered-stuck-scan-takes-a-consumed-or-notice-question-as-well",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3225-the-answered-stuck-watchdog-nudges-only-one-question-after-a-first-nudge",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3227-the-answered-stuck-nudge-carries-no-deferred-trigger-line",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "each of the two nudges carries one deferred-trigger line, naming the card bound to its own question and not the other's -- expected [[1,true,false],[1,true,false]] got [[0,null,null],[0,null,null]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each of the two nudges carries one deferred-trigger line, naming the card bound to its own question and not the other's -- expected [[1,true,false],[1,true,false]] got [[0,null,null],[0,null,null]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each of the two nudges carries one deferred-trigger line, naming the card bound to its own question and not the other's -- expected [[1,true,false],[1,true,false]] got [[0,null,null],[0,null,null]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3229-the-answered-stuck-scan-takes-a-pending-question-as-well",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ }
+]

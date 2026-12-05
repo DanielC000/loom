@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them  a ledger table from before the worker tip and worker branch columns opens in place: both columns are added once, the old row keeps its commit ids with both null, a further boot changes nothing, and a real landing afterwards writes the squash commit, the worker's head and its branch  (5 checks, 36389ms)
+        x the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",null,null],["09b20d174f01880cd2f89349c75939e33cdd7bd3","03628e228a6dc990eaa59a9c55800f699cf7668c","loom/139510967a2b"]] got [["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",null,null],["09b20d174f01880cd2f89349c75939e33cdd7bd3",null,"loom/139510967a2b"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:16500) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-bo-1795926477353.log
+
+EXIT=1

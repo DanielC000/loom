@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13788388KB min=2621440KB waited=4s at 2026-12-04T17:51:14.186Z
+OK   m4304-quarantine-raiser-verdict-is-served-to-any-batch  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x a batch of a different candidate set is refused with the standing reason -- expected {"error":"canonical repo is QUARANTINED after an earlier operat  671s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

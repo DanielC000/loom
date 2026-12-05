@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs  worker_merge on a one-file branch whose numstat or patch git call hangs answers an error after the daemon's git bound instead of hanging, and with only the name-status call hanging answers the review with its stat row and no file status  (7 checks, 89459ms)
+        x (e) a hung numstat call is intercepted once and the review answers an error, not a stat -- expected [true,"string",null] got [true,"undefined",[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:31056) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs: kept <home>\AppData\Local\Temp\judge-failures\mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs-1796231738199.log
+
+EXIT=1

@@ -1,0 +1,3 @@
+MemAvailable=11529832
+xtask check: ok
+EXIT=0

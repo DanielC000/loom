@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2595-a-wake-aimed-at-the-oldest-manager-leaves-its-trigger-there",
+  "firstPass": "killed",
+  "scenario": "db-resume-a-wake-aimed-at-the-oldest-of-two-recycled-managers-lands-on-the-newest-live-one-and-resumes-neither-stale-row",
+  "check": "it fired into the newest manager, is pointed at it, and neither stale manager was resumed -- expected [\"a27d3075-440b-4990-84d4-75600cda5d81\",\"a27d3075-440b-4990-84d4-75600cda5d81\",[1,1],[\"exited\",\"ex",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it fired into the newest manager, is pointed at it, and neither stale manager was resumed -- expected [\"4c1c5b1d-791d-40d6-a5c5-6d3e4bdc462f\",\"4c1c5b1d-791d-40d6-a5c5-6d3e4bdc462f\",[1,1],[\"exited\",\"ex",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it fired into the newest manager, is pointed at it, and neither stale manager was resumed -- expected [\"0b9d7537-91bf-41f0-8abc-878dd23a2c7c\",\"0b9d7537-91bf-41f0-8abc-878dd23a2c7c\",[1,1],[\"exited\",\"ex",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3514c4f8c41a5f104ce48f6cea5069f267da2cc1",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T13:18:39.520Z"
+ }
+]

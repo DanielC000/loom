@@ -1,0 +1,26 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-backup-c-a-backup-directory-that-cannot-be-made-does-not-stop-the-daemon  when the backups path is a plain file the boot snapshot fails and the daemon still comes up and keeps answering  (1 checks, 1250ms)
+        x (blocked) the daemon comes up although its backup directory cannot be made
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 1 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:3589) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-backup-c-a-backup-directory-that-cannot-be-made-does-not-stop-the-daemon: the daemon exited (code 1, signal null); stderr tail: db-backup.js:60:12)
+    at main (file://<home>/work/loom/loom/packages/daemon/.judge-mutant-m4238-a-failed-backup-stops-the-boot/index.js:154:15)
+    at file://<home>/work/loom/loom/packages/daemon/.judge-mutant-m4238-a-failed-backup-stops-the-boot/index.js:2238:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  errno: -20,
+  code: 'ENOTDIR',
+  syscall: 'mkdir',
+  path: '/tmp/lj-qVhm05/h/backups/auto'
+}
+
+[diag] db-backup-c-a-backup-directory-that-cannot-be-made-does-not-stop-the-daemon: kept /tmp/judge-failures/db-backup-c-a-backup-directory-that-cannot-be-made-does-not-stop-the-daemon-1796276777667.log
+
+EXIT=1

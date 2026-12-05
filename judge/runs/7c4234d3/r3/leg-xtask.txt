@@ -1,0 +1,11 @@
+# command: nice -n 10 cargo xtask ci
+# cwd: <home>/loom-judge/r-7c4234d3-d7e1
+# TMPDIR: <home>/loom-judge/r-7c4234d3-d7e1-tmp
+# source sha: c49a7f3b36d492b3ac361a8ffe7c8402a03f84ca
+# MemAvailable kB at start: 11417872
+xtask check: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+xtask ci: ok
+EXIT=0

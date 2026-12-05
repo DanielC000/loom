@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2327-owner-message-latest-wins",
+  "firstPass": "killed",
+  "scenario": "rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition",
+  "check": "(S5) three owner messages surface the first one with a count of three -- expected [\"the REAL request\",3] got [\"thanks\",3]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S5) three owner messages surface the first one with a count of three -- expected [\"the REAL request\",3] got [\"thanks\",3]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S5) three owner messages surface the first one with a count of three -- expected [\"the REAL request\",3] got [\"thanks\",3]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fa733eac1bb05c8ce45ada9586cfc0e3126b6996",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2328-idle-report-surfaces-the-episode-every-park",
+  "firstPass": "killed",
+  "scenario": "rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition",
+  "check": "(S3) a second park with no new owner message surfaces nothing -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S3) a second park with no new owner message surfaces nothing -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S3) a second park with no new owner message surfaces nothing -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fa733eac1bb05c8ce45ada9586cfc0e3126b6996",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2329-working-report-surfaces-the-episode",
+  "firstPass": "killed",
+  "scenario": "rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition",
+  "check": "(S6) working neither surfaces the episode -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S6) working neither surfaces the episode -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S6) working neither surfaces the episode -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fa733eac1bb05c8ce45ada9586cfc0e3126b6996",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2350-tasks-create-leaves-the-episode-open",
+  "firstPass": "killed",
+  "scenario": "rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition",
+  "check": "(M1) and closes the episode before any park -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(M1) and closes the episode before any park -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(M1) and closes the episode before any park -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fa733eac1bb05c8ce45ada9586cfc0e3126b6996",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ }
+]

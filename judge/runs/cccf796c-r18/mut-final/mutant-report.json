@@ -1,0 +1,794 @@
+[
+ {
+  "id": "m3956-a-stranded-predecessor-stays-archived",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner",
+  "check": "the predecessor is on the live list, exited, with the whole banner -- expected [\"exited\",\"[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor d7eb6eda never reached SessionStart, and this predecessor is al",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor is on the live list, exited, with the whole banner -- expected [\"exited\",\"[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor 1fc33103 never reached SessionStart, and this predecessor is al",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor is on the live list, exited, with the whole banner -- expected [\"exited\",\"[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor 728c5b21 never reached SessionStart, and this predecessor is al",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3957-the-stranded-banner-loses-its-closing-sentence",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner",
+  "check": "the predecessor is on the live list, exited, with the whole banner -- expected [\"exited\",\"[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor 1c35b90d never reached SessionStart, and this predecessor is al",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor is on the live list, exited, with the whole banner -- expected [\"exited\",\"[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor 7aa2316f never reached SessionStart, and this predecessor is al",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor is on the live list, exited, with the whole banner -- expected [\"exited\",\"[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor 345e8726 never reached SessionStart, and this predecessor is al",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3958-the-stranded-event-names-no-successor",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner",
+  "check": "exactly one stranded event names the successor -- expected [1,{\"deadSuccessorId\":\"3dc634ea-9809-4bed-b8fc-8412fd550a31\"}] got [1,{}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one stranded event names the successor -- expected [1,{\"deadSuccessorId\":\"1e8b6aae-9864-4a13-9180-0bf1128b5175\"}] got [1,{}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one stranded event names the successor -- expected [1,{\"deadSuccessorId\":\"e65f3c7a-e1e1-4acf-ae68-a58cbd62e024\"}] got [1,{}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3959-a-stranded-lineage-keeps-its-settle-marker",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner",
+  "check": "the settle marker is cleared and no fleet-recovered event exists -- expected [null,0] got [\"7fde3757-0819-496c-ad7e-670cd9c704eb\",0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the settle marker is cleared and no fleet-recovered event exists -- expected [null,0] got [\"f19f6ccf-f77b-4bb5-a99f-c48f3f8d214c\",0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the settle marker is cleared and no fleet-recovered event exists -- expected [null,0] got [\"3854c30f-9243-4807-b98d-7ded79b4539d\",0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3960-a-missing-engine-transcript-still-counts-as-resumable",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner",
+  "check": "the wake stays on the successor, which stays linked to the predecessor -- expected [[\"wake of the stranded lineage\"],0,\"53f04c68-599e-42c5-b36d-452dfe914883\"] got [[],1,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the wake stays on the successor, which stays linked to the predecessor -- expected [[\"wake of the stranded lineage\"],0,\"f17c5b62-6ea2-47a8-bb4e-fabf3a7f001f\"] got [[],1,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the wake stays on the successor, which stays linked to the predecessor -- expected [[\"wake of the stranded lineage\"],0,\"6f562ae9-f2dd-434b-a8a2-3b1fd3fdfde4\"] got [[],1,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3961-a-recovered-lineage-leaves-the-wake-on-the-successor",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it",
+  "check": "the wake is back on the predecessor and the successor holds none -- expected [[\"wake of the recovered lineage\"],0] got [[],1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the wake is back on the predecessor and the successor holds none -- expected [[\"wake of the recovered lineage\"],0] got [[],1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the wake is back on the predecessor and the successor holds none -- expected [[\"wake of the recovered lineage\"],0] got [[],1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3963-a-recovered-successor-is-not-archived",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it",
+  "check": "the successor carries the recycle-failed reason and one retirement event names it and the predecessor -- expected [\"[loom:recycle-failed] this session never reached ready — its recycle predecessor af3e847b has recovered (or remains) the fleet owner; this session is not resumable.\",[[\"987a8766-c92e-45cf-8",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor carries the recycle-failed reason and one retirement event names it and the predecessor -- expected [\"[loom:recycle-failed] this session never reached ready — its recycle predecessor 59b7046d has recovered (or remains) the fleet owner; this session is not resumable.\",[[\"b4604632-c68a-41b1-b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor carries the recycle-failed reason and one retirement event names it and the predecessor -- expected [\"[loom:recycle-failed] this session never reached ready — its recycle predecessor 629a7c72 has recovered (or remains) the fleet owner; this session is not resumable.\",[[\"95cf8378-0e06-4c9c-b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3964-the-recovered-event-says-the-predecessor-is-not-live",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it",
+  "check": "exactly one fleet-recovered event names the dead successor, the predecessor live again and no reparented worker -- expected [1,{\"deadSuccessorId\":\"97f1a9be-b2a1-46f3-b84d-f832c8667074\",\"oldStillLive\":true,\"reparentedWorkers\":0}] got [1,{\"deadSuccessorId\":\"97f1a9be-b2a1-46f3-b84d-f832c8667074\",\"oldStillLive\":false,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one fleet-recovered event names the dead successor, the predecessor live again and no reparented worker -- expected [1,{\"deadSuccessorId\":\"64e859f3-300f-4e42-9d78-b09db2b9bc91\",\"oldStillLive\":true,\"reparentedWorkers\":0}] got [1,{\"deadSuccessorId\":\"64e859f3-300f-4e42-9d78-b09db2b9bc91\",\"oldStillLive\":false,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one fleet-recovered event names the dead successor, the predecessor live again and no reparented worker -- expected [1,{\"deadSuccessorId\":\"73c24bea-b9b4-4fa8-8d8c-7bea180f35cc\",\"oldStillLive\":true,\"reparentedWorkers\":0}] got [1,{\"deadSuccessorId\":\"73c24bea-b9b4-4fa8-8d8c-7bea180f35cc\",\"oldStillLive\":false,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3965-the-recycle-failed-nudge-names-another-cause",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it",
+  "check": "the resumed predecessor is given the recycle-failed nudge naming the successor -- sinceBootMs=60101 firstPrompt=+9067ms lastHook=+9276ms engineTail=[+0ms boot, +407ms hook-start:SessionStart, +519ms hook:SessionStart, +8919ms stdin-raw, +9066ms stdin-raw, +9067ms prompt, +9171ms ho",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the resumed predecessor is given the recycle-failed nudge naming the successor -- sinceBootMs=60077 firstPrompt=+9070ms lastHook=+9289ms engineTail=[+0ms boot, +411ms hook-start:SessionStart, +532ms hook:SessionStart, +8911ms stdin-raw, +9069ms stdin-raw, +9070ms prompt, +9179ms ho",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the resumed predecessor is given the recycle-failed nudge naming the successor -- sinceBootMs=60115 firstPrompt=+9087ms lastHook=+9303ms engineTail=[+0ms boot, +418ms hook-start:SessionStart, +537ms hook:SessionStart, +8923ms stdin-raw, +9086ms stdin-raw, +9087ms prompt, +9194ms ho",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3966-a-recovered-lineage-keeps-its-settle-marker",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it",
+  "check": "the predecessor is live again and the settle marker is cleared -- expected [\"live\",null] got [\"live\",\"e758376c-4741-4f55-b66d-33fc5b3774e4\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor is live again and the settle marker is cleared -- expected [\"live\",null] got [\"live\",\"ae112c9a-3e3f-45e7-aa61-88dbf77f5269\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor is live again and the settle marker is cleared -- expected [\"live\",null] got [\"live\",\"b41355d2-cea2-4974-9297-ec99247f3517\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3968-both-kinds-defer-against-the-manager-cap",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once",
+  "check": "the first auditor fired once, with the manager cap full, and holds one auditor session -- expected [1,[\"auditor\"],0] got [0,[],1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first auditor fired once, with the manager cap full, and holds one auditor session -- expected [1,[\"auditor\"],0] got [0,[],1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first auditor fired once, with the manager cap full, and holds one auditor session -- expected [1,[\"auditor\"],0] got [0,[],1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3969-a-deferred-schedule-ends-the-pass",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once",
+  "check": "the first auditor fired once, with the manager cap full, and holds one auditor session -- expected [1,[\"auditor\"],0] got [0,[],0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first auditor fired once, with the manager cap full, and holds one auditor session -- expected [1,[\"auditor\"],0] got [0,[],0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first auditor fired once, with the manager cap full, and holds one auditor session -- expected [1,[\"auditor\"],0] got [0,[],0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3970-a-fire-is-not-counted-against-its-budget-within-the-pass",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once",
+  "check": "the second manager is deferred once, session-less, by the manager cap, and never fired -- expected [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],0,0] got [[],1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the second manager is deferred once, session-less, by the manager cap, and never fired -- expected [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],0,0] got [[],1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the second manager is deferred once, session-less, by the manager cap, and never fired -- expected [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],0,0] got [[],1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3971-a-deferral-is-filed-on-every-pass",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once",
+  "check": "that later pass re-read both earlier deferred schedules, filed nothing more for them and left the first one's stamp -- expected [1,1,true] got [2,2,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "that later pass re-read both earlier deferred schedules, filed nothing more for them and left the first one's stamp -- expected [1,1,true] got [2,2,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "that later pass re-read both earlier deferred schedules, filed nothing more for them and left the first one's stamp -- expected [1,1,true] got [2,2,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3972-a-changed-deferral-reason-is-not-filed-again",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-deferral-is-filed-again-when-its-reason-changes-between-passes-and-stamps-the-new-time",
+  "check": "two deferral events were filed, one per reason, in order -- expected [[\"manager\",\"manager cap (1) reached\"],[\"auditor\",\"auditor budget (1) reached\"]] got [[\"manager\",\"manager cap (1) reached\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "two deferral events were filed, one per reason, in order -- expected [[\"manager\",\"manager cap (1) reached\"],[\"auditor\",\"auditor budget (1) reached\"]] got [[\"manager\",\"manager cap (1) reached\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "two deferral events were filed, one per reason, in order -- expected [[\"manager\",\"manager cap (1) reached\"],[\"auditor\",\"auditor budget (1) reached\"]] got [[\"manager\",\"manager cap (1) reached\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3973-a-live-workspace-auditor-does-not-use-the-auditor-budget",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-workspace-auditor-fills-the-shared-auditor-budget-and-a-manager-after-the-deferred-auditor-still-fires",
+  "check": "the auditor schedule is deferred once by the shared budget and holds no session -- expected [[[\"\",\"0 0 1 1 *\",\"auditor\",\"auditor budget (1) reached\"]],0] got [[],1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the auditor schedule is deferred once by the shared budget and holds no session -- expected [[[\"\",\"0 0 1 1 *\",\"auditor\",\"auditor budget (1) reached\"]],0] got [[],1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the auditor schedule is deferred once by the shared budget and holds no session -- expected [[[\"\",\"0 0 1 1 *\",\"auditor\",\"auditor budget (1) reached\"]],0] got [[],1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3974-the-boot-clears-an-enabled-schedules-deferral-without-recording-the-miss",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one",
+  "check": "the enabled schedule's due time moved to the next cron slot and its deferral became the miss, stamped later -- expected [\"2026-12-31T23:00:00.000Z\",\"missed — daemon down (was due 2026-12-02T03:27:06.987Z)\",true,null] got [\"2026-12-31T23:00:00.000Z\",null,true,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the enabled schedule's due time moved to the next cron slot and its deferral became the miss, stamped later -- expected [\"2026-12-31T23:00:00.000Z\",\"missed — daemon down (was due 2026-12-02T03:27:17.311Z)\",true,null] got [\"2026-12-31T23:00:00.000Z\",null,true,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the enabled schedule's due time moved to the next cron slot and its deferral became the miss, stamped later -- expected [\"2026-12-31T23:00:00.000Z\",\"missed — daemon down (was due 2026-12-02T03:27:28.006Z)\",true,null] got [\"2026-12-31T23:00:00.000Z\",null,true,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3975-the-boot-reconciles-a-schedule-that-is-not-yet-due",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one",
+  "check": "the schedule whose due time is in the future keeps its deferral and its due time and has no missed event -- expected [\"manager cap (1) reached\",\"2026-12-02T03:28:09.157Z\",\"2027-01-01T23:00:00.000Z\",0] got [\"missed — daemon down (was due 2027-01-01T23:00:00.000Z)\",\"2026-12-02T03:28:10.930Z\",\"2027-01-01T23:00",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the schedule whose due time is in the future keeps its deferral and its due time and has no missed event -- expected [\"manager cap (1) reached\",\"2026-12-02T03:28:19.419Z\",\"2027-01-01T23:00:00.000Z\",0] got [\"missed — daemon down (was due 2027-01-01T23:00:00.000Z)\",\"2026-12-02T03:28:21.193Z\",\"2027-01-01T23:00",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the schedule whose due time is in the future keeps its deferral and its due time and has no missed event -- expected [\"manager cap (1) reached\",\"2026-12-02T03:28:29.679Z\",\"2027-01-01T23:00:00.000Z\",0] got [\"missed — daemon down (was due 2027-01-01T23:00:00.000Z)\",\"2026-12-02T03:28:31.482Z\",\"2027-01-01T23:00",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d39789080a61ffecfe4c0d5e9969543048bd39d9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ }
+]

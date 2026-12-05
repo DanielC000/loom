@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-companion-memory-review-lists-reads-and-deletes-only-its-own-entries  the companion memory routes list an entry as name, description and pinned, return its full text, delete it and answer the updated list, keep every companion's store isolated, and answer 404 for an unknown session or name and 400 for a session that is not a companion  (9 checks, 5455ms)
+        x (1) the entry is gone from the store on disk and a re-read is 404 -- expected [false,404] got [true,200]
+        x (3) deleting an already-gone name is 404 -- expected 404 got 200
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:13334) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

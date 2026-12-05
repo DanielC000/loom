@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2583-a-human-revival-leaves-the-successor-dead",
+  "firstPass": "killed",
+  "scenario": "db-resume-lets-a-human-force-a-retired-recycle-successor-once-and-the-next-automatic-wake-refuses-it-again",
+  "check": "it is live again, healed to resumable, unarchived, and still holds its engine id -- expected [\"live\",\"resumable\",null,\"4d023928-8e14-43e0-b581-acecdef0c86f\"] got [\"live\",\"dead\",null,\"4d023928-8e14-43e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it is live again, healed to resumable, unarchived, and still holds its engine id -- expected [\"live\",\"resumable\",null,\"c6194721-8255-4c82-8628-6ad34ae4ff97\"] got [\"live\",\"dead\",null,\"c6194721-8255-4c8",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it is live again, healed to resumable, unarchived, and still holds its engine id -- expected [\"live\",\"resumable\",null,\"5692447b-c83a-464d-84e8-67b18abec3b8\"] got [\"live\",\"dead\",null,\"5692447b-c83a-464",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3d9df88bbb3ed838b24391866d65d6d146dec623",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T21:52:44.688Z"
+ }
+]

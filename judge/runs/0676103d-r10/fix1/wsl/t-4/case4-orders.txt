@@ -1,0 +1,21 @@
+2284 mutant(s): every find matches exactly once
+EXIT=0
+ALLDONE
+case4-1.txt
+directory order {"tries":1,"order":["561e1c61812fd02de60545e3.json","stale-395fce676635-c4-z.json"]}
+directory order {"tries":4,"order":["0-25a9aa3de922-c4-z.json","849843121c519f6c1cbac027.json"]}
+case4-2.txt
+directory order {"tries":1,"order":["7aeced627d177bf03cd69410.json","stale-fa0b9022cd39-c4-z.json"]}
+directory order {"tries":2,"order":["0-145d3872e64e-c4-z.json","39473cbe12d87d942997f00c.json"]}
+case4-3.txt
+directory order {"tries":1,"order":["5af68427b7387426c8983b36.json","stale-108abbd9d04f-c4-z.json"]}
+directory order {"tries":3,"order":["0-8a7d60510c5d-c4-z.json","6253713e7c59fc9fc587b626.json"]}
+case4-4.txt
+directory order {"tries":2,"order":["f3da6b845b4f98f2ce793b73.json","stale-a310b2eda757-c4-z.json"]}
+directory order {"tries":1,"order":["0-fbc0296a475b-c4-z.json","0406fb35144f0e6a83990ecc.json"]}
+case4-5.txt
+directory order {"tries":1,"order":["9e7fcb4d2de92a63ee69790a.json","stale-46c1f1422b16-c4-z.json"]}
+directory order {"tries":11,"order":["0-47470f8ee5ed-c4-z.json","7e3e954c3666711141111d88.json"]}
+case4-6.txt
+directory order {"tries":4,"order":["71ee728392357e5f1099b012.json","stale-324c2be6c91c-c4-z.json"]}
+directory order {"tries":1,"order":["0-1fe142247861-c4-z.json","2cc4a3498cefbad15e164335.json"]}

@@ -1,0 +1,42 @@
+chunk 13/24: 17 of 403 scenarios
+released-skills-views
+db-legacy-credential-requests-backfill-deliveries
+merge-solo-confirm-refuses-work-committed-after-the-review-until-it-is-re-reviewed
+mcp-manager-question-notice-advisory-and-bounded-pull
+mcp-lead-sets-and-clears-the-hold-flag-on-another-projects-card
+orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause
+connections-are-not-a-project-config-field
+companion-bindings-senders-home-pairing
+contract-manager-continuation-text
+e2e-connections-edit-and-oauth-scopes
+requests-question-resolve-uses-the-owners-words
+merge-quarantine-clear-by-id-and-by-path
+orch-peer-message-tools
+platform-project-init-archive-and-templates
+rest-schedules-crud
+session-stop-escalates-and-reaps-descendants
+mcp-mounts-follow-session-role
+
+(node:39391) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 1032ms)
+PASS  db-legacy-credential-requests-backfill-deliveries  answered and consumed credential Requests with no delivery rows are backfilled into deliveries once at boot (pending, provisioned and cancelled ones are not), keep their sealed bytes and answer time, a further boot adds none, and a table without undeliverable_notified_at or the provisioning columns opens in place  (15 checks, 9514ms)
+PASS  merge-solo-confirm-refuses-work-committed-after-the-review-until-it-is-re-reviewed  a worker commit made after the manager's worker_merge review makes the confirm refuse with a re-review message before the gate runs and land nothing, a repeat confirm is refused again, and a fresh review lets the same confirm land both commits  (7 checks, 25832ms)
+PASS  mcp-manager-question-notice-advisory-and-bounded-pull  a notice that carries action or fulfillmentTarget is filed with a non-blocking advisory (other shapes get none), and question_pull returns an oldest-first prefix within its size budget with a remaining count, consuming only what it returned  (17 checks, 5569ms)
+PASS  mcp-lead-sets-and-clears-the-hold-flag-on-another-projects-card  the Lead's project_task_update sets held true, sets it false, and leaves it alone when the patch omits it, on a card of another project  (4 checks, 4745ms)
+PASS  orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause  two worker_spawn calls fired together get distinct sessions, worktrees and branches, and the kill switch latches the global pause until resume  (7 checks, 6561ms)
+PASS  connections-are-not-a-project-config-field  a connections key in a project config is refused and stores nothing, whether it comes through the REST PATCH (400), the Platform Lead's project_configure or a manager's project_update  (6 checks, 9335ms)
+PASS  companion-bindings-senders-home-pairing  a chat binding needs a companion, a channel, a numeric DM chat id and a scope, a route binds once, allowed senders and pairing codes validate, and a home needs a live binding  (33 checks, 4671ms)
+PASS  contract-manager-continuation-text  the continuation a recycled manager's successor receives is pinned in full  (2 checks, 22569ms)
+PASS  e2e-connections-edit-and-oauth-scopes  a bearer edit moving the host persists without leaking the secret; an oauth2 google connection stores exactly the ticked scopes; an ssh edit of only the user keeps the pin while a host move needs a new one  (18 checks, 52ms)
+PASS  requests-question-resolve-uses-the-owners-words  question_resolve records the owner's own latest message as the answer, refuses without one, and never for an option that was not offered; clear-ssh-approval refuses a non-ssh request  (8 checks, 9345ms)
+PASS  merge-quarantine-clear-by-id-and-by-path  a latch is cleared by its id or by its recorded repo path (never by a wrong one), each answer names what was lifted, and a later raise on the same repo latches and clears again  (15 checks, 89884ms)
+PASS  orch-peer-message-tools  peer tools appear only once the owner links two projects; a manager messages its linked peer, cannot reach an unlinked, unknown or own project, and reads delivery status only for its own messages  (12 checks, 14098ms)
+PASS  platform-project-init-archive-and-templates  project_init builds a project under the sanctioned base, project_archive soft-archives it and refuses the reserved home, template_apply stands up a template once  (24 checks, 6127ms)
+PASS  rest-schedules-crud  schedule create/list/delete and unknown-delete is idempotent  (9 checks, 114ms)
+PASS  session-stop-escalates-and-reaps-descendants  a graceful stop of an engine that ignores Ctrl-C escalates to a hard kill, and no process of the session survives  (7 checks, 11382ms)
+PASS  mcp-mounts-follow-session-role  each session can reach exactly the MCP mounts its role was given, and no other router  (34 checks, 14929ms)
+
+17/17 scenarios green, 224 checks, 0 skipped
+CHUNK 13/24 EXIT=0
+SCRIPT_EXIT=0

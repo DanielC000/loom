@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched  a leftover temp latch at a repository's own hash that holds the record of another, resolvable or missing folder is armed at boot for that folder when its name is `.tmp-<pid>-<hex>` or `.tmp-safety-<pid>-<hex>`, while the same record under `.tmp-foo` is neither armed nor touched  (7 checks, 2736ms)
+        x (lax) the record under `.tmp-foo` is not armed: its folder is not listed -- expected undefined got {"id":"1b1cab3b5dfeed710f642eb1","ids":["1b1cab3b5dfeed710f642eb1"],"repoPath":"/tmp/ljr-suJ7fx/ghost-lax","branch":"zb","reason":"foreign record","opId":null,"enteredAt":1795870792258,"orphanLatchFiles":[],"placeholder":false,"registered":true}
+        x (lax) and the file is left on disk byte for byte as it was written -- expected "{\n  \"repoPath\": \"/tmp/ljr-suJ7fx/ghost-lax\",\n  \"branch\": \"zb\",\n  \"reason\": \"foreign record\",\n  \"enteredAt\": 1795870792258,\n  \"tokens\": [\n    \"tok-lax\"\n  ]\n}\n" got undefined
+        x (lax, missing folder) the record of a folder that does not exist under `.tmp-foo` is not armed either -- expected [null,"{\n  \"repoPath\": \"/tmp/judge-r8-never-exists-h\",\n  \"branch\": \"zb\",\n  \"reason\": \"foreign record\",\n  \"enteredAt\": 1795870792258,\n  \"tokens\": [\n    \"tok-z-lax\"\n  ]\n}\n"] got [{"id":"17f7862b74a893728a7c6482","ids":["17f7862b74a893728a7c6482"],"repoPath":"/tmp/judge-r8-never-exists-h","branch":"zb","reason":"foreign record","opId":null,"enteredAt":1795870792258,"orphanLatchFiles":[],"placeholder":false,"registered":false},"{\n  \"repoPath\": \"/tmp/judge-r8-never-exists-
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:184542) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched: kept /tmp/judge-failures/merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-n-1795870794400.log
+
+EXIT=1

@@ -1,0 +1,62 @@
+RAM-GATE FreePhysicalMemory=1101816KB min=524288KB waited=0s at 2026-12-05T10:55:59.604Z
+# command: nice -n 10 bash ../r-37730ff8-f3-judge2.sh slice
+# cwd: <home>/loom-judge/r-37730ff8-f3
+# TMPDIR: <home>/loom-judge/r-37730ff8-f3-tmp
+# source sha: 1060d799c14a5c50ea5a80a85caff397e56de1d4 tree: a901675081557fe68d6aa74ae1e3fb0797760130
+# MemAvailable kB at start: 11353424
+RAW-EQUAL   GET list (fresh) -> 200
+RAW-EQUAL   HEAD list
+RAW-EQUAL   POST create, name 5 -> 400
+RAW-EQUAL   POST create, name null -> 400
+RAW-EQUAL   POST create, no secret -> 401
+RAW-EQUAL   POST create, wrong secret -> 401
+RAW-EQUAL   POST create -> 201
+RAW-EQUAL   POST create, unnamed -> 201
+RAW-EQUAL   GET list -> 200
+RAW-EQUAL   POST edit, pause and rename -> 200
+RAW-EQUAL   POST edit, unknown status -> 400
+RAW-EQUAL   POST edit, status null -> 400
+RAW-EQUAL   POST edit, status Active -> 400
+RAW-EQUAL   POST edit, name 5 -> 200
+RAW-EQUAL   POST edit, empty body -> 200
+RAW-EQUAL   POST edit, unknown id -> 404
+RAW-EQUAL   POST edit, unknown id and bad status -> 404
+RAW-EQUAL   POST edit, no secret -> 401
+RAW-EQUAL   POST rotate -> 200
+RAW-EQUAL   POST rotate, unknown id -> 404
+RAW-EQUAL   POST edit, active again -> 200
+RAW-EQUAL   POST edit, revoked -> 200
+RAW-EQUAL   GET list (after the edits) -> 200
+RAW-EQUAL   DELETE, no secret -> 401
+RAW-EQUAL   DELETE -> 200
+RAW-EQUAL   DELETE again -> 404
+RAW-EQUAL   DELETE unknown id -> 404
+RAW-EQUAL   GET list (after the delete) -> 200
+RAW-EQUAL   POST no-such-token, malformed JSON -> 400
+RAW-EQUAL   POST no-such-token, text/plain -> 404
+RAW-EQUAL   POST no-such-token, application/xml -> 415
+RAW-EQUAL   POST no-such-token/rotate, malformed JSON -> 400
+RAW-EQUAL   POST no-such-token/rotate, text/plain -> 404
+RAW-EQUAL   POST no-such-token/rotate, application/xml -> 415
+RAW-EQUAL   DELETE no-such-token, malformed JSON -> 400
+RAW-EQUAL   DELETE no-such-token, text/plain -> 404
+RAW-EQUAL   DELETE no-such-token, application/xml -> 415
+RAW-EQUAL   DELETE, json content type and an empty body -> 400
+RAW-EQUAL   POST create, body [1] -> 201
+RAW-EQUAL   POST edit, body [1] -> 200
+RAW-EQUAL   POST create, body "x" -> 201
+RAW-EQUAL   POST edit, body "x" -> 200
+RAW-EQUAL   POST create, body null -> 201
+RAW-EQUAL   POST edit, body null -> 200
+RAW-EQUAL   POST create, body an empty body -> 400
+RAW-EQUAL   POST edit, body an empty body -> 400
+RAW-EQUAL   POST edit, name null -> 200
+RAW-EQUAL   POST create, escapes and non-ASCII in the name -> 201
+RAW-EQUAL   POST rotate, no secret -> 401
+RAW-EQUAL   POST edit, wrong secret -> 401
+RAW-EQUAL   POST rotate, wrong secret -> 401
+RAW-EQUAL   DELETE, wrong secret -> 401
+RAW-EQUAL   GET list (after the raw rows) -> 200
+compared 53 rows (reference TS daemon vs candidate, same fixture DB): all equal
+SLICE-EXIT=0
+EXIT=0

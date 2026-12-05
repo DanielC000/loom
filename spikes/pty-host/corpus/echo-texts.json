@@ -1,0 +1,11 @@
+[
+  "Spike kickoff. Reply with only the word OK.",
+  "short",
+  "exactly8",
+  "line one\nline two\r\nline three",
+  "emoji 😀 pair and ZWJ 👨‍👩‍👧 family",
+  "lone surrogate-free CJK 日本語のテキスト",
+  "tab\tand  double  spaces   and trailing space ",
+  "\u001b[200~ embedded bracket paste marker \u001b[201~",
+  "<pasted_content id=\"abc123\">\nwrapped\n</pasted_content id=\"abc123\">"
+]

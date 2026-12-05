@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3555-a-landing-path-divert-sends-no-nudge",
+  "firstPass": "killed",
+  "scenario": "db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event",
+  "check": "the refused landing files ONE more event, from the landing path with no source, for the stray branch's new tip, and one more nudge reaches the manager -- expected [1,[\"branch-diverted\"],\"judge-stray-b",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the refused landing files ONE more event, from the landing path with no source, for the stray branch's new tip, and one more nudge reaches the manager -- expected [1,[\"branch-diverted\"],\"judge-stray-b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the refused landing files ONE more event, from the landing path with no source, for the stray branch's new tip, and one more nudge reaches the manager -- expected [1,[\"branch-diverted\"],\"judge-stray-b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebd4b2c79d73e0dc07d969f771e3808391a76b9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3556-an-untrailered-forward-raw-write-is-ignored",
+  "firstPass": "killed",
+  "scenario": "db-mainline-divert-a-raw-write-made-while-the-checkout-was-diverted-is-still-caught-once-the-branch-is-back",
+  "check": "with the branch back the next boot files the raw write, high, from the old watermark to the written tip, as a second event, and the watermark is still the old one -- expected [2,\"high\",\"boot\",\"d8165be",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "with the branch back the next boot files the raw write, high, from the old watermark to the written tip, as a second event, and the watermark is still the old one -- expected [2,\"high\",\"boot\",\"dd16c8a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "with the branch back the next boot files the raw write, high, from the old watermark to the written tip, as a second event, and the watermark is still the old one -- expected [2,\"high\",\"boot\",\"550f6b0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebd4b2c79d73e0dc07d969f771e3808391a76b9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3557-the-worker-branch-column-is-added-with-a-default",
+  "firstPass": "killed",
+  "scenario": "db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed",
+  "check": "every old row keeps its commit ids and worker tip and reads null in the new branch column, the row with a worker tip included -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"000",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "every old row keeps its commit ids and worker tip and reads null in the new branch column, the row with a worker tip included -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"000",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "every old row keeps its commit ids and worker tip and reads null in the new branch column, the row with a worker tip included -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"000",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebd4b2c79d73e0dc07d969f771e3808391a76b9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3558-a-landing-writes-no-worker-branch",
+  "firstPass": "killed",
+  "scenario": "db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed",
+  "check": "it wrote a row with the squash commit, the worker's head and its branch beside the untouched old rows -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"000000000000000000000000000",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it wrote a row with the squash commit, the worker's head and its branch beside the untouched old rows -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"000000000000000000000000000",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it wrote a row with the squash commit, the worker's head and its branch beside the untouched old rows -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"000000000000000000000000000",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebd4b2c79d73e0dc07d969f771e3808391a76b9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ }
+]

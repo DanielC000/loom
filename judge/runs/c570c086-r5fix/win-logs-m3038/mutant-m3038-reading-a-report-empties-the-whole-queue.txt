@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one  a manager asleep holds the copies of a worker's progress report and its later done report; reading the latest report with worker_report_get drops only that copy, an unrelated queued message survives, reading the earlier report by id drops that copy too, re-reading changes nothing, the dropped copies' stored messages are marked handed off, and a third worker's unread report still reaches the manager  (15 checks, 139865ms)
+        x (a) its copy left the queue and the earlier report's copy, the direction and the control's copy stayed -- expected [0,1,1,1] got [0,0,0,0]
+        x (a) the dropped copy's stored message is marked handed off once and the unread ones' are not -- expected [1,0,0] got [0,0,0]
+        x (b) its copy left the queue as well, the direction and the control's copy stayed -- expected [0,1,1] got [0,0,0]
+        x (b) its stored message is marked handed off once -- expected 1 got 0
+        x (c) reading the latest report again returns it and drops nothing more -- expected ["b94ac25b-3d1e-4203-8f9a-529e5347f8ae",2,1] got ["b94ac25b-3d1e-4203-8f9a-529e5347f8ae",0,0]
+        ! Error: timed out waiting for the held report reaching the woken manager |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/039f51dfe346/judge/lib/client.mjs:30:9) |     at async receivedThrough (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/039f51dfe346/judge/scenarios/b1-idle-r5-purge.mjs:24:3) |     at async S.own [as run] (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/039f51dfe346/judge/scenarios/b1-idle-r5-purge.mjs:67:18)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:9236) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one: kept <home>\AppData\Local\Temp\judge-failures\report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report--1795832183955.log
+
+EXIT=1

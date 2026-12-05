@@ -1,0 +1,23 @@
+{
+  "isError": false,
+  "data": {
+    "state": "settled",
+    "gateType": "worker",
+    "admittedAt": "<ts>",
+    "outcome": "pass",
+    "passed": true,
+    "validatedHead": "<sha>",
+    "steps": [
+      {
+        "step": "node -e \"process.exit(0)\"",
+        "status": 0
+      }
+    ],
+    "proximity": {
+      "nearBudget": false,
+      "step": "node -e \"process.exit(0)\"",
+      "fraction": 0
+    },
+    "emittedBuild": "current (running code built <ts>)"
+  }
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2683-setup-project-init-accepts-a-repos-key",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Setup Assistant: project_init is listed and its schema has no repos -- [\"repos\",\"name\",\"kind\",\"dirName\",\"config\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_init is listed and its schema has no repos -- [\"repos\",\"name\",\"kind\",\"dirName\",\"config\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_init is listed and its schema has no repos -- [\"repos\",\"name\",\"kind\",\"dirName\",\"config\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fdf72d0952064a2f1fa9a1f666e1a477997ef9ae",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ }
+]

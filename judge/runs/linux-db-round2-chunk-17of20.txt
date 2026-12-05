@@ -1,0 +1,51 @@
+chunk 17/20: 22 of 445 scenarios
+oauth-callback-refuses-bad-requests
+db-legacy-credential-requests-backfill-deliveries
+db-legacy-tasks-oldest-shape-backfills-and-keeps-cas
+db-profile-roles-and-the-seeded-setup-and-workspace-auditor-rigs
+mcp-merge-by-a-foreign-manager-is-refused-and-never-cached
+mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck
+merge-review-diff-green-cleanup-and-conflict-path
+companion-config-create-needs-a-token-and-a-chat
+rest-the-clone-guard-refuses-a-platform-or-auditor-rig-and-no-other-role
+rest-task-delete-refuses-a-card-with-a-live-worker
+companion-read-levers-are-scoped-to-granted-projects
+contract-responses-workspace-auditor
+contract-tools-list-auditor
+e2e-gateway-token-gate-and-tiers
+requests-acknowledge-read-and-notices
+merge-confirm-behind-main-needs-a-git-identity
+orch-deploy-runs-the-human-set-command
+worker-message-drain-sender-and-bounds
+rest-unknown-route-404
+seq-session-lifecycle
+session-input-busy-cycle
+internal-routes-need-loopback-secret
+
+(node:42402) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 957ms)
+PASS  db-legacy-credential-requests-backfill-deliveries  answered and consumed credential Requests with no delivery rows are backfilled into deliveries once at boot (pending, provisioned and cancelled ones are not), keep their sealed bytes and answer time, a further boot adds none, and a table without undeliverable_notified_at or the provisioning columns opens in place  (15 checks, 9350ms)
+PASS  db-legacy-tasks-oldest-shape-backfills-and-keeps-cas  a tasks table with none of the migrated columns opens in place: version backfills to 1 and gates edits by compare-and-set, merge and deferral provenance read null and are never invented, a hold gains a human holder, and deferred defaults off and survives omitted patches  (19 checks, 6702ms)
+PASS  db-profile-roles-and-the-seeded-setup-and-workspace-auditor-rigs  the profile roles a human can save include setup and exclude auditor and unknown ones; a fresh home seeds the Setup Assistant (setup role, not browser capable) and the Workspace Auditor (workspace-auditor role, no skills, an icon) plus the Platform lead without the dev-only Platform audit, and resetting a tampered Setup Assistant restores its bundled description and icon  (11 checks, 2172ms)
+PASS  mcp-merge-by-a-foreign-manager-is-refused-and-never-cached  another project's manager is refused worker_merge, worker_merge_confirm and a merge_batch naming a worker it does not own, nothing lands, and the owner's own confirm afterwards lands the worker fresh instead of replaying the refusal  (8 checks, 28961ms)
+PASS  mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck  a card deferred until a request is answered reads stuck when that request was dismissed, never existed or is a notice, and not stuck while it is pending or once it is answered, and a gate-fail-naming deferral is never stuck even with a dismissed request's id as its key  (25 checks, 5141ms)
+PASS  merge-review-diff-green-cleanup-and-conflict-path  worker_merge reports the branch's files and diff, a green confirm removes the worktree and moves the card to done, and a conflicting branch is refused with the repo clean, nothing landed and the worktree kept  (12 checks, 42884ms)
+PASS  companion-config-create-needs-a-token-and-a-chat  creating a companion config without a bot token or without an allowed chat id is refused with a 400 naming the missing field, and nothing is stored  (9 checks, 58ms)
+PASS  rest-the-clone-guard-refuses-a-platform-or-auditor-rig-and-no-other-role  the Platform Lead's agent_clone refuses an agent whose rig has the platform role or the auditor role (the seeded Platform-audit rig) naming the role, and clones one whose rig has the workspace-auditor, setup, manager or worker role or none (the elevated-role rigs into the workspace home, where they may live), so the Workspace Auditor rig is not one of the elevated ones  (21 checks, 5644ms)
+PASS  rest-task-delete-refuses-a-card-with-a-live-worker  DELETE /api/tasks/:id removes a card and is idempotent on an unknown id, refuses with 400 and removes nothing while a live worker is bound to the card, and deletes it once that worker has stopped  (7 checks, 5086ms)
+PASS  companion-read-levers-are-scoped-to-granted-projects  sessions_status, decisions_list, decision_get, board_list, board_get and vault_lookup read only the granted projects, track what the owner was already told, and refuse an ungranted project, a notice and secret-shaped notes  (33 checks, 14301ms)
+PASS  contract-responses-workspace-auditor  the workspace auditor's session, skill and agent-prompt reads answer with their full pinned response shapes  (5 checks, 5536ms)
+PASS  contract-tools-list-auditor  an auditor's loom-tasks and loom-audit tools/list are pinned in full  (7 checks, 4580ms)
+PASS  e2e-gateway-token-gate-and-tiers  a remote request needs a valid gateway token (absent and wrong look identical), Tier-0 routes stay refused to a token holder, and the host must be the trusted one  (23 checks, 2144ms)
+PASS  requests-acknowledge-read-and-notices  a pending request can be snoozed and un-snoozed, marked read in a batch, and a notice is terminal until the human dismisses it  (19 checks, 4902ms)
+PASS  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere is refused with git's own identity error while the canonical repo has no git identity, leaves main untouched, and merges once it has one  (6 checks, 25114ms)
+PASS  orch-deploy-runs-the-human-set-command  deploy exists only while a human has set orchestration.deployCommand, runs it, reports success or the failing exit code with its output tail, is rate limited per manager and settles in gate_status  (12 checks, 5522ms)
+PASS  worker-message-drain-sender-and-bounds  queued agent messages from one sender coalesce into one turn up to a count and a byte bound; a different sender's message always gets its own turn  (6 checks, 33984ms)
+PASS  rest-unknown-route-404  unknown route returns 404 JSON error  (2 checks, 7ms)
+PASS  seq-session-lifecycle  seeded random session lifecycle sequences (seeds 20261111,20261115, 16-48 commands each, every command kind per seed): worker spawn (free, held, at the cap)/stop/recycle/resume and plain start/stop/resume/fork keep one live worker per task, the cap, and engine processes in step with the model  (52 checks, 162035ms)
+PASS  session-input-busy-cycle  composer input reaches the engine and the hook-driven busy flag cycles true -> false  (4 checks, 4836ms)
+PASS  internal-routes-need-loopback-secret  every /internal route except the hook relay refuses a caller without the loopback secret, reads included, and the secret opens the read-only quarantine list  (13 checks, 13ms)
+
+22/22 scenarios green, 314 checks, 0 skipped
+CHUNK 17/20 EXIT=0

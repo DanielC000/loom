@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3743-disabled-companion-reads-a-refused-home",
+  "firstPass": "killed",
+  "scenario": "rest-companion-status-of-a-disabled-companion-never-reads-alerting-or-home-refused-and-reads-both-again-when-re-enabled",
+  "check": "(5) the disabled companion is still listed with its turn counters but reads neither alerting nor a refused home -- expected [\"8f43a69b-7582-42ae-a65f-376fa91e452c\",false,21,1,21,false,false] got [\"8f43a69b-7582-42ae-a65f-376fa91e452c\",false,21,1,21,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) the disabled companion is still listed with its turn counters but reads neither alerting nor a refused home -- expected [\"546edcdb-026a-4313-b010-faa4f1155ea0\",false,21,1,21,false,false] got [\"546edcdb-026a-4313-b010-faa4f1155ea0\",false,21,1,21,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) the disabled companion is still listed with its turn counters but reads neither alerting nor a refused home -- expected [\"cb64f216-c3d5-4099-ae1b-68e3d58ae2b3\",false,21,1,21,false,false] got [\"cb64f216-c3d5-4099-ae1b-68e3d58ae2b3\",false,21,1,21,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T10:15:22.992Z"
+ },
+ {
+  "id": "m3744-status-home-refusal-never-read",
+  "firstPass": "killed",
+  "scenario": "rest-companion-status-of-a-disabled-companion-never-reads-alerting-or-home-refused-and-reads-both-again-when-re-enabled",
+  "check": "(setup) the enabled companion reads alerting with twenty owed and its planted-flagged home refused -- expected [true,true,20,true] got [true,true,20,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the enabled companion reads alerting with twenty owed and its planted-flagged home refused -- expected [true,true,20,true] got [true,true,20,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the enabled companion reads alerting with twenty owed and its planted-flagged home refused -- expected [true,true,20,true] got [true,true,20,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T10:15:22.992Z"
+ },
+ {
+  "id": "m3746-watcher-marks-a-companion-busy-for-six-seconds",
+  "firstPass": "killed",
+  "scenario": "rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine",
+  "check": "(1 setup) the first companion, busy through that tick with no rejection record in its transcript, is not marked exhausted -- expected [true,null] got [false,\"2026-12-01T10:25:18.557Z\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1 setup) the first companion, busy through that tick with no rejection record in its transcript, is not marked exhausted -- expected [true,null] got [false,\"2026-12-01T10:26:02.989Z\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1 setup) the first companion, busy through that tick with no rejection record in its transcript, is not marked exhausted -- expected [true,null] got [false,\"2026-12-01T10:26:47.259Z\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T10:15:22.992Z"
+ }
+]

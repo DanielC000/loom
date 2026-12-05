@@ -1,0 +1,3 @@
+OK   m3029-retained-nothing-protects-a-live-workers-worktree  exit=1  killed (rule-3 confirmed) by rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-as-a-verification-refusal: x (b) only the two stopped workers are listed: the live worker's worktree is left out -- expected [2,["266e4686-1bd3-45c3-b5ed-1ab27ae6deba","fff2336c  161s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

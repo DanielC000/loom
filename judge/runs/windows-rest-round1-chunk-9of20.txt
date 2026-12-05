@@ -1,0 +1,45 @@
+chunk 9/20: 19 of 381 scenarios
+merge-gate-status-and-gate-next
+companion-lead-mode-flag-rules
+db-legacy-pending-gate-ops-table-and-columns
+mcp-vault-path-never-aliases-or-contains-a-code-repo
+orch-worker-set-mode-validation-and-audit
+worker-run-gate-pins-the-test-concurrency-env
+rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change
+tasks-version-counter-is-content-only
+contract-batch-landing-commit-messages
+contract-tools-list-platform-dev
+e2e-fleet-requests-signal-push
+requests-input-and-note-only-answers
+mcp-manager-surface
+orch-project-update-and-archive
+worker-worktree-is-provisioned-per-worktree-without-secrets
+platform-git-and-vault-writes
+rest-orchestration-status
+session-spawn-env-scrub-and-disallowed-tools
+tasks-vault-write-grant
+
+(node:23768) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  merge-gate-status-and-gate-next  the merge-gate status reports cadence and counters, gate-next marks the next landing as gated, and unknown projects or repos are 404  (9 checks, 2423ms)
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 13180ms)
+PASS  db-legacy-pending-gate-ops-table-and-columns  a DB with no pending-gate-ops table gets one at boot, a table in its original seven-column shape gains state, project, surfaced and verdict columns with legacy rows read as surfaced and pending, and a row settled before the verdict columns existed keeps its state and reads no verdict  (5 checks, 17604ms)
+PASS  mcp-vault-path-never-aliases-or-contains-a-code-repo  REST project create and every surface that rebinds a vault path (a manager's, the Lead's, the Setup Assistant's and the REST patch) refuse a vault path equal to, inside or above the project's code repo and accept a distinct one, leaving the old path in place  (19 checks, 19568ms)
+PASS  orch-worker-set-mode-validation-and-audit  worker_set_mode refuses bypassPermissions, unknown modes, plan for a worker and a worker that is not the caller's, and every accepted call files a set_worker_mode event under the manager  (11 checks, 20826ms)
+PASS  worker-run-gate-pins-the-test-concurrency-env  the gate command a worker's run_gate runs sees exactly three test lanes in its environment  (3 checks, 29578ms)
+PASS  rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change  mergeGateInterval accepts 1..1000 integers over the human PATCH and refuses 0, 1001, 1.5, a string and null without changing the stored value, neither operator surface may set it or clear it by unset, prefix or replace, the status reports the resulting cadence, and a human cadence change (but not a no-op or an interval edit while the gate is on) clears a gate-next owed  (40 checks, 12812ms)
+PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 5283ms)
+PASS  contract-batch-landing-commit-messages  a batch landing keeps each branch's own commits, and the full message of every landed commit (the tip with its reserved trailers) is pinned  (3 checks, 54117ms)
+PASS  contract-tools-list-platform-dev  a platform lead's loom-platform tools/list on a dev daemon (LOOM_DEV=1), with its dev-gated tools, is pinned in full  (7 checks, 7077ms)
+PASS  e2e-fleet-requests-signal-push  /ws/fleet pushes a contentless {t:questions} frame on a new Request and again when it is answered  (7 checks, 8709ms)
+PASS  requests-input-and-note-only-answers  an input ask takes a free-text note, a decision with options also accepts a note alone, and an option on an option-less ask is refused  (7 checks, 6499ms)
+PASS  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 11599ms)
+PASS  orch-project-update-and-archive  project_update renames the manager's own project and refuses another; project_archive archives it  (7 checks, 6754ms)
+PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 20438ms)
+PASS  platform-git-and-vault-writes  git_create_branch, git_checkout, git_commit and git_push act on the project's repo and refuse unsafe input; vault_write confines itself to the vault and commits  (27 checks, 12569ms)
+PASS  rest-orchestration-status  orchestration status and gate queue report an idle fresh daemon  (3 checks, 18ms)
+PASS  session-spawn-env-scrub-and-disallowed-tools  the engine's env drops the daemon's inherited Claude and Anthropic variables, and each role gets its own --disallowedTools set  (12 checks, 13997ms)
+PASS  tasks-vault-write-grant  vault_write appears only under a profile that grants it, writes and commits a note inside the project's vault, and refuses escapes, backslashes, directories and a project with no vault  (15 checks, 16240ms)
+
+19/19 scenarios green, 225 checks, 0 skipped
+CHUNK 9/20 EXIT=0

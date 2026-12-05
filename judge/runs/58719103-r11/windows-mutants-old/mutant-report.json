@@ -1,0 +1,1270 @@
+[
+ {
+  "id": "m2840-a-report-never-wakes-a-parked-manager",
+  "firstPass": "killed",
+  "scenario": "mcp-a-done-report-to-a-live-idle-manager-is-delivered-live-and-wakes-a-manager-that-reported-waiting",
+  "check": "(2) the parked manager is nudged again once the report has been delivered -- 445-f0e8-40bd-bc8a-a1d2dc1a3bfd Stop session_id=b8721bde-7205-4599-b61c-fb76adfcecd8",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the parked manager is nudged again once the report has been delivered -- d65-7234-4244-848e-023b46b998eb Stop session_id=be0688a8-5927-449f-9f71-04a95fc90178",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the parked manager is nudged again once the report has been delivered -- 5e7-9a4e-48f8-a223-56ee10f55ec1 Stop session_id=60b0dbe8-f9a0-4ce0-8004-e61e66cd2b4f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2841-a-report-with-no-live-taker-files-no-wake-trigger",
+  "firstPass": "killed",
+  "scenario": "mcp-a-done-report-to-an-exited-manager-is-boarded-moves-the-card-to-review-and-files-a-wake-trigger-under-the-manager",
+  "check": "(3) one worker_report_undelivered event is filed under the manager -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) one worker_report_undelivered event is filed under the manager -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) one worker_report_undelivered event is filed under the manager -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2842-a-report-delivered-live-is-answered-queued",
+  "firstPass": "killed",
+  "scenario": "mcp-a-done-report-to-a-live-idle-manager-is-delivered-live-and-wakes-a-manager-that-reported-waiting",
+  "check": "(1) a done report to a live idle manager is accepted and delivered live -- expected [true,\"delivered-live\"] got [true,\"queued\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a done report to a live idle manager is accepted and delivered live -- expected [true,\"delivered-live\"] got [true,\"queued\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a done report to a live idle manager is accepted and delivered live -- expected [true,\"delivered-live\"] got [true,\"queued\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2843-a-report-with-no-live-taker-is-answered-queued",
+  "firstPass": "killed",
+  "scenario": "mcp-a-done-report-to-an-exited-manager-is-boarded-moves-the-card-to-review-and-files-a-wake-trigger-under-the-manager",
+  "check": "(3) a report with no live taker is accepted and boarded -- expected [true,\"boarded\"] got [true,\"queued\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) a report with no live taker is accepted and boarded -- expected [true,\"boarded\"] got [true,\"queued\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) a report with no live taker is accepted and boarded -- expected [true,\"boarded\"] got [true,\"queued\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2844-an-unconfirmed-delivery-is-a-fixed-zero",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed",
+  "check": "(2) a later read is larger, so it is elapsed time and not a stuck marker -- [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) a later read is larger, so it is elapsed time and not a stuck marker -- [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) a later read is larger, so it is elapsed time and not a stuck marker -- [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2845-an-unconfirmed-delivery-never-reads-null-after-the-confirmation",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed",
+  "check": "(1) before any message an idle worker reads unconfirmedDeliveryMs null -- expected null got 285",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) before any message an idle worker reads unconfirmedDeliveryMs null -- expected null got 330",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) before any message an idle worker reads unconfirmedDeliveryMs null -- expected null got 318",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2846-an-unconfirmed-delivery-always-reads-null",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed",
+  "check": "(2) worker_list reads a real elapsed number while the confirmation is held back -- null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) worker_list reads a real elapsed number while the confirmation is held back -- null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) worker_list reads a real elapsed number while the confirmation is held back -- null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2847-worker-list-reads-no-unconfirmed-delivery",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed",
+  "check": "(2) worker_list reads a real elapsed number while the confirmation is held back -- null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) worker_list reads a real elapsed number while the confirmation is held back -- null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) worker_list reads a real elapsed number while the confirmation is held back -- null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2848-worker-status-reads-no-unconfirmed-delivery",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed",
+  "check": "(3) worker_status reads the same outstanding signal with the composer clean -- [null,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) worker_status reads the same outstanding signal with the composer clean -- [null,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) worker_status reads the same outstanding signal with the composer clean -- [null,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2849-my-context-reads-no-unconfirmed-delivery",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed",
+  "check": "(3) and the worker's own my_context reads it too -- [null,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) and the worker's own my_context reads it too -- [null,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) and the worker's own my_context reads it too -- [null,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2941-a-queued-report-files-the-wake-trigger",
+  "firstPass": "killed",
+  "scenario": "mcp-a-done-report-to-a-live-busy-manager-is-queued-and-files-no-wake-trigger",
+  "check": "(1) no worker_report_undelivered event is filed for a manager whose queue will drain -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) no worker_report_undelivered event is filed for a manager whose queue will drain -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) no worker_report_undelivered event is filed for a manager whose queue will drain -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2942-a-boarded-report-files-no-wake-trigger",
+  "firstPass": "killed",
+  "scenario": "mcp-a-done-report-to-an-exited-manager-is-boarded-moves-the-card-to-review-and-files-a-wake-trigger-under-the-manager",
+  "check": "(3) one worker_report_undelivered event is filed under the manager -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) one worker_report_undelivered event is filed under the manager -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) one worker_report_undelivered event is filed under the manager -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2061-a-stored-message-without-a-route-key-cannot-be-redriven",
+  "firstPass": "killed",
+  "scenario": "db-a-stored-message-without-a-route-key-is-redriven-as-a-plain-nudge",
+  "check": "the route-less stored message reaches the recipient exactly once and is marked delivered -- expected [1,true] got [0,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the route-less stored message reaches the recipient exactly once and is marked delivered -- expected [1,true] got [0,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the route-less stored message reaches the recipient exactly once and is marked delivered -- expected [1,true] got [0,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2062-a-wake-nudge-is-never-stored-when-it-is-held",
+  "firstPass": "killed",
+  "scenario": "db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end",
+  "check": "the wake that fell due mid-turn is stored as a queued message",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the wake that fell due mid-turn is stored as a queued message",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the wake that fell due mid-turn is stored as a queued message",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m1699-a-blank-handoff-summary-is-accepted-for-a-worker",
+  "firstPass": "killed",
+  "scenario": "db-a-blank-handoff-refuses-a-recycle-before-anything-is-torn-down",
+  "check": "a blank handoff summary is refused every time with its own reason -- expected [\"handoffSummary (or continuationPrompt) is required\",\"handoffSummary must not be blank\",\"handoffSummary must not be blank",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a blank handoff summary is refused every time with its own reason -- expected [\"handoffSummary (or continuationPrompt) is required\",\"handoffSummary must not be blank\",\"handoffSummary must not be blank",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a blank handoff summary is refused every time with its own reason -- expected [\"handoffSummary (or continuationPrompt) is required\",\"handoffSummary must not be blank\",\"handoffSummary must not be blank",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2060-a-blank-continuation-prompt-is-accepted-for-a-manager",
+  "firstPass": "killed",
+  "scenario": "db-a-blank-handoff-refuses-a-recycle-before-anything-is-torn-down",
+  "check": "a blank continuation prompt is refused every time with its own reason -- expected [\"continuationPrompt (or handoffSummary) is required\",\"continuationPrompt must not be blank\"] got [\"continuationPrompt",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a blank continuation prompt is refused every time with its own reason -- expected [\"continuationPrompt (or handoffSummary) is required\",\"continuationPrompt must not be blank\"] got [\"continuationPrompt",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a blank continuation prompt is refused every time with its own reason -- expected [\"continuationPrompt (or handoffSummary) is required\",\"continuationPrompt must not be blank\"] got [\"continuationPrompt",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m1696-a-recycle-re-stores-the-held-message-for-the-predecessor",
+  "firstPass": "killed",
+  "scenario": "db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor",
+  "check": "a stored message names the successor as recipient with the worker as sender and the report event's id -- expected [true,\"dcef2ff1-434a-4033-8f08-c8f8f6e7f12a\",\"agent\",true] got [false,null,null,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a stored message names the successor as recipient with the worker as sender and the report event's id -- expected [true,\"1ca2d4b4-18d6-4573-97de-86b31104d737\",\"agent\",true] got [false,null,null,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a stored message names the successor as recipient with the worker as sender and the report event's id -- expected [true,\"5486de6d-fb7c-4536-af14-7abfca81d32b\",\"agent\",true] got [false,null,null,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m1697-a-recycle-re-stores-the-held-message-from-the-system",
+  "firstPass": "killed",
+  "scenario": "db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor",
+  "check": "a stored message names the successor as recipient with the worker as sender and the report event's id -- expected [true,\"5f5b99e8-0370-42cf-b357-1d95c2d77217\",\"agent\",true] got [true,\"system\",\"agent\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a stored message names the successor as recipient with the worker as sender and the report event's id -- expected [true,\"d9c0abeb-db3e-459e-b2b8-f8b91355bc88\",\"agent\",true] got [true,\"system\",\"agent\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a stored message names the successor as recipient with the worker as sender and the report event's id -- expected [true,\"052ea5d6-359b-45b9-8dd8-24c405188e16\",\"agent\",true] got [true,\"system\",\"agent\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m1698-a-recycle-re-stores-the-held-report-without-its-event-id",
+  "firstPass": "killed",
+  "scenario": "db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor",
+  "check": "a stored message names the successor as recipient with the worker as sender and the report event's id -- expected [true,\"8ea7fc14-9b48-4525-b3cd-c0f1fd6ce5d4\",\"agent\",true] got [true,\"8ea7fc14-9b48-45",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a stored message names the successor as recipient with the worker as sender and the report event's id -- expected [true,\"faa866f7-fa9b-481e-926e-5bcac458724c\",\"agent\",true] got [true,\"faa866f7-fa9b-48",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a stored message names the successor as recipient with the worker as sender and the report event's id -- expected [true,\"dd7d8707-868a-44e4-86db-ca4f3b805adc\",\"agent\",true] got [true,\"dd7d8707-868a-44",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m1695-a-resume-does-not-redrive-the-stored-messages",
+  "firstPass": "killed",
+  "scenario": "db-a-report-held-for-a-stopped-manager-is-redriven-once-when-it-is-resumed",
+  "check": "after the resume the report was handed over exactly once and is marked delivered -- expected [1,true] got [0,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "after the resume the report was handed over exactly once and is marked delivered -- expected [1,true] got [0,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "after the resume the report was handed over exactly once and is marked delivered -- expected [1,true] got [0,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m1691-a-held-report-is-queued-as-a-warning",
+  "firstPass": "killed",
+  "scenario": "db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash",
+  "check": "it is agent-kind, from the reporting worker, and carries the report event's id -- expected [\"agent\",\"31acb0f3-7af7-4255-9934-6c91d6d31dc4\",\"2da9eb21-90d9-4bca-8c98-6cbfa2f53ecd\",\"9e1199bc-54d8-4e07-92",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it is agent-kind, from the reporting worker, and carries the report event's id -- expected [\"agent\",\"445caf68-7761-429d-b7cb-66fc2f3e1024\",\"5cff6ab9-90c2-4e2c-9d7f-89e8b4cc1326\",\"3d1be963-4b93-4f82-9b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it is agent-kind, from the reporting worker, and carries the report event's id -- expected [\"agent\",\"a9b5a0c4-267b-4f40-85b9-cfb3611e3e7f\",\"0ad9c891-4712-40ec-b2ba-6703fc1164db\",\"e861b3db-fb89-42c8-8e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m1692-a-held-report-is-stored-from-the-system",
+  "firstPass": "killed",
+  "scenario": "db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash",
+  "check": "it is agent-kind, from the reporting worker, and carries the report event's id -- expected [\"agent\",\"6d3805e5-29bd-4972-bafd-122397d39560\",\"ab81e065-8506-4a1c-8f05-071c53b1f3e4\",\"93abb346-b498-4690-86",
+  "error": null,
+  "confirmation": {
+   "status": "unconfirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it is agent-kind, from the reporting worker, and carries the report event's id -- expected [\"agent\",\"c35457cd-472e-4926-a01f-be05cdaddd78\",\"1edbbb32-3ad8-4b98-abe2-3460505858f6\",\"6fc24d99-bec2-4674-97",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "other",
+     "check": null,
+     "error": "exit 3221225794"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m1693-the-stored-report-loses-its-report-event-id",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m1694-a-stored-queued-message-is-never-redriven",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2081-a-manager-recycle-leaves-its-cap-queued-spawn-behind",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2082-a-manager-recycle-leaves-its-poll-job-on-the-predecessor",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2083-a-worker-recycle-leaves-its-webhook-on-the-predecessor",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2084-a-worker-recycle-drops-the-cut-base",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2085-a-worker-recycle-invents-a-cut-base-for-a-legacy-worker",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2086-a-lead-recycle-leaves-its-event-trigger-on-the-predecessor",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2087-a-lead-recycle-leaves-its-question-with-the-predecessor",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2088-an-inherited-peer-message-is-carried-bare",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2089-every-carried-message-is-labelled-as-an-inherited-peer-message",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2090-a-carried-warning-is-stored-again-without-its-kind",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2091-a-carried-message-loses-its-give-up-chain-depth",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2280-a-resume-of-a-live-session-answers-a-row-without-its-cut-base",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2281-a-resume-of-a-live-session-clears-its-stored-cut-base",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2282-a-resume-of-a-live-session-answers-another-row",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2317-a-gate-notice-handed-over-at-once-leaves-the-fallback-wake-pending",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2298-a-held-gate-notice-leaves-the-fallback-wake-pending",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2299-a-gate-notice-never-cancels-the-fallback-wake",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2300-a-gate-notice-cancels-every-wake-of-the-worker",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2301-a-gate-notice-cancels-only-the-wakes-set-before-the-gate",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2870-recycle-drops-every-queued-entry-as-a-stale-context-nudge",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2871-recycle-skips-the-queue-carry",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2872-recycle-re-mints-each-durable-record-twice",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m2878-recycle-carries-each-flushed-live-entry-twice",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ }
+]

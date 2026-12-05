@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index 339e3db78..7e188e4f9 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -137,7 +137,7 @@ impl BoundRemote {
+ 
+ impl BoundProxy {
+     pub fn serve(self, router: Router, limits: Limits) -> Listener {
+-        accept_loop(self.listener, None, router.layer(Extension(ListenerMark::Proxy)), limits)
++        accept_loop(self.listener, None, router, limits)
+     }
+ }
+ 

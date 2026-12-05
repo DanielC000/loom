@@ -1,0 +1,9 @@
+Card f1c44dfc: why the scrub selftest's "control (run.mjs)... stubbed out... leaks" went red under load. Box: 12 cores, 14 CPU burners (judge/ci/load-repro.sh, 240 s cap each), load 16-20, nice 10, 2026-12-03.
+
+Mechanism: with lib/scrub.mjs stubbed out, run.mjs --list writes about 367 KB to a pipe and calls process.exit(0) at once. A reader that drains slowly leaves the write pending, and exit cuts it off: probe runs under load returned status 0 with 32767..167513 bytes of 367831 (unloaded). zz-leak.mjs sorts last, so "leaky\t" and the leak lines are lost first. Not a timeout, not an unflushed child read, not a temp-path race.
+
+Unfixed selftest (tree 5050d04ae's scrub-selftest.mjs + run.mjs) under the burners: 20/20 runs red, every one with exactly the one row in unfixed-under-load-all-20-fail-rows.txt. Two full logs kept (run-1, run-20). Unloaded it passes.
+Old run.mjs + new selftest (slow reader, NO burner): RED, 3 rows (old-run-mjs-slow-reader-no-burner.txt). The clean run's rows fail too, so the real writer is cut off the same way.
+Fixed run.mjs + new selftest: no burner GREEN (fixed-no-burner.txt); 6/6 GREEN under 14 burners (fixed-under-load-run-1.txt is one of them; EXIT lines in the worker report).
+Windows (local): old run.mjs + the 1.5 s slow reader still passes, so the truncation did not fire there at that delay. Not shown: Windows under real heavy load. The single-write fix is harmless there.
+Named gaps: the other 18 unfixed logs and 5 fixed logs are not kept; no run had load above ~20.

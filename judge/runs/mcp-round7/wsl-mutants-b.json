@@ -1,0 +1,310 @@
+[
+ {
+  "id": "m2676-review-done-report-counts-commits-against-mainline",
+  "firstPass": "killed",
+  "scenario": "mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-changes-only-while-it-authored-nothing",
+  "check": "(5) a reviewer that authored nothing reports no changes and is not refused -- expected [true,false] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) a reviewer that authored nothing reports no changes and is not refused -- expected [true,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) a reviewer that authored nothing reports no changes and is not refused -- expected [true,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1401f266f4d478647d71e8baa9f34438f3fc473b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T04:52:32.635Z"
+ },
+ {
+  "id": "m2677-review-spawn-stamps-no-base",
+  "firstPass": "killed",
+  "scenario": "mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-changes-only-while-it-authored-nothing",
+  "check": "(1) a review of the task is taskless and stamps the reviewed tip as its base -- expected [null,\"da63ae40ab43cc33b1c68514b14663f6ff73325c\"] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a review of the task is taskless and stamps the reviewed tip as its base -- expected [null,\"c9713e1e698e204c21baa0303b9bd31f8d965637\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a review of the task is taskless and stamps the reviewed tip as its base -- expected [null,\"f8d8bddd28c49120024204cb07619989a9bf6758\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1401f266f4d478647d71e8baa9f34438f3fc473b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T04:52:32.635Z"
+ },
+ {
+  "id": "m2679-review-refusal-drops-the-never-merge-sentence",
+  "firstPass": "killed",
+  "scenario": "mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-changes-only-while-it-authored-nothing",
+  "check": "(6) the refusal counts one commit ahead of the reviewed tip, names it, and says never to merge -- worker_report(done) REFUSED — you reported noChanges:true, but your assigned branch 'loom/8307e2f76860",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) the refusal counts one commit ahead of the reviewed tip, names it, and says never to merge -- worker_report(done) REFUSED — you reported noChanges:true, but your assigned branch 'loom/49b61e7928a5",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) the refusal counts one commit ahead of the reviewed tip, names it, and says never to merge -- worker_report(done) REFUSED — you reported noChanges:true, but your assigned branch 'loom/333b8cf70d01",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1401f266f4d478647d71e8baa9f34438f3fc473b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T04:52:32.635Z"
+ },
+ {
+  "id": "m2680-setup-project-update-accepts-a-repos-key",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Setup Assistant: project_update is listed and its schema has no repos -- [\"repos\",\"projectId\",\"name\",\"vaultPath\",\"config\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_update is listed and its schema has no repos -- [\"repos\",\"projectId\",\"name\",\"vaultPath\",\"config\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_update is listed and its schema has no repos -- [\"repos\",\"projectId\",\"name\",\"vaultPath\",\"config\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1401f266f4d478647d71e8baa9f34438f3fc473b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T04:52:32.635Z"
+ },
+ {
+  "id": "m2681-platform-project-update-accepts-a-repos-key",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Platform Lead: project_update is listed and its schema has no repos -- [\"repos\",\"projectId\",\"name\",\"vaultPath\",\"repoPath\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Platform Lead: project_update is listed and its schema has no repos -- [\"repos\",\"projectId\",\"name\",\"vaultPath\",\"repoPath\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Platform Lead: project_update is listed and its schema has no repos -- [\"repos\",\"projectId\",\"name\",\"vaultPath\",\"repoPath\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1401f266f4d478647d71e8baa9f34438f3fc473b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T04:52:32.635Z"
+ },
+ {
+  "id": "m2682-platform-project-create-accepts-a-repos-key",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Platform Lead: project_create is listed and its schema has no repos -- [\"repos\",\"name\",\"repoPath\",\"vaultPath\",\"config\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Platform Lead: project_create is listed and its schema has no repos -- [\"repos\",\"name\",\"repoPath\",\"vaultPath\",\"config\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Platform Lead: project_create is listed and its schema has no repos -- [\"repos\",\"name\",\"repoPath\",\"vaultPath\",\"config\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1401f266f4d478647d71e8baa9f34438f3fc473b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T04:52:32.635Z"
+ },
+ {
+  "id": "m2683-setup-project-init-accepts-a-repos-key",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Setup Assistant: project_init is listed and its schema has no repos -- [\"repos\",\"name\",\"kind\",\"dirName\",\"config\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_init is listed and its schema has no repos -- [\"repos\",\"name\",\"kind\",\"dirName\",\"config\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_init is listed and its schema has no repos -- [\"repos\",\"name\",\"kind\",\"dirName\",\"config\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1401f266f4d478647d71e8baa9f34438f3fc473b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T04:52:32.635Z"
+ }
+]

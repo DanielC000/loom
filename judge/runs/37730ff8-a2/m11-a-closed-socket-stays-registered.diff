@@ -1,0 +1,18 @@
+diff --git a/crates/loom-gateway/src/token_sockets.rs b/crates/loom-gateway/src/token_sockets.rs
+index 6696bf1eb..bcc199d56 100644
+--- a/crates/loom-gateway/src/token_sockets.rs
++++ b/crates/loom-gateway/src/token_sockets.rs
+@@ -80,13 +80,6 @@ pub struct Registration {
+ 
+ impl Drop for Registration {
+     fn drop(&mut self) {
+-        let mut registry = self.sockets.registry();
+-        if let Some(sockets) = registry.by_token.get_mut(&self.token_id) {
+-            sockets.remove(&self.id);
+-            if sockets.is_empty() {
+-                registry.by_token.remove(&self.token_id);
+-            }
+-        }
+     }
+ }
+ 

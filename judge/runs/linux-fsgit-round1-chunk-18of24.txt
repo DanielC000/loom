@@ -1,0 +1,47 @@
+chunk 18/24: 17 of 403 scenarios
+project-purge-archived-only-and-confirmed
+db-legacy-schedules-created-by-reads-null-not-human
+merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one
+mcp-vault-path-never-aliases-or-contains-a-code-repo
+mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding
+orch-worker-advisories-short-hold-redirect-count-and-idle
+requests-amend-ownership-state-lineage-and-event
+connections-api-key-crud-and-validation
+contract-tools-list-platform
+e2e-gateway-remote-vault-and-attachments
+preset-suggestions-dedupe-adopt-dismiss
+merge-quarantine-solo-transient
+orch-merge-batch
+platform-schedules-and-requests
+seq-gate-queue
+ws-term-attach
+git-writes-branch-checkout-commit-push
+
+(node:6465) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-purge-archived-only-and-confirmed  an archived project can be purged only with its exact name, after a preview, and an active or unknown one is refused  (10 checks, 1235ms)
+PASS  db-legacy-schedules-created-by-reads-null-not-human  a schedules table without created_by opens in place: the old schedule keeps its name, cron, kind and enabled flag, its author reads null and is never invented, and a schedule created afterwards records its author  (7 checks, 4079ms)
+PARTIAL  merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one  a merge_batch whose gate edits two candidates' worktrees without committing lands all three branches, keeps the two edited worktrees and their branches with the edited files listed on the landed rows, keeps the uncommitted files off main, and removes the clean third candidate's worktree and branch  (1 checks, 1 SKIPPED, 5011ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  mcp-vault-path-never-aliases-or-contains-a-code-repo  REST project create and every surface that rebinds a vault path (a manager's, the Lead's, the Setup Assistant's and the REST patch) refuse a vault path equal to, inside or above the project's code repo and accept a distinct one, leaving the old path in place  (19 checks, 15081ms)
+PASS  mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding  authenticated_request redacts the injected secret from the body, a header and a redirect location whatever encoding the upstream echoes it in (percent, html, json, base64 and an embedded basic header), for an api-key, a custom-header and a bearer connection, while unrelated text, a different case and near misses are left alone  (75 checks, 53056ms)
+PASS  orch-worker-advisories-short-hold-redirect-count-and-idle  worker_message carries no advisory on an idle delivery or a short hold, and worker_redirect's advisory names the exact discarded count and the re-send remedy only when something was discarded  (8 checks, 23517ms)
+PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 9700ms)
+PASS  connections-api-key-crud-and-validation  a bearer connection is created, listed, edited and deleted with field validation, and the secret is never returned  (20 checks, 22ms)
+PASS  contract-tools-list-platform  a platform lead's loom-tasks and loom-platform tools/list are pinned in full  (7 checks, 4461ms)
+PASS  e2e-gateway-remote-vault-and-attachments  vault raw files and request attachments are refused without a gateway token and served with exact bytes and hardening headers with one; HEAD sizes without a body  (23 checks, 7013ms)
+PASS  preset-suggestions-dedupe-adopt-dismiss  a suggestion is deduped against presets and other suggestions, adopting mints a preset once, dismissing hides it, and stale ids conflict  (18 checks, 17ms)
+PASS  merge-quarantine-solo-transient  a squash commit and then its cleanup reset that hang and are killed (confirmed) end as a transient refusal, not a quarantine: no latch, the squash residue is named, a re-confirm is refused on that residue, and the confirm lands once the canonical tree is clean  (8 checks, 74557ms)
+fatal: unknown rev --write-tree
+PARTIAL  orch-merge-batch  merge_batch lands several reviewed worker branches in one pass with one commit each, runs the gate once, and refuses an empty or single-branch batch  (6 checks, 1 SKIPPED, 59986ms)
+        ~ SKIPPED the two-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  platform-schedules-and-requests  schedule_update validates and applies edits, and the Lead's question tools ask, amend, resolve with the owner's words, cancel and pull  (25 checks, 10248ms)
+PARTIAL  seq-gate-queue  seeded gate-queue sequences (seeds 20261122,20261123, one fixed round plan per seed, every command kind per seed): the cap, arrival order, a strict cancel of a queued op, the retain-window replay, a merge reusing a worker's own green self-check, and a merge racing a run for the cap  (44 checks, 2 SKIPPED, 157695ms)
+        ~ SKIPPED gates seed 20261122: a merge after another landing is verified -- this host's git is older than 2.40 and has no --attr-source, which the daemon's verification of a union-merged branch needs (finding F7)
+        ~ SKIPPED gates seed 20261123: a merge after another landing is verified -- this host's git is older than 2.40 and has no --attr-source, which the daemon's verification of a union-merged branch needs (finding F7)
+PASS  ws-term-attach  /ws/term streams the engine's PTY bytes and control frames to an authenticated viewer  (3 checks, 4641ms)
+PASS  git-writes-branch-checkout-commit-push  the human git writes create and switch branches, commit the working tree and push to a remote, and report a refusal as ok:false rather than an HTTP error  (21 checks, 449ms)
+
+17/17 scenarios green, 308 checks, 4 skipped
+CHUNK 18/24 EXIT=0
+SCRIPT_EXIT=0

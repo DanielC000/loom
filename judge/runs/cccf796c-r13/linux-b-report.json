@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m2911-the-banner-leaves-the-predecessor-archived",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-killed-and-archived-predecessor-that-stays-split-gets-an-orphaned-fleet-banner-and-one-blocked-event",
+  "check": "the predecessor carries the whole orphaned-fleet banner and was un-archived so it shows on the rail -- expected [\"[loom:orphaned-fleet] Your successor a8741a81 tried to recycle itself further, but you",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor carries the whole orphaned-fleet banner and was un-archived so it shows on the rail -- expected [\"[loom:orphaned-fleet] Your successor 01258c61 tried to recycle itself further, but you",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor carries the whole orphaned-fleet banner and was un-archived so it shows on the rail -- expected [\"[loom:orphaned-fleet] Your successor db8096fb tried to recycle itself further, but you",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ },
+ {
+  "id": "m2912-the-forward-settle-failure-event-is-never-filed",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-killed-and-archived-predecessor-that-stays-split-gets-an-orphaned-fleet-banner-and-one-blocked-event",
+  "check": "one forward-settle failure naming the wakes step is filed under the successor -- expected [1,\"f71061f7-05b7-4b48-9427-02e9e8ecfd49\",[\"wakes\"]] got [0,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one forward-settle failure naming the wakes step is filed under the successor -- expected [1,\"4db1ab7a-b942-443c-8488-31c29a64880a\",[\"wakes\"]] got [0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one forward-settle failure naming the wakes step is filed under the successor -- expected [1,\"172a2f8c-f531-4c18-8030-555a78dfe9d1\",[\"wakes\"]] got [0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ },
+ {
+  "id": "m2913-the-dead-channel-banner-is-claimed-but-never-stamped",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-killed-and-archived-predecessor-that-stays-split-gets-an-orphaned-fleet-banner-and-one-blocked-event",
+  "check": "the predecessor carries the whole orphaned-fleet banner and was un-archived so it shows on the rail -- expected [\"[loom:orphaned-fleet] Your successor ddb771cf tried to recycle itself further, but you",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor carries the whole orphaned-fleet banner and was un-archived so it shows on the rail -- expected [\"[loom:orphaned-fleet] Your successor d20c6960 tried to recycle itself further, but you",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor carries the whole orphaned-fleet banner and was un-archived so it shows on the rail -- expected [\"[loom:orphaned-fleet] Your successor 73104169 tried to recycle itself further, but you",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ },
+ {
+  "id": "m2914-a-failed-ownership-step-is-never-retried",
+  "firstPass": "killed",
+  "scenario": "db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean",
+  "check": "recycle_me answers the successor with no halt and no failed step -- expected [null,true,null,null] got [null,true,true,[\"wakes\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "recycle_me answers the successor with no halt and no failed step -- expected [null,true,null,null] got [null,true,true,[\"wakes\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "recycle_me answers the successor with no halt and no failed step -- expected [null,true,null,null] got [null,true,true,[\"wakes\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ },
+ {
+  "id": "m2915-a-halted-recycle-leaves-the-predecessor-settle-marker-set",
+  "firstPass": "killed",
+  "scenario": "db-recycle-a-wake-step-that-keeps-failing-halts-the-recycle-and-strands-only-the-wake",
+  "check": "the predecessor's settle marker was cleared by the halt -- expected null got \"ce0a3729-9a00-43dc-960a-9f42018cad7e\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor's settle marker was cleared by the halt -- expected null got \"5fd474ad-e061-4a65-87ff-3bafc9b82aa5\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor's settle marker was cleared by the halt -- expected null got \"7bd89c25-1c3f-4e46-b70f-0f243bb43938\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ }
+]

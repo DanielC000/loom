@@ -1,0 +1,7 @@
+{
+  "mode": "mutants",
+  "oses": ["linux", "windows"],
+  "mutants": ["m232-clear-by-id-drops-the-id", "m766-daemon-env-token-not-scrubbed"],
+  "tag": "mutants",
+  "retention_days": 7
+}

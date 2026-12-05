@@ -1,0 +1,68 @@
+RAM-GATE FreePhysicalMemory=13632028KB min=2621440KB waited=3s at 2026-12-04T03:49:40.996Z
+chunk 33/40: 28 of 1118 scenarios
+orch-board-column-delete-refuses-to-empty-the-board
+db-platform-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted
+db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it
+db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile
+db-first-boot-with-the-dev-flag-seeds-the-platform-home-and-auditor-once
+db-setup-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted
+session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume
+mcp-tasks-get-spills-an-oversized-body-as-title-blank-line-body-keyed-by-the-card-and-leaves-a-small-read-inline
+merge-quarantine-boot-unites-latches-of-two-subfolder-projects-of-one-repository-keeping-the-earlier-raise
+merge-quarantine-boot-diverts-a-corrupt-safety-copy-at-an-unregistered-repository-s-key-to-each-of-its-two-missing-registered-folders-and-writes-nothing
+report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker
+mcp-refused-done-report-previews-queued-direction-as-a-marked-fragment-without-the-delivery-header-and-leaves-the-queue-untouched
+mcp-scoped-connections-reach-only-their-own-project
+mcp-card-repo-key-retarget-is-refused-while-a-stopped-worker-keeps-its-worktree-or-branch-and-allowed-once-both-are-gone
+session-kickoff-once-never-on-resume-and-handoff-on-recycle
+pty-answered-credential-reaches-the-next-session-of-its-project-and-not-after-revoke-or-in-another-project
+pty-reading-a-report-drops-only-that-reports-queued-note-and-leaves-an-unread-earlier-one
+requests-amend-successor-lineage-and-empty-patch
+rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys
+rest-request-attachments-are-listed-without-their-store-names
+rest-vault-only-fact-is-stamped-at-creation-and-kept-through-a-git-init-or-a-nested-vault
+rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-as-a-verification-refusal
+contract-rest-project-reads
+e2e-gateway-per-token-rate-limit
+merge-quarantine-latch-survives-a-restart
+session-manager-and-worker-role-guards
+session-diff-of-worker-branch
+mcp-credentials-do-not-cross-sessions
+
+(node:4260) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  orch-board-column-delete-refuses-to-empty-the-board  board_column_delete on a project's only lane is refused by the at-least-one-column floor, naming that rule, and leaves the lane and its card in place  (7 checks, 10127ms)
+PASS  db-platform-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted  on a dev install a Loom Platform home stored archived and without its id marker is found by name on the next boot: the marker is stamped onto it and no second, live platform home is minted  (2 checks, 3633ms)
+PASS  db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it  at boot a repo whose HEAD is detached keeps its watermark and files nothing while the next repo key is still stored, so the trailing-key wait alone proves nothing about the key before it, and the next boot with the branch back moves the watermark to the tip, and so does a check whose ancestry read fails  (11 checks, 16432ms)
+PASS  db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile  a plain start of an agent whose profile has a role records the session as forced plain with no role; after the agent is moved to another profile a resume and a fork of it do not pick up that profile's allowlist, and a stopped role-less session that was not forced plain is not given a reassigned profile's allowlist either; a fork of a row with no stored flag is stamped forced plain  (15 checks, 16519ms)
+PASS  db-first-boot-with-the-dev-flag-seeds-the-platform-home-and-auditor-once  a daemon booted with LOOM_DEV=1 seeds the core profiles, the platform-lead and Platform-audit profiles and a reserved Loom Platform home holding exactly the Platform Lead and Platform Auditor agents, and a second boot adds no profile and keeps the same home and agents  (5 checks, 3547ms)
+PASS  db-setup-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted  a setup home stored archived and without its id marker is found by name on the next boot: the marker is stamped onto it and no second, live home is minted  (1 checks, 3614ms)
+PASS  session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume  a session's log file opens with a reopen line naming a fresh spawn, and after a stop and a resume the earlier text is still there followed by a reopen line naming a resume  (9 checks, 12355ms)
+PASS  mcp-tasks-get-spills-an-oversized-body-as-title-blank-line-body-keyed-by-the-card-and-leaves-a-small-read-inline  tasks_get on a card whose body is far past the inline budget keeps the card's other fields inline and answers bodyFile, bodyChars and a note instead of body, the file lies under the caller's own scratch directory and holds the title, a blank line and the body byte for byte, a repeat read reuses the same file, a second oversized card gets its own file and leaves the first untouched, a small card is read inline with no pointer fields, and the Lead's project_task_get does the same on both its single and its batch path  (17 checks, 15443ms)
+PASS  merge-quarantine-boot-unites-latches-of-two-subfolder-projects-of-one-repository-keeping-the-earlier-raise  two valid latches filed for two subfolder-bound projects of one repository are read at boot as one quarantine of that repository carrying the earlier latch's branch, reason and time, never the later one's  (2 checks, 3980ms)
+PASS  merge-quarantine-boot-diverts-a-corrupt-safety-copy-at-an-unregistered-repository-s-key-to-each-of-its-two-missing-registered-folders-and-writes-nothing  a corrupt safety copy named at the key of a real repository Y that is not registered, whose two registered folders a and b are both missing, is attributed at boot to each of them as a placeholder that is not armed under any walked-up key, and nothing else is written to the directory  (3 checks, 4634ms)
+        > callSettled b1-idle-r5-purge.mjs:182<-runner.mjs:280 merge_batch: answered 7436ms
+PASS  report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker  a manager asleep holds the done-report copies of two workers landed together by merge_batch and of a third worker left unlanded; once the batch has landed both, their copies are gone and their stored messages marked handed off, while the third worker's copy stays and reaches the manager when it wakes  (13 checks, 142962ms)
+PASS  mcp-refused-done-report-previews-queued-direction-as-a-marked-fragment-without-the-delivery-header-and-leaves-the-queue-untouched  a done report refused while manager direction is queued previews each queued instruction marked as a preview only, cut with an ellipsis, without the manager frame header and with the instruction's own words, names the live queue depth beside the manager-authored count, words the same unchanged set again as refused again and a changed set as a new refusal, and leaves the queued entries byte for byte as they were and still framed  (19 checks, 17725ms)
+PASS  mcp-scoped-connections-reach-only-their-own-project  a project-scoped connection can be granted and used only by agents of its own project (by id and by name), a global one by any, a foreign project's agent cannot be granted it, and asking for it by name is refused exactly like a name that never existed  (18 checks, 13750ms)
+PASS  mcp-card-repo-key-retarget-is-refused-while-a-stopped-worker-keeps-its-worktree-or-branch-and-allowed-once-both-are-gone  on a two-repo project tasks_update and the human route refuse to retarget a card's repoKey while any session bound to it (even a stopped one) still holds its worktree on disk or its branch in the old repo, the refusal leaves the key unchanged, the retarget succeeds only once both are gone, and an unrelated card with no session retargets freely  (17 checks, 13331ms)
+PASS  session-kickoff-once-never-on-resume-and-handoff-on-recycle  a worker's kickoff reaches its engine exactly once, a resume delivers nothing new, and a recycled manager's successor receives its continuation exactly once  (8 checks, 50846ms)
+PASS  pty-answered-credential-reaches-the-next-session-of-its-project-and-not-after-revoke-or-in-another-project  a credential a human answered for an env-var name reaches the environment of the next session its project starts under exactly that name and value, a session of another project does not get it, a project sessionEnv entry of the same name as a second credential wins over that credential, and after a credential is revoked a new session no longer has it while the other one stays  (19 checks, 12292ms)
+PASS  pty-reading-a-report-drops-only-that-reports-queued-note-and-leaves-an-unread-earlier-one  with the manager busy, a worker's progress report and then its done report wait in the manager's queue beside an unrelated message, reading the latest report with worker_report_get drops only the done report's note, the unread progress note and the unrelated message stay, reading the progress report by its event id drops that note too, and reading again changes nothing  (11 checks, 27687ms)
+PASS  requests-amend-successor-lineage-and-empty-patch  a second session of the same agent can amend the ask the first filed, and an amend naming no field is refused  (4 checks, 14016ms)
+PASS  rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys  a config PATCH of kanbanColumns that is empty, repeats a key, lacks or doubles the default-landing or terminal role, is roleless, or repeats another role is a 400 that leaves the stored board alone, while a minimal two-column board and an omitted layout are accepted  (34 checks, 8493ms)
+PASS  rest-request-attachments-are-listed-without-their-store-names  an inbox request with attachments reads back, on the list and on the single read, only the public attachment fields: neither the file's original absolute path nor its stored file name appears as a key or a value anywhere in the response  (7 checks, 8208ms)
+PASS  rest-vault-only-fact-is-stamped-at-creation-and-kept-through-a-git-init-or-a-nested-vault  a project created from a vault folder alone is stamped vaultOnly: it stays vault-only after the folder is git-initialised and when the folder is nested in a notes repository, so unbinding its vault path is refused 400 naming the vault-only project and changing nothing, while a repoPath-only rebind to a real repository answers 200 and clears the fact, a relocation of both paths together keeps it, and the Platform Lead's project_update clears it the same way  (9 checks, 8904ms)
+PASS  rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-as-a-verification-refusal  after a restart the retained list names a stopped worker's committed worktree and a staged-only one, with no refusal marker, and leaves out a worker that is live again though its worktree holds an unmerged commit; once the staged worker's private commondir is redirected to a decoy clone holding a same-named branch with the matching staged content, the next read still lists it, now with verificationRefused true, a dirty-tree reason and a detail naming the refused probe, and the other entry carries no marker  (8 checks, 44648ms)
+PASS  contract-rest-project-reads  one project's REST reads (board, tasks, a task, agents, memory, config history, merge gate, git log, an agent's sessions, a session transcript) answer with their full pinned shapes  (10 checks, 8107ms)
+PASS  e2e-gateway-per-token-rate-limit  a remote token past its per-minute cap gets 429 with a Retry-After in 1..60s while other tokens and the loopback surface are untouched  (7 checks, 63682ms)
+PASS  merge-quarantine-latch-survives-a-restart  a latch outlives a daemon restart with the same fields and is cleared only by a human  (7 checks, 74526ms)
+PASS  session-manager-and-worker-role-guards  a second live manager on one agent is a 409, and a worker cannot be ended by the human composer route  (5 checks, 13449ms)
+PASS  session-diff-of-worker-branch  a worker's diff shows its committed change as a patch, a session with no branch is 404, and an unknown session is 404  (7 checks, 9646ms)
+PASS  mcp-credentials-do-not-cross-sessions  a session credential opens only its own mount: not another project's manager, not its own manager's, not a worker's  (10 checks, 15652ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 285 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 33/40 EXIT=0
+EXIT=0

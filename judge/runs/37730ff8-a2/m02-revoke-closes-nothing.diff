@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/gateway_token_routes.rs b/crates/loom-gateway/src/gateway_token_routes.rs
+index 94ac5f778..8eb88e862 100644
+--- a/crates/loom-gateway/src/gateway_token_routes.rs
++++ b/crates/loom-gateway/src/gateway_token_routes.rs
+@@ -95,7 +95,7 @@ pub async fn edit(State(state): State<AppState>, Path(token_id): Path<String>, h
+     }
+     match status {
+         Some(KeyStatus::Paused) => state.token_sockets.close_all(&token_id, TokenChange::Paused),
+-        Some(KeyStatus::Revoked) => state.token_sockets.close_all(&token_id, TokenChange::Revoked),
++        Some(KeyStatus::Revoked) => 0,
+         _ => 0,
+     };
+     match state.store.gateway_token_get(token_id).await {

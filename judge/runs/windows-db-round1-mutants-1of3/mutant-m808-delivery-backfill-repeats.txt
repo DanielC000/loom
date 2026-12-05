@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-legacy-credential-requests-backfill-deliveries  answered and consumed credential Requests with no delivery rows are backfilled into deliveries once at boot (pending, provisioned and cancelled ones are not), keep their sealed bytes and answer time, a further boot adds none, and a table without undeliverable_notified_at or the provisioning columns opens in place  (15 checks, 13816ms)
+        x a further boot backfills nothing more and duplicates nothing -- expected ["qa-22324-mwk7bwb3-2","qc-22324-mwk7bwb3-3"] got ["qa-22324-mwk7bwb3-2","qa-22324-mwk7bwb3-2","qa-22324-mwk7bwb3-2","qc-22324-mwk7bwb3-3","qc-22324-mwk7bwb3-3","qc-22324-mwk7bwb3-3"]
+        x and the stored deliveries are unchanged -- expected [["qa-22324-mwk7bwb3-2","v1:aa:bb:cc"],["qc-22324-mwk7bwb3-3","v1:dd:ee:ff"]] got [["qa-22324-mwk7bwb3-2","v1:aa:bb:cc"],["qa-22324-mwk7bwb3-2","v1:aa:bb:cc"],["qa-22324-mwk7bwb3-2","v1:aa:bb:cc"],["qc-22324-mwk7bwb3-3","v1:dd:ee:ff"],["qc-22324-mwk7bwb3-3","v1:dd:ee:ff"],["qc-22324-mwk7bwb3-3","v1:dd:ee:ff"]]
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped
+
+--- stderr ---
+(node:22324) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

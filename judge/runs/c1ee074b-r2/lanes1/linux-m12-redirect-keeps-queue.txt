@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11257788KB min=2621440KB waited=0s at 2026-12-04T04:39:01.006Z
+OK   m12-redirect-keeps-queue  exit=1  killed (rule-3 confirmed) by worker-redirect-flushes-queue: x the redirect reports it interrupted and discarded the two queued messages -- expected [true,2,true] got [true,0,true]  159s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

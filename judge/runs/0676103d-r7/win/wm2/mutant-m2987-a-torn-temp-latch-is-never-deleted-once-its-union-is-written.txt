@@ -1,0 +1,21 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry  a torn temp latch file of a repository that is still a repository is deleted at the first boot and leaves one token in the latch it is folded into however often the daemon boots again, and a residue that cannot be deleted (a folder named like the temp file or like the safety temp file) is listed among the entry's orphan latch files and stays on disk, for a repository that is still one and for one that walked up  (14 checks, 11169ms)
+        x (boot 1, growth) the repository is quarantined once, its torn temp file is gone and the latch it was folded into holds exactly one token -- expected [1,false,1] got [1,true,1]
+        x (boot 1, undeletable, walked up) the temp-named folder is an orphan latch file of T, armed at the enclosing key, and is on disk -- expected [["397326833570cf406c7a990b.json.tmp-999999"],["609d74c2e3ecb2e7fba26ea1"],true] got [[],["609d74c2e3ecb2e7fba26ea1"],true]
+        x (boot 2, growth) the repository is quarantined once, its torn temp file is gone and the latch it was folded into holds exactly one token -- expected [1,false,1] got [1,true,2]
+        x (boot 2, undeletable, walked up) the temp-named folder is an orphan latch file of T, armed at the enclosing key, and is on disk -- expected [["397326833570cf406c7a990b.json.tmp-999999"],["609d74c2e3ecb2e7fba26ea1"],true] got [[],["609d74c2e3ecb2e7fba26ea1"],true]
+        x (boot 3, growth) the repository is quarantined once, its torn temp file is gone and the latch it was folded into holds exactly one token -- expected [1,false,1] got [1,true,3]
+        x (boot 3, undeletable, walked up) the temp-named folder is an orphan latch file of T, armed at the enclosing key, and is on disk -- expected [["397326833570cf406c7a990b.json.tmp-999999"],["609d74c2e3ecb2e7fba26ea1"],true] got [[],["609d74c2e3ecb2e7fba26ea1"],true]
+        x (boot 4, growth) the repository is quarantined once, its torn temp file is gone and the latch it was folded into holds exactly one token -- expected [1,false,1] got [1,true,4]
+        x (boot 4, undeletable, walked up) the temp-named folder is an orphan latch file of T, armed at the enclosing key, and is on disk -- expected [["397326833570cf406c7a990b.json.tmp-999999"],["609d74c2e3ecb2e7fba26ea1"],true] got [[],["609d74c2e3ecb2e7fba26ea1"],true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:42792) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an--1795792803472.log
+
+EXIT=1

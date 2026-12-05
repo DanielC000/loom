@@ -1,0 +1,49 @@
+## filtered judge leg: rest-parameterless-reads-answer
+Done in 767ms using pnpm v10.6.4
+  Time:    28.085s 
+
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+(Use `node --trace-warnings ...` to show where the warning was created)
+[sweep-prune] rest-parameterless-reads-answer (rust target): 50 swept, 4 pruned: GET /api/poll-jobs (C05 poll jobs); GET /api/event-triggers (O22 event triggers); GET /api/webhook-endpoints (C06 inbound webhooks); GET /api/harness/drain (H03 default harness)
+[diag] rest-parameterless-reads-answer: kept <home>/loom-judge/r-016eacf5-866222181-t/judge-failures/rest-parameterless-reads-answer-1796394671113.log
+FAIL  rest-parameterless-reads-answer  every parameterless GET route in the reference inventory answers without a server error, with a pinned status and body kind  (4 checks, 278ms)
+        x golden status-and-kind -- rest-parameterless-reads-answer.status-and-kind.json
+golden 219 lines, actual 219 lines; first difference at line 3
+    {
+      "/api/orchestration/status": [
+  -     200,
+  -     "object"
+  -   ],
+  -   "/api/version": [
+  -     200,
+  -     "object"
+  -   ],
+  -   "/api/deploy-status": [
+  -     200,
+  -     "object"
+  -   ],
+  -   "/api/web-bundle": [
+  - ... 201 more golden line(s)
+  +     404,
+  +     "object"
+  +   ],
+  +   "/api/version": [
+  +     200,
+  +     "object"
+  +   ],
+  +   "/api/deploy-status": [
+  +     200,
+  +     "object"
+  +   ],
+  +   "/api/web-bundle": [
+  + ... 201 more actual line(s)
+        "object"
+      ]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+judge exit=1
+## config routes in the failure log
+# run dir removed
+done

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  idle-notice-saying-a-worker-awaits-the-managers-reply-is-dropped-from-a-busy-managers-queue-once-the-manager-answers-and-the-worker-re-engages  with the manager asleep, two workers that reported progress each leave the whole awaiting-your-reply notice in its queue; the manager then answers one of them, and after that worker takes its turn and goes idle again the drain holds no awaiting-your-reply notice for it, only the later did-NOT-report one, while the worker that was never answered keeps its one notice unmodified  (13 checks, 83286ms)
+        x (a) the answered worker has one notice left in the drain, and it is the did-NOT-report one of its later idle edge, not the awaiting-your-reply one it held -- expected [1,false,true] got [2,true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:34468) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] idle-notice-saying-a-worker-awaits-the-managers-reply-is-dropped-from-a-busy-managers-queue-once-the-manager-answers-and-the-worker-re-engages: kept <home>\AppData\Local\Temp\judge-failures\idle-notice-saying-a-worker-awaits-the-managers-reply-is-dropped-from-a-busy-man-1795806848035.log
+
+EXIT=1

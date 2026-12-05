@@ -1,0 +1,10 @@
+(node:13876) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  rest-worker-report-done-moves-the-card-to-review-and-notifies-the-manager  a worker whose turn calls worker_report done moves its card to review, files a worker_report event for the manager and the manager's session receives a [loom:worker-report] message  (5 checks, 26379ms)
+FAIL  rest-orchestration-events-read-filters-by-kind-across-managers-and-rejects-an-unknown-kind  the events read with kinds returns only rows of those kinds across every manager, the managerId read keeps returning that manager's rows of every kind, no filter at all returns nothing, and one unknown kind in a list is a 400  (5 checks, 12942ms)
+        x (rest) kinds=spawn_worker returns exactly the two spawn rows, one per manager -- expected [2,["spawn_worker","spawn_worker"],["e23002e7-5f81-4ff8-b052-2be00e24feea","f0bbc185-25c0-4568-a432-045b59434cb1"]] got [3,["spawn_worker","spawn_worker","spawn_worker"],["b5851d49-2f66-4ce1-bd25-5e4e4ebd2d64","e23002e7-5f81-4ff8-b052-2be00e24feea","f0bbc185-25c0-4568-a432-045b59434cb1"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green, 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck

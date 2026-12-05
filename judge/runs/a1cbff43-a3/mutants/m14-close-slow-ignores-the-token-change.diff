@@ -1,0 +1,18 @@
+diff --git a/crates/loom-gateway/src/fleet.rs b/crates/loom-gateway/src/fleet.rs
+index e29465e0e..339327fc9 100644
+--- a/crates/loom-gateway/src/fleet.rs
++++ b/crates/loom-gateway/src/fleet.rs
+@@ -268,11 +268,8 @@ async fn close_slow(connection: &mut Connection, closed: Option<&mut oneshot::Re
+         }
+         let _ = socket.send(close_message(CLOSE_TRY_AGAIN_LATER, "slow consumer")).await;
+     };
+-    tokio::select! {
+-        biased;
+-        close = token_changed(closed) => close_revoked(socket, close).await,
+-        _ = tokio::time::timeout(SLOW_SOCKET_TERMINATE_GRACE, closing) => {}
+-    }
++    let _ = closed;
++    let _ = tokio::time::timeout(SLOW_SOCKET_TERMINATE_GRACE, closing).await;
+ }
+ 
+ /// How a frame's write ended: so a peer that stopped reading cannot hold a revoked socket open inside the write.

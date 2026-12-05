@@ -1,0 +1,225 @@
+RAM-GATE FreePhysicalMemory=3341648KB min=524288KB waited=1s at 2026-12-05T13:45:44.616Z
+# command: nice -n 10 bash <home>/loom-judge/r-be6d735f-2573312353-legs/build.sh
+# cwd: <home>/loom-judge/r-be6d735f-2573312353
+# TMPDIR: <home>/loom-judge/r-be6d735f-2573312353-tmp
+# source sha: 83a79697decdf562fd385b55ff2c587849f38564 tree: df7dacbe43cccca5cd163d9dbe9682416f90dca9
+# MemAvailable kB at start: 11361928
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.1s using pnpm v10.6.4
+
+> loom@0.32.0 build <home>/loom-judge/r-be6d735f-2573312353
+> turbo build stamp skills-sync
+
+• turbo 2.9.14
+
+   • Packages in scope: @loom/daemon, @loom/shared, @loom/web
+   • Running build, stamp, skills-sync in 3 packages
+   • Remote caching disabled
+
+@loom/web:clean: cache bypass, force executing 0b3a1e8e995ef5cc
+@loom/shared:build: cache miss, executing ffa143d5f4c5573b
+@loom/web:clean: 
+@loom/web:clean: > @loom/web@0.0.0 clean <home>/loom-judge/r-be6d735f-2573312353/packages/web
+@loom/web:clean: > node -e "require('fs').rmSync('dist',{recursive:true,force:true})"
+@loom/web:clean: 
+@loom/shared:build: 
+@loom/shared:build: > @loom/shared@0.0.0 build <home>/loom-judge/r-be6d735f-2573312353/packages/shared
+@loom/shared:build: > node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json
+@loom/shared:build: 
+@loom/shared:build: [prune-orphan-dist] <home>/loom-judge/r-be6d735f-2573312353/packages/shared: 0 files pruned (no dist/)
+@loom/daemon:build: cache miss, executing 2c3d1e1b944a77a4
+@loom/web:build: cache miss, executing c89fce75586afcfe
+@loom/web:build: 
+@loom/web:build: > @loom/web@0.0.0 build <home>/loom-judge/r-be6d735f-2573312353/packages/web
+@loom/web:build: > node test/run-all.mjs && tsc -p tsconfig.json --noEmit && tsc -p tsconfig.e2e.json --noEmit && vite build
+@loom/web:build: 
+@loom/daemon:build: 
+@loom/daemon:build: > @loom/daemon@0.0.0 build <home>/loom-judge/r-be6d735f-2573312353/packages/daemon
+@loom/daemon:build: > node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json && node ../../scripts/sync-claude-skills.mjs
+@loom/daemon:build: 
+@loom/web:build: Running 82 test file(s) in <home>/loom-judge/r-be6d735f-2573312353/packages/web/test
+@loom/daemon:build: [prune-orphan-dist] <home>/loom-judge/r-be6d735f-2573312353/packages/daemon: 0 files pruned (no dist/)
+@loom/web:build: PASS attention-query-gates.mjs
+@loom/web:build: PASS archive-invalidate.mjs
+@loom/web:build: PASS atlas-project-overview.mjs
+@loom/web:build: PASS attention-dismiss.mjs
+@loom/web:build: PASS bottom-dock-clearance.mjs
+@loom/web:build: PASS capability-provisioning.mjs
+@loom/web:build: PASS column-desired.mjs
+@loom/web:build: PASS column-drift.mjs
+@loom/web:build: PASS column-sort.mjs
+@loom/web:build: PASS companion-manage-sections.mjs
+@loom/web:build: PASS companion-multi.mjs
+@loom/web:build: PASS companion-terminal-guard.mjs
+@loom/web:build: PASS companionChat.mjs
+@loom/web:build: PASS card-worker.mjs
+@loom/web:build: PASS credential-verify.mjs
+@loom/web:build: PASS deep-link-query.mjs
+@loom/web:build: PASS attachment-text-cap.mjs
+@loom/web:build: PASS draft-submit.mjs
+@loom/web:build: PASS diff.mjs
+@loom/web:build: PASS atlas-agents-bay.mjs
+@loom/web:build: PASS atlas-quick-start.mjs
+@loom/web:build: PASS endpoint-allowlist.mjs
+@loom/web:build: PASS credential-reattach-edge.mjs
+@loom/web:build: PASS drainBlock.mjs
+@loom/web:build: PASS atlas-board-rollup.mjs
+@loom/web:build: PASS eventLabels.mjs
+@loom/web:build: PASS fleet-archived-tier.mjs
+@loom/web:build: PASS form-sync.mjs
+@loom/web:build: PASS image-paste.mjs
+@loom/web:build: PASS fleetSocket.mjs
+@loom/web:build: PASS companion-manage.mjs
+@loom/web:build: PASS fleet.mjs
+@loom/web:build: PASS lane-overflow.mjs
+@loom/web:build: PASS lane-reorder.mjs
+@loom/web:build: PASS lineDiff.mjs
+@loom/web:build: PASS companion.mjs
+@loom/web:build: PASS mcp-activity.mjs
+@loom/web:build: PASS merge-gate.mjs
+@loom/web:build: PASS modalHold.mjs
+@loom/web:build: PASS needs-you-split.mjs
+@loom/web:build: PASS orchestration-page-removed.mjs
+@loom/web:build: PASS ms-units.mjs
+@loom/web:build: PASS palette-commands.mjs
+@loom/web:build: PASS pending-bindings-grant-add-one.mjs
+@loom/web:build: PASS pass-env.mjs
+@loom/web:build: PASS profile-grant-reach.mjs
+@loom/web:build: PASS gateway-credential.mjs
+@loom/web:build: PASS project-order.mjs
+@loom/web:build: PASS loopback-token-link.mjs
+@loom/web:build: PASS loopback-credential.mjs
+@loom/web:build: PASS questions.mjs
+@loom/web:build: PASS queue-drafts.mjs
+@loom/web:build: PASS questionsSync.mjs
+@loom/web:build: PASS released-skills.mjs
+@loom/web:build: PASS markdown-external-images.mjs
+@loom/web:build: PASS run-label-copy.mjs
+@loom/web:build: PASS mcp-call-record.mjs
+@loom/web:build: PASS sessions-order.mjs
+@loom/web:build: PASS sessions.mjs
+@loom/web:build: PASS socket-close-wiring.mjs
+@loom/web:build: PASS platform-edition.mjs
+@loom/web:build: PASS orchEvents.mjs
+@loom/web:build: PASS task-filter.mjs
+@loom/web:build: PASS terminal-chrome.mjs
+@loom/web:build: PASS task-hierarchy.mjs
+@loom/web:build: PASS taskless-guarded-paths.mjs
+@loom/web:build: PASS task-relations-edit.mjs
+@loom/web:build: PASS project-usage.mjs
+@loom/web:build: PASS terminal-layout.mjs
+@loom/web:build: PASS theme-contrast.mjs
+@loom/web:build: PASS transcript-tail.mjs
+@loom/web:build: PASS usage-consumption-wording.mjs
+@loom/web:build: PASS turn-cause.mjs
+@loom/web:build: PASS theme-pref.mjs
+@loom/web:build: PASS vault-asset.mjs
+@loom/web:build: PASS rate-limit-backoff.mjs
+@loom/web:build: PASS socket-reconnect.mjs
+@loom/web:build: PASS vite-proxy-target.mjs
+@loom/web:build: PASS uiPropForwarding.mjs
+@loom/web:build: PASS worker-lanes.mjs
+@loom/web:build: PASS workspace-sessions.mjs
+@loom/web:build: PASS query-abort-signal.mjs
+@loom/web:build: 
+@loom/web:build: All 82 test file(s) passed
+@loom/daemon:build: [sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+@loom/daemon:stamp: cache bypass, force executing dc0f681711b6acae
+@loom/daemon:skills-sync: cache bypass, force executing 129c145edf3d2591
+@loom/daemon:stamp: 
+@loom/daemon:stamp: > @loom/daemon@0.0.0 stamp <home>/loom-judge/r-be6d735f-2573312353/packages/daemon
+@loom/daemon:stamp: > node ../../scripts/write-build-info.mjs packages/daemon/dist
+@loom/daemon:stamp: 
+@loom/daemon:skills-sync: 
+@loom/daemon:skills-sync: > @loom/daemon@0.0.0 skills-sync <home>/loom-judge/r-be6d735f-2573312353/packages/daemon
+@loom/daemon:skills-sync: > node ../../scripts/sync-claude-skills.mjs
+@loom/daemon:skills-sync: 
+@loom/daemon:stamp: fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+@loom/daemon:stamp: Use '--' to separate paths from revisions, like this:
+@loom/daemon:stamp: 'git <command> [<revision>...] -- [<file>...]'
+@loom/daemon:skills-sync: [sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+@loom/web:build: vite v6.4.2 building for production...
+@loom/web:build: transforming...
+@loom/web:build: ✓ 561 modules transformed.
+@loom/web:build: rendering chunks...
+@loom/web:build: computing gzip size...
+@loom/web:build: dist/index.html                                                       1.58 kB │ gzip:   0.78 kB
+@loom/web:build: dist/.vite/manifest.json                                              2.12 kB │ gzip:   0.36 kB
+@loom/web:build: dist/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2     11.14 kB
+@loom/web:build: dist/assets/geist-mono-latin-ext-wght-normal-Bwz-egvJ.woff2          14.70 kB
+@loom/web:build: dist/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2              23.13 kB
+@loom/web:build: dist/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2         30.09 kB
+@loom/web:build: dist/assets/index-B66Gyq4n.css                                       92.08 kB │ gzip:  16.41 kB
+@loom/web:build: dist/assets/index-D08WHj-I.js                                     2,062.72 kB │ gzip: 575.82 kB
+@loom/web:build: 
+@loom/web:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@loom/web:build: - Using dynamic import() to code-split the application
+@loom/web:build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+@loom/web:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@loom/web:build: ✓ built in 3.79s
+@loom/web:stamp: cache bypass, force executing 4d063910cfca51c0
+@loom/web:stamp: 
+@loom/web:stamp: > @loom/web@0.0.0 stamp <home>/loom-judge/r-be6d735f-2573312353/packages/web
+@loom/web:stamp: > node ../../scripts/write-build-info.mjs packages/web/dist
+@loom/web:stamp: 
+@loom/web:stamp: fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+@loom/web:stamp: Use '--' to separate paths from revisions, like this:
+@loom/web:stamp: 'git <command> [<revision>...] -- [<file>...]'
+
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    28.207s 
+
+   Compiling libc v0.2.191
+   Compiling syn v2.0.119
+   Compiling errno v0.3.15
+   Compiling mio v1.2.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling getrandom v0.3.4
+   Compiling tokio v1.54.1
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.9.5
+   Compiling uuid v1.29.2
+   Compiling rand_chacha v0.9.0
+   Compiling getrandom v0.2.17
+   Compiling rand v0.9.5
+   Compiling ring v0.17.14
+   Compiling tungstenite v0.29.0
+   Compiling rustls-webpki v0.103.17
+   Compiling rand v0.10.4
+   Compiling tracing-attributes v0.1.31
+   Compiling rustls v0.23.47
+   Compiling tracing v0.1.44
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/r-be6d735f-2573312353/crates/loom-keys)
+   Compiling tracing-subscriber v0.3.23
+   Compiling tokio-util v0.7.20
+   Compiling hyper v1.12.0
+   Compiling tokio-stream v0.1.19
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling rmcp v3.10.0
+   Compiling hyper-util v0.1.21
+   Compiling loom-store v0.0.0 (<home>/loom-judge/r-be6d735f-2573312353/crates/loom-store)
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/r-be6d735f-2573312353/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-be6d735f-2573312353/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/r-be6d735f-2573312353/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.05s
+EXIT=0
+EXIT=0

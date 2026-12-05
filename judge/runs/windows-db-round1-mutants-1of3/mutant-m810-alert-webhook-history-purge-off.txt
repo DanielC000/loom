@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-legacy-config-history-masks-cleartext-secrets  config history rows written before masking existed have their sessionEnv values and alert-webhook url masked in place at boot, in the route and in the stored bytes, siblings and row counts untouched, and a second boot changes nothing  (42 checks, 5237ms)
+        x stored after first boot: the webhook url is masked and its events stay -- {"url":"https://hooks.example.test/T00000000/B00000000/cleartext-token-1","events":["merge_done"]}
+        x stored after first boot: both rotation urls are masked, differ from each other and keep their events and gateCommand -- {"id":"afef7c38-09ee-4078-8e61-4f47be38dd0c","prior":{"orchestration":{"gateCommand":"npm test","alertWebhook":{"url":"https://hooks.example.test/T00000000/B00000000/cleartext-token-1","events":["merge_done"]}},"sessionEnv":{"A":"••"}},"next":{"orchestration":{"gateCommand":"pnpm test","alertWebhook":{"url":"https://hooks.example.test/T00000000/B00000000/cleartext-token-2","events":["merge_rejecte
+        x stored after first boot: no cleartext secret value appears anywhere in the answer -- a cleartext value is still served
+        x stored after second boot: the webhook url is masked and its events stay -- {"url":"https://hooks.example.test/T00000000/B00000000/cleartext-token-1","events":["merge_done"]}
+        x stored after second boot: both rotation urls are masked, differ from each other and keep their events and gateCommand -- {"id":"afef7c38-09ee-4078-8e61-4f47be38dd0c","prior":{"orchestration":{"gateCommand":"npm test","alertWebhook":{"url":"https://hooks.example.test/T00000000/B00000000/cleartext-token-1","events":["merge_done"]}},"sessionEnv":{"A":"••"}},"next":{"orchestration":{"gateCommand":"pnpm test","alertWebhook":{"url":"https://hooks.example.test/T00000000/B00000000/cleartext-token-2","events":["merge_rejecte
+        x stored after second boot: no cleartext secret value appears anywhere in the answer -- a cleartext value is still served
+
+0/1 scenarios green (stopped at first red: --bail), 42 checks, 0 skipped
+
+--- stderr ---
+(node:8996) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

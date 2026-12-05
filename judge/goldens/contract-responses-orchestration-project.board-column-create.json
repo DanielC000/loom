@@ -1,0 +1,48 @@
+{
+  "isError": false,
+  "data": {
+    "ok": true,
+    "columns": [
+      {
+        "key": "inbox",
+        "label": "Inbox",
+        "role": "intake"
+      },
+      {
+        "key": "backlog",
+        "label": "Backlog",
+        "role": "defaultLanding"
+      },
+      {
+        "key": "todo",
+        "label": "To Do",
+        "role": "workReady"
+      },
+      {
+        "key": "in_progress",
+        "label": "In Progress",
+        "role": "active"
+      },
+      {
+        "key": "waiting",
+        "label": "Waiting",
+        "role": "parked"
+      },
+      {
+        "key": "review",
+        "label": "Review",
+        "role": "review"
+      },
+      {
+        "key": "done",
+        "label": "Done",
+        "role": "terminal"
+      },
+      {
+        "key": "review2",
+        "label": "Review 2"
+      }
+    ],
+    "warnings": []
+  }
+}

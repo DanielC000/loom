@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m3876-a-stale-key-latch-of-a-path-that-does-not-resolve-is-migrated-over-a-degraded-key-s-file",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second",
+  "check": "(boot) D's own file is byte for byte as planted -- expected \"{\\n  \\\"repoPath\\\": \\\"<home>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ljr-CiFBwh\\\",\\n  \\\"branch\\\": \\\"d-branch\\\",\\n  \\\"reason\\\": \\\"D's own prior raise, resolvedKey manufactured to collide with E\\\",\\n  \\",
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "9ca49f8bc83bb8a00808bb88faffec3e4e5dc75b",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ }
+]

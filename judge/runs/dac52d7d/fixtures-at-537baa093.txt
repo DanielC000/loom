@@ -1,0 +1,65 @@
+RAM-GATE FreePhysicalMemory=3326124KB min=524288KB waited=0s at 2026-12-03T03:28:13.683Z
+PASS  db-legacy-sessions-columns-migrate-in-place  a sessions table without context_exhausted_at, rate_limit_bailed_at, turn_seq, halted_recycle_pending_for and cut_base_sha opens in place: the new columns read null or 0 on the old rows, nothing else on them changes, a worker spawned afterwards records its cut base, and a further boot adds no column twice  (12 checks, 7688ms)
+PASS  db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp  method: hand-written CREATE. A tasks table written by a release before deferral stamps, that has deferred but no deferred_at, deferred_reason, deferred_stuck or version, opens in place: a card that was deferred stays deferred and its stamp and reason read null, never a time or reason made up  (8 checks, 6196ms)
+PASS  db-legacy-tasks-deferral-columns-keep-their-rows  a tasks table without deferred_items and deferred_until_event opens in place: every populated column survives, the new ones read [] and null, appended hand-offs and a set trigger persist, and a corrupt stored trigger reads as null  (14 checks, 7115ms)
+PASS  db-legacy-tasks-oldest-shape-backfills-and-keeps-cas  a tasks table with none of the migrated columns opens in place: version backfills to 1 and gates edits by compare-and-set, merge and deferral provenance read null and are never invented, a hold gains a human holder, and deferred defaults off and survives omitted patches  (19 checks, 6382ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+21/21 scenarios green, 241 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CAPTURE-EXIT=0
+43
+PASS fresh: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+[db] vault_only backfill: marked 1 legacy project(s) vault-only (repoPath === vaultPath): same (p1)
+[db] deferral-edge backfill: 2 card(s) with deferred_until_task_id -> 3 blocks edge(s), 0 skipped
+[db] credential-grant fan-out: 1 profile(s) with grants -> 1 agent(s) updated
+PASS few-migrations-old: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+[db] vault_only backfill: marked 1 legacy project(s) vault-only (repoPath === vaultPath): same (p1)
+PASS oldest-shape: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS topics-era: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-capability-rows-are-rewritten-only-when-pristine.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-capability-rows-are-rewritten-only-when-pristine.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-capability-rows-are-rewritten-only-when-pristine.2.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-card-policy-sticky-matches-and-waivers-carry-over.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-card-policy-sticky-matches-and-waivers-carry-over.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-card-policy-waivers-created-at-boot.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-card-policy-waivers-created-at-boot.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-companion-messages-gain-conversations-at-boot.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-config-history-masks-cleartext-secrets.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-config-history-masks-cleartext-secrets.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-connections-columns-migrate-in-place.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-connections-columns-migrate-in-place.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-connections-columns-migrate-in-place.2.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-credential-requests-backfill-deliveries.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-credential-requests-backfill-deliveries.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-credential-requests-backfill-deliveries.2.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-event-log-indexes-return-at-boot.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-event-log-indexes-return-at-boot.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-human-hold-column-migrates-to-held-once.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-human-hold-column-migrates-to-held-once.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-pending-gate-ops-table-and-columns.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-pending-gate-ops-table-and-columns.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-pending-gate-ops-table-and-columns.2.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-project-memory-columns-migrate-in-place.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-project-memory-store-created-at-boot.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+[db] vault_only backfill: marked 2 legacy project(s) vault-only (repoPath === vaultPath): Platform (5b7bba68), eq-1219530-mx6zyw00-1 (b405d53e)
+PASS fixture db-legacy-projects-columns-migrate-in-place.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-projects-columns-migrate-in-place.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-questions-columns-migrate-in-place.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-questions-columns-migrate-in-place.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-questions-columns-migrate-in-place.2.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-questions-columns-migrate-in-place.3.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-questions-columns-migrate-in-place.4.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-questions-table-created-at-boot.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-schedules-created-by-reads-null-not-human.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-schedules-created-by-reads-null-not-human.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-sessions-columns-migrate-in-place.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-sessions-columns-migrate-in-place.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-tasks-deferral-columns-keep-their-rows.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-tasks-deferral-columns-keep-their-rows.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-tasks-oldest-shape-backfills-and-keeps-cas.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-usage-samples-task-id-column-and-index.0.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+PASS fixture db-legacy-usage-samples-task-id-column-and-index.1.db: 161 sqlite_master rows, 58 tables, 15 probes, 0 differences
+FIXTURES-COMPARE-EXIT=0
+EXIT=0

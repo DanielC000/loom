@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it  a crash while a recycle's successor never started, the predecessor having an engine transcript, makes the next boot unlink and archive the successor, move the wake back, resume the predecessor, file one fleet-recovered event, clear the settle marker and deliver one recycle-failed nudge  (11 checks, 17601ms)
+        x the successor carries the recycle-failed reason and one retirement event names it and the predecessor -- expected ["[loom:recycle-failed] this session never reached ready — its recycle predecessor e7ab352c has recovered (or remains) the fleet owner; this session is not resumable.",[["2231b9f7-821e-4f3b-8792-619ef7996f6b",{"predecessorId":"e7ab352c-56e7-4e85-9443-402dd229dd96"}]]] got [null,[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1353) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it: kept /tmp/judge-failures/db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet--1796186921815.log
+
+EXIT=1

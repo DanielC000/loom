@@ -1,0 +1,33 @@
+OK   m1800-spawn-env-lets-an-inherited-git-pager-through  exit=1  killed by pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins: x the recipe variables replace what the daemon inherite
+OK   m1801-spawn-env-python-utf8-flag-off  exit=1  killed by pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins: x the recipe variables replace what the daemon inherited and the Pytho
+OK   m1802-spawn-env-worktree-anchor-is-empty  exit=1  killed by pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins: x LOOM_WORKTREE is the session's own working directory (the projec
+OK   m1803-spawn-env-session-env-never-wins-over-the-pager  exit=1  killed by pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins: x the sessionEnv values win for the variables it name
+OK   m1804-spawn-env-no-proxy-loses-the-loopback-hosts  exit=1  killed by pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins: x NO_PROXY keeps the inherited hosts in order, trimmed, a
+OK   m1805-spawn-env-no-proxy-drops-the-owners-hosts  exit=1  killed by pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins: x NO_PROXY keeps the inherited hosts in order, trimmed, and
+OK   m1806-spawn-env-forwards-claudecode  exit=1  killed by pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins: x CLAUDECODE and CLAUDE_CODE_ENTRYPOINT are dropped while the two alter
+OK   m1808-settings-file-loses-the-auto-permission-prompt-skip  exit=1  killed by pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones: x plain: the fixed keys are present with their valu
+OK   m1809-settings-file-leaves-the-auto-mode-setup-skill-on  exit=1  killed by pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones: x plain: the fixed keys are present with their values
+OK   m1810-settings-file-switches-skill-shell-off-for-every-role  exit=1  killed by pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones: x plain: the key is absent, not false -- expected
+OK   m1811-settings-file-never-switches-skill-shell-off  exit=1  killed by pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones: x worker: disableSkillShellExecution is true -- expected t
+OK   m1812-settings-file-claims-co-authorship  exit=1  killed by pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones: x plain: the fixed keys are present with their values -- expected [t
+OK   m1813-denies-no-edit-of-the-secret-key  exit=1  killed by pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role: x plain: every registered LOOM_HOME path is denied for editing,
+OK   m1814-lead-is-denied-the-instruction-files  exit=1  killed by pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role: x platform: every registered LOOM_HOME path is denied for e
+OK   m1815-manager-reads-its-own-transcripts  exit=1  killed by pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role: x manager: the blanket transcript read deny is present -- expe
+OK   m1816-worker-is-denied-the-blanket-transcripts  exit=1  killed by pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role: x worker: the blanket transcript read deny is absent --
+OK   m1817-worker-is-denied-no-other-project-transcripts  exit=1  killed by pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role: x the worker's transcript reads: every other proje
+OK   m1818-boot-mode-argv-is-not-the-settings-mode  exit=1  killed by pty-boot-mode-is-written-to-the-settings-and-the-argv-alike-and-a-worker-is-pinned-to-auto: x a plain session of a default project
+OK   m1819-worker-is-not-pinned-to-auto  exit=1  killed by pty-boot-mode-is-written-to-the-settings-and-the-argv-alike-and-a-worker-is-pinned-to-auto: x a worker of the same project is pinned to auto 
+OK   m1820-profile-allow-entries-are-never-layered  exit=1  killed by pty-allowlist-keeps-the-task-board-baseline-for-a-custom-allow-and-a-fork: x (setup) the profile's agent boots as a manager carryi
+OK   m1821-fork-spawns-with-the-bare-project-allow  exit=1  killed by pty-allowlist-keeps-the-task-board-baseline-for-a-custom-allow-and-a-fork: x the fork carries the baseline once, the profile's ent
+OK   m1822-resume-widens-a-plain-session-by-its-profile  exit=1  killed by pty-resume-and-fork-of-a-plain-session-are-not-widened-by-the-agents-profile-and-a-live-resume-starts-nothing: x the resumed 
+OK   m1823-resume-of-a-live-session-starts-a-second-engine  exit=1  killed by pty-resume-and-fork-of-a-plain-session-are-not-widened-by-the-agents-profile-and-a-live-resume-starts-nothing: x the line 
+OK   m1824-worker-name-counts-itself-as-a-collision  exit=1  killed by pty-worker-session-names-stay-clean-across-a-recycle-and-only-a-real-collision-gets-a-suffix: x a lone worker's name is loom-<pro
+OK   m1825-worker-name-suffix-is-two-characters  exit=1  killed by pty-worker-session-names-stay-clean-across-a-recycle-and-only-a-real-collision-gets-a-suffix: x the second gets that name with a dash
+OK   m1807-spawn-env-scrubs-the-openai-keys-of-a-claude-engine  exit=1  killed by pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins: x a claude engine is handed the daemon's own Open
+26/26 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+OK   m1813-denies-no-edit-of-the-secret-key  exit=1  killed by pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role: x plain: every registered LOOM_HOME path is denied for editing,
+OK   m1814-lead-is-denied-the-instruction-files  exit=1  killed by pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role: x platform: every registered LOOM_HOME path is denied for e
+OK   m1815-manager-reads-its-own-transcripts  exit=1  killed by pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role: x manager: the blanket transcript read deny is present -- expe
+OK   m1816-worker-is-denied-the-blanket-transcripts  exit=1  killed by pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role: x worker: the blanket transcript read deny is absent --
+OK   m1817-worker-is-denied-no-other-project-transcripts  exit=1  killed by pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role: x the worker's transcript reads: every other proje
+5/5 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

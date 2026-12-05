@@ -1,0 +1,9 @@
+RAM-OK MemAvailable 11453492 kB >= 9437184 kB (1 admitted in the last 150s)
+RUN-START shared
+xtask check: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+xtask ci: ok
+RUN-END shared exit=0
+EXIT=0

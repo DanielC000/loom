@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2249-repos-vault-alias-allowed",
+  "firstPass": "killed",
+  "scenario": "rest-project-repos-registry-round-trips-and-refuses-bad-entries-on-create-update-and-init",
+  "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A9 a path aliasing the vault path\",400,\"got \\\"vaultPath equals/aliases the code repo at /tmp/ljr-DC9O",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A9 a path aliasing the vault path\",400,\"got \\\"vaultPath equals/aliases the code repo at /tmp/ljr-ZhzB",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A9 a path aliasing the vault path\",400,\"got \\\"vaultPath equals/aliases the code repo at /tmp/ljr-AJTY",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b40981e7ed309f5317ac071cf50354082f91cec0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2250-repos-duplicate-entry-path-allowed",
+  "firstPass": "killed",
+  "scenario": "rest-project-repos-registry-round-trips-and-refuses-bad-entries-on-create-update-and-init",
+  "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A10 two entries on one path\",201,\"got undefined\",false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A10 two entries on one path\",201,\"got undefined\",false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A10 two entries on one path\",201,\"got undefined\",false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b40981e7ed309f5317ac071cf50354082f91cec0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2251-repos-non-repo-path-allowed",
+  "firstPass": "killed",
+  "scenario": "rest-project-repos-registry-round-trips-and-refuses-bad-entries-on-create-update-and-init",
+  "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A4 a path that is not a git repository\",201,\"got undefined\",false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A4 a path that is not a git repository\",201,\"got undefined\",false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A4 a path that is not a git repository\",201,\"got undefined\",false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b40981e7ed309f5317ac071cf50354082f91cec0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2252-card-policy-unreadable-config-not-blocking",
+  "firstPass": "killed",
+  "scenario": "rest-card-policy-read-routes-render-the-view-and-fail-closed",
+  "check": "(G4) the drawer's one row is the configuration verdict, unreadable -- expected [[\"unreadable\"],[\"unreadable\"]] got [[\"met\"],[\"met\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G4) the drawer's one row is the configuration verdict, unreadable -- expected [[\"unreadable\"],[\"unreadable\"]] got [[\"met\"],[\"met\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G4) the drawer's one row is the configuration verdict, unreadable -- expected [[\"unreadable\"],[\"unreadable\"]] got [[\"met\"],[\"met\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b40981e7ed309f5317ac071cf50354082f91cec0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ }
+]

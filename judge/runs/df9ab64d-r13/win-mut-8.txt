@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=7516160KB min=2621440KB waited=0s at 2026-12-02T02:56:36.551Z
+OK   m3985-prune-ignores-the-configured-retention  exit=1  killed (rule-3 confirmed) by rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention: x (4) after the first tick the wide read holds only the samples within the thirty-day retention -- expected [{"samples":4,"inputTokens":650,"outputTok  402s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

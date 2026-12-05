@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking  worker_merge's review warns, naming the file, when a branch adds a file under the project's deny glob (also a non-ASCII name), records it on the merge request event, and stays silent for a non-matching add, a modified file, a rename into the folder and a folder that only shares a prefix  (27 checks, 125203ms)
+        x (A) an added mockup file raises a DENY-GLOB warning -- {"filesChanged":1,"insertions":1,"deletions":0,"files":[{"file":"mockups/schedules-history/direction-1.html","insertions":1,"deletions":0,"binary":false}],"note":"Diffstat only — re-call worker_merge with fullDiff:true for the full unified patch.","rawTitle":"feat(judge): add a mockup","commitSubjec
+        x (A) the warning names the added file -- undefined
+        x (F) a non-ASCII added name raises the warning -- {"filesChanged":1,"insertions":1,"deletions":0,"files":[{"file":"mockups/café.html","insertions":1,"deletions":0,"binary":false}],"note":"Diffstat only — re-call worker_merge with fullDiff:true for the full unified patch.","rawTitle":"feat(judge): add a non-ascii mockup","commitSubject":"feat(judge)
+        x (F) it names the real, unquoted path -- undefined
+        x (F) the diff carries the real path with status A -- [{"file":"mockups/café.html","insertions":1,"deletions":0,"binary":false}]
+        x the event of (A) carries deniedAdds 1 -- [{"id":"e586e2b9-1e21-49f0-a0ea-0fe3ce7b8c9e","ts":"2026-11-19T23:01:06.135Z","kind":"merge_request","detail":{"branch":"loom/202159513f8e","filesChanged":1,"tip":"0f5d9e8f6a6b0024ce95ccc1016609f2bea951bb","repoKey":null,"filesChangedPaths":["mockups/schedules-history/direction-1.html"],"projectId":
+        x the event of (F) carries deniedAdds 1 -- [{"id":"36a7089e-2453-4160-93a3-9c188211146a","ts":"2026-11-19T23:02:43.374Z","kind":"merge_request","detail":{"branch":"loom/0e0792201ce8","filesChanged":1,"tip":"09fbb5ad3af66eb4806e61ccb7a4c5601204c672","repoKey":null,"filesChangedPaths":["mockups/café.html"],"projectId":"bf4c7983-2c10-427a-918f-
+
+0/1 scenarios green (stopped at first red: --bail), 27 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:15996) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2970-unknown-provenance-is-read-off-the-scalar-key-alone",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-refuses-a-clear-by-id-of-a-multi-token-latch-whose-recorded-key-is-another-repository-whether-the-key-is-one-field-or-a-list",
+  "check": "(list) the bare-id clear is refused with the whole text that names the recorded key paths and nothing was cleared -- expected [400,\"latch id '113586335d2871f91b3b5be6' is ambiguous: it is currently ar",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(list) the bare-id clear is refused with the whole text that names the recorded key paths and nothing was cleared -- expected [400,\"latch id '4b9a2477ff619ad9ac1574e2' is ambiguous: it is currently ar",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(list) the bare-id clear is refused with the whole text that names the recorded key paths and nothing was cleared -- expected [400,\"latch id 'f092b0980554b472fb898b86' is ambiguous: it is currently ar",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ },
+ {
+  "id": "m2971-unknown-provenance-needs-every-recorded-key-to-be-foreign",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-refuses-a-clear-by-id-of-a-multi-token-latch-whose-recorded-key-is-another-repository-whether-the-key-is-one-field-or-a-list",
+  "check": "(selfref) the bare-id clear is refused with the whole text that names the recorded key paths and nothing was cleared -- expected [400,\"latch id '16208f3f4bbeb77a8b7728d2' is ambiguous: it is currently",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(selfref) the bare-id clear is refused with the whole text that names the recorded key paths and nothing was cleared -- expected [400,\"latch id 'e7910eafe5a081bfcc5290d5' is ambiguous: it is currently",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(selfref) the bare-id clear is refused with the whole text that names the recorded key paths and nothing was cleared -- expected [400,\"latch id '93f2e270fe54e3decb7de1fe' is ambiguous: it is currently",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ },
+ {
+  "id": "m2972-a-provenance-marker-no-longer-clears-the-suspicion",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-refuses-a-clear-by-id-of-a-multi-token-latch-whose-recorded-key-is-another-repository-whether-the-key-is-one-field-or-a-list",
+  "check": "(tracked, control) the same latch is cleared by its bare id: lifted and gone from the list and the directory -- expected [200,true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-xF9tyH\"],false,false] got [4",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(tracked, control) the same latch is cleared by its bare id: lifted and gone from the list and the directory -- expected [200,true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-92xvRT\"],false,false] got [4",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(tracked, control) the same latch is cleared by its bare id: lifted and gone from the list and the directory -- expected [200,true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-jZgHSG\"],false,false] got [4",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ },
+ {
+  "id": "m2973-a-single-token-latch-is-flagged-too",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-refuses-a-clear-by-id-of-a-multi-token-latch-whose-recorded-key-is-another-repository-whether-the-key-is-one-field-or-a-list",
+  "check": "(single, control) the same latch is cleared by its bare id: lifted and gone from the list and the directory -- expected [200,true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-l0skjL\"],false,false] got [40",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(single, control) the same latch is cleared by its bare id: lifted and gone from the list and the directory -- expected [200,true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-zAnRTy\"],false,false] got [40",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(single, control) the same latch is cleared by its bare id: lifted and gone from the list and the directory -- expected [200,true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-GTmS80\"],false,false] got [40",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bf8e043a921ae4527abd3ae87fd2b643ddf882d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:28.984Z"
+ }
+]

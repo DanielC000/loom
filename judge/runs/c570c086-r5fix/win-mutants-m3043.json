@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3043-a-worker-re-engaging-no-longer-drops-the-idle-notices-held-for-its-manager",
+  "firstPass": "killed",
+  "scenario": "idle-notice-saying-a-worker-awaits-the-managers-reply-is-dropped-from-a-busy-managers-queue-once-the-manager-answers-and-the-worker-re-engages",
+  "check": "(a) the answered worker has one notice left in the drain, and it is the did-NOT-report one of its later idle edge, not the awaiting-your-reply one it held -- expected [1,false,true] got [2,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the answered worker has one notice left in the drain, and it is the did-NOT-report one of its later idle edge, not the awaiting-your-reply one it held -- expected [1,false,true] got [2,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the answered worker has one notice left in the drain, and it is the did-NOT-report one of its later idle edge, not the awaiting-your-reply one it held -- expected [1,false,true] got [2,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7fbf196e72e6c8f692504e9406afe707b1d0f137",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T00:44:14.447Z"
+ }
+]

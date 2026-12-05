@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2498-worker-warn-repeats-for-the-same-session",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own",
+  "check": "one worker_context_high event is filed under the worker's manager with its percent and its card -- expected [1,\"58aa2d11-82fd-4978-8296-17fc7ecea22b\",\"4e1bc321-e312-4c2a-ab4a-b6d1bcb5db39\",{\"pct\":65}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one worker_context_high event is filed under the worker's manager with its percent and its card -- expected [1,\"05fbaf6c-d596-46c7-a685-d352dc5fc326\",\"e0604ad4-c907-4458-907b-1bea8aed4116\",{\"pct\":65}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one worker_context_high event is filed under the worker's manager with its percent and its card -- expected [1,\"1df71833-8c28-420e-8243-16e6cc3c82a4\",\"1f3b6baf-e9e6-4da6-ac49-6fdf94db654c\",{\"pct\":65}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e72408d3513f3eafcb3fcc81b56facbdbd34874b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2502-worker-interrupt-repeats-for-the-same-worker",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager",
+  "check": "each worker was interrupted once and its manager told once, though the first worker stayed over the floor through a second measured turn -- expected [[1],[1]] got [[2],[1]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each worker was interrupted once and its manager told once, though the first worker stayed over the floor through a second measured turn -- expected [[1],[1]] got [[2],[1]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each worker was interrupted once and its manager told once, though the first worker stayed over the floor through a second measured turn -- expected [[1],[1]] got [[2],[1]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e72408d3513f3eafcb3fcc81b56facbdbd34874b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ }
+]

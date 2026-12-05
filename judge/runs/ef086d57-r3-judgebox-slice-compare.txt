@@ -1,0 +1,9 @@
+# card ef086d57 round 3 slice-compare, commit 50bc92d2017b8e3929b7a1f613ad70a93229ee36 tree efea8b6f62a9635afba5613476d227509b2fff79 (judgebox, TS v0.32.0 reference vs candidate; EQUAL rows elided)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.11s
+reference: tools/list names = tasks_list,tasks_get,task_requests_list,task_request_get,tasks_create,tasks_update,tasks_defer_item,tasks_defer_item_ack,memory_write,memory_forget,memory_list,memory_read,memory_history,decisions_for,wake_me,wake_cancel,wake_list
+candidate: tools/list names = tasks_list,tasks_get
+compared 71 responses (reference TS daemon vs candidate, same fixture DB, judge normaliser)
+reference: 67 raw bodies scanned for non-JS number tokens, 0 with some
+candidate: 67 raw bodies scanned for non-JS number tokens, 0 with some
+raw text compared for 67 responses (keys NOT sorted): 67 equal, 0 differ
+GIT-BACKED OK (the reference computes merged; the candidate refuses instead of answering null)

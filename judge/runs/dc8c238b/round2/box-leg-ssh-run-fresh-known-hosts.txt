@@ -1,0 +1,20 @@
+JUDGE-SOURCE-SHA=6e936d0d6303ca9a10410eed5b303d683679ee19
+EXCERPT of the gated-run log of the judgebox leg (full log 16572 lines, mostly the box's build output)
+command: gated-run --remote judgebox -- ssh-run --host judgebox --commit <the sha above> --scenarios session-spawn-disallowed-tools-of-every-role
+JUDGE_SCRUB_EXTRA_HOSTS: NOT set (derived from ssh -G by --remote). ssh stand-in: round2/ssh-fresh-known-hosts.txt, calls in stand-in-calls.txt
+--- first 2 lines
+RAM-GATE FreePhysicalMemory=1465168KB min=524288KB waited=1s at 2026-12-05T11:02:10.821Z
+LANE-HELD lane 5 after 0s
+--- phase markers
+RUN-START exclusive
+RUN-END exclusive exit=0
+RUN-START shared
+RUN-END shared exit=0
+ssh-run: judge exit 0, logs in <dir>, tree 6d366a
+EXIT=0
+--- checks computed on the full log
+lines containing the box address: 0
+lines containing the known-hosts warning: 0
+SCRUB-REFUSED lines: 0  SCRUB-WARNING lines: 0
+ssh-run's known_hosts file held 0 entries before its first call (see stand-in-calls.txt), so the warning could have appeared
+collect --remote judgebox on the fetched logs: exit 0

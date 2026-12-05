@@ -1,0 +1,3 @@
+OK   m1408-forced-retry-of-a-landed-worker-loses-its-kind  exit=1  killed by merge-confirm-retry-after-a-landing-is-already-merged-and-an-ungated-landing-warns: x (a) the forced retry reports merged and ALREADY_MERGED with no reason -- expected [true,"ALREADY_MERGED",null] got [true,"STAGE_EMPTY_RETRY",null]  64s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

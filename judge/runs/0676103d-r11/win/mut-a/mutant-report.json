@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3876-a-stale-key-latch-of-a-path-that-does-not-resolve-is-migrated-over-a-degraded-key-s-file",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second",
+  "check": "(boot) D's own file is byte for byte as planted -- expected \"{\\n  \\\"repoPath\\\": \\\"<home>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ljr-jCu3Jg\\\",\\n  \\\"branch\\\": \\\"d-branch\\\",\\n  \\\"reason\\\": \\\"D's own prior raise, resolvedKey manufactured to collide with E\\\",\\n  \\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) D's own file is byte for byte as planted -- expected \"{\\n  \\\"repoPath\\\": \\\"<home>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ljr-2dc4o4\\\",\\n  \\\"branch\\\": \\\"d-branch\\\",\\n  \\\"reason\\\": \\\"D's own prior raise, resolvedKey manufactured to collide with E\\\",\\n  \\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) D's own file is byte for byte as planted -- expected \"{\\n  \\\"repoPath\\\": \\\"<home>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ljr-7zyWAA\\\",\\n  \\\"branch\\\": \\\"d-branch\\\",\\n  \\\"reason\\\": \\\"D's own prior raise, resolvedKey manufactured to collide with E\\\",\\n  \\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c09c0e3c46c64afa2474f01252e3765fe639d77b",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ },
+ {
+  "id": "m3877-an-intentional-stop-is-recorded-as-a-signal-stop",
+  "firstPass": "killed",
+  "scenario": "shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not",
+  "check": "(stop) it names an intentional stop through the shutdown route, no signal, and the daemon's pid -- expected [\"intentional\",\"POST /internal/shutdown\",null,36552] got [\"signal\",\"POST /internal/shutdown\",null,36552]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(stop) it names an intentional stop through the shutdown route, no signal, and the daemon's pid -- expected [\"intentional\",\"POST /internal/shutdown\",null,40196] got [\"signal\",\"POST /internal/shutdown\",null,40196]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(stop) it names an intentional stop through the shutdown route, no signal, and the daemon's pid -- expected [\"intentional\",\"POST /internal/shutdown\",null,47992] got [\"signal\",\"POST /internal/shutdown\",null,47992]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c09c0e3c46c64afa2474f01252e3765fe639d77b",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ },
+ {
+  "id": "m3878-the-boot-leaves-the-shutdown-marker-in-place",
+  "firstPass": "killed",
+  "scenario": "shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not",
+  "check": "(boot) the next boot deleted the marker -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) the next boot deleted the marker -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) the next boot deleted the marker -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c09c0e3c46c64afa2474f01252e3765fe639d77b",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ },
+ {
+  "id": "m3879-the-boot-deletes-only-a-marker-that-names-a-known-kind",
+  "firstPass": "killed",
+  "scenario": "shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not",
+  "check": "(boot) the boot over a corrupt record deleted it -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) the boot over a corrupt record deleted it -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) the boot over a corrupt record deleted it -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c09c0e3c46c64afa2474f01252e3765fe639d77b",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ }
+]

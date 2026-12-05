@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3788-a-vault-write-profile-is-linted-as-if-it-had-no-vault-write",
+  "firstPass": "killed",
+  "scenario": "mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block",
+  "check": "lead agent_update: vault_write is not warned about on an agent whose profile carries vaultWrite, which only the human route can assign -- expected [null,false] got [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: vault_write. Double-check the role/profile actually has access, or the agent will burn failed lo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "lead agent_update: vault_write is not warned about on an agent whose profile carries vaultWrite, which only the human route can assign -- expected [null,false] got [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: vault_write. Double-check the role/profile actually has access, or the agent will burn failed lo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "lead agent_update: vault_write is not warned about on an agent whose profile carries vaultWrite, which only the human route can assign -- expected [null,false] got [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: vault_write. Double-check the role/profile actually has access, or the agent will burn failed lo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dd796132c503cfc80a219b593ef9a5e0bb1a8134",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T08:45:27.984Z"
+ },
+ {
+  "id": "m3789-an-assistant-agent-is-warned-about-a-companion-tool",
+  "firstPass": "killed",
+  "scenario": "mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block",
+  "check": "lead agent_update: chat_reply is not warned about on an assistant-role agent, which only the human route can assign -- expected [null,false] got [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: chat_reply. Double-check the role/profile actually has access, or the agent will burn failed loo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "lead agent_update: chat_reply is not warned about on an assistant-role agent, which only the human route can assign -- expected [null,false] got [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: chat_reply. Double-check the role/profile actually has access, or the agent will burn failed loo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "lead agent_update: chat_reply is not warned about on an assistant-role agent, which only the human route can assign -- expected [null,false] got [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: chat_reply. Double-check the role/profile actually has access, or the agent will burn failed loo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dd796132c503cfc80a219b593ef9a5e0bb1a8134",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T08:45:27.984Z"
+ },
+ {
+  "id": "m3790-a-manager-agent-is-warned-about-a-companion-tool",
+  "firstPass": "killed",
+  "scenario": "mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block",
+  "check": "setup agent_create: none of those prompts is warned about, and each agent is saved -- expected {\"on-surface tools\":[null,false,\"string\"],\"plain prose\":[null,false,\"string\"],\"an unknown snake_case word\":[null,false,\"string\"],\"a companion tool on a worker\":[null,false,\"string\"],\"a compan",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "setup agent_create: none of those prompts is warned about, and each agent is saved -- expected {\"on-surface tools\":[null,false,\"string\"],\"plain prose\":[null,false,\"string\"],\"an unknown snake_case word\":[null,false,\"string\"],\"a companion tool on a worker\":[null,false,\"string\"],\"a compan",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "setup agent_create: none of those prompts is warned about, and each agent is saved -- expected {\"on-surface tools\":[null,false,\"string\"],\"plain prose\":[null,false,\"string\"],\"an unknown snake_case word\":[null,false,\"string\"],\"a companion tool on a worker\":[null,false,\"string\"],\"a compan",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dd796132c503cfc80a219b593ef9a5e0bb1a8134",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T08:45:27.984Z"
+ },
+ {
+  "id": "m3791-a-worker-agent-is-warned-about-a-companion-tool",
+  "firstPass": "killed",
+  "scenario": "mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block",
+  "check": "setup agent_create: none of those prompts is warned about, and each agent is saved -- expected {\"on-surface tools\":[null,false,\"string\"],\"plain prose\":[null,false,\"string\"],\"an unknown snake_case word\":[null,false,\"string\"],\"a companion tool on a worker\":[null,false,\"string\"],\"a compan",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "setup agent_create: none of those prompts is warned about, and each agent is saved -- expected {\"on-surface tools\":[null,false,\"string\"],\"plain prose\":[null,false,\"string\"],\"an unknown snake_case word\":[null,false,\"string\"],\"a companion tool on a worker\":[null,false,\"string\"],\"a compan",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "setup agent_create: none of those prompts is warned about, and each agent is saved -- expected {\"on-surface tools\":[null,false,\"string\"],\"plain prose\":[null,false,\"string\"],\"an unknown snake_case word\":[null,false,\"string\"],\"a companion tool on a worker\":[null,false,\"string\"],\"a compan",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dd796132c503cfc80a219b593ef9a5e0bb1a8134",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T08:45:27.984Z"
+ }
+]

@@ -1,0 +1,15 @@
+freeRAM_KB=2866200 forced-pending dist, args: --filter db-landing --skip-notes-check
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-db-r2-landing.mjs:49<-runner.mjs:280 worker_merge_confirm: went pending (op c77e0f06-f34b-410a-8e1c-330aa007f876) 108ms
+FAIL  db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused  a solo landing writes exactly one merge_landing_started with no branch field before its one merge_done; a landing the gate refuses writes none; a batch landing writes one per landed worker, marked as a batch, before that worker's own merge_done  (0 checks, 34215ms)
+        ! Error: worker_merge_confirm went pending (op c77e0f06-f34b-410a-8e1c-330aa007f876), settled as merge-done: this site reads "gateRan", which the settle note does not carry; it needs soloVerdictOfOp (REST, one call that waits by op id) |     at Object.get (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/60911988f416/judge/lib/settle-note.mjs:21:13) |     at Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/60911988f416/judge/scenarios/b1-db-r2-landing.mjs:50:89) |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 0 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+(node:37736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused: kept <home>\AppData\Local\Temp\judge-failures\db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refu-1796099528585.log
+
+EXIT=1

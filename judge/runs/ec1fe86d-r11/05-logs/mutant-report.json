@@ -1,0 +1,574 @@
+[
+ {
+  "id": "m4025-a-resume-with-no-agent-row-drops-the-role-mode-pin",
+  "firstPass": "killed",
+  "scenario": "pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode",
+  "check": "worker resumed with its agent deleted boots in auto in the argument and in the settings file -- expected [\"auto\",\"auto\"] got [\"acceptEdits\",\"acceptEdits\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "worker resumed with its agent deleted boots in auto in the argument and in the settings file -- expected [\"auto\",\"auto\"] got [\"acceptEdits\",\"acceptEdits\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "worker resumed with its agent deleted boots in auto in the argument and in the settings file -- expected [\"auto\",\"auto\"] got [\"acceptEdits\",\"acceptEdits\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11064f862a78e0a7cd207d49b83cf5468e61354f",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4026-the-role-mode-pin-leaves-out-the-assistant",
+  "firstPass": "killed",
+  "scenario": "pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode",
+  "check": "assistant resumed with its agent deleted boots in auto in the argument and in the settings file -- expected [\"auto\",\"auto\"] got [\"acceptEdits\",\"acceptEdits\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "assistant resumed with its agent deleted boots in auto in the argument and in the settings file -- expected [\"auto\",\"auto\"] got [\"acceptEdits\",\"acceptEdits\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "assistant resumed with its agent deleted boots in auto in the argument and in the settings file -- expected [\"auto\",\"auto\"] got [\"acceptEdits\",\"acceptEdits\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11064f862a78e0a7cd207d49b83cf5468e61354f",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4027-the-role-mode-pin-also-covers-the-manager",
+  "firstPass": "killed",
+  "scenario": "pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode",
+  "check": "manager resumed with its agent deleted boots in acceptEdits in the argument and in the settings file -- expected [\"acceptEdits\",\"acceptEdits\"] got [\"auto\",\"auto\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "manager resumed with its agent deleted boots in acceptEdits in the argument and in the settings file -- expected [\"acceptEdits\",\"acceptEdits\"] got [\"auto\",\"auto\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "manager resumed with its agent deleted boots in acceptEdits in the argument and in the settings file -- expected [\"acceptEdits\",\"acceptEdits\"] got [\"auto\",\"auto\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11064f862a78e0a7cd207d49b83cf5468e61354f",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4028-a-resume-with-no-agent-row-pins-every-role",
+  "firstPass": "killed",
+  "scenario": "pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode",
+  "check": "manager resumed with its agent deleted boots in acceptEdits in the argument and in the settings file -- expected [\"acceptEdits\",\"acceptEdits\"] got [\"auto\",\"auto\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "manager resumed with its agent deleted boots in acceptEdits in the argument and in the settings file -- expected [\"acceptEdits\",\"acceptEdits\"] got [\"auto\",\"auto\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "manager resumed with its agent deleted boots in acceptEdits in the argument and in the settings file -- expected [\"acceptEdits\",\"acceptEdits\"] got [\"auto\",\"auto\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11064f862a78e0a7cd207d49b83cf5468e61354f",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4029-a-human-line-typed-during-a-turn-does-not-latch-that-turn",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended",
+  "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 15, sleep ends 14,20",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 15, sleep ends 14,20",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 15, sleep ends 14,20",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11064f862a78e0a7cd207d49b83cf5468e61354f",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4030-a-human-line-typed-into-the-terminal-arms-no-hold",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended",
+  "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 15, sleep ends 14,20",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 15, sleep ends 14,20",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 15, sleep ends 14,20",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11064f862a78e0a7cd207d49b83cf5468e61354f",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4031-a-stop-clears-the-hold-even-when-it-was-armed-during-a-turn",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended",
+  "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 15, sleep ends 14,20",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 15, sleep ends 14,20",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 15, sleep ends 14,20",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11064f862a78e0a7cd207d49b83cf5468e61354f",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4032-the-queue-drain-ignores-the-human-submit-hold",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended",
+  "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 15, sleep ends 14,20",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 15, sleep ends 14,20",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 15, sleep ends 14,20",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11064f862a78e0a7cd207d49b83cf5468e61354f",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4033-an-escalation-whose-fix-is-not-merged-is-named",
+  "firstPass": "killed",
+  "scenario": "pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones-and-a-managers-nudge-has-no-such-line",
+  "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 6c517dd3.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: 353dba47, 6c517dd3.\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: eb832ed0.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: 5eccbe66, eb832ed0.\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 1c2a258f.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: 7d171c96, 1c2a258f.\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11064f862a78e0a7cd207d49b83cf5468e61354f",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4034-an-escalation-in-the-terminal-column-is-named",
+  "firstPass": "killed",
+  "scenario": "pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones-and-a-managers-nudge-has-no-such-line",
+  "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 7cde9101.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: 7d20f2e2, 7cde9101.\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: d1f16a80.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: 9f587451, d1f16a80.\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: a487eeb3.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: 39f06fa2, a487eeb3.\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11064f862a78e0a7cd207d49b83cf5468e61354f",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4035-a-single-linked-fix-is-worded-as-plural-cards",
+  "firstPass": "killed",
+  "scenario": "pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones-and-a-managers-nudge-has-no-such-line",
+  "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: b5b3ca37.\" got \"[loom:linked-fixes] 1 Platform cards have linked fix merged: b5b3ca37.\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: a51ec104.\" got \"[loom:linked-fixes] 1 Platform cards have linked fix merged: a51ec104.\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: f1eba598.\" got \"[loom:linked-fixes] 1 Platform cards have linked fix merged: f1eba598.\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11064f862a78e0a7cd207d49b83cf5468e61354f",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4036-the-linked-fixes-line-names-a-six-character-id",
+  "firstPass": "killed",
+  "scenario": "pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones-and-a-managers-nudge-has-no-such-line",
+  "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: f222f052.\" got \"[loom:linked-fixes] 1 Platform card has a linked fix merged: f222f0.\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: b0ae5d09.\" got \"[loom:linked-fixes] 1 Platform card has a linked fix merged: b0ae5d.\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: e2e85221.\" got \"[loom:linked-fixes] 1 Platform card has a linked fix merged: e2e852.\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11064f862a78e0a7cd207d49b83cf5468e61354f",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4037-the-lead-never-refreshes-its-linked-fixes",
+  "firstPass": "killed",
+  "scenario": "pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones-and-a-managers-nudge-has-no-such-line",
+  "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: c444f3c3.\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 3d0cb827.\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 5ec8963f.\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11064f862a78e0a7cd207d49b83cf5468e61354f",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ }
+]

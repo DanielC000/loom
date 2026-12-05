@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  idle-watcher-tells-a-manager-its-worker-that-reported-done-or-blocked-on-a-board-with-no-review-or-parked-lane-is-parked-awaiting-a-reply  on a board with no review or parked lane a done or blocked report leaves the card in the active lane, and the periodic watcher then tells the manager that worker is parked awaiting a reply after worker_report with that status, while a worker that never reported draws the did-NOT-report notice  (12 checks, 126842ms)
+        x (a) the done-reported worker drew the whole parked-after-done copy from the watcher -- ["[loom:worker-idle] worker d7b35073-cad0-4edc-a320-743bfd153ae6 (task 0978fd8a-dfca-4a2e-a14e-947739fc0e53) is idle after calling worker_report(progress) — it IS parked awaiting your reply, not stalled. If you haven't replied yet, worker_message it with direction; if it looks stuck anyway, pull it first: worker_transcript d7b35073-cad0-4edc-a320-743bfd153ae6."]
+        x (a) the blocked-reported worker drew the whole parked-after-blocked copy from the watcher -- ["[loom:worker-idle] worker 60d8475c-f8ba-4bef-8536-a61e4bb77d2d (task 2667d825-aa08-49b6-9afb-e55687ce6c3e) is idle after calling worker_report(progress) — it IS parked awaiting your reply, not stalled. If you haven't replied yet, worker_message it with direction; if it looks stuck anyway, pull it first: worker_transcript 60d8475c-f8ba-4bef-8536-a61e4bb77d2d."]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:175221) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] idle-watcher-tells-a-manager-its-worker-that-reported-done-or-blocked-on-a-board-with-no-review-or-parked-lane-is-parked-awaiting-a-reply: kept /tmp/judge-failures/idle-watcher-tells-a-manager-its-worker-that-reported-done-or-blocked-on-a-board-1795870666399.log
+
+EXIT=1

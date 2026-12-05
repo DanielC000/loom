@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4211-a-hollow-skill-directory-is-not-reseeded",
+  "firstPass": "killed",
+  "scenario": "skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-without-touching-an-edited-skill-md",
+  "check": "(hollow) the empty directory got the shipped SKILL.md -- expected \"---\\nname: hollow-a\\ndescription: hollow-a desc\\n---\\n\\n# hollow-a\\n\\nShipped.\\n\" got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(hollow) the empty directory got the shipped SKILL.md -- expected \"---\\nname: hollow-a\\ndescription: hollow-a desc\\n---\\n\\n# hollow-a\\n\\nShipped.\\n\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(hollow) the empty directory got the shipped SKILL.md -- expected \"---\\nname: hollow-a\\ndescription: hollow-a desc\\n---\\n\\n# hollow-a\\n\\nShipped.\\n\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-03T00:54:13.796Z"
+ }
+]

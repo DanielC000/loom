@@ -1,0 +1,6606 @@
+{
+ "defaults": {
+  "kanbanColumns": [
+   {
+    "key": "inbox",
+    "label": "Inbox",
+    "role": "intake"
+   },
+   {
+    "key": "backlog",
+    "label": "Backlog",
+    "role": "defaultLanding"
+   },
+   {
+    "key": "todo",
+    "label": "To Do",
+    "role": "workReady"
+   },
+   {
+    "key": "in_progress",
+    "label": "In Progress",
+    "role": "active"
+   },
+   {
+    "key": "waiting",
+    "label": "Waiting",
+    "role": "parked"
+   },
+   {
+    "key": "review",
+    "label": "Review",
+    "role": "review"
+   },
+   {
+    "key": "done",
+    "label": "Done",
+    "role": "terminal"
+   }
+  ],
+  "permission": {
+   "mode": "acceptEdits",
+   "allow": [
+    "mcp__loom-tasks",
+    "Bash(obsidian:*)",
+    "Bash(git status:*)",
+    "Bash(git log:*)",
+    "Bash(git diff:*)"
+   ],
+   "deny": [],
+   "startupModeCycles": 2
+  },
+  "pty": {
+   "cols": 80,
+   "rows": 24
+  },
+  "sessionEnv": {
+   "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "1",
+   "CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT": "1"
+  },
+  "orchestration": {
+   "gateCommand": "",
+   "mergeGate": "on",
+   "gateCommandTimeoutMs": 600000,
+   "ungatedLandingCheckCommand": "",
+   "ungatedLandingCheckTimeoutMs": 600000,
+   "deployCommand": "",
+   "deployCommandTimeoutMs": 120000,
+   "alertWebhookTimeoutMs": 5000,
+   "maxConcurrentWorkers": 3,
+   "maxConcurrentManagers": 3,
+   "maxConcurrentAuditors": 2,
+   "maxConcurrentGates": 1,
+   "gateRetry": {
+    "enabled": true,
+    "settleMs": 5000
+   },
+   "schedulerEnabled": false,
+   "recycleAtContextRatio": 0.8,
+   "emergencyRecycleAtContextRatio": 0.9,
+   "workerContextWarnRatio": 0.6,
+   "workerContextInterruptRatio": 0.85,
+   "recycleNudgeIntervalMinutes": 20,
+   "maxUnansweredRecycleNudges": 3,
+   "managerBlindTurnMinutes": 30,
+   "recycleAtTurnsNoTelemetry": 150,
+   "idleNudgeMinutes": 45,
+   "maxUnansweredNudges": 2,
+   "idleDefaultSnoozeMinutes": 30,
+   "idleWorkerMinutes": 45,
+   "staleRequestMinutes": 1440,
+   "maxNoticesPerHour": 6,
+   "attachmentMaxBytes": 26214400,
+   "attachmentMaxCount": 10,
+   "stuckWorkerMinutes": 60,
+   "crashRecoveryMaxAttempts": 3,
+   "resumeDocFilename": "Orchestrator Log.md",
+   "rotationMarkers": [],
+   "rotationLiveCommitmentsHeading": "",
+   "rotationLiveCommitmentsFloor": 0,
+   "rotationLiveCommitmentsMarker": "",
+   "commitTrailers": "on",
+   "commitLogBody": "on",
+   "cardPolicies": [],
+   "tasklessGuardedPaths": []
+  },
+  "backup": {
+   "intervalMinutes": 60,
+   "keep": 48,
+   "enabled": true
+  },
+  "platform": {
+   "rateLimit": {
+    "defaultBackoffMs": 18000000,
+    "resetBufferMs": 10000,
+    "deadlineAfterResetMs": 1800000,
+    "deadlineNoResetMs": 21600000,
+    "recencyWindowMs": 21600000,
+    "exhaustedThresholdPct": 95,
+    "loopBreakerMaxRecaps": 3,
+    "loopBreakerQuickGapMs": 180000,
+    "loopBreakerBackoffBaseMs": 1800000,
+    "loopBreakerBackoffCeilingMs": 14400000
+   },
+   "watchers": {
+    "contextWatchMs": 60000,
+    "idleWatchMs": 60000,
+    "rateLimitWatchMs": 60000,
+    "usagePollMs": 60000,
+    "wakeMs": 60000,
+    "schedulerMs": 60000,
+    "reconcileMs": 10000,
+    "snapshotMs": 420000,
+    "crashRecoveryWatchMs": 60000,
+    "pollMs": 60000
+   },
+   "timeouts": {
+    "gitOpMs": 15000,
+    "gitLocalMs": 15000,
+    "gitPushMs": 45000,
+    "provisionMs": 180000,
+    "busyStaleMs": 300000,
+    "runMs": 600000
+   },
+   "connections": {
+    "requestTimeoutMs": 20000,
+    "maxResponseBytes": 1000000,
+    "rateLimitMax": 30,
+    "rateLimitWindowMs": 300000
+   },
+   "coalesceAgentMessages": false,
+   "companionVoiceEnabled": false,
+   "mutedBrowserNotifications": [],
+   "sharedVaultRoots": [],
+   "attachmentRetentionDays": 30
+  },
+  "remoteAccess": {
+   "enabled": false,
+   "bindHost": "127.0.0.1",
+   "rateLimit": {
+    "perIpPerMin": 120,
+    "perTokenPerMin": 600,
+    "authFailLockout": {
+     "maxAttempts": 5,
+     "windowMs": 600000,
+     "lockoutMs": 900000
+    }
+   }
+  },
+  "harness": {
+   "default": "claude",
+   "scope": "workers"
+  },
+  "docLint": true,
+  "obsidian": {
+   "autoStart": false
+  },
+  "python": {},
+  "memory": {
+   "budgetTokens": 4000,
+   "topK": 8,
+   "maxNotes": 500,
+   "duplicateReportIntervalHours": 24
+  },
+  "usageSampleIntervalMs": 300000,
+  "usageSampleRetentionDays": 90,
+  "updateCheckIntervalMs": 21600000
+ },
+ "served": "{\"rateLimit\":{\"defaultBackoffMs\":18000000,\"resetBufferMs\":10000,\"deadlineAfterResetMs\":1800000,\"deadlineNoResetMs\":21600000,\"recencyWindowMs\":21600000,\"exhaustedThresholdPct\":95,\"loopBreakerMaxRecaps\":3,\"loopBreakerQuickGapMs\":180000,\"loopBreakerBackoffBaseMs\":1800000,\"loopBreakerBackoffCeilingMs\":14400000},\"watchers\":{\"contextWatchMs\":60000,\"idleWatchMs\":60000,\"rateLimitWatchMs\":60000,\"usagePollMs\":60000,\"wakeMs\":60000,\"schedulerMs\":60000,\"reconcileMs\":10000,\"snapshotMs\":420000,\"crashRecoveryWatchMs\":60000,\"pollMs\":60000},\"timeouts\":{\"gitOpMs\":15000,\"gitLocalMs\":15000,\"gitPushMs\":45000,\"provisionMs\":180000,\"busyStaleMs\":300000,\"runMs\":600000},\"connections\":{\"requestTimeoutMs\":20000,\"maxResponseBytes\":1000000,\"rateLimitMax\":30,\"rateLimitWindowMs\":300000},\"coalesceAgentMessages\":false,\"companionVoiceEnabled\":false,\"mutedBrowserNotifications\":[],\"sharedVaultRoots\":[],\"attachmentRetentionDays\":30,\"remoteAccess\":{\"enabled\":false,\"bindHost\":\"127.0.0.1\",\"rateLimit\":{\"perIpPerMin\":120,\"perTokenPerMin\":600,\"authFailLockout\":{\"maxAttempts\":5,\"windowMs\":600000,\"lockoutMs\":900000}}}}",
+ "cases": [
+  {
+   "name": "no override at all",
+   "changes": {}
+  },
+  {
+   "name": "an empty project override equals none",
+   "project": {},
+   "changes": {}
+  },
+  {
+   "name": "an empty platform override equals none",
+   "platform": {},
+   "changes": {}
+  },
+  {
+   "name": "project sets permission.mode",
+   "project": {
+    "permission": {
+     "mode": "x"
+    }
+   },
+   "changes": {
+    "permission.mode": "x"
+   }
+  },
+  {
+   "name": "platform sets permission.mode",
+   "platform": {
+    "permission": {
+     "mode": "x"
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets permission.startupModeCycles",
+   "project": {
+    "permission": {
+     "startupModeCycles": 7
+    }
+   },
+   "changes": {
+    "permission.startupModeCycles": 7
+   }
+  },
+  {
+   "name": "platform sets permission.startupModeCycles",
+   "platform": {
+    "permission": {
+     "startupModeCycles": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets pty.cols",
+   "project": {
+    "pty": {
+     "cols": 7
+    }
+   },
+   "changes": {
+    "pty.cols": 7
+   }
+  },
+  {
+   "name": "platform sets pty.cols",
+   "platform": {
+    "pty": {
+     "cols": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets pty.rows",
+   "project": {
+    "pty": {
+     "rows": 7
+    }
+   },
+   "changes": {
+    "pty.rows": 7
+   }
+  },
+  {
+   "name": "platform sets pty.rows",
+   "platform": {
+    "pty": {
+     "rows": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets sessionEnv.CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN",
+   "project": {
+    "sessionEnv": {
+     "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "x"
+    }
+   },
+   "changes": {
+    "sessionEnv.CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "x"
+   }
+  },
+  {
+   "name": "platform sets sessionEnv.CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN",
+   "platform": {
+    "sessionEnv": {
+     "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "x"
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets sessionEnv.CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT",
+   "project": {
+    "sessionEnv": {
+     "CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT": "x"
+    }
+   },
+   "changes": {
+    "sessionEnv.CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT": "x"
+   }
+  },
+  {
+   "name": "platform sets sessionEnv.CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT",
+   "platform": {
+    "sessionEnv": {
+     "CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT": "x"
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.gateCommand",
+   "project": {
+    "orchestration": {
+     "gateCommand": "x"
+    }
+   },
+   "changes": {
+    "orchestration.gateCommand": "x"
+   }
+  },
+  {
+   "name": "platform sets orchestration.gateCommand",
+   "platform": {
+    "orchestration": {
+     "gateCommand": "x"
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets gateCommand",
+   "platform": {
+    "gateCommand": "x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.mergeGate",
+   "project": {
+    "orchestration": {
+     "mergeGate": "x"
+    }
+   },
+   "changes": {
+    "orchestration.mergeGate": "x"
+   }
+  },
+  {
+   "name": "platform sets orchestration.mergeGate",
+   "platform": {
+    "orchestration": {
+     "mergeGate": "x"
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets mergeGate",
+   "platform": {
+    "mergeGate": "x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.gateCommandTimeoutMs",
+   "project": {
+    "orchestration": {
+     "gateCommandTimeoutMs": 7
+    }
+   },
+   "changes": {
+    "orchestration.gateCommandTimeoutMs": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.gateCommandTimeoutMs",
+   "platform": {
+    "orchestration": {
+     "gateCommandTimeoutMs": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets gateCommandTimeoutMs",
+   "platform": {
+    "gateCommandTimeoutMs": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.ungatedLandingCheckCommand",
+   "project": {
+    "orchestration": {
+     "ungatedLandingCheckCommand": "x"
+    }
+   },
+   "changes": {
+    "orchestration.ungatedLandingCheckCommand": "x"
+   }
+  },
+  {
+   "name": "platform sets orchestration.ungatedLandingCheckCommand",
+   "platform": {
+    "orchestration": {
+     "ungatedLandingCheckCommand": "x"
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets ungatedLandingCheckCommand",
+   "platform": {
+    "ungatedLandingCheckCommand": "x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.ungatedLandingCheckTimeoutMs",
+   "project": {
+    "orchestration": {
+     "ungatedLandingCheckTimeoutMs": 7
+    }
+   },
+   "changes": {
+    "orchestration.ungatedLandingCheckTimeoutMs": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.ungatedLandingCheckTimeoutMs",
+   "platform": {
+    "orchestration": {
+     "ungatedLandingCheckTimeoutMs": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets ungatedLandingCheckTimeoutMs",
+   "platform": {
+    "ungatedLandingCheckTimeoutMs": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.deployCommand",
+   "project": {
+    "orchestration": {
+     "deployCommand": "x"
+    }
+   },
+   "changes": {
+    "orchestration.deployCommand": "x"
+   }
+  },
+  {
+   "name": "platform sets orchestration.deployCommand",
+   "platform": {
+    "orchestration": {
+     "deployCommand": "x"
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets deployCommand",
+   "platform": {
+    "deployCommand": "x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.deployCommandTimeoutMs",
+   "project": {
+    "orchestration": {
+     "deployCommandTimeoutMs": 7
+    }
+   },
+   "changes": {
+    "orchestration.deployCommandTimeoutMs": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.deployCommandTimeoutMs",
+   "platform": {
+    "orchestration": {
+     "deployCommandTimeoutMs": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets deployCommandTimeoutMs",
+   "platform": {
+    "deployCommandTimeoutMs": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.alertWebhookTimeoutMs",
+   "project": {
+    "orchestration": {
+     "alertWebhookTimeoutMs": 7
+    }
+   },
+   "changes": {
+    "orchestration.alertWebhookTimeoutMs": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.alertWebhookTimeoutMs",
+   "platform": {
+    "orchestration": {
+     "alertWebhookTimeoutMs": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets alertWebhookTimeoutMs",
+   "platform": {
+    "alertWebhookTimeoutMs": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.maxConcurrentWorkers",
+   "project": {
+    "orchestration": {
+     "maxConcurrentWorkers": 7
+    }
+   },
+   "changes": {
+    "orchestration.maxConcurrentWorkers": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.maxConcurrentWorkers",
+   "platform": {
+    "orchestration": {
+     "maxConcurrentWorkers": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets maxConcurrentWorkers",
+   "platform": {
+    "maxConcurrentWorkers": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.maxConcurrentManagers",
+   "project": {
+    "orchestration": {
+     "maxConcurrentManagers": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets orchestration.maxConcurrentManagers",
+   "platform": {
+    "orchestration": {
+     "maxConcurrentManagers": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets maxConcurrentManagers",
+   "platform": {
+    "maxConcurrentManagers": 7
+   },
+   "changes": {
+    "orchestration.maxConcurrentManagers": 7
+   }
+  },
+  {
+   "name": "project sets orchestration.maxConcurrentAuditors",
+   "project": {
+    "orchestration": {
+     "maxConcurrentAuditors": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets orchestration.maxConcurrentAuditors",
+   "platform": {
+    "orchestration": {
+     "maxConcurrentAuditors": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets maxConcurrentAuditors",
+   "platform": {
+    "maxConcurrentAuditors": 7
+   },
+   "changes": {
+    "orchestration.maxConcurrentAuditors": 7
+   }
+  },
+  {
+   "name": "project sets orchestration.maxConcurrentGates",
+   "project": {
+    "orchestration": {
+     "maxConcurrentGates": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets orchestration.maxConcurrentGates",
+   "platform": {
+    "orchestration": {
+     "maxConcurrentGates": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets maxConcurrentGates",
+   "platform": {
+    "maxConcurrentGates": 7
+   },
+   "changes": {
+    "orchestration.maxConcurrentGates": 7
+   }
+  },
+  {
+   "name": "project sets orchestration.gateRetry.enabled",
+   "project": {
+    "orchestration": {
+     "gateRetry": {
+      "enabled": false
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets orchestration.gateRetry.enabled",
+   "platform": {
+    "orchestration": {
+     "gateRetry": {
+      "enabled": false
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets gateRetry.enabled",
+   "platform": {
+    "gateRetry": {
+     "enabled": false
+    }
+   },
+   "changes": {
+    "orchestration.gateRetry.enabled": false
+   }
+  },
+  {
+   "name": "project sets orchestration.gateRetry.settleMs",
+   "project": {
+    "orchestration": {
+     "gateRetry": {
+      "settleMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets orchestration.gateRetry.settleMs",
+   "platform": {
+    "orchestration": {
+     "gateRetry": {
+      "settleMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets gateRetry.settleMs",
+   "platform": {
+    "gateRetry": {
+     "settleMs": 7
+    }
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 7
+   }
+  },
+  {
+   "name": "project sets orchestration.schedulerEnabled",
+   "project": {
+    "orchestration": {
+     "schedulerEnabled": true
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets orchestration.schedulerEnabled",
+   "platform": {
+    "orchestration": {
+     "schedulerEnabled": true
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets schedulerEnabled",
+   "platform": {
+    "schedulerEnabled": true
+   },
+   "changes": {
+    "orchestration.schedulerEnabled": true
+   }
+  },
+  {
+   "name": "project sets orchestration.recycleAtContextRatio",
+   "project": {
+    "orchestration": {
+     "recycleAtContextRatio": 7
+    }
+   },
+   "changes": {
+    "orchestration.recycleAtContextRatio": 7,
+    "orchestration.emergencyRecycleAtContextRatio": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.recycleAtContextRatio",
+   "platform": {
+    "orchestration": {
+     "recycleAtContextRatio": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets recycleAtContextRatio",
+   "platform": {
+    "recycleAtContextRatio": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.emergencyRecycleAtContextRatio",
+   "project": {
+    "orchestration": {
+     "emergencyRecycleAtContextRatio": 7
+    }
+   },
+   "changes": {
+    "orchestration.emergencyRecycleAtContextRatio": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.emergencyRecycleAtContextRatio",
+   "platform": {
+    "orchestration": {
+     "emergencyRecycleAtContextRatio": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets emergencyRecycleAtContextRatio",
+   "platform": {
+    "emergencyRecycleAtContextRatio": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.workerContextWarnRatio",
+   "project": {
+    "orchestration": {
+     "workerContextWarnRatio": 7
+    }
+   },
+   "changes": {
+    "orchestration.workerContextWarnRatio": 7,
+    "orchestration.workerContextInterruptRatio": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.workerContextWarnRatio",
+   "platform": {
+    "orchestration": {
+     "workerContextWarnRatio": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets workerContextWarnRatio",
+   "platform": {
+    "workerContextWarnRatio": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.workerContextInterruptRatio",
+   "project": {
+    "orchestration": {
+     "workerContextInterruptRatio": 7
+    }
+   },
+   "changes": {
+    "orchestration.workerContextInterruptRatio": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.workerContextInterruptRatio",
+   "platform": {
+    "orchestration": {
+     "workerContextInterruptRatio": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets workerContextInterruptRatio",
+   "platform": {
+    "workerContextInterruptRatio": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.recycleNudgeIntervalMinutes",
+   "project": {
+    "orchestration": {
+     "recycleNudgeIntervalMinutes": 7
+    }
+   },
+   "changes": {
+    "orchestration.recycleNudgeIntervalMinutes": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.recycleNudgeIntervalMinutes",
+   "platform": {
+    "orchestration": {
+     "recycleNudgeIntervalMinutes": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets recycleNudgeIntervalMinutes",
+   "platform": {
+    "recycleNudgeIntervalMinutes": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.maxUnansweredRecycleNudges",
+   "project": {
+    "orchestration": {
+     "maxUnansweredRecycleNudges": 7
+    }
+   },
+   "changes": {
+    "orchestration.maxUnansweredRecycleNudges": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.maxUnansweredRecycleNudges",
+   "platform": {
+    "orchestration": {
+     "maxUnansweredRecycleNudges": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets maxUnansweredRecycleNudges",
+   "platform": {
+    "maxUnansweredRecycleNudges": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.managerBlindTurnMinutes",
+   "project": {
+    "orchestration": {
+     "managerBlindTurnMinutes": 7
+    }
+   },
+   "changes": {
+    "orchestration.managerBlindTurnMinutes": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.managerBlindTurnMinutes",
+   "platform": {
+    "orchestration": {
+     "managerBlindTurnMinutes": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets managerBlindTurnMinutes",
+   "platform": {
+    "managerBlindTurnMinutes": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.recycleAtTurnsNoTelemetry",
+   "project": {
+    "orchestration": {
+     "recycleAtTurnsNoTelemetry": 7
+    }
+   },
+   "changes": {
+    "orchestration.recycleAtTurnsNoTelemetry": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.recycleAtTurnsNoTelemetry",
+   "platform": {
+    "orchestration": {
+     "recycleAtTurnsNoTelemetry": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets recycleAtTurnsNoTelemetry",
+   "platform": {
+    "recycleAtTurnsNoTelemetry": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.idleNudgeMinutes",
+   "project": {
+    "orchestration": {
+     "idleNudgeMinutes": 7
+    }
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.idleNudgeMinutes",
+   "platform": {
+    "orchestration": {
+     "idleNudgeMinutes": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets idleNudgeMinutes",
+   "platform": {
+    "idleNudgeMinutes": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.maxUnansweredNudges",
+   "project": {
+    "orchestration": {
+     "maxUnansweredNudges": 7
+    }
+   },
+   "changes": {
+    "orchestration.maxUnansweredNudges": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.maxUnansweredNudges",
+   "platform": {
+    "orchestration": {
+     "maxUnansweredNudges": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets maxUnansweredNudges",
+   "platform": {
+    "maxUnansweredNudges": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.idleDefaultSnoozeMinutes",
+   "project": {
+    "orchestration": {
+     "idleDefaultSnoozeMinutes": 7
+    }
+   },
+   "changes": {
+    "orchestration.idleDefaultSnoozeMinutes": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.idleDefaultSnoozeMinutes",
+   "platform": {
+    "orchestration": {
+     "idleDefaultSnoozeMinutes": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets idleDefaultSnoozeMinutes",
+   "platform": {
+    "idleDefaultSnoozeMinutes": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.idleWorkerMinutes",
+   "project": {
+    "orchestration": {
+     "idleWorkerMinutes": 7
+    }
+   },
+   "changes": {
+    "orchestration.idleWorkerMinutes": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.idleWorkerMinutes",
+   "platform": {
+    "orchestration": {
+     "idleWorkerMinutes": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets idleWorkerMinutes",
+   "platform": {
+    "idleWorkerMinutes": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.staleRequestMinutes",
+   "project": {
+    "orchestration": {
+     "staleRequestMinutes": 7
+    }
+   },
+   "changes": {
+    "orchestration.staleRequestMinutes": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.staleRequestMinutes",
+   "platform": {
+    "orchestration": {
+     "staleRequestMinutes": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets staleRequestMinutes",
+   "platform": {
+    "staleRequestMinutes": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.maxNoticesPerHour",
+   "project": {
+    "orchestration": {
+     "maxNoticesPerHour": 7
+    }
+   },
+   "changes": {
+    "orchestration.maxNoticesPerHour": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.maxNoticesPerHour",
+   "platform": {
+    "orchestration": {
+     "maxNoticesPerHour": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets maxNoticesPerHour",
+   "platform": {
+    "maxNoticesPerHour": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.attachmentMaxBytes",
+   "project": {
+    "orchestration": {
+     "attachmentMaxBytes": 7
+    }
+   },
+   "changes": {
+    "orchestration.attachmentMaxBytes": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.attachmentMaxBytes",
+   "platform": {
+    "orchestration": {
+     "attachmentMaxBytes": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets attachmentMaxBytes",
+   "platform": {
+    "attachmentMaxBytes": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.attachmentMaxCount",
+   "project": {
+    "orchestration": {
+     "attachmentMaxCount": 7
+    }
+   },
+   "changes": {
+    "orchestration.attachmentMaxCount": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.attachmentMaxCount",
+   "platform": {
+    "orchestration": {
+     "attachmentMaxCount": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets attachmentMaxCount",
+   "platform": {
+    "attachmentMaxCount": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.stuckWorkerMinutes",
+   "project": {
+    "orchestration": {
+     "stuckWorkerMinutes": 7
+    }
+   },
+   "changes": {
+    "orchestration.stuckWorkerMinutes": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.stuckWorkerMinutes",
+   "platform": {
+    "orchestration": {
+     "stuckWorkerMinutes": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets stuckWorkerMinutes",
+   "platform": {
+    "stuckWorkerMinutes": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.crashRecoveryMaxAttempts",
+   "project": {
+    "orchestration": {
+     "crashRecoveryMaxAttempts": 7
+    }
+   },
+   "changes": {
+    "orchestration.crashRecoveryMaxAttempts": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.crashRecoveryMaxAttempts",
+   "platform": {
+    "orchestration": {
+     "crashRecoveryMaxAttempts": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets crashRecoveryMaxAttempts",
+   "platform": {
+    "crashRecoveryMaxAttempts": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.resumeDocFilename",
+   "project": {
+    "orchestration": {
+     "resumeDocFilename": "x"
+    }
+   },
+   "changes": {
+    "orchestration.resumeDocFilename": "x"
+   }
+  },
+  {
+   "name": "platform sets orchestration.resumeDocFilename",
+   "platform": {
+    "orchestration": {
+     "resumeDocFilename": "x"
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets resumeDocFilename",
+   "platform": {
+    "resumeDocFilename": "x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.rotationLiveCommitmentsHeading",
+   "project": {
+    "orchestration": {
+     "rotationLiveCommitmentsHeading": "x"
+    }
+   },
+   "changes": {
+    "orchestration.rotationLiveCommitmentsHeading": "x"
+   }
+  },
+  {
+   "name": "platform sets orchestration.rotationLiveCommitmentsHeading",
+   "platform": {
+    "orchestration": {
+     "rotationLiveCommitmentsHeading": "x"
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets rotationLiveCommitmentsHeading",
+   "platform": {
+    "rotationLiveCommitmentsHeading": "x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.rotationLiveCommitmentsFloor",
+   "project": {
+    "orchestration": {
+     "rotationLiveCommitmentsFloor": 7
+    }
+   },
+   "changes": {
+    "orchestration.rotationLiveCommitmentsFloor": 7
+   }
+  },
+  {
+   "name": "platform sets orchestration.rotationLiveCommitmentsFloor",
+   "platform": {
+    "orchestration": {
+     "rotationLiveCommitmentsFloor": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets rotationLiveCommitmentsFloor",
+   "platform": {
+    "rotationLiveCommitmentsFloor": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.rotationLiveCommitmentsMarker",
+   "project": {
+    "orchestration": {
+     "rotationLiveCommitmentsMarker": "x"
+    }
+   },
+   "changes": {
+    "orchestration.rotationLiveCommitmentsMarker": "x"
+   }
+  },
+  {
+   "name": "platform sets orchestration.rotationLiveCommitmentsMarker",
+   "platform": {
+    "orchestration": {
+     "rotationLiveCommitmentsMarker": "x"
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets rotationLiveCommitmentsMarker",
+   "platform": {
+    "rotationLiveCommitmentsMarker": "x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.commitTrailers",
+   "project": {
+    "orchestration": {
+     "commitTrailers": "x"
+    }
+   },
+   "changes": {
+    "orchestration.commitTrailers": "x"
+   }
+  },
+  {
+   "name": "platform sets orchestration.commitTrailers",
+   "platform": {
+    "orchestration": {
+     "commitTrailers": "x"
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets commitTrailers",
+   "platform": {
+    "commitTrailers": "x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets orchestration.commitLogBody",
+   "project": {
+    "orchestration": {
+     "commitLogBody": "x"
+    }
+   },
+   "changes": {
+    "orchestration.commitLogBody": "x"
+   }
+  },
+  {
+   "name": "platform sets orchestration.commitLogBody",
+   "platform": {
+    "orchestration": {
+     "commitLogBody": "x"
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets commitLogBody",
+   "platform": {
+    "commitLogBody": "x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets backup.intervalMinutes",
+   "project": {
+    "backup": {
+     "intervalMinutes": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets backup.intervalMinutes",
+   "platform": {
+    "backup": {
+     "intervalMinutes": 7
+    }
+   },
+   "changes": {
+    "backup.intervalMinutes": 7
+   }
+  },
+  {
+   "name": "project sets backup.keep",
+   "project": {
+    "backup": {
+     "keep": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets backup.keep",
+   "platform": {
+    "backup": {
+     "keep": 7
+    }
+   },
+   "changes": {
+    "backup.keep": 7
+   }
+  },
+  {
+   "name": "project sets backup.enabled",
+   "project": {
+    "backup": {
+     "enabled": false
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets backup.enabled",
+   "platform": {
+    "backup": {
+     "enabled": false
+    }
+   },
+   "changes": {
+    "backup.enabled": false
+   }
+  },
+  {
+   "name": "project sets platform.rateLimit.defaultBackoffMs",
+   "project": {
+    "platform": {
+     "rateLimit": {
+      "defaultBackoffMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.rateLimit.defaultBackoffMs",
+   "platform": {
+    "platform": {
+     "rateLimit": {
+      "defaultBackoffMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets rateLimit.defaultBackoffMs",
+   "platform": {
+    "rateLimit": {
+     "defaultBackoffMs": 7
+    }
+   },
+   "changes": {
+    "platform.rateLimit.defaultBackoffMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.rateLimit.resetBufferMs",
+   "project": {
+    "platform": {
+     "rateLimit": {
+      "resetBufferMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.rateLimit.resetBufferMs",
+   "platform": {
+    "platform": {
+     "rateLimit": {
+      "resetBufferMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets rateLimit.resetBufferMs",
+   "platform": {
+    "rateLimit": {
+     "resetBufferMs": 7
+    }
+   },
+   "changes": {
+    "platform.rateLimit.resetBufferMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.rateLimit.deadlineAfterResetMs",
+   "project": {
+    "platform": {
+     "rateLimit": {
+      "deadlineAfterResetMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.rateLimit.deadlineAfterResetMs",
+   "platform": {
+    "platform": {
+     "rateLimit": {
+      "deadlineAfterResetMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets rateLimit.deadlineAfterResetMs",
+   "platform": {
+    "rateLimit": {
+     "deadlineAfterResetMs": 7
+    }
+   },
+   "changes": {
+    "platform.rateLimit.deadlineAfterResetMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.rateLimit.deadlineNoResetMs",
+   "project": {
+    "platform": {
+     "rateLimit": {
+      "deadlineNoResetMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.rateLimit.deadlineNoResetMs",
+   "platform": {
+    "platform": {
+     "rateLimit": {
+      "deadlineNoResetMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets rateLimit.deadlineNoResetMs",
+   "platform": {
+    "rateLimit": {
+     "deadlineNoResetMs": 7
+    }
+   },
+   "changes": {
+    "platform.rateLimit.deadlineNoResetMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.rateLimit.recencyWindowMs",
+   "project": {
+    "platform": {
+     "rateLimit": {
+      "recencyWindowMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.rateLimit.recencyWindowMs",
+   "platform": {
+    "platform": {
+     "rateLimit": {
+      "recencyWindowMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets rateLimit.recencyWindowMs",
+   "platform": {
+    "rateLimit": {
+     "recencyWindowMs": 7
+    }
+   },
+   "changes": {
+    "platform.rateLimit.recencyWindowMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.rateLimit.exhaustedThresholdPct",
+   "project": {
+    "platform": {
+     "rateLimit": {
+      "exhaustedThresholdPct": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.rateLimit.exhaustedThresholdPct",
+   "platform": {
+    "platform": {
+     "rateLimit": {
+      "exhaustedThresholdPct": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets rateLimit.exhaustedThresholdPct",
+   "platform": {
+    "rateLimit": {
+     "exhaustedThresholdPct": 7
+    }
+   },
+   "changes": {
+    "platform.rateLimit.exhaustedThresholdPct": 7
+   }
+  },
+  {
+   "name": "project sets platform.rateLimit.loopBreakerMaxRecaps",
+   "project": {
+    "platform": {
+     "rateLimit": {
+      "loopBreakerMaxRecaps": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.rateLimit.loopBreakerMaxRecaps",
+   "platform": {
+    "platform": {
+     "rateLimit": {
+      "loopBreakerMaxRecaps": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets rateLimit.loopBreakerMaxRecaps",
+   "platform": {
+    "rateLimit": {
+     "loopBreakerMaxRecaps": 7
+    }
+   },
+   "changes": {
+    "platform.rateLimit.loopBreakerMaxRecaps": 7
+   }
+  },
+  {
+   "name": "project sets platform.rateLimit.loopBreakerQuickGapMs",
+   "project": {
+    "platform": {
+     "rateLimit": {
+      "loopBreakerQuickGapMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.rateLimit.loopBreakerQuickGapMs",
+   "platform": {
+    "platform": {
+     "rateLimit": {
+      "loopBreakerQuickGapMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets rateLimit.loopBreakerQuickGapMs",
+   "platform": {
+    "rateLimit": {
+     "loopBreakerQuickGapMs": 7
+    }
+   },
+   "changes": {
+    "platform.rateLimit.loopBreakerQuickGapMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.rateLimit.loopBreakerBackoffBaseMs",
+   "project": {
+    "platform": {
+     "rateLimit": {
+      "loopBreakerBackoffBaseMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.rateLimit.loopBreakerBackoffBaseMs",
+   "platform": {
+    "platform": {
+     "rateLimit": {
+      "loopBreakerBackoffBaseMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets rateLimit.loopBreakerBackoffBaseMs",
+   "platform": {
+    "rateLimit": {
+     "loopBreakerBackoffBaseMs": 7
+    }
+   },
+   "changes": {
+    "platform.rateLimit.loopBreakerBackoffBaseMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.rateLimit.loopBreakerBackoffCeilingMs",
+   "project": {
+    "platform": {
+     "rateLimit": {
+      "loopBreakerBackoffCeilingMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.rateLimit.loopBreakerBackoffCeilingMs",
+   "platform": {
+    "platform": {
+     "rateLimit": {
+      "loopBreakerBackoffCeilingMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets rateLimit.loopBreakerBackoffCeilingMs",
+   "platform": {
+    "rateLimit": {
+     "loopBreakerBackoffCeilingMs": 7
+    }
+   },
+   "changes": {
+    "platform.rateLimit.loopBreakerBackoffBaseMs": 7,
+    "platform.rateLimit.loopBreakerBackoffCeilingMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.watchers.contextWatchMs",
+   "project": {
+    "platform": {
+     "watchers": {
+      "contextWatchMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.watchers.contextWatchMs",
+   "platform": {
+    "platform": {
+     "watchers": {
+      "contextWatchMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets watchers.contextWatchMs",
+   "platform": {
+    "watchers": {
+     "contextWatchMs": 7
+    }
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.watchers.idleWatchMs",
+   "project": {
+    "platform": {
+     "watchers": {
+      "idleWatchMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.watchers.idleWatchMs",
+   "platform": {
+    "platform": {
+     "watchers": {
+      "idleWatchMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets watchers.idleWatchMs",
+   "platform": {
+    "watchers": {
+     "idleWatchMs": 7
+    }
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.watchers.rateLimitWatchMs",
+   "project": {
+    "platform": {
+     "watchers": {
+      "rateLimitWatchMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.watchers.rateLimitWatchMs",
+   "platform": {
+    "platform": {
+     "watchers": {
+      "rateLimitWatchMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets watchers.rateLimitWatchMs",
+   "platform": {
+    "watchers": {
+     "rateLimitWatchMs": 7
+    }
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.watchers.usagePollMs",
+   "project": {
+    "platform": {
+     "watchers": {
+      "usagePollMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.watchers.usagePollMs",
+   "platform": {
+    "platform": {
+     "watchers": {
+      "usagePollMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets watchers.usagePollMs",
+   "platform": {
+    "watchers": {
+     "usagePollMs": 7
+    }
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.watchers.wakeMs",
+   "project": {
+    "platform": {
+     "watchers": {
+      "wakeMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.watchers.wakeMs",
+   "platform": {
+    "platform": {
+     "watchers": {
+      "wakeMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets watchers.wakeMs",
+   "platform": {
+    "watchers": {
+     "wakeMs": 7
+    }
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.watchers.schedulerMs",
+   "project": {
+    "platform": {
+     "watchers": {
+      "schedulerMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.watchers.schedulerMs",
+   "platform": {
+    "platform": {
+     "watchers": {
+      "schedulerMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets watchers.schedulerMs",
+   "platform": {
+    "watchers": {
+     "schedulerMs": 7
+    }
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.watchers.reconcileMs",
+   "project": {
+    "platform": {
+     "watchers": {
+      "reconcileMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.watchers.reconcileMs",
+   "platform": {
+    "platform": {
+     "watchers": {
+      "reconcileMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets watchers.reconcileMs",
+   "platform": {
+    "watchers": {
+     "reconcileMs": 7
+    }
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.watchers.snapshotMs",
+   "project": {
+    "platform": {
+     "watchers": {
+      "snapshotMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.watchers.snapshotMs",
+   "platform": {
+    "platform": {
+     "watchers": {
+      "snapshotMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets watchers.snapshotMs",
+   "platform": {
+    "watchers": {
+     "snapshotMs": 7
+    }
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.watchers.crashRecoveryWatchMs",
+   "project": {
+    "platform": {
+     "watchers": {
+      "crashRecoveryWatchMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.watchers.crashRecoveryWatchMs",
+   "platform": {
+    "platform": {
+     "watchers": {
+      "crashRecoveryWatchMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets watchers.crashRecoveryWatchMs",
+   "platform": {
+    "watchers": {
+     "crashRecoveryWatchMs": 7
+    }
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.watchers.pollMs",
+   "project": {
+    "platform": {
+     "watchers": {
+      "pollMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.watchers.pollMs",
+   "platform": {
+    "platform": {
+     "watchers": {
+      "pollMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets watchers.pollMs",
+   "platform": {
+    "watchers": {
+     "pollMs": 7
+    }
+   },
+   "changes": {
+    "platform.watchers.pollMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.timeouts.gitOpMs",
+   "project": {
+    "platform": {
+     "timeouts": {
+      "gitOpMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.timeouts.gitOpMs",
+   "platform": {
+    "platform": {
+     "timeouts": {
+      "gitOpMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets timeouts.gitOpMs",
+   "platform": {
+    "timeouts": {
+     "gitOpMs": 7
+    }
+   },
+   "changes": {
+    "platform.timeouts.gitOpMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.timeouts.gitLocalMs",
+   "project": {
+    "platform": {
+     "timeouts": {
+      "gitLocalMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.timeouts.gitLocalMs",
+   "platform": {
+    "platform": {
+     "timeouts": {
+      "gitLocalMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets timeouts.gitLocalMs",
+   "platform": {
+    "timeouts": {
+     "gitLocalMs": 7
+    }
+   },
+   "changes": {
+    "platform.timeouts.gitLocalMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.timeouts.gitPushMs",
+   "project": {
+    "platform": {
+     "timeouts": {
+      "gitPushMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.timeouts.gitPushMs",
+   "platform": {
+    "platform": {
+     "timeouts": {
+      "gitPushMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets timeouts.gitPushMs",
+   "platform": {
+    "timeouts": {
+     "gitPushMs": 7
+    }
+   },
+   "changes": {
+    "platform.timeouts.gitPushMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.timeouts.provisionMs",
+   "project": {
+    "platform": {
+     "timeouts": {
+      "provisionMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.timeouts.provisionMs",
+   "platform": {
+    "platform": {
+     "timeouts": {
+      "provisionMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets timeouts.provisionMs",
+   "platform": {
+    "timeouts": {
+     "provisionMs": 7
+    }
+   },
+   "changes": {
+    "platform.timeouts.provisionMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.timeouts.busyStaleMs",
+   "project": {
+    "platform": {
+     "timeouts": {
+      "busyStaleMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.timeouts.busyStaleMs",
+   "platform": {
+    "platform": {
+     "timeouts": {
+      "busyStaleMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets timeouts.busyStaleMs",
+   "platform": {
+    "timeouts": {
+     "busyStaleMs": 7
+    }
+   },
+   "changes": {
+    "platform.timeouts.busyStaleMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.timeouts.runMs",
+   "project": {
+    "platform": {
+     "timeouts": {
+      "runMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.timeouts.runMs",
+   "platform": {
+    "platform": {
+     "timeouts": {
+      "runMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets timeouts.runMs",
+   "platform": {
+    "timeouts": {
+     "runMs": 7
+    }
+   },
+   "changes": {
+    "platform.timeouts.runMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.connections.requestTimeoutMs",
+   "project": {
+    "platform": {
+     "connections": {
+      "requestTimeoutMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.connections.requestTimeoutMs",
+   "platform": {
+    "platform": {
+     "connections": {
+      "requestTimeoutMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets connections.requestTimeoutMs",
+   "platform": {
+    "connections": {
+     "requestTimeoutMs": 7
+    }
+   },
+   "changes": {
+    "platform.connections.requestTimeoutMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.connections.maxResponseBytes",
+   "project": {
+    "platform": {
+     "connections": {
+      "maxResponseBytes": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.connections.maxResponseBytes",
+   "platform": {
+    "platform": {
+     "connections": {
+      "maxResponseBytes": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets connections.maxResponseBytes",
+   "platform": {
+    "connections": {
+     "maxResponseBytes": 7
+    }
+   },
+   "changes": {
+    "platform.connections.maxResponseBytes": 7
+   }
+  },
+  {
+   "name": "project sets platform.connections.rateLimitMax",
+   "project": {
+    "platform": {
+     "connections": {
+      "rateLimitMax": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.connections.rateLimitMax",
+   "platform": {
+    "platform": {
+     "connections": {
+      "rateLimitMax": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets connections.rateLimitMax",
+   "platform": {
+    "connections": {
+     "rateLimitMax": 7
+    }
+   },
+   "changes": {
+    "platform.connections.rateLimitMax": 7
+   }
+  },
+  {
+   "name": "project sets platform.connections.rateLimitWindowMs",
+   "project": {
+    "platform": {
+     "connections": {
+      "rateLimitWindowMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.connections.rateLimitWindowMs",
+   "platform": {
+    "platform": {
+     "connections": {
+      "rateLimitWindowMs": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets connections.rateLimitWindowMs",
+   "platform": {
+    "connections": {
+     "rateLimitWindowMs": 7
+    }
+   },
+   "changes": {
+    "platform.connections.rateLimitWindowMs": 7
+   }
+  },
+  {
+   "name": "project sets platform.coalesceAgentMessages",
+   "project": {
+    "platform": {
+     "coalesceAgentMessages": true
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.coalesceAgentMessages",
+   "platform": {
+    "platform": {
+     "coalesceAgentMessages": true
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets coalesceAgentMessages",
+   "platform": {
+    "coalesceAgentMessages": true
+   },
+   "changes": {
+    "platform.coalesceAgentMessages": true
+   }
+  },
+  {
+   "name": "project sets platform.companionVoiceEnabled",
+   "project": {
+    "platform": {
+     "companionVoiceEnabled": true
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.companionVoiceEnabled",
+   "platform": {
+    "platform": {
+     "companionVoiceEnabled": true
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets companionVoiceEnabled",
+   "platform": {
+    "companionVoiceEnabled": true
+   },
+   "changes": {
+    "platform.companionVoiceEnabled": true
+   }
+  },
+  {
+   "name": "project sets platform.attachmentRetentionDays",
+   "project": {
+    "platform": {
+     "attachmentRetentionDays": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets platform.attachmentRetentionDays",
+   "platform": {
+    "platform": {
+     "attachmentRetentionDays": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets attachmentRetentionDays",
+   "platform": {
+    "attachmentRetentionDays": 7
+   },
+   "changes": {
+    "platform.attachmentRetentionDays": 7
+   }
+  },
+  {
+   "name": "project sets remoteAccess.enabled",
+   "project": {
+    "remoteAccess": {
+     "enabled": true
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets remoteAccess.enabled",
+   "platform": {
+    "remoteAccess": {
+     "enabled": true
+    }
+   },
+   "changes": {
+    "remoteAccess.enabled": true
+   }
+  },
+  {
+   "name": "project sets remoteAccess.bindHost",
+   "project": {
+    "remoteAccess": {
+     "bindHost": "x"
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets remoteAccess.bindHost",
+   "platform": {
+    "remoteAccess": {
+     "bindHost": "x"
+    }
+   },
+   "changes": {
+    "remoteAccess.bindHost": "x"
+   }
+  },
+  {
+   "name": "project sets remoteAccess.rateLimit.perIpPerMin",
+   "project": {
+    "remoteAccess": {
+     "rateLimit": {
+      "perIpPerMin": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets remoteAccess.rateLimit.perIpPerMin",
+   "platform": {
+    "remoteAccess": {
+     "rateLimit": {
+      "perIpPerMin": 7
+     }
+    }
+   },
+   "changes": {
+    "remoteAccess.rateLimit.perIpPerMin": 7
+   }
+  },
+  {
+   "name": "project sets remoteAccess.rateLimit.perTokenPerMin",
+   "project": {
+    "remoteAccess": {
+     "rateLimit": {
+      "perTokenPerMin": 7
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets remoteAccess.rateLimit.perTokenPerMin",
+   "platform": {
+    "remoteAccess": {
+     "rateLimit": {
+      "perTokenPerMin": 7
+     }
+    }
+   },
+   "changes": {
+    "remoteAccess.rateLimit.perTokenPerMin": 7
+   }
+  },
+  {
+   "name": "project sets remoteAccess.rateLimit.authFailLockout.maxAttempts",
+   "project": {
+    "remoteAccess": {
+     "rateLimit": {
+      "authFailLockout": {
+       "maxAttempts": 7
+      }
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets remoteAccess.rateLimit.authFailLockout.maxAttempts",
+   "platform": {
+    "remoteAccess": {
+     "rateLimit": {
+      "authFailLockout": {
+       "maxAttempts": 7
+      }
+     }
+    }
+   },
+   "changes": {
+    "remoteAccess.rateLimit.authFailLockout.maxAttempts": 7
+   }
+  },
+  {
+   "name": "project sets remoteAccess.rateLimit.authFailLockout.windowMs",
+   "project": {
+    "remoteAccess": {
+     "rateLimit": {
+      "authFailLockout": {
+       "windowMs": 7
+      }
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets remoteAccess.rateLimit.authFailLockout.windowMs",
+   "platform": {
+    "remoteAccess": {
+     "rateLimit": {
+      "authFailLockout": {
+       "windowMs": 7
+      }
+     }
+    }
+   },
+   "changes": {
+    "remoteAccess.rateLimit.authFailLockout.windowMs": 7
+   }
+  },
+  {
+   "name": "project sets remoteAccess.rateLimit.authFailLockout.lockoutMs",
+   "project": {
+    "remoteAccess": {
+     "rateLimit": {
+      "authFailLockout": {
+       "lockoutMs": 7
+      }
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets remoteAccess.rateLimit.authFailLockout.lockoutMs",
+   "platform": {
+    "remoteAccess": {
+     "rateLimit": {
+      "authFailLockout": {
+       "lockoutMs": 7
+      }
+     }
+    }
+   },
+   "changes": {
+    "remoteAccess.rateLimit.authFailLockout.lockoutMs": 7
+   }
+  },
+  {
+   "name": "project sets harness.default",
+   "project": {
+    "harness": {
+     "default": "x"
+    }
+   },
+   "changes": {
+    "harness.default": "x"
+   }
+  },
+  {
+   "name": "platform sets harness.default",
+   "platform": {
+    "harness": {
+     "default": "x"
+    }
+   },
+   "changes": {
+    "harness.default": "x"
+   }
+  },
+  {
+   "name": "project sets harness.scope",
+   "project": {
+    "harness": {
+     "scope": "x"
+    }
+   },
+   "changes": {
+    "harness.scope": "x"
+   }
+  },
+  {
+   "name": "platform sets harness.scope",
+   "platform": {
+    "harness": {
+     "scope": "x"
+    }
+   },
+   "changes": {
+    "harness.scope": "x"
+   }
+  },
+  {
+   "name": "project sets docLint",
+   "project": {
+    "docLint": false
+   },
+   "changes": {
+    "docLint": false
+   }
+  },
+  {
+   "name": "platform sets docLint",
+   "platform": {
+    "docLint": false
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets obsidian.autoStart",
+   "project": {
+    "obsidian": {
+     "autoStart": true
+    }
+   },
+   "changes": {
+    "sessionEnv.LOOM_OBSIDIAN_AUTOSTART": "1",
+    "obsidian.autoStart": true
+   }
+  },
+  {
+   "name": "platform sets obsidian.autoStart",
+   "platform": {
+    "obsidian": {
+     "autoStart": true
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets memory.budgetTokens",
+   "project": {
+    "memory": {
+     "budgetTokens": 7
+    }
+   },
+   "changes": {
+    "memory.budgetTokens": 7
+   }
+  },
+  {
+   "name": "platform sets memory.budgetTokens",
+   "platform": {
+    "memory": {
+     "budgetTokens": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets memory.topK",
+   "project": {
+    "memory": {
+     "topK": 7
+    }
+   },
+   "changes": {
+    "memory.topK": 7
+   }
+  },
+  {
+   "name": "platform sets memory.topK",
+   "platform": {
+    "memory": {
+     "topK": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets memory.maxNotes",
+   "project": {
+    "memory": {
+     "maxNotes": 7
+    }
+   },
+   "changes": {
+    "memory.maxNotes": 7
+   }
+  },
+  {
+   "name": "platform sets memory.maxNotes",
+   "platform": {
+    "memory": {
+     "maxNotes": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets memory.duplicateReportIntervalHours",
+   "project": {
+    "memory": {
+     "duplicateReportIntervalHours": 7
+    }
+   },
+   "changes": {
+    "memory.duplicateReportIntervalHours": 7
+   }
+  },
+  {
+   "name": "platform sets memory.duplicateReportIntervalHours",
+   "platform": {
+    "memory": {
+     "duplicateReportIntervalHours": 7
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "project sets usageSampleIntervalMs",
+   "project": {
+    "usageSampleIntervalMs": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets usageSampleIntervalMs",
+   "platform": {
+    "usageSampleIntervalMs": 7
+   },
+   "changes": {
+    "usageSampleIntervalMs": 7
+   }
+  },
+  {
+   "name": "project sets usageSampleRetentionDays",
+   "project": {
+    "usageSampleRetentionDays": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets usageSampleRetentionDays",
+   "platform": {
+    "usageSampleRetentionDays": 7
+   },
+   "changes": {
+    "usageSampleRetentionDays": 7
+   }
+  },
+  {
+   "name": "project sets updateCheckIntervalMs",
+   "project": {
+    "updateCheckIntervalMs": 7
+   },
+   "changes": {}
+  },
+  {
+   "name": "platform sets updateCheckIntervalMs",
+   "platform": {
+    "updateCheckIntervalMs": 7
+   },
+   "changes": {
+    "updateCheckIntervalMs": 7
+   }
+  },
+  {
+   "name": "project zero orchestration.idleNudgeMinutes",
+   "project": {
+    "orchestration": {
+     "idleNudgeMinutes": 0
+    }
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 0
+   }
+  },
+  {
+   "name": "project zero orchestration.maxNoticesPerHour",
+   "project": {
+    "orchestration": {
+     "maxNoticesPerHour": 0
+    }
+   },
+   "changes": {
+    "orchestration.maxNoticesPerHour": 0
+   }
+  },
+  {
+   "name": "project zero orchestration.attachmentMaxCount",
+   "project": {
+    "orchestration": {
+     "attachmentMaxCount": 0
+    }
+   },
+   "changes": {
+    "orchestration.attachmentMaxCount": 0
+   }
+  },
+  {
+   "name": "project zero memory.topK",
+   "project": {
+    "memory": {
+     "topK": 0
+    }
+   },
+   "changes": {
+    "memory.topK": 0
+   }
+  },
+  {
+   "name": "platform zero values survive",
+   "platform": {
+    "rateLimit": {
+     "resetBufferMs": 0
+    },
+    "maxConcurrentGates": 0,
+    "schedulerEnabled": false,
+    "backup": {
+     "keep": 0,
+     "enabled": false
+    }
+   },
+   "changes": {
+    "orchestration.maxConcurrentGates": 0,
+    "backup.keep": 0,
+    "backup.enabled": false,
+    "platform.rateLimit.resetBufferMs": 0
+   }
+  },
+  {
+   "name": "explicit null reads as unset",
+   "project": {
+    "orchestration": {
+     "gateCommand": null,
+     "mergeGate": null
+    },
+    "pty": null,
+    "harness": {
+     "default": null
+    }
+   },
+   "platform": {
+    "backup": null,
+    "rateLimit": {
+     "resetBufferMs": null
+    },
+    "maxConcurrentGates": null
+   },
+   "changes": {}
+  },
+  {
+   "name": "kanban columns replace the default",
+   "project": {
+    "kanbanColumns": [
+     {
+      "key": "a",
+      "label": "A"
+     },
+     {
+      "key": "b",
+      "label": "B",
+      "role": "terminal",
+      "wipLimit": 2
+     }
+    ]
+   },
+   "changes": {
+    "kanbanColumns": [
+     {
+      "key": "a",
+      "label": "A"
+     },
+     {
+      "key": "b",
+      "label": "B",
+      "role": "terminal",
+      "wipLimit": 2
+     }
+    ]
+   }
+  },
+  {
+   "name": "permission allow is a deduped union and deny replaces",
+   "project": {
+    "permission": {
+     "allow": [
+      "Bash(x:*)",
+      "mcp__loom-tasks",
+      "Bash(x:*)"
+     ],
+     "deny": [
+      "Edit"
+     ],
+     "mode": "plan",
+     "startupModeCycles": 0
+    }
+   },
+   "changes": {
+    "permission.mode": "plan",
+    "permission.allow": [
+     "mcp__loom-tasks",
+     "Bash(obsidian:*)",
+     "Bash(git status:*)",
+     "Bash(git log:*)",
+     "Bash(git diff:*)",
+     "Bash(x:*)"
+    ],
+    "permission.deny": [
+     "Edit"
+    ],
+    "permission.startupModeCycles": 0
+   }
+  },
+  {
+   "name": "permission mode outside the known set passes through",
+   "project": {
+    "permission": {
+     "mode": "auto"
+    }
+   },
+   "changes": {
+    "permission.mode": "auto"
+   }
+  },
+  {
+   "name": "session env merges and keeps the derived keys last",
+   "project": {
+    "sessionEnv": {
+     "A": "1",
+     "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "0",
+     "LOOM_OBSIDIAN_AUTOSTART": "no"
+    },
+    "obsidian": {
+     "autoStart": true,
+     "path": "C:/o"
+    },
+    "python": {
+     "interpreterPath": "/usr/bin/python3"
+    }
+   },
+   "changes": {
+    "sessionEnv.CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "0",
+    "sessionEnv.A": "1",
+    "sessionEnv.LOOM_OBSIDIAN_AUTOSTART": "1",
+    "sessionEnv.LOOM_OBSIDIAN_PATH": "C:/o",
+    "sessionEnv.LOOM_PYTHON_INTERPRETER": "/usr/bin/python3",
+    "obsidian.autoStart": true,
+    "obsidian.path": "C:/o",
+    "python.interpreterPath": "/usr/bin/python3"
+   }
+  },
+  {
+   "name": "obsidian off derives nothing and an empty path derives nothing",
+   "project": {
+    "obsidian": {
+     "autoStart": false,
+     "path": "p"
+    },
+    "python": {
+     "interpreterPath": ""
+    }
+   },
+   "changes": {
+    "obsidian.path": "p",
+    "python.interpreterPath": ""
+   }
+  },
+  {
+   "name": "obsidian on without a path",
+   "project": {
+    "obsidian": {
+     "autoStart": true
+    }
+   },
+   "changes": {
+    "sessionEnv.LOOM_OBSIDIAN_AUTOSTART": "1",
+    "obsidian.autoStart": true
+   }
+  },
+  {
+   "name": "obsidian on with an empty path derives no path key",
+   "project": {
+    "obsidian": {
+     "autoStart": true,
+     "path": ""
+    }
+   },
+   "changes": {
+    "sessionEnv.LOOM_OBSIDIAN_AUTOSTART": "1",
+    "obsidian.autoStart": true,
+    "obsidian.path": ""
+   }
+  },
+  {
+   "name": "optional orchestration keys",
+   "project": {
+    "orchestration": {
+     "mergeGateInterval": 4,
+     "alertWebhook": {
+      "url": "https://h/x",
+      "events": [
+       "merged"
+      ]
+     },
+     "rotationMarkers": [
+      {
+       "token": "T",
+       "caseSensitive": true,
+       "note": "n"
+      }
+     ]
+    }
+   },
+   "changes": {
+    "orchestration.mergeGateInterval": 4,
+    "orchestration.alertWebhook.url": "https://h/x",
+    "orchestration.alertWebhook.events": [
+     "merged"
+    ],
+    "orchestration.rotationMarkers": [
+     {
+      "token": "T",
+      "caseSensitive": true,
+      "note": "n"
+     }
+    ]
+   }
+  },
+  {
+   "name": "unknown enum values pass through",
+   "project": {
+    "orchestration": {
+     "mergeGate": "sometimes",
+     "commitTrailers": "x",
+     "commitLogBody": "y"
+    },
+    "harness": {
+     "default": "gemini",
+     "scope": "everyone"
+    }
+   },
+   "platform": {
+    "harness": {
+     "default": "other"
+    }
+   },
+   "changes": {
+    "orchestration.mergeGate": "sometimes",
+    "orchestration.commitTrailers": "x",
+    "orchestration.commitLogBody": "y",
+    "harness.default": "gemini",
+    "harness.scope": "everyone"
+   }
+  },
+  {
+   "name": "harness: project beats platform per field",
+   "project": {
+    "harness": {
+     "default": "codex"
+    }
+   },
+   "platform": {
+    "harness": {
+     "default": "claude",
+     "scope": "fleet"
+    }
+   },
+   "changes": {
+    "harness.default": "codex",
+    "harness.scope": "fleet"
+   }
+  },
+  {
+   "name": "harness: platform fills what the project leaves",
+   "project": {
+    "harness": {}
+   },
+   "platform": {
+    "harness": {
+     "scope": "fleet"
+    }
+   },
+   "changes": {
+    "harness.scope": "fleet"
+   }
+  },
+  {
+   "name": "emergency ratio below the ordinary one is raised",
+   "project": {
+    "orchestration": {
+     "recycleAtContextRatio": 0.7,
+     "emergencyRecycleAtContextRatio": 0.5
+    }
+   },
+   "changes": {
+    "orchestration.recycleAtContextRatio": 0.7,
+    "orchestration.emergencyRecycleAtContextRatio": 0.7
+   }
+  },
+  {
+   "name": "a disabled ratio is not clamped",
+   "project": {
+    "orchestration": {
+     "recycleAtContextRatio": 0.7,
+     "emergencyRecycleAtContextRatio": 0
+    }
+   },
+   "changes": {
+    "orchestration.recycleAtContextRatio": 0.7,
+    "orchestration.emergencyRecycleAtContextRatio": 0
+   }
+  },
+  {
+   "name": "worker interrupt ratio below warn is raised",
+   "project": {
+    "orchestration": {
+     "workerContextWarnRatio": 0.9,
+     "workerContextInterruptRatio": 0.5
+    }
+   },
+   "changes": {
+    "orchestration.workerContextWarnRatio": 0.9,
+    "orchestration.workerContextInterruptRatio": 0.9
+   }
+  },
+  {
+   "name": "a ratio of 1 prints as an integer",
+   "project": {
+    "orchestration": {
+     "recycleAtContextRatio": 1,
+     "emergencyRecycleAtContextRatio": 1
+    }
+   },
+   "changes": {
+    "orchestration.recycleAtContextRatio": 1,
+    "orchestration.emergencyRecycleAtContextRatio": 1
+   }
+  },
+  {
+   "name": "memory is clamped to its ceiling",
+   "project": {
+    "memory": {
+     "budgetTokens": 99999,
+     "topK": 99,
+     "maxNotes": 99999,
+     "duplicateReportIntervalHours": 99999
+    }
+   },
+   "changes": {
+    "memory.budgetTokens": 25000,
+    "memory.topK": 50,
+    "memory.maxNotes": 1000,
+    "memory.duplicateReportIntervalHours": 720
+   }
+  },
+  {
+   "name": "loop breaker base above ceiling is lowered",
+   "platform": {
+    "rateLimit": {
+     "loopBreakerBackoffBaseMs": 900,
+     "loopBreakerBackoffCeilingMs": 100
+    }
+   },
+   "changes": {
+    "platform.rateLimit.loopBreakerBackoffBaseMs": 100,
+    "platform.rateLimit.loopBreakerBackoffCeilingMs": 100
+   }
+  },
+  {
+   "name": "remote access: optional keys and a whole rateLimit replace",
+   "platform": {
+    "remoteAccess": {
+     "enabled": true,
+     "port": 9,
+     "allowedHosts": [
+      "a"
+     ],
+     "proxyPort": 8,
+     "trustedProxyOrigins": [
+      "https://o"
+     ],
+     "tls": {
+      "certPath": "c",
+      "keyPath": "k"
+     },
+     "rateLimit": {
+      "perIpPerMin": 1,
+      "perTokenPerMin": 2,
+      "authFailLockout": {
+       "maxAttempts": 3,
+       "windowMs": 4,
+       "lockoutMs": 5
+      }
+     }
+    }
+   },
+   "changes": {
+    "remoteAccess.enabled": true,
+    "remoteAccess.port": 9,
+    "remoteAccess.allowedHosts": [
+     "a"
+    ],
+    "remoteAccess.proxyPort": 8,
+    "remoteAccess.trustedProxyOrigins": [
+     "https://o"
+    ],
+    "remoteAccess.tls.certPath": "c",
+    "remoteAccess.tls.keyPath": "k",
+    "remoteAccess.rateLimit.perIpPerMin": 1,
+    "remoteAccess.rateLimit.perTokenPerMin": 2,
+    "remoteAccess.rateLimit.authFailLockout.maxAttempts": 3,
+    "remoteAccess.rateLimit.authFailLockout.windowMs": 4,
+    "remoteAccess.rateLimit.authFailLockout.lockoutMs": 5
+   }
+  },
+  {
+   "name": "platform lists replace",
+   "platform": {
+    "mutedBrowserNotifications": [
+     "request"
+    ],
+    "sharedVaultRoots": [
+     "/v"
+    ],
+    "coalesceAgentMessages": true,
+    "companionVoiceEnabled": true,
+    "attachmentRetentionDays": 9
+   },
+   "changes": {
+    "platform.coalesceAgentMessages": true,
+    "platform.companionVoiceEnabled": true,
+    "platform.mutedBrowserNotifications": [
+     "request"
+    ],
+    "platform.sharedVaultRoots": [
+     "/v"
+    ],
+    "platform.attachmentRetentionDays": 9
+   }
+  },
+  {
+   "name": "a per-project daemon-global key is ignored",
+   "project": {
+    "orchestration": {
+     "schedulerEnabled": true,
+     "maxConcurrentManagers": 9,
+     "maxConcurrentAuditors": 9,
+     "maxConcurrentGates": 9,
+     "gateRetry": {
+      "enabled": false,
+      "settleMs": 1
+     }
+    }
+   },
+   "changes": {}
+  },
+  {
+   "name": "the platform layer beats a per-project global key",
+   "project": {
+    "orchestration": {
+     "maxConcurrentGates": 9,
+     "schedulerEnabled": true
+    }
+   },
+   "platform": {
+    "maxConcurrentGates": 2,
+    "schedulerEnabled": false
+   },
+   "changes": {
+    "orchestration.maxConcurrentGates": 2
+   }
+  },
+  {
+   "name": "a valid card policy and guarded path are carried",
+   "project": {
+    "orchestration": {
+     "cardPolicies": [
+      {
+       "id": "p1",
+       "match": {
+        "types": [
+         "feat"
+        ]
+       },
+       "require": [
+        {
+         "kind": "code-review-report"
+        }
+       ]
+      }
+     ],
+     "tasklessGuardedPaths": [
+      "docs/**"
+     ]
+    }
+   },
+   "changes": {
+    "orchestration.cardPolicies": [
+     {
+      "id": "p1",
+      "match": {
+       "types": [
+        "feat"
+       ]
+      },
+      "require": [
+       {
+        "kind": "code-review-report"
+       }
+      ]
+     }
+    ],
+    "orchestration.tasklessGuardedPaths": [
+     "docs/**"
+    ]
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"5\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "5"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 5
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"0x10\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "0x10"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 16
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"0X1f\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "0X1f"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 31
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"0b101\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "0b101"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 5
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"0o17\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "0o17"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 15
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\" 12 \"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": " 12 "
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 12
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"1e3\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "1e3"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 1000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"-3\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "-3"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 0
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"0\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "0"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 0
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"1.5\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "1.5"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 1.5
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"abc\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"Infinity\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"-Infinity\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"NaN\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"0x\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"1_000\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"+7\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "+7"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 7
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\".5\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": ".5"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 0.5
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"5.\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "5."
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 5
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"0x20000\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "0x20000"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 131072
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "0b100000000000000000"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 131072
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"0o400000\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "0o400000"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 131072
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"070000\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "070000"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 70000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_NUDGE_MINUTES=\"1e5\"",
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "1e5"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 100000
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"5\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "5"
+   },
+   "changes": {
+    "backup.intervalMinutes": 5
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"0x10\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "0x10"
+   },
+   "changes": {
+    "backup.intervalMinutes": 16
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"0X1f\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "0X1f"
+   },
+   "changes": {
+    "backup.intervalMinutes": 31
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"0b101\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "0b101"
+   },
+   "changes": {
+    "backup.intervalMinutes": 5
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"0o17\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "0o17"
+   },
+   "changes": {
+    "backup.intervalMinutes": 15
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\" 12 \"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": " 12 "
+   },
+   "changes": {
+    "backup.intervalMinutes": 12
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"1e3\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "1e3"
+   },
+   "changes": {
+    "backup.intervalMinutes": 1000
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"-3\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "-3"
+   },
+   "changes": {
+    "backup.intervalMinutes": -3
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"0\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "0"
+   },
+   "changes": {
+    "backup.intervalMinutes": 0
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"1.5\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "1.5"
+   },
+   "changes": {
+    "backup.intervalMinutes": 1.5
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"abc\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"Infinity\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"-Infinity\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"NaN\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"0x\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"1_000\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"+7\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "+7"
+   },
+   "changes": {
+    "backup.intervalMinutes": 7
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\".5\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": ".5"
+   },
+   "changes": {
+    "backup.intervalMinutes": 0.5
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"5.\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "5."
+   },
+   "changes": {
+    "backup.intervalMinutes": 5
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"0x20000\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "0x20000"
+   },
+   "changes": {
+    "backup.intervalMinutes": 131072
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "0b100000000000000000"
+   },
+   "changes": {
+    "backup.intervalMinutes": 131072
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"0o400000\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "0o400000"
+   },
+   "changes": {
+    "backup.intervalMinutes": 131072
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"070000\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "070000"
+   },
+   "changes": {
+    "backup.intervalMinutes": 70000
+   }
+  },
+  {
+   "name": "env LOOM_BACKUP_INTERVAL_MINUTES=\"1e5\"",
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "1e5"
+   },
+   "changes": {
+    "backup.intervalMinutes": 100000
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"5\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "5"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 5
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"0x10\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "0x10"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 16
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"0X1f\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "0X1f"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 31
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"0b101\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "0b101"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 5
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"0o17\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "0o17"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 15
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\" 12 \"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": " 12 "
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 12
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"1e3\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "1e3"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 1000
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"-3\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "-3"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": -3
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"0\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "0"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 0
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"1.5\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "1.5"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 1.5
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"abc\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"Infinity\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"-Infinity\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"NaN\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"0x\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"1_000\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"+7\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "+7"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 7
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\".5\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": ".5"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 0.5
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"5.\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "5."
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 5
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"0x20000\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "0x20000"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "0b100000000000000000"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"0o400000\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "0o400000"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"070000\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "070000"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 70000
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_SETTLE_MS=\"1e5\"",
+   "env": {
+    "LOOM_GATE_RETRY_SETTLE_MS": "1e5"
+   },
+   "changes": {
+    "orchestration.gateRetry.settleMs": 100000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"5\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "5"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"0x10\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "0x10"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"0X1f\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "0X1f"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"0b101\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "0b101"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"0o17\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "0o17"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\" 12 \"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": " 12 "
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"1e3\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "1e3"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"-3\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "-3"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"0\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "0"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"1.5\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "1.5"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"abc\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"Infinity\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"-Infinity\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"NaN\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"0x\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"1_000\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"+7\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "+7"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\".5\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": ".5"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"5.\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "5."
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"0x20000\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "0x20000"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "0b100000000000000000"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"0o400000\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "0o400000"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"070000\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "070000"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_UPDATE_CHECK_INTERVAL_MS=\"1e5\"",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "1e5"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"5\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "5"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"0x10\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "0x10"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"0X1f\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "0X1f"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"0b101\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "0b101"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"0o17\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "0o17"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\" 12 \"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": " 12 "
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"1e3\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "1e3"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"-3\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "-3"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"0\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "0"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"1.5\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "1.5"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"abc\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"Infinity\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"-Infinity\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"NaN\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"0x\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"1_000\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"+7\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "+7"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\".5\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": ".5"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"5.\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "5."
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"0x20000\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "0x20000"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "0b100000000000000000"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"0o400000\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "0o400000"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"070000\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "070000"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 70000
+   }
+  },
+  {
+   "name": "env LOOM_CONTEXT_WATCH_INTERVAL_MS=\"1e5\"",
+   "env": {
+    "LOOM_CONTEXT_WATCH_INTERVAL_MS": "1e5"
+   },
+   "changes": {
+    "platform.watchers.contextWatchMs": 100000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"5\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "5"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"0x10\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "0x10"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"0X1f\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "0X1f"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"0b101\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "0b101"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"0o17\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "0o17"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\" 12 \"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": " 12 "
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"1e3\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "1e3"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"-3\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "-3"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"0\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "0"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"1.5\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "1.5"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"abc\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"Infinity\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"-Infinity\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"NaN\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"0x\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"1_000\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"+7\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "+7"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\".5\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": ".5"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"5.\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "5."
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"0x20000\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "0x20000"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "0b100000000000000000"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"0o400000\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "0o400000"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"070000\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "070000"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 70000
+   }
+  },
+  {
+   "name": "env LOOM_IDLE_WATCH_INTERVAL_MS=\"1e5\"",
+   "env": {
+    "LOOM_IDLE_WATCH_INTERVAL_MS": "1e5"
+   },
+   "changes": {
+    "platform.watchers.idleWatchMs": 100000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"5\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "5"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"0x10\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "0x10"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"0X1f\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "0X1f"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"0b101\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "0b101"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"0o17\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "0o17"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\" 12 \"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": " 12 "
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"1e3\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "1e3"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"-3\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "-3"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"0\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "0"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"1.5\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "1.5"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"abc\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"Infinity\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"-Infinity\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"NaN\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"0x\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"1_000\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"+7\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "+7"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\".5\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": ".5"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"5.\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "5."
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"0x20000\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "0x20000"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "0b100000000000000000"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"0o400000\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "0o400000"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"070000\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "070000"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 70000
+   }
+  },
+  {
+   "name": "env LOOM_RATE_LIMIT_WATCH_INTERVAL_MS=\"1e5\"",
+   "env": {
+    "LOOM_RATE_LIMIT_WATCH_INTERVAL_MS": "1e5"
+   },
+   "changes": {
+    "platform.watchers.rateLimitWatchMs": 100000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"5\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "5"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"0x10\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "0x10"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"0X1f\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "0X1f"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"0b101\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "0b101"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"0o17\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "0o17"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\" 12 \"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": " 12 "
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"1e3\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "1e3"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"-3\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "-3"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"0\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "0"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"1.5\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "1.5"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"abc\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"Infinity\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"-Infinity\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"NaN\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"0x\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"1_000\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"+7\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "+7"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\".5\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": ".5"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"5.\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "5."
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"0x20000\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "0x20000"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "0b100000000000000000"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"0o400000\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "0o400000"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"070000\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "070000"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 70000
+   }
+  },
+  {
+   "name": "env LOOM_USAGE_POLL_INTERVAL_MS=\"1e5\"",
+   "env": {
+    "LOOM_USAGE_POLL_INTERVAL_MS": "1e5"
+   },
+   "changes": {
+    "platform.watchers.usagePollMs": 100000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"5\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "5"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"0x10\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "0x10"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"0X1f\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "0X1f"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"0b101\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "0b101"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"0o17\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "0o17"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\" 12 \"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": " 12 "
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"1e3\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "1e3"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"-3\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "-3"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"0\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "0"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"1.5\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "1.5"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"abc\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"Infinity\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"-Infinity\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"NaN\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"0x\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"1_000\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"+7\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "+7"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\".5\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": ".5"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"5.\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "5."
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"0x20000\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "0x20000"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "0b100000000000000000"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"0o400000\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "0o400000"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"070000\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "070000"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 70000
+   }
+  },
+  {
+   "name": "env LOOM_WAKE_INTERVAL_MS=\"1e5\"",
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "1e5"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 100000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"5\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "5"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"0x10\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "0x10"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"0X1f\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "0X1f"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"0b101\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "0b101"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"0o17\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "0o17"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\" 12 \"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": " 12 "
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"1e3\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "1e3"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"-3\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "-3"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"0\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "0"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"1.5\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "1.5"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"abc\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"Infinity\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"-Infinity\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"NaN\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"0x\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"1_000\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"+7\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "+7"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\".5\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": ".5"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"5.\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "5."
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"0x20000\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "0x20000"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "0b100000000000000000"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"0o400000\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "0o400000"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"070000\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "070000"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 70000
+   }
+  },
+  {
+   "name": "env LOOM_SCHEDULER_INTERVAL_MS=\"1e5\"",
+   "env": {
+    "LOOM_SCHEDULER_INTERVAL_MS": "1e5"
+   },
+   "changes": {
+    "platform.watchers.schedulerMs": 100000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"5\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "5"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"0x10\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "0x10"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"0X1f\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "0X1f"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"0b101\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "0b101"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"0o17\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "0o17"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\" 12 \"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": " 12 "
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"1e3\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "1e3"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"-3\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "-3"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"0\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "0"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"1.5\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "1.5"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"abc\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"Infinity\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"-Infinity\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"NaN\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"0x\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"1_000\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"+7\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "+7"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\".5\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": ".5"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"5.\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "5."
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"0x20000\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "0x20000"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "0b100000000000000000"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"0o400000\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "0o400000"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"070000\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "070000"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 70000
+   }
+  },
+  {
+   "name": "env LOOM_RECONCILE_INTERVAL_MS=\"1e5\"",
+   "env": {
+    "LOOM_RECONCILE_INTERVAL_MS": "1e5"
+   },
+   "changes": {
+    "platform.watchers.reconcileMs": 100000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"5\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "5"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"0x10\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "0x10"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"0X1f\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "0X1f"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"0b101\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "0b101"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"0o17\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "0o17"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\" 12 \"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": " 12 "
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"1e3\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "1e3"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"-3\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "-3"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"0\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "0"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"1.5\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "1.5"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"abc\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"Infinity\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"-Infinity\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"NaN\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"0x\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"1_000\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"+7\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "+7"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\".5\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": ".5"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"5.\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "5."
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"0x20000\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "0x20000"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "0b100000000000000000"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"0o400000\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "0o400000"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"070000\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "070000"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 70000
+   }
+  },
+  {
+   "name": "env LOOM_SNAPSHOT_INTERVAL_MS=\"1e5\"",
+   "env": {
+    "LOOM_SNAPSHOT_INTERVAL_MS": "1e5"
+   },
+   "changes": {
+    "platform.watchers.snapshotMs": 100000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"5\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "5"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"0x10\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "0x10"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"0X1f\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "0X1f"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"0b101\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "0b101"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"0o17\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "0o17"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\" 12 \"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": " 12 "
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"1e3\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "1e3"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"-3\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "-3"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"0\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "0"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"1.5\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "1.5"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"abc\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"Infinity\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"-Infinity\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"NaN\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"0x\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"1_000\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"+7\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "+7"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\".5\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": ".5"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"5.\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "5."
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"0x20000\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "0x20000"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "0b100000000000000000"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"0o400000\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "0o400000"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"070000\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "070000"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 70000
+   }
+  },
+  {
+   "name": "env LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS=\"1e5\"",
+   "env": {
+    "LOOM_CRASH_RECOVERY_WATCH_INTERVAL_MS": "1e5"
+   },
+   "changes": {
+    "platform.watchers.crashRecoveryWatchMs": 100000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"5\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "5"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"0x10\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "0x10"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"0X1f\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "0X1f"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"0b101\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "0b101"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"0o17\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "0o17"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\" 12 \"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": " 12 "
+   },
+   "changes": {
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"1e3\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "1e3"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"-3\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "-3"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"0\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "0"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"1.5\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "1.5"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"abc\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "abc"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"Infinity\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"-Infinity\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "-Infinity"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"NaN\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "NaN"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"0x\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "0x"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"1_000\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "1_000"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"+7\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "+7"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\".5\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": ".5"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"5.\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "5."
+   },
+   "changes": {
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"0x20000\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "0x20000"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"0b100000000000000000\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "0b100000000000000000"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"0o400000\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "0o400000"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 131072
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"070000\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "070000"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 70000
+   }
+  },
+  {
+   "name": "env LOOM_POLL_INTERVAL_MS=\"1e5\"",
+   "env": {
+    "LOOM_POLL_INTERVAL_MS": "1e5"
+   },
+   "changes": {
+    "platform.watchers.pollMs": 100000
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_ENABLED=\"0\"",
+   "env": {
+    "LOOM_GATE_RETRY_ENABLED": "0"
+   },
+   "changes": {
+    "orchestration.gateRetry.enabled": false
+   }
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_ENABLED=\"1\"",
+   "env": {
+    "LOOM_GATE_RETRY_ENABLED": "1"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_ENABLED=\"false\"",
+   "env": {
+    "LOOM_GATE_RETRY_ENABLED": "false"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_ENABLED=\"true\"",
+   "env": {
+    "LOOM_GATE_RETRY_ENABLED": "true"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_ENABLED=\"\"",
+   "env": {
+    "LOOM_GATE_RETRY_ENABLED": ""
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_ENABLED=\"  \"",
+   "env": {
+    "LOOM_GATE_RETRY_ENABLED": "  "
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_ENABLED=\" 0\"",
+   "env": {
+    "LOOM_GATE_RETRY_ENABLED": " 0"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_ENABLED=\"0 \"",
+   "env": {
+    "LOOM_GATE_RETRY_ENABLED": "0 "
+   },
+   "changes": {}
+  },
+  {
+   "name": "env LOOM_GATE_RETRY_ENABLED=\"yes\"",
+   "env": {
+    "LOOM_GATE_RETRY_ENABLED": "yes"
+   },
+   "changes": {}
+  },
+  {
+   "name": "env idle nudge: project beats env",
+   "project": {
+    "orchestration": {
+     "idleNudgeMinutes": 3
+    }
+   },
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "99"
+   },
+   "changes": {
+    "orchestration.idleNudgeMinutes": 3
+   }
+  },
+  {
+   "name": "env watcher: platform beats env and env floors at 5000",
+   "platform": {
+    "watchers": {
+     "wakeMs": 70000
+    }
+   },
+   "env": {
+    "LOOM_WAKE_INTERVAL_MS": "99",
+    "LOOM_POLL_INTERVAL_MS": "10"
+   },
+   "changes": {
+    "platform.watchers.wakeMs": 70000,
+    "platform.watchers.pollMs": 5000
+   }
+  },
+  {
+   "name": "env backup and gate retry: platform beats env",
+   "platform": {
+    "backup": {
+     "intervalMinutes": 11
+    },
+    "gateRetry": {
+     "settleMs": 22
+    }
+   },
+   "env": {
+    "LOOM_BACKUP_INTERVAL_MINUTES": "5",
+    "LOOM_GATE_RETRY_SETTLE_MS": "6",
+    "LOOM_GATE_RETRY_ENABLED": "0"
+   },
+   "changes": {
+    "orchestration.gateRetry.enabled": false,
+    "orchestration.gateRetry.settleMs": 22,
+    "backup.intervalMinutes": 11
+   }
+  },
+  {
+   "name": "env update check: clamped and platform beats env",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "1000"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env update check at the ceiling ends: 86400000",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "86400000"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 86400000
+   }
+  },
+  {
+   "name": "env update check at the ceiling ends: 86400001",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "86400001"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 86400000
+   }
+  },
+  {
+   "name": "env update check at the ceiling ends: 172800000",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "172800000"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 86400000
+   }
+  },
+  {
+   "name": "env update check at the ceiling ends: 3600000",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "3600000"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env update check at the ceiling ends: 3599999",
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "3599999"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 3600000
+   }
+  },
+  {
+   "name": "env update check: platform override beats env",
+   "platform": {
+    "updateCheckIntervalMs": 4000000
+   },
+   "env": {
+    "LOOM_UPDATE_CHECK_INTERVAL_MS": "5000000"
+   },
+   "changes": {
+    "updateCheckIntervalMs": 4000000
+   }
+  },
+  {
+   "name": "env applies with a project override too",
+   "project": {
+    "pty": {
+     "cols": 100
+    }
+   },
+   "env": {
+    "LOOM_IDLE_NUDGE_MINUTES": "8",
+    "LOOM_BACKUP_INTERVAL_MINUTES": "9"
+   },
+   "changes": {
+    "pty.cols": 100,
+    "orchestration.idleNudgeMinutes": 8,
+    "backup.intervalMinutes": 9
+   }
+  }
+ ]
+}

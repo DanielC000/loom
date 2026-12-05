@@ -1,0 +1,26 @@
+{
+  "isError": false,
+  "data": {
+    "error": "this note changed since you last read it (or you never read it) — re-read it (memory_read) and retry with the current version as baseVersion, merging your change into the current text",
+    "conflict": true,
+    "current": {
+      "id": "<id:1>",
+      "projectId": "<id:2>",
+      "key": "contract-note",
+      "title": "Contract note",
+      "text": "Body of the note.",
+      "pinned": false,
+      "tags": [
+        "judge"
+      ],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "lastRetrievedAt": null,
+      "retrievalCount": 0,
+      "version": 1,
+      "requestIds": null,
+      "triggerGlob": null,
+      "expiresAt": null
+    }
+  }
+}

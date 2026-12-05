@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-one-sent-after-says-when-the-held-letter-drained  a manager whose peer's letter is still held for its busy session sends a letter of its own that carries last-inbound none for its session and its project, and once the held letter has drained a third letter carries the time of the held letter's delivery event, for both its session and its project  (11 checks, 49555ms)
+        x the crossing letter's frame says last-inbound none for B's session and none for B's project, whole, and carries its text -- expected ["[loom:from-manager · p-32212-mx3817ui-2 · projectId:b67b4ec8-8ca7-4ef1-a2b8-6ba2058e8521 · sessionId:113ab16c-c598-4ae3-8db1-d35a1150ac4f","none","none","LETTERTWO-32212-MX381G69-4"] got ["[loom:from-manager · p-32212-mx3817ui-2 · projectId:b67b4ec8-8ca7-4ef1-a2b8-6ba2058e8521 · sessionId:113ab16c-c598-4ae3-8db1-d35a1150ac4f","none","2026-11-30T12:05:30.285Z","LETTERTWO-32212-MX381G69-4"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:32212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-one-sent-after-says-when-the-held-letter-drained: kept <home>\AppData\Local\Temp\judge-failures\pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-1796040360778.log
+
+EXIT=1

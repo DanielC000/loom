@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=3550220KB min=524288KB waited=1s at 2026-12-03T03:26:13.649Z
+BASE-SHA=537baa093834a50241ab9d122aef97ecf78916fc
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.4s using pnpm v10.6.4
+
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    32.19s 
+
+BUILD-EXIT=0
+EXIT=0

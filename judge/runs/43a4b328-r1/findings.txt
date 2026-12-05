@@ -1,0 +1,18 @@
+Card 43a4b328 round 1 (Windows 11, ConPTY; host load ~70% CPU from another worker's 2-job judge probe).
+
+SELFTEST (fake-claude-stdin-selftest, 9000-char line)
+- Before: 9/9 green (selftest-before.txt; run 10 stopped by the RAM gate). 12/12 single 9001-char writes arrived whole (diag-single-write-arrival.txt) and 48/48 with 6 parallel ptys (diag-parallel-6x8.txt). THE FAILURE DID NOT REPRODUCE.
+- Observed, single pty (12 runs): ConPTY hands the fake engine 9 chunks (8x1024 + 809); inter-chunk gaps 39-98 ms, first-to-last chunk 378-706 ms, write-to-prompt 438-821 ms. Observed, 6 parallel ptys (48 runs): same 9 chunks; gaps 49-177 ms, first-to-last chunk 786-953 ms, write-to-prompt 881-1133 ms.
+- Difference from the reference: the selftest wrote the whole line with ONE term.write. The TS reference never does: packages/daemon/src/pty/host.ts:1061-1062 (PTY_WRITE_CHUNK_UNITS 1024, PTY_WRITE_CHUNK_DELAY_MS 8) and its writeChunked steps (host.ts:15738-15772, used by writeStdin :15690 and by submit's body :13381) exist, by their own comment (host.ts:1048-1052), because ConPTY truncates a single large input write; that rationale was NOT reproduced on this branch.
+- Change: the selftest now writes in 1024-unit chunks 8 ms apart, like the reference. This removes the unfaithful write shape; the truncation was NOT shown on a failing case, so it is a hypothesis, not a proven cause.
+- After: 10/10 green RAM-gated (selftest-after.txt).
+
+KICKOFF-DELIVERY CLUSTER
+- Not reproduced: 24 pty- scenarios in two concurrent judge processes were 24/24 green with 0 kickoff timeouts (sample-shard-a.txt, sample-shard-b.txt). A first attempt with the in-process --shard flag ran only one shard's scenarios and was cut off; it is not cited.
+- Earlier evidence (judge/runs/c570c086-r7/win-logs/mutant-m3662-*.txt line 3): engine log shows boot, hook-start:SessionStart, hook:SessionStart at +2920 ms and no stdin-raw for 46 s, i.e. nothing reached the engine. That scenario withholds SessionStart on purpose, so it is not a sample of the cluster. Mechanism UNPROVEN; nothing was changed for it.
+
+PROVENANCE of diag-single-write-arrival.txt and diag-parallel-6x8.txt
+- Generator: judge/runs/43a4b328-r1/diag.mjs, copied unmodified from the previous worker's scratch (it had no absolute home path; it reads the worktree from $LOOM_WORKTREE). Usage: node diag.mjs <runs> [chars]; defaults 10 and 9000 (+1 CR = 9001 written).
+- diag-single-write-arrival.txt = one process, 12 runs: LOOM_WORKTREE=<worktree> node judge/runs/43a4b328-r1/diag.mjs 12 > diag-before.txt, then FILTERED to the JSON lines only (the run also printed node-pty AttachConsole stack traces from the script's own term.kill()): grep '^{' diag-before.txt > diag-single-write-arrival.txt. The unfiltered diag-before.txt (188 lines, 12 of them JSON) is not committed; I verified the committed file equals that grep output.
+- diag-parallel-6x8.txt = six concurrent processes of 8 runs each: LOOM_WORKTREE=<worktree> node judge/runs/43a4b328-r1/diag.mjs 8 > diag-par-N.txt for N=1..6, started together (the exact launcher was not recorded), then concatenated: cat diag-par-1.txt ... diag-par-6.txt | grep '^{' > diag-parallel-6x8.txt. Verified equal to that concatenation; the six per-process files are not committed and the six-way launch command is not recoverable beyond that.
+- The logs were not regenerated. Both were verified against the scratch originals before this note was written.

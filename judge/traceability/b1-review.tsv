@@ -1,0 +1,879 @@
+test	status	scenarios	note
+agent-config-permission-pty-guard.mjs	covered-by	setup-project-configure-update-archive	bypassPermissions refused; deny only grows; human sets mode (pty geometry unchecked)
+agent-connection-add-one.mjs	scenario	agent-connection-grant	grant adds once, re-grant added:false, bad body/agent/connection refused
+agent-profile-rebind-reach.mjs	not yet	-	no rebindReach or agent_profile_rebind event check
+agent-runs-harness-thread.mjs	dropped	-	R01 agent runs API pruned
+agent-runs-keys.mjs	dropped	-	R01 agent runs API keys pruned
+agent-runs-loopback-guard.mjs	dropped	-	R01 agent runs API keys pruned
+agent-runs-profile-attrs.mjs	dropped	-	R01 agent runs API pruned
+alert-webhook-bounded-fetch.mjs	not yet	-	no scenario on alert webhook poster
+alert-webhook.mjs	not yet	-	no alert webhook delivery scenario
+attachment-gc.mjs	not yet	-	needs fs/clock seam: attachment GC
+audit-requests-list.mjs	scenario	audit-requests-list	cross-project newest-first, filters, paging, non-consuming read
+audit-surface.mjs	scenario	audit-surface-and-role-gate	auditor lists exactly nine audit tools; other roles 404 on audit route
+authenticated-request.mjs	scenario	tasks-authenticated-request	secret injected, no redirect follow, no secret echo, gated in tools/list
+autonomy-rails.mjs	scenario	orchestration-pause-resume-kill	paused worker_spawn refused; kill stops live worker (cap unchecked)
+backfill-task-relations.mjs	dropped	-	one-off repo script, not daemon behaviour
+batch-guard-release-on-throw.mjs	not yet	-	needs fault seam: throw after passing gate
+batch-intermediate-candidates-ledger-recorded.mjs	not yet	-	no landed-commit ledger check
+batch-merge-admission-forfeit.mjs	not yet	-	no batch admission forfeit scenario
+batch-merge-admission-trust-refusal.mjs	not yet	-	needs fault seam: commondir trust mismatch
+batch-merge-amend-real-hook-failure.mjs	not yet	-	no failing commit-msg hook batch scenario
+batch-merge-branch-diverted-no-fallback.mjs	not yet	-	no canonical checkout divert during batch gate
+batch-merge-canonical-branch-divert.mjs	not yet	-	no canonical HEAD divert batch refusal
+batch-merge-displaced-trailer-hook.mjs	not yet	-	no trailer-displacing hook scenario
+batch-merge-divert-unverified-nudge-text.mjs	not yet	-	no batch settle nudge text check
+batch-merge-diverted-not-cached.mjs	not yet	-	no branchDiverted non-caching check
+batch-merge-ff-unverified-no-fallback.mjs	not yet	-	needs fault seam: post-ff verification read
+batch-merge-finalize-guard-edges.mjs	not yet	-	no finalize tip-guard edge checks
+batch-merge-gate-history-edge.mjs	not yet	-	no cancelled/forfeited batch gate_history rows
+batch-merge-gate-history.mjs	covered-by	orch-merge-batch	gate_history row gateType merge, batched true, branchCount 2
+batch-merge-gate-resume-remaining-steps.mjs	not yet	-	no batch gate retry resume scenario
+batch-merge-gate-retry-forfeit.mjs	not yet	-	no batch gate retry forfeit scenario
+batch-merge-gate-retry.mjs	not yet	-	no batch gate retriable-file retry scenario
+batch-merge-head-moved-commit-identity.mjs	not yet	-	needs fault seam: forged landed commit
+batch-merge-head-moved.mjs	not yet	-	needs fault seam: batch worktree HEAD swap
+batch-merge-hold-crash-window-edges.mjs	not yet	-	needs fault seam: held-branch git reads
+batch-merge-hold-crash-window.mjs	not yet	-	needs crash seam between squash and finalize
+batch-merge-hold-repo-scoped.mjs	not yet	-	no multi-repo hold scoping scenario
+batch-merge-identity-fallback.mjs	not yet	-	no author/committer identity check on batch commits
+batch-merge-index-lock-not-cached.mjs	scenario	merge-quarantine-batch-present-index-lock	a planted canonical index.lock refuses the batch before assembly with indexLockPresent, landing nothing and moving no branch or main, and after the lock is removed the same batch lands both branches; the gate never running, the tombstone's skipReason and cacheHit absence are not read
+batch-merge-index-lock-post-gate-toctou.mjs	not yet	-	no post-gate index.lock refusal scenario
+batch-merge-mainline-advanced-post-ff.mjs	not yet	-	needs timing seam: commit between ff and re-read
+batch-merge-quarantined-not-cached.mjs	scenario	merge-quarantine-batch-raise	a batch whose fast-forward raises a quarantine lands nothing (read from its own verdict, or when it goes pending from the manager's settle note and the batch's build_gate event) and is never cached, main does not move, and after the clear the same batch lands both branches; the raise is a hung fast-forward rather than a quarantine mid-gate, and the gate counter and cacheHit absence are not read
+batch-merge-reduced-gate-only-file-failure.mjs	dropped	-	O07 reduced gate pruned
+batch-merge-reduced-gate.mjs	dropped	-	O07 reduced gate via emit-compare pruned
+batch-merge-retain-hold-release-cas-skip.mjs	not yet	-	no finalize branch-retention CAS check
+batch-merge-retain-hold-release-synthetic-retain.mjs	not yet	-	no synthetic retain hold scenario
+batch-merge-robustness-redundancy.mjs	not yet	-	no empty/redundant commit drop or ordering check
+batch-merge-rollback-abort.mjs	not yet	-	needs fault seam: per-candidate rollback failure
+batch-merge-watermark-branch-pin.mjs	not yet	-	no batch watermark branch pin refusal
+batch-merge.mjs	scenario	orch-merge-batch	batch lands both branches, one commit each with own subject
+batch-post-gate-throw-main-moved.mjs	not yet	-	needs fault seam: throw after passing batch gate
+batch-post-gate-throw-notice.mjs	not yet	-	needs fault seam: post-gate batch throw
+batch-post-gate-throw-outcome.mjs	not yet	-	needs fault seam: post-gate batch throw
+board-column-mcp.mjs	scenario	orch-board-column-tools	create/rename/delete lanes reflected on REST; duplicate and singleton-role refused
+board-consistency.mjs	scenario	mcp-rest-board-parity	MCP tasks_list sees REST task and moved column; REST sees MCP task
+boot-reconcile-batch-lookup.mjs	not yet	-	no boot reconcile batch lookup scenario
+boot-reconcile-crash-recovery-eligible-protection.mjs	covered-by	persist-crash-recovers-in-flight-worker	worktree survived the crash (ineligible pruning unchecked)
+boot-reconcile-keep-work.mjs	not yet	-	no boot GC keep-uncommitted-work scenario
+boot-reconcile-orphan-sweep-watermark-branch-pin.mjs	not yet	-	no orphan sweep watermark ref scenario
+boot-reconcile.mjs	not yet	-	needs crash seam: interrupted squash merge
+branch-identity-ambiguity-2.mjs	not yet	-	no planted same-named tag scenario
+broken-spawn-holdoff.mjs	not yet	-	needs timing seam: broken-spawn notice holdoff
+browser-testing-spawn.mjs	not yet	-	no browserTesting Playwright MCP spawn check
+busy-worker-watcher-context-exhausted.mjs	not yet	-	no context-exhausted transcript scenario
+canonical-git-isolation.mjs	not yet	-	no planted merge driver or replace-ref scenario
+capability-pass-env.mjs	not yet	-	passEnv edit only; no env widening into mounted server
+capability-registry.mjs	not yet	-	no capability grant mount in spawn mcp-config check
+card-policy-enforcement.mjs	not yet	-	no card policy spawn/merge refusal scenario
+card-policy-merge-batch.mjs	not yet	-	no policy-blocked batch candidate scenario
+card-policy-recovery-exempt.mjs	not yet	-	no policy exemption on recycle/revive check
+carry-pending-to-successor-mint-then-resolve.mjs	not yet	-	needs fault seam: re-mint failure on recycle
+claude-boot-dialog-stuck-no-self-nudge.mjs	not yet	-	needs timing seam: boot dialog stuck
+claude-boot-dialog-stuck.mjs	not yet	-	needs timing seam: boot dialog stuck
+claude-config.mjs	not yet	-	no claude.json trust entry check
+claude-md-external-import-dialog-real-spawn.mjs	not yet	-	no CLAUDE.md external import dialog scenario
+claude-mid-session-modal-chokepoint.mjs	not yet	-	modal hold release refusal only; no write-block check
+claude-mid-session-modal-hold.mjs	not yet	-	no modal hold engagement scenario
+claude-mid-session-modal-service.mjs	not yet	-	no mid-session modal event/nudge scenario
+cli-stop-pid-identity.mjs	not yet	-	no scenario drives loom stop
+codescape-health-probe.mjs	not yet	-	no codescape scenario
+codescape-injection-event.mjs	not yet	-	no codescape scenario
+codescape-lifecycle-hooks.mjs	not yet	-	no codescape scenario
+codescape-mcp-spawn.mjs	not yet	-	no codescape scenario
+codescape-prompt-block.mjs	not yet	-	no codescape scenario
+codescape-reingest-replay-guard.mjs	not yet	-	no codescape scenario
+codescape-supervisor.mjs	not yet	-	no codescape scenario
+codescape-tool-drift-probe.mjs	not yet	-	no codescape scenario
+codex-auto-commit-identity-fallback.mjs	not yet	-	no codex scenario
+codex-boot-stuck-health-surface.mjs	not yet	-	no codex scenario
+codex-doctrine-injection.mjs	not yet	-	no codex scenario
+codex-doctrine-real-spawn.mjs	not yet	-	no codex scenario
+codex-doctrine-spawn-wiring.mjs	not yet	-	no codex scenario
+codex-doctrine-stale-artifact.mjs	not yet	-	no codex scenario
+codex-fleet-switch-guard.mjs	not yet	-	no codex harness default or codex fork refusal check
+codex-provider-dropped-event.mjs	dropped	-	H04 codex provider endpoint pruned
+codex-provider-migration.mjs	dropped	-	H04 codex provider endpoint pruned
+codex-provider-spawn-argv.mjs	dropped	-	H04 codex provider endpoint pruned
+codex-queue-state-machine.mjs	not yet	-	no codex scenario
+codex-role-force-start-matrix.mjs	not yet	-	no codex scenario
+codex-rollout-archive-restore-real-spawn.mjs	not yet	-	no codex scenario
+codex-rollout-archive.mjs	not yet	-	no codex scenario
+codex-shell-claim-stop-refusal.mjs	not yet	-	no codex scenario
+codex-stop-redirect-cancel-ladder.mjs	not yet	-	no codex scenario
+codex-submit-chunked-write.mjs	not yet	-	no codex scenario
+codex-submit-confirmation-gap.mjs	not yet	-	no codex scenario
+codex-submit-marker-in-gap.mjs	not yet	-	no codex scenario
+codex-trust-block-poll.mjs	not yet	-	no codex scenario
+codex-worker-auto-commit.mjs	not yet	-	no codex scenario
+column-reorder-route.mjs	scenario	board-column-order	reorder 200 new order; omitted list 409; no keys 400; unknown 404
+column-stale-save.mjs	scenario	board-column-layout-contract	stale baseKeys 409 columns_drifted, nothing saved; rename with right base applies
+commit-trailers-batch-merge.mjs	not yet	-	no scenario on batch-merge trailers per commitTrailers toggle
+commondir-trust-pin-ownership.mjs	not yet	-	no scenario on pin ownership across overlapping binds
+commondir-trust-pin-repin-route.mjs	not yet	-	no stale pin, non-owner refusal or post-repin git success
+commondir-trust-pin-rest-refusal.mjs	not yet	-	needs fault seam: pin conflict on REST create/rebind
+companion-attention-push-controller.mjs	not yet	-	only that attention-push adds no tool; no alert turn
+companion-attention-push.mjs	not yet	-	no scenario on attention-push alert delivery/dedupe
+companion-authored-content-grant.mjs	scenario	companion-board-writes-confirm-and-authored-content	authored_content_grant proposes, commits on code, one authored create, once-grant spent
+companion-authz.mjs	not yet	-	needs external channel inbound with allowlist rejection
+companion-auto-recycle-draft.mjs	not yet	-	no scenario on recycle deferral during raw-terminal draft
+companion-auto-recycle-rest.mjs	scenario	companion-lifecycle-flags-and-logs	non-boolean refused; auto-recycle turns on and shows in config read
+companion-auto-recycle.mjs	not yet	-	needs context-exhaustion seam to trigger auto-recycle
+companion-board-get.mjs	scenario	companion-read-levers-are-scoped-to-granted-projects	board_get full card; ungranted project and unknown task refused
+companion-board-reach.mjs	scenario	companion-read-levers-are-scoped-to-granted-projects,companion-tools-appear-with-their-grant	board_list only granted cards, filters; tools appear only with grant
+companion-board-relocate.mjs	scenario	companion-board-writes-confirm-and-authored-content	relocate proposes, moves on code to destination only, read-only refused
+companion-board-write.mjs	scenario	companion-board-writes-confirm-and-authored-content	owner-turn only, verbatim title, propose/confirm then warm, read-only refused
+companion-boot-preflag-group-dm.mjs	not yet	-	no scenario on negative chatId non-private flag
+companion-bootstrap-no-reseed-after-revoke.mjs	not yet	-	no scenario on gateway bootstrap binding seeding
+companion-capability-grants.mjs	scenario	companion-tools-appear-with-their-grant,companion-read-levers-are-scoped-to-granted-projects	sessions_status appears with grant; reads refused for ungranted project
+companion-codex-restricted-tools-refusal.mjs	not yet	-	no scenario with codex-pinned companion
+companion-config.mjs	scenario	companion-provision-config-and-status	token masked to last four, never in any config response
+companion-conversation-history.mjs	not yet	-	only empty/one conversation; no /new grouping or retention
+companion-cross-channel-live-push.mjs	not yet	-	needs Telegram channel seam
+companion-cross-channel-messages.mjs	not yet	-	needs Telegram channel seam; only in-app message recorded
+companion-cross-session-route-ownership.mjs	not yet	-	no scenario on foreign-route reply refusal
+companion-decision-resolve.mjs	scenario	companion-decision-resolve-confirm-flow	unoffered option and non-verbatim note refused; resolves after CONFIRM code
+companion-decisions-answer-fields.mjs	covered-by	companion-read-levers-are-scoped-to-granted-projects	answered decisions_list row carries chosenOption, note, answeredAt
+companion-decisions-relay.mjs	scenario	companion-read-levers-are-scoped-to-granted-projects	decisions_list only granted pending decision with alreadySurfaced flag
+companion-exhaustion-notice-recovery.mjs	not yet	-	needs context-exhaustion seam
+companion-git-push.mjs	scenario	companion-media-and-git-levers	git_commit/git_push confirm then commit and push; vault target refused
+companion-grant-cogrant-warning.mjs	scenario	companion-capability-grants	steer plus transcript-read raises transcript-steer-launder warning
+companion-grants-rest.mjs	scenario	companion-capability-grants	grants POST/PUT/DELETE validate capability, mode, project; list returned
+companion-heartbeat.mjs	not yet	-	needs timing seam for heartbeat cadence
+companion-home-cache.mjs	not yet	-	live controller home cache not observed
+companion-in-app.mjs	scenario	orch-companion-chat-reply-and-notify-lead,ws-companion-in-app-chat	chat_reply delivered to open in-app socket as a frame
+companion-lead-mode-rest.mjs	scenario	companion-lifecycle-flags-and-logs	lead-mode GET/PUT with non-boolean refused and read back
+companion-lead-mode.mjs	not yet	-	no scenario on lead-mode synthesized act scope
+companion-live-upgrade.mjs	not yet	-	upgrade only answers session; no re-pin or same-engine respawn
+companion-loop.mjs	covered-by	orch-companion-chat-reply-and-notify-lead,orch-companion-surface-and-skills	in-app chat reaches companion; chat_reply delivered; manager lacks chat_reply
+companion-media-out.mjs	scenario	companion-media-and-git-levers	send_media delivers in-root file; traversal, outside, directory refused
+companion-memory-recall.mjs	not yet	-	no scenario on memory recall digest injection
+companion-memory-store.mjs	scenario	orch-companion-memory	memory write/overwrite/list/read/remove; other companion does not see it
+companion-messages.mjs	not yet	-	no scenario on history bounds and recorder failures
+companion-mirror.mjs	not yet	-	no scenario on web-chat mirroring to other channels
+companion-multi.mjs	not yet	-	no scenario on concurrent companion gateways
+companion-multichannel.mjs	not yet	-	needs Telegram channel seam
+companion-new-during-transition.mjs	not yet	-	no scenario on /new during recycle
+companion-nonnumeric-telegram-chatid-refusal.mjs	scenario	companion-bindings-senders-home-pairing	a DM chat id must be numeric refusal
+companion-pairing.mjs	not yet	-	only mint and validation; no redemption, single-use or lockout
+companion-persona-reinject.mjs	not yet	-	no scenario on persona reinject after /new
+companion-proactive-tagging.mjs	not yet	-	no scenario on proactive tag on replies
+companion-prompt-skills-rest.mjs	scenario	companion-prompt-skills-memory-reminders	prompt edit stored, base brief shown; skills empty and 404
+companion-provision.mjs	scenario	companion-provision-config-and-status	provision 201 in-app companion, token masked, config listed
+companion-recycle.mjs	not yet	-	needs context-exhaustion seam for recycle
+companion-refresh-persona.mjs	not yet	-	no scenario on /refresh
+companion-reminder-tools.mjs	not yet	-	reminder tools only listed; never called
+companion-reminders.mjs	not yet	-	needs timing seam for cron reminders
+companion-restricted-tools-rest.mjs	scenario	companion-lifecycle-flags-and-logs	restrictedTools starts true, non-boolean refused, turns off and reads back
+companion-revive.mjs	not yet	-	no scenario on dead companion boot revive
+companion-runtime-flag-survives-rebind.mjs	not yet	-	no scenario on flagged_non_private across rebind
+companion-self-heal-in-flight-transition.mjs	not yet	-	no scenario on inbound held during recycle
+companion-session-control.mjs	scenario	companion-session-levers-and-transcripts	session_message/steer/stop/resume act in scope, framed as owner's
+companion-session-spawn.mjs	scenario	companion-session-levers-and-transcripts	spawn proposes; only manager or plain; non-act project refused
+companion-session-state.mjs	covered-by	companion-read-levers-are-scoped-to-granted-projects	state exited empty, all lists live ones only
+companion-transcript-read.mjs	scenario	companion-session-levers-and-transcripts	transcript_read in owner turn, pages, out-of-scope refused
+companion-trust-window-retrofit.mjs	covered-by	companion-decision-resolve-confirm-flow,companion-board-writes-confirm-and-authored-content	warm window resolves at once; deploy decision always steps up
+companion-upgrade-rest.mjs	covered-by	companion-lifecycle-flags-and-logs	upgrade 200 answers session; plain session refused
+companion-vault-read.mjs	scenario	companion-read-levers-are-scoped-to-granted-projects	vault_lookup excerpt, no secret/opt-out notes, bounded fifteen, ungranted refused
+companion-voice-stt.mjs	not yet	-	needs STT fault seam
+companion-voice-tts.mjs	not yet	-	needs TTS fault seam
+companion-voice-web-inbound.mjs	not yet	-	needs in-app audio and STT seam
+companion-voice-web-outbound.mjs	not yet	-	needs sendVoice TTS seam
+companion-voice.mjs	not yet	-	no scenario on lang/voice commands
+companion-zero-reply.mjs	not yet	-	no scenario on zero-reply detector events
+confirmworkermerge-reserved-home-guard.mjs	not yet	-	needs repo rebind to LOOM_HOME before re-confirm
+connections-create-duplicate-name.mjs	covered-by	connections-api-key-crud-and-validation,connections-ssh-create-edit-and-guards	same name again conflicts 409 for bearer and ssh
+connections-edit.mjs	scenario	connections-api-key-crud-and-validation,connections-ssh-create-edit-and-guards	rename stored, rotation not echoed; host change needs new pin
+connections-grant-drift.mjs	not yet	-	only fresh manager no drift; no drifted grant
+connections-host-validation.mjs	covered-by	connections-api-key-crud-and-validation	a URL is not a host 400
+connections-oauth.mjs	covered-by	connections-oauth-create-and-consent-url,oauth-callback-refuses-bad-requests	register validated, PKCE consent URL; no exchange/refresh
+connections-ssh-repin.mjs	covered-by	connections-ssh-create-edit-and-guards	repin refuses stale, malformed, unreachable; no success write
+connections-ssh-store.mjs	scenario	connections-ssh-create-edit-and-guards	bad key refused, no private key material in response
+connections-store.mjs	scenario	connections-api-key-crud-and-validation	secret never echoed on create, list or rotation
+context-exhausted-drain-hold.mjs	not yet	-	needs context-exhaustion seam
+context-watcher-assistant-exhausted-chat.mjs	not yet	-	needs context-exhaustion seam
+context-watcher-assistant-exhausted.mjs	not yet	-	needs context-exhaustion seam
+context-watcher-blind-turn.mjs	not yet	-	needs timing seam for long busy turn
+context-watcher-context-exhausted.mjs	not yet	-	needs context-exhaustion seam
+context-watcher-delivery.mjs	not yet	-	no scenario on recycle nudge delivery stamps
+context-watcher-emergency.mjs	not yet	-	reachable by writing usage into the engine transcript the daemon reads at every Stop, not built
+context-watcher-escalate.mjs	not yet	-	reachable by writing usage into the engine transcript the daemon reads at every Stop, not built
+context-watcher-sampler-cascade.mjs	not yet	-	reachable by writing usage into the engine transcript the daemon reads at every Stop, not built
+context-watcher-turn-count-fallback.mjs	not yet	-	no codex manager turn-count nudge scenario
+context-watcher-turn-count-platform-lead.mjs	not yet	-	no codex Lead turn-count nudge scenario
+crash-orphaned-workers.mjs	scenario	persist-crash-recovers-in-flight-worker	after crash worker resumed with worktree, back in worker_list
+crash-recovery-coordination.mjs	not yet	-	no scenario on provisional heads-up or report dedupe
+crash-recovery-nul-filled-files.mjs	not yet	-	needs NUL-filled worktree fault seam
+crash-recovery-watcher.mjs	not yet	-	no session_died auto-resume cap scenario
+crashlog.mjs	not yet	-	no crashlog file check
+createworktree-repo-lock.mjs	not yet	-	no concurrent worktree creation check
+createworktree-reserved-home-guard.mjs	not yet	-	no repoPath-equals-LOOM_HOME refusal
+createworktree-wedge-reclaim.mjs	not yet	-	needs wedged worktree dir fixture
+cut-base-restamp.mjs	not yet	-	only dry-run no-op and cross-project refusal; no real restamp
+cut-base-sha-confirm-and-batch.mjs	not yet	-	no diverged cut-base refusal on merge
+cut-base-sha-confirm-in-lock-wiring-batch-extra.mjs	not yet	-	needs mid-gate mainline advance seam
+cut-base-sha-confirm-in-lock-wiring-batch.mjs	not yet	-	needs in-lock fork-point fault seam
+cut-base-sha-confirm-in-lock-wiring-solo.mjs	not yet	-	needs in-lock fork-point fault seam
+cut-base-sha-confirm-verdict-cache.mjs	not yet	-	no diverged refusal before gate check
+daemon-restart-single-flight.mjs	not yet	-	no overlapping daemon_restart scenario
+decision-record-injection-stats.mjs	not yet	-	decisions_for checked but no injection counts
+decisions-for-tool.mjs	scenario	tasks-requests-reads-and-decision-index	decisions_for by id, path and enumerate with orphan anchors/records
+deploy-own-project.mjs	not yet	-	no deploy tool scenario
+dev-server-teardown.mjs	not yet	-	attached child on stop only; no detached grandchild, recycle, crash
+dev-server.mjs	not yet	-	outside the daemon protocols: bundled dev-server helper asset
+disallow-harness-scheduling-tools-real-spawn.mjs	not yet	-	needs real claude engine
+disallow-harness-scheduling-tools.mjs	scenario	session-spawn-env-scrub-and-disallowed-tools	manager and worker argv carry ScheduleWakeup/Cron*/RemoteTrigger; plain none
+disallow-prompt-tools.mjs	scenario	session-spawn-env-scrub-and-disallowed-tools	worker disallows AskUserQuestion/plan tools; manager keeps them; plain none
+dist-importer-check-glue.mjs	not yet	-	no scenario on post-ungated-landing dist-importer advisory check
+dist-importer-restart-preempt.mjs	not yet	-	no scenario on deploy restart cancelling dist-importer checks
+document-conversion-spawn.mjs	not yet	-	no scenario on documentConversion markitdown MCP spawn
+end-me-scan-report.mjs	covered-by	audit-file-finding-on-the-dev-platform-home	end_me without scanReport files low-severity card; with report files nothing
+event-trigger-mcp-absence.mjs	scenario	mcp-agent-surfaces-omit-human-only-tools	sweep: plain/manager/worker surfaces carry no /trigger/ tool names
+event-triggers-rest.mjs	scenario	event-triggers-crud	kind/mode/target validation on create and edit; lastSeq seeding unasserted
+explicit-role-grant-carryover.mjs	not yet	-	no scenario on grant carryover across explicit-role spawns
+finalize-gone-branch-recreate-race.mjs	not yet	-	needs fault seam: branch recreated during finalize window
+forced-role-resume-retry-safety.mjs	not yet	-	needs fault seam: failed forced-role resume
+gate-cancel.mjs	not yet	-	only cancel of settled/unknown ops; queued/running cancel unasserted
+gate-history-events-search-counts-only.mjs	covered-by	orch-worker-self-check-gate	gate_history countsOnly {total:2,byGateType,byOutcome} matches the two items
+gate-history.mjs	covered-by	orch-worker-self-check-gate	gate_history holds reject and pass worker rows newest first
+gate-idle-liveness.mjs	not yet	-	idleMs only null on never_existed; liveness unasserted
+gate-intent.mjs	scenario	orch-gate-observability-and-intents	declared intent listed in gate_queue, withdraw clears it
+gate-output-spill.mjs	not yet	-	no scenario on gate output spill files and retention
+gate-queue.mjs	not yet	-	only idle queue; running/queued entries and redaction unasserted
+gate-spill-classification.mjs	not yet	-	no scenario on spill pruning protection
+gate-status-deferred-trigger.mjs	not yet	-	no scenario on deferred-trigger advisory
+gate-status-deploy-opid.mjs	not yet	-	no scenario on deploy opId tombstone
+gate-status-emitted-build.mjs	not yet	-	no scenario on emittedBuild stamp
+gate-status-reduced-gate-facts.mjs	dropped	-	O07 reduced-gate facts (pruned feature)
+gate-status-timing-band.mjs	not yet	-	no scenario on timingBand
+gate-status.mjs	not yet	-	only settled/never_existed; prefix and queued/running unasserted
+gate-timeout-circuit-breaker.mjs	not yet	-	no scenario on gate timeout circuit breaker
+gate-timeout-tree-kill.mjs	not yet	-	no scenario on timed-out gate tree kill
+gateway-branch-name-shape-refusal.mjs	covered-by	git-writes-branch-checkout-commit-push	branch "-bad" refused ok:false; checkout only switches to existing branch
+gateway-hardening.mjs	covered-by	rest-task-crud	bogus columnKey falls back to backlog; reserved repoPath rebind unasserted
+gateway-second-live-manager-refusal.mjs	scenario	session-manager-and-worker-role-guards	second manager session 409 with holderSessionId; concurrency not raced
+gateway-token.mjs	scenario	gateway-tokens-lifecycle	mint/list-no-secret/pause/rotate/delete asserted
+git-askpass-explicit-env.mjs	not yet	-	no ambient GIT_ASKPASS scenario
+git-env-vulnerability-strip.mjs	not yet	-	no ambient GIT_PAGER env scenario
+git-log-locale-pin.mjs	not yet	-	no foreign-locale git log scenario
+git-writer-branchlocal-hang-bound.mjs	not yet	-	needs fault seam: never-settling git call
+git-writer-kill-confirm.mjs	covered-by	merge-quarantine-git-writer-raise	sub-checks: a human commit whose kill is unconfirmed latches the repo, later commit/branch/checkout are refused by the latch, the latch lifts when the held process dies and the next commit lands with the staged file as residue; the mid-sequence re-check (section 0) and the Job Object variant are not checked
+git-writer-operational-home-guard.mjs	not yet	-	no LOOM_HOME-target GitWriter refusal check
+git-writer-pause-admission-timing.mjs	not yet	-	needs timing seam: vault-pause lease admission
+git-writer.mjs	covered-by	git-writes-branch-checkout-commit-push	REST branch, checkout, commit and push succeed against real repo/remote
+github-binary-download.mjs	not yet	-	no scenario on GitHub MCP binary download verification
+github-capability.mjs	not yet	-	no scenario on github capability token placement
+give-up-exhausted-durable.mjs	not yet	-	needs fault seam: delivery give-up budget exhaustion
+give-up-hold-scale-real-spawn.mjs	not yet	-	no large kickoff late-confirm scenario
+giveup-parked-root-join-restart-recycle.mjs	not yet	-	no scenario on joinedOntoParkedRoot persistence
+graceful-stop.mjs	scenario	session-stop-escalates-and-reaps-descendants	engine ignoring Ctrl-C is stopped anyway after polite attempt
+grant-drift-route.mjs	scenario	session-grant-drift-and-repin	drift counts shape, 409 plain, 404 unknown asserted
+held-clear-guard.mjs	covered-by	tasks-update-guards-and-versioning	agent tasks_update held:false after owner hold leaves hold standing
+hook-cross-session-forge.mjs	scenario	hook-token-bound-to-session	A's token against B is 403 and B stays not busy
+identity-fallback-probe-residue.mjs	not yet	-	needs fault seam: identity-probe trust failure
+idle-report.mjs	covered-by	orch-events-search-and-idle-report	idle_report(waiting,5) recorded with policy snoozed and snoozeMinutes
+idle-watcher-delivery.mjs	not yet	-	needs fault seam: idle nudge delivery failure
+idle-watcher-stale-request.mjs	not yet	-	no stale owner Request escalation scenario
+image-gen-ambient-provider-keys.mjs	not yet	-	no image-gen MCP child env scenario
+image-gen-disallow-createpty-chokepoint.mjs	not yet	-	no generate_video disallow check
+inbox-pull-owner-attribution.mjs	not yet	-	no inbox_pull attribution to question_resolve check
+integration-e2e.mjs	not yet	-	no single end-to-end flow incl. dead-session greying
+kanban-defaults.mjs	scenario	rest-board-defaults	golden pins the fresh project's default columns
+kickoff-confirm-boot-rearm.mjs	not yet	-	no boot re-arm of parked kickoff scenario
+kickoff-confirm-pending-escalation-e2e.mjs	not yet	-	no kickoff-confirm-pending escalation scenario
+kickoff-confirm-pending-field-expiry.mjs	not yet	-	no kickoffConfirmPending field check
+kickoff-giveup-content-mismatch.mjs	not yet	-	no kickoff give-up content-mismatch scenario
+kickoff-giveup-exhausted-deferred.mjs	not yet	-	needs fault seam: deferred kickoff give-up
+kickoff-giveup-exhausted.mjs	not yet	-	no kickoff give-up exhaustion scenario
+kickoff-giveup-remint-purge.mjs	not yet	-	no kickoff re-mint purge scenario
+kickoff-readiness-fallback.mjs	not yet	-	no missed-SessionStart readiness fallback scenario
+kickoff-real-spawn.mjs	scenario	session-kickoff-delivered-after-ready	kickoff on no argv, first prompt, delivered once; large size unasserted
+landed-tip-trailer-unverifiable-retains-branch.mjs	not yet	-	needs fault seam: unverifiable landed-tip trailer
+loom-home-write-deny-real-spawn.mjs	not yet	-	no LOOM_HOME native-write deny scenario
+loopback-write-guard.mjs	scenario	rest-loopback-write-guard	write without/wrong bearer 401, read open; ws/term upgrade unasserted
+mainline-ledger-rebind-race.mjs	not yet	-	needs fault seam: late ledger write after rebind
+mainline-watch-boot-reader.mjs	not yet	-	no boot mainline alert delivery scenario
+manager-kickoff-giveup-dropped.mjs	not yet	-	no manager_kickoff_dropped scenario
+manager-spawn-deploy-staleness-preread.mjs	not yet	-	no deploy staleness kickoff scenario
+mcp-auth-guard.mjs	scenario	mcp-auth-required	missing/wrong 401, foreign token refused, own token 200
+mcp-batch-repeated-watched-tool.mjs	not yet	-	no JSON-RPC batch attribution scenario
+mcp-call-attribution.mjs	not yet	-	no sub-agent attribution on MCP call rows
+mcp-call-record.mjs	scenario	session-mcp-call-audit	calls recorded with router, tool, ok/refused outcome via REST
+mcp-config-secret-lifecycle.mjs	not yet	-	no mcp-config file placeholder/unlink scenario
+mcp-inbound-log.mjs	not yet	-	no [mcp] inbound log line check
+mcp-list-budget.mjs	not yet	-	scenario shows default list_all_agents bare array, not capped envelope
+mcp-ready-gate.mjs	not yet	-	no MCP-ready gate on nudges/kickoffs scenario
+mcp-scope.mjs	scenario	mcp-project-scoping	session A cannot see B's task; creates land on own board
+memory-dedup-report.mjs	not yet	-	no duplicate-memory sweep scenario
+merge-batch-all-dropped-gate-status.mjs	not yet	-	no all-dropped batch skipped verdict scenario
+merge-batch-cancelled-not-red.mjs	not yet	-	no cancelled merge_batch scenario
+merge-batch-fallback-owner-recycle.mjs	not yet	-	no fallback under recycled owner scenario
+merge-batch-fallback-visibility.mjs	not yet	-	no fallbackOfBatchOpId in gate_queue check
+merge-batch-settle-deferred.mjs	not yet	-	no batch gate_status settle-timing check
+merge-batch-thrown-unknown-not-replayed.mjs	not yet	-	needs fault seam: thrown merge_batch
+merge-batch-verification-stamp.mjs	not yet	-	no mergedVerificationAtMerge check
+merge-cleanup-residue-flags.mjs	not yet	-	needs fault seam: squash-failure cleanup
+merge-commit-kill-confirm.mjs	not yet	-	needs timing seam: timed-out squash commit
+merge-composer-integrity-warning.mjs	not yet	-	no composer integrity warning on merge confirm
+merge-confirm-admission-quarantine.mjs	not yet	-	needs fault seam: quarantine between backstop and lock
+merge-confirm-branch-tip-unresolvable.mjs	not yet	-	needs fault seam: unresolvable squash target
+merge-confirm-canonical-trust-refusal.mjs	not yet	-	needs fault seam: commondir trust-pin mismatch at merge
+merge-confirm-dead-owner-recovery.mjs	not yet	-	no dead-owner merge op eviction scenario
+merge-confirm-dirty-gate-verdict-cache-retry-and-guard.mjs	not yet	-	needs timing seam: dirt during gate retry
+merge-confirm-fail-identity-void-links.mjs	not yet	-	needs timing seam: HEAD leaving gated commit
+merge-confirm-head-moved-unverified.mjs	not yet	-	needs fault seam: foreign commit during squash
+merge-confirm-inert-skip-pin.mjs	not yet	-	no inert-skip tip pin scenario
+merge-confirm-leaked-worktree-idempotent.mjs	not yet	-	no leaked-worktree re-confirm scenario
+merge-confirm-parked-wait-cancellable.mjs	not yet	-	no waitingOnSelfCheck / parked merge cancel scenario
+merge-confirm-post-squash-throw-recovery.mjs	not yet	-	needs fault seam: throw after squash
+merge-confirm-reduced-gate-note.mjs	dropped	-	O07 reduced-gate NOT_HERMETIC announcement
+merge-confirm-reduced-gate-only-file-recall.mjs	dropped	-	O07 reduced-gate only-file planning
+merge-confirm-self-check-admission-race.mjs	not yet	-	no scenario on confirm awaiting in-flight self-check
+merge-confirm-slow-gate-pending.mjs	not yet	-	pending handle/attach retry not asserted
+merge-confirm-solo-finalize-tip-cas.mjs	not yet	-	needs timing seam: branch moved after squash
+merge-confirm-squash-landed-unread-recovered.mjs	not yet	-	needs fault seam: post-commit read failure
+merge-confirm-squash-landed-unread.mjs	not yet	-	needs fault seam: squashLandedUnread
+merge-confirm-stale-exact-parent-not-cancelled.mjs	not yet	-	no scenario on stale ownership vs queued self-check
+merge-confirm-supersede-mint-window.mjs	not yet	-	needs timing seam: supersede mint window
+merge-confirm-thrown-error-recovery.mjs	not yet	-	needs fault seam: thrown merge confirm
+merge-confirm-verdict-cache-index-lock.mjs	scenario	merge-quarantine-present-index-lock	a planted canonical index.lock refuses the confirm with indexLockPresent and a reason naming the code and the lock path, raises no latch, and after the lock is removed the same confirm lands as a real attempt; a second refused re-call while still locked, and that no gate lane was taken beyond gateRan:false, are not checked
+merge-confirm-verdict-cache-quarantine.mjs	scenario	merge-quarantine-raise-refuse-and-clear	a raised quarantine refuses a confirm before any gate with quarantined:true and the remedy text, and after the clear the same confirm lands as a real attempt; the solo-squash leg (gate ran before the squash, staged residue reset before the retry) is not checked
+merge-confirm-verdict-cache-retry-links.mjs	not yet	-	no scenario on verdict cache retry links
+merge-confirm-verdict-cache-solo-merge-transient.mjs	covered-by	merge-quarantine-solo-transient,merge-quarantine-leaked-index-lock-removed-and-retried,merge-quarantine-raise-refuse-and-clear	sub-checks: a cleanup reset killed twice is transient, never a quarantine, with the residue named; a leaked lock is removed and the reset retried once; an unconfirmed kill is a quarantine; not checked: the floored timeout, a retry with no lock, an unrelated failure never retried, a lock older than the attempt, the replay of a re-confirm
+merge-confirm-verdict-cache-union-merge-refusal.mjs	not yet	-	no scenario on canonicalTrustRefusal
+merge-confirm-verdict-cache-union-merge-transient.mjs	not yet	-	needs fault seam: union-merge transient
+merge-confirm-verdict-cache.mjs	not yet	-	no scenario on verdict cache replay/re-gate
+merge-confirm-worker-lineage-resolve.mjs	not yet	-	no scenario on recycled worker op lineage
+merge-danger-latch.mjs	not yet	-	no scenario on durable merge-danger latch across death
+merge-finalize-bookkeeping-throw-skips-delete.mjs	not yet	-	needs fault seam: finalize bookkeeping throw
+merge-finalize-resilient.mjs	not yet	-	needs fault seam: worktree removal failure
+merge-gate-attempt1-trace.mjs	not yet	-	no scenario on gate retry-attempt trace
+merge-gate-concurrency-verdict.mjs	not yet	-	no check on gateCap/concurrentGates in verdict
+merge-gate-interval-ordering.mjs	not yet	-	no scenario on interval ordering/batch reservations
+merge-gate-interval.mjs	scenario	merge-gate-interval-and-ungated-landing-check	first two ungated 1/2,2/2; third runs real gate
+merge-gate-off.mjs	scenario	merge-gate-runs-refuses-red-and-can-be-switched-off	off: merged true, gateRan false, skipReason gate-disabled
+merge-gate-red-any-end.mjs	not yet	-	no scenario on red owing next landing a gate
+merge-gate-red-selfcheck.mjs	not yet	-	no scenario on red self-check refusing interval skip
+merge-gate-resume-remaining-steps.mjs	not yet	-	no scenario on resuming remaining gate steps
+merge-gate-retry-disabled.mjs	not yet	-	no scenario on LOOM_GATE_RETRY_ENABLED=0
+merge-gate-retry.mjs	not yet	-	no scenario on transient-kill auto-retry
+merge-gate-reuse-admission.mjs	not yet	-	no scenario on self-check reuse at confirm
+merge-gate-reuse-robustness.mjs	not yet	-	no scenario on self-check reuse refusal
+merge-gate-reuse.mjs	not yet	-	no scenario on self-check reuse at confirm
+merge-gate-single-file-retry.mjs	not yet	-	no scenario on single-file gate retry
+merge-gate.mjs	scenario	merge-gate-runs-refuses-red-and-can-be-switched-off	green merged/gateRan; red: main untouched, worktree kept
+merge-hang-does-not-wedge-queue.mjs	not yet	-	needs fault seam: hung git commit hook
+merge-landing-aborted-batch-refusal-mayhavelanded.mjs	not yet	-	needs fault seam: refused batch fast-forward
+merge-landing-aborted-batch-refusal.mjs	not yet	-	needs fault seam: refused batch fast-forward
+merge-main-into-worktree-identity-fallback.mjs	not yet	-	no scenario on merge-main identity fallback
+merge-main-into-worktree-owed-identity-fallback.mjs	not yet	-	no scenario on owedBase identity fallback
+merge-orphaned-to-main.mjs	not yet	-	no scenario on commit-straight-to-main flag
+merge-pre-squash-residue-unclearable.mjs	not yet	-	needs fault seam: unclearable pre-squash residue
+merge-precommit-trailer-stamp.mjs	not yet	-	landed trailers not asserted
+merge-prelanded-content-diverged-wiring.mjs	not yet	-	no scenario on landedContentDiverged
+merge-quarantine-028837ad-pending-arm-mid-clearbytoken.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-05a3b6ad-fresh-target-covered-clear.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-0d3b64c6-sf1-sf2-tombstone-scope.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals
+merge-quarantine-0dcba62c-graduated-clear-discloses-shared-latch.mjs	not yet	-	no black-box route reaches it: the test needs planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-0f58a09a-misfiled-unarmable-residue.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-0faffa95-active-twin-defer-to-phase2.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-103405e0-two-ghost-union-lift-disclosed.mjs	not yet	-	no black-box route reaches it: the test needs planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-119019d3-secondary-key-sweep.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-14bdcb2f-human-route-deferred-tombstone.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-189ea483-identity-clear-foreign-token.mjs	not yet	-	no black-box route reaches it: the test needs the boot re-entry order, driven in-process
+merge-quarantine-1b49fb56-none-route-disclosed.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-1b49fb56-reduced-twin-disclosed.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-1b49fb56-untied-pending-disclosed.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-1be24e71-evicted-clear-past-stale-arm.mjs	not yet	-	no black-box route reaches it: the test needs the boot re-entry order, driven in-process
+merge-quarantine-1dd00dca-arm-foreign-orphan-in-memory.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-1fb27e46-by-path-tombstone-foreign-residue.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-1fc3a561-residual-armedkeys-live-scan.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-24ed371f-settled-contributor-pin.mjs	not yet	-	no black-box route reaches it: the test builds its state from in-process quarantine calls with no route to them
+merge-quarantine-25d0d45b-arm-foreign-tmp-residue-in-memory.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-2a169469-contributor-aware-clear-disclosure.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files
+merge-quarantine-2dd97aaa-item2-reduce-stale-mark-union.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-2dd97aaa-item3-divert-double-fault.mjs	not yet	-	no black-box route reaches it: the test needs the boot re-entry order, driven in-process
+merge-quarantine-2dd97aaa-item3-pending-divert-safety-tmp.mjs	not yet	-	no black-box route reaches it: the test needs the boot re-entry order, driven in-process
+merge-quarantine-3315b08a-replace-not-splice-stale-target.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-398f476c-boot-union-contributor-stamp.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-3b1944b6-stale-key-active-record-overclear.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-3be11be4-self-clear-stale-key-contributor-refusal.mjs	not yet	-	no black-box route reaches it: the test needs the boot re-entry order, driven in-process
+merge-quarantine-3d4467cf-full-lift-stray-reblock.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-444cd8e2-twin-write-tracking.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-4913e721-provenance-unknown-survives-protect.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-4b6c8d24-lifted-identities-disclosure.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files
+merge-quarantine-4e987303-writelatch-adopt.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-5332762e-clear-narrowing-tmp-loss.mjs	not yet	-	no black-box route reaches it: the test needs the boot re-entry order, driven in-process
+merge-quarantine-535fd69d-bytoken-stale-mark-union.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-58957b1e-armed-latch-stale-mark-union.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-58a3f730-relocate-into-existing-pending.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-58ae4b34-contributor-enforcement.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-59e758e5-narrowing-redirect-tmp-loss.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-59e758e5-pending-divert-tmp-unlink.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-59e758e5-protect-double-fault-tmp-loss.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-59e758e5-triple-fault-no-loss.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-59f4ebe8-orphan-sweep-unlink-failure.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-59f4ebe8-remove-write-failed-sole-guard.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files
+merge-quarantine-59f4ebe8-tmp-sweep-unlink-failure.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-5d0820c7-field-parity-and-secondary-keys.mjs	not yet	-	no black-box route reaches it: the test needs the boot re-entry order, driven in-process
+merge-quarantine-5fa6069e-third-raise-absorbed-file.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-613e4592-route-id-releases-exactly-claimant.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files
+merge-quarantine-63569b55-arm-unarmable-residue-in-memory.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-64119847-tied-twin-private-tokens.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-69635a8d-degraded-stale-arm-relocate.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-6b327712-item1-contributor-resurrection.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-6b327712-item2-placeholder-degrades-contributor-keys.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files
+merge-quarantine-6b327712-item3-resolvedkey-conflict-keeps-candidates.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-6be6c9ff-multikey-twin-armed-keys.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-6de79dc0-sibling-key-contributor-wrong-release.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-7845ae33-relocated-record-polarity.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-7aa9c406-pending-clear-routes-cross-hash-residue.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-7d767b90-pending-clear-kept-latch-disclosure.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-84c1046f-reingest-field-drop.mjs	not yet	-	no black-box route reaches it: the test needs planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-8596ddfb-human-clear-stale-keep.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-8bc779f0-reingest-cleared-token-tombstone.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals
+merge-quarantine-8bc779f0-round3-identity-scoped-tombstone.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals
+merge-quarantine-8d775613-reduced-contributor-real-blocker-text.mjs	not yet	-	no black-box route reaches it: the test builds its state from in-process quarantine calls with no route to them
+merge-quarantine-8d80b736-stranded-tmp-orphan-tracking.mjs	not yet	-	no black-box route reaches it: the test needs the boot re-entry order, driven in-process
+merge-quarantine-8e8bc0be-by-id-refusal-core.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-922a1a44-boot-dual-bytoken-clear.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-9497bb7e-broad-union-clear-route.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-9497bb7e-projectless-contributor-remediation-text.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-97516691-lifted-reresolve.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-97a5b64f-armed-latch-writes-keep-fields.mjs	not yet	-	no black-box route reaches it: the test needs the boot re-entry order, driven in-process
+merge-quarantine-9c681680-reduce-branch-orphan-rewrite-target.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-9c681680-stale-index-shift-guard.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-9f387d7e-orphan-union-per-identity.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-a090d65c-withheld-tombstone-is-not-durable.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-a50faa55-raiser-selfheal-strands-occupant-clear.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-a6690287-own-final-unlink-failure.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-ad66e57e-tombstoned-unarmable-content.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-b11056a9-unlink-failed-reason.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-b6f573cf-active-co-occupant-route-id.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-batch.mjs	covered-by	merge-quarantine-batch-raise,merge-quarantine-latch-survives-a-restart,merge-quarantine-auto-clears-when-the-held-process-dies,merge-quarantine-batch-candidate-commit-raise	sub-checks: (A) a latched batch is refused with main untouched and lands after the clear, (B) a mid-batch candidate commit killed unconfirmed aborts the whole batch with no gate (a marker the gate command would write is absent; m267), (C) the latch survives a restart and only a human clears it, (E) a hung fast-forward raises the quarantine; not checked: that the gate never ran in (A), (D) a quarantine raised mid-gate refused at the fast-forward (a mid-call race), the Job Object variant
+merge-quarantine-bdb09095-foreign-group-union-tmp-tracking.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-boot-hardening.mjs	covered-by	merge-quarantine-corrupt-latch-still-refuses-after-a-restart	sub-check: BLOCKER-2a, a latch truncated to zero bytes while the daemon is down quarantines its repo at the next boot; not checked: BLOCKER-2b (a corrupt latch matching no registered repo quarantines every one), the torn-write tmp recovery, the boot-order check in index.ts, the separate-process re-entry (all need a ForTest seam or a source scan)
+merge-quarantine-boot-unreadable-vs-corrupt.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-c3a1cfd7-foreign-residue-tombstone-scope.mjs	not yet	-	no black-box route reaches it: the test needs planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-c4f0d786-shared-tmp-residue-kept.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-c52b290e-owned-keys-including.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals
+merge-quarantine-c53790a5-content-kept-tombstone-gate.mjs	not yet	-	no black-box route reaches it: the test needs planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-c755eac8-shared-latch-disclosure-fanout-fact.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-c93e9e7a-cross-entry-liftedkeys.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-cd5a3cf9-identity-gate.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-cdcd55c2-pending-clear-cross-hash-residue.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-clear-by-path.mjs	not yet	-	the plain clear by path or id of a single latch is asserted (merge-quarantine-clear-by-id-and-by-path); this test's contributor, sibling-key, graduation and tombstone cases need latches the daemon builds from several raises and boot states, none driven
+merge-quarantine-cross-tier-sibling-absorb.mjs	not yet	-	no black-box route reaches it: the test needs planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-d2592cd5-reboot-between-clears.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-d6670822-partial-clear-evicted-final-guard.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-d69a6744-liveoccupancy-ambiguity-and-write.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-da7bf48e-occupant-protect-double-fault.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-degraded-occupant-guard.mjs	not yet	-	no black-box route reaches it: the test needs the daemon's own latch-writing functions called in-process to build on-disk state, then the boot re-entry
+merge-quarantine-dff9a607-retry-advice.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-dual-key-persistence-43cf3b26.mjs	not yet	-	no black-box route reaches it: the test needs the daemon's own latch-writing functions called in-process to build on-disk state, then the boot re-entry
+merge-quarantine-e1572b69-nested-orphan-tmp.mjs	not yet	-	no black-box route reaches it: the test needs the boot re-entry order, driven in-process
+merge-quarantine-f3c644ca-entity-gate.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-f575cebf-resolvedkeys-fold-filter.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-f8e11853-freed-key-cross-hash-residue.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-foreign-group-stale-twin-67136b71.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-latch-id-collision.mjs	not yet	-	no black-box route reaches it: the test needs the daemon's own latch-writing functions called in-process to build on-disk state, then the boot re-entry
+merge-quarantine-lazy-graduation-contributor-attribution-b5c94cbe.mjs	not yet	-	no black-box route reaches it: the test needs planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-lazy-graduation-multi-pending.mjs	not yet	-	no black-box route reaches it: the test needs planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-lazy-graduation-sibling-key-collision-90306240.mjs	not yet	-	no black-box route reaches it: the test needs the boot re-entry order, driven in-process
+merge-quarantine-lazy-graduation-source-latch-owner.mjs	not yet	-	no black-box route reaches it: the test needs planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-lock-convergence.mjs	not yet	-	no black-box route reaches it: the test builds its state from in-process quarantine calls with no route to them
+merge-quarantine-migrate-source-owner-durable.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-null-latch-guard.mjs	not yet	-	no black-box route reaches it: the test needs planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-orphan-sweep-content-aware.mjs	not yet	-	no black-box route reaches it: the test needs planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-partial-unlink-fold.mjs	not yet	-	no black-box route reaches it: the test needs the boot re-entry order, driven in-process
+merge-quarantine-pass1-degraded-union-guard.mjs	not yet	-	no black-box route reaches it: the test needs planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-pass1-migrate-union.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals, then the boot re-entry
+merge-quarantine-pass1b-clean-parse-gate.mjs	not yet	-	no black-box route reaches it: the test needs a ForTest/TestOnly seam into daemon internals and planted latch or tmp-residue files, then the boot re-entry
+merge-quarantine-protect-read-failure.mjs	not yet	-	needs fault seam: non-ENOENT read failure on occupant latch
+merge-quarantine-protect-write-failure.mjs	not yet	-	needs fault seam: protective copy write failure
+merge-quarantine-raise-divert-strands-twin-af948556.mjs	not yet	-	needs fault seam: raise-divert boot twin slot
+merge-quarantine-raise-protect-failure.mjs	not yet	-	needs fault seam: raise against kept occupant latch
+merge-quarantine-recheck.mjs	not yet	-	blocker class mid-call race: the quarantine must be raised between two git calls of one operation, which the git stand-in cannot time black-box (the entry-time refusal is covered by merge-quarantine-raise-refuse-and-clear)
+merge-quarantine-reconcile-fold-150aed7b.mjs	not yet	-	needs fault seam: kept-unreadable latch reconcile on raise
+merge-quarantine-reunion-service.mjs	not yet	-	needs quarantine entered during parked worker merge
+merge-quarantine-round2-pins.mjs	not yet	-	needs fault seam: kept-unreadable orphan latch across reboot
+merge-quarantine-runtime-union-provenance.mjs	not yet	-	no scenario raises a runtime union quarantine
+merge-quarantine-token-set.mjs	not yet	-	no scenario raises multi-token quarantine and clears in order
+merge-quarantine-truncation-repro.mjs	not yet	-	needs fault seam: durable tmp latch truncation
+merge-quarantine-unknown-provenance.mjs	not yet	-	needs legacy stray union latch at boot
+merge-quarantine-unverified-raise-divert.mjs	not yet	-	needs raise on unresolvable repo with verified sibling key
+merge-reconcile-wedge.mjs	not yet	-	needs unresolvable repoKey in boot reconcile
+merge-repo-mutex.mjs	not yet	-	no scenario on concurrent solo merges into one repo
+merge-rest-route-tracked.mjs	not yet	-	no scenario on REST merge attaching to concurrent MCP confirm
+merge-review-commit-subject.mjs	scenario	worker-merge-subject-is-coerced	review commitSubject/coerced plus ownTipSubject and ownTipSubjectConventional asserted
+merge-skill-liveness-warning.mjs	not yet	-	no scenario on skillWarning for bundled skill asset diffs
+merge-solo-squash-identity-fallback.mjs	not yet	-	no scenario on squash identity fallback
+merge-spawn-ownership-attach.mjs	not yet	-	no scenario on foreign manager attaching to pending op
+merge-spawn-task-in-flight.mjs	not yet	-	no scenario spawns while merge for same task in flight
+merge-spawn-tracked.mjs	not yet	-	no scenario on concurrent/retried spawn or confirm dedupe
+merge-squash-commit-tempfile.mjs	not yet	-	no scenario with huge card title squash message
+merge-squash-target-toctou.mjs	not yet	-	needs timing seam: late branch commit during squash
+merge-staged-dirt-lock-race.mjs	not yet	-	needs timing seam: sibling squash during admission probe
+merge-stale-base-backstop.mjs	not yet	-	no scenario on behindMain STALE BASE warning
+merge-union-gate.mjs	not yet	-	no scenario on main merged into worktree or conflict refusal
+merge-until-settled-second-mint.mjs	not yet	-	needs fault seam: unsettled merge op re-wait
+merge-vault-auto-commit-pause.mjs	not yet	-	no scenario on vault auto-commit pause during merge
+merge-verification-at-merge-vs-live.mjs	not yet	-	frozen-at-merge vs degraded live verification unasserted
+merge-writer-index-lock.mjs	not yet	-	needs timing seam: git writer commit during merge
+mergebatch-finishalreadymerged-refusal.mjs	not yet	-	needs fault seam: held batch candidate finishRefused
+message-giveup-remint-no-repaste.mjs	not yet	-	needs timing seam: give-up re-mint redelivery
+messaging.mjs	covered-by	worker-done-refused-while-direction-queued	busy worker_message queued, then delivered at the turn boundary
+mgmt-surface.mjs	covered-by	orch-agent-and-profile-admin,orch-project-update-and-archive,orch-schedule-tools	manager tools act with REST confirming; unknown profile assign refused
+mgr-own-project-scope.mjs	covered-by	orch-project-update-and-archive	project_update/project_archive of another project refused; profile_delete shared-rig not asserted
+multi-repo-worker-lifecycle.mjs	not yet	-	no scenario with task repoKey on a registry repo
+my-context-gate.mjs	covered-by	orch-worker-self-check-gate,orch-gate-observability-and-intents,config-tiers-human-elevated-agent	my_context gateCommand configured/command; manager lacks project_configure
+no-commit-reviewer.mjs	not yet	-	no scenario on noCommit worker auto-retire
+node-modules-reclaim.mjs	not yet	-	reclaim only on empty host; needs retained worktree node_modules
+notice-dismiss.mjs	covered-by	requests-acknowledge-read-and-notices	dismiss-notices updates only the notice id; migration backfill unasserted
+notice-request-kind.mjs	covered-by	requests-acknowledge-read-and-notices	notice lands terminal state notice and is never pulled
+notify-lead-live-successor.mjs	not yet	-	no scenario notifying lead during manager recycle
+npm-pinned-lock-asset.mjs	not yet	-	no scenario on npm-pinned capability install
+npm-pinned-provision.mjs	not yet	-	no scenario on npm-pinned provisioning mount
+npm-pinned-real-spawn.mjs	not yet	-	no scenario on real npm ci of fixture tarball
+operator-branch-name-shape-refusal.mjs	dropped	-	A06 operator role pruned
+operator-my-project-sessionenv-masking.mjs	dropped	-	A06 operator role pruned
+operator-reserved-home-git-refusal.mjs	dropped	-	A06 operator role pruned
+operator-surface.mjs	dropped	-	A06 operator role pruned
+orch-abort-warn.mjs	not yet	-	no scenario aborts an orchestration MCP request
+orch-scope.mjs	scenario	mcp-credentials-do-not-cross-sessions,mcp-mounts-follow-session-role	manager A lists only own worker; plain session refused orchestration mount
+orch-spawn.mjs	scenario	worker-spawn-report-merge	spawn makes worktree branch, worker row, card in_progress; worker_stop unasserted
+orchestration-e2e.mjs	covered-by	worker-spawn-report-merge,orch-worker-recycle-and-revive,orchestration-pause-resume-kill	spawn/report/merge, recycle and kill each asserted separately
+orchestration-tool-gating.mjs	covered-by	orch-peer-message-tools	peer tools absent without link, present with link; deploy gating unasserted
+orphaned-project-work-dirs-served-status.mjs	not yet	-	no scenario on orphaned project work dirs status
+pass-a-own-row-cleanup-deletes-branch.mjs	not yet	-	no scenario on boot reconcile cleanup-only pass
+pass-a-stuck-worktree-no-replay.mjs	not yet	-	needs fault seam: unremovable worktree at boot
+paste-placeholder-tripwire.mjs	not yet	-	no scenario on paste-placeholder collapse recovery
+paste-recovery-boundary-annotation.mjs	not yet	-	no scenario on carried paste-recovery notice
+peer-list.mjs	scenario	orch-peer-message-tools	peer_list returns [{projectId,name}] of the linked peer for each side
+peer-message-ack-cursor.mjs	not yet	-	no scenario on peer_message during recipient recycle
+peer-message-status-recycle-carry.mjs	not yet	-	no scenario on peer status across recipient recycle
+peer-message-status.mjs	not yet	-	delivered/queued/parked states not distinguished; only found/unknown
+peer-message.mjs	scenario	orch-peer-message-tools	delivers to linked peer manager; unlinked, unknown and own project refused
+pending-gate-op-settle-write-failure.mjs	not yet	-	needs fault seam: verdict write throws in settle hook
+pending-op-settle-lineage.mjs	not yet	-	no scenario routing settle nudge to recycle successor
+platform-agent-clone.mjs	scenario	platform-agent-clone-and-profile-assign	agent_clone/batch copy across projects; human-only rig carrier refused
+platform-branch-name-shape-refusal.mjs	scenario	platform-git-checkout-refuses-unsafe-names,platform-git-and-vault-writes	checkout refuses -x, @{, refs/ leaving HEAD; create_branch -bad refused
+platform-config.mjs	scenario	rest-platform-config	resolved defaults present and invalid override PATCH is 400
+platform-cross-project-task.mjs	covered-by	platform-lead-manages-projects-agents-and-cards	project_task_create on another project is seen over REST
+platform-daemon-restart.mjs	not yet	-	no scenario on daemon_restart role gate or nudge
+platform-elevated-surface.mjs	scenario	platform-git-and-vault-writes	platform git writes and vault_write with traversal refused
+platform-escalate-append.mjs	covered-by	orch-escalation-and-refusals	same title re-escalation returns appended on the same card
+platform-escalate-dedup.mjs	covered-by	orch-escalation-and-refusals	identical escalation reuses same taskId, still one card
+platform-escalate-end-user-lead-home.mjs	not yet	-	needs live Lead home under each LOOM_DEV state
+platform-escalate-filed-stamp.mjs	not yet	-	no scenario on escalation notice filing stamp
+platform-escalate-parked-wake.mjs	not yet	-	no scenario on parked idle Lead delivery
+platform-forensics-reads.mjs	scenario	platform-cross-project-reads	events_search, agent_prompt_search, project_memory_search bounded with refusals; redaction unasserted
+platform-home-rest.mjs	covered-by	setup-home-templates-and-init	setup home is reserved with agents; platform home and renames unasserted
+platform-home.mjs	covered-by	platform-session-levers,platform-lead-manages-projects-agents-and-cards	session_spawn refuses platform role; REST list excludes reserved home
+platform-lead-dev-addendum-spawn.mjs	not yet	-	no scenario on dev addendum in Lead prompts
+platform-lead-recycle.mjs	scenario	platform-lead-own-lifecycle	recycle_me successor live platform, predecessor leaves live list; double recycle unasserted
+platform-lead-resume-doc.mjs	not yet	-	no scenario on Lead resume-doc paths in prompts
+platform-message-lineage.mjs	not yet	-	no scenario on session_message to recycled target
+platform-messaging.mjs	covered-by	platform-session-levers,orch-escalation-and-refusals	session_message queued live, boarded after stop; platform_escalate files card
+platform-mgmt-surface.mjs	scenario	platform-lead-manages-projects-agents-and-cards,platform-session-levers	Lead CRUD tools visible over REST; session_spawn refuses platform/worker roles
+platform-pending-merge-warning.mjs	not yet	-	no scenario with same-repo merge op pending
+platform-question-asked-attention-push.mjs	not yet	-	no scenario on question_asked companion push
+platform-question-inbox.mjs	covered-by	platform-schedules-and-requests	question_ask then question_pull returns answer once; REST answer nudge unasserted
+platform-scope.mjs	covered-by	mcp-mounts-follow-session-role,platform-lead-manages-projects-agents-and-cards	platform mount role-gated; Lead creates projects and agents seen over REST
+platform-setup-unbounded-list-spill.mjs	not yet	-	no scenario on oversized list spill
+platform-transcript.mjs	scenario	platform-session-levers	session_transcript paging envelope, prefix, finalMessageOnly asserted; archived unasserted
+poll.mjs	dropped	-	C05 poll jobs pruned
+post-spawn-bookkeeping-best-effort.mjs	not yet	-	needs fault seam: post-spawn bookkeeping failure
+preset-prompt-suggestions.mjs	scenario	preset-suggestions-dedupe-adopt-dismiss,audit-suggest-preset-and-end-me	suggestion deduped, adopt mints once, dismiss hides; auditor tool files suggestion
+preset-prompts.mjs	scenario	presets-crud-and-validation	create/edit position/delete idempotent with 404 and 400 asserted
+profile-codex-provider-rest.mjs	dropped	-	H04 codex provider endpoint pruned
+profile-codex-provider.mjs	dropped	-	H04 codex provider endpoint pruned
+profile-grant-reach.mjs	not yet	-	no scenario on grantReach or audit event
+profile-locked-role-skills.mjs	not yet	-	no scenario on locked-role skills subset
+profiles-rest.mjs	scenario	rest-profile-crud,profiles-edit-reset-and-adopt-guards	profile create/get/delete, edit validation 400, reset and 404s over REST
+profiles.mjs	not yet	-	legacy topics-to-agents migration and resolveProfile unasserted
+project-checkout-branch-create.mjs	not yet	-	create:true success path after trust unasserted
+project-checkout-branch-fixup-alert.mjs	not yet	-	no scenario on stale tips or alert markers
+project-checkout-branch-surface-gate.mjs	covered-by	manager-checkout-refuses-unsafe-branches	unsafe and absent names refused; gate ops/dirty tree refusals unasserted
+project-config-patch-merge.mjs	scenario	rest-project-config-override	PATCH deep-merges sibling key, unset removes path, invalid refused
+project-config-patch.mjs	scenario	setup-project-configure-update-archive	project_configure deep-merges by id prefix; gateCommand refused
+project-memory-backlinks.mjs	covered-by	tasks-memory-curation-and-wakes	memory_list shows the linked note with one backlink
+project-memory-cited-reserve.mjs	not yet	-	no scenario on digest cited-note reserve
+project-memory-history.mjs	scenario	tasks-memory-curation-and-wakes	text-only history rows, newest first, limit, forget takes history; legacy-DB upgrade unasserted
+project-memory-outbound-links.mjs	covered-by	tasks-memory-curation-and-wakes	memory_list reports unresolvedOutboundLinks for a missing target
+project-memory-trigger-gate.mjs	not yet	-	no scenario on trigger-gated pinned notes
+project-memory.mjs	not yet	-	eviction and kickoff digest composition unasserted
+project-work-dir-served-status.mjs	not yet	-	no served_status scenario
+project-work-dir.mjs	not yet	-	no work-dir root, marker or bounded-delete scenario
+prompt-mismatch-notice-giveup-loop-breaker.mjs	not yet	-	needs prompt-mismatch fault seam
+prompt-mismatch-unmatched-push.mjs	not yet	-	needs prompt-mismatch fault seam and content flag
+prompt-mismatch-unresolved-excerpt.mjs	not yet	-	needs prompt-mismatch fault seam; durable event excerpt unchecked
+prompt-stale-banner.mjs	not yet	-	no prompt-stale banner scenario
+pty-agent-coalesce-giveup-exclusion.mjs	not yet	-	needs give-up fault seam
+pty-agent-sender-coalesce.mjs	scenario	worker-message-drain-sender-and-bounds	first five share a turn; sixth new turn; other sender own turn
+pty-boot-timer-kill-race.mjs	not yet	-	needs boot timer vs kill timing seam
+pty-busy-drain.mjs	covered-by	worker-done-refused-while-direction-queued	direction to busy worker queued, later drained in order one turn
+pty-coalesce-drain.mjs	covered-by	worker-done-refused-while-direction-queued	queued messages coalesce into one turn, direction-one first
+pty-codex-spawn-env.mjs	not yet	-	no codex spawn env scenario
+pty-composer-accumulation-diverged-prior.mjs	not yet	-	needs composer mismatch fault seam
+pty-composer-dirty.mjs	not yet	-	no dirty human draft hold scenario
+pty-composer-runaway-bound.mjs	not yet	-	needs give-up redelivery fault seam
+pty-enter-only-drops-coalesced-neighbour.mjs	not yet	-	needs give-up fault seam
+pty-enter-only-verifies-composer-trust.mjs	not yet	-	needs give-up fault seam
+pty-giveup-clear-single-attempt.mjs	not yet	-	needs give-up fault seam
+pty-giveup-clear.mjs	not yet	-	needs give-up fault seam
+pty-giveup-coalesced-batch-bypass-every.mjs	not yet	-	needs give-up ownership fault seam
+pty-giveup-exhausted-remint-purge-decline.mjs	not yet	-	needs give-up fault seam
+pty-giveup-false-negative.mjs	not yet	-	needs dropped-submit fault seam
+pty-giveup-hold-until-confirmed.mjs	not yet	-	needs give-up fault seam
+pty-giveup-lone-signature-ancestry-parked.mjs	not yet	-	needs give-up park fault seam
+pty-giveup-requeue.mjs	not yet	-	needs dropped-submit fault seam
+pty-giveup-resend-bypass-unsuppressed-park.mjs	not yet	-	needs give-up park fault seam
+pty-giveup-suppressed-terminal-recheck.mjs	not yet	-	needs give-up fault seam
+pty-giveup-transcript-corroboration.mjs	not yet	-	needs give-up fault seam
+pty-handlebusyedge-db-failure-notify.mjs	not yet	-	needs fault seam: db.setBusy throw
+pty-healifstuck-clear.mjs	not yet	-	needs stranded-injection fault seam
+pty-log-stream-error.mjs	not yet	-	needs fault seam: log stream open failure
+pty-marked-lineage-clean-composer-still-pastes.mjs	not yet	-	needs give-up lineage fault seam
+pty-mode-convergence.mjs	not yet	-	no permission mode-cycle convergence scenario
+pty-mode-cycle-respawn-identity.mjs	not yet	-	needs respawn timing seam
+pty-mode-heal-retry.mjs	not yet	-	no plan auto-heal scenario
+pty-mode-race.mjs	not yet	-	no manual mode vs boot cycle scenario
+pty-new-arrival-order-after-expired-human-hold.mjs	not yet	-	no human-submit hold scenario
+pty-queue-mutations.mjs	scenario	queue-human-entries-edit-reorder-delete,queue-agent-entries-are-read-only	edit/reorder/delete by id; agent entry edits 403 read-only
+pty-queue-rest.mjs	scenario	queue-human-entries-edit-reorder-delete,queue-agent-entries-are-read-only	queue routes edit/reorder/delete, 404 unknown session, agent entry 403
+pty-rate-limit-park-drain.mjs	not yet	-	needs rate-limit StopFailure fault seam
+pty-ready-fallback-ceiling.mjs	not yet	-	needs stalled mode-cycle timing seam
+pty-ready-fallback-race.mjs	not yet	-	kickoff-after-ready checked, not vs settling mode cycle
+pty-reassert-settle.mjs	not yet	-	needs paste-reassert timing seam
+pty-repaint-inflight-paste.mjs	not yet	-	no repaint vs chunked paste scenario
+pty-restart-nudge-atomicity.mjs	not yet	-	no restart nudge paste contiguity scenario
+pty-resume-kickoff-recapture.mjs	not yet	-	no resume-with-queued-message kickoff scenario
+pty-resume-readiness.mjs	not yet	-	no resume-summary gate scenario
+pty-submit-paste-end-retry.mjs	not yet	-	needs unconfirmed-Enter fault seam
+pty-submit-verify-retry.mjs	not yet	-	needs unconfirmed-Enter fault seam
+pty-submit-writenewturn-writechunked-respawn-identity.mjs	not yet	-	needs respawn timing seam
+pty-write-after-kill-race.mjs	not yet	-	needs kill-to-exit timing seam
+pty-writechunked-done-on-death.mjs	not yet	-	needs mid-burst death timing seam
+question-amend.mjs	scenario	requests-cancel-amend-and-dismiss	amend answers; same row carries amended title and options
+question-ask-supersede.mjs	not yet	-	no question_ask supersedes scenario
+question-attachment-serving.mjs	scenario	requests-attachments-serve-and-track-opens	CSP/disposition headers, id 400/404s, first open stamp kept
+question-cancel.mjs	scenario	requests-cancel-amend-and-dismiss	cancel and dismiss give cancelled; answered ask survives both
+question-fresh-spawn-survival.mjs	not yet	-	no successor answer delivery scenario
+question-inbox.mjs	scenario	requests-decision-ask-answer-pull	pending, validated answer, pull consumes once, row consumed
+question-read-tracking.mjs	scenario	requests-acknowledge-read-and-notices	mark-read validates ids, names updated rows, state stays pending
+question-resolve.mjs	scenario	requests-question-resolve-uses-the-owners-words	refused without owner turn; resolved with owner exact words
+questions-inbox-read.mjs	covered-by	requests-decision-ask-answer-pull	open list excludes consumed; includeConsumed brings it back
+queued-message-durability.mjs	not yet	-	no held-message redelivery across restart scenario
+rate-limit-bail-reconcile-drain.mjs	not yet	-	a bail needs the loop breaker's consecutive quick re-caps (repeated rate-limit StopFailure hooks with resumes between) or the watcher's give-up deadline; not tried black-box yet, no scenario
+rate-limit-bailed-at-fresh-live-clear.mjs	not yet	-	needs a bailed live session (repeated rate-limit StopFailure hooks); not tried black-box yet, no scenario
+rate-limit-clear-cap-queue-drain.mjs	not yet	-	no cap-queued spawn drain on rate-limit clear
+rate-limit-loop-breaker-e2e-replay.mjs	not yet	-	needs rate-limit loop fault seam
+reconcile-pass-b-stale-project-map.mjs	not yet	-	needs mid-reconcile project delete timing seam
+recycle-fleet-reclaim-onto-stopping-predecessor.mjs	not yet	-	needs failed recycle successor fault seam
+recycle-forward-transfer-onto-a-stopping-successor.mjs	not yet	-	needs halted recycle fault seam
+recycle-giveup-hold.mjs	not yet	-	needs give-up hold fault seam
+recycle-harness-reresolve.mjs	not yet	-	no harness re-resolve on recycle scenario
+recycle-manager-fleet-recovery-late-signals.mjs	not yet	-	needs successor death timing seam
+recycle-manager-fleet-recovery.mjs	not yet	-	needs successor death before ready fault seam
+recycle-merge-reverse-race.mjs	not yet	-	needs recycle mid-swap timing seam
+recycle-reattempt.mjs	not yet	-	only non-halted refusal asserted
+recycle-refuses-fleet-writes.mjs	not yet	-	no retired-manager tool refusal check
+recycle-refuses-unkillable-predecessor.mjs	not yet	-	needs fault seam: unkillable predecessor
+recycle-settle-timeout-escalation.mjs	not yet	-	needs successor never-ready fault seam
+recycle.mjs	scenario	orch-worker-recycle-and-revive	gen 1 keeps task and branch; handoff reaches engine; old closed
+redelivery-parked-notice-suppression.mjs	not yet	-	needs redelivery park fault seam
+redirect-worker.mjs	scenario	worker-redirect-flushes-queue	discarded 2, one redirect entry left, stale never delivered
+redrive-inflight-cleared-on-pty-exit.mjs	not yet	-	no redrive in-flight clear scenario
+reference-repos-git-log.mjs	scenario	project-git-log-routes	reference repo log lists commits; past-end and negative index 404
+remote-listener-real.mjs	not yet	-	no remote TLS listener scenario
+repeated-tool-call-mcp.mjs	not yet	-	no repeated-call detector check
+repin-grants-gateway.mjs	scenario	session-grant-drift-and-repin	re-pin plain 409, unknown 404, manager 200 with diff
+repin-grants-no-mcp-surface.mjs	covered-by	mcp-initialize-and-tools,mcp-manager-surface,mcp-platform-surface,mcp-setup-surface,audit-surface-and-role-gate	exact tool-name goldens/lists pin surfaces; no re-pin tool
+requests-typed-object.mjs	covered-by	requests-permission-and-credential-answers,requests-input-and-note-only-answers	typed pulls carry approval/scope/expiry; secret never echoed
+reserved-home-elevated-bind-guard.mjs	covered-by	platform-agent-clone-and-profile-assign,surfaces-reserved-home-and-elevated-rig-asymmetry	elevated rig refused for user project agent as confined
+restart-fleet-entry-crash-guard.mjs	not yet	-	needs boot fleet resume fault seam
+restart-flushes-vault-and-stops-codescape.mjs	not yet	-	no daemon_restart vault flush check
+restart-intent.mjs	not yet	-	no daemon_restart intent scenario
+restart-live-gate-wait.mjs	not yet	-	no daemon_restart gate-wait scenario
+restart-merge-danger-window.mjs	not yet	-	no daemon_restart merge-window scenario
+resume-after-rate-limit-busy-guard.mjs	not yet	-	needs rate-limit park fault seam
+resume-after-rate-limit-stop-gate.mjs	not yet	-	needs rate-limit park fault seam
+resume-arms-halted-successor-observer.mjs	not yet	-	needs halted recycle fault seam
+resume-doc-check-tool.mjs	covered-by	platform-lead-own-lifecycle	resume_doc_check names doc path, refuses out-of-vault archive/rules paths
+resume-halted-partner-exemption.mjs	not yet	-	needs halted recycle fault seam
+review-spawn-tag-ambiguity.mjs	not yet	-	no review worker spawn scenario
+run-gate-cancelled-retention.mjs	not yet	-	no run_gate after cancel check
+run-gate-head-currency.mjs	not yet	-	headCurrent true only; moved-worktree warning unchecked
+run-gate-result-consumption.mjs	not yet	-	cached re-call and stale attach refusal unchecked
+run-gate-stale-directive.mjs	not yet	-	no stale attach refusal text check
+run-session-exit-skips-already-failed.mjs	dropped	-	R01 agent runs API pruned
+run-webhook-bounded-fetch.mjs	dropped	-	R01 agent runs completion webhook pruned
+scratch-gc-boot-sweep.mjs	not yet	-	no scenario on boot scratch GC
+scratch-gc-sweep-outcome.mjs	not yet	-	served_status not exercised by any scenario
+scratch-largest-dirs-served-status.mjs	not yet	-	served_status not exercised by any scenario
+second-live-manager-refusal.mjs	scenario	session-manager-and-worker-role-guards	second manager session for same agent is 409 naming holder; no row-count check
+served-status.mjs	not yet	-	served_status not exercised by any scenario
+session-archive.mjs	scenario	session-archive-list-restore-and-delete	stopped session lands in archive with snapshot flag, restore returns it; no backfill check
+session-list-summary.mjs	scenario	audit-list-sessions-and-transcripts	summary row has exact light keys, full:true whole record, limit/offset page; platform state default unchecked
+session-queues-wakes-bulk.mjs	covered-by	queue-human-entries-edit-reorder-delete	batch queues read keys each id, unknown empty; bulk wakes route unchecked
+session-resend-auto-join.mjs	not yet	-	needs timing seam: given-up dispatch auto-join
+session-transcript-tail-route.mjs	scenario	session-transcript-and-paging	offset/limit envelope with nextOffset; bad offset/limit answer errors
+setup-bind-identity.mjs	covered-by	setup-project-configure-update-archive	project_update config merge keeps sibling memory key; identityWarning unchecked
+setup-project-init-rest.mjs	scenario	setup-home-templates-and-init	escaping dirName 400; git and vault init created; clobber refusal unchecked
+setup-project-update-atomic.mjs	scenario	setup-project-configure-update-archive	refused vaultPath in same call means rename did not land either
+setup-surface.mjs	scenario	mcp-setup-surface	golden tool-name set of loom-setup surface; other-router absence not separately asserted
+setup-templates-rest.mjs	scenario	setup-home-templates-and-init	templates listed; apply seeds agents; unknown template 400, unknown project 404
+shadcn-capability.mjs	not yet	-	no scenario on shadcn capability mount or env allowlist
+shadcn-dotenv-exfil-real-spawn.mjs	not yet	-	opt-in real shadcn spawn; no scenario
+shutdown-endpoint.mjs	scenario	persist-graceful-shutdown-exit	shutdown answers 202 and process exits 0; non-loopback 403 unchecked
+skill-assets-git-status.mjs	not yet	-	served_status skill asset sync state not exercised
+skill-edit.mjs	scenario	platform-skill-tools	skill_edit refuses unconfirmed/absent/ambiguous; replaceAll and unique replacement land
+skill-permission-frontmatter-scan.mjs	not yet	-	no scenario on cwd-skill permission frontmatter scan
+skill-store-staleness.mjs	not yet	-	served_status skill staleness not exercised
+skills-bundled-name-collision-repro.mjs	not yet	-	needs fault seam: bundled name collision on seed
+skills-capability-bound.mjs	not yet	-	no scenario on capability-bound skill delivery
+skills-codescape-reconcile.mjs	not yet	-	no scenario on codescape store reconcile at boot
+skills-codescape-unbundle-retire.mjs	not yet	-	no scenario on retiring unbundled skill dirs
+skills-customization.mjs	covered-by	skills-bundled-edit-and-reset	bundled edit marks customized, reset restores; 3-way adopt merge unchecked
+skills-dead-claim-reclaim-shared-cwd-core.mjs	not yet	-	no scenario on shared-cwd stale skill refresh
+skills-dead-claim-reclaim-shared-cwd.mjs	not yet	-	no scenario on shared-cwd dead-claim reclaim
+skills-inject-durability.mjs	not yet	-	no scenario on skill injection failure/manifest recovery
+skills-inject-locked-role-provenance.mjs	not yet	-	no scenario on locked-role skill provenance filtering
+skills-inject-permission-strip.mjs	not yet	-	no scenario on permission-vector stripping in delivery
+skills-inject-same-session-fingerprint.mjs	not yet	-	no scenario on resume preserving modified skill copy
+skills-inject-sidecar-rmw-race.mjs	not yet	-	needs timing seam: sidecar write race
+skills-manifest-prune-dead-sessions.mjs	not yet	-	no scenario on manifest prune of dead sessions
+skills-provenance-integrity.mjs	not yet	-	needs fault seam: provenance stamp failure
+skills-released-readopt.mjs	not yet	-	no scenario creates a released skill and re-adopts it
+skills-subset-spawn.mjs	not yet	-	no scenario on profile skills subset delivery
+solo-landed-tip-ledger-fast-path.mjs	not yet	-	no scenario on landed-tip ledger stamping
+solo-merge-watermark-branch-pin.mjs	not yet	-	no scenario on HEAD-on-other-branch merge refusal
+spawn-args.mjs	scenario	session-spawn-recipe	--mcp-config last flag, --append-system-prompt present, no kickoff on argv
+spawn-command-line-preflight.mjs	not yet	-	Windows command-line preflight not asserted
+spawn-env-anthropic-scrub.mjs	scenario	session-spawn-env-scrub-and-disallowed-tools	ANTHROPIC_* and Bedrock bearer absent from engine env; pass hatch unchecked
+spawn-recut-stale-branch.mjs	not yet	-	no scenario on re-cutting reused empty worker branch
+spill-ndjson-cross-cutting-reads.mjs	not yet	-	no scenario on NDJSON spill files
+ssh-exec-core.mjs	not yet	-	only unreachable host asserted; real exec, host-key mismatch, cap unasserted
+ssh-exec-tool.mjs	scenario	tasks-ssh-exec-guards	ssh_exec listed only when granted; policy refusals; no key in replies; no rate-limit check
+ssh-risky-hold.mjs	scenario	tasks-ssh-exec-guards	risky command held awaiting-owner-approval with pending request; post-approval run unchecked
+stale-directive-projection.mjs	not yet	-	staleDirective on worker_list/status not asserted
+stale-generation-landedtip-content-check.mjs	not yet	-	needs fault seam: stale-generation landing
+stale-generation-watermark-unresolved.mjs	not yet	-	needs fault seam: watermark read failure
+stale-worktree-leftovers.mjs	not yet	-	only empty-host stale-leftovers shape asserted
+start-guard-race.mjs	not yet	-	CLI start guard; judge drives daemon only
+subagent-attribution-enforcement.mjs	not yet	-	no scenario on sub-agent attribution refusal
+task-append-body-callers.mjs	covered-by	tasks-update-guards-and-versioning,companion-board-writes-confirm-and-authored-content	appendBody appends on tasks_update and board_update; body+appendBody refused on both
+task-append-body.mjs	scenario	tasks-update-guards-and-versioning	appendBody keeps body, adds dated triage section; body+appendBody refused
+task-body-truncation-guard.mjs	scenario	tasks-update-guards-and-versioning	discarding most of 1500-char body refused as truncation; allowTruncate lands
+task-dedupe.mjs	not yet	-	no scenario on duplicate-card detection
+task-defer-stuck-zero-commit.mjs	not yet	-	deferredStuck not asserted
+task-deferral-release-persisted-row.mjs	not yet	-	deferredUntilTaskId/Event clearing on release not asserted
+task-deferred-items.mjs	scenario	tasks-defer-items-handoff	receiver sees incomingDeferredItems; ack/decline/reopen flip status; refusals
+task-deferred-reason-preserved-on-release.mjs	covered-by	tasks-update-guards-and-versioning	manual release leaves Previously deferred paragraph with reason; auto-release unchecked
+task-manual-deferral-reason.mjs	scenario	tasks-update-guards-and-versioning	deferral without reason refused; with reason deferredAt stamped
+task-merged-state.mjs	not yet	-	MCP tasks_get/list merged sha/date resolution not asserted
+task-relations-rest.mjs	scenario	rest-task-relations	REST create with parentId+blockedBy 201, parent reported, dangling parent 400
+task-requests-read.mjs	scenario	tasks-requests-reads-and-decision-index	question_ask taskId lists on card; tasks_get summary; non-consuming reads, project-scoped
+task-title-conventional-type-guard.mjs	scenario	tasks-update-guards-and-versioning	unknown type prefix refused naming allowed set (update only, no override flag)
+task-title-html-entity-guard.mjs	scenario	tasks-update-guards-and-versioning	HTML-escaped title refused on update; override flag unchecked
+task-update-trimmed-ack.mjs	covered-by	tasks-update-guards-and-versioning	field-only patch returns ack without body; body write returns full task
+task-version-guard.mjs	scenario	tasks-update-guards-and-versioning	omitted/stale baseVersion is conflict with current; field moves ungated
+tip-ledger-branch-fallback-spawn-order.mjs	not yet	-	no scenario on merged-info lookup git process count
+tolerant-loom-trailer-discovery.mjs	not yet	-	no scenario on displaced trailer discovery
+transcript-comment-repair.mjs	not yet	-	no scenario on mangled comment-prefix repair
+transcript-turns-spill.mjs	not yet	-	no oversized-turn inline truncation check on any transcript tool
+trust-lock.mjs	not yet	-	no scenario on ~/.claude.json trust-lock concurrency
+unanchored-comment-blocks-warnings.mjs	not yet	-	no unanchored comment block advisory check
+ungated-landing-check.mjs	scenario	merge-gate-interval-and-ungated-landing-check	red safety-net refuses ungated landing, turn unspent, landingCheckOnly rows recorded
+union-merge-kill-confirm.mjs	not yet	-	needs kill-confirm timing seam for union/owed merges
+unresolved-cascade.mjs	not yet	-	no unresolvedCascade projection check
+update-check.mjs	not yet	-	needs npm registry seam for update watcher
+usage-history.mjs	dropped	-	aggregates the runs table: R01 agent runs API pruned
+usage-limit-events.mjs	not yet	-	no rate-limit episode event checks
+usage-limit-resume.mjs	not yet	-	needs timing seam for RateLimitWatcher resume
+usage-limit-weekly-sentinel.mjs	not yet	-	no weekly-limit sentinel parking scenario
+usage-sampler.mjs	not yet	-	no usage sampler delta-row scenario
+usage-status-bounded-fetch.mjs	not yet	-	needs plan-usage fetch fault seam
+user-audit-handoff.mjs	not yet	-	no workspace-auditor handoff scenario
+user-audit-surface.mjs	not yet	-	no loom-user-audit surface scenario
+vault-browser.mjs	covered-by	vault-write-tree-raw-and-guards	"a traversal read is a 404"; backslash/symlink escapes unchecked
+vault-commit-hang-bound.mjs	not yet	-	needs git commit hang seam
+vault-commit-merge-eligible-identity-fallback.mjs	not yet	-	no fallback author/committer check
+vault-commit-merge-eligible-kill-confirm.mjs	not yet	-	needs hook/kill-confirm fault seam
+vault-commit-quarantine.mjs	not yet	-	no merge-quarantined vault commit scenario
+vault-flush-sync-hang-bound.mjs	not yet	-	needs shutdown flush hang seam
+vault-lint.mjs	not yet	-	no vault-lint hook advisory scenario
+vault-lock-stale-alert.mjs	not yet	-	needs stale index.lock fixture and event check
+vault-path-absolute.mjs	covered-by	setup-project-configure-update-archive	"a relative vaultPath is refused" on project_update only
+vault-path-review-bypasses.mjs	not yet	-	no junction/8.3/UNC spelling bypass checks
+vault-path-update-guard.mjs	covered-by	setup-project-configure-update-archive	bad and relative vaultPath refused, rename in same call not applied
+vault-pause-lease-admission-timing.mjs	not yet	-	needs merge queue timing seam for pause lease
+vault-pause-lease-atomic-check.mjs	not yet	-	no pause-lease backoff scenario
+vault-pause-lease-multi-holder.mjs	not yet	-	no pause-lease multi-holder scenario
+vault-pause-lease-rearm.mjs	not yet	-	no pause-lease rearm scenario
+vault-pause-lease.mjs	not yet	-	no pause-lease skip/resume scenario
+vault-raw-head.mjs	covered-by	vault-write-tree-raw-and-guards	"HEAD answers headers without a body"; no stream-not-opened check
+vault-raw.mjs	covered-by	vault-write-tree-raw-and-guards	text type, CSP sandbox, nosniff checked; no PDF disposition or 413
+vault-tick-merge-toctou.mjs	not yet	-	needs merge-squash race seam
+vault-versioner-wiring.mjs	not yet	-	no watcher-driven auto-commit on external vault edit
+vault-write-tool.mjs	scenario	tasks-vault-write-grant	omitted without grant, granted write commits, traversal/backslash/absolute refused
+vault-writer.mjs	scenario	vault-write-tree-raw-and-guards	create/overwrite/delete commit; create-again conflicts; traversal refused
+watermark-finalize-withheld.mjs	not yet	-	no watermark_finalize_withheld boot event scenario
+worker-composer-dirty-signal.mjs	not yet	-	no composerDirtyLen check
+worker-diff.mjs	not yet	-	only committed live diff; no uncommitted/removed/landed diff
+worker-flush-codex-liveness.mjs	not yet	-	no codex worker_flush scenario
+worker-flush-composer.mjs	not yet	-	only empty-composer no-op; no stranded composer flush
+worker-kickoff-guarantee.mjs	scenario	session-kickoff-delivered-after-ready	kickoff first prompt after SessionStart, delivered once; broken-spawn flag unchecked
+worker-lineage-scope.mjs	covered-by	orch-worker-reads-and-recovery	another project's manager cannot read/act on the worker; no recycle-lineage checks
+worker-list-pending-ops.mjs	not yet	-	no pendingMerge/gatePhase/placeholder rows check
+worker-message-advisories.mjs	covered-by	worker-redirect-flushes-queue	redirect reports discarded 2; no long-busy advisory check
+worker-message-codex-boot-stuck-advisory.mjs	not yet	-	no codex boot-stuck advisory scenario
+worker-message-sender-wiring.mjs	scenario	worker-message-drain-sender-and-bounds	one sender's queued run shares one turn
+worker-mismatch-pasted-content-wrap-replay-signal.mjs	not yet	-	no wrap-replay mismatch projection check
+worker-pending-queue-depth.mjs	covered-by	worker-done-refused-while-direction-queued	worker_list pendingQueueDepth equals 2; no currentTurnBusyForMs check
+worker-recycle-failure-result-enrichment.mjs	not yet	-	needs recycle failure fault seam
+worker-recycle-prespawn-failure-preserves-carried-queue.mjs	not yet	-	needs pre-spawn recycle failure seam
+worker-relink-self-heal.mjs	not yet	-	only already-linked relink; no stale-link self-heal
+worker-report-pending-guard.mjs	scenario	worker-done-refused-while-direction-queued	done refused naming queued direction; card stayed in_progress
+worker-report-precheck.mjs	not yet	-	no uncommitted-files report refusal check
+worker-report-reconciliation.mjs	not yet	-	no staleReport projection check
+worker-report-recovery.mjs	covered-by	orch-worker-reads-and-recovery	filed report read back verbatim; no tool-arg or spill checks
+worker-report-rejected-recovery.mjs	not yet	-	no rejected report recovery check
+worker-reported-state.mjs	covered-by	worker-spawn-report-merge	worker_list reportedState done, awaitingReview true after report
+worker-revive.mjs	scenario	orch-worker-recycle-and-revive	revive forks merged worker to fresh worktree/branch; unknown taskId refused
+worker-run-gate.mjs	scenario	gate-concurrency-is-bounded-by-the-cap	peak concurrent gate commands equals cap, never more
+worker-session-reap.mjs	not yet	-	only reap with no strays; no in-worktree stray kill
+worker-set-mode.mjs	covered-by	orch-worker-reads-and-recovery	set_mode refuses plan, auto accepted, foreign manager refused
+worker-spawn-cap-cross-manager-scope.mjs	not yet	-	no worker spawn cap scenario (gate cap only)
+worker-spawn-cap-inflight-live-double-count.mjs	not yet	-	no worker spawn cap scenario
+worker-spawn-cap-queue.mjs	not yet	-	no capQueued marker check
+worker-spawn-cap-toctou-race.mjs	not yet	-	no overlapping spawn cap race scenario
+worker-spawn-review-retry-attach.mjs	not yet	-	no reviewOf spawn retry-attach check
+worker-spawn-toctou-race.mjs	not yet	-	no overlapping same-task spawn race check
+worker-stop-kickoff-confirm-pending-warning.mjs	not yet	-	no kickoffConfirmPendingWarning check
+worker-stop-reap.mjs	not yet	-	no stray-process reap on worker stop check
+worker-task-id-prefix.mjs	covered-by	tasks-update-guards-and-versioning	"an 8-char id prefix resolves" on tasks_update; ambiguity unchecked
+worker-transcript-paging.mjs	covered-by	orch-worker-reads-and-recovery	page envelope, second page continues, lastN takes the tail
+workflow-templates.mjs	covered-by	platform-project-init-archive-and-templates	apply creates exactly the roster and seeds cards; no elevated-profile refusal
+workspace-auditor-start.mjs	not yet	-	no workspace-auditor start scenario
+worktree-add-and-log-argv-injection.mjs	not yet	-	no option-shaped ref injection on worktree add/log
+worktree-add-container-race.mjs	not yet	-	needs concurrent add/remove timing seam
+worktree-branch-gc.mjs	not yet	-	no boot reconcile branch GC scenario
+worktree-gone-landing-unconfirmed.mjs	not yet	-	no worktree-gone merge confirm refusal check
+worktree-locked-residue-cleanup.mjs	not yet	-	needs failed worktree add fault seam
+worktree-nested-repo-guard.mjs	not yet	-	no nested-repo worktree retention check
+worktree-path-identity-alias.mjs	not yet	-	no worktree path alias reconcile check
+worktree-process-reap.mjs	not yet	-	no in-worktree process reap before removal
+worktree-provision.mjs	scenario	worker-worktree-is-provisioned-per-worktree-without-secrets	installer ran in each own worktree, nothing into main, no shared link
+worktree-recycle-alias-protection.mjs	not yet	-	no recycled successor worktree protection on boot
+worktree-removal-never-reaches-repo.mjs	not yet	-	no boot reconcile primary-checkout protection check
+worktree-remove-locked-residue.mjs	not yet	-	no locked worktree admin record cleanup check
+worktree-reuse-forward-provisions.mjs	not yet	-	no worktree reuse reprovision check
+worktree-review-base-reclaim.mjs	not yet	-	no review worktree reclaim check
+worktree-wedge-retry.mjs	not yet	-	needs wedged removal fault seam
+worktrees-base-isolation.mjs	not yet	-	no WORKTREES_DIR sibling-of-LOOM_HOME check
+worktrees.mjs	covered-by	worker-spawn-report-merge,worker-merge-subject-is-coerced	worktree created, merged as one commit, removed; subject coerced
+ws-fleet-session-feed.mjs	covered-by	ws-fleet-deltas	session:upsert arrives for a new session; no remove/coalescing
+ws-fleet-slow-consumer.mjs	not yet	-	no slow fleet consumer close check

@@ -1,0 +1,4 @@
+OK   m1699-a-blank-handoff-summary-is-accepted-for-a-worker  exit=1  killed by db-a-blank-handoff-refuses-a-recycle-before-anything-is-torn-down: x a blank handoff summary is refused every time with its own reason -- expected ["handoffSummary (or continuationPrompt) is required","handoffSummary   29s
+OK   m2060-a-blank-continuation-prompt-is-accepted-for-a-manager  exit=1  killed by db-a-blank-handoff-refuses-a-recycle-before-anything-is-torn-down: x a blank continuation prompt is refused every time with its own reason -- expected ["continuationPrompt (or handoffSummary) is required","continuatio  29s
+
+2/2 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

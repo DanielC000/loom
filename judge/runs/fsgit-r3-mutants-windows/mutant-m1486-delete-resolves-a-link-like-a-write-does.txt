@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  vault-routes-refuse-an-overwrite-of-a-hard-linked-file-but-delete-unlinks-a-hard-link-or-a-link-without-following-it  the vault write route refuses to overwrite a file that shares its inode with a file outside the vault and leaves both untouched while an ordinary overwrite works, the delete route removes a hard-linked vault path and only the vault's own entry, removes an in-vault alias link and a dangling link by unlinking them while the real file stays, a write through that alias is still refused, and a write under a parent that is a dangling directory link creates nothing outside  (12 checks, 1 SKIPPED, 2960ms)
+        ~ SKIPPED (2) delete of an in-vault alias file symlink -- this host cannot create a file symlink without a privilege
+        x (2b) deleting a dangling link succeeds, neither not-found nor a traversal refusal -- expected [200,true] got [400,null]
+        x (2b) the link is gone and nothing was created at its destination -- expected [null,false] got [{"dev":1089859727,"mode":41398,"nlink":1,"uid":0,"gid":0,"rdev":0,"blksize":4096,"ino":25051272933310864,"size":58,"blocks":0,"atimeMs":1795162959408.0344,"mtimeMs":1795162959408.0344,"ctimeMs":1795162959408.0344,"birthtimeMs":1795162959408.0344},false]
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:18800) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

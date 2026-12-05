@@ -1,0 +1,3 @@
+tip tree: 88a03b6faaaedf40515026c1da0eee20fbd5b5f4
+whole-tree CR count (files with a CR outside node_modules and .git): 7
+git 2.34.1, node v22.22.1, Linux 5.15.167.4

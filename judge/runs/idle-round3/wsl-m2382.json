@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2382-the-parked-after-report-notice-grows-a-trailing-clause",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-names-its-task-and-whether-it-reported",
+  "check": "the child that had reported: the whole parked-after-its-report copy to its closing sentence, not a stall alarm -- [loom:worker-idle] worker 73b6760d-1354-43b1-bc0a-c38dfaf9db13 (task ae408f88-b3fa-491",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the child that had reported: the whole parked-after-its-report copy to its closing sentence, not a stall alarm -- [loom:worker-idle] worker eece2cf3-8f00-454a-bf52-8c6d096da4b8 (task 7c2c5fd5-efc5-431",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the child that had reported: the whole parked-after-its-report copy to its closing sentence, not a stall alarm -- [loom:worker-idle] worker c65f8644-812b-41fe-a58c-8c09f78393dc (task f3cdd0df-7080-4b3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a5c310152c88b014ba1d1221b4ef4ceb2eae4121",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T04:20:44.859Z"
+ }
+]

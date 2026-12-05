@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=2342472KB min=524288KB waited=0s at 2026-12-04T18:48:40.895Z
+SRC-SHA=6b4a6812a9a1b375eb6166ce1e0a1f4482fd9efa CWD=<home>/loom-judge/r-1b097677-12340 TMPDIR=<home>/loom-judge/r-1b097677-12340-tmp CMD=cargo xtask ci
+MemAvailable:   10529368 kB
+xtask check: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+xtask ci: ok
+EXIT=0

@@ -1,0 +1,45 @@
+chunk 4/20: 19 of 382 scenarios
+capability-catalog-crud
+audit-suggest-preset-and-end-me
+db-legacy-human-hold-column-migrates-to-held-once
+mcp-manager-question-notice-advisory-and-bounded-pull
+mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands
+mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking
+merge-gate-interval-owed-state-last-failure-and-gate-next
+setup-templates-bind-bundled-profiles-and-gate-collisions
+ws-companion-in-app-chat
+contract-manager-continuation-text
+e2e-board-stale-save-and-defer-release
+e2e-settings-project-repos-and-reference-repos
+mcp-auth-required
+merge-quarantine-batch-candidate-commit-raise
+orch-worker-self-check-gate
+platform-project-init-archive-and-templates
+rest-skills-seeded
+session-archive-list-restore-and-delete
+surfaces-reserved-home-and-elevated-rig-asymmetry
+
+(node:15280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 1797ms)
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 9087ms)
+PASS  db-legacy-human-hold-column-migrates-to-held-once  a board with a humanHold or roleless blocked column is migrated at the first boot over it: its cards become held by a human in the ready lane, the column leaves the stored layout, an untouched board is not rewritten, and the one-shot marker stops a later boot from moving more  (8 checks, 5961ms)
+PASS  mcp-manager-question-notice-advisory-and-bounded-pull  a notice that carries action or fulfillmentTarget is filed with a non-blocking advisory (other shapes get none), and question_pull returns an oldest-first prefix within its size budget with a remaining count, consuming only what it returned  (17 checks, 6452ms)
+PASS  mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands  a card deferred behind one blocker card stays deferred until the blocker's branch lands on main, then clears once (persisted, nulling the blocker id, with no further write on later reads, from a list read as well as a get), a held flag survives the clear, a dangling blocker leaves it deferred, a plain deferral never clears, and a re-deferral after the clear sticks  (21 checks, 7434ms)
+PASS  mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking  worker_merge's review warns, naming the file, when a branch adds a file under the project's deny glob (also a non-ASCII name), records it on the merge request event, and stays silent for a non-matching add, a modified file, a rename into the folder and a folder that only shares a prefix  (27 checks, 123951ms)
+PASS  merge-gate-interval-owed-state-last-failure-and-gate-next  a red periodic gate refuses the landing without advancing the counter and leaves a gate owed and the failure on the status route, the owed gate runs on the next landing and clears both, and gate-next owes the next landing a gate under a wide interval  (14 checks, 86009ms)
+PASS  setup-templates-bind-bundled-profiles-and-gate-collisions  applied template agents are bound to the existing bundled profiles with their roles, a human apply is allowed a field-carrying profile collision but never an elevated role, and a refused apply writes nothing  (13 checks, 2278ms)
+PASS  ws-companion-in-app-chat  an authenticated in-app chat socket records a user message in the companion log, and an unauthenticated upgrade is refused  (3 checks, 569ms)
+PASS  contract-manager-continuation-text  the continuation a recycled manager's successor receives is pinned in full  (4 checks, 25071ms)
+PASS  e2e-board-stale-save-and-defer-release  a title/body save with a stale baseVersion is a 409 carrying the current row; hold/defer state persists and releases  (15 checks, 245ms)
+PASS  e2e-settings-project-repos-and-reference-repos  project PATCH validates reference repos and registered repos; create refuses a bad reference repo by name  (22 checks, 793ms)
+PASS  mcp-auth-required  an MCP mount refuses missing, wrong and cross-session tokens  (5 checks, 9877ms)
+PASS  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (12 checks, 97576ms)
+PASS  orch-worker-self-check-gate  run_gate runs the project's gate command in the worker's worktree and records it; without a gate command it says nothing ran; gate_status, gate_history, gate_queue and gate_cancel read it back  (19 checks, 48588ms)
+PASS  platform-project-init-archive-and-templates  project_init builds a project under the sanctioned base, project_archive soft-archives it and refuses the reserved home, template_apply stands up a template once  (24 checks, 7214ms)
+PASS  rest-skills-seeded  bundled skills are seeded and readable by name  (7 checks, 98ms)
+PASS  session-archive-list-restore-and-delete  a stopped session is archived, listed globally and per project with its snapshot flag, restorable, and only an archived one can be permanently deleted  (19 checks, 10096ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 12008ms)
+
+19/19 scenarios green, 288 checks, 0 skipped
+CHUNK 4/20 EXIT=0

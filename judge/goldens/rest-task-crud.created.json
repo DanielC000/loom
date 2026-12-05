@@ -1,0 +1,11 @@
+{
+  "title": "T1",
+  "body": "body",
+  "columnKey": "backlog",
+  "priority": "p1",
+  "held": false,
+  "deferred": false,
+  "parentId": null,
+  "repoKey": null,
+  "mergedSha": null
+}

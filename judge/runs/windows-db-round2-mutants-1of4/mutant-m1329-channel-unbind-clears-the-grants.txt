@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-companion-unbind-clears-that-channels-allowlist-codes-and-the-sessions-grants  a per-channel companion unbind clears only that channel's allowed senders and unredeemed pairing codes (the other channel's and another session's survive) and keeps the capability grants; a full unbind clears the codes, senders and grants of that session alone, is safe to repeat, and a re-bind starts with no allowlist and no grants; deleting a project removes the grants scoped to it  (23 checks, 3933ms)
+        x the grant is kept: the companion is still reachable in-app -- expected [["session-status",null]] got []
+
+0/1 scenarios green (stopped at first red: --bail), 23 checks, 0 skipped
+
+--- stderr ---
+(node:17788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

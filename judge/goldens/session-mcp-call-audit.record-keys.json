@@ -1,0 +1,19 @@
+{
+  "top": [
+    "calls",
+    "dropped",
+    "writeFailures"
+  ],
+  "call": [
+    "id",
+    "router",
+    "tool",
+    "startedAt",
+    "durationMs",
+    "outcome",
+    "errClass",
+    "attribution",
+    "agentId",
+    "agentType"
+  ]
+}

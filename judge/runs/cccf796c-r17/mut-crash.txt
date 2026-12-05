@@ -1,0 +1,8 @@
+gate: FreePhysicalMemory=2661424 KB (>= 2621440 required)
+OK   m3821-the-boot-observer-files-its-resolved-event-under-another-kind  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again: x exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{"successorId":"dd6daafe-05da-435a-9e29-1d401c259464"}  279s
+OK   m3822-the-boot-observer-never-sees-an-open-alert  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again: x exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{"successorId":"a8cc5d11-da13-4d72-83d2-6475638863db"}  233s
+BAD  m3823-the-boot-reconcile-arms-no-ready-observer  exit=0  SURVIVED  22s
+BAD  m3824-a-resumed-halted-successor-arms-no-ready-observer  exit=0  SURVIVED  22s
+
+2/4 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

@@ -1,0 +1,442 @@
+[
+ {
+  "id": "m3946-a-scheduled-fire-is-always-human-authorized",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-an-agent-made-auditor-schedule-is-refused-for-a-profile-grant-while-a-human-made-twin-fires",
+  "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [0,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "07582a54ad9c1d07381d1cad0f09231d52437985",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3947-a-scheduled-fire-is-never-human-authorized",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-an-agent-made-auditor-schedule-is-refused-for-a-profile-grant-while-a-human-made-twin-fires",
+  "check": "(control) the owner's twin fired once, started exactly one auditor session of its own agent with the fired event's id, and filed no failure -- expected [1,[[null,\"auditor\"]],null,0] got [0,[],null,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) the owner's twin fired once, started exactly one auditor session of its own agent with the fired event's id, and filed no failure -- expected [1,[[null,\"auditor\"]],null,0] got [0,[],null,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) the owner's twin fired once, started exactly one auditor session of its own agent with the fired event's id, and filed no failure -- expected [1,[[null,\"auditor\"]],null,0] got [0,[],null,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "07582a54ad9c1d07381d1cad0f09231d52437985",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3948-start-auditor-drops-the-human-authorization",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-an-agent-made-auditor-schedule-is-refused-for-a-profile-grant-while-a-human-made-twin-fires",
+  "check": "(control) the owner's twin fired once, started exactly one auditor session of its own agent with the fired event's id, and filed no failure -- expected [1,[[null,\"auditor\"]],null,0] got [0,[],null,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) the owner's twin fired once, started exactly one auditor session of its own agent with the fired event's id, and filed no failure -- expected [1,[[null,\"auditor\"]],null,0] got [0,[],null,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) the owner's twin fired once, started exactly one auditor session of its own agent with the fired event's id, and filed no failure -- expected [1,[[null,\"auditor\"]],null,0] got [0,[],null,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "07582a54ad9c1d07381d1cad0f09231d52437985",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3949-an-auditor-schedule-boots-a-manager",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-an-agent-made-auditor-schedule-is-refused-for-a-profile-grant-while-a-human-made-twin-fires",
+  "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [0,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "07582a54ad9c1d07381d1cad0f09231d52437985",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3950-a-failed-fire-event-names-the-manager-kind",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-an-agent-made-auditor-schedule-is-refused-for-a-profile-grant-while-a-human-made-twin-fires",
+  "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [1,\"\",\"0 0 1 1 *\",\"manager\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [1,\"\",\"0 0 1 1 *\",\"manager\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [1,\"\",\"0 0 1 1 *\",\"manager\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "07582a54ad9c1d07381d1cad0f09231d52437985",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3951-a-vault-write-grant-is-not-carried-over",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-an-agent-made-auditor-schedule-is-refused-for-a-profile-grant-while-a-human-made-twin-fires",
+  "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [0,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "07582a54ad9c1d07381d1cad0f09231d52437985",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3952-the-vault-write-refusal-reason-is-blank",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-an-agent-made-auditor-schedule-is-refused-for-a-profile-grant-while-a-human-made-twin-fires",
+  "check": "its error is the whole grant-carryover refusal -- expected \"cannot spawn as role \\\"auditor\\\": the bound profile's own role is \\\"manager\\\" and it (or this agent) carries human-set vaultWrite (it grants write access into a human-reviewed vault corpus) ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "its error is the whole grant-carryover refusal -- expected \"cannot spawn as role \\\"auditor\\\": the bound profile's own role is \\\"manager\\\" and it (or this agent) carries human-set vaultWrite (it grants write access into a human-reviewed vault corpus) ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "its error is the whole grant-carryover refusal -- expected \"cannot spawn as role \\\"auditor\\\": the bound profile's own role is \\\"manager\\\" and it (or this agent) carries human-set vaultWrite (it grants write access into a human-reviewed vault corpus) ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "07582a54ad9c1d07381d1cad0f09231d52437985",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3953-the-daemon-wires-the-auditor-start-without-its-options",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-an-agent-made-auditor-schedule-is-refused-for-a-profile-grant-while-a-human-made-twin-fires",
+  "check": "(control) the owner's twin fired once, started exactly one auditor session of its own agent with the fired event's id, and filed no failure -- expected [1,[[null,\"auditor\"]],null,0] got [0,[],null,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) the owner's twin fired once, started exactly one auditor session of its own agent with the fired event's id, and filed no failure -- expected [1,[[null,\"auditor\"]],null,0] got [0,[],null,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) the owner's twin fired once, started exactly one auditor session of its own agent with the fired event's id, and filed no failure -- expected [1,[[null,\"auditor\"]],null,0] got [0,[],null,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "07582a54ad9c1d07381d1cad0f09231d52437985",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3954-the-platform-lead-schedule-is-stamped-human",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-an-agent-made-auditor-schedule-is-refused-for-a-profile-grant-while-a-human-made-twin-fires",
+  "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [0,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one failure event names the lead's schedule, with an empty session, its cron and kind auditor -- expected [1,\"\",\"0 0 1 1 *\",\"auditor\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "07582a54ad9c1d07381d1cad0f09231d52437985",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3955-the-rest-schedule-is-stamped-agent",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-an-agent-made-auditor-schedule-is-refused-for-a-profile-grant-while-a-human-made-twin-fires",
+  "check": "(control) the owner's twin fired once, started exactly one auditor session of its own agent with the fired event's id, and filed no failure -- expected [1,[[null,\"auditor\"]],null,0] got [0,[],null,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) the owner's twin fired once, started exactly one auditor session of its own agent with the fired event's id, and filed no failure -- expected [1,[[null,\"auditor\"]],null,0] got [0,[],null,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) the owner's twin fired once, started exactly one auditor session of its own agent with the fired event's id, and filed no failure -- expected [1,[[null,\"auditor\"]],null,0] got [0,[],null,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "07582a54ad9c1d07381d1cad0f09231d52437985",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ }
+]

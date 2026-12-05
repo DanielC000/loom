@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once  a first landing that lands on a stray branch while the repo's default is another is not refused, seeds the watermark from the stray branch, files one low first-sight-seeded-stray event and one nudge to the manager naming both branches and the remedy, and a second first-sight landing onto the same stray branch seeds again without a second event  (11 checks, 87178ms)
+        x one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,"low",["first-sight-seeded-stray"],"judge-stray","master"] got [0,null,null,null,null]
+        x one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [0,false,false,false]
+        x (setup) the watermark alone is deleted, the delivered alert marker stays -- expected [null,true] got [null,false]
+        x and files no second event or nudge for the same fact -- expected [1,1] got [0,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:17336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-lo-1795927664854.log
+
+EXIT=1

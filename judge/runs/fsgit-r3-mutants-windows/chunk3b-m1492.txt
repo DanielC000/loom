@@ -1,0 +1,3 @@
+OK   m1492-cardless-spawns-share-one-worktree-key  exit=1  killed by worker-spawn-without-a-card-gets-its-own-worktree-counts-toward-the-cap-reports-without-a-board-move-and-lands-without-touching-the-board: x (2) a second cardless spawn gets a different worktree and branch and both are live -- expected [true,true,true,true] got [false,false,true,true]  26s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

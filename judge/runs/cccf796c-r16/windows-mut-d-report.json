@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3551-a-divert-moves-the-watermark-to-the-stray-branch",
+  "firstPass": "killed",
+  "scenario": "db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event",
+  "check": "the boot leaves the watermark on the main branch at its old tip instead of following the checkout -- expected {\"branch\":\"master\",\"sha\":\"765a800b5f44203e47bccbfcb6e62b361a7ec6d0\"} got {\"branch\":\"judge-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the boot leaves the watermark on the main branch at its old tip instead of following the checkout -- expected {\"branch\":\"master\",\"sha\":\"80dce472971f8eb0805cbfccf852b1ddbd29c1db\"} got {\"branch\":\"judge-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the boot leaves the watermark on the main branch at its old tip instead of following the checkout -- expected {\"branch\":\"master\",\"sha\":\"3aa547e679892af64ba8c175ab004030aa966c53\"} got {\"branch\":\"judge-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebd4b2c79d73e0dc07d969f771e3808391a76b9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3552-the-divert-nudge-drops-its-found-at-startup-note",
+  "firstPass": "killed",
+  "scenario": "db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event",
+  "check": "the live manager got ONE nudge in the divert wording: both branches, found at startup, the self-service switch and the reset route, and none of the sha-level framing -- expected [1,true,true,true,true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the live manager got ONE nudge in the divert wording: both branches, found at startup, the self-service switch and the reset route, and none of the sha-level framing -- expected [1,true,true,true,true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the live manager got ONE nudge in the divert wording: both branches, found at startup, the self-service switch and the reset route, and none of the sha-level framing -- expected [1,true,true,true,true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebd4b2c79d73e0dc07d969f771e3808391a76b9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3553-a-repeated-divert-is-never-the-same-move",
+  "firstPass": "killed",
+  "scenario": "db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event",
+  "check": "a second boot over the same divert files no second event and sends the new engine no nudge -- expected [1,0,{\"branch\":\"master\",\"sha\":\"00a5a8452c2f75c6b8538361077950a0ce2cc790\"}] got [2,1,{\"branch\":\"ma",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a second boot over the same divert files no second event and sends the new engine no nudge -- expected [1,0,{\"branch\":\"master\",\"sha\":\"b24c9fed67d0284bc4ded4f040c92d14f6ac40d7\"}] got [2,1,{\"branch\":\"ma",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a second boot over the same divert files no second event and sends the new engine no nudge -- expected [1,0,{\"branch\":\"master\",\"sha\":\"abfa84a5f133981793a3245b10417cb7f93a5dd1\"}] got [2,1,{\"branch\":\"ma",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebd4b2c79d73e0dc07d969f771e3808391a76b9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3554-the-divert-event-swaps-the-expected-and-observed-branch",
+  "firstPass": "killed",
+  "scenario": "db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event",
+  "check": "a checkout moved off the watermark's branch while down files ONE high boot event with the divert evidence, the expected and observed branches, the stray tip as suspect, and no manager -- expected [1,\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a checkout moved off the watermark's branch while down files ONE high boot event with the divert evidence, the expected and observed branches, the stray tip as suspect, and no manager -- expected [1,\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a checkout moved off the watermark's branch while down files ONE high boot event with the divert evidence, the expected and observed branches, the stray tip as suspect, and no manager -- expected [1,\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebd4b2c79d73e0dc07d969f771e3808391a76b9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ }
+]

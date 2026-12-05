@@ -1,0 +1,10 @@
+gate: FreePhysicalMemory=2717472 KB (>= 2621440 required)
+OK   m3811-a-settle-reads-only-its-own-alerted-flag-for-the-open-alert  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-a-reattempt-after-the-halted-alert-files-one-resolved-from-its-own-settle-and-keeps-an-unrelated-question: x exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{"successorId":"0f264897-0d0c-4606-852b-6e8158dc5621"}  88s
+OK   m3812-an-open-alert-for-any-successor-counts-as-this-ones  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-an-unresolved-alert-naming-an-unrelated-successor-is-not-resolved-by-a-clean-recycle: x no resolved event exists and the decoy alert is untouched -- expected [0,["6f63cdad-5b1c-4f78-a5ea-240e4f5da117-decoy-successor"],"6f63cdad-5b1c-4f7  73s
+BAD  m3813-an-open-alert-needs-no-unresolved-kind  exit=0  SURVIVED  17s
+OK   m3814-the-reattempt-leaves-the-predecessors-questions-on-it  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-a-reattempt-after-the-halted-alert-files-one-resolved-from-its-own-settle-and-keeps-an-unrelated-question: x the unrelated question stays pending and now belongs to the successor -- expected ["pending","44cb72db-930f-406f-a3bb-bdfbcf9a71ee"] got ["cancelled  54s
+OK   m3815-an-open-alert-is-never-found  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-an-unresolved-alert-naming-the-real-successor-is-resolved-by-a-clean-recycle: x exactly one resolved event names the successor -- expected [1,{"successorId":"02f24021-946d-4b7b-a404-4b1b11a2bfa5"}] got [0,null]  73s
+OK   m3816-a-settle-files-resolved-without-an-open-alert  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-an-unresolved-alert-naming-an-unrelated-successor-is-not-resolved-by-a-clean-recycle: x no resolved event exists and the decoy alert is untouched -- expected [0,["2e3723fb-d202-44a3-9118-714f7ce4e9c8-decoy-successor"],"2e3723fb-d202-44a  44s
+
+5/6 mutants killed (rule-3 confirmed) [5 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

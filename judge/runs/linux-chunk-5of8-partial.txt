@@ -1,0 +1,84 @@
+chunk 5/8: 32 of 255 scenarios
+gateway-tokens-lifecycle
+released-skills-views
+audit-list-sessions-and-transcripts
+companion-lead-mode-flag-rules
+merge-review-diff-green-cleanup-and-conflict-path
+event-triggers-watermark-seed-allowlist-and-atomic-edits
+merge-gate-interval-owed-state-last-failure-and-gate-next
+platform-cross-project-task-unknown-column-unknown-project-and-prefix
+requests-typed-ask-and-pull-contract
+tasks-version-counter-is-content-only
+companion-media-and-git-levers
+connections-oauth-create-and-consent-url
+contract-responses-workspace-auditor
+contract-manager-startup-text
+contract-tools-list-auditor
+requests-acknowledge-read-and-notices
+mcp-auth-required
+mcp-setup-surface
+orch-board-column-tools
+orch-peer-message-tools
+orch-manager-end-and-recycle
+manager-checkout-refuses-unsafe-branches
+platform-project-init-archive-and-templates
+platform-adopt-orphaned-workers-refusals
+rest-task-crud
+rest-schedules-crud
+session-rate-limit-clear-and-modal-hold
+session-start-ready
+session-unknown-ids
+surfaces-reserved-home-and-elevated-rig-asymmetry
+tasks-ssh-exec-guards
+vault-write-tree-raw-and-guards
+
+PASS  gateway-tokens-lifecycle  a gateway token is minted with its plaintext once, listed without a secret, paused, rotated and hard-deleted  (17 checks, 966ms)
+PASS  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 92ms)
+PASS  audit-list-sessions-and-transcripts  list_sessions lists sessions across projects as bounded summaries with scope, state and project filters, and transcript_read pages a live or archived transcript and refuses a short prefix and a path escape  (21 checks, 13820ms)
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 9469ms)
+PASS  merge-review-diff-green-cleanup-and-conflict-path  worker_merge reports the branch's files and diff, a green confirm removes the worktree and moves the card to done, and a conflicting branch is refused with the repo clean, nothing landed and the worktree kept  (12 checks, 43100ms)
+PASS  event-triggers-watermark-seed-allowlist-and-atomic-edits  an event trigger's watermark is seeded to the bus max on create and re-enable and not on a no-op enable, rate_limit_bailed is allowed while its siblings are not, rejected edits change nothing, and target normalisation follows the mode  (21 checks, 24594ms)
+PASS  merge-gate-interval-owed-state-last-failure-and-gate-next  a red periodic gate refuses the landing without advancing the counter and leaves a gate owed and the failure on the status route, the owed gate runs on the next landing and clears both, and gate-next owes the next landing a gate under a wide interval  (14 checks, 64404ms)
+PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 5767ms)
+PASS  requests-typed-ask-and-pull-contract  an ask defaults to a decision, an input ask drops options, a permission ask stores its payload and needs an action, a pull reports lapsed expiries and fulfilment states, and a credential pull is an ack naming its env var  (29 checks, 5007ms)
+PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 4598ms)
+PASS  companion-media-and-git-levers  send_media delivers only files inside the configured roots, git_commit commits the granted repo with the owner's own message, and git_push confirms first and publishes the branch to its remote  (24 checks, 22494ms)
+PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 17ms)
+PASS  contract-responses-workspace-auditor  the workspace auditor's session, skill and agent-prompt reads answer with their full pinned response shapes  (5 checks, 5435ms)
+FAIL  contract-manager-startup-text  the startup prompt a manager's engine receives when its session starts is pinned in full  (1 checks, 8945ms)
+        x golden startup -- contract-manager-startup-text.startup.txt
+golden 2 lines, actual 12 lines; first difference at line 1
+  - ## Where things live (this project's absolute paths)- **Repo root (your cwd):** `<repo>`- **Project work dir (shared with workers/gates — surv...
+  + ## Where things live (this project's absolute paths)
+  + - **Repo root (your cwd):** `<repo>`
+  + - **Project work dir (shared with workers/gates — survives any one session):** `<home>-projects/<id:1>` (also `$LOOM_PROJECT_WORK_DIR`)
+  + 
+  + Read project files by ABSOLUTE path from these roots — never Glob from your home directory for them (a broad Glob hits the search timeout). Th...
+  + 
+  + ## Orchestration config (this project's RESOLVED values — may differ from Loom's documented defaults)
+  + - **Max concurrent workers (per manager):** `3`
+  + - **Gate command timeout:** `600000` ms
+  + 
+  + A snapshot taken at spawn: don't copy it into a resume doc or reason from Loom's documented defaults instead. For LIVE free-slot capacity read...
+    
+PASS  contract-tools-list-auditor  an auditor's loom-tasks and loom-audit tools/list are pinned in full  (6 checks, 4558ms)
+PASS  requests-acknowledge-read-and-notices  a pending request can be snoozed and un-snoozed, marked read in a batch, and a notice is terminal until the human dismisses it  (19 checks, 4859ms)
+PASS  mcp-auth-required  an MCP mount refuses missing, wrong and cross-session tokens  (5 checks, 8831ms)
+PASS  mcp-setup-surface  a setup session mounts loom-setup with its documented tool set  (4 checks, 4525ms)
+PASS  orch-board-column-tools  board_column_create/rename/delete edit the project's lanes, refusing duplicate and missing keys  (8 checks, 4867ms)
+PASS  orch-peer-message-tools  peer tools appear only once the owner links two projects; a manager messages its linked peer, cannot reach an unlinked, unknown or own project, and reads delivery status only for its own messages  (12 checks, 13834ms)
+PASS  orch-manager-end-and-recycle  end_me refuses while the manager has live workers and stops it otherwise; recycle_me hands the seat to a successor and closes the old session  (6 checks, 52384ms)
+PASS  manager-checkout-refuses-unsafe-branches  project_checkout_branch refuses option-like, range, ref-path and reflog branch names, absent branches, and creation before a landing has established trust  (9 checks, 5132ms)
+PASS  platform-project-init-archive-and-templates  project_init builds a project under the sanctioned base, project_archive soft-archives it and refuses the reserved home, template_apply stands up a template once  (24 checks, 5679ms)
+PASS  platform-adopt-orphaned-workers-refusals  session_adopt_orphaned_workers refuses an unknown session, the same session twice, a manager that is still live and a stopped manager with no live workers  (7 checks, 6179ms)
+PASS  rest-task-crud  task create/get/move/validation/delete  (10 checks, 44ms)
+PASS  rest-schedules-crud  schedule create/list/delete and unknown-delete is idempotent  (9 checks, 55ms)
+PASS  session-rate-limit-clear-and-modal-hold  clearing a rate limit answers the session row, releasing a modal hold needs a held session, and both refuse an unknown session  (6 checks, 4525ms)
+PASS  session-start-ready  a session boots the external engine, captures its engine id via the hook and reaches ready  (5 checks, 4532ms)
+PASS  session-unknown-ids  unknown session ids are refused cleanly across session routes  (3 checks, 7ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 10045ms)
+PASS  tasks-ssh-exec-guards  ssh_exec appears only once an SSH connection is granted, refuses shell syntax, non-read verbs and an ungranted connection before anything is sent, holds a risky command for owner approval, and reports an unreachable host  (15 checks, 13347ms)
+PASS  vault-write-tree-raw-and-guards  vault files are created, overwritten, read, served raw under a sandbox policy and deleted, each write commits to the vault's git, and escapes and gaps are refused  (26 checks, 370ms)
+
+31/32 scenarios green, 416 checks, 0 skipped
+CHUNK 5/8 EXIT=1

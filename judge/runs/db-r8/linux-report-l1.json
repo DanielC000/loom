@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m2283-a-session-being-recycled-is-reconciled-as-a-dead-successor",
+  "firstPass": "killed",
+  "scenario": "db-a-recycling-a-never-started-successor-keeps-its-own-link-and-a-dead-third-generation-unlinks-only-itself",
+  "check": "the middle worker is still recycled from the first and the third from the middle -- expected [\"416755ff-0796-4ef3-9adf-b1273780af21\",\"600071ca-5fa8-44f5-a994-7e407e5d1b34\"] got [null,\"600071ca-5fa8-44",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the middle worker is still recycled from the first and the third from the middle -- expected [\"14c0579f-f9ab-43e8-a23d-a4ff7c0462f2\",\"13168649-bcc5-430e-8f8a-f430cc40a092\"] got [null,\"13168649-bcc5-43",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the middle worker is still recycled from the first and the third from the middle -- expected [\"714e87dc-9ccd-424e-97cb-e3646fe43a3d\",\"73fc0e9c-3c8a-46fc-9680-1e8ee8865646\"] got [null,\"73fc0e9c-3c8a-46",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2284-a-recycled-session-with-a-successor-is-reconciled-as-a-dead-successor",
+  "firstPass": "killed",
+  "scenario": "db-a-a-manager-recycled-twice-before-its-successor-started-keeps-the-link-of-the-middle-manager",
+  "check": "the middle manager is still recycled from the first and the last from the middle -- expected [\"7ffadb68-5c94-4544-9eed-46a0a5d802a0\",\"ac8ff113-bdf3-4c9c-850f-f6e1d142b012\"] got [null,\"ac8ff113-bdf3-4c",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the middle manager is still recycled from the first and the last from the middle -- expected [\"a1e0f578-a957-43f8-9b21-dc0f43b59dfc\",\"e358c6e6-701e-48ac-9a53-3e10b7a9249a\"] got [null,\"e358c6e6-701e-48",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the middle manager is still recycled from the first and the last from the middle -- expected [\"23e4b34b-d686-48b6-96d5-013455c75a1e\",\"42178c9a-c406-4667-9692-584e67f7244b\"] got [null,\"42178c9a-c406-46",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2285-the-recycle-failure-does-not-say-it-died-before-sessionstart",
+  "firstPass": "killed",
+  "scenario": "db-a-recycling-a-never-started-successor-keeps-its-own-link-and-a-dead-third-generation-unlinks-only-itself",
+  "check": "one recycle failure names the third generation, its predecessor and the death before SessionStart -- expected [1,\"ed627b6c-baf5-4f28-8e78-e930db53c70d\",\"6aa7c709-51ec-4886-8343-83db0f9c003d\",true] got",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one recycle failure names the third generation, its predecessor and the death before SessionStart -- expected [1,\"77a608a3-c93a-4411-aabc-87a7cb346012\",\"f85c2cee-1dc0-437e-9d00-eea22b7bfba8\",true] got",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one recycle failure names the third generation, its predecessor and the death before SessionStart -- expected [1,\"1b5038f1-3fcd-4ad9-8d1c-6b2f3a4cb278\",\"8b938912-c590-412e-b798-205bfec875c2\",true] got",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2286-the-recycle-failure-names-the-predecessor-as-the-failed-successor",
+  "firstPass": "killed",
+  "scenario": "db-a-recycling-a-never-started-successor-keeps-its-own-link-and-a-dead-third-generation-unlinks-only-itself",
+  "check": "one recycle failure names the third generation, its predecessor and the death before SessionStart -- expected [1,\"769d4ee1-474a-44d8-9aad-ca2faeb87188\",\"436bb756-9540-4a01-b0d9-e5c61027bfb3\",true] got",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one recycle failure names the third generation, its predecessor and the death before SessionStart -- expected [1,\"7ae3b835-43ac-4b81-8b0a-09099d8b1abf\",\"cde58379-632a-413d-9c88-b1f790138d08\",true] got",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one recycle failure names the third generation, its predecessor and the death before SessionStart -- expected [1,\"0d14e388-166d-42e1-aad7-bff728f3b385\",\"9ae4a5dc-3918-4777-a8fa-15d799f53a51\",true] got",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2287-the-recycle-failure-forgets-the-predecessor",
+  "firstPass": "killed",
+  "scenario": "db-a-recycling-a-never-started-successor-keeps-its-own-link-and-a-dead-third-generation-unlinks-only-itself",
+  "check": "one recycle failure names the third generation, its predecessor and the death before SessionStart -- expected [1,\"89880332-e92c-4881-a13d-5f3d293bfe55\",\"0bb27e53-3df2-4dc4-b681-b962b970b405\",true] got",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one recycle failure names the third generation, its predecessor and the death before SessionStart -- expected [1,\"7c00811b-fa04-44c4-b8a6-5203918150af\",\"82711b01-36ce-4a21-b1b8-ff679024a59c\",true] got",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one recycle failure names the third generation, its predecessor and the death before SessionStart -- expected [1,\"09cd9d27-cfbd-4182-9f15-9a7556676aac\",\"9dd7c43a-eadb-44ed-b4f1-d163f075cf93\",true] got",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ }
+]

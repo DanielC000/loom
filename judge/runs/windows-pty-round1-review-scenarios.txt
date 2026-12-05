@@ -1,0 +1,15 @@
+PASS  db-manual-spawn-reuses-a-live-setup-session-and-a-non-dev-install-refuses-a-second-live-lead  spawning t
+PASS  db-manual-spawn-mints-a-fresh-lead-or-auditor-each-time-on-a-dev-install  with the dev flag a second Pla
+PASS  mcp-session-boot-reflects-the-project-permission-mode-and-role-pins  a plain session in a project whose 
+PASS  pty-boot-mode-is-written-to-the-settings-and-the-argv-alike-and-a-worker-is-pinned-to-auto  the permissi
+PASS  pty-allowlist-keeps-the-task-board-baseline-for-a-custom-allow-and-a-fork  a project whose own permissio
+PASS  pty-resume-and-fork-of-a-plain-session-are-not-widened-by-the-agents-profile-and-a-live-resume-starts-no
+PASS  pty-worker-session-names-stay-clean-across-a-recycle-and-only-a-real-collision-gets-a-suffix  a lone wor
+PASS  pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones  the settings file every engine is sta
+PASS  pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role  every engine's settings file d
+PASS  pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins  an engine started by a daemon whose
+PASS  session-spawn-disallowed-tools-run-role  a run started through a project key and an endpoint agent spawn
+PASS  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR 
+PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list i
+PASS  session-spawn-disallowed-tools-platform-lead  the Platform Lead spawns with the task-tracking tools disa
+16/16 scenarios green, 257 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck

@@ -1,0 +1,434 @@
+[
+ {
+  "id": "m3956-a-stranded-predecessor-stays-archived",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner",
+  "check": "the predecessor is on the live list, exited, with the whole banner -- expected [\"exited\",\"[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor 59a45e7b never reached SessionStart, and this predecessor is al",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor is on the live list, exited, with the whole banner -- expected [\"exited\",\"[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor 9856584a never reached SessionStart, and this predecessor is al",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor is on the live list, exited, with the whole banner -- expected [\"exited\",\"[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor 99641321 never reached SessionStart, and this predecessor is al",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3775279e74a8804c33ced77da1e9a6c38f5608bb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3957-the-stranded-banner-loses-its-closing-sentence",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner",
+  "check": "the predecessor is on the live list, exited, with the whole banner -- expected [\"exited\",\"[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor 1dbe8ca8 never reached SessionStart, and this predecessor is al",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor is on the live list, exited, with the whole banner -- expected [\"exited\",\"[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor 8331cfe6 never reached SessionStart, and this predecessor is al",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor is on the live list, exited, with the whole banner -- expected [\"exited\",\"[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor 1a4b0389 never reached SessionStart, and this predecessor is al",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3775279e74a8804c33ced77da1e9a6c38f5608bb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3958-the-stranded-event-names-no-successor",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner",
+  "check": "exactly one stranded event names the successor -- expected [1,{\"deadSuccessorId\":\"e25faf5a-7aa3-4e44-bd16-bf676f46c848\"}] got [1,{}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one stranded event names the successor -- expected [1,{\"deadSuccessorId\":\"ace4879d-e40d-4648-ad22-355edb0dff60\"}] got [1,{}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one stranded event names the successor -- expected [1,{\"deadSuccessorId\":\"30ef07a0-bf59-4e68-af09-aef2f9cf8a65\"}] got [1,{}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3775279e74a8804c33ced77da1e9a6c38f5608bb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3959-a-stranded-lineage-keeps-its-settle-marker",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner",
+  "check": "the settle marker is cleared and no fleet-recovered event exists -- expected [null,0] got [\"7df25b97-8346-410b-9b14-663458d11cbd\",0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the settle marker is cleared and no fleet-recovered event exists -- expected [null,0] got [\"ce852658-4c7a-4f92-82c8-eed482e21189\",0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the settle marker is cleared and no fleet-recovered event exists -- expected [null,0] got [\"6a0e05c9-a870-4362-bf4b-f8d70ffbb23e\",0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3775279e74a8804c33ced77da1e9a6c38f5608bb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3960-a-missing-engine-transcript-still-counts-as-resumable",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner",
+  "check": "the wake stays on the successor, which stays linked to the predecessor -- expected [[\"wake of the stranded lineage\"],0,\"aa475a63-f7bc-4dd4-bf7f-c6a789599f0a\"] got [[],1,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the wake stays on the successor, which stays linked to the predecessor -- expected [[\"wake of the stranded lineage\"],0,\"013e6b15-96dc-4a5e-a46d-5799a72cfea8\"] got [[],1,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the wake stays on the successor, which stays linked to the predecessor -- expected [[\"wake of the stranded lineage\"],0,\"adfcb703-dfe9-4a09-a146-7b5abad0dcef\"] got [[],1,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3775279e74a8804c33ced77da1e9a6c38f5608bb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3961-a-recovered-lineage-leaves-the-wake-on-the-successor",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it",
+  "check": "the wake is back on the predecessor and the successor holds none -- expected [[\"wake of the recovered lineage\"],0] got [[],1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the wake is back on the predecessor and the successor holds none -- expected [[\"wake of the recovered lineage\"],0] got [[],1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the wake is back on the predecessor and the successor holds none -- expected [[\"wake of the recovered lineage\"],0] got [[],1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3775279e74a8804c33ced77da1e9a6c38f5608bb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3962-a-recovered-successor-stays-linked",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it",
+  "check": null,
+  "error": "Error: daemon exited early ({\"code\":1,\"sig\":null}): fil<repo>/packages/daemon/.judge-mutant-m3962-a-recovered-successor-stays-linked/sessions/recycle-settle-reconcile.js:62\r |             const repare",
+  "confirmation": null,
+  "judgeSha": "3775279e74a8804c33ced77da1e9a6c38f5608bb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3963-a-recovered-successor-is-not-archived",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "3775279e74a8804c33ced77da1e9a6c38f5608bb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3964-the-recovered-event-says-the-predecessor-is-not-live",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it",
+  "check": "exactly one fleet-recovered event names the dead successor, the predecessor live again and no reparented worker -- expected [1,{\"deadSuccessorId\":\"fde51d4c-e7f9-48d1-baf9-73e13709d673\",\"oldStillLive\":true,\"reparentedWorkers\":0}] got [1,{\"deadSuccessorId\":\"fde51d4c-e7f9-48d1-baf9-73e13709d673\",\"oldStillLive\":false,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one fleet-recovered event names the dead successor, the predecessor live again and no reparented worker -- expected [1,{\"deadSuccessorId\":\"0a5d694f-924d-4043-a205-0266be7312f2\",\"oldStillLive\":true,\"reparentedWorkers\":0}] got [1,{\"deadSuccessorId\":\"0a5d694f-924d-4043-a205-0266be7312f2\",\"oldStillLive\":false,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one fleet-recovered event names the dead successor, the predecessor live again and no reparented worker -- expected [1,{\"deadSuccessorId\":\"2f2d97af-8714-4e0c-9d03-552f88dcf964\",\"oldStillLive\":true,\"reparentedWorkers\":0}] got [1,{\"deadSuccessorId\":\"2f2d97af-8714-4e0c-9d03-552f88dcf964\",\"oldStillLive\":false,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3775279e74a8804c33ced77da1e9a6c38f5608bb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3965-the-recycle-failed-nudge-names-another-cause",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it",
+  "check": "the resumed predecessor is given the recycle-failed nudge naming the successor -- sinceBootMs=60123 firstPrompt=+9074ms lastHook=+9312ms engineTail=[+0ms boot, +420ms hook-start:SessionStart, +540ms hook:SessionStart, +8927ms stdin-raw, +9073ms stdin-raw, +9074ms prompt, +9191ms ho",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the resumed predecessor is given the recycle-failed nudge naming the successor -- sinceBootMs=60088 firstPrompt=+9068ms lastHook=+9292ms engineTail=[+0ms boot, +409ms hook-start:SessionStart, +534ms hook:SessionStart, +8920ms stdin-raw, +9067ms stdin-raw, +9068ms prompt, +9175ms ho",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the resumed predecessor is given the recycle-failed nudge naming the successor -- sinceBootMs=60109 firstPrompt=+9089ms lastHook=+9314ms engineTail=[+0ms boot, +425ms hook-start:SessionStart, +545ms hook:SessionStart, +8925ms stdin-raw, +9088ms stdin-raw, +9089ms prompt, +9205ms ho",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3775279e74a8804c33ced77da1e9a6c38f5608bb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3966-a-recovered-lineage-keeps-its-settle-marker",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it",
+  "check": "the predecessor is live again and the settle marker is cleared -- expected [\"live\",null] got [\"live\",\"d75b75a3-5799-4e48-983c-5c6431d3bab8\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor is live again and the settle marker is cleared -- expected [\"live\",null] got [\"live\",\"dcf15f7b-726b-4ea0-9826-b770bffc4980\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor is live again and the settle marker is cleared -- expected [\"live\",null] got [\"live\",\"4a50f92b-f182-48f2-8e84-29eab4eb5779\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3775279e74a8804c33ced77da1e9a6c38f5608bb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3967-a-recovered-predecessor-is-not-resumed",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "3775279e74a8804c33ced77da1e9a6c38f5608bb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ }
+]

@@ -1,0 +1,59 @@
+chunk 15/20: 26 of 531 scenarios
+mainline-watermark-reset-and-commondir-repin
+connections-api-key-limits-and-no-tool-surface
+db-legacy-sessions-columns-migrate-in-place
+db-scheduler-off-leaves-a-due-schedule-alone
+db-manager-session-is-refused-in-a-reserved-project-or-one-in-the-home-path-and-other-roles-are-not
+merge-solo-landing-strip-is-surfaced-when-the-forgery-is-first-sole-all-or-the-title
+vault-routes-refuse-git-and-obsidian-segment-aliases-and-write-nothing
+mcp-operators-refuse-the-human-only-merge-gate-keys
+mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding
+mcp-request-attachments-are-validated-on-ask-and-never-expose-their-paths-on-any-read-tool
+platform-lead-recycle-guards-lineage-and-chain
+requests-amend-ownership-state-lineage-and-event
+rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused
+rest-credential-ask-validates-its-env-var-name-and-provision-target
+session-spawn-disallowed-tools-per-role
+connections-oauth-create-and-consent-url
+contract-tools-list-plain
+e2e-companion-heartbeat-default
+e2e-terminal-pinned-geometry
+mcp-project-scoping
+merge-quarantine-corrupt-latch-still-refuses-after-a-restart
+orch-worker-reads-and-recovery
+platform-cross-project-reads
+rest-project-config-override
+session-fork-resumes-a-copy
+tasks-update-guards-and-versioning
+
+(node:48324) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  mainline-watermark-reset-and-commondir-repin  the watermark reset answers reset:true, repin refuses a toplevel that is not the live one by naming it, and accepts the live one  (10 checks, 897ms)
+PASS  connections-api-key-limits-and-no-tool-surface  an API-key create refuses missing and over-long fields without writing a row, and no MCP surface exposes a connection tool  (13 checks, 9161ms)
+PASS  db-legacy-sessions-columns-migrate-in-place  a sessions table without context_exhausted_at, rate_limit_bailed_at, turn_seq, halted_recycle_pending_for and cut_base_sha opens in place: the new columns read null or 0 on the old rows, nothing else on them changes, a worker spawned afterwards records its cut base, and a further boot adds no column twice  (12 checks, 8533ms)
+PASS  db-scheduler-off-leaves-a-due-schedule-alone  with the scheduler off (the judge's default) the status reports it, and a schedule that falls due while the daemon is up is neither fired nor given a manager nor rescheduled over two tick intervals after it fell due (the enabled sibling scenario, same cadence, fires it)  (3 checks, 38106ms)
+PASS  db-manager-session-is-refused-in-a-reserved-project-or-one-in-the-home-path-and-other-roles-are-not  a manager session is refused, with no row and no engine, in a reserved project whose repo is the workspace home, in a reserved project whose repo has drifted to an ordinary repo, and in an ordinary project whose repo is an ancestor of the workspace home, whether the manager role is asked for or comes from the agent's profile; the Setup Assistant, the Lead, the Auditor, the Workspace Auditor and an assistant-profile agent start in the same reserved project, and a manager starts in an ordinary project  (19 checks, 6094ms)
+PASS  merge-solo-landing-strip-is-surfaced-when-the-forgery-is-first-sole-all-or-the-title  a reserved-looking subject is stripped and counted whether it is the branch's first commit, its only one, all of them, or the sibling of a plain subject that merely repeats the squash title, and the body never degrades to a bare title  (13 checks, 81950ms)
+PASS  vault-routes-refuse-git-and-obsidian-segment-aliases-and-write-nothing  the vault write, create and delete routes refuse a path through .git or .obsidian in any case, trailing-dot or trailing-space or 8.3 or stream alias form, and any name with a trailing dot or space, with a traversal refusal and nothing written, while an ordinary nested write still lands  (3 checks, 193ms)
+PASS  mcp-operators-refuse-the-human-only-merge-gate-keys  the Lead and the Setup Assistant refuse orchestration.mergeGate and keep a stored one through unset and replace, the Setup Assistant also refuses ungatedLandingCheckCommand, and the Lead may set but never clear that command  (26 checks, 10083ms)
+PASS  mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding  authenticated_request redacts the injected secret from the body, a header and a redirect location whatever encoding the upstream echoes it in (percent, html, json, base64 and an embedded basic header), for an api-key, a custom-header and a bearer connection, while unrelated text, a different case and near misses are left alone  (75 checks, 51086ms)
+PASS  mcp-request-attachments-are-validated-on-ask-and-never-expose-their-paths-on-any-read-tool  a manager's question_ask files a request with a valid image attachment and refuses a relative path and a path outside every allowed root with nothing filed, the Lead may attach to a notice, and question_pull, requests_list, task_request_get and the Auditor's requests_list carry the public attachment fields with no original path or stored name anywhere, while answering is unchanged  (25 checks, 13606ms)
+PASS  platform-lead-recycle-guards-lineage-and-chain  recycle_me refuses a blank continuation without tearing anything down, a second recycle of the same Lead, hands over a gen+1 successor that inherits the warm-up and the handoff, chains to gen+2, and a second Lead cannot be spawned beside the successor  (17 checks, 18390ms)
+PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 9507ms)
+PASS  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (20 checks, 495ms)
+PASS  rest-credential-ask-validates-its-env-var-name-and-provision-target  a manager's credential ask is refused with the reserved-names text when its env-var name is a load-bearing, injection, proxy, billing or registry name (case-insensitive, by exact name or prefix), and accepted for a name that merely contains one, for the documented exact-name carve-outs and trimmed; a provisioning target needs a non-blank name and host  (12 checks, 6632ms)
+PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list in a fixed order placed before --strict-mcp-config, and a resumed session keeps it  (15 checks, 23658ms)
+PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 29ms)
+PASS  contract-tools-list-plain  a plain session's loom-tasks tools/list is pinned in full  (4 checks, 4565ms)
+PASS  e2e-companion-heartbeat-default  an unset heartbeat prompt reads back as raw null beside the resolved default and an explicit one is stored and clearable; a token is stored masked while the companion stays disabled  (11 checks, 252ms)
+PASS  e2e-terminal-pinned-geometry  a viewer attached to a session is told the project's resolved pty grid, and a project override changes what the next attach is told  (4 checks, 8924ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 8868ms)
+PASS  merge-quarantine-corrupt-latch-still-refuses-after-a-restart  a latch file truncated to zero bytes while the daemon is down still quarantines that repo at the next boot (fail closed), and a human clear lifts it  (4 checks, 56507ms)
+PASS  orch-worker-reads-and-recovery  a manager reads a worker's transcript and filed reports and runs the recovery levers on it, and cannot reach another project's worker  (23 checks, 30865ms)
+PASS  platform-cross-project-reads  list_all_schedules, events_search, agent_prompt_search, project_memory_search and gate_queue read across projects with their filters and refusals  (22 checks, 10091ms)
+PASS  rest-project-config-override  project config PATCH deep-merges, unsets, validates and is history-tracked  (11 checks, 38ms)
+PASS  session-fork-resumes-a-copy  fork starts a second session for the same agent that resumes the source's engine conversation  (5 checks, 4648ms)
+PASS  tasks-update-guards-and-versioning  tasks_update moves fields without a version, demands baseVersion for a title or body write, appends instead of replacing, and refuses a truncating write, a bad title, an unknown lane and an unreasoned deferral  (38 checks, 4748ms)
+
+26/26 scenarios green, 416 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 15/20 EXIT=0

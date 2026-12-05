@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-a-latch-of-a-repository-that-is-absent-untouched-and-still-listed-once-it-is-back  a latch filed under the top-level hash of a repository that is missing when the daemon boots is listed with its own fields and its file is neither deleted nor rewritten, and after the repository is back and the daemon is booted again the same latch is still listed under its own branch and reason  (6 checks, 3274ms)
+        x (absent) it is listed under the id of the key it was filed under and no other, not a degraded one -- expected ["b0d81d07b9d46be31116dcfc",["b0d81d07b9d46be31116dcfc"]] got ["b0d81d07b9d46be31116dcfc",["b0d81d07b9d46be31116dcfc","cdd4b945120650dd47206da6"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:9965) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-keeps-a-latch-of-a-repository-that-is-absent-untouched-and-still-listed-once-it-is-back: kept /tmp/judge-failures/merge-quarantine-boot-keeps-a-latch-of-a-repository-that-is-absent-untouched-and-1795793732545.log
+
+EXIT=1

@@ -1,0 +1,12 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index d9491a1d0..96e1c61a8 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -295,6 +295,7 @@ pub async fn serve_listening(
+     if hook_active {
+         match bind_remote(&cfg, token_exists, loopback_port).await {
+             Ok(bound) => remote = Some(bound),
++            Err(refusal) if !refusal.reasons.is_empty() => return Err(io::Error::other("remote listener refused")),
+             Err(refusal) => remote_refusal = Some(refusal),
+         }
+     }

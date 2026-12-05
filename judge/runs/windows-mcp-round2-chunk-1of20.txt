@@ -1,0 +1,47 @@
+chunk 1/20: 20 of 382 scenarios
+board-column-order
+audit-list-sessions-and-transcripts
+db-legacy-card-policy-waivers-created-at-boot
+mcp-platform-role-is-never-minted-by-an-agent-path
+mcp-tools-reject-an-unknown-argument-before-running
+mcp-agent-config-writes-refuse-a-human-only-permission-mode
+platform-lead-recycle-guards-lineage-and-chain
+requests-amend-ownership-state-lineage-and-event
+companion-capability-grants
+contract-worker-kickoff-text
+e2e-board-hierarchy-rollups
+e2e-requests-linked-card-and-filer
+mcp-conformance-suite
+merge-quarantine-solo-transient
+merge-gate-runs-refuses-red-and-can-be-switched-off
+persist-crash-keeps-session-resumable
+rest-task-relations
+agent-connection-grant
+setup-agents-profiles-and-reads
+git-writes-branch-checkout-commit-push
+
+(node:24660) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  board-column-order  PUT columns/order reorders the columns by key, refuses a stale or malformed list, and an unknown project is 404  (9 checks, 2169ms)
+PASS  audit-list-sessions-and-transcripts  list_sessions lists sessions across projects as bounded summaries with scope, state and project filters, and transcript_read pages a live or archived transcript and refuses a short prefix and a path escape  (21 checks, 15293ms)
+PASS  db-legacy-card-policy-waivers-created-at-boot  method: drop-table. A DB with none of the four card-policy tables gets them at boot with the project-scoped shapes, a waiver can be set, re-set with a new reason, revoked and set again, a retitle records the old title's match, and a further boot keeps the waiver and the match  (10 checks, 5578ms)
+PASS  mcp-platform-role-is-never-minted-by-an-agent-path  a platform-role profile is a legal profile that gives its agent a plain session without the platform router, and the Lead and the Setup Assistant both refuse session_spawn with role platform  (9 checks, 16130ms)
+PASS  mcp-tools-reject-an-unknown-argument-before-running  memory_write, wake_me and the Lead's session_message reject an unknown argument with a schema error naming it and a real parameter, and run nothing (no memory written, no wake scheduled, no message queued), while the same call without it still works  (13 checks, 15183ms)
+PASS  mcp-agent-config-writes-refuse-a-human-only-permission-mode  a manager's project_update, the Setup Assistant's project_configure and project_update and the Lead's project_configure refuse permission.mode default, plan and bypassPermissions with the human-only wording and store nothing, while acceptEdits is still accepted and the human route accepts default and plan  (31 checks, 16120ms)
+PASS  platform-lead-recycle-guards-lineage-and-chain  recycle_me refuses a blank continuation without tearing anything down, a second recycle of the same Lead, hands over a gen+1 successor that inherits the warm-up and the handoff, chains to gen+2, and a second Lead cannot be spawned beside the successor  (17 checks, 20547ms)
+PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 11602ms)
+PASS  companion-capability-grants  grants are per capability and project, validate the capability, mode and project, warn when co-granted risky levers, update only what exists, and delete by capability  (17 checks, 5403ms)
+PASS  contract-worker-kickoff-text  the kickoff a spawned worker's engine receives (daemon preamble plus the manager's kickoffPrompt) is pinned in full  (3 checks, 24762ms)
+PASS  e2e-board-hierarchy-rollups  parent/child rollups on the board and single-task routes, reverse edges and derived resolved flags  (22 checks, 304ms)
+PASS  e2e-requests-linked-card-and-filer  a request carries its filer and a linked taskId enriched with the card's current title and column; a deleted card leaves a dangling id and null enrichment; an unknown card is refused at the ask  (12 checks, 6048ms)
+PASS  mcp-conformance-suite  the pinned MCP conformance suite's per-check results against each router mount match the recorded baseline  (9 checks, 29159ms)
+PASS  merge-quarantine-solo-transient  a squash commit and then its cleanup reset that hang and are killed (confirmed) end as a transient refusal, not a quarantine: no latch, the squash residue is named, a re-confirm is refused on that residue, and the confirm lands once the canonical tree is clean  (8 checks, 90521ms)
+PASS  merge-gate-runs-refuses-red-and-can-be-switched-off  a confirmed merge runs the project's gate command and lands only on green; a red gate leaves main and the worktree untouched; with the human-only merge gate off the landing is recorded as ungated  (6 checks, 83164ms)
+PASS  persist-crash-keeps-session-resumable  after a crash (kill, no graceful handlers) the session and its engine id survive and a manual resume relaunches the engine  (6 checks, 10255ms)
+PASS  rest-task-relations  task parent/blockedBy relations are validated and reported  (3 checks, 214ms)
+PASS  agent-connection-grant  granting a connection to an agent adds it once, reports whether it was new, and refuses a bad body, an unknown agent or an unknown connection  (8 checks, 169ms)
+PASS  setup-agents-profiles-and-reads  agent_create, agent_update, profile_create, profile_update and profile_assign build rigs inside the least-privilege envelope; the list and get reads page and resolve prefixes  (53 checks, 6873ms)
+PASS  git-writes-branch-checkout-commit-push  the human git writes create and switch branches, commit the working tree and push to a remote, and report a refusal as ok:false rather than an HTTP error  (21 checks, 2709ms)
+
+20/20 scenarios green, 291 checks, 0 skipped
+CHUNK 1/20 EXIT=0

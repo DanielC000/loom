@@ -1,0 +1,4 @@
+OK   m2530-control-identity-rest-r6-scenarios  exit=0  (control: must be green)  136s
+OK   m2558-companion-first-turn-carries-the-raw-name  exit=1  killed (rule-3 confirmed) by rest-companion-name-is-trimmed-and-sanitized-persisted-and-opens-the-first-turn-and-the-config-put-renames-clears-and-bounds-it: x (d) and its first turn carries that stripped name in the one identity line and nothing else of it -- expected "# Loom Companion\n\nYour name is Aria  95s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)

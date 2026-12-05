@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m13-harness-key-agent-settable",
+  "firstPass": "killed",
+  "scenario": "config-tiers-human-elevated-agent",
+  "check": "the elevated agent is refused the harness key, naming it human-only -- {\"ok\":true,\"projectId\":\"1b32cec5-f8fa-44a0-9fe8-95c666a958db\",\"config\":{\"harness\":{\"default\":\"codex\",\"scope\":\"workers\"}}}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the elevated agent is refused the harness key, naming it human-only -- {\"ok\":true,\"projectId\":\"c0908869-a112-4991-8e30-b2d46a382b6c\",\"config\":{\"harness\":{\"default\":\"codex\",\"scope\":\"workers\"}}}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the elevated agent is refused the harness key, naming it human-only -- {\"ok\":true,\"projectId\":\"bc1b75b7-91f5-49e6-b59d-1d3319acf6ad\",\"config\":{\"harness\":{\"default\":\"codex\",\"scope\":\"workers\"}}}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T04:43:19.790Z"
+ }
+]

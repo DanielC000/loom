@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m4185-a-displaced-message-is-never-frozen",
+  "firstPass": "killed",
+  "scenario": "worker-message-leapfrog-cap-freezes-a-quiet-message-after-five-displacements",
+  "check": "the next manager message is queued behind the quiet line, which has used up its displacements -- expected [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"quiet-h1\",\"m7\"] got [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"m7\",\"quiet-h1\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the next manager message is queued behind the quiet line, which has used up its displacements -- expected [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"quiet-h1\",\"m7\"] got [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"m7\",\"quiet-h1\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the next manager message is queued behind the quiet line, which has used up its displacements -- expected [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"quiet-h1\",\"m7\"] got [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"m7\",\"quiet-h1\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4186-the-leapfrog-count-is-never-bumped",
+  "firstPass": "killed",
+  "scenario": "worker-message-leapfrog-cap-freezes-a-quiet-message-after-five-displacements",
+  "check": "the next manager message is queued behind the quiet line, which has used up its displacements -- expected [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"quiet-h1\",\"m7\"] got [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"m7\",\"quiet-h1\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the next manager message is queued behind the quiet line, which has used up its displacements -- expected [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"quiet-h1\",\"m7\"] got [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"m7\",\"quiet-h1\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the next manager message is queued behind the quiet line, which has used up its displacements -- expected [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"quiet-h1\",\"m7\"] got [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"m7\",\"quiet-h1\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4187-a-message-is-frozen-after-three-displacements",
+  "firstPass": "killed",
+  "scenario": "worker-message-leapfrog-cap-freezes-a-quiet-message-after-five-displacements",
+  "check": "five later manager messages each joined the manager's run in front of the quiet line -- expected [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"quiet-h1\"] got [\"m1\",\"m2\",\"m3\",\"m4\",\"quiet-h1\",\"m5\",\"m6\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "five later manager messages each joined the manager's run in front of the quiet line -- expected [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"quiet-h1\"] got [\"m1\",\"m2\",\"m3\",\"m4\",\"quiet-h1\",\"m5\",\"m6\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "five later manager messages each joined the manager's run in front of the quiet line -- expected [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"quiet-h1\"] got [\"m1\",\"m2\",\"m3\",\"m4\",\"quiet-h1\",\"m5\",\"m6\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4188-a-message-is-frozen-only-after-seven-displacements",
+  "firstPass": "killed",
+  "scenario": "worker-message-leapfrog-cap-freezes-a-quiet-message-after-five-displacements",
+  "check": "the next manager message is queued behind the quiet line, which has used up its displacements -- expected [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"quiet-h1\",\"m7\"] got [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"m7\",\"quiet-h1\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the next manager message is queued behind the quiet line, which has used up its displacements -- expected [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"quiet-h1\",\"m7\"] got [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"m7\",\"quiet-h1\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the next manager message is queued behind the quiet line, which has used up its displacements -- expected [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"quiet-h1\",\"m7\"] got [\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"m7\",\"quiet-h1\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ }
+]

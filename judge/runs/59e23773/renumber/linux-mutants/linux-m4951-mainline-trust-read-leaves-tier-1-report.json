@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4951-mainline-trust-read-leaves-tier-1",
+  "firstPass": "killed",
+  "scenario": "rest-remote-tier-wall-classifies-every-route",
+  "check": "every one of the 76 Tier-1 routes answers a caller with no token 401 with the token-required body -- expected [] got [\"GET /api/projects/:id/mainline-trust -> 403\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "every one of the 76 Tier-1 routes answers a caller with no token 401 with the token-required body -- expected [] got [\"GET /api/projects/:id/mainline-trust -> 403\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "every one of the 76 Tier-1 routes answers a caller with no token 401 with the token-required body -- expected [] got [\"GET /api/projects/:id/mainline-trust -> 403\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "86c8eb92d9b6279c3f50a3d10d7d7819d9c183a6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T05:09:00.119Z"
+ }
+]

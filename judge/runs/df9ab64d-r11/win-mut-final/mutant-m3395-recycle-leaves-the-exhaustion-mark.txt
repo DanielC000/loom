@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine  the recycle route answers 404 for an unknown session and 400 for a plain one and 409 with the not-exhausted text for a healthy companion, each starting no engine, and for a companion whose exhaustion mark is planted answers 200 with the session, starts one fresh engine whose first prompt leads with the recycle preamble and clears the mark, after which a second recycle is the 409 again and the fresh engine is left running  (12 checks, 28300ms)
+        x (1) the exhaustion mark is already cleared when the 200 returns, before the fresh engine has taken a turn (its first turn would clear it too), and the session is live -- expected [null,"live"] got ["2026-11-29T18:45:03.916Z","live"]
+        x (1) a second recycle right after is the same 409 and starts nothing: the fresh engine is the only new boot and is still the live one -- expected [409,{"error":"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)"},2,true,"live"] got [200,{"sessionId":"c96654f7-8313-4686-acfc-b09e9f840d99","session":{"id":"c96654f7-8313-4686-acfc-b09e9f840d99","projectId":"8a540ec4-726d-45f7-b1e0-6f8e5a631bae","agentId":"5f2b2150-bd54-42bd-86a4-fb36214b3884","engineSessionId":null,"title":null,"reachedReadyAt":"2026-11-29T18:45:02.904Z","cwd":"C
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:41148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine: kept <home>\AppData\Local\Temp\judge-failures\rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-1795977924745.log
+
+EXIT=1

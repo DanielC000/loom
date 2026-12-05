@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2328-idle-report-surfaces-the-episode-every-park",
+  "firstPass": "killed",
+  "scenario": "rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition",
+  "check": "(S3) a second park with no new owner message surfaces nothing -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S3) a second park with no new owner message surfaces nothing -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S3) a second park with no new owner message surfaces nothing -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e79d6e611f82174d42607443c40594786feb621",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2329-working-report-surfaces-the-episode",
+  "firstPass": "killed",
+  "scenario": "rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition",
+  "check": "(S6) working neither surfaces the episode -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S6) working neither surfaces the episode -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S6) working neither surfaces the episode -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e79d6e611f82174d42607443c40594786feb621",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2353-idle-report-audit-carries-the-raw-excerpt",
+  "firstPass": "killed",
+  "scenario": "rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition",
+  "check": "(S8) the audit row for that report carries the excerpt's length and age and never its text -- expected [1,15,0,false] got [1,15,0,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S8) the audit row for that report carries the excerpt's length and age and never its text -- expected [1,15,0,false] got [1,15,0,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S8) the audit row for that report carries the excerpt's length and age and never its text -- expected [1,15,0,false] got [1,15,0,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e79d6e611f82174d42607443c40594786feb621",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2371-waiting-report-audit-carries-the-raw-excerpt",
+  "firstPass": "killed",
+  "scenario": "rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition",
+  "check": "(S8) across every idle_report audit row of this manager, whatever its state, none carries any owner text, the 400 character one included -- expected [11,[]] got [11,[\"the real ask\",\"the REAL request\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S8) across every idle_report audit row of this manager, whatever its state, none carries any owner text, the 400 character one included -- expected [11,[]] got [11,[\"the real ask\",\"the REAL request\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S8) across every idle_report audit row of this manager, whatever its state, none carries any owner text, the 400 character one included -- expected [11,[]] got [11,[\"the real ask\",\"the REAL request\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e79d6e611f82174d42607443c40594786feb621",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ }
+]

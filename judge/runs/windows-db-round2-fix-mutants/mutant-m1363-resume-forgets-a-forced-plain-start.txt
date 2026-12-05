@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile  a plain start of an agent whose profile has a role records the session as forced plain with no role; after the agent is moved to another profile a resume and a fork of it do not pick up that profile's allowlist, and a stopped role-less session that was not forced plain is not given a reassigned profile's allowlist either; a fork of a row with no stored flag is stamped forced plain  (15 checks, 15100ms)
+        x the resumed engine's settings do not carry the reassigned profile's allowance -- expected false got true
+        x the fork's settings do not carry it either, and the fork is itself stamped forced plain -- expected [false,true] got [true,false]
+        x it is not given the worker profile's allowance -- expected false got true
+        x the fork is stamped forced plain -- expected true got false
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped
+
+--- stderr ---
+(node:23100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

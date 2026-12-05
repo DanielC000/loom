@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-fields-projection-gate-history-keeps-exactly-the-asked-keys-pages-from-the-full-set-and-ignores-an-unknown-name-and-never-adds-an-id  gate_history returns the full rows by default, and with a fields list its rows carry exactly the named keys with the real values, the total and the next offset still counting the whole set, an unknown field name is silently dropped and the id is never added on its own  (16 checks, 48875ms)
+        x (2) every row's keys are exactly the two asked for -- expected [["durationMs","outcome"],["durationMs","outcome"]] got [["batchBranches","batchForfeited","batched","branch","branchCount","concurrentGates","concurrentGatesMax","distImporterCheckOnly","durationMs","emitCompareIdenticalCount","emitCompareNotApplicableKind","emitCompareReduced","emitCompareTestFiles","endedAt","failingTest","fallbackOfBatchOpId","gateCa
+        x (3) a one-row page of a projection still counts the whole set and points at the next page -- expected [2,1,[{"outcome":"reject"}]] got [2,1,[{"id":"9f9f7276-89ea-402a-bf5d-b3305cd34a59","gateType":"worker","outcome":"reject","projectId":"9fb16ac5-4d60-42ac-8974-116fbf3a40a4","projectName":"p-14804-mwvvauyy-1","sessionId":"b0b1f3eb-5fe2-4d63-a07e-1967fc70e73a","taskId":"65826d6c-3d10-472d-99ee-93b327266b5b","branch":"loom/0fd38e2320
+        x (3) the second page is the older row and ends the paging -- expected [2,null,[{"outcome":"pass"}]] got [2,null,[{"id":"3a7ef5ec-595e-4589-b8aa-94ead137876b","gateType":"worker","outcome":"pass","projectId":"9fb16ac5-4d60-42ac-8974-116fbf3a40a4","projectName":"p-14804-mwvvauyy-1","sessionId":"e398c1a2-f2c5-4ee7-9e61-6f1640a82a4c","taskId":"3e7957e4-ea64-4b51-92ec-7beb5a489131","branch":"loom/bfdf25bed
+        x (4) an unknown field name is silently ignored: only the real key remains -- expected [["outcome"],["outcome"]] got [["id","gateType","outcome","projectId","projectName","sessionId","taskId","branch","workerLabel","durationMs","endedAt","failingTest","opId","passed","gateRan","gateCap","concurrentGates","concurrentGatesMax","retriedFile","retryPassed","retryDeclineReason","transientRetried","emitCompareReduced","
+        x (5) the id is not added on its own
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:14804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

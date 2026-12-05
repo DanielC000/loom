@@ -1,0 +1,23 @@
+chunk 29/32: 9 of 303 scenarios
+companion-lead-mode-flag-rules
+platform-cross-project-task-unknown-column-unknown-project-and-prefix
+connections-oauth-create-and-consent-url
+e2e-board-relation-edits-and-released-edges
+requests-attachments-serve-and-track-opens
+orch-events-search-and-idle-report
+persist-graceful-shutdown-exit
+seq-board-state-machine
+surfaces-reserved-home-and-elevated-rig-asymmetry
+
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 10437ms)
+PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 5822ms)
+PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 19ms)
+PASS  e2e-board-relation-edits-and-released-edges  relation sets are whole-set replaces: edges clear on edit, a released edge stays history and is never re-declared  (19 checks, 71ms)
+PASS  requests-attachments-serve-and-track-opens  a file attached to an ask is served with a sandbox policy, HEAD answers headers only, ids are shape-checked, and the first open is stamped once  (20 checks, 4841ms)
+PASS  orch-events-search-and-idle-report  events_search filters by kind and session, validates kinds, and idle_report records a snooze  (8 checks, 4800ms)
+PASS  persist-graceful-shutdown-exit  POST /internal/shutdown stops the process cleanly with exit code 0  (4 checks, 1136ms)
+PASS  seq-board-state-machine  seeded random board sequences (seeds 111,110,106,104, 28 steps each): every accepted and refused write matches the model, versions only move on title/body writes, and the dependency graph stays acyclic  (94 checks, 19283ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 10043ms)
+
+9/9 scenarios green, 221 checks, 0 skipped
+CHUNK 29/32 EXIT=0

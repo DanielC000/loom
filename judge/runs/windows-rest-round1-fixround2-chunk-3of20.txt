@@ -1,0 +1,47 @@
+chunk 3/20: 20 of 389 scenarios
+setup-home-templates-and-init
+audit-requests-list
+db-legacy-usage-samples-task-id-column-and-index
+mcp-manager-requests-list-filters-hides-consumed-and-never-consumes
+merge-review-diff-green-cleanup-and-conflict-path
+companion-config-create-needs-a-token-and-a-chat
+rest-a-profile-spawn-never-confers-the-workspace-auditor-role
+rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys
+companion-board-writes-confirm-and-authored-content
+contract-responses-orchestration-fleet-and-landing
+contract-tools-list-assistant
+e2e-gateway-remote-terminal-is-view-only
+presets-crud-and-validation
+merge-quarantine-clear-by-id-and-by-path
+internal-update-refused-for-a-from-source-daemon
+manager-checkout-refuses-unsafe-branches
+rest-project-create-validation
+session-transcript-and-paging
+session-unknown-ids
+mcp-mounts-follow-session-role
+
+(node:25684) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 2134ms)
+PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (14 checks, 16957ms)
+PASS  db-legacy-usage-samples-task-id-column-and-index  a usage-samples table without task_id opens in place: the old sample keeps its numbers with a null task, the task index exists once on the right table, and a further boot adds neither twice  (5 checks, 5772ms)
+PASS  mcp-manager-requests-list-filters-hides-consumed-and-never-consumes  requests_list is scoped to the caller's project with no projectId argument, filters by state and type, hides consumed rows unless asked, narrows to the caller's own agent with mine, and reading never changes a request's state  (20 checks, 18050ms)
+PASS  merge-review-diff-green-cleanup-and-conflict-path  worker_merge reports the branch's files and diff, a green confirm removes the worktree and moves the card to done, and a conflicting branch is refused with the repo clean, nothing landed and the worktree kept  (12 checks, 58490ms)
+PASS  companion-config-create-needs-a-token-and-a-chat  creating a companion config without a bot token or without an allowed chat id is refused with a 400 naming the missing field, and nothing is stored  (9 checks, 565ms)
+PASS  rest-a-profile-spawn-never-confers-the-workspace-auditor-role  the seeded Workspace Auditor profile can be bound to an agent over REST, but the session a default spawn of that agent starts is a plain one: no role, none of the loom-user-audit surface, the same MCP mounts as an unprofiled agent, while a worker-role profile's session keeps its role  (11 checks, 1786ms)
+PASS  rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys  a config PATCH of kanbanColumns that is empty, repeats a key, lacks or doubles the default-landing or terminal role, is roleless, or repeats another role is a 400 that leaves the stored board alone, while a minimal two-column board and an omitted layout are accepted  (34 checks, 5426ms)
+PASS  companion-board-writes-confirm-and-authored-content  board_create and board_update act only on act-granted projects from the owner's own turn with the owner's own words, confirm once then stay warm, authored_content_grant lets one write author its own text, and board_relocate always confirms  (27 checks, 18250ms)
+PASS  contract-responses-orchestration-fleet-and-landing  worker_spawn, worker_list, worker_status, the merge review, worker_merge_confirm and the worker's own run_gate, gate_status, worker_report and directive_status answer with their full pinned response shapes  (17 checks, 35511ms)
+PASS  contract-tools-list-assistant  a Companion (assistant role) session's mounts, its own loom-tasks list included, are pinned in full  (7 checks, 916ms)
+PASS  e2e-gateway-remote-terminal-is-view-only  a remote /ws/term viewer is told readOnly first, its stdin never reaches the engine while a loopback viewer's does, and host shells are refused outright  (10 checks, 9893ms)
+PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 24ms)
+PASS  merge-quarantine-clear-by-id-and-by-path  a latch is cleared by its id or by its recorded repo path (never by a wrong one), each answer names what was lifted, and a later raise on the same repo latches and clears again  (15 checks, 109241ms)
+PASS  internal-update-refused-for-a-from-source-daemon  POST /internal/update refuses with 409 on a daemon that is not a packaged install, and needs the loopback secret  (3 checks, 23ms)
+PASS  manager-checkout-refuses-unsafe-branches  project_checkout_branch refuses option-like, range, ref-path and reflog branch names, absent branches, and creation before a landing has established trust  (9 checks, 7428ms)
+PASS  rest-project-create-validation  project create rejects missing name, non-git and missing repo  (4 checks, 227ms)
+PASS  session-transcript-and-paging  a session's transcript is its turns in order, offset and limit page it with a continuation, bad paging is a 400 and an unknown session has no turns  (7 checks, 5108ms)
+PASS  session-unknown-ids  unknown session ids are refused cleanly across session routes  (3 checks, 18ms)
+PASS  mcp-mounts-follow-session-role  each session can reach exactly the MCP mounts its role was given, and no other router  (34 checks, 18839ms)
+
+20/20 scenarios green, 274 checks, 0 skipped
+CHUNK 3/20 EXIT=0

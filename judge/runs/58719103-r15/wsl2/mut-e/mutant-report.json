@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m4141-a-wikilinked-id-is-not-masked-out-of-the-card-mentions",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(7) an id inside a wikilink is masked out, so the bare citation elsewhere has no sharer: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"54433255\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) an id inside a wikilink is masked out, so the bare citation elsewhere has no sharer: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"d5bff693\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) an id inside a wikilink is masked out, so the bare citation elsewhere has no sharer: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"344385bd\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T15:56:45.395Z"
+ },
+ {
+  "id": "m4142-an-id-inside-a-decision-anchor-is-also-a-card-mention",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(7) an id inside an anchor is a decision mention and never also a card mention: mentions, whole -- expected [[{\"kind\":\"decision\",\"id\":\"5043f578\"}],false] got [[{\"kind\":\"card\",\"id\":\"5043f578\"},{\"kind\":\"decision\",\"id\":\"5043f578\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) an id inside an anchor is a decision mention and never also a card mention: mentions, whole -- expected [[{\"kind\":\"decision\",\"id\":\"19483e91\"}],false] got [[{\"kind\":\"card\",\"id\":\"19483e91\"},{\"kind\":\"decision\",\"id\":\"19483e91\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) an id inside an anchor is a decision mention and never also a card mention: mentions, whole -- expected [[{\"kind\":\"decision\",\"id\":\"81c9aaf4\"}],false] got [[{\"kind\":\"card\",\"id\":\"81c9aaf4\"},{\"kind\":\"decision\",\"id\":\"81c9aaf4\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T15:56:45.395Z"
+ },
+ {
+  "id": "m4143-a-bare-ratio-is-a-path-mention",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(4) two notes sharing only a bare ratio and a one-letter pair are not connected: mentions, whole -- expected [[],false] got [[{\"kind\":\"path\",\"id\":\"3/3\"},{\"kind\":\"path\",\"id\":\"a/b\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) two notes sharing only a bare ratio and a one-letter pair are not connected: mentions, whole -- expected [[],false] got [[{\"kind\":\"path\",\"id\":\"3/3\"},{\"kind\":\"path\",\"id\":\"a/b\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) two notes sharing only a bare ratio and a one-letter pair are not connected: mentions, whole -- expected [[],false] got [[{\"kind\":\"path\",\"id\":\"3/3\"},{\"kind\":\"path\",\"id\":\"a/b\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T15:56:45.395Z"
+ },
+ {
+  "id": "m4144-an-unresolvable-hex-token-is-a-card-mention",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(3) a hex token that resolves to no task is not a card mention even when two notes cite it: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"1234abcd\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) a hex token that resolves to no task is not a card mention even when two notes cite it: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"1234abcd\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) a hex token that resolves to no task is not a card mention even when two notes cite it: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"1234abcd\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T15:56:45.395Z"
+ }
+]

@@ -1,0 +1,17 @@
+
+0 b1-rounds-selftest.mjs
+0 engine-events-selftest.mjs
+0 git-env-selftest.mjs
+0 notes-selftest.mjs
+0 fake-claude-stdin-selftest.mjs
+0 start-retries-selftest.mjs
+0 scrub-selftest.mjs
+0 verdict-of-op-selftest.mjs
+1 reap-engines-selftest.mjs
+0 daemon-port-selftest.mjs
+0 start-retry-live-selftest.mjs
+0 script-flags-selftest.mjs
+0 check-row-notes-selftest.mjs
+0 check-row-notes.mjs
+0 check-label-length.mjs
+NOTE: the 1 on reap-engines-selftest.mjs ran at FREEKB 2346480 (below the 2621440 gate; first line was written twice); rerun gated: prerun-reap.txt. All other tools exit 0.

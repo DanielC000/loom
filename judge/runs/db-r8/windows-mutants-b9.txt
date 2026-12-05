@@ -1,0 +1,3 @@
+OK   m2304-the-merge-done-event-names-no-landed-commit  exit=1  killed (rule-3 confirmed) by db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-again-adds-none: x each event names the commit the batch landed for that worker -- expected ["0d8a6a916b4cce3324c3e2239f97383e2cd3ddd5","dd545cdddd739e58e53b017cad051e  276s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

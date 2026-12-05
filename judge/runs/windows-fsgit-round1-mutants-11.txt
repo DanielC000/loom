@@ -1,0 +1,6 @@
+OK   m1240-forged-landing-passes-the-content-check  exit=1  killed by merge-forged-landing-with-the-right-trailer-and-the-wrong-content-is-not-read-as-merged: x (1) the board's merged fields of card A stay null, not a false positive -- ["48ed49c","content"]  49s
+OK   m1241-live-branch-landing-reports-the-wrong-verification  exit=1  killed by merge-forged-landing-with-the-right-trailer-and-the-wrong-content-is-not-read-as-merged: x (2) it is reported with the content verification of a still-live branch -- expected "content" got "trailer-only"  49s
+OK   m1242-edited-worktree-is-removed-after-a-landing  exit=1  killed by merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one: x A's untracked file survives on disk with its content -- expected true got false  78s
+OK   m1243-one-candidate-batch-skips-the-fallback  exit=1  killed by merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate: x (batch) nothing was eligible to batch, so the branch went to the per-branch fallback -- expected [false,"nothing eligible to batch"] got [false,"not  37s
+
+4/4 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

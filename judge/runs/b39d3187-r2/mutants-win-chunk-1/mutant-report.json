@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m255-batch-accepts-a-content-merge-commit",
+  "firstPass": "killed",
+  "scenario": "batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves",
+  "check": "only the clean branch lands -- expected [\"loom/6ac538130166\"] got [\"loom/1eca2358cf2f\",\"loom/6ac538130166\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the clean branch lands -- expected [\"loom/69e535c7122d\"] got [\"loom/35fec90e7923\",\"loom/69e535c7122d\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the clean branch lands -- expected [\"loom/2eae2dd14985\"] got [\"loom/a308d12f17e6\",\"loom/2eae2dd14985\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m256-batch-drops-a-main-forward-merge",
+  "firstPass": "killed",
+  "scenario": "batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves",
+  "check": "a branch whose only merge commit is a main-forward merge lands -- {\"ok\":true,\"opId\":\"3edd6f31-8bc4-4852-8620-4f6fddf1e99a\",\"landed\":[{\"workerSessionId\":\"e3a4f68d-aecb-43c6-bb5f-021024a499cd\",\"taskId\":\"98443379-7100-4bd7-ba72-348e3a9db7fa\",\"branch\":\"loom/0ec56ba8c813",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a branch whose only merge commit is a main-forward merge lands -- {\"ok\":true,\"opId\":\"ca1859a5-eedf-4e52-a848-a2455315959a\",\"landed\":[{\"workerSessionId\":\"9acbae26-832e-4958-9ea8-7e405e84a73f\",\"taskId\":\"5973a822-5e46-4692-8a22-2eeca52ca52f\",\"branch\":\"loom/8ad17d2860e8",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a branch whose only merge commit is a main-forward merge lands -- {\"ok\":true,\"opId\":\"50b7a588-7eda-49aa-bd05-0a78bf00539c\",\"landed\":[{\"workerSessionId\":\"870b1d88-df83-4bb3-9bb9-8c5add08fb3f\",\"taskId\":\"ebd186bc-e422-4a12-a5c1-b9a8032ed145\",\"branch\":\"loom/5d1a3a226cd0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3564-batch-settle-note-counts-no-candidate-as-routed",
+  "firstPass": "killed",
+  "scenario": "batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves",
+  "check": "the settle note says the batch landed nothing, routes both candidates to a per-branch re-gate and names main advancing as each one's reason -- expected [true,true,false,true,true] got [true,false,false,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the settle note says the batch landed nothing, routes both candidates to a per-branch re-gate and names main advancing as each one's reason -- expected [true,true,false,true,true] got [true,false,false,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the settle note says the batch landed nothing, routes both candidates to a per-branch re-gate and names main advancing as each one's reason -- expected [true,true,false,true,true] got [true,false,false,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3565-forfeited-batch-gate-status-claims-the-batch-landed",
+  "firstPass": "killed",
+  "scenario": "batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves",
+  "check": "the gate passed and the batch landed nothing -- expected [\"settled\",\"pass\",true,2,false] got [\"settled\",\"pass\",true,2,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the gate passed and the batch landed nothing -- expected [\"settled\",\"pass\",true,2,false] got [\"settled\",\"pass\",true,2,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the gate passed and the batch landed nothing -- expected [\"settled\",\"pass\",true,2,false] got [\"settled\",\"pass\",true,2,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3566-red-batch-gate-is-recorded-as-a-pass",
+  "firstPass": "killed",
+  "scenario": "batch-merge-red-gate-conflict-drop-order-and-authorship",
+  "check": "a red gate does not land the batch -- {\"pending\":true,\"opId\":\"03be7974-5182-4349-9ce9-31a3a0dab96b\",\"status\":{\"state\":\"settled\",\"gateType\":\"merge\",\"elapsedMs\":null,\"idleMs\":null,\"admittedAt\":\"2026-12-01T16:11:16.850Z\",\"outcome\":\"pass\",\"pa",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a red gate does not land the batch -- {\"pending\":true,\"opId\":\"e610bb5c-4970-4252-a32d-48caad3736f8\",\"status\":{\"state\":\"settled\",\"gateType\":\"merge\",\"elapsedMs\":null,\"idleMs\":null,\"admittedAt\":\"2026-12-01T16:13:32.166Z\",\"outcome\":\"pass\",\"pa",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a red gate does not land the batch -- {\"pending\":true,\"opId\":\"3069ae8b-0804-461a-bdce-82b2f186a4da\",\"status\":{\"state\":\"settled\",\"gateType\":\"merge\",\"elapsedMs\":null,\"idleMs\":null,\"admittedAt\":\"2026-12-01T16:15:47.440Z\",\"outcome\":\"pass\",\"pa",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ }
+]

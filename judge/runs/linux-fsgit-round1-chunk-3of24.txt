@@ -1,0 +1,42 @@
+chunk 3/24: 17 of 403 scenarios
+setup-home-templates-and-init
+board-explicit-columns-override-the-default
+db-legacy-config-history-masks-cleartext-secrets
+merge-solo-landing-commit-message-follows-the-two-project-switches
+mcp-tasks-create-guards-titles-priority-and-columns
+mcp-agent-config-writes-keep-a-human-set-permission-mode
+merge-gate-skips-a-docs-only-landing-but-not-a-code-one
+tasks-version-counter-is-content-only
+contract-responses-workspace-auditor
+e2e-archive-search-filters-server-side
+e2e-settings-platform-bounds-and-merge
+mcp-project-scoping
+orch-project-update-and-archive
+worker-message-drain-sender-and-bounds
+rest-agent-crud
+queue-human-entries-edit-reorder-delete
+tasks-update-guards-and-versioning
+
+(node:13196) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 2573ms)
+PASS  board-explicit-columns-override-the-default  a project's explicit column layout replaces the platform default and a fresh project still reads the default  (4 checks, 155ms)
+PASS  db-legacy-config-history-masks-cleartext-secrets  config history rows written before masking existed have their sessionEnv values and alert-webhook url masked in place at boot, in the route and in the stored bytes, siblings and row counts untouched, and a second boot changes nothing  (42 checks, 6454ms)
+PASS  merge-solo-landing-commit-message-follows-the-two-project-switches  a solo landing writes the four reserved trailers and the worker commit log by default, either one can be switched off on its own through the project's orchestration config, and the task still reads as merged by content with its sha in every combination  (20 checks, 99067ms)
+PASS  mcp-tasks-create-guards-titles-priority-and-columns  tasks_create refuses an unknown column leaving no card, defaults to the default lane and to p2, stores titles and bodies byte for byte, and tasks_list filters by minPriority  (15 checks, 4766ms)
+PASS  mcp-agent-config-writes-keep-a-human-set-permission-mode  once a human has set permission.mode to default or plan, an unrelated patch keeps it through every agent route, writing acceptEdits over it is refused naming the stored mode, and the Lead may not unset the key, its prefix or replace it away, while a sibling unset works; with acceptEdits or nothing stored those are allowed  (54 checks, 18732ms)
+PASS  merge-gate-skips-a-docs-only-landing-but-not-a-code-one  under a red gate command a landing that changes only files under docs/ is let through without running the gate, while a landing that changes code is refused  (3 checks, 44289ms)
+PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 4681ms)
+PASS  contract-responses-workspace-auditor  the workspace auditor's session, skill and agent-prompt reads answer with their full pinned response shapes  (5 checks, 5753ms)
+PASS  e2e-archive-search-filters-server-side  GET /api/projects/:id/archive?q= filters by agent name and id case-insensitively, reports the filtered total, treats % and _ literally, and a blank q is no filter  (13 checks, 8873ms)
+PASS  e2e-settings-platform-bounds-and-merge  platform config PATCH: bounds in raw ms, whole-ms integers, sibling preservation, group clear, mutes, clamped resolve  (45 checks, 1482ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 8824ms)
+PASS  orch-project-update-and-archive  project_update renames the manager's own project and refuses another; project_archive archives it  (7 checks, 5005ms)
+PASS  worker-message-drain-sender-and-bounds  queued agent messages from one sender coalesce into one turn up to a count and a byte bound; a different sender's message always gets its own turn  (6 checks, 34370ms)
+PASS  rest-agent-crud  agent create/rename/duplicate-name/delete  (9 checks, 44ms)
+PASS  queue-human-entries-edit-reorder-delete  the human's queued composer messages can be edited, reordered and deleted while the session is busy, and edits of missing things say so  (19 checks, 44574ms)
+PASS  tasks-update-guards-and-versioning  tasks_update moves fields without a version, demands baseVersion for a title or body write, appends instead of replacing, and refuses a truncating write, a bad title, an unknown lane and an unreasoned deferral  (38 checks, 4880ms)
+
+17/17 scenarios green, 320 checks, 0 skipped
+CHUNK 3/24 EXIT=0
+SCRIPT_EXIT=0

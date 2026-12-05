@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-card-retitled-with-an-html-entity-while-its-gate-runs-is-refused-at-the-squash-and-leaves-main-clean  a card whose title was clean when worker_merge_confirm began and gained an HTML entity over REST while the gate held is refused at the squash, leaving main, the branch, the card and the canonical working tree untouched  (9 checks, 26896ms)
+        x (1) the confirm answers not merged with the squash refusal that names the entity, whole -- expected [false,"squash subject contains an HTML entity (\"&lt;\") — would become a PERMANENT, unrewritable mainline commit subject (this has already happened once: commit fe2c1c6b). Retitle the card (tasks_update) to a clean subject, then re-confirm. Squash phase aborted before landing; canonical repo resto got [true,null]
+        x (1) one merge_rejected event is filed for the worker, under the generic squash-failure reason -- expected ["merge_failed"] got []
+        x (1) main did not move and the late file is not on it -- expected ["651430c5ef0ad320e1bdc321f0b15bfa82c5a641",false] got ["7f398edf94c2c330c468927c720d6dac2e0f7517",true]
+        x (1) the branch is kept, the card is not done and no merge_done was recorded -- expected [true,"review",0] got [false,"done",1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:13456) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-card-retitled-with-an-html-entity-while-its-gate-runs-is-refused-at-the-squash-and-leaves-main-clean: kept /tmp/judge-failures/mcp-a-card-retitled-with-an-html-entity-while-its-gate-runs-is-refused-at-the-sq-1796167673618.log
+
+EXIT=1

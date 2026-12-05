@@ -1,0 +1,519 @@
+{
+ "selected": [
+  {
+   "id": "m99-ungated-landing-check-skipped",
+   "filter": "merge-gate-interval-and-ungated",
+   "cls": "DOWNSTREAM",
+   "note": "other-line orch-worker-tools.mjs:67"
+  },
+  {
+   "id": "m188-batch-lands-on-a-red-gate",
+   "filter": "batch-merge-red-gate",
+   "cls": "DOWNSTREAM",
+   "note": "other-line b1-merge.mjs:126"
+  },
+  {
+   "id": "m252-batch-stamps-the-trailer-on-every-landed-commit",
+   "filter": "batch-merge-red-gate-conflict",
+   "cls": "DOWNSTREAM",
+   "note": "other-line b1-merge.mjs:119"
+  },
+  {
+   "id": "m253-batch-lands-newest-work-first",
+   "filter": "batch-merge-lands-oldest",
+   "cls": "DOWNSTREAM",
+   "note": "other-line b1-merge.mjs:151"
+  },
+  {
+   "id": "m254-batch-ignores-main-moving-during-the-gate",
+   "filter": "batch-merge-lands-oldest",
+   "cls": "DOWNSTREAM",
+   "note": "other-line b1-merge.mjs:193"
+  },
+  {
+   "id": "m255-batch-accepts-a-content-merge-commit",
+   "filter": "batch-merge-lands-oldest",
+   "cls": "ON-CHANGED-LINE",
+   "note": "ON-CHANGED-LINE b1-merge.mjs:170"
+  },
+  {
+   "id": "m256-batch-drops-a-main-forward-merge",
+   "filter": "batch-merge-lands-oldest",
+   "cls": "DOWNSTREAM",
+   "note": "other-line b1-merge.mjs:158"
+  },
+  {
+   "id": "m3564-batch-settle-note-counts-no-candidate-as-routed",
+   "filter": "batch-merge-lands-oldest-work-first",
+   "cls": "DOWNSTREAM",
+   "note": "other-line b1-merge.mjs:193"
+  },
+  {
+   "id": "m3565-forfeited-batch-gate-status-claims-the-batch-landed",
+   "filter": "batch-merge-lands-oldest-work-first",
+   "cls": "DOWNSTREAM",
+   "note": "other-line b1-merge.mjs:190"
+  },
+  {
+   "id": "m3566-red-batch-gate-is-recorded-as-a-pass",
+   "filter": "batch-merge-red-gate-conflict-drop-order-and-authorship",
+   "cls": "DOWNSTREAM",
+   "note": "other-line b1-merge.mjs:126"
+  },
+  {
+   "id": "m2131-a-canonical-index-lock-refusal-is-replayed-from-the-cache",
+   "filter": "merge-confirm-never-replays-a-failure-earned-while-the-branch-or-head-moved-or-a-refusal-for-a-canonical-index-lock",
+   "cls": "DOWNSTREAM",
+   "note": "other-line b1-fsgit-r4-verdicts.mjs:143"
+  },
+  {
+   "id": "m2133-a-gate-tip-moved-refusal-is-replayed-from-the-cache",
+   "filter": "merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back",
+   "cls": "DOWNSTREAM",
+   "note": "other-line b1-fsgit-r4-gatetip.mjs:61"
+  },
+  {
+   "id": "m2138-stripped-session-trailers-are-not-counted",
+   "filter": "merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip",
+   "cls": "ON-CHANGED-LINE",
+   "note": "ON-CHANGED-LINE b1-fsgit-r4-batch.mjs:103"
+  },
+  {
+   "id": "m2212-rejection-for-a-done-card-still-notifies",
+   "filter": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+   "cls": "DOWNSTREAM",
+   "note": "other-line b1-pty-r3-merge.mjs:131"
+  }
+ ],
+ "sample": [
+  {
+   "id": "m49-merge-batch-of-one-assembles",
+   "filter": "orch-merge-batch",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m97-merge-gate-off-still-gates",
+   "filter": "merge-gate-runs-refuses",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m119-squash-refusal-drops-git-error",
+   "filter": "merge-confirm-behind",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m190-worktree-conflict-never-detected",
+   "filter": "merge-review-diff-green",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m187-green-periodic-gate-keeps-the-ungated-counter",
+   "filter": "merge-gate-interval-counter",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m197-green-gate-keeps-the-last-failure",
+   "filter": "merge-gate-interval-owed",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m226-docs-only-diff-is-no-longer-inert",
+   "filter": "merge-gate-skips-a-docs-only",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m247-quarantine-family-control",
+   "filter": "merge-quarantine-",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m242-batch-index-lock-refusal-unflagged",
+   "filter": "merge-quarantine-batch-present-index-lock",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m251-owed-gate-ignored-under-a-wide-interval",
+   "filter": "merge-gate-red-owed-gate-forces",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m316-batch-landing-trailer-order-swapped",
+   "filter": "contract-batch-landing",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m668-merge-batch-open-to-foreign-workers",
+   "filter": "mcp-merge-by-a-foreign-manager",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2673-solo-landing-stamps-no-gate-op-id",
+   "filter": "mcp-merge-gate-provenance",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m1242-edited-worktree-is-removed-after-a-landing",
+   "filter": "merge-batch-retains-a-worktree-edited-during-the-gate",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m1370-solo-landing-writes-no-started-marker",
+   "filter": "db-landing-writes",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2304-the-merge-done-event-names-no-landed-commit",
+   "filter": "db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-again-adds-none",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2166-a-batch-candidate-cut-from-another-lineage-is-not-set-aside-before-assembly",
+   "filter": "merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m3034-landing-a-worker-no-longer-drops-its-queued-report-copies",
+   "filter": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m3040-a-batch-landing-no-longer-drops-the-landed-workers-queued-report-copies",
+   "filter": "report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m1895-landing-a-worker-drops-no-report-note",
+   "filter": "pty-landing-a-worker-drops-every-queued-report-note-of-that-worker-and-no-others-and-a-review-drops-none",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2207-rejection-note-leaves-out-the-steps-line",
+   "filter": "pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2235-gate-child-gets-no-project-work-dir",
+   "filter": "pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2339-merge-rejection-note-carries-no-trigger-line",
+   "filter": "pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2512-out-of-band-landing-does-not-silence-the-rejection-note",
+   "filter": "pty-merge-whose-gate-lands-the-branch-itself-and-fails-records-the-rejection-but-tells-the-manager-nothing",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  }
+ ],
+ "excluded": [
+  {
+   "id": "m96-merge-gate-interval-never-due",
+   "filter": "merge-gate-interval-and-ungated",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m98-confirmed-merge-skips-the-gate",
+   "filter": "merge-gate-runs-refuses",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m186-confirm-keeps-the-landed-worktree",
+   "filter": "merge-review-diff-green",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m196-default-merge-review-leaks-the-patch",
+   "filter": "merge-review-diff-green",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m198-red-periodic-gate-owes-nothing",
+   "filter": "merge-gate-interval-owed",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m199-gate-next-owes-nothing",
+   "filter": "merge-gate-interval-owed",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m245-batch-index-lock-outcome-is-cached",
+   "filter": "merge-quarantine-batch-present-index-lock",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m3561-merge-confirm-marks-every-fresh-run-as-an-identity-mismatch",
+   "filter": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated",
+   "cls": "UPSTREAM",
+   "note": "other-line b1-pty-r3-merge.mjs:112"
+  },
+  {
+   "id": "m3562-merge-confirm-fresh-run-drops-the-cached-verdict-identity",
+   "filter": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated",
+   "cls": "UPSTREAM",
+   "note": "other-line b1-pty-r3-merge.mjs:116"
+  },
+  {
+   "id": "m3563-merge-confirm-fresh-run-drops-the-current-identity",
+   "filter": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated",
+   "cls": "UPSTREAM",
+   "note": "other-line b1-pty-r3-merge.mjs:112"
+  },
+  {
+   "id": "m317-batch-landing-trailers-off-for-the-primary-repo",
+   "filter": "contract-batch-landing",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m667-merge-review-open-to-any-manager",
+   "filter": "mcp-merge-by-a-foreign-manager",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m669-merge-confirm-open-to-any-manager",
+   "filter": "mcp-merge-by-a-foreign-manager",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2674-solo-landing-stamps-no-gated-head",
+   "filter": "mcp-merge-gate-provenance",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m1371-solo-landing-marker-names-a-branch",
+   "filter": "db-landing-writes",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m1372-batch-landing-marker-is-not-marked-as-a-batch",
+   "filter": "db-landing-writes",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2120-a-moved-branch-tip-after-the-gate-is-not-refused-before-the-squash",
+   "filter": "merge-confirm-refuses-a-pass-when-a-commit-landed-on-the-branch-during-the-gate",
+   "cls": "UPSTREAM",
+   "note": "other-line b1-fsgit-r4-gatetip.mjs:28"
+  },
+  {
+   "id": "m2121-a-branch-that-left-the-gated-commit-and-came-back-is-not-refused",
+   "filter": "merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back",
+   "cls": "UPSTREAM",
+   "note": "other-line b1-fsgit-r4-gatetip.mjs:55"
+  },
+  {
+   "id": "m2122-a-round-trip-refusal-is-never-labelled-moved-and-back",
+   "filter": "merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back",
+   "cls": "UPSTREAM",
+   "note": "other-line b1-fsgit-r4-gatetip.mjs:56"
+  },
+  {
+   "id": "m2129-the-verdict-identity-ignores-the-main-tip",
+   "filter": "merge-confirm-replays-a-rejection-only-while-nothing-it-depends-on-moved",
+   "cls": "UPSTREAM",
+   "note": "other-line b1-fsgit-r4-verdicts.mjs:71"
+  },
+  {
+   "id": "m2130-a-squash-refusal-is-replayed-from-the-cache",
+   "filter": "merge-confirm-replays-a-rejection-only-while-nothing-it-depends-on-moved",
+   "cls": "UPSTREAM",
+   "note": "other-line b1-fsgit-r4-verdicts.mjs:91"
+  },
+  {
+   "id": "m2137-a-workers-session-trailer-is-not-stripped",
+   "filter": "merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip",
+   "cls": "UPSTREAM",
+   "note": "other-line b1-fsgit-r4-batch.mjs:102"
+  },
+  {
+   "id": "m2139-a-tip-that-would-land-unreadable-is-landed",
+   "filter": "merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip",
+   "cls": "UPSTREAM",
+   "note": "other-line b1-fsgit-r4-batch.mjs:100"
+  },
+  {
+   "id": "m2140-a-form-feed-only-first-paragraph-is-predicted-blank",
+   "filter": "merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip",
+   "cls": "UPSTREAM",
+   "note": "other-line b1-fsgit-r4-batch.mjs:100"
+  },
+  {
+   "id": "m2152-a-gate-identity-void-is-never-flagged",
+   "filter": "merge-confirm-never-replays-a-failure-earned-while-the-branch-or-head-moved-or-a-refusal-for-a-canonical-index-lock",
+   "cls": "recorded-label-not-found",
+   "note": "recorded-label-not-found"
+  },
+  {
+   "id": "m3035-landing-a-worker-drops-every-workers-queued-report-copies",
+   "filter": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m3036-the-copies-a-landing-drops-leave-their-stored-messages-unhandled",
+   "filter": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m3056-a-landing-hands-the-dropped-report-copies-off-latest-first",
+   "filter": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m3057-a-landing-also-drops-the-queued-messages-that-carry-no-report-id",
+   "filter": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m1896-landing-a-worker-drops-every-workers-report-notes",
+   "filter": "pty-landing-a-worker-drops-every-queued-report-note-of-that-worker-and-no-others-and-a-review-drops-none",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2208-rejection-note-never-says-the-failing-line-is-one-of-several",
+   "filter": "pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2209-rejection-note-leaves-out-the-gate-output-tail",
+   "filter": "pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2210-rejection-note-with-no-marker-claims-a-failing-test",
+   "filter": "pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2211-repeat-rejection-of-the-same-commit-notifies-again",
+   "filter": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+   "cls": "UPSTREAM",
+   "note": "other-line b1-pty-r3-merge.mjs:118"
+  },
+  {
+   "id": "m2213-rejection-dedupe-ignores-which-commit-failed",
+   "filter": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+   "cls": "UPSTREAM",
+   "note": "other-line b1-pty-r3-merge.mjs:124"
+  },
+  {
+   "id": "m2218-rejection-note-names-no-failing-test-after-its-label",
+   "filter": "pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m1897-reviewing-a-branch-drops-its-report-notes",
+   "filter": "pty-landing-a-worker-drops-every-queued-report-note-of-that-worker-and-no-others-and-a-review-drops-none",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2236-every-gate-child-gets-the-same-op-id",
+   "filter": "pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2237-gate-stamp-drops-the-callers-own-env-override",
+   "filter": "pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2238-gate-child-env-override-clobbers-the-git-prompt-guard",
+   "filter": "pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2340-worker-gate-failed-note-carries-no-trigger-line",
+   "filter": "pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2341-trigger-line-names-cards-watching-other-test-files",
+   "filter": "pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2342-trigger-line-says-logs-expire-by-elapsed-time",
+   "filter": "pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2345-gate-child-work-dir-is-the-project-worktree-root",
+   "filter": "pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  },
+  {
+   "id": "m2513-every-rejection-note-is-silenced",
+   "filter": "pty-merge-whose-gate-lands-the-branch-itself-and-fails-records-the-rejection-but-tells-the-manager-nothing",
+   "cls": "unrecorded",
+   "note": "unrecorded"
+  }
+ ],
+ "picked": [
+  "m49-merge-batch-of-one-assembles",
+  "m119-squash-refusal-drops-git-error",
+  "m187-green-periodic-gate-keeps-the-ungated-counter",
+  "m226-docs-only-diff-is-no-longer-inert",
+  "m242-batch-index-lock-refusal-unflagged",
+  "m316-batch-landing-trailer-order-swapped",
+  "m2673-solo-landing-stamps-no-gate-op-id",
+  "m1370-solo-landing-writes-no-started-marker",
+  "m2166-a-batch-candidate-cut-from-another-lineage-is-not-set-aside-before-assembly",
+  "m3040-a-batch-landing-no-longer-drops-the-landed-workers-queued-report-copies",
+  "m2207-rejection-note-leaves-out-the-steps-line"
+ ]
+}

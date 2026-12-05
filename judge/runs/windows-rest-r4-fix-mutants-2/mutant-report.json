@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m2045-approved-request-counts-a-denial",
+  "firstPass": "killed",
+  "scenario": "rest-card-policy-approved-request-counts-only-a-human-authorization",
+  "check": "(A1) the authorized card is met, the denied and the unanswered stay unmet -- expected [\"met\",\"unmet\",\"unmet\"] got [\"met\",\"met\",\"unmet\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A1) the authorized card is met, the denied and the unanswered stay unmet -- expected [\"met\",\"unmet\",\"unmet\"] got [\"met\",\"met\",\"unmet\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A1) the authorized card is met, the denied and the unanswered stay unmet -- expected [\"met\",\"unmet\",\"unmet\"] got [\"met\",\"met\",\"unmet\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0cee7ed8ca25a60f1800ccc232c6e75caf754e8b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:02:08.425Z"
+ },
+ {
+  "id": "m2055-switch-now-nudges-workers",
+  "firstPass": "killed",
+  "scenario": "rest-harness-switch-now-nudges-no-worker-and-refuses-an-unknown-project-and-a-codex-fleet-default",
+  "check": "(1) a fleet call answers 200 with nobody nudged, skipped or blocked -- expected [200,[],[],[],0] got [200,[],[\"f3d28622-a002-44ce-b8d3-d478e6463f7c\"],[],0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a fleet call answers 200 with nobody nudged, skipped or blocked -- expected [200,[],[],[],0] got [200,[],[\"21ccb12e-0913-46f6-a209-47378233573b\"],[],0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a fleet call answers 200 with nobody nudged, skipped or blocked -- expected [200,[],[],[],0] got [200,[],[\"058a6fd2-7f41-4ae5-b5e5-215ba91c6562\"],[],0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0cee7ed8ca25a60f1800ccc232c6e75caf754e8b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:02:08.425Z"
+ },
+ {
+  "id": "m2058-session-clear-keeps-the-bailed-marker",
+  "firstPass": "killed",
+  "scenario": "rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes",
+  "check": "(A) the per-session clear answers 200 with the bailed marker cleared on the response and the row -- expected [200,null,null] got [200,\"2026-11-22T01:31:21.257Z\",\"2026-11-22T01:31:21.257Z\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the per-session clear answers 200 with the bailed marker cleared on the response and the row -- expected [200,null,null] got [200,\"2026-11-22T01:31:59.709Z\",\"2026-11-22T01:31:59.709Z\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the per-session clear answers 200 with the bailed marker cleared on the response and the row -- expected [200,null,null] got [200,\"2026-11-22T01:32:38.151Z\",\"2026-11-22T01:32:38.151Z\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0cee7ed8ca25a60f1800ccc232c6e75caf754e8b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:02:08.425Z"
+ },
+ {
+  "id": "m2059-audit-wave-ignores-worker-events",
+  "firstPass": "killed",
+  "scenario": "rest-audit-timelines-and-diff-replay-a-planted-recycled-wave",
+  "check": "(model) the wave holds the manager's 7 events plus the worker-keyed send, once each -- expected [\"wave\",\"au-m1\",8,1] got [\"wave\",\"au-m1\",7,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(model) the wave holds the manager's 7 events plus the worker-keyed send, once each -- expected [\"wave\",\"au-m1\",8,1] got [\"wave\",\"au-m1\",7,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(model) the wave holds the manager's 7 events plus the worker-keyed send, once each -- expected [\"wave\",\"au-m1\",8,1] got [\"wave\",\"au-m1\",7,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0cee7ed8ca25a60f1800ccc232c6e75caf754e8b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:02:08.425Z"
+ },
+ {
+  "id": "m2240-audit-diff-never-resolves-a-predecessor",
+  "firstPass": "killed",
+  "scenario": "rest-audit-timelines-and-diff-replay-a-planted-recycled-wave",
+  "check": "(rest) with b omitted the predecessor is the manager it was recycled from -- expected [200,\"au-m1\",\"au-m0\"] got [400,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(rest) with b omitted the predecessor is the manager it was recycled from -- expected [200,\"au-m1\",\"au-m0\"] got [400,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(rest) with b omitted the predecessor is the manager it was recycled from -- expected [200,\"au-m1\",\"au-m0\"] got [400,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0cee7ed8ca25a60f1800ccc232c6e75caf754e8b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:02:08.425Z"
+ },
+ {
+  "id": "m2242-watermark-reset-never-adopts-the-live-head",
+  "firstPass": "killed",
+  "scenario": "rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head",
+  "check": "(H) on a git repo the reset answers reset true and the event's adopted trust is the repo's real checked-out branch and tip -- expected [{\"reset\":true},{\"branch\":\"master\",\"sha\":\"b6e9a2fd8f4e6460fa902e9",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(H) on a git repo the reset answers reset true and the event's adopted trust is the repo's real checked-out branch and tip -- expected [{\"reset\":true},{\"branch\":\"master\",\"sha\":\"12adea935ddf39e9b884c7c",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(H) on a git repo the reset answers reset true and the event's adopted trust is the repo's real checked-out branch and tip -- expected [{\"reset\":true},{\"branch\":\"master\",\"sha\":\"15fc29f2f79698e4a3e0f14",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0cee7ed8ca25a60f1800ccc232c6e75caf754e8b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:02:08.425Z"
+ }
+]

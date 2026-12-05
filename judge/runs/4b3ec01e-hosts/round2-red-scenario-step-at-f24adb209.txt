@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2950072KB min=2621440KB waited=0s at 2026-12-04T22:56:46.720Z
+file:///<home>/.loom/tmp/scratch/a9e013da-4b81-41f9-acc8-b473a46c2ba4/r2/judge/traceability/scenario-step.mjs:74
+  if (gaps.length) throw new Error(`section 7 does not own ${gaps.length} inventory entries: ${gaps.join(", ")}`);
+                         ^
+
+Error: section 7 does not own 6 inventory entries: route /api/hosts, route /api/hosts/probe-key, route /api/hosts/:id, route /api/hosts/:id/doctor, route /api/hosts/:id/jobs, route /api/hosts/:id/jobs/:name
+    at checkInventoryCovered (file:///<home>/.loom/tmp/scratch/a9e013da-4b81-41f9-acc8-b473a46c2ba4/r2/judge/traceability/scenario-step.mjs:74:26)
+    at classifyAll (file:///<home>/.loom/tmp/scratch/a9e013da-4b81-41f9-acc8-b473a46c2ba4/r2/judge/traceability/scenario-step.mjs:239:3)
+    at main (file:///<home>/.loom/tmp/scratch/a9e013da-4b81-41f9-acc8-b473a46c2ba4/r2/judge/traceability/scenario-step.mjs:288:46)
+    at file:///<home>/.loom/tmp/scratch/a9e013da-4b81-41f9-acc8-b473a46c2ba4/r2/judge/traceability/scenario-step.mjs:314:101
+    at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.16.0
+EXIT=1

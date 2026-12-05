@@ -1,0 +1,8 @@
+{
+  "name": "Alpha",
+  "startupPrompt": "hi",
+  "position": 0,
+  "profileId": null,
+  "endpoint": false,
+  "ioSchema": null
+}

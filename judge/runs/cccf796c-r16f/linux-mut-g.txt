@@ -1,0 +1,8 @@
+SKIP m3293-an-explained-move-is-an-alert  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+SKIP m3294-a-raw-write-over-trailered-commits-carries-other-evidence  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+SKIP m3300-the-boot-check-stores-the-watermark-only-on-first-sight  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+OK   m3558-a-landing-writes-no-worker-branch  exit=1  killed (rule-3 confirmed) by db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed: x it wrote a row with the squash commit, the worker's head and its branch beside the untouched old rows -- expected [{"tip":"1111111111111111111111111  137s
+OK   m3559-a-clean-boot-over-a-stored-watermark-does-not-store  exit=1  killed (rule-3 confirmed) by db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing: x a human commit made while down files nothing at boot and the watermark moves to it -- expected [0,"929ccdf1c5c4b116d96118329c2020d442af8297"] got [0  566s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 3 skipped (requirement)
+EXIT=0

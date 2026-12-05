@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion  session_message to a session still live but already recycled answers dropped with replacedBy, files one audit event naming the successor, and delivers, redirects and boards nothing, from the Lead and from the companion; a dead successor's own address boards  (13 checks, 45343ms)
+        x one session_message event was filed on the predecessor, by the Lead's session, naming the successor -- expected [["e7dc5e65-360f-4400-8abb-5020c94854c3"],["1177003f-42d1-4d47-acd4-d43b2f3be88f"]] got [[null],["1177003f-42d1-4d47-acd4-d43b2f3be88f"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:27544) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion: kept <home>\AppData\Local\Temp\judge-failures\pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it--1796190553961.log
+
+EXIT=1

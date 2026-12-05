@@ -1,0 +1,126 @@
+# card 016eacf5 run 'final', commit 9ecd897dc555aa91efd53e598dd9910e452c5e1f, patch none
+# box MemAvailable: 11136812 kB
+## cargo fmt --check
+fmt exit=0
+## cargo clippy --workspace --all-targets --locked -- -D warnings
+   Compiling tracing-attributes v0.1.31
+   Compiling thiserror-impl v1.0.69
+    Checking ppv-lite86 v0.2.21
+    Checking matchers v0.2.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling futures-macro v0.3.34
+   Compiling ref-cast-impl v1.0.27
+    Checking rand_chacha v0.9.0
+    Checking tracing v0.1.44
+   Compiling schemars_derive v1.2.3
+    Checking rand v0.9.5
+    Checking tokio v1.54.1
+   Compiling async-trait v0.1.92
+    Checking filedescriptor v0.8.3
+    Checking futures-util v0.3.34
+    Checking portable-pty v0.9.0
+    Checking tracing-subscriber v0.3.23
+    Checking zerofrom v0.1.8
+    Checking yoke v0.8.4
+    Checking tungstenite v0.29.0
+    Checking zerovec v0.11.9
+    Checking zerotrie v0.2.5
+    Checking tinystr v0.8.5
+    Checking potential_utf v0.1.6
+    Checking icu_collections v2.4.0
+    Checking icu_locale_core v2.4.0
+    Checking chrono v0.4.45
+    Checking serde_urlencoded v0.7.1
+    Checking icu_provider v2.4.0
+    Checking icu_properties v2.4.0
+    Checking icu_normalizer v2.4.0
+    Checking futures-executor v0.3.34
+    Checking sse-stream v0.2.6
+    Checking futures v0.3.34
+    Checking schemars v1.2.3
+    Checking idna_adapter v1.2.2
+    Checking idna v1.1.0
+    Checking url v2.5.8
+    Checking tokio-stream v0.1.19
+    Checking tokio-util v0.7.20
+    Checking hyper v1.12.0
+    Checking tower v0.5.3
+    Checking tokio-tungstenite v0.29.0
+    Checking loom-pty v0.0.0 (<home>/loom-judge/r-016eacf5-54346290/crates/loom-pty)
+    Checking loom-contract v0.0.0 (<home>/loom-judge/r-016eacf5-54346290/crates/loom-contract)
+    Checking hyper-util v0.1.21
+    Checking axum v0.8.9
+    Checking rusqlite v0.43.0
+    Checking loom-store v0.0.0 (<home>/loom-judge/r-016eacf5-54346290/crates/loom-store)
+    Checking loom-keys v0.0.0 (<home>/loom-judge/r-016eacf5-54346290/crates/loom-keys)
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/r-016eacf5-54346290/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-016eacf5-54346290/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/r-016eacf5-54346290/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.65s
+clippy exit=0
+## cargo test --workspace --locked --no-fail-fast
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/loom-2e4f4ce97fe72a27)
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/main.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/loom-5e8f64a2d54e1934)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/boot_order.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/boot_order-4cb9e7e0fe37c9c8)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+     Running tests/env_manifest.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/env_manifest-73f6e646682daea5)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+     Running tests/gitignore.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/gitignore-5e068b2649efacea)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/loom_authz-185255d569f3ed7d)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/loom_contract-55be4b8e81ab199b)
+test result: ok. 84 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/config_tiers.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/config_tiers-0edcc5d87e1beaa9)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+     Running tests/config_vectors.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/config_vectors-1c1fadc5cfaf147e)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+     Running tests/validator_vectors.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/validator_vectors-7b9bd7ea2d4f0831)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/loom_gateway-1a229b4c6c53ad4c)
+test result: ok. 126 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.25s
+     Running tests/gateway.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/gateway-33d145d036842be0)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/loom_keys-460d0c4d1ccd106e)
+test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/loom_mcp-68b1208a8f92087c)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/loom_pty-be8033e7b87d2071)
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/containment.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/containment-7d523ac202b3ee9f)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.27s
+     Running tests/windows_console_helper.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/windows_console_helper-82d7a1ab2bd68309)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/windows_containment.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/windows_containment-80e68578d1a36128)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/loom_store-ce5302627bbcc78d)
+test result: ok. 413 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.98s
+     Running tests/two_process.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/two_process-bcc9745601f3cf48)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+     Running unittests src/main.rs (<home>/loom-judge/r-016eacf5-54346290-target/debug/deps/xtask-2f33d1e4877bd5dc)
+test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test exit=0
+## cargo --locked xtask ci
+xtask check: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+xtask ci: ok
+xtask exit=0
+# run dir removed

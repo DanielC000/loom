@@ -1,0 +1,2048 @@
+{
+ "base64Decode": [
+  {
+   "input": "QUJD",
+   "hex": "414243"
+  },
+  {
+   "input": "QUJDRA==",
+   "hex": "41424344"
+  },
+  {
+   "input": "QUJDRA",
+   "hex": "41424344"
+  },
+  {
+   "input": "QUJDR",
+   "hex": "414243"
+  },
+  {
+   "input": "QU JD\n",
+   "hex": "414243"
+  },
+  {
+   "input": "QU!JD",
+   "hex": "414243"
+  },
+  {
+   "input": "Q=UJD",
+   "hex": ""
+  },
+  {
+   "input": "QUJD=RA",
+   "hex": "414243"
+  },
+  {
+   "input": "QUJD====RA",
+   "hex": "414243"
+  },
+  {
+   "input": "-_-_",
+   "hex": "fbffbf"
+  },
+  {
+   "input": "+/+/",
+   "hex": "fbffbf"
+  },
+  {
+   "input": "QUJDRA=",
+   "hex": "41424344"
+  },
+  {
+   "input": "Q",
+   "hex": ""
+  },
+  {
+   "input": "QU",
+   "hex": "41"
+  },
+  {
+   "input": "QUJ",
+   "hex": "4142"
+  },
+  {
+   "input": "A",
+   "hex": ""
+  },
+  {
+   "input": "",
+   "hex": ""
+  },
+  {
+   "input": "=",
+   "hex": ""
+  },
+  {
+   "input": "QUJDRA==QUJD",
+   "hex": "41424344"
+  },
+  {
+   "input": "é",
+   "hex": ""
+  },
+  {
+   "input": "QUJDé",
+   "hex": "414243"
+  },
+  {
+   "input": "QUJ=D",
+   "hex": "4142"
+  },
+  {
+   "input": "😀QUJD",
+   "hex": ""
+  },
+  {
+   "input": "QU😀JD",
+   "hex": "41"
+  },
+  {
+   "input": "QUJD😀",
+   "hex": "414243"
+  },
+  {
+   "input": "ĀQUJD",
+   "hex": "414243"
+  },
+  {
+   "input": "中QUJD",
+   "hex": "f90509"
+  },
+  {
+   "input": "QU中JD",
+   "hex": "414f89"
+  },
+  {
+   "input": "ŁłŃń",
+   "hex": "001083"
+  },
+  {
+   "input": "!!QUJD",
+   "hex": "414243"
+  }
+ ],
+ "hexDecode": [
+  {
+   "input": "00ff",
+   "hex": "00ff"
+  },
+  {
+   "input": "0",
+   "hex": ""
+  },
+  {
+   "input": "0g",
+   "hex": ""
+  },
+  {
+   "input": "abc",
+   "hex": "ab"
+  },
+  {
+   "input": "ab0xcd",
+   "hex": "ab"
+  },
+  {
+   "input": "ABCDEF",
+   "hex": "abcdef"
+  },
+  {
+   "input": "é0",
+   "hex": ""
+  },
+  {
+   "input": "00 11",
+   "hex": "00"
+  },
+  {
+   "input": "",
+   "hex": ""
+  },
+  {
+   "input": "zz",
+   "hex": ""
+  },
+  {
+   "input": "0x00",
+   "hex": ""
+  },
+  {
+   "input": "0011223",
+   "hex": "001122"
+  },
+  {
+   "input": "İı",
+   "hex": "01"
+  },
+  {
+   "input": "00😀",
+   "hex": "00"
+  },
+  {
+   "input": "0011😀",
+   "hex": "0011"
+  },
+  {
+   "input": "é00",
+   "hex": ""
+  }
+ ],
+ "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+ "hashes": [
+  {
+   "salt": "",
+   "secret": "",
+   "hash": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
+   "verifies": true
+  },
+  {
+   "salt": "",
+   "secret": "s",
+   "hash": "98c9df336c4713dc985e8fb26849f03bef77670ac3a9c81c1666363d7815ffc5",
+   "verifies": true
+  },
+  {
+   "salt": "",
+   "secret": "abc.def",
+   "hash": "c036440547ed41c54f464253539dafa41298e488678030c565ba92680704a25b",
+   "verifies": true
+  },
+  {
+   "salt": "",
+   "secret": "ünïcode✓",
+   "hash": "c30037bb3b4de53eebb699fad0371fe9a87641d3378d6a0cc2326fa6bff5e204",
+   "verifies": true
+  },
+  {
+   "salt": "",
+   "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "42632f25feb2c0226545043af99ba6bce585e16effacd05a09aa233d34df9d19",
+   "verifies": true
+  },
+  {
+   "salt": "00",
+   "secret": "",
+   "hash": "08637c55cc73186512b36d56e4e991d60c2a0001027576c958503dffe2b90e00",
+   "verifies": true
+  },
+  {
+   "salt": "00",
+   "secret": "s",
+   "hash": "b07edc2680c04f9cd39d6675a8a616503f86d47fd08383c72583662622c56896",
+   "verifies": true
+  },
+  {
+   "salt": "00",
+   "secret": "abc.def",
+   "hash": "eb6a5c1e35a24d57ebcc36b20bc4f914a21b23e2be63dbb06d42573a1842848c",
+   "verifies": true
+  },
+  {
+   "salt": "00",
+   "secret": "ünïcode✓",
+   "hash": "f4ac20119281cbb6b97b9d1cb370c7346d07e782a0507f5e189da21195e8224e",
+   "verifies": true
+  },
+  {
+   "salt": "00",
+   "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "63cc14f8afc26364cb91deac9e28b3af0b325d8ca21d2d39257d11200d14dbea",
+   "verifies": true
+  },
+  {
+   "salt": "0123456789abcdef0123456789abcdef",
+   "secret": "",
+   "hash": "1932461de32133493f6b16f2121df6b1f595978a4063ceda4d290697ec5b5c16",
+   "verifies": true
+  },
+  {
+   "salt": "0123456789abcdef0123456789abcdef",
+   "secret": "s",
+   "hash": "2bdf13bd223d26b6ee759991e223f467eff994b507334145fef50c1ae9a6e7c2",
+   "verifies": true
+  },
+  {
+   "salt": "0123456789abcdef0123456789abcdef",
+   "secret": "abc.def",
+   "hash": "7818f6c6581251efb5dea99bc7d239174e54716fa5053b12e48dd4406d4a7030",
+   "verifies": true
+  },
+  {
+   "salt": "0123456789abcdef0123456789abcdef",
+   "secret": "ünïcode✓",
+   "hash": "41a29c13f01eb9efaf9e0bc08deed25b3faa808301c84564c298b0f55071b983",
+   "verifies": true
+  },
+  {
+   "salt": "0123456789abcdef0123456789abcdef",
+   "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "c786a78ec11330368e864a988456343eff2eaf29b1b314eaa59acb7df96791ab",
+   "verifies": true
+  },
+  {
+   "salt": "salt.with.dots",
+   "secret": "",
+   "hash": "e30132c4971461c05c3159a341455867c62b4f7ccf3b5d88c6de5381d8536c74",
+   "verifies": true
+  },
+  {
+   "salt": "salt.with.dots",
+   "secret": "s",
+   "hash": "7041b220848e3298e05dc7c878dc0fbcf05734434093c3c4de6767f6e2b209cc",
+   "verifies": true
+  },
+  {
+   "salt": "salt.with.dots",
+   "secret": "abc.def",
+   "hash": "5d73f20bb3f50114fadfdd6afada9b5c36ec7e732a75a62b0493612c97a64b70",
+   "verifies": true
+  },
+  {
+   "salt": "salt.with.dots",
+   "secret": "ünïcode✓",
+   "hash": "8e18668ba78a1a9912cdc0ca19e5613cee79e1a708e2fdcba61317ba74e83c73",
+   "verifies": true
+  },
+  {
+   "salt": "salt.with.dots",
+   "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "4397749b300728c79affb610dffffffa53d43f30a338210203a0d21226a138da",
+   "verifies": true
+  },
+  {
+   "salt": "é-salt",
+   "secret": "",
+   "hash": "ac37fb71a4c076d7787d7a961f3941568d4ddbb65130e969c5f6cbcd9eddb933",
+   "verifies": true
+  },
+  {
+   "salt": "é-salt",
+   "secret": "s",
+   "hash": "def1120438d17ef6aea8d0f026a9bfd2497cbf20b51dc4b34969ae891d1ff301",
+   "verifies": true
+  },
+  {
+   "salt": "é-salt",
+   "secret": "abc.def",
+   "hash": "905f3bc9f52b043e046d9a91efa61b68c0179742cc78feca7ceb0d849c67b242",
+   "verifies": true
+  },
+  {
+   "salt": "é-salt",
+   "secret": "ünïcode✓",
+   "hash": "9c2bc4289d4f08f22b6400188778ef0cefcc989a884f45d5ee209a886527272f",
+   "verifies": true
+  },
+  {
+   "salt": "é-salt",
+   "secret": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "1ef26c59b05b30dcb2fe35c52924c526e0f58c2e0940e0db3dc9a0da94709991",
+   "verifies": true
+  }
+ ],
+ "verify": [
+  {
+   "secret": "abc.def",
+   "salt": "00",
+   "stored": "eb6a5c1e35a24d57ebcc36b20bc4f914a21b23e2be63dbb06d42573a1842848c",
+   "ok": true
+  },
+  {
+   "secret": "abc.def",
+   "salt": "00",
+   "stored": "EB6A5C1E35A24D57EBCC36B20BC4F914A21B23E2BE63DBB06D42573A1842848C",
+   "ok": true
+  },
+  {
+   "secret": "abc.def",
+   "salt": "00",
+   "stored": "eb6a5c1e35a24d57ebcc36b20bc4f914a21b23e2be63dbb06d42573a1842848czz",
+   "ok": true
+  },
+  {
+   "secret": "abc.def",
+   "salt": "00",
+   "stored": "eb6a5c1e35a24d57ebcc36b20bc4f914a21b23e2be63dbb06d42573a1842848c0",
+   "ok": true
+  },
+  {
+   "secret": "abc.def",
+   "salt": "00",
+   "stored": "eb6a5c1e35a24d57ebcc36b20bc4f914a21b23e2be63dbb06d42573a1842848caa",
+   "ok": false
+  },
+  {
+   "secret": "abc.def",
+   "salt": "00",
+   "stored": "eb6a5c1e35a24d57ebcc36b20bc4f914a21b23e2be63dbb06d42573a184284",
+   "ok": false
+  },
+  {
+   "secret": "abc.def",
+   "salt": "00",
+   "stored": "eb6a5c1e35a24d57ebcc36b20bc4f914a21b23e2be63dbb06d42573a1842848",
+   "ok": false
+  },
+  {
+   "secret": "abc.def",
+   "salt": "00",
+   "stored": "eb6a5c1e35a24d57ebcczzb20bc4f914a21b23e2be63dbb06d42573a1842848c",
+   "ok": false
+  },
+  {
+   "secret": "abc.def",
+   "salt": "00",
+   "stored": "",
+   "ok": false
+  },
+  {
+   "secret": "abc.def",
+   "salt": "00",
+   "stored": "zz",
+   "ok": false
+  },
+  {
+   "secret": "abc.def",
+   "salt": "00",
+   "stored": " eb6a5c1e35a24d57ebcc36b20bc4f914a21b23e2be63dbb06d42573a1842848c",
+   "ok": false
+  },
+  {
+   "secret": "other",
+   "salt": "00",
+   "stored": "eb6a5c1e35a24d57ebcc36b20bc4f914a21b23e2be63dbb06d42573a1842848c",
+   "ok": false
+  },
+  {
+   "secret": "abc.def",
+   "salt": "other",
+   "stored": "eb6a5c1e35a24d57ebcc36b20bc4f914a21b23e2be63dbb06d42573a1842848c",
+   "ok": false
+  }
+ ],
+ "parse": [
+  {
+   "token": "",
+   "apiKey": null,
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_",
+   "apiKey": null,
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_a",
+   "apiKey": null,
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_a.",
+   "apiKey": null,
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_.b",
+   "apiKey": null,
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_a.b",
+   "apiKey": {
+    "id": "a",
+    "secret": "b"
+   },
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_a.b.c",
+   "apiKey": {
+    "id": "a",
+    "secret": "b.c"
+   },
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_a..b",
+   "apiKey": {
+    "id": "a",
+    "secret": ".b"
+   },
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_id.sec",
+   "apiKey": {
+    "id": "id",
+    "secret": "sec"
+   },
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_ab.c",
+   "apiKey": {
+    "id": "ab",
+    "secret": "c"
+   },
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lgw_a.b",
+   "apiKey": null,
+   "pairing": null,
+   "gateway": {
+    "id": "a",
+    "secret": "b"
+   }
+  },
+  {
+   "token": "pair_a.b",
+   "apiKey": null,
+   "pairing": {
+    "id": "a",
+    "secret": "b"
+   },
+   "gateway": null
+  },
+  {
+   "token": "pair_a.",
+   "apiKey": null,
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "LRK_a.b",
+   "apiKey": null,
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": " lrk_a.b",
+   "apiKey": null,
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_a.b ",
+   "apiKey": {
+    "id": "a",
+    "secret": "b "
+   },
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_é.ü",
+   "apiKey": {
+    "id": "é",
+    "secret": "ü"
+   },
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_a.é",
+   "apiKey": {
+    "id": "a",
+    "secret": "é"
+   },
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_a.😀",
+   "apiKey": {
+    "id": "a",
+    "secret": "😀"
+   },
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lrk_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "apiKey": {
+    "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "secret": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   },
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lgw_x.y.z",
+   "apiKey": null,
+   "pairing": null,
+   "gateway": {
+    "id": "x",
+    "secret": "y.z"
+   }
+  },
+  {
+   "token": "pair_.y",
+   "apiKey": null,
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "lgw_.",
+   "apiKey": null,
+   "pairing": null,
+   "gateway": null
+  },
+  {
+   "token": "xlrk_a.b",
+   "apiKey": null,
+   "pairing": null,
+   "gateway": null
+  }
+ ],
+ "mintShape": {
+  "apiKey": 56,
+  "apiKeySecretLen": 43,
+  "saltLen": 32,
+  "hashLen": 64,
+  "gatewayPrefix": "lgw_",
+  "pairingPrefix": "pair_"
+ },
+ "envelopes": [
+  {
+   "plaintext": "",
+   "blob": "v1:T9nnqTjrr/dcs9y2:eTSiWUNKeB4Uh3JwItb4+w==:",
+   "ctLen": 0
+  },
+  {
+   "plaintext": "a",
+   "blob": "v1:Qa6hyX78JHMfCd2X:BK+IoagbhChKVC1m2fCyBA==:hA==",
+   "ctLen": 1
+  },
+  {
+   "plaintext": "bot:123456:TELEGRAM-token",
+   "blob": "v1:iV5MGPAe04bKHXWG:MXRPn9ENwYqthhtBf7Xl3g==:M3dMTy0WEChVEJ77yLP18TMtvaH+J728VA==",
+   "ctLen": 25
+  },
+  {
+   "plaintext": "ünïcode ✓ 😀",
+   "blob": "v1:aT4CZtW1gV1lQ/6R:3DBUf17Rm/CI7MHD1gNaww==:DyfGPpFbyokIH/Gqu0Pz4ev0",
+   "ctLen": 18
+  },
+  {
+   "plaintext": "line1\nline2",
+   "blob": "v1:gt9LRKGg13egRESg:zG88mbgUx8EEJZs9dwnQrQ==:XG43fUVdH+LTSTY=",
+   "ctLen": 11
+  },
+  {
+   "plaintext": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "blob": "v1:ND4xJzqNRwJ09Hwj:6cpeJEhl0YlDBtsJxk6ezw==:1PW/SEEbVVzr6OxjbKYnA71X9YzczvtOO4BMK5VtLjC1jmCKE8Y6DmJ+eJ3bn4hwlEB4qSymiYi/iXT4i+zDR+/5mPTMQY3taAehbYIJNzkllWQKX5SiGsKxYSRw6BFFjbISwkp4NiVFtnIUlRveai70vzGtGSfdeQs0qW+CKuivrgdjvoWywr0bPzTVVQxsidMVzHoS4JsakqXbMZQFSZBgkDzhA3jccpDatClk74QHjU+RRjIDqcuDg0N7u5gu2aIPn79eEbfu1vH1WV/uefzd/oU/wcbfg8Wfax+PC1Pq5s74Xi4hlt+Wkp/K0eWqQWGbThCiD/iOUepzPAqionr5LmY3codgX5x9K4JX8cHgq7K/XG4HA2E+mq/n4iRqGtxIl5WXLO6yF3FwhJDj4wZFWMD0Z3dSVPq0/NRzuSL5p+eFj6e11Z42PLmtCDVKYCQ4g4vPwQvmUuw0yidBZ6HodipiOpB+Q1y2TSqdy6fVtIyywAGSjqzw7OFc96MH2aS24ISvo/X9zT6e5UudDs8ZzSWyc+g+qXQ/oXO3+oujeFqbGJ/sFVXtSgctnMIlyrND6+6jLyTRFss/pCeXy9nR3PK8OgS0eAo0p1XfMSgmjxWB4GeCk1OzJ872xjuv4ceu2My9OfGJNzFbJrMKGarVjnJJl+0/2eDtw+TGhKRSqIehUkAdkG+bc1FGmeWWv1AtAARw8w+2w/oi4aMJ+3+Zi4cGE2S2UydIvP4LDvyLdZtYkOWJfStFmASNL+OqcOuJIDx6jUqEN7jNBujkqNilNhlREqFLA7lMfs33YkV1QJ82K5PUU38hRNTb3Uq6PuWoT7kHiZMSx38zVwYBB1PGiJ/WjyPW0yO7dY5Nf1aVpa3VgoFA/D5hNbGGZ4um4OKs54uHYSr2lmL3SAjTBARFnMuIvUYHay7fo3h9n2MIyCvLQmff/LxdJePMitZJ2X63/IRDSEz9BiZ7tWThlG2PiXRvN5w8sYQub4OzC0IIFsJQxmN/BWAfN/b0lPhzvwISKg2prJmqFVL31bDcVNHHQQ7UQ/Fbmb7aal7zvy2iL8Nl12J99nSspyCrglcRNY5EJy03ygXZWiP312qv5WdCk0kzWJe5Vk1bVE51ZH8jT5f2xzaKm2xm5UDN6s6mNn9hOQ7H23P4cpDB3MEaOTrY5REdSxS+uZL91phi2YpvAYxUuyWip1clbZd33Tx0uQtdo7aGI2bfjVWQ37VRVB4Au/WJBzdt7UIiiVgd1bZBU7GlW44InY+BJbpoGDJw3ESuEGWQpLu1ZiDhiUcdve4T03glMqWt3jQO7hK0KIcGvIH63YYXkA==",
+   "ctLen": 1000
+  }
+ ],
+ "lossy": {
+  "blob": "v1:BwcHBwcHBwcHBwcH:irTrcT2GauWgt7C5WVb0cw==:TpVldI2N",
+  "plaintext": "A��(�"
+ },
+ "decrypt": [
+  {
+   "name": "ok",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "ok": "tamper-me"
+  },
+  {
+   "name": "badVersion",
+   "blob": "v2:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "err": "unrecognized secret envelope (expected \"v1:iv:tag:ciphertext\")"
+  },
+  {
+   "name": "tooFewParts",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==",
+   "err": "unrecognized secret envelope (expected \"v1:iv:tag:ciphertext\")"
+  },
+  {
+   "name": "tooManyParts",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA:x",
+   "err": "unrecognized secret envelope (expected \"v1:iv:tag:ciphertext\")"
+  },
+  {
+   "name": "empty",
+   "blob": "",
+   "err": "unrecognized secret envelope (expected \"v1:iv:tag:ciphertext\")"
+  },
+  {
+   "name": "flippedIv",
+   "blob": "v1:myAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "err": "Unsupported state or unable to authenticate data"
+  },
+  {
+   "name": "flippedTag",
+   "blob": "v1:miAzq15cSpIRu2GW:dyrnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "err": "Unsupported state or unable to authenticate data"
+  },
+  {
+   "name": "flippedCiphertext",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:9fqVyWOT/iEA",
+   "err": "Unsupported state or unable to authenticate data"
+  },
+  {
+   "name": "truncatedCiphertext",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:+pXJY5P+IQA=",
+   "err": "Unsupported state or unable to authenticate data"
+  },
+  {
+   "name": "shortIv",
+   "blob": "v1:AAAAAAAAAAAAAAA=:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "err": "malformed secret envelope (bad iv/tag length)"
+  },
+  {
+   "name": "longIv",
+   "blob": "v1:AAAAAAAAAAAAAAAAAA==:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "err": "malformed secret envelope (bad iv/tag length)"
+  },
+  {
+   "name": "shortTag",
+   "blob": "v1:miAzq15cSpIRu2GW:AAAAAAAAAAAAAAAAAAAA:9PqVyWOT/iEA",
+   "err": "malformed secret envelope (bad iv/tag length)"
+  },
+  {
+   "name": "emptyCiphertext",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:",
+   "err": "Unsupported state or unable to authenticate data"
+  },
+  {
+   "name": "urlSafeAlphabet",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK-Dne7y9iQJw==:9PqVyWOT_iEA",
+   "ok": "tamper-me"
+  },
+  {
+   "name": "unpadded",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw:9PqVyWOT/iEA",
+   "ok": "tamper-me"
+  },
+  {
+   "name": "whitespace",
+   "blob": "v1: miAzq15cSpIRu2GW\n:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA ",
+   "ok": "tamper-me"
+  },
+  {
+   "name": "junkChars",
+   "blob": "v1:miAz!q15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "ok": "tamper-me"
+  }
+ ],
+ "byteLength": [
+  {
+   "name": "ok",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "ok": 9
+  },
+  {
+   "name": "badVersion",
+   "blob": "v2:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "err": "unrecognized secret envelope (expected \"v1:iv:tag:ciphertext\")"
+  },
+  {
+   "name": "tooFewParts",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==",
+   "err": "unrecognized secret envelope (expected \"v1:iv:tag:ciphertext\")"
+  },
+  {
+   "name": "tooManyParts",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA:x",
+   "err": "unrecognized secret envelope (expected \"v1:iv:tag:ciphertext\")"
+  },
+  {
+   "name": "empty",
+   "blob": "",
+   "err": "unrecognized secret envelope (expected \"v1:iv:tag:ciphertext\")"
+  },
+  {
+   "name": "flippedIv",
+   "blob": "v1:myAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "ok": 9
+  },
+  {
+   "name": "flippedTag",
+   "blob": "v1:miAzq15cSpIRu2GW:dyrnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "ok": 9
+  },
+  {
+   "name": "flippedCiphertext",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:9fqVyWOT/iEA",
+   "ok": 9
+  },
+  {
+   "name": "truncatedCiphertext",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:+pXJY5P+IQA=",
+   "ok": 8
+  },
+  {
+   "name": "shortIv",
+   "blob": "v1:AAAAAAAAAAAAAAA=:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "ok": 9
+  },
+  {
+   "name": "longIv",
+   "blob": "v1:AAAAAAAAAAAAAAAAAA==:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "ok": 9
+  },
+  {
+   "name": "shortTag",
+   "blob": "v1:miAzq15cSpIRu2GW:AAAAAAAAAAAAAAAAAAAA:9PqVyWOT/iEA",
+   "ok": 9
+  },
+  {
+   "name": "emptyCiphertext",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:",
+   "ok": 0
+  },
+  {
+   "name": "urlSafeAlphabet",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK-Dne7y9iQJw==:9PqVyWOT_iEA",
+   "ok": 9
+  },
+  {
+   "name": "unpadded",
+   "blob": "v1:miAzq15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw:9PqVyWOT/iEA",
+   "ok": 9
+  },
+  {
+   "name": "whitespace",
+   "blob": "v1: miAzq15cSpIRu2GW\n:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA ",
+   "ok": 9
+  },
+  {
+   "name": "junkChars",
+   "blob": "v1:miAz!q15cSpIRu2GW:dirnaqWMoGK+Dne7y9iQJw==:9PqVyWOT/iEA",
+   "ok": 9
+  }
+ ],
+ "envNames": [
+  {
+   "name": "",
+   "valid": false
+  },
+  {
+   "name": "1A",
+   "valid": false
+  },
+  {
+   "name": "A-B",
+   "valid": false
+  },
+  {
+   "name": "A B",
+   "valid": false
+  },
+  {
+   "name": "A.B",
+   "valid": false
+  },
+  {
+   "name": "é",
+   "valid": false
+  },
+  {
+   "name": "_",
+   "valid": true
+  },
+  {
+   "name": "_X",
+   "valid": true
+  },
+  {
+   "name": "MY_APP_KEY",
+   "valid": true
+  },
+  {
+   "name": "NODE_AUTH_TOKEN",
+   "valid": true
+  },
+  {
+   "name": "AWS_ACCESS_KEY_ID",
+   "valid": true
+  },
+  {
+   "name": "GOOGLE_APPLICATION_CREDENTIALS",
+   "valid": true
+  },
+  {
+   "name": "UV_INDEX_URL",
+   "valid": false
+  },
+  {
+   "name": "YARN_NPM_REGISTRY_SERVER",
+   "valid": false
+  },
+  {
+   "name": "CODEX_HOME",
+   "valid": false
+  },
+  {
+   "name": "path",
+   "valid": false
+  },
+  {
+   "name": "Path",
+   "valid": false
+  },
+  {
+   "name": "gIt_dir",
+   "valid": false
+  },
+  {
+   "name": "pythonpath",
+   "valid": false
+  },
+  {
+   "name": "MYAPP_OPENAI_KEY",
+   "valid": true
+  },
+  {
+   "name": "OPENAI_API_KEY",
+   "valid": false
+  },
+  {
+   "name": "PATH",
+   "valid": false
+  },
+  {
+   "name": "PATH_X",
+   "valid": true
+  },
+  {
+   "name": "XPATH",
+   "valid": true
+  },
+  {
+   "name": "NODE_OPTIONS",
+   "valid": false
+  },
+  {
+   "name": "node_options",
+   "valid": false
+  },
+  {
+   "name": "NODE_OPTIONS_X",
+   "valid": true
+  },
+  {
+   "name": "XNODE_OPTIONS",
+   "valid": true
+  },
+  {
+   "name": "NODE_PATH",
+   "valid": false
+  },
+  {
+   "name": "node_path",
+   "valid": false
+  },
+  {
+   "name": "NODE_PATH_X",
+   "valid": true
+  },
+  {
+   "name": "XNODE_PATH",
+   "valid": true
+  },
+  {
+   "name": "HOME",
+   "valid": false
+  },
+  {
+   "name": "home",
+   "valid": false
+  },
+  {
+   "name": "HOME_X",
+   "valid": true
+  },
+  {
+   "name": "XHOME",
+   "valid": true
+  },
+  {
+   "name": "USERPROFILE",
+   "valid": false
+  },
+  {
+   "name": "userprofile",
+   "valid": false
+  },
+  {
+   "name": "USERPROFILE_X",
+   "valid": true
+  },
+  {
+   "name": "XUSERPROFILE",
+   "valid": true
+  },
+  {
+   "name": "PAGER",
+   "valid": false
+  },
+  {
+   "name": "pager",
+   "valid": false
+  },
+  {
+   "name": "PAGER_X",
+   "valid": true
+  },
+  {
+   "name": "XPAGER",
+   "valid": true
+  },
+  {
+   "name": "CLAUDECODE",
+   "valid": false
+  },
+  {
+   "name": "claudecode",
+   "valid": false
+  },
+  {
+   "name": "CLAUDECODE_X",
+   "valid": true
+  },
+  {
+   "name": "XCLAUDECODE",
+   "valid": true
+  },
+  {
+   "name": "HTTP_PROXY",
+   "valid": false
+  },
+  {
+   "name": "http_proxy",
+   "valid": false
+  },
+  {
+   "name": "HTTP_PROXY_X",
+   "valid": true
+  },
+  {
+   "name": "XHTTP_PROXY",
+   "valid": true
+  },
+  {
+   "name": "HTTPS_PROXY",
+   "valid": false
+  },
+  {
+   "name": "https_proxy",
+   "valid": false
+  },
+  {
+   "name": "HTTPS_PROXY_X",
+   "valid": true
+  },
+  {
+   "name": "XHTTPS_PROXY",
+   "valid": true
+  },
+  {
+   "name": "ALL_PROXY",
+   "valid": false
+  },
+  {
+   "name": "all_proxy",
+   "valid": false
+  },
+  {
+   "name": "ALL_PROXY_X",
+   "valid": true
+  },
+  {
+   "name": "XALL_PROXY",
+   "valid": true
+  },
+  {
+   "name": "NO_PROXY",
+   "valid": false
+  },
+  {
+   "name": "no_proxy",
+   "valid": false
+  },
+  {
+   "name": "NO_PROXY_X",
+   "valid": true
+  },
+  {
+   "name": "XNO_PROXY",
+   "valid": true
+  },
+  {
+   "name": "NODE_EXTRA_CA_CERTS",
+   "valid": false
+  },
+  {
+   "name": "node_extra_ca_certs",
+   "valid": false
+  },
+  {
+   "name": "NODE_EXTRA_CA_CERTS_X",
+   "valid": true
+  },
+  {
+   "name": "XNODE_EXTRA_CA_CERTS",
+   "valid": true
+  },
+  {
+   "name": "SSL_CERT_FILE",
+   "valid": false
+  },
+  {
+   "name": "ssl_cert_file",
+   "valid": false
+  },
+  {
+   "name": "SSL_CERT_FILE_X",
+   "valid": true
+  },
+  {
+   "name": "XSSL_CERT_FILE",
+   "valid": true
+  },
+  {
+   "name": "SSL_CERT_DIR",
+   "valid": false
+  },
+  {
+   "name": "ssl_cert_dir",
+   "valid": false
+  },
+  {
+   "name": "SSL_CERT_DIR_X",
+   "valid": true
+  },
+  {
+   "name": "XSSL_CERT_DIR",
+   "valid": true
+  },
+  {
+   "name": "REQUESTS_CA_BUNDLE",
+   "valid": false
+  },
+  {
+   "name": "requests_ca_bundle",
+   "valid": false
+  },
+  {
+   "name": "REQUESTS_CA_BUNDLE_X",
+   "valid": true
+  },
+  {
+   "name": "XREQUESTS_CA_BUNDLE",
+   "valid": true
+  },
+  {
+   "name": "CURL_CA_BUNDLE",
+   "valid": false
+  },
+  {
+   "name": "curl_ca_bundle",
+   "valid": false
+  },
+  {
+   "name": "CURL_CA_BUNDLE_X",
+   "valid": true
+  },
+  {
+   "name": "XCURL_CA_BUNDLE",
+   "valid": true
+  },
+  {
+   "name": "NODE_TLS_REJECT_UNAUTHORIZED",
+   "valid": false
+  },
+  {
+   "name": "node_tls_reject_unauthorized",
+   "valid": false
+  },
+  {
+   "name": "NODE_TLS_REJECT_UNAUTHORIZED_X",
+   "valid": true
+  },
+  {
+   "name": "XNODE_TLS_REJECT_UNAUTHORIZED",
+   "valid": true
+  },
+  {
+   "name": "NODE_USE_ENV_PROXY",
+   "valid": false
+  },
+  {
+   "name": "node_use_env_proxy",
+   "valid": false
+  },
+  {
+   "name": "NODE_USE_ENV_PROXY_X",
+   "valid": true
+  },
+  {
+   "name": "XNODE_USE_ENV_PROXY",
+   "valid": true
+  },
+  {
+   "name": "NODE_REPL_EXTERNAL_MODULE",
+   "valid": false
+  },
+  {
+   "name": "node_repl_external_module",
+   "valid": false
+  },
+  {
+   "name": "NODE_REPL_EXTERNAL_MODULE_X",
+   "valid": true
+  },
+  {
+   "name": "XNODE_REPL_EXTERNAL_MODULE",
+   "valid": true
+  },
+  {
+   "name": "SHELL",
+   "valid": false
+  },
+  {
+   "name": "shell",
+   "valid": false
+  },
+  {
+   "name": "SHELL_X",
+   "valid": true
+  },
+  {
+   "name": "XSHELL",
+   "valid": true
+  },
+  {
+   "name": "COMSPEC",
+   "valid": false
+  },
+  {
+   "name": "comspec",
+   "valid": false
+  },
+  {
+   "name": "COMSPEC_X",
+   "valid": true
+  },
+  {
+   "name": "XCOMSPEC",
+   "valid": true
+  },
+  {
+   "name": "SYSTEMROOT",
+   "valid": false
+  },
+  {
+   "name": "systemroot",
+   "valid": false
+  },
+  {
+   "name": "SYSTEMROOT_X",
+   "valid": true
+  },
+  {
+   "name": "XSYSTEMROOT",
+   "valid": true
+  },
+  {
+   "name": "TEMP",
+   "valid": false
+  },
+  {
+   "name": "temp",
+   "valid": false
+  },
+  {
+   "name": "TEMP_X",
+   "valid": true
+  },
+  {
+   "name": "XTEMP",
+   "valid": true
+  },
+  {
+   "name": "TMP",
+   "valid": false
+  },
+  {
+   "name": "tmp",
+   "valid": false
+  },
+  {
+   "name": "TMP_X",
+   "valid": true
+  },
+  {
+   "name": "XTMP",
+   "valid": true
+  },
+  {
+   "name": "TMPDIR",
+   "valid": false
+  },
+  {
+   "name": "tmpdir",
+   "valid": false
+  },
+  {
+   "name": "TMPDIR_X",
+   "valid": true
+  },
+  {
+   "name": "XTMPDIR",
+   "valid": true
+  },
+  {
+   "name": "APPDATA",
+   "valid": false
+  },
+  {
+   "name": "appdata",
+   "valid": false
+  },
+  {
+   "name": "APPDATA_X",
+   "valid": true
+  },
+  {
+   "name": "XAPPDATA",
+   "valid": true
+  },
+  {
+   "name": "LOCALAPPDATA",
+   "valid": false
+  },
+  {
+   "name": "localappdata",
+   "valid": false
+  },
+  {
+   "name": "LOCALAPPDATA_X",
+   "valid": true
+  },
+  {
+   "name": "XLOCALAPPDATA",
+   "valid": true
+  },
+  {
+   "name": "SSLKEYLOGFILE",
+   "valid": false
+  },
+  {
+   "name": "sslkeylogfile",
+   "valid": false
+  },
+  {
+   "name": "SSLKEYLOGFILE_X",
+   "valid": true
+  },
+  {
+   "name": "XSSLKEYLOGFILE",
+   "valid": true
+  },
+  {
+   "name": "BASH_ENV",
+   "valid": false
+  },
+  {
+   "name": "bash_env",
+   "valid": false
+  },
+  {
+   "name": "BASH_ENV_X",
+   "valid": true
+  },
+  {
+   "name": "XBASH_ENV",
+   "valid": true
+  },
+  {
+   "name": "ENV",
+   "valid": false
+  },
+  {
+   "name": "env",
+   "valid": false
+  },
+  {
+   "name": "ENV_X",
+   "valid": true
+  },
+  {
+   "name": "XENV",
+   "valid": true
+  },
+  {
+   "name": "ZDOTDIR",
+   "valid": false
+  },
+  {
+   "name": "zdotdir",
+   "valid": false
+  },
+  {
+   "name": "ZDOTDIR_X",
+   "valid": true
+  },
+  {
+   "name": "XZDOTDIR",
+   "valid": true
+  },
+  {
+   "name": "JAVA_TOOL_OPTIONS",
+   "valid": false
+  },
+  {
+   "name": "java_tool_options",
+   "valid": false
+  },
+  {
+   "name": "JAVA_TOOL_OPTIONS_X",
+   "valid": true
+  },
+  {
+   "name": "XJAVA_TOOL_OPTIONS",
+   "valid": true
+  },
+  {
+   "name": "_JAVA_OPTIONS",
+   "valid": false
+  },
+  {
+   "name": "_java_options",
+   "valid": false
+  },
+  {
+   "name": "_JAVA_OPTIONS_X",
+   "valid": true
+  },
+  {
+   "name": "X_JAVA_OPTIONS",
+   "valid": true
+  },
+  {
+   "name": "JDK_JAVA_OPTIONS",
+   "valid": false
+  },
+  {
+   "name": "jdk_java_options",
+   "valid": false
+  },
+  {
+   "name": "JDK_JAVA_OPTIONS_X",
+   "valid": true
+  },
+  {
+   "name": "XJDK_JAVA_OPTIONS",
+   "valid": true
+  },
+  {
+   "name": "PERL5OPT",
+   "valid": false
+  },
+  {
+   "name": "perl5opt",
+   "valid": false
+  },
+  {
+   "name": "PERL5OPT_X",
+   "valid": true
+  },
+  {
+   "name": "XPERL5OPT",
+   "valid": true
+  },
+  {
+   "name": "PERL5LIB",
+   "valid": false
+  },
+  {
+   "name": "perl5lib",
+   "valid": false
+  },
+  {
+   "name": "PERL5LIB_X",
+   "valid": true
+  },
+  {
+   "name": "XPERL5LIB",
+   "valid": true
+  },
+  {
+   "name": "RUBYOPT",
+   "valid": false
+  },
+  {
+   "name": "rubyopt",
+   "valid": false
+  },
+  {
+   "name": "RUBYOPT_X",
+   "valid": true
+  },
+  {
+   "name": "XRUBYOPT",
+   "valid": true
+  },
+  {
+   "name": "RUBYLIB",
+   "valid": false
+  },
+  {
+   "name": "rubylib",
+   "valid": false
+  },
+  {
+   "name": "RUBYLIB_X",
+   "valid": true
+  },
+  {
+   "name": "XRUBYLIB",
+   "valid": true
+  },
+  {
+   "name": "XDG_CONFIG_HOME",
+   "valid": false
+  },
+  {
+   "name": "xdg_config_home",
+   "valid": false
+  },
+  {
+   "name": "XDG_CONFIG_HOME_X",
+   "valid": true
+  },
+  {
+   "name": "XXDG_CONFIG_HOME",
+   "valid": true
+  },
+  {
+   "name": "PATHEXT",
+   "valid": false
+  },
+  {
+   "name": "pathext",
+   "valid": false
+  },
+  {
+   "name": "PATHEXT_X",
+   "valid": true
+  },
+  {
+   "name": "XPATHEXT",
+   "valid": true
+  },
+  {
+   "name": "WINDIR",
+   "valid": false
+  },
+  {
+   "name": "windir",
+   "valid": false
+  },
+  {
+   "name": "WINDIR_X",
+   "valid": true
+  },
+  {
+   "name": "XWINDIR",
+   "valid": true
+  },
+  {
+   "name": "CARGO_HTTP_CAINFO",
+   "valid": false
+  },
+  {
+   "name": "cargo_http_cainfo",
+   "valid": false
+  },
+  {
+   "name": "CARGO_HTTP_CAINFO_X",
+   "valid": true
+  },
+  {
+   "name": "XCARGO_HTTP_CAINFO",
+   "valid": true
+  },
+  {
+   "name": "BUNDLE_SSL_CA_CERT",
+   "valid": false
+  },
+  {
+   "name": "bundle_ssl_ca_cert",
+   "valid": false
+  },
+  {
+   "name": "BUNDLE_SSL_CA_CERT_X",
+   "valid": true
+  },
+  {
+   "name": "XBUNDLE_SSL_CA_CERT",
+   "valid": true
+  },
+  {
+   "name": "YARN_NPM_AUTH_TOKEN",
+   "valid": true
+  },
+  {
+   "name": "yarn_npm_auth_token",
+   "valid": true
+  },
+  {
+   "name": "YARN_NPM_AUTH_TOKEN_X",
+   "valid": false
+  },
+  {
+   "name": "XYARN_NPM_AUTH_TOKEN",
+   "valid": true
+  },
+  {
+   "name": "UV_PUBLISH_TOKEN",
+   "valid": true
+  },
+  {
+   "name": "uv_publish_token",
+   "valid": true
+  },
+  {
+   "name": "UV_PUBLISH_TOKEN_X",
+   "valid": false
+  },
+  {
+   "name": "XUV_PUBLISH_TOKEN",
+   "valid": true
+  },
+  {
+   "name": "UV_PUBLISH_PASSWORD",
+   "valid": true
+  },
+  {
+   "name": "uv_publish_password",
+   "valid": true
+  },
+  {
+   "name": "UV_PUBLISH_PASSWORD_X",
+   "valid": false
+  },
+  {
+   "name": "XUV_PUBLISH_PASSWORD",
+   "valid": true
+  },
+  {
+   "name": "BUN_CONFIG_TOKEN",
+   "valid": true
+  },
+  {
+   "name": "bun_config_token",
+   "valid": true
+  },
+  {
+   "name": "BUN_CONFIG_TOKEN_X",
+   "valid": false
+  },
+  {
+   "name": "XBUN_CONFIG_TOKEN",
+   "valid": true
+  },
+  {
+   "name": "CODEX_GITHUB_PERSONAL_ACCESS_TOKEN",
+   "valid": true
+  },
+  {
+   "name": "codex_github_personal_access_token",
+   "valid": true
+  },
+  {
+   "name": "CODEX_GITHUB_PERSONAL_ACCESS_TOKEN_X",
+   "valid": false
+  },
+  {
+   "name": "XCODEX_GITHUB_PERSONAL_ACCESS_TOKEN",
+   "valid": true
+  },
+  {
+   "name": "GIT_",
+   "valid": false
+  },
+  {
+   "name": "GIT_X",
+   "valid": false
+  },
+  {
+   "name": "git_x",
+   "valid": false
+  },
+  {
+   "name": "GIT",
+   "valid": true
+  },
+  {
+   "name": "XGIT_",
+   "valid": true
+  },
+  {
+   "name": "LOOM_",
+   "valid": false
+  },
+  {
+   "name": "LOOM_X",
+   "valid": false
+  },
+  {
+   "name": "loom_x",
+   "valid": false
+  },
+  {
+   "name": "LOOM",
+   "valid": true
+  },
+  {
+   "name": "XLOOM_",
+   "valid": true
+  },
+  {
+   "name": "PYTHON",
+   "valid": false
+  },
+  {
+   "name": "PYTHONX",
+   "valid": false
+  },
+  {
+   "name": "pythonx",
+   "valid": false
+  },
+  {
+   "name": "PYTHO",
+   "valid": true
+  },
+  {
+   "name": "XPYTHON",
+   "valid": true
+  },
+  {
+   "name": "CLAUDE_",
+   "valid": false
+  },
+  {
+   "name": "CLAUDE_X",
+   "valid": false
+  },
+  {
+   "name": "claude_x",
+   "valid": false
+  },
+  {
+   "name": "CLAUDE",
+   "valid": true
+  },
+  {
+   "name": "XCLAUDE_",
+   "valid": true
+  },
+  {
+   "name": "LD_",
+   "valid": false
+  },
+  {
+   "name": "LD_X",
+   "valid": false
+  },
+  {
+   "name": "ld_x",
+   "valid": false
+  },
+  {
+   "name": "LD",
+   "valid": true
+  },
+  {
+   "name": "XLD_",
+   "valid": true
+  },
+  {
+   "name": "DYLD_",
+   "valid": false
+  },
+  {
+   "name": "DYLD_X",
+   "valid": false
+  },
+  {
+   "name": "dyld_x",
+   "valid": false
+  },
+  {
+   "name": "DYLD",
+   "valid": true
+  },
+  {
+   "name": "XDYLD_",
+   "valid": true
+  },
+  {
+   "name": "ANTHROPIC_",
+   "valid": false
+  },
+  {
+   "name": "ANTHROPIC_X",
+   "valid": false
+  },
+  {
+   "name": "anthropic_x",
+   "valid": false
+  },
+  {
+   "name": "ANTHROPIC",
+   "valid": true
+  },
+  {
+   "name": "XANTHROPIC_",
+   "valid": true
+  },
+  {
+   "name": "NPM_CONFIG_",
+   "valid": false
+  },
+  {
+   "name": "NPM_CONFIG_X",
+   "valid": false
+  },
+  {
+   "name": "npm_config_x",
+   "valid": false
+  },
+  {
+   "name": "NPM_CONFIG",
+   "valid": true
+  },
+  {
+   "name": "XNPM_CONFIG_",
+   "valid": true
+  },
+  {
+   "name": "PIP_",
+   "valid": false
+  },
+  {
+   "name": "PIP_X",
+   "valid": false
+  },
+  {
+   "name": "pip_x",
+   "valid": false
+  },
+  {
+   "name": "PIP",
+   "valid": true
+  },
+  {
+   "name": "XPIP_",
+   "valid": true
+  },
+  {
+   "name": "CODEX_",
+   "valid": false
+  },
+  {
+   "name": "CODEX_X",
+   "valid": false
+  },
+  {
+   "name": "codex_x",
+   "valid": false
+  },
+  {
+   "name": "CODEX",
+   "valid": true
+  },
+  {
+   "name": "XCODEX_",
+   "valid": true
+  },
+  {
+   "name": "OPENAI_",
+   "valid": false
+  },
+  {
+   "name": "OPENAI_X",
+   "valid": false
+  },
+  {
+   "name": "openai_x",
+   "valid": false
+  },
+  {
+   "name": "OPENAI",
+   "valid": true
+  },
+  {
+   "name": "XOPENAI_",
+   "valid": true
+  },
+  {
+   "name": "YARN_",
+   "valid": false
+  },
+  {
+   "name": "YARN_X",
+   "valid": false
+  },
+  {
+   "name": "yarn_x",
+   "valid": false
+  },
+  {
+   "name": "YARN",
+   "valid": true
+  },
+  {
+   "name": "XYARN_",
+   "valid": true
+  },
+  {
+   "name": "UV_",
+   "valid": false
+  },
+  {
+   "name": "UV_X",
+   "valid": false
+  },
+  {
+   "name": "uv_x",
+   "valid": false
+  },
+  {
+   "name": "UV",
+   "valid": true
+  },
+  {
+   "name": "XUV_",
+   "valid": true
+  },
+  {
+   "name": "BUN_CONFIG_",
+   "valid": false
+  },
+  {
+   "name": "BUN_CONFIG_X",
+   "valid": false
+  },
+  {
+   "name": "bun_config_x",
+   "valid": false
+  },
+  {
+   "name": "BUN_CONFIG",
+   "valid": true
+  },
+  {
+   "name": "XBUN_CONFIG_",
+   "valid": true
+  },
+  {
+   "name": "OPENSSL_",
+   "valid": false
+  },
+  {
+   "name": "OPENSSL_X",
+   "valid": false
+  },
+  {
+   "name": "openssl_x",
+   "valid": false
+  },
+  {
+   "name": "OPENSSL",
+   "valid": true
+  },
+  {
+   "name": "XOPENSSL_",
+   "valid": true
+  }
+ ],
+ "envLists": {
+  "exact": [
+   "PATH",
+   "NODE_OPTIONS",
+   "NODE_PATH",
+   "HOME",
+   "USERPROFILE",
+   "PAGER",
+   "CLAUDECODE",
+   "HTTP_PROXY",
+   "HTTPS_PROXY",
+   "ALL_PROXY",
+   "NO_PROXY",
+   "NODE_EXTRA_CA_CERTS",
+   "SSL_CERT_FILE",
+   "SSL_CERT_DIR",
+   "REQUESTS_CA_BUNDLE",
+   "CURL_CA_BUNDLE",
+   "NODE_TLS_REJECT_UNAUTHORIZED",
+   "NODE_USE_ENV_PROXY",
+   "NODE_REPL_EXTERNAL_MODULE",
+   "SHELL",
+   "COMSPEC",
+   "SYSTEMROOT",
+   "TEMP",
+   "TMP",
+   "TMPDIR",
+   "APPDATA",
+   "LOCALAPPDATA",
+   "SSLKEYLOGFILE",
+   "BASH_ENV",
+   "ENV",
+   "ZDOTDIR",
+   "JAVA_TOOL_OPTIONS",
+   "_JAVA_OPTIONS",
+   "JDK_JAVA_OPTIONS",
+   "PERL5OPT",
+   "PERL5LIB",
+   "RUBYOPT",
+   "RUBYLIB",
+   "XDG_CONFIG_HOME",
+   "PATHEXT",
+   "WINDIR",
+   "CARGO_HTTP_CAINFO",
+   "BUNDLE_SSL_CA_CERT"
+  ],
+  "prefixes": [
+   "GIT_",
+   "LOOM_",
+   "PYTHON",
+   "CLAUDE_",
+   "LD_",
+   "DYLD_",
+   "ANTHROPIC_",
+   "NPM_CONFIG_",
+   "PIP_",
+   "CODEX_",
+   "OPENAI_",
+   "YARN_",
+   "UV_",
+   "BUN_CONFIG_",
+   "OPENSSL_"
+  ],
+  "allow": [
+   "YARN_NPM_AUTH_TOKEN",
+   "UV_PUBLISH_TOKEN",
+   "UV_PUBLISH_PASSWORD",
+   "BUN_CONFIG_TOKEN",
+   "CODEX_GITHUB_PERSONAL_ACCESS_TOKEN"
+  ]
+ },
+ "envDescribe": "must not be ALL_PROXY/APPDATA/BASH_ENV/BUNDLE_SSL_CA_CERT/CARGO_HTTP_CAINFO/CLAUDECODE/COMSPEC/CURL_CA_BUNDLE/ENV/HOME/HTTPS_PROXY/HTTP_PROXY/JAVA_TOOL_OPTIONS/JDK_JAVA_OPTIONS/LOCALAPPDATA/NODE_EXTRA_CA_CERTS/NODE_OPTIONS/NODE_PATH/NODE_REPL_EXTERNAL_MODULE/NODE_TLS_REJECT_UNAUTHORIZED/NODE_USE_ENV_PROXY/NO_PROXY/PAGER/PATH/PATHEXT/PERL5LIB/PERL5OPT/REQUESTS_CA_BUNDLE/RUBYLIB/RUBYOPT/SHELL/SSLKEYLOGFILE/SSL_CERT_DIR/SSL_CERT_FILE/SYSTEMROOT/TEMP/TMP/TMPDIR/USERPROFILE/WINDIR/XDG_CONFIG_HOME/ZDOTDIR/_JAVA_OPTIONS or start with GIT_/LOOM_/PYTHON/CLAUDE_/LD_/DYLD_/ANTHROPIC_/NPM_CONFIG_/PIP_/CODEX_/OPENAI_/YARN_/UV_/BUN_CONFIG_/OPENSSL_"
+}

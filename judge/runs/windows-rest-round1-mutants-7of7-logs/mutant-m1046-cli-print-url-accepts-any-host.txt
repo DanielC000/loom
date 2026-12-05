@@ -1,0 +1,21 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  cli-open-print-url-prints-the-credential-url-only-on-request  loom open --print-url prints exactly one line, the tokenized URL for the chosen host and port with the token URL-encoded, and warns on stderr that it is a live credential, refuses any host but 127.0.0.1 and localhost with exit 2, exits 1 with nothing on stdout when the credential is missing or unreadable, and loom status never prints the token  (29 checks, 5593ms)
+        x --host "::1" exits 2 with nothing on stdout -- 0 "http://::1:65098/?token=s3cr3t-TOKEN_0123456789abcdef\n"
+        x --host "[::1]" exits 2 with nothing on stdout -- 0 "http://[::1]:65098/?token=s3cr3t-TOKEN_0123456789abcdef\n"
+        x --host "my-box.example.com" exits 2 with nothing on stdout -- 0 "http://my-box.example.com:65098/?token=s3cr3t-TOKEN_0123456789abcdef\n"
+        x --host "fe80::1%eth0" exits 2 with nothing on stdout -- 0 "http://fe80::1%eth0:65098/?token=s3cr3t-TOKEN_0123456789abcdef\n"
+        x --host "10.0.0.5" exits 2 with nothing on stdout -- 0 "http://10.0.0.5:65098/?token=s3cr3t-TOKEN_0123456789abcdef\n"
+        x --host "LOCALHOST" exits 2 with nothing on stdout -- 0 "http://LOCALHOST:65098/?token=s3cr3t-TOKEN_0123456789abcdef\n"
+        x --host "evil.com/path" exits 2 with nothing on stdout -- 0 "http://evil.com/path:65098/?token=s3cr3t-TOKEN_0123456789abcdef\n"
+        x --host "a@b.com" exits 2 with nothing on stdout -- 0 "http://a@b.com:65098/?token=s3cr3t-TOKEN_0123456789abcdef\n"
+        x --host "a.com:80" exits 2 with nothing on stdout -- 0 "http://a.com:80:65098/?token=s3cr3t-TOKEN_0123456789abcdef\n"
+        x --host "http://a.com" exits 2 with nothing on stdout -- 0 "http://http://a.com:65098/?token=s3cr3t-TOKEN_0123456789abcdef\n"
+        x --host "-a.com" exits 2 with nothing on stdout -- 0 "http://-a.com:65098/?token=s3cr3t-TOKEN_0123456789abcdef\n"
+
+0/1 scenarios green (stopped at first red: --bail), 29 checks, 0 skipped
+
+--- stderr ---
+(node:18588) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

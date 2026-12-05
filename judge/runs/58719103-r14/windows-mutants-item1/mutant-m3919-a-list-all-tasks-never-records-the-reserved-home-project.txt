@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-the-lead-list-all-tasks-records-a-per-project-board-read-its-idle-nudge-digests  a Lead's idle nudge carries the home board's changes since its own last list_all_tasks: no read and a read narrowed to another project leave it not computed, an unfiltered read and a countsOnly read anchor it, and a countsOnly read after a card was made moves the anchor past that card  (23 checks, 37394ms)
+        x (3) after an unfiltered read and a new card, the nudge names that card as the one created -- [loom:board-delta] not computed — no prior board read recorded for this session yet.
+        x (3) the anchor's time is the time of that read -- [loom:board-delta] not computed — no prior board read recorded for this session yet.
+        x (4) a countsOnly read moves the anchor past the card the earlier read did not see, so the delta is a measured zero -- [loom:board-delta] not computed — no prior board read recorded for this session yet.
+        x (4) the anchor's time is the time of the countsOnly read -- [loom:board-delta] not computed — no prior board read recorded for this session yet.
+        x (5) a card made after a countsOnly read is named as the one created -- [loom:board-delta] not computed — no prior board read recorded for this session yet.
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 23 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:29428) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-the-lead-list-all-tasks-records-a-per-project-board-read-its-idle-nudge-digests: kept <home>\AppData\Local\Temp\judge-failures\mcp-the-lead-list-all-tasks-records-a-per-project-board-read-its-idle-nudge-dige-1796159547219.log
+
+EXIT=1

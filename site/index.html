@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loom · orchestrate real Claude Code agents, durable and on your machine</title>
+    <meta
+      name="description"
+      content="Loom weaves a fleet of real interactive Claude Code agents into one fabric — durable daemon-owned sessions, review-gated multi-agent orchestration, and your data on your own machine. Every agent is a genuine claude session, so a whole fleet also runs on the Claude subscription (Pro/Max) you already pay for, with no per-token API bill for the orchestration. (Agents still consume your subscription's usage and obey its rate limits.)"
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0b0c" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:title" content="Loom · orchestrate real Claude Code agents, durable and on your machine" />
+    <meta
+      property="og:description"
+      content="Weave a fleet of real interactive Claude Code sessions into one fabric — a lead agent delegates to workers on isolated branches, reviews each diff, and merges, all durable and on your own machine. Runs on the Claude subscription you already pay for."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Brand type (Space Grotesk + JetBrains Mono) is embedded offline as base64 woff2 in styles.css.
+         No CDN, no remote fonts, no network requests — the page renders fully offline from this folder. -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ── Header ─────────────────────────────────────────────────────────── -->
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="Loom home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+              <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M8 4 V13.2 M8 18.8 V20" />
+                <path d="M16 4 V5.2 M16 10.8 V20" />
+                <path d="M4 8 H5.2 M10.8 8 H20" />
+                <path d="M4 16 H13.2 M18.8 16 H20" />
+              </g>
+            </svg>
+          </span>
+          <span class="brand-word">loom</span>
+        </a>
+        <nav class="header-nav" aria-label="Primary">
+          <a href="#what">What it is</a>
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#quickstart">Quickstart</a>
+          <a href="remote-access.html">Remote access</a>
+          <a class="btn btn-primary btn-sm" href="https://github.com/DanielC000/loom">
+            <span class="btn-gh-mark" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            </span>
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+      <section class="hero loom-grid" id="top">
+        <div class="hero-warp" aria-hidden="true"></div>
+        <div class="wrap hero-inner">
+          <div class="hero-copy reveal">
+            <p class="kicker">
+              <span class="dot dot-phosphor"></span>
+              Durable · local-first · review-gated orchestration
+            </p>
+            <h1 class="hero-title">
+              Weave a fleet of <span class="accent">real</span> Claude&nbsp;Code
+              agents into <span class="grad">one&nbsp;fabric</span>.
+            </h1>
+            <p class="hero-lede">
+              Every agent is the genuine interactive <code>claude</code>, driven
+              over a PTY and owned by a daemon on your own machine, so sessions
+              are durable: a lead decomposes a goal, delegates to workers on
+              isolated branches, and reviews each diff before it merges. A whole
+              fleet runs on the Claude subscription (Pro/Max) you already pay for,
+              with no per-token API bill for the orchestration.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="https://github.com/DanielC000/loom">
+                View on GitHub
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn-ghost" href="#how">See how it works</a>
+            </div>
+            <ul class="hero-meta" aria-label="At a glance">
+              <li><span class="dot dot-phosphor"></span> Durable, on your machine</li>
+              <li><span class="dot dot-cyan"></span> Review-gated merges</li>
+              <li><span class="dot dot-amber"></span> Runs on your Pro/Max plan</li>
+            </ul>
+            <p class="hero-foot">
+              Agents still consume your subscription's usage and obey its rate
+              limits, and how that usage is billed is Anthropic's policy to set
+              and evolve.
+            </p>
+          </div>
+
+          <!-- The weave instrument: an animated SVG of a lead weaving workers into
+               main, over a compact live-log strip. CSS-rendered, synthetic data only —
+               an illustrative mock, not a live screenshot. Degrades to a clean static
+               composition under prefers-reduced-motion. -->
+          <div class="instrument reveal" role="img"
+               aria-label="Illustrative mock of Loom's orchestration: a lead agent weaving three worker sessions on isolated branches into the main fabric.">
+            <div class="instrument-bar">
+              <span class="instrument-dot"></span>
+              <span class="instrument-title">loom · orchestration</span>
+              <span class="instrument-live"><span class="dot dot-phosphor"></span> live</span>
+            </div>
+
+            <div class="weave" aria-hidden="true">
+              <svg viewBox="0 0 440 220" preserveAspectRatio="xMidYMid meet" role="presentation">
+                <!-- warp: faint vertical threads -->
+                <g class="warp">
+                  <line x1="70"  y1="24" x2="70"  y2="196" />
+                  <line x1="130" y1="24" x2="130" y2="196" />
+                  <line x1="190" y1="24" x2="190" y2="196" />
+                  <line x1="250" y1="24" x2="250" y2="196" />
+                  <line x1="310" y1="24" x2="310" y2="196" />
+                  <line x1="370" y1="24" x2="370" y2="196" />
+                </g>
+
+                <!-- weft: the orchestration threads (base, static) -->
+                <g class="weft-base">
+                  <path d="M56,110 C110,110 130,52 196,52" />
+                  <path d="M56,110 C110,110 130,110 196,110" />
+                  <path d="M56,110 C110,110 130,168 196,168" />
+                  <path d="M196,52  C300,52 320,110 392,110" />
+                  <path d="M196,110 C300,110 320,110 392,110" />
+                  <path d="M196,168 C300,168 320,110 392,110" />
+                </g>
+
+                <!-- weft: animated flow overlay (the shuttle weaving through) -->
+                <g class="weft-flow">
+                  <path class="flow flow-a" d="M56,110 C110,110 130,52 196,52 C300,52 320,110 392,110" />
+                  <path class="flow flow-b" d="M56,110 C110,110 130,168 196,168 C300,168 320,110 392,110" />
+                </g>
+
+                <!-- nodes -->
+                <g class="nodes">
+                  <circle class="node node-lead" cx="56"  cy="110" r="7" />
+                  <circle class="node node-review" cx="196" cy="52"  r="5.5" />
+                  <circle class="node node-busy"   cx="196" cy="110" r="5.5" />
+                  <circle class="node node-queued" cx="196" cy="168" r="5.5" />
+                  <circle class="node node-main"   cx="392" cy="110" r="7.5" />
+                </g>
+
+                <g class="weave-labels">
+                  <text x="56"  y="92"  text-anchor="middle">lead</text>
+                  <text x="392" y="92"  text-anchor="middle">main</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="ilog" aria-hidden="true">
+              <div class="ilog-row">
+                <span class="ilog-branch">├ worker/landing-site</span>
+                <span class="pill pill-phosphor">review</span>
+                <span class="ilog-diff">+318 −0</span>
+              </div>
+              <div class="ilog-row">
+                <span class="ilog-branch">├ worker/api-gateway</span>
+                <span class="pill pill-amber">busy</span>
+                <span class="ilog-diff">+142 −18</span>
+              </div>
+              <div class="ilog-row">
+                <span class="ilog-branch">└ worker/vault-sync</span>
+                <span class="pill pill-muted">queued</span>
+                <span class="ilog-diff">idle</span>
+              </div>
+              <div class="ilog-row ilog-event">
+                <span class="ilog-time">17:02</span>
+                <span class="ilog-merge">merge</span> worker/landing-site → main
+                <span class="ilog-cursor">▏</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Spec band ────────────────────────────────────────────────────── -->
+      <section class="specband" aria-label="At a glance">
+        <div class="wrap specband-grid">
+          <div class="spec reveal">
+            <p class="spec-k">Engine</p>
+            <p class="spec-v">Real interactive <code>claude</code>, over PTY</p>
+          </div>
+          <div class="spec reveal">
+            <p class="spec-k">State</p>
+            <p class="spec-v">Local daemon · SQLite · your git + vault</p>
+          </div>
+          <div class="spec reveal">
+            <p class="spec-k">Orchestration</p>
+            <p class="spec-v">1 lead → N workers, review-gated merges</p>
+          </div>
+          <div class="spec reveal">
+            <p class="spec-k">Subscription</p>
+            <p class="spec-v">Claude <strong>Pro / Max</strong>, not metered API</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── What it is ───────────────────────────────────────────────────── -->
+      <section class="section section-what" id="what" aria-labelledby="what-h">
+        <div class="wrap what-inner">
+          <div class="reveal">
+            <p class="section-label">What it is</p>
+            <h2 class="section-title" id="what-h">
+              One fabric for the work, the agents, and the knowledge.
+            </h2>
+          </div>
+          <p class="prose reveal">
+            Loom drives the <strong>real interactive <code>claude</code></strong>,
+            the same terminal session you'd run by hand rather than a headless
+            one-shot or an API-key agent loop. A daemon on your own machine owns
+            those sessions, so they're <strong>durable</strong> — closing the
+            window never kills the work — and one lead agent decomposes a goal,
+            delegates to workers on isolated branches, reviews their diffs, and
+            merges through a build gate. Your code, transcripts, and vault stay on
+            your hardware. And because every agent is a genuine <code>claude</code>
+            session, a whole fleet of them runs on your <strong>existing Claude
+            subscription (Pro/Max)</strong>, with no separate per-token API bill
+            for the orchestration.
+          </p>
+        </div>
+      </section>
+
+      <!-- ── Features (bento) ─────────────────────────────────────────────── -->
+      <section class="section section-features" id="features" aria-labelledby="features-h">
+        <div class="wrap">
+          <div class="reveal">
+            <p class="section-label">Features</p>
+            <h2 class="section-title" id="features-h">Built like an instrument.</h2>
+          </div>
+          <ul class="bento">
+            <li class="card card-wide reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="8" width="15" height="11" rx="2" />
+                  <path d="M7.5 13.5h8 M7.5 11h5" />
+                  <circle cx="30" cy="11" r="2.5" /><circle cx="36" cy="20" r="2.5" /><circle cx="30" cy="29" r="2.5" />
+                  <path d="M19 13.5 27.8 11.6 M19 13.5 33.6 19.3 M19 13.5 27.8 28.4" />
+                </svg>
+              </span>
+              <div class="card-text">
+                <h3 class="card-title">Durable real sessions</h3>
+                <p class="card-body">
+                  Every agent is the genuine interactive <code>claude</code> driven
+                  over a PTY, never <code>claude -p</code> / headless, never an
+                  API-key agent loop, and owned by a daemon rather than your shell,
+                  so sessions are resumable and outlive any viewer: a closed tab or
+                  a reboot doesn't lose the thread. And because each one is a real
+                  <code>claude</code> session, a whole fleet runs on the Claude
+                  subscription (Pro/Max) you already pay for, with no per-token API
+                  bill for the orchestration.
+                </p>
+              </div>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="20" r="2.5" />
+                  <circle cx="31" cy="9" r="2.5" /><circle cx="31" cy="20" r="2.5" /><circle cx="31" cy="31" r="2.5" />
+                  <path d="M11.5 19 28.5 10 M11.5 20h17 M11.5 21 28.5 30" />
+                </svg>
+              </span>
+              <h3 class="card-title">Multi-agent orchestration</h3>
+              <p class="card-body">
+                A lead session plans, delegates to worker sessions on isolated
+                worktree branches, reviews each diff, and merges through a gate.
+                A whole batch of ready branches can land in one gate run, and a
+                change that can't affect the build doesn't pay for one. Workers
+                report up; the lead holds the whole picture.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="6" width="28" height="9" rx="2" />
+                  <rect x="6" y="19" width="28" height="9" rx="2" />
+                  <path d="M10.5 10.5h.01 M10.5 23.5h.01" />
+                  <path d="M15 10.5h14 M15 23.5h9" />
+                  <path d="M12 32h16" />
+                </svg>
+              </span>
+              <h3 class="card-title">Every gate in one place</h3>
+              <p class="card-body">
+                Merge, deploy, and worker self-check gates all run daemon-wide
+                through a single concurrency budget, and the Gates page is the
+                view of all of them: which lanes are busy, what's queued behind
+                them, and the history of settled runs, filterable per project.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="7" width="13" height="10" rx="2" />
+                  <rect x="22" y="7" width="13" height="10" rx="2" />
+                  <rect x="13.5" y="25" width="13" height="10" rx="2" />
+                  <path d="M11.5 17v4h17v-4" />
+                  <path d="M20 21v4" />
+                </svg>
+              </span>
+              <h3 class="card-title">Multi-repo projects</h3>
+              <p class="card-body">
+                One project can register more than one writable repository and
+                route each board card to a specific repo, threaded through
+                worktree creation, the merge gate, and the per-card merged badge.
+                A front end and a back end in separate checkouts, one board.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="8" width="30" height="24" rx="2.5" />
+                  <path d="M5 14h30 M17 14v18" />
+                  <path d="M9 11h.01 M12 11h.01" />
+                  <path d="M21 20l3 2.5-3 2.5" />
+                </svg>
+              </span>
+              <h3 class="card-title">The terminal cockpit</h3>
+              <p class="card-body">
+                A stateless web viewport attaches over WebSockets and follows a live
+                status feed: an entity tree of your Workspace and projects, each
+                node with its own tabs for live terminals, the board, Memory,
+                gates, runs and the repository, all in one phosphor-on-dark
+                instrument panel.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 5l12 4v8c0 7.5-5 13-12 15C13 30 8 24.5 8 17V9z" />
+                  <rect x="15.5" y="17.5" width="9" height="7" rx="1.4" />
+                  <path d="M17.5 17.5v-2a2.5 2.5 0 015 0v2" />
+                </svg>
+              </span>
+              <h3 class="card-title">Your data, on your hardware</h3>
+              <p class="card-body">
+                Everything Loom keeps is local: a loopback-bound daemon, an SQLite
+                store, your git checkouts, transcripts, and vault. Loom adds no
+                cloud service of its own — <em>Loom itself</em> never uploads your
+                code, transcripts or history, because there's no account and no
+                Loom server to upload them to. Every UI write route needs a local
+                access credential, so another process on the box can't drive the
+                API just by reaching the socket. What does leave the machine — the
+                agents' own conversations with Anthropic (or, on the opt-in
+                Codex harness, your Codex CLI's provider), a plan-usage poll, an
+                update check on an npm install, and opt-in webhooks and package
+                downloads — is listed in the README, with how to stop each one
+                that can be stopped.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="13" y="5" width="14" height="24" rx="2.5" />
+                  <path d="M18 8.5h4" />
+                  <circle cx="20" cy="24.5" r="1" />
+                  <path d="M8 33c3-2.5 7-3.8 12-3.8S29 30.5 32 33" />
+                </svg>
+              </span>
+              <h3 class="card-title">Reach it from another device</h3>
+              <p class="card-body">
+                Forward a port over SSH and the loopback daemon is on your laptop
+                or phone, with one token step per device and nothing new listening.
+                Loom can also bind an interface itself — a gateway token per
+                client, TLS required off a tailnet, a fail-closed route allowlist
+                — but read that as an authenticated API, not a second cockpit.
+                A same-host reverse proxy such as Tailscale Serve is supported
+                as a read-and-steer cockpit, not yet verified on a live
+                tailnet. Off by default.
+              </p>
+            </li>
+
+            <!-- card-tab-wide: at the 4-column breakpoint this is the odd card before the
+                 full-width board card, so it fills its own row rather than sitting alone. -->
+            <li class="card card-tab-wide reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 5 33 12.5v15L20 35 7 27.5v-15z" />
+                  <path d="M20 5v30 M7 12.5 20 20l13-7.5 M20 20v15" />
+                </svg>
+              </span>
+              <h3 class="card-title">Vault + Memory knowledge</h3>
+              <p class="card-body">
+                Design notes, decisions, and session logs live in an Obsidian vault
+                woven alongside the code, auto-committed so they stay versioned. On
+                top of it, Memory is a browsable window into the durable memory the
+                fleet itself writes and recalls across sessions.
+              </p>
+            </li>
+
+            <li class="card card-full reveal">
+              <div class="card-text">
+                <h3 class="card-title">A task board agents can use</h3>
+                <p class="card-body">
+                  Tasks are a first-class, project-scoped surface backed by an MCP
+                  server, so agents read the board, create cards, and move work
+                  through columns as part of the same loop you watch, the same
+                  board the lead uses to decompose a goal into worker tasks.
+                </p>
+              </div>
+              <span class="card-board" aria-hidden="true">
+                <span class="board-col">
+                  <span class="board-h">todo</span>
+                  <span class="board-card"></span><span class="board-card"></span>
+                </span>
+                <span class="board-col">
+                  <span class="board-h">doing</span>
+                  <span class="board-card is-busy"></span>
+                </span>
+                <span class="board-col">
+                  <span class="board-h">review</span>
+                  <span class="board-card is-review"></span>
+                </span>
+                <span class="board-col">
+                  <span class="board-h">done</span>
+                  <span class="board-card is-done"></span><span class="board-card is-done"></span>
+                </span>
+              </span>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 11a3 3 0 013-3h16a3 3 0 013 3v7.5a3 3 0 01-3 3H13l-5 4v-4a3 3 0 01-3-3z" />
+                  <path d="M11 13h9 M11 16.5h6" />
+                  <path d="M31 16a3 3 0 013 3v6a3 3 0 01-3 3h-1v3l-3.5-3H24" />
+                </svg>
+              </span>
+              <h3 class="card-title">A chat-native companion</h3>
+              <p class="card-body">
+                Spin up a long-lived companion agent you chat with over
+                <strong>Telegram</strong> or an in-app web chat, on the same
+                durable real-<code>claude</code> runtime. It keeps a durable
+                memory recalled at the start of each chat, sets one-shot and
+                recurring reminders, writes its own private skills, and can
+                proactively check in. Grant it a lever and it will commit and push
+                on your behalf too, asking first. Fail-closed and human-only: it
+                can never change what it's allowed to do.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="7" y="7" width="12" height="12" rx="2.2" />
+                  <rect x="21" y="7" width="12" height="12" rx="2.2" />
+                  <rect x="7" y="21" width="12" height="12" rx="2.2" />
+                  <path d="M27 22v10 M22 27h10" />
+                </svg>
+              </span>
+              <h3 class="card-title">Editable skills, injected per session</h3>
+              <p class="card-body">
+                Loom ships a curated skill set and mirrors it into every session as
+                project-local skills, leaving your personal
+                <code>~/.claude/skills</code> untouched. A profile can pin which
+                skills its sessions get, and a built-in editor lets you read, edit,
+                create, reset, and three-way-merge Loom's shipped updates into your
+                own; changes take effect on the next session spawn.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="8" width="30" height="24" rx="2.5" />
+                  <path d="M5 14.5h30" />
+                  <path d="M8.5 11.2h.01 M11.5 11.2h.01" />
+                  <path d="M15 23.5l3.2 3.2L26 19" />
+                </svg>
+              </span>
+              <h3 class="card-title">Opt-in per-worker browser testing</h3>
+              <p class="card-body">
+                A worker profile can be granted its own isolated headless
+                Playwright browser, so QA-style sessions can drive a running app
+                and verify UI before reporting back. Off by default, enabled per
+                profile.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="7" width="28" height="26" rx="4" />
+                  <path d="M6 14h28" />
+                  <path d="M9.5 10.8h.01 M12.5 10.8h.01" />
+                  <path d="M20 18l1.8 4.2 4.2 1.8-4.2 1.8L20 30l-1.8-4.4-4.2-1.8 4.2-1.8z" />
+                </svg>
+              </span>
+              <h3 class="card-title">Guided setup + a Platform agent</h3>
+              <p class="card-body">
+                A built-in <strong>Platform</strong> agent greets you on first
+                run and stays one click away. It creates and configures projects,
+                agents, and profiles, spawns and oversees sessions, and triages
+                your board on your behalf — it acts on its own for ordinary admin
+                and is built to confirm first for anything irreversible or
+                outward-facing, like pushing to a shared repo.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 11h15 M8 16h10 M8 21h6" />
+                  <circle cx="25" cy="24.5" r="6.5" />
+                  <path d="M29.8 29.3 L35 34" />
+                </svg>
+              </span>
+              <h3 class="card-title">Suggest-only Workspace Auditor</h3>
+              <p class="card-body">
+                A read-only reviewer scans your own recent sessions for vague
+                instructions in your agent prompts and skills, and for prompts you
+                type repeatedly worth saving as one-click presets, then files
+                improvement suggestions as cards. It never changes anything itself.
+                Run it on demand or on a schedule.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="20" cy="22" r="11" />
+                  <path d="M20 22V15 M20 22l5 3" />
+                  <path d="M16 6h8 M20 6v5" />
+                  <path d="M30.5 9l2.4 2.4" />
+                </svg>
+              </span>
+              <h3 class="card-title">A built-in cron scheduler</h3>
+              <p class="card-body">
+                Run a manager, or the Workspace Auditor, on a cron cadence; each
+                fire boots a real interactive session against the agent you pick,
+                behind concurrency and usage-limit gates. Off by default; enable it
+                in Settings and restart the daemon to arm the ticker.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="20" cy="20" r="3.5" />
+                  <path d="M26.5 13.5a9 9 0 010 13 M30.5 9.5a15 15 0 010 21" />
+                  <path d="M13.5 13.5a9 9 0 000 13 M9.5 9.5a15 15 0 000 21" />
+                </svg>
+              </span>
+              <h3 class="card-title">Agents as authenticated API endpoints</h3>
+              <p class="card-body">
+                Flag a project agent as an endpoint, mint a scoped API key with
+                concurrency, token, and spend caps, then trigger structured async
+                runs over <code>POST /api/runs</code>. The Runs page shows every
+                run's input, result, usage, and transcript, with a per-key
+                kill-switch.
+              </p>
+            </li>
+
+            <li class="card reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="13" cy="20" r="6" />
+                  <path d="M19 20h15 M28 20v4.5 M33 20v3.5" />
+                </svg>
+              </span>
+              <h3 class="card-title">Connections the agent never sees</h3>
+              <p class="card-body">
+                Store a credential once, say a GitHub token, encrypted at rest. A
+                agent's grants allowlist which connections it may use, and the
+                agent reaches the API through Loom without the secret ever entering
+                its context. Write-only and human-managed.
+              </p>
+            </li>
+
+            <li class="card card-tab-wide reveal">
+              <span class="card-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 8h9l4 4v15a1.6 1.6 0 01-1.6 1.6H9A1.6 1.6 0 017.4 27V9.6A1.6 1.6 0 019 8z" />
+                  <path d="M18 8v4h4" />
+                  <path d="M11.5 18h6 M11.5 22h4" />
+                  <path d="M25 24h8 M30 21l3.2 3-3.2 3" />
+                </svg>
+              </span>
+              <h3 class="card-title">Opt-in document conversion</h3>
+              <p class="card-body">
+                Grant a worker profile a markitdown MCP and its sessions can
+                convert PDFs, Office files, images, and HTML to Markdown, useful
+                for research and document-heavy work. Off by default, human-enabled
+                per profile.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ── How it works ─────────────────────────────────────────────────── -->
+      <section class="section section-how" id="how" aria-labelledby="how-h">
+        <div class="wrap">
+          <div class="reveal">
+            <p class="section-label">How it works</p>
+            <h2 class="section-title" id="how-h">Plan, delegate, review, merge.</h2>
+          </div>
+          <ol class="flow">
+            <li class="step reveal">
+              <span class="step-node" aria-hidden="true"></span>
+              <span class="step-k">01</span>
+              <h3 class="step-title">Run the daemon</h3>
+              <p class="step-body">
+                A single local daemon owns the durable state on
+                <code>127.0.0.1</code>: sessions, the PTY host, the gateway, git,
+                and the vault.
+              </p>
+            </li>
+            <li class="step reveal">
+              <span class="step-node" aria-hidden="true"></span>
+              <span class="step-k">02</span>
+              <h3 class="step-title">Open the cockpit</h3>
+              <p class="step-body">
+                The web viewport attaches over WebSockets and detaches freely. The
+                session keeps running on the daemon whether or not you're watching.
+              </p>
+            </li>
+            <li class="step reveal">
+              <span class="step-node" aria-hidden="true"></span>
+              <span class="step-k">03</span>
+              <h3 class="step-title">Give a lead a goal</h3>
+              <p class="step-body">
+                The lead decomposes the goal into tasks and spawns workers, each on
+                its own worktree branch, each driving a real Claude Code session.
+              </p>
+            </li>
+            <li class="step reveal">
+              <span class="step-node" aria-hidden="true"></span>
+              <span class="step-k">04</span>
+              <h3 class="step-title">Review and weave it in</h3>
+              <p class="step-body">
+                Workers report up; the lead reviews each diff, merges what passes,
+                and the vault + board keep the decisions and progress versioned
+                alongside the code.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ── Quickstart ───────────────────────────────────────────────────── -->
+      <section class="section section-quickstart" id="quickstart" aria-labelledby="qs-h">
+        <div class="wrap quickstart-inner">
+          <div class="quickstart-copy reveal">
+            <p class="section-label">Quickstart</p>
+            <h2 class="section-title" id="qs-h">Two commands to a live fleet.</h2>
+            <p class="prose prose-tight">
+              Install the management CLI from npm and start the local daemon —
+              <code>loom start</code> runs in the foreground and opens the cockpit
+              for you. It runs on your own machine, bound to loopback. Prefer the
+              source? Clone the repo and run it with pnpm.
+            </p>
+            <ul class="quickstart-meta" aria-label="Distribution facts">
+              <li><span class="dot dot-phosphor"></span> MIT licensed</li>
+              <li><span class="dot dot-cyan"></span> Loopback by default</li>
+              <li><span class="dot dot-amber"></span> macOS · Linux · Windows</li>
+            </ul>
+          </div>
+
+          <div class="term reveal">
+            <div class="term-bar">
+              <span class="instrument-dot"></span>
+              <span class="term-title">loom · quickstart</span>
+            </div>
+            <div class="term-body">
+              <p class="term-comment"># install the manager CLI (bin: loom)</p>
+              <div class="term-line">
+                <code class="term-cmd" data-copy="npm i -g loomctl"><span class="term-prompt">$</span> npm i -g loomctl</code>
+                <button class="copy" type="button" aria-label="Copy: npm i -g loomctl">Copy</button>
+              </div>
+              <p class="term-comment term-comment-sp"># start the daemon and open the cockpit</p>
+              <div class="term-line">
+                <code class="term-cmd" data-copy="loom start"><span class="term-prompt">$</span> loom start</code>
+                <button class="copy" type="button" aria-label="Copy: loom start">Copy</button>
+              </div>
+              <p class="term-comment term-comment-sp"># or run from source (build first — the daemon imports the built shared contract)</p>
+              <div class="term-line">
+                <code class="term-cmd" data-copy="pnpm install &amp;&amp; pnpm build &amp;&amp; pnpm daemon"><span class="term-prompt">$</span> pnpm install &amp;&amp; pnpm build &amp;&amp; pnpm daemon</code>
+                <button class="copy" type="button" aria-label="Copy: pnpm install, pnpm build and pnpm daemon">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CTA strip ────────────────────────────────────────────────────── -->
+      <section class="section section-cta" aria-labelledby="cta-h">
+        <div class="wrap cta-inner reveal">
+          <div>
+            <h2 class="section-title" id="cta-h">Read the source.</h2>
+            <p class="prose prose-tight">
+              Loom is an in-progress project that runs on your own machine. The
+              code, the architecture, and the design decisions live in the
+              repository.
+            </p>
+          </div>
+          <a class="btn btn-primary btn-lg" href="https://github.com/DanielC000/loom">
+            View on GitHub
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ── Footer ───────────────────────────────────────────────────────── -->
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top" aria-label="Loom home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+              <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M8 4 V13.2 M8 18.8 V20" />
+                <path d="M16 4 V5.2 M16 10.8 V20" />
+                <path d="M4 8 H5.2 M10.8 8 H20" />
+                <path d="M4 16 H13.2 M18.8 16 H20" />
+              </g>
+            </svg>
+          </span>
+          <span class="brand-word">loom</span>
+        </a>
+        <p class="footer-note">
+          Weave real Claude Code agents into one durable, local-first fabric — a
+          lead delegates to workers, reviews each diff, and merges, all on your own
+          machine. Runs on the Claude subscription you already pay for. MIT
+          licensed.
+        </p>
+        <a class="footer-link" href="https://github.com/DanielC000/loom"
+          >github.com/DanielC000/loom</a
+        >
+      </div>
+    </footer>
+
+    <!-- Progressive enhancement only: reveal-on-scroll + copy buttons.
+         Self-contained inline JS, no network. The page is fully usable with JS
+         disabled (everything is visible; commands are plain selectable text). -->
+    <script>
+      (function () {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Reveal-on-scroll — enabled only when motion is allowed AND IntersectionObserver exists.
+        // We opt in by adding a class to <html>, so the hidden state never applies without JS.
+        if (!reduce && "IntersectionObserver" in window) {
+          document.documentElement.classList.add("js-reveal");
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                  e.target.classList.add("in");
+                  io.unobserve(e.target);
+                }
+              });
+            },
+            { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+          );
+          document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+        }
+
+        // Copy buttons for the quickstart commands.
+        document.querySelectorAll(".term-line").forEach(function (line) {
+          var btn = line.querySelector(".copy");
+          var cmd = line.querySelector(".term-cmd");
+          if (!btn || !cmd) return;
+          btn.addEventListener("click", function () {
+            var text = cmd.getAttribute("data-copy") || cmd.textContent.replace(/^\$\s*/, "");
+            var done = function () {
+              btn.classList.add("is-copied");
+              btn.textContent = "Copied";
+              setTimeout(function () {
+                btn.classList.remove("is-copied");
+                btn.textContent = "Copy";
+              }, 1400);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () {});
+            } else {
+              var ta = document.createElement("textarea");
+              ta.value = text;
+              ta.setAttribute("readonly", "");
+              ta.style.position = "absolute";
+              ta.style.left = "-9999px";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); done(); } catch (err) {}
+              document.body.removeChild(ta);
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "body": {
+    "cap": 1,
+    "activeCount": 0,
+    "queuedCount": 0,
+    "gates": []
+  }
+}

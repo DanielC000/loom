@@ -1,0 +1,2159 @@
+### GET /api/sessions
+{
+  "body": [
+    {
+      "agentId": "<id:1>",
+      "agentName": "slice-agent-b",
+      "archivedAt": null,
+      "branch": null,
+      "browserTesting": false,
+      "busy": false,
+      "capabilities": [],
+      "companionLeadMode": false,
+      "connections": [],
+      "contextExhaustedAt": null,
+      "createdAt": "<ts>",
+      "ctxInputTokens": null,
+      "ctxTurns": null,
+      "ctxUpdatedAt": null,
+      "cutBaseSha": null,
+      "cwd": "/nonexistent/loom-fixture/ljr-txbJNW",
+      "documentConversion": false,
+      "engineSessionId": "<id:2>",
+      "forcedPlain": true,
+      "gen": 0,
+      "id": "<id:3>",
+      "lastActivity": "<ts>",
+      "lastError": null,
+      "model": null,
+      "noCommit": false,
+      "parentSessionId": null,
+      "pendingMerge": null,
+      "processState": "exited",
+      "projectId": "<id:4>",
+      "projectName": "slice-beta",
+      "rateLimitBailedAt": null,
+      "rateLimitDeadline": null,
+      "rateLimitedUntil": null,
+      "reachedReadyAt": "<ts>",
+      "recycledFrom": null,
+      "repoKey": null,
+      "restrictedTools": false,
+      "resumability": "dead",
+      "reviewBaseSha": null,
+      "reviewOfTaskId": null,
+      "role": null,
+      "scheduledSpawn": false,
+      "skills": null,
+      "taskId": null,
+      "title": null,
+      "turnSeq": 0,
+      "vaultWrite": false,
+      "worktreePath": null
+    },
+    {
+      "agentId": "<id:5>",
+      "agentName": "slice-agent-a",
+      "archivedAt": null,
+      "branch": null,
+      "browserTesting": false,
+      "busy": false,
+      "capabilities": [],
+      "companionLeadMode": false,
+      "connections": [],
+      "contextExhaustedAt": null,
+      "createdAt": "<ts>",
+      "ctxInputTokens": null,
+      "ctxTurns": null,
+      "ctxUpdatedAt": null,
+      "cutBaseSha": null,
+      "cwd": "/nonexistent/loom-fixture/ljr-TWBhwH",
+      "documentConversion": false,
+      "engineSessionId": "<id:6>",
+      "forcedPlain": true,
+      "gen": 0,
+      "id": "<id:7>",
+      "lastActivity": "<ts>",
+      "lastError": null,
+      "model": null,
+      "noCommit": false,
+      "parentSessionId": null,
+      "pendingMerge": null,
+      "processState": "exited",
+      "projectId": "<id:8>",
+      "projectName": "slice-alpha",
+      "rateLimitBailedAt": null,
+      "rateLimitDeadline": null,
+      "rateLimitedUntil": null,
+      "reachedReadyAt": "<ts>",
+      "recycledFrom": null,
+      "repoKey": null,
+      "restrictedTools": false,
+      "resumability": "dead",
+      "reviewBaseSha": null,
+      "reviewOfTaskId": null,
+      "role": null,
+      "scheduledSpawn": false,
+      "skills": null,
+      "taskId": null,
+      "title": null,
+      "turnSeq": 0,
+      "vaultWrite": false,
+      "worktreePath": null
+    }
+  ],
+  "status": 200
+}
+
+### board alpha
+{
+  "body": {
+    "columns": [
+      {
+        "key": "inbox",
+        "label": "Inbox",
+        "role": "intake"
+      },
+      {
+        "key": "backlog",
+        "label": "Backlog",
+        "role": "defaultLanding"
+      },
+      {
+        "key": "todo",
+        "label": "To Do",
+        "role": "workReady"
+      },
+      {
+        "key": "in_progress",
+        "label": "In Progress",
+        "role": "active"
+      },
+      {
+        "key": "waiting",
+        "label": "Waiting",
+        "role": "parked"
+      },
+      {
+        "key": "review",
+        "label": "Review",
+        "role": "review"
+      },
+      {
+        "key": "done",
+        "label": "Done",
+        "role": "terminal"
+      }
+    ],
+    "tasks": [
+      {
+        "blockedByFirst": null,
+        "blockedByOpen": 0,
+        "body": "Epic body.\nSecond line with unicode: café ✓",
+        "childCount": 2,
+        "childDone": 0,
+        "columnKey": "backlog",
+        "createdAt": "<ts>",
+        "deferred": false,
+        "deferredAt": null,
+        "deferredItems": [],
+        "deferredReason": null,
+        "deferredStuck": false,
+        "deferredUntilEvent": null,
+        "deferredUntilTaskId": null,
+        "hasBody": true,
+        "held": false,
+        "heldBy": null,
+        "heldRequestId": null,
+        "id": "<id:9>",
+        "mergedDate": null,
+        "mergedRepoKey": null,
+        "mergedSha": null,
+        "mergedVerification": null,
+        "parentId": null,
+        "position": 1794809260212,
+        "priority": "p1",
+        "projectId": "<id:8>",
+        "repoKey": null,
+        "title": "feat(slice): epic card",
+        "updatedAt": "<ts>",
+        "version": 1
+      },
+      {
+        "blockedByFirst": null,
+        "blockedByOpen": 0,
+        "body": "",
+        "childCount": 0,
+        "childDone": 0,
+        "columnKey": "backlog",
+        "createdAt": "<ts>",
+        "deferred": false,
+        "deferredAt": null,
+        "deferredItems": [],
+        "deferredReason": null,
+        "deferredStuck": false,
+        "deferredUntilEvent": null,
+        "deferredUntilTaskId": null,
+        "hasBody": false,
+        "held": false,
+        "heldBy": null,
+        "heldRequestId": null,
+        "id": "<id:10>",
+        "mergedDate": null,
+        "mergedRepoKey": null,
+        "mergedSha": null,
+        "mergedVerification": null,
+        "parentId": "<id:9>",
+        "position": 1794809260234,
+        "priority": "p3",
+        "projectId": "<id:8>",
+        "repoKey": null,
+        "title": "fix(slice): child two",
+        "updatedAt": "<ts>",
+        "version": 1
+      },
+      {
+        "blockedByFirst": null,
+        "blockedByOpen": 0,
+        "childCount": 0,
+        "childDone": 0,
+        "columnKey": "done",
+        "createdAt": "<ts>",
+        "deferred": false,
+        "deferredAt": null,
+        "deferredItems": [],
+        "deferredReason": null,
+        "deferredStuck": false,
+        "deferredUntilEvent": null,
+        "deferredUntilTaskId": null,
+        "hasBody": true,
+        "held": false,
+        "heldBy": null,
+        "heldRequestId": null,
+        "id": "<id:11>",
+        "mergedDate": null,
+        "mergedRepoKey": null,
+        "mergedSha": null,
+        "mergedVerification": null,
+        "parentId": null,
+        "position": 1794809260282,
+        "priority": "p2",
+        "projectId": "<id:8>",
+        "repoKey": null,
+        "title": "feat(slice): finished card",
+        "updatedAt": "<ts>",
+        "version": 1
+      },
+      {
+        "blockedByFirst": null,
+        "blockedByOpen": 0,
+        "body": "Child one body.",
+        "childCount": 0,
+        "childDone": 0,
+        "columnKey": "in_progress",
+        "createdAt": "<ts>",
+        "deferred": false,
+        "deferredAt": null,
+        "deferredItems": [],
+        "deferredReason": null,
+        "deferredStuck": false,
+        "deferredUntilEvent": null,
+        "deferredUntilTaskId": null,
+        "hasBody": true,
+        "held": true,
+        "heldBy": "human",
+        "heldRequestId": null,
+        "id": "<id:12>",
+        "mergedDate": null,
+        "mergedRepoKey": null,
+        "mergedSha": null,
+        "mergedVerification": null,
+        "parentId": "<id:9>",
+        "position": 1794809260224,
+        "priority": "p2",
+        "projectId": "<id:8>",
+        "repoKey": null,
+        "title": "feat(slice): child one",
+        "updatedAt": "<ts>",
+        "version": 1
+      },
+      {
+        "blockedByFirst": null,
+        "blockedByOpen": 0,
+        "body": "Blocks the dependent.",
+        "childCount": 0,
+        "childDone": 0,
+        "columnKey": "todo",
+        "createdAt": "<ts>",
+        "deferred": false,
+        "deferredAt": null,
+        "deferredItems": [],
+        "deferredReason": null,
+        "deferredStuck": false,
+        "deferredUntilEvent": null,
+        "deferredUntilTaskId": null,
+        "hasBody": true,
+        "held": false,
+        "heldBy": null,
+        "heldRequestId": null,
+        "id": "<id:13>",
+        "mergedDate": null,
+        "mergedRepoKey": null,
+        "mergedSha": null,
+        "mergedVerification": null,
+        "parentId": null,
+        "position": 1794809260246,
+        "priority": "p0",
+        "projectId": "<id:8>",
+        "repoKey": null,
+        "title": "chore(slice): blocker",
+        "updatedAt": "<ts>",
+        "version": 1
+      },
+      {
+        "blockedByFirst": {
+          "id": "<id:13>",
+          "title": "chore(slice): blocker"
+        },
+        "blockedByOpen": 1,
+        "body": "Waits on the blocker.",
+        "childCount": 0,
+        "childDone": 0,
+        "columnKey": "todo",
+        "createdAt": "<ts>",
+        "deferred": false,
+        "deferredAt": null,
+        "deferredItems": [],
+        "deferredReason": null,
+        "deferredStuck": false,
+        "deferredUntilEvent": null,
+        "deferredUntilTaskId": null,
+        "hasBody": true,
+        "held": false,
+        "heldBy": null,
+        "heldRequestId": null,
+        "id": "<id:14>",
+        "mergedDate": null,
+        "mergedRepoKey": null,
+        "mergedSha": null,
+        "mergedVerification": null,
+        "parentId": null,
+        "position": 1794809260253,
+        "priority": "p2",
+        "projectId": "<id:8>",
+        "repoKey": null,
+        "title": "docs(slice): dependent",
+        "updatedAt": "<ts>",
+        "version": 1
+      },
+      {
+        "blockedByFirst": null,
+        "blockedByOpen": 0,
+        "body": "Related to child one.",
+        "childCount": 0,
+        "childDone": 0,
+        "columnKey": "todo",
+        "createdAt": "<ts>",
+        "deferred": false,
+        "deferredAt": null,
+        "deferredItems": [],
+        "deferredReason": null,
+        "deferredStuck": false,
+        "deferredUntilEvent": null,
+        "deferredUntilTaskId": null,
+        "hasBody": true,
+        "held": false,
+        "heldBy": null,
+        "heldRequestId": null,
+        "id": "<id:15>",
+        "mergedDate": null,
+        "mergedRepoKey": null,
+        "mergedSha": null,
+        "mergedVerification": null,
+        "parentId": null,
+        "position": 1794809260261,
+        "priority": "p2",
+        "projectId": "<id:8>",
+        "repoKey": null,
+        "title": "test(slice): related",
+        "updatedAt": "<ts>",
+        "version": 1
+      }
+    ]
+  },
+  "status": 200
+}
+
+### board beta
+{
+  "body": {
+    "columns": [
+      {
+        "key": "inbox",
+        "label": "Inbox",
+        "role": "intake"
+      },
+      {
+        "key": "backlog",
+        "label": "Backlog",
+        "role": "defaultLanding"
+      },
+      {
+        "accentColor": "#3b82f6",
+        "excludeFromIdleWatchdog": true,
+        "key": "todo",
+        "label": "To Do",
+        "role": "workReady",
+        "wipLimit": 5
+      },
+      {
+        "key": "in_progress",
+        "label": "In Progress",
+        "role": "active"
+      },
+      {
+        "key": "waiting",
+        "label": "Waiting",
+        "role": "parked"
+      },
+      {
+        "key": "qa",
+        "label": "QA"
+      },
+      {
+        "key": "review",
+        "label": "Needs Review",
+        "role": "review"
+      },
+      {
+        "key": "done",
+        "label": "Done",
+        "role": "terminal"
+      }
+    ],
+    "tasks": [
+      {
+        "blockedByFirst": null,
+        "blockedByOpen": 0,
+        "body": "Beta body.",
+        "childCount": 0,
+        "childDone": 0,
+        "columnKey": "backlog",
+        "createdAt": "<ts>",
+        "deferred": false,
+        "deferredAt": null,
+        "deferredItems": [],
+        "deferredReason": null,
+        "deferredStuck": false,
+        "deferredUntilEvent": null,
+        "deferredUntilTaskId": null,
+        "hasBody": true,
+        "held": false,
+        "heldBy": null,
+        "heldRequestId": null,
+        "id": "<id:16>",
+        "mergedDate": null,
+        "mergedRepoKey": null,
+        "mergedSha": null,
+        "mergedVerification": null,
+        "parentId": null,
+        "position": 1794809260295,
+        "priority": "p2",
+        "projectId": "<id:4>",
+        "repoKey": null,
+        "title": "feat(slice): beta card",
+        "updatedAt": "<ts>",
+        "version": 1
+      }
+    ]
+  },
+  "status": 200
+}
+
+### board unknown project
+{
+  "body": {
+    "error": "project not found"
+  },
+  "status": 404
+}
+
+### initialize serverInfo
+{
+  "name": "loom-tasks",
+  "version": "0.1.0"
+}
+
+### MCP envelope (tools/call tasks_get)
+{
+  "contentParts": [
+    [
+      "type",
+      "text"
+    ]
+  ],
+  "contentType": "application/json",
+  "resultKeys": [
+    "content"
+  ],
+  "resultMinusContent": {},
+  "sessionHeader": false,
+  "status": 200
+}
+
+### tools/list (tasks_get, tasks_list entries, without `execution`)
+[
+  {
+    "description": "List this project's board tasks. `parentId` (full id or id-prefix) returns only that card's direct children; `ready:true` returns only READY work — cards in the workReady lane that are not held, not deferred, and have no open `blockedBy` edge (combine with `parentId` to see what is ready inside one epic). Each summary row carries `parentId`. Returns NEWLINE-DELIMITED JSON — one task object per line, NOT a JSON array — so a wide read stays Read/grep-pageable even if it spills to a file. Above ~48000 chars the rows are written to a scratch file instead of inlining, and the response becomes a `{rowsFile,rowsChars,rowCount,note}` pointer at that same NDJSON text (one task per line) — page it with Read or grep it; re-call with a narrower filter/limit to inline instead. DEFAULT: a lightweight SUMMARY ({id,title,columnKey,position,priority,updatedAt,merged,repoKey,deferred,deferredUntilTaskId,deferredStuck,deferredAt,deferredReason,held,heldBy}) — bodies OMITTED, terminal/done cards EXCLUDED. Pass includeBody:true for full bodies, or tasks_get(id) for one card. `held` is the owner's SOLE brake — `worker_spawn` refuses to dispatch onto a held:true card — and `heldBy` (`\"human\"|\"agent\"|null`) is server-stamped provenance of who set it; both are now projected here, so triaging the board no longer requires a per-card tasks_get to see a hold. deferredUntilTaskId (when set) names the task(s) this card is auto-cleared behind — a bare id for one blocker, or an array for several; deferred flips to false here once EVERY named blocker's merged state resolves non-null (one of several landing does not clear a multi-blocker card). `deferredReason` is the reason required on a manual deferral (deferred:true with no deferredUntilTaskId); null on an auto-deferral or when not deferred. `deferredAt` is the server-stamped instant the current deferral started; null when not deferred. `deferredStuck` (only meaningful while deferred:true) is `true` when the release condition can no longer be shown to resolve — a named blocker is deleted, or sits in the terminal (done) column with no proven merge (e.g. it closed with zero commits). With several blockers it is an OR: ANY one going dangling/closed-with-no-merge sets it. It is a fail-toward-VISIBLE signal, not proof the blocker will never ship; a stuck card is worth a manual look. `merged` is this card's git-derived ship state — {sha,date,verification?} of its squash-merge commit on this project's repo, else null (null = NOT PROVEN merged, not 'never merged'; treat a predecessor's 'unbuilt'/'won't-do' claim as suspect if merged is non-null). `verification`: \"content\" (byte-verified against a still-live branch tip, strongest) | \"pathset\" (same FILES landed, per a persisted path-set trailer) | \"trailer-only\" (trailer presence alone, weaker) | \"ledger\" (matched against Loom's own merge ledger and re-verified reachable; typically answers once the branch is gone, e.g. on an `orchestration.commitTrailers:\"off\"` project). Absent means unknown, not unverified. `merged.verification` is recomputed on every read; a full row (includeBody:true) ALSO carries `mergedVerificationAtMerge`, the value frozen at landing, and the two may legitimately differ once the branch is deleted — not a bug. `mergedVerificationAtMerge:null` on a merged card is never an anomaly (a solo ALREADY_MERGED/boot-reconcile landing, a `noop` batch landing, a batch landing on a `commitTrailers:\"off\"` project, or pre-fix history). Filters: columns:[...] (only those column keys), excludeDone:false (include done), minPriority:p0|p1|p2|p3 (only tasks at or above it; lower number = higher priority), idPrefix (only ids starting with this), titleContains (case-insensitive title substring) — prefer a scoped filter over paging a huge window. fields:[...] projects each returned row down to ONLY the given top-level key names, e.g. fields:[\"id\",\"title\",\"columnKey\",\"priority\",\"held\",\"deferred\",\"merged\"] (dropping deferredReason, the field most likely to blow the inline budget on a wide read). Un-asked-for fields are genuinely ABSENT, an unknown field name is silently ignored, and `id` is NOT auto-added. Ignored when countsOnly:true. Capped at 100 rows by default (the DEFAULT limit when you pass none) — page with limit/offset. COMPLETENESS SIGNAL: with NO offset/limit passed and the whole matching set fits in one page, returns the bare NDJSON rows (an EMPTY match returns the explicit envelope {rows:[],total:0,returned:0,...}, never an empty response); otherwise, or whenever you pass offset/limit explicitly, it returns a page envelope: {rows,total,returned,offset,nextOffset} inline, or {rowsFile,rowsChars,rowCount,note,total,returned,offset,nextOffset} when the rows spilled to a file. `total` is the TRUE matching-row count before this call's offset/limit slice; `nextOffset` is offset+returned while more remains, else null. Page by calling again with offset:nextOffset until it is null; a `rowCount`/`returned` equal to your `limit` never by itself means \"that's everything\" unless `nextOffset` is null. Pass countsOnly:true to answer \"how many cards, by column/priority\" WITHOUT fetching row bodies — returns {total, byColumn, byPriority}; the same filters apply, limit/offset/includeBody are ignored.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "countsOnly": {
+          "type": "boolean"
+        },
+        "excludeDone": {
+          "type": "boolean"
+        },
+        "fields": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "idPrefix": {
+          "type": "string"
+        },
+        "includeBody": {
+          "type": "boolean"
+        },
+        "limit": {
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "type": "integer"
+        },
+        "minPriority": {
+          "enum": [
+            "p0",
+            "p1",
+            "p2",
+            "p3"
+          ],
+          "type": "string"
+        },
+        "offset": {
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "parentId": {
+          "type": "string"
+        },
+        "ready": {
+          "type": "boolean"
+        },
+        "titleContains": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "tasks_list"
+  },
+  {
+    "description": "Read ONE full task (title + body) by id; project-scoped. Also returns the card's structure: `parentId`, `parent` ({id,title,columnKey}), `children` ({done,total,items}: `done`/`total` are always exact, `items` is capped at 100) and `relations` ({blockedBy,blocks,related,discoveredFrom,discoveries}; each blockedBy/blocks entry carries `resolved` — true once the blocker is terminal or merged; an entry with `released:true` is auto-released deferral HISTORY, not a declared dependency — don't send it back in a blockedBy/blocks write). id accepts the full id OR an unambiguous 8-char id-prefix (mirrors project_get). `taskId` is accepted as an ALIAS for `id` (matches the taskId param name every sibling task tool uses) — pass either one (if both, id wins). An optional `projectId` is tolerated but ignored — this tool is already scoped to the caller's own project. Also returns `deferredStuck` (only meaningful while deferred:true) — see tasks_list's own description for the full contract; it's the same field. Also returns a `requests` summary ({total, answered, pending, cancelled, items:[{id,type,title,state}]}) of any Requests connected to this task (soft-linked via taskId at question_ask time) — a task you're working may already carry a prior owner decision you'd otherwise miss; read one in full via task_request_get, or list them all via task_requests_list. Also returns this card's OWN outbound `deferredItems` ([{id,text,toTaskId,status,createdAt,updatedAt}]) — sub-items THIS card's DoD deferred onto other cards via `tasks_defer_item` — AND `incomingDeferredItems` ({total,open,acknowledged,declined,items:[{itemId,text,status,fromTaskId,fromTaskTitle,createdAt,updatedAt}]}), the INBOUND view: every item ANY other card on this board has deferred onto THIS one, regardless of that donor card's own state. Read `incomingDeferredItems.open` before assuming a card with no obvious open work is actually idle — a hand-off nobody has acknowledged shows up here even if the donor card has already closed. Flip an item's status with `tasks_defer_item_ack`. Also returns `merged`: {sha,date,verification?} of this card's squash-merge on the project repo, else null (null = not proven merged, not 'never merged'; don't trust a stale handoff claiming this card is unbuilt without checking). `verification`: content (byte-verified, strongest) | pathset (same files landed) | trailer-only | ledger; see tasks_list for the tiers. It is recomputed on every read; `mergedVerificationAtMerge` is the value frozen at landing, and the two may legitimately differ once the branch is deleted. `mergedVerificationAtMerge:null` on a merged card is never an anomaly. `mergeGate` (merged cards only, else null) is the landing's recorded gate provenance: {gateRan, skipReason, gateOpId, gatedTip, overrideReason?, redSelfCheckOpId?}; `gateRan:null` = a landing recorded before this was stamped (unknown, not 'no gate'), `gateRan:false` = nothing was run for it (never a pass), and a gate claim should cite `gateOpId` (read its verdict with `gate_status`/`gate_history`). `fields:[...]` (same contract as `tasks_list`'s) projects the task down to ONLY the given top-level keys (unknown names are silently ignored; `id` is NOT auto-added); it is applied AFTER the spill decision, so an oversized body still spills even when `fields` omits it. `bodyGrep` (case-insensitive substring, not a regex; returns matching lines + `bodyGrepMatches`, where 0 means no match, not an empty body) or `bodySlice` ([start,end), String.slice semantics, out-of-range end clamped) excerpt `body` server-side before the spill decision (pass at most one; both is an error). The response then carries `bodyExcerpt:true` and `bodyCharsFull` (the original body length), and `body` (or `bodyFile`, if the excerpt itself spills) holds only the excerpt.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "bodyGrep": {
+          "type": "string"
+        },
+        "bodySlice": {
+          "items": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        "fields": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "taskId": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "tasks_get"
+  }
+]
+
+### tasks_get epic
+{
+  "data": {
+    "body": "Epic body.\nSecond line with unicode: café ✓",
+    "children": {
+      "done": 0,
+      "items": [
+        {
+          "columnKey": "backlog",
+          "id": "<id:10>",
+          "priority": "p3",
+          "title": "fix(slice): child two"
+        },
+        {
+          "columnKey": "in_progress",
+          "id": "<id:12>",
+          "priority": "p2",
+          "title": "feat(slice): child one"
+        }
+      ],
+      "total": 2
+    },
+    "columnKey": "backlog",
+    "createdAt": "<ts>",
+    "deferred": false,
+    "deferredAt": null,
+    "deferredItems": [],
+    "deferredReason": null,
+    "deferredStuck": false,
+    "deferredUntilEvent": null,
+    "deferredUntilTaskId": null,
+    "held": false,
+    "heldBy": null,
+    "heldRequestId": null,
+    "heldRequestState": null,
+    "id": "<id:9>",
+    "incomingDeferredItems": {
+      "acknowledged": 0,
+      "declined": 0,
+      "items": [],
+      "open": 0,
+      "total": 0
+    },
+    "mergeGate": null,
+    "merged": null,
+    "mergedDate": null,
+    "mergedRepoKey": null,
+    "mergedSha": null,
+    "mergedVerificationAtMerge": null,
+    "parent": null,
+    "parentId": null,
+    "position": 1794809260212,
+    "priority": "p1",
+    "projectId": "<id:8>",
+    "relations": {
+      "blockedBy": [],
+      "blocks": [],
+      "discoveredFrom": [],
+      "discoveries": [],
+      "related": []
+    },
+    "repoKey": null,
+    "requests": {
+      "answered": 0,
+      "cancelled": 0,
+      "items": [],
+      "notices": 0,
+      "pending": 0,
+      "total": 0
+    },
+    "title": "feat(slice): epic card",
+    "updatedAt": "<ts>",
+    "version": 1
+  },
+  "isError": false
+}
+
+### tasks_get held child
+{
+  "data": {
+    "body": "Child one body.",
+    "children": {
+      "done": 0,
+      "items": [],
+      "total": 0
+    },
+    "columnKey": "in_progress",
+    "createdAt": "<ts>",
+    "deferred": false,
+    "deferredAt": null,
+    "deferredItems": [],
+    "deferredReason": null,
+    "deferredStuck": false,
+    "deferredUntilEvent": null,
+    "deferredUntilTaskId": null,
+    "held": true,
+    "heldBy": "human",
+    "heldRequestId": null,
+    "heldRequestState": null,
+    "id": "<id:12>",
+    "incomingDeferredItems": {
+      "acknowledged": 0,
+      "declined": 0,
+      "items": [],
+      "open": 0,
+      "total": 0
+    },
+    "mergeGate": null,
+    "merged": null,
+    "mergedDate": null,
+    "mergedRepoKey": null,
+    "mergedSha": null,
+    "mergedVerificationAtMerge": null,
+    "parent": {
+      "columnKey": "backlog",
+      "id": "<id:9>",
+      "title": "feat(slice): epic card"
+    },
+    "parentId": "<id:9>",
+    "position": 1794809260224,
+    "priority": "p2",
+    "projectId": "<id:8>",
+    "relations": {
+      "blockedBy": [],
+      "blocks": [],
+      "discoveredFrom": [],
+      "discoveries": [],
+      "related": [
+        {
+          "columnKey": "todo",
+          "id": "<id:15>",
+          "title": "test(slice): related"
+        }
+      ]
+    },
+    "repoKey": null,
+    "requests": {
+      "answered": 0,
+      "cancelled": 0,
+      "items": [],
+      "notices": 0,
+      "pending": 0,
+      "total": 0
+    },
+    "title": "feat(slice): child one",
+    "updatedAt": "<ts>",
+    "version": 1
+  },
+  "isError": false
+}
+
+### tasks_get done card
+{
+  "data": {
+    "body": "A done card keeps its body off the board route.",
+    "children": {
+      "done": 0,
+      "items": [],
+      "total": 0
+    },
+    "columnKey": "done",
+    "createdAt": "<ts>",
+    "deferred": false,
+    "deferredAt": null,
+    "deferredItems": [],
+    "deferredReason": null,
+    "deferredStuck": false,
+    "deferredUntilEvent": null,
+    "deferredUntilTaskId": null,
+    "held": false,
+    "heldBy": null,
+    "heldRequestId": null,
+    "heldRequestState": null,
+    "id": "<id:11>",
+    "incomingDeferredItems": {
+      "acknowledged": 0,
+      "declined": 0,
+      "items": [],
+      "open": 0,
+      "total": 0
+    },
+    "mergeGate": null,
+    "merged": null,
+    "mergedDate": null,
+    "mergedRepoKey": null,
+    "mergedSha": null,
+    "mergedVerificationAtMerge": null,
+    "parent": null,
+    "parentId": null,
+    "position": 1794809260282,
+    "priority": "p2",
+    "projectId": "<id:8>",
+    "relations": {
+      "blockedBy": [],
+      "blocks": [],
+      "discoveredFrom": [],
+      "discoveries": [],
+      "related": []
+    },
+    "repoKey": null,
+    "requests": {
+      "answered": 0,
+      "cancelled": 0,
+      "items": [],
+      "notices": 0,
+      "pending": 0,
+      "total": 0
+    },
+    "title": "feat(slice): finished card",
+    "updatedAt": "<ts>",
+    "version": 1
+  },
+  "isError": false
+}
+
+### tasks_get blocked card
+{
+  "data": {
+    "body": "Waits on the blocker.",
+    "children": {
+      "done": 0,
+      "items": [],
+      "total": 0
+    },
+    "columnKey": "todo",
+    "createdAt": "<ts>",
+    "deferred": false,
+    "deferredAt": null,
+    "deferredItems": [],
+    "deferredReason": null,
+    "deferredStuck": false,
+    "deferredUntilEvent": null,
+    "deferredUntilTaskId": null,
+    "held": false,
+    "heldBy": null,
+    "heldRequestId": null,
+    "heldRequestState": null,
+    "id": "<id:14>",
+    "incomingDeferredItems": {
+      "acknowledged": 0,
+      "declined": 0,
+      "items": [],
+      "open": 0,
+      "total": 0
+    },
+    "mergeGate": null,
+    "merged": null,
+    "mergedDate": null,
+    "mergedRepoKey": null,
+    "mergedSha": null,
+    "mergedVerificationAtMerge": null,
+    "parent": null,
+    "parentId": null,
+    "position": 1794809260253,
+    "priority": "p2",
+    "projectId": "<id:8>",
+    "relations": {
+      "blockedBy": [
+        {
+          "columnKey": "todo",
+          "id": "<id:13>",
+          "resolved": false,
+          "title": "chore(slice): blocker"
+        }
+      ],
+      "blocks": [],
+      "discoveredFrom": [],
+      "discoveries": [],
+      "related": []
+    },
+    "repoKey": null,
+    "requests": {
+      "answered": 0,
+      "cancelled": 0,
+      "items": [],
+      "notices": 0,
+      "pending": 0,
+      "total": 0
+    },
+    "title": "docs(slice): dependent",
+    "updatedAt": "<ts>",
+    "version": 1
+  },
+  "isError": false
+}
+
+### tasks_get id prefix
+{
+  "data": {
+    "body": "Epic body.\nSecond line with unicode: café ✓",
+    "children": {
+      "done": 0,
+      "items": [
+        {
+          "columnKey": "backlog",
+          "id": "<id:10>",
+          "priority": "p3",
+          "title": "fix(slice): child two"
+        },
+        {
+          "columnKey": "in_progress",
+          "id": "<id:12>",
+          "priority": "p2",
+          "title": "feat(slice): child one"
+        }
+      ],
+      "total": 2
+    },
+    "columnKey": "backlog",
+    "createdAt": "<ts>",
+    "deferred": false,
+    "deferredAt": null,
+    "deferredItems": [],
+    "deferredReason": null,
+    "deferredStuck": false,
+    "deferredUntilEvent": null,
+    "deferredUntilTaskId": null,
+    "held": false,
+    "heldBy": null,
+    "heldRequestId": null,
+    "heldRequestState": null,
+    "id": "<id:9>",
+    "incomingDeferredItems": {
+      "acknowledged": 0,
+      "declined": 0,
+      "items": [],
+      "open": 0,
+      "total": 0
+    },
+    "mergeGate": null,
+    "merged": null,
+    "mergedDate": null,
+    "mergedRepoKey": null,
+    "mergedSha": null,
+    "mergedVerificationAtMerge": null,
+    "parent": null,
+    "parentId": null,
+    "position": 1794809260212,
+    "priority": "p1",
+    "projectId": "<id:8>",
+    "relations": {
+      "blockedBy": [],
+      "blocks": [],
+      "discoveredFrom": [],
+      "discoveries": [],
+      "related": []
+    },
+    "repoKey": null,
+    "requests": {
+      "answered": 0,
+      "cancelled": 0,
+      "items": [],
+      "notices": 0,
+      "pending": 0,
+      "total": 0
+    },
+    "title": "feat(slice): epic card",
+    "updatedAt": "<ts>",
+    "version": 1
+  },
+  "isError": false
+}
+
+### tasks_get taskId alias
+{
+  "data": {
+    "body": "Epic body.\nSecond line with unicode: café ✓",
+    "children": {
+      "done": 0,
+      "items": [
+        {
+          "columnKey": "backlog",
+          "id": "<id:10>",
+          "priority": "p3",
+          "title": "fix(slice): child two"
+        },
+        {
+          "columnKey": "in_progress",
+          "id": "<id:12>",
+          "priority": "p2",
+          "title": "feat(slice): child one"
+        }
+      ],
+      "total": 2
+    },
+    "columnKey": "backlog",
+    "createdAt": "<ts>",
+    "deferred": false,
+    "deferredAt": null,
+    "deferredItems": [],
+    "deferredReason": null,
+    "deferredStuck": false,
+    "deferredUntilEvent": null,
+    "deferredUntilTaskId": null,
+    "held": false,
+    "heldBy": null,
+    "heldRequestId": null,
+    "heldRequestState": null,
+    "id": "<id:9>",
+    "incomingDeferredItems": {
+      "acknowledged": 0,
+      "declined": 0,
+      "items": [],
+      "open": 0,
+      "total": 0
+    },
+    "mergeGate": null,
+    "merged": null,
+    "mergedDate": null,
+    "mergedRepoKey": null,
+    "mergedSha": null,
+    "mergedVerificationAtMerge": null,
+    "parent": null,
+    "parentId": null,
+    "position": 1794809260212,
+    "priority": "p1",
+    "projectId": "<id:8>",
+    "relations": {
+      "blockedBy": [],
+      "blocks": [],
+      "discoveredFrom": [],
+      "discoveries": [],
+      "related": []
+    },
+    "repoKey": null,
+    "requests": {
+      "answered": 0,
+      "cancelled": 0,
+      "items": [],
+      "notices": 0,
+      "pending": 0,
+      "total": 0
+    },
+    "title": "feat(slice): epic card",
+    "updatedAt": "<ts>",
+    "version": 1
+  },
+  "isError": false
+}
+
+### tasks_get unknown
+{
+  "data": {
+    "error": "task not found in this project"
+  },
+  "isError": false
+}
+
+### tasks_get other project's card
+{
+  "data": {
+    "error": "task '<id:16>' not found in this project — it exists on another project's board (out of scope for this session)"
+  },
+  "isError": false
+}
+
+### tasks_get no id
+{
+  "data": {
+    "error": "id (or taskId) is required"
+  },
+  "isError": false
+}
+
+### tasks_get grep and slice
+{
+  "data": {
+    "error": "pass either bodyGrep or bodySlice, not both"
+  },
+  "isError": false
+}
+
+### tasks_get fields
+{
+  "data": {
+    "children": {
+      "done": 0,
+      "items": [
+        {
+          "columnKey": "backlog",
+          "id": "<id:10>",
+          "priority": "p3",
+          "title": "fix(slice): child two"
+        },
+        {
+          "columnKey": "in_progress",
+          "id": "<id:12>",
+          "priority": "p2",
+          "title": "feat(slice): child one"
+        }
+      ],
+      "total": 2
+    },
+    "id": "<id:9>",
+    "title": "feat(slice): epic card"
+  },
+  "isError": false
+}
+
+### tasks_get bodyGrep
+{
+  "data": {
+    "body": "Second line with unicode: café ✓",
+    "bodyCharsFull": 43,
+    "bodyExcerpt": true,
+    "bodyGrepMatches": 1,
+    "children": {
+      "done": 0,
+      "items": [
+        {
+          "columnKey": "backlog",
+          "id": "<id:10>",
+          "priority": "p3",
+          "title": "fix(slice): child two"
+        },
+        {
+          "columnKey": "in_progress",
+          "id": "<id:12>",
+          "priority": "p2",
+          "title": "feat(slice): child one"
+        }
+      ],
+      "total": 2
+    },
+    "columnKey": "backlog",
+    "createdAt": "<ts>",
+    "deferred": false,
+    "deferredAt": null,
+    "deferredItems": [],
+    "deferredReason": null,
+    "deferredStuck": false,
+    "deferredUntilEvent": null,
+    "deferredUntilTaskId": null,
+    "held": false,
+    "heldBy": null,
+    "heldRequestId": null,
+    "heldRequestState": null,
+    "id": "<id:9>",
+    "incomingDeferredItems": {
+      "acknowledged": 0,
+      "declined": 0,
+      "items": [],
+      "open": 0,
+      "total": 0
+    },
+    "mergeGate": null,
+    "merged": null,
+    "mergedDate": null,
+    "mergedRepoKey": null,
+    "mergedSha": null,
+    "mergedVerificationAtMerge": null,
+    "parent": null,
+    "parentId": null,
+    "position": 1794809260212,
+    "priority": "p1",
+    "projectId": "<id:8>",
+    "relations": {
+      "blockedBy": [],
+      "blocks": [],
+      "discoveredFrom": [],
+      "discoveries": [],
+      "related": []
+    },
+    "repoKey": null,
+    "requests": {
+      "answered": 0,
+      "cancelled": 0,
+      "items": [],
+      "notices": 0,
+      "pending": 0,
+      "total": 0
+    },
+    "title": "feat(slice): epic card",
+    "updatedAt": "<ts>",
+    "version": 1
+  },
+  "isError": false
+}
+
+### tasks_get bodySlice
+{
+  "data": {
+    "body": "body.\nSecond line with un",
+    "bodyCharsFull": 43,
+    "bodyExcerpt": true,
+    "children": {
+      "done": 0,
+      "items": [
+        {
+          "columnKey": "backlog",
+          "id": "<id:10>",
+          "priority": "p3",
+          "title": "fix(slice): child two"
+        },
+        {
+          "columnKey": "in_progress",
+          "id": "<id:12>",
+          "priority": "p2",
+          "title": "feat(slice): child one"
+        }
+      ],
+      "total": 2
+    },
+    "columnKey": "backlog",
+    "createdAt": "<ts>",
+    "deferred": false,
+    "deferredAt": null,
+    "deferredItems": [],
+    "deferredReason": null,
+    "deferredStuck": false,
+    "deferredUntilEvent": null,
+    "deferredUntilTaskId": null,
+    "held": false,
+    "heldBy": null,
+    "heldRequestId": null,
+    "heldRequestState": null,
+    "id": "<id:9>",
+    "incomingDeferredItems": {
+      "acknowledged": 0,
+      "declined": 0,
+      "items": [],
+      "open": 0,
+      "total": 0
+    },
+    "mergeGate": null,
+    "merged": null,
+    "mergedDate": null,
+    "mergedRepoKey": null,
+    "mergedSha": null,
+    "mergedVerificationAtMerge": null,
+    "parent": null,
+    "parentId": null,
+    "position": 1794809260212,
+    "priority": "p1",
+    "projectId": "<id:8>",
+    "relations": {
+      "blockedBy": [],
+      "blocks": [],
+      "discoveredFrom": [],
+      "discoveries": [],
+      "related": []
+    },
+    "repoKey": null,
+    "requests": {
+      "answered": 0,
+      "cancelled": 0,
+      "items": [],
+      "notices": 0,
+      "pending": 0,
+      "total": 0
+    },
+    "title": "feat(slice): epic card",
+    "updatedAt": "<ts>",
+    "version": 1
+  },
+  "isError": false
+}
+
+### tasks_list default
+{
+  "data": [
+    {
+      "columnKey": "backlog",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:9>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260212,
+      "priority": "p1",
+      "repoKey": null,
+      "title": "feat(slice): epic card",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "backlog",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:10>",
+      "merged": null,
+      "parentId": "<id:9>",
+      "position": 1794809260234,
+      "priority": "p3",
+      "repoKey": null,
+      "title": "fix(slice): child two",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "in_progress",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": true,
+      "heldBy": "human",
+      "id": "<id:12>",
+      "merged": null,
+      "parentId": "<id:9>",
+      "position": 1794809260224,
+      "priority": "p2",
+      "repoKey": null,
+      "title": "feat(slice): child one",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "todo",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:13>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260246,
+      "priority": "p0",
+      "repoKey": null,
+      "title": "chore(slice): blocker",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "todo",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:14>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260253,
+      "priority": "p2",
+      "repoKey": null,
+      "title": "docs(slice): dependent",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "todo",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:15>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260261,
+      "priority": "p2",
+      "repoKey": null,
+      "title": "test(slice): related",
+      "updatedAt": "<ts>"
+    }
+  ],
+  "isError": false
+}
+
+### tasks_list includeBody
+{
+  "data": [
+    {
+      "body": "Epic body.\nSecond line with unicode: café ✓",
+      "columnKey": "backlog",
+      "createdAt": "<ts>",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredItems": [],
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilEvent": null,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "heldRequestId": null,
+      "id": "<id:9>",
+      "merged": null,
+      "mergedDate": null,
+      "mergedRepoKey": null,
+      "mergedSha": null,
+      "mergedVerificationAtMerge": null,
+      "parentId": null,
+      "position": 1794809260212,
+      "priority": "p1",
+      "projectId": "<id:8>",
+      "repoKey": null,
+      "title": "feat(slice): epic card",
+      "updatedAt": "<ts>",
+      "version": 1
+    },
+    {
+      "body": "",
+      "columnKey": "backlog",
+      "createdAt": "<ts>",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredItems": [],
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilEvent": null,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "heldRequestId": null,
+      "id": "<id:10>",
+      "merged": null,
+      "mergedDate": null,
+      "mergedRepoKey": null,
+      "mergedSha": null,
+      "mergedVerificationAtMerge": null,
+      "parentId": "<id:9>",
+      "position": 1794809260234,
+      "priority": "p3",
+      "projectId": "<id:8>",
+      "repoKey": null,
+      "title": "fix(slice): child two",
+      "updatedAt": "<ts>",
+      "version": 1
+    },
+    {
+      "body": "Child one body.",
+      "columnKey": "in_progress",
+      "createdAt": "<ts>",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredItems": [],
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilEvent": null,
+      "deferredUntilTaskId": null,
+      "held": true,
+      "heldBy": "human",
+      "heldRequestId": null,
+      "id": "<id:12>",
+      "merged": null,
+      "mergedDate": null,
+      "mergedRepoKey": null,
+      "mergedSha": null,
+      "mergedVerificationAtMerge": null,
+      "parentId": "<id:9>",
+      "position": 1794809260224,
+      "priority": "p2",
+      "projectId": "<id:8>",
+      "repoKey": null,
+      "title": "feat(slice): child one",
+      "updatedAt": "<ts>",
+      "version": 1
+    },
+    {
+      "body": "Blocks the dependent.",
+      "columnKey": "todo",
+      "createdAt": "<ts>",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredItems": [],
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilEvent": null,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "heldRequestId": null,
+      "id": "<id:13>",
+      "merged": null,
+      "mergedDate": null,
+      "mergedRepoKey": null,
+      "mergedSha": null,
+      "mergedVerificationAtMerge": null,
+      "parentId": null,
+      "position": 1794809260246,
+      "priority": "p0",
+      "projectId": "<id:8>",
+      "repoKey": null,
+      "title": "chore(slice): blocker",
+      "updatedAt": "<ts>",
+      "version": 1
+    },
+    {
+      "body": "Waits on the blocker.",
+      "columnKey": "todo",
+      "createdAt": "<ts>",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredItems": [],
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilEvent": null,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "heldRequestId": null,
+      "id": "<id:14>",
+      "merged": null,
+      "mergedDate": null,
+      "mergedRepoKey": null,
+      "mergedSha": null,
+      "mergedVerificationAtMerge": null,
+      "parentId": null,
+      "position": 1794809260253,
+      "priority": "p2",
+      "projectId": "<id:8>",
+      "repoKey": null,
+      "title": "docs(slice): dependent",
+      "updatedAt": "<ts>",
+      "version": 1
+    },
+    {
+      "body": "Related to child one.",
+      "columnKey": "todo",
+      "createdAt": "<ts>",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredItems": [],
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilEvent": null,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "heldRequestId": null,
+      "id": "<id:15>",
+      "merged": null,
+      "mergedDate": null,
+      "mergedRepoKey": null,
+      "mergedSha": null,
+      "mergedVerificationAtMerge": null,
+      "parentId": null,
+      "position": 1794809260261,
+      "priority": "p2",
+      "projectId": "<id:8>",
+      "repoKey": null,
+      "title": "test(slice): related",
+      "updatedAt": "<ts>",
+      "version": 1
+    }
+  ],
+  "isError": false
+}
+
+### tasks_list excludeDone false
+{
+  "data": [
+    {
+      "columnKey": "backlog",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:9>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260212,
+      "priority": "p1",
+      "repoKey": null,
+      "title": "feat(slice): epic card",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "backlog",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:10>",
+      "merged": null,
+      "parentId": "<id:9>",
+      "position": 1794809260234,
+      "priority": "p3",
+      "repoKey": null,
+      "title": "fix(slice): child two",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "done",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:11>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260282,
+      "priority": "p2",
+      "repoKey": null,
+      "title": "feat(slice): finished card",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "in_progress",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": true,
+      "heldBy": "human",
+      "id": "<id:12>",
+      "merged": null,
+      "parentId": "<id:9>",
+      "position": 1794809260224,
+      "priority": "p2",
+      "repoKey": null,
+      "title": "feat(slice): child one",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "todo",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:13>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260246,
+      "priority": "p0",
+      "repoKey": null,
+      "title": "chore(slice): blocker",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "todo",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:14>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260253,
+      "priority": "p2",
+      "repoKey": null,
+      "title": "docs(slice): dependent",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "todo",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:15>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260261,
+      "priority": "p2",
+      "repoKey": null,
+      "title": "test(slice): related",
+      "updatedAt": "<ts>"
+    }
+  ],
+  "isError": false
+}
+
+### tasks_list columns
+{
+  "data": [
+    {
+      "columnKey": "in_progress",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": true,
+      "heldBy": "human",
+      "id": "<id:12>",
+      "merged": null,
+      "parentId": "<id:9>",
+      "position": 1794809260224,
+      "priority": "p2",
+      "repoKey": null,
+      "title": "feat(slice): child one",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "todo",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:13>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260246,
+      "priority": "p0",
+      "repoKey": null,
+      "title": "chore(slice): blocker",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "todo",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:14>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260253,
+      "priority": "p2",
+      "repoKey": null,
+      "title": "docs(slice): dependent",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "todo",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:15>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260261,
+      "priority": "p2",
+      "repoKey": null,
+      "title": "test(slice): related",
+      "updatedAt": "<ts>"
+    }
+  ],
+  "isError": false
+}
+
+### tasks_list minPriority
+{
+  "data": [
+    {
+      "columnKey": "backlog",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:9>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260212,
+      "priority": "p1",
+      "repoKey": null,
+      "title": "feat(slice): epic card",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "todo",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:13>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260246,
+      "priority": "p0",
+      "repoKey": null,
+      "title": "chore(slice): blocker",
+      "updatedAt": "<ts>"
+    }
+  ],
+  "isError": false
+}
+
+### tasks_list idPrefix
+{
+  "data": {
+    "columnKey": "backlog",
+    "deferred": false,
+    "deferredAt": null,
+    "deferredReason": null,
+    "deferredStuck": false,
+    "deferredUntilTaskId": null,
+    "held": false,
+    "heldBy": null,
+    "id": "<id:9>",
+    "merged": null,
+    "parentId": null,
+    "position": 1794809260212,
+    "priority": "p1",
+    "repoKey": null,
+    "title": "feat(slice): epic card",
+    "updatedAt": "<ts>"
+  },
+  "isError": false
+}
+
+### tasks_list titleContains
+{
+  "data": [
+    {
+      "columnKey": "backlog",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:10>",
+      "merged": null,
+      "parentId": "<id:9>",
+      "position": 1794809260234,
+      "priority": "p3",
+      "repoKey": null,
+      "title": "fix(slice): child two",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "in_progress",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": true,
+      "heldBy": "human",
+      "id": "<id:12>",
+      "merged": null,
+      "parentId": "<id:9>",
+      "position": 1794809260224,
+      "priority": "p2",
+      "repoKey": null,
+      "title": "feat(slice): child one",
+      "updatedAt": "<ts>"
+    }
+  ],
+  "isError": false
+}
+
+### tasks_list parentId
+{
+  "data": [
+    {
+      "columnKey": "backlog",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:10>",
+      "merged": null,
+      "parentId": "<id:9>",
+      "position": 1794809260234,
+      "priority": "p3",
+      "repoKey": null,
+      "title": "fix(slice): child two",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "in_progress",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": true,
+      "heldBy": "human",
+      "id": "<id:12>",
+      "merged": null,
+      "parentId": "<id:9>",
+      "position": 1794809260224,
+      "priority": "p2",
+      "repoKey": null,
+      "title": "feat(slice): child one",
+      "updatedAt": "<ts>"
+    }
+  ],
+  "isError": false
+}
+
+### tasks_list parentId no match
+{
+  "data": {
+    "nextOffset": null,
+    "offset": 0,
+    "returned": 0,
+    "rows": [],
+    "total": 0
+  },
+  "isError": false
+}
+
+### tasks_list ready
+{
+  "data": [
+    {
+      "columnKey": "todo",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:13>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260246,
+      "priority": "p0",
+      "repoKey": null,
+      "title": "chore(slice): blocker",
+      "updatedAt": "<ts>"
+    },
+    {
+      "columnKey": "todo",
+      "deferred": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredStuck": false,
+      "deferredUntilTaskId": null,
+      "held": false,
+      "heldBy": null,
+      "id": "<id:15>",
+      "merged": null,
+      "parentId": null,
+      "position": 1794809260261,
+      "priority": "p2",
+      "repoKey": null,
+      "title": "test(slice): related",
+      "updatedAt": "<ts>"
+    }
+  ],
+  "isError": false
+}
+
+### tasks_list limit
+{
+  "data": {
+    "nextOffset": 2,
+    "offset": 0,
+    "returned": 2,
+    "rows": [
+      {
+        "columnKey": "backlog",
+        "deferred": false,
+        "deferredAt": null,
+        "deferredReason": null,
+        "deferredStuck": false,
+        "deferredUntilTaskId": null,
+        "held": false,
+        "heldBy": null,
+        "id": "<id:9>",
+        "merged": null,
+        "parentId": null,
+        "position": 1794809260212,
+        "priority": "p1",
+        "repoKey": null,
+        "title": "feat(slice): epic card",
+        "updatedAt": "<ts>"
+      },
+      {
+        "columnKey": "backlog",
+        "deferred": false,
+        "deferredAt": null,
+        "deferredReason": null,
+        "deferredStuck": false,
+        "deferredUntilTaskId": null,
+        "held": false,
+        "heldBy": null,
+        "id": "<id:10>",
+        "merged": null,
+        "parentId": "<id:9>",
+        "position": 1794809260234,
+        "priority": "p3",
+        "repoKey": null,
+        "title": "fix(slice): child two",
+        "updatedAt": "<ts>"
+      }
+    ],
+    "total": 6
+  },
+  "isError": false
+}
+
+### tasks_list limit offset
+{
+  "data": {
+    "nextOffset": 4,
+    "offset": 2,
+    "returned": 2,
+    "rows": [
+      {
+        "columnKey": "in_progress",
+        "deferred": false,
+        "deferredAt": null,
+        "deferredReason": null,
+        "deferredStuck": false,
+        "deferredUntilTaskId": null,
+        "held": true,
+        "heldBy": "human",
+        "id": "<id:12>",
+        "merged": null,
+        "parentId": "<id:9>",
+        "position": 1794809260224,
+        "priority": "p2",
+        "repoKey": null,
+        "title": "feat(slice): child one",
+        "updatedAt": "<ts>"
+      },
+      {
+        "columnKey": "todo",
+        "deferred": false,
+        "deferredAt": null,
+        "deferredReason": null,
+        "deferredStuck": false,
+        "deferredUntilTaskId": null,
+        "held": false,
+        "heldBy": null,
+        "id": "<id:13>",
+        "merged": null,
+        "parentId": null,
+        "position": 1794809260246,
+        "priority": "p0",
+        "repoKey": null,
+        "title": "chore(slice): blocker",
+        "updatedAt": "<ts>"
+      }
+    ],
+    "total": 6
+  },
+  "isError": false
+}
+
+### tasks_list offset past the end
+{
+  "data": {
+    "nextOffset": null,
+    "offset": 100,
+    "returned": 0,
+    "rows": [],
+    "total": 6
+  },
+  "isError": false
+}
+
+### tasks_list countsOnly
+{
+  "data": {
+    "byColumn": {
+      "backlog": 2,
+      "done": 1,
+      "in_progress": 1,
+      "todo": 3
+    },
+    "byPriority": {
+      "p0": 1,
+      "p1": 1,
+      "p2": 4,
+      "p3": 1
+    },
+    "total": 7
+  },
+  "isError": false
+}
+
+### tasks_list fields
+{
+  "data": [
+    {
+      "columnKey": "backlog",
+      "id": "<id:9>"
+    },
+    {
+      "columnKey": "backlog",
+      "id": "<id:10>"
+    },
+    {
+      "columnKey": "in_progress",
+      "id": "<id:12>"
+    },
+    {
+      "columnKey": "todo",
+      "id": "<id:13>"
+    },
+    {
+      "columnKey": "todo",
+      "id": "<id:14>"
+    },
+    {
+      "columnKey": "todo",
+      "id": "<id:15>"
+    }
+  ],
+  "isError": false
+}
+
+### tasks_list no match
+{
+  "data": {
+    "nextOffset": null,
+    "offset": 0,
+    "returned": 0,
+    "rows": [],
+    "total": 0
+  },
+  "isError": false
+}

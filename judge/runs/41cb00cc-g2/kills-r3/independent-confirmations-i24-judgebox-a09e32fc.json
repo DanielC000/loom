@@ -1,0 +1,46 @@
+[
+ {
+  "kind": "mutated",
+  "mutant": "i24",
+  "scenario": "contract-tools-list-platform",
+  "run": 1,
+  "class": "assertion",
+  "check": "golden platform -- contract-tools-list-platform.platform.json",
+  "error": null,
+  "secs": 8,
+  "freeGb": 10.8
+ },
+ {
+  "kind": "mutated",
+  "mutant": "i24",
+  "scenario": "contract-tools-list-platform",
+  "run": 2,
+  "class": "assertion",
+  "check": "golden platform -- contract-tools-list-platform.platform.json",
+  "error": null,
+  "secs": 8,
+  "freeGb": 10.8
+ },
+ {
+  "kind": "unmutated",
+  "mutant": null,
+  "scenario": "contract-tools-list-platform",
+  "run": 1,
+  "class": "survived",
+  "check": null,
+  "error": null,
+  "secs": 8,
+  "freeGb": 10.8
+ },
+ {
+  "kind": "unmutated",
+  "mutant": null,
+  "scenario": "contract-tools-list-platform",
+  "run": 2,
+  "class": "survived",
+  "check": null,
+  "error": null,
+  "secs": 8,
+  "freeGb": 10.8
+ }
+]

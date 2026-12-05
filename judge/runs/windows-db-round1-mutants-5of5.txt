@@ -1,0 +1,11 @@
+OK   m812-old-connections-allow-plain-http  exit=1  killed by db-legacy-connections-columns-migrate-in-place: x a non-oauth, non-ssh row carries no oauth, ssh or header keys -- id,name,host,authScheme,projectId,createdAt,allowPlainHttp,autoProvisioned  7s
+OK   m813-old-connections-lose-ssh-read-only  exit=1  killed by db-legacy-connections-columns-migrate-in-place: x the raw backfills of the ssh and oauth columns on the old row are read-only on, shell syntax off, empty allow and risky lists, no reauth -- expected  7s
+OK   m842-old-connections-gain-a-provider  exit=1  killed by db-legacy-connections-columns-migrate-in-place: x every oauth, scope, ssh-address and header column of the two old rows reads null and the plain-http flag reads 0 -- expected [[null,null,null,null,n  7s
+OK   m843-old-connections-gain-a-header-name  exit=1  killed by db-legacy-connections-columns-migrate-in-place: x every oauth, scope, ssh-address and header column of the two old rows reads null and the plain-http flag reads 0 -- expected [[null,null,null,null,n  8s
+
+4/4 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+OK   m844-credential-binding-state-backfills-applied  exit=1  killed by db-legacy-credential-requests-backfill-deliveries: x a credential Request from before the provisioning columns reads null target and connection and the none binding state -- expected [null,null,"none",  14s
+OK   m845-memory-notes-backfill-version-zero  exit=1  killed by db-legacy-project-memory-columns-migrate-in-place: x an old note reads version 1 and no links, predicate or expiry, and keeps its text and tags -- expected [1,null,null,null,"this note predates the ver  56s
+OK   m846-legacy-policy-waivers-not-carried  exit=1  killed by db-legacy-card-policy-sticky-matches-and-waivers-carry-over: x a legacy waiver carries over and the requirement reads waived -- expected [["p1","approved-request","waived"]] got [["p1","approved-request","unmet"  5s
+
+3/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

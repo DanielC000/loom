@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-companion-recycle-of-an-exhausted-companion-posted-twice-together-recycles-once-and-refuses-the-second-as-not-exhausted  two recycle POSTs for one exhausted companion sent together answer one 200 and one 409 with the whole not-exhausted text, start exactly one fresh engine, and leave the companion live on it  (2 checks, 19279ms)
+        x (1) one of the two is a 200 for the companion's session and the other the whole 409 not-exhausted text -- expected [[200,409],"dcdc5447-ec6b-4582-ab88-e457eae84410",{"error":"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)"}] got [[200,200],"dcdc5447-ec6b-4582-ab88-e457eae84410",{"sessionId":"dcdc5447-ec6b-4582-ab88-e457eae84410","session":{"id":"dcdc5447-ec6b-4582-ab88-e457eae84410","projectId":"b87f5db9-7625-483b-88dc-d4abf297ca56","agentId":"266139a8-8143-4545-bf3f-6075bffee56a","engineSessionId":null,"title":null,"reache
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:16086) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-companion-recycle-of-an-exhausted-companion-posted-twice-together-recycles-once-and-refuses-the-second-as-not-exhausted: kept /tmp/judge-failures/rest-companion-recycle-of-an-exhausted-companion-posted-twice-together-recycles--1796183498570.log
+
+EXIT=1

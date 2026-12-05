@@ -1,0 +1,1234 @@
+[
+ {
+  "id": "m3077-a-worker-whose-own-gate-is-running-is-interrupted-anyway",
+  "firstPass": "killed",
+  "scenario": "pty-worker-over-the-interrupt-floor-while-its-own-gate-runs-or-waits-is-left-alone-and-interrupted-once-the-gate-has-settled",
+  "check": "neither gated worker has an interrupt event or a redirect event -- expected [[0,0],[0,0]] got [[1,1],[1,1]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "neither gated worker has an interrupt event or a redirect event -- expected [[0,0],[0,0]] got [[1,1],[1,1]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "neither gated worker has an interrupt event or a redirect event -- expected [[0,0],[0,0]] got [[1,1],[1,1]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3078-the-workers-context-interrupt-discards-the-managers-queued-direction",
+  "firstPass": "killed",
+  "scenario": "pty-worker-interrupt-is-delivered-ahead-of-the-managers-queued-direction-which-follows-as-its-own-later-turn",
+  "check": "the interrupt text reached the worker's terminal first and the manager's direction after it -- {\"interrupt\":443,\"direction\":-1}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the interrupt text reached the worker's terminal first and the manager's direction after it -- {\"interrupt\":443,\"direction\":-1}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the interrupt text reached the worker's terminal first and the manager's direction after it -- {\"interrupt\":443,\"direction\":-1}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3079-the-workers-context-interrupt-queues-behind-the-managers-direction",
+  "firstPass": "killed",
+  "scenario": "pty-worker-interrupt-is-delivered-ahead-of-the-managers-queued-direction-which-follows-as-its-own-later-turn",
+  "check": "the interrupt text reached the worker's terminal first and the manager's direction after it -- {\"interrupt\":717,\"direction\":463}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the interrupt text reached the worker's terminal first and the manager's direction after it -- {\"interrupt\":717,\"direction\":463}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the interrupt text reached the worker's terminal first and the manager's direction after it -- {\"interrupt\":717,\"direction\":463}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3080-an-answer-five-minutes-old-is-already-stuck",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "(later ticks) after those later ticks the first manager has still been told each stuck question once, and the young, pending, consumed and notice questions never -- expected [\"[loom:answered-stuck] Yo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(later ticks) after those later ticks the first manager has still been told each stuck question once, and the young, pending, consumed and notice questions never -- expected [\"[loom:answered-stuck] Yo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(later ticks) after those later ticks the first manager has still been told each stuck question once, and the young, pending, consumed and notice questions never -- expected [\"[loom:answered-stuck] Yo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3081-the-answered-stuck-watchdog-nudges-the-same-question-on-every-tick",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "(later ticks) after those later ticks the first manager has still been told each stuck question once, and the young, pending, consumed and notice questions never -- expected [\"[loom:answered-stuck] Yo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(later ticks) after those later ticks the first manager has still been told each stuck question once, and the young, pending, consumed and notice questions never -- expected [\"[loom:answered-stuck] Yo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(later ticks) after those later ticks the first manager has still been told each stuck question once, and the young, pending, consumed and notice questions never -- expected [\"[loom:answered-stuck] Yo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3082-the-answered-stuck-watchdog-ignores-a-managers-snooze",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "the snoozed, paused and done managers are told nothing though a tick judged their stuck questions -- expected [0,0,0] got [1,0,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the snoozed, paused and done managers are told nothing though a tick judged their stuck questions -- expected [0,0,0] got [1,0,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the snoozed, paused and done managers are told nothing though a tick judged their stuck questions -- expected [0,0,0] got [1,0,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3083-the-answered-stuck-nudge-names-the-question-id-in-place-of-its-title",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3084-the-answered-stuck-nudge-carries-no-question-tag-for-the-purge",
+  "firstPass": "killed",
+  "scenario": "pty-question-pull-drops-the-answered-stuck-re-nudge-still-queued-for-a-busy-manager-and-keeps-an-unrelated-queued-entry",
+  "check": "only the human line is still queued, byte for byte: the re-nudge of the consumed question is gone -- expected [\"UNRELATED-16293-MX1LE6YC-2\"] got [\"UNRELATED-16293-MX1LE6YC-2\",\"[loom:answered-stuck] Yo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the human line is still queued, byte for byte: the re-nudge of the consumed question is gone -- expected [\"UNRELATED-16550-MX1LFFSB-2\"] got [\"UNRELATED-16550-MX1LFFSB-2\",\"[loom:answered-stuck] Yo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the human line is still queued, byte for byte: the re-nudge of the consumed question is gone -- expected [\"UNRELATED-16857-MX1LGOLM-2\"] got [\"UNRELATED-16857-MX1LGOLM-2\",\"[loom:answered-stuck] Yo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3085-the-gate-done-note-names-the-worker-in-place-of-the-op",
+  "firstPass": "killed",
+  "scenario": "pty-worker-run-gate-that-outlasts-the-synchronous-wait-draws-one-completion-note-naming-its-op-and-one-that-settles-inside-it-draws-none",
+  "check": "(pass) the worker got one note, a gate-done naming the op id and that the gate passed -- expected [1,true] got [1,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(pass) the worker got one note, a gate-done naming the op id and that the gate passed -- expected [1,true] got [1,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(pass) the worker got one note, a gate-done naming the op id and that the gate passed -- expected [1,true] got [1,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3086-a-failed-gate-is-reported-with-another-reason",
+  "firstPass": "killed",
+  "scenario": "pty-worker-run-gate-that-outlasts-the-synchronous-wait-draws-one-completion-note-naming-its-op-and-one-that-settles-inside-it-draws-none",
+  "check": "(fail) the worker got one note, a gate-failed naming the op id and the failed build -- expected [1,true] got [1,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(fail) the worker got one note, a gate-failed naming the op id and the failed build -- expected [1,true] got [1,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(fail) the worker got one note, a gate-failed naming the op id and the failed build -- expected [1,true] got [1,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3087-a-timed-out-gate-is-no-longer-reported-as-a-timeout",
+  "firstPass": "killed",
+  "scenario": "pty-worker-run-gate-that-outlasts-the-synchronous-wait-draws-one-completion-note-naming-its-op-and-one-that-settles-inside-it-draws-none",
+  "check": "(timeout) the worker got one note, a gate-failed naming the op id and the timeout -- expected [1,true,true] got [1,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(timeout) the worker got one note, a gate-failed naming the op id and the timeout -- expected [1,true,true] got [1,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(timeout) the worker got one note, a gate-failed naming the op id and the timeout -- expected [1,true,true] got [1,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3088-a-gate-that-outlasts-the-wait-sends-no-completion-note",
+  "firstPass": "killed",
+  "scenario": "pty-worker-run-gate-that-outlasts-the-synchronous-wait-draws-one-completion-note-naming-its-op-and-one-that-settles-inside-it-draws-none",
+  "check": "(pass) the worker got one note, a gate-done naming the op id and that the gate passed -- expected [1,true] got [0,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(pass) the worker got one note, a gate-done naming the op id and that the gate passed -- expected [1,true] got [0,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(pass) the worker got one note, a gate-done naming the op id and that the gate passed -- expected [1,true] got [0,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3089-a-redirect-to-a-busy-worker-writes-its-escape-twice",
+  "firstPass": "killed",
+  "scenario": "pty-worker-redirect-writes-one-escape-to-a-busy-worker-and-none-to-an-idle-one-and-delivers-the-redirect-as-a-turn-either-way",
+  "check": "the busy worker was sent exactly one bare ESC byte and the idle worker none -- expected [1,0] got [2,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the busy worker was sent exactly one bare ESC byte and the idle worker none -- expected [1,0] got [2,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the busy worker was sent exactly one bare ESC byte and the idle worker none -- expected [1,0] got [2,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3216-a-redirect-to-a-busy-worker-writes-no-escape",
+  "firstPass": "killed",
+  "scenario": "pty-worker-redirect-writes-one-escape-to-a-busy-worker-and-none-to-an-idle-one-and-delivers-the-redirect-as-a-turn-either-way",
+  "check": "the busy worker was sent exactly one bare ESC byte and the idle worker none -- expected [1,0] got [0,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the busy worker was sent exactly one bare ESC byte and the idle worker none -- expected [1,0] got [0,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the busy worker was sent exactly one bare ESC byte and the idle worker none -- expected [1,0] got [0,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3217-a-redirect-to-an-idle-worker-interrupts-the-turn-it-just-started",
+  "firstPass": "killed",
+  "scenario": "pty-worker-redirect-writes-one-escape-to-a-busy-worker-and-none-to-an-idle-one-and-delivers-the-redirect-as-a-turn-either-way",
+  "check": "the busy worker was sent exactly one bare ESC byte and the idle worker none -- expected [1,0] got [1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the busy worker was sent exactly one bare ESC byte and the idle worker none -- expected [1,0] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the busy worker was sent exactly one bare ESC byte and the idle worker none -- expected [1,0] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3218-a-queued-ordinary-context-nudge-is-carried-to-the-successor",
+  "firstPass": "killed",
+  "scenario": "pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-queued-hands-its-successor-neither-and-still-hands-it-the-queued-report",
+  "check": "the successor was never given the ordinary context nudge or the emergency redirect -- expected [0,0] got [1,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor was never given the ordinary context nudge or the emergency redirect -- expected [0,0] got [1,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor was never given the ordinary context nudge or the emergency redirect -- expected [0,0] got [1,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3219-a-queued-emergency-redirect-is-carried-to-the-successor",
+  "firstPass": "killed",
+  "scenario": "pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-queued-hands-its-successor-neither-and-still-hands-it-the-queued-report",
+  "check": "the successor was never given the ordinary context nudge or the emergency redirect -- expected [0,0] got [0,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor was never given the ordinary context nudge or the emergency redirect -- expected [0,0] got [0,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor was never given the ordinary context nudge or the emergency redirect -- expected [0,0] got [0,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3220-a-held-ordinary-context-nudge-is-also-written-into-the-busy-manager-at-once",
+  "firstPass": "killed",
+  "scenario": "pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-queued-hands-its-successor-neither-and-still-hands-it-the-queued-report",
+  "check": "the retired manager's terminal never received either text or the report (its sleep command, in the same log, is the control) -- expected [true,false,false,false] got [true,true,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the retired manager's terminal never received either text or the report (its sleep command, in the same log, is the control) -- expected [true,false,false,false] got [true,true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the retired manager's terminal never received either text or the report (its sleep command, in the same log, is the control) -- expected [true,false,false,false] got [true,true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3221-a-held-emergency-redirect-is-also-written-into-the-busy-manager-at-once",
+  "firstPass": "killed",
+  "scenario": "pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-queued-hands-its-successor-neither-and-still-hands-it-the-queued-report",
+  "check": "the retired manager's terminal never received either text or the report (its sleep command, in the same log, is the control) -- expected [true,false,false,false] got [true,false,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the retired manager's terminal never received either text or the report (its sleep command, in the same log, is the control) -- expected [true,false,false,false] got [true,false,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the retired manager's terminal never received either text or the report (its sleep command, in the same log, is the control) -- expected [true,false,false,false] got [true,false,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3222-the-answered-stuck-watchdog-ignores-a-human-pause",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "the snoozed, paused and done managers are told nothing though a tick judged their stuck questions -- expected [0,0,0] got [0,1,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the snoozed, paused and done managers are told nothing though a tick judged their stuck questions -- expected [0,0,0] got [0,1,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the snoozed, paused and done managers are told nothing though a tick judged their stuck questions -- expected [0,0,0] got [0,1,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3223-a-worker-whose-own-gate-is-only-waiting-is-interrupted",
+  "firstPass": "killed",
+  "scenario": "pty-worker-over-the-interrupt-floor-while-its-own-gate-runs-or-waits-is-left-alone-and-interrupted-once-the-gate-has-settled",
+  "check": "neither gated worker has an interrupt event or a redirect event -- expected [[0,0],[0,0]] got [[0,0],[1,1]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "neither gated worker has an interrupt event or a redirect event -- expected [[0,0],[0,0]] got [[0,0],[1,1]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "neither gated worker has an interrupt event or a redirect event -- expected [[0,0],[0,0]] got [[0,0],[1,1]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3224-the-answered-stuck-scan-takes-a-consumed-or-notice-question-as-well",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3225-the-answered-stuck-watchdog-nudges-only-one-question-after-a-first-nudge",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3226-an-interrupted-workers-turn-is-not-cleared-when-the-redirect-settles",
+  "firstPass": "killed",
+  "scenario": "pty-worker-redirect-writes-one-escape-to-a-busy-worker-and-none-to-an-idle-one-and-delivers-the-redirect-as-a-turn-either-way",
+  "check": "the busy worker's redirect reached its terminal before its sleep ended, so the interrupt cleared its turn and drained the redirect itself instead of waiting for the turn to end -- expected true got fa",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the busy worker's redirect reached its terminal before its sleep ended, so the interrupt cleared its turn and drained the redirect itself instead of waiting for the turn to end -- expected true got fa",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the busy worker's redirect reached its terminal before its sleep ended, so the interrupt cleared its turn and drained the redirect itself instead of waiting for the turn to end -- expected true got fa",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3227-the-answered-stuck-nudge-carries-no-deferred-trigger-line",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "each of the two nudges carries one deferred-trigger line, naming the card bound to its own question and not the other's -- expected [[1,true,false],[1,true,false]] got [[0,null,null],[0,null,null]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each of the two nudges carries one deferred-trigger line, naming the card bound to its own question and not the other's -- expected [[1,true,false],[1,true,false]] got [[0,null,null],[0,null,null]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each of the two nudges carries one deferred-trigger line, naming the card bound to its own question and not the other's -- expected [[1,true,false],[1,true,false]] got [[0,null,null],[0,null,null]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3228-the-gate-failed-note-names-the-worker-in-place-of-the-op",
+  "firstPass": "killed",
+  "scenario": "pty-worker-run-gate-that-outlasts-the-synchronous-wait-draws-one-completion-note-naming-its-op-and-one-that-settles-inside-it-draws-none",
+  "check": "(fail) the worker got one note, a gate-failed naming the op id and the failed build -- expected [1,true] got [1,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(fail) the worker got one note, a gate-failed naming the op id and the failed build -- expected [1,true] got [1,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(fail) the worker got one note, a gate-failed naming the op id and the failed build -- expected [1,true] got [1,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3229-the-answered-stuck-scan-takes-a-pending-question-as-well",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first manager is told its two stuck questions, each once and by title, whole -- expected [\"[loom:answered-stuck] Your decision \\\"Roll back first?\\\" was answered a while ago but you haven't pulled ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3230-the-instant-gate-draws-a-completion-note",
+  "firstPass": "killed",
+  "scenario": "pty-worker-run-gate-that-outlasts-the-synchronous-wait-draws-one-completion-note-naming-its-op-and-one-that-settles-inside-it-draws-none",
+  "check": "(fast) a gate that passes inside the wait answers its verdict at once and the worker got no note -- expected [true,0] got [true,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(fast) a gate that passes inside the wait answers its verdict at once and the worker got no note -- expected [true,0] got [true,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(fast) a gate that passes inside the wait answers its verdict at once and the worker got no note -- expected [true,0] got [true,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": true,
+  "packagesDirty": true,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ }
+]

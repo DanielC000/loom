@@ -1,0 +1,46 @@
+chunk 15/20: 19 of 381 scenarios
+mainline-watermark-reset-and-commondir-repin
+connections-create-name-collisions-across-kinds
+db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp
+mcp-operator-project-reads-mask-session-env-and-alert-webhook
+platform-cross-project-task-defaults-guards-and-paging
+worker-run-gate-failure-nudge-reaches-the-worker
+rest-task-delete-refuses-a-card-with-a-live-worker
+companion-board-writes-confirm-and-authored-content
+contract-responses-orchestration-fleet-and-landing
+contract-tools-list-assistant
+e2e-gateway-remote-terminal-is-view-only
+presets-crud-and-validation
+merge-quarantine-clear-by-id-and-by-path
+internal-update-refused-for-a-from-source-daemon
+manager-checkout-refuses-unsafe-branches
+rest-project-create-validation
+session-transcript-and-paging
+session-unknown-ids
+mcp-mounts-follow-session-role
+
+(node:48909) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  mainline-watermark-reset-and-commondir-repin  the watermark reset answers reset:true, repin refuses a toplevel that is not the live one by naming it, and accepts the live one  (10 checks, 996ms)
+PASS  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 56ms)
+PASS  db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp  method: hand-written CREATE. A tasks table written by a release before deferral stamps, that has deferred but no deferred_at, deferred_reason, deferred_stuck or version, opens in place: a card that was deferred stays deferred and its stamp and reason read null, never a time or reason made up  (8 checks, 6699ms)
+PASS  mcp-operator-project-reads-mask-session-env-and-alert-webhook  project_get, project_update and list_all_projects on the Platform Lead and the Setup Assistant return sessionEnv as same-length filler and the alert webhook url as a scheme-only placeholder, never touch the stored values, and leave siblings and bare projects alone  (37 checks, 10206ms)
+PASS  platform-cross-project-task-defaults-guards-and-paging  project_task_create lands on the default lane, refuses an unknown project, project_task_get and project_task_update refuse a card of another project, and list_all_tasks pages with a stable envelope  (9 checks, 5669ms)
+PASS  worker-run-gate-failure-nudge-reaches-the-worker  a worker gate that outlasts the sync wait and then fails pushes exactly one failure nudge naming the op id into the worker's own session  (4 checks, 43164ms)
+PASS  rest-task-delete-refuses-a-card-with-a-live-worker  DELETE /api/tasks/:id removes a card and is idempotent on an unknown id, refuses with 400 and removes nothing while a live worker is bound to the card, and deletes it once that worker has stopped  (7 checks, 5103ms)
+PASS  companion-board-writes-confirm-and-authored-content  board_create and board_update act only on act-granted projects from the owner's own turn with the owner's own words, confirm once then stay warm, authored_content_grant lets one write author its own text, and board_relocate always confirms  (27 checks, 14750ms)
+PASS  contract-responses-orchestration-fleet-and-landing  worker_spawn, worker_list, worker_status, the merge review, worker_merge_confirm and the worker's own run_gate, gate_status, worker_report and directive_status answer with their full pinned response shapes  (17 checks, 24732ms)
+PASS  contract-tools-list-assistant  a Companion (assistant role) session's mounts, its own loom-tasks list included, are pinned in full  (7 checks, 507ms)
+PASS  e2e-gateway-remote-terminal-is-view-only  a remote /ws/term viewer is told readOnly first, its stdin never reaches the engine while a loopback viewer's does, and host shells are refused outright  (10 checks, 6794ms)
+PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 14ms)
+PASS  merge-quarantine-clear-by-id-and-by-path  a latch is cleared by its id or by its recorded repo path (never by a wrong one), each answer names what was lifted, and a later raise on the same repo latches and clears again  (15 checks, 89083ms)
+PASS  internal-update-refused-for-a-from-source-daemon  POST /internal/update refuses with 409 on a daemon that is not a packaged install, and needs the loopback secret  (3 checks, 9ms)
+PASS  manager-checkout-refuses-unsafe-branches  project_checkout_branch refuses option-like, range, ref-path and reflog branch names, absent branches, and creation before a landing has established trust  (9 checks, 5173ms)
+PASS  rest-project-create-validation  project create rejects missing name, non-git and missing repo  (4 checks, 30ms)
+PASS  session-transcript-and-paging  a session's transcript is its turns in order, offset and limit page it with a continuation, bad paging is a 400 and an unknown session has no turns  (7 checks, 4523ms)
+PASS  session-unknown-ids  unknown session ids are refused cleanly across session routes  (3 checks, 7ms)
+PASS  mcp-mounts-follow-session-role  each session can reach exactly the MCP mounts its role was given, and no other router  (34 checks, 14623ms)
+
+19/19 scenarios green, 245 checks, 0 skipped
+CHUNK 15/20 EXIT=0
+SCRIPT_EXIT=0

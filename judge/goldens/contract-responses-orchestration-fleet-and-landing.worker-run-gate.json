@@ -1,0 +1,21 @@
+{
+  "isError": false,
+  "data": {
+    "ran": true,
+    "passed": true,
+    "opId": "<id:1>",
+    "validatedHead": "<sha>",
+    "headCurrent": true,
+    "steps": [
+      {
+        "step": "node -e \"process.exit(0)\"",
+        "status": 0
+      }
+    ],
+    "gateProximity": {
+      "nearBudget": false,
+      "step": "node -e \"process.exit(0)\"",
+      "fraction": 0
+    }
+  }
+}

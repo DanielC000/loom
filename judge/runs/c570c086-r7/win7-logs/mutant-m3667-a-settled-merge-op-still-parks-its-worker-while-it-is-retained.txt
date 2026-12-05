@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one  a worker that never reported, whose merge confirm has settled red, draws the did-NOT-report notice both at a turn end inside the retention window of that settled op and, after the op is gone, at a later turn end, never the merge-parked notice  (16 checks, 136157ms)
+        x (f) one notice for the worker whose merge has just settled, the whole did-NOT-report copy and no merge-parked one -- expected [1,true] got [1,false]
+        x (f) none of it names a merge gate -- [loom:worker-idle] worker 4aad1773-ff57-49a9-8e98-6ceab90882b7 (task f4008ed7-d089-4b8d-8c08-611699601065) is idle while its merge gate c256df89-f77f-409c-adf8-921f2264f88f runs on its own branch — no action needed; it will settle on its own and you'll get a [loom:merge-done]/[loom:merge-failed] nudge when it does. Only step in if you want to check on it: gate_status(c256df89-f77f-409c-adf8-921f2264f88f) / gate_queue, or worker_transcript 4aad1773-ff57-49a9-8e98-6ceab90882b7.
+
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:13932) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one: kept <home>\AppData\Local\Temp\judge-failures\idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not--1796103467129.log
+
+EXIT=1

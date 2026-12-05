@@ -1,0 +1,4 @@
+OK   m2873-fake-engine-drops-a-held-escape  exit=1  killed (rule-3 confirmed) by pty-fake-engine-reads-an-escape-ending-one-stdin-chunk-and-the-bracket-starting-the-next-as-one-key: x Shift+Tab whose ESC ends one chunk and whose `[Z` starts the next is stripped too, with no literal `[Z` left in the prompt -- expected "efgh" got "e  15s
+OK   m2872-recycle-re-mints-each-durable-record-twice  exit=1  killed (rule-3 confirmed) by pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never: x the report reached the successor exactly once -- expected 1 got 2  234s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

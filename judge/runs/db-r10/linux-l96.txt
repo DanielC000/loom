@@ -1,0 +1,3 @@
+OK   m2596-a-wake-aimed-at-a-retired-successor-is-not-redirected  exit=1  killed (rule-3 confirmed) by db-resume-a-wake-aimed-at-a-retired-recycle-successor-is-redirected-to-its-live-predecessor-and-an-ordinary-archived-manager-is-resumed: x with its predecessor live the wake is redirected there and filed under the predecessor -- expected ["db996498-c200-481d-8065-4361a4c0b7ee","event-tr  586s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

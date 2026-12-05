@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=1814236KB min=524288KB waited=1s at 2026-12-05T10:54:56.244Z
+# command: nice -n 10 bash ../r-37730ff8-f3-judge2.sh build
+# cwd: <home>/loom-judge/r-37730ff8-f3
+# TMPDIR: <home>/loom-judge/r-37730ff8-f3-tmp
+# source sha: 1060d799c14a5c50ea5a80a85caff397e56de1d4 tree: a901675081557fe68d6aa74ae1e3fb0797760130
+# MemAvailable kB at start: 11491980
+## pnpm install --frozen-lockfile
+INSTALL-EXIT=0
+## pnpm build
+BUILD-TS-EXIT=0
+## cargo build --locked -p loom
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-37730ff8-f3/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/r-37730ff8-f3/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 26.63s
+BUILD-RUST-EXIT=0
+EXIT=0

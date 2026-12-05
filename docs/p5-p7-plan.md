@@ -1,0 +1,65 @@
+# Rust port: a thin P5 to P7
+
+Card `1dc73bd9`, output 5 of 5. The vault plan (§5.2) defines P5 (scope cut and freeze), P6 (spec extraction: per-subsystem spec packs in EARS form) and P7 (spec validation, gate G3, "the go/no-go for the bulk port"). The owner has since started P4 to P8 at once (decision `8e597147`, 2026-12-02) and wants real Rust within about a week. This file recommends how much of P5 to P7 is still worth doing, and where it would fold into the per-step P8 cards of `docs/port-order.md`. **It is a recommendation awaiting an owner decision, not a decision.** Three things the vault plan gives the owner are dropped by it: gate G3 as a go/no-go for the bulk port, the owner's review of the trust-boundary spec packs in P7, and P4's shakedown deliverable. Only the owner can drop them; section 7 states each, what replaces it and what it risks, and the owner's answer decides whether sections 3, 4 and 6 apply or the plan's P6 and P7 run as written.
+
+## 1. Recommendation in one paragraph
+
+**P5 is done. The recommendation is not to run P6 and P7 as phases, and to fold a small, per-step "spec slice" into each P8 step, keeping the full pack-plus-adversarial-review treatment only for the trust-boundary steps.** The judge, the triage and the B1 mapping lane already do most of what P6 and P7 were designed to do, and a spec written months before its code goes stale (the freeze stops the TS code moving, but the Rust code changes the picture again as decisions are re-examined). What P6 and P7 add that nothing else supplies is (a) an independent statement of behaviour that is not the TS code and (b) a check that no behaviour was missed. The judge supplies (a) and (b) for everything black-box. The gap inventory names what it does not supply. A per-step slice closes just those gaps, at the time the information is needed.
+
+## 2. P5: scope cut and freeze, already done
+
+- Freeze: tag `v0.32.0` (commit `934382b4`), npm `loomctl@0.32.0`, 2026-11-12. The bugfix lane runs under the rule that each fix lands with a judge scenario, and `judge/reference.json` records every deliberate sync of the judge's copy of the TS source.
+- Scope cut: the owner marked 9 rows on 2026-11-12 and reversed or overrode three (V05, O08, C04); the rest take the analyst's recommendation (`Design/Loom Feature Inventory (v0.32.0)`). The dropped set (H04, O07, C05, C06, R01, A06, X01) and the port-later set (16 rows, V05 reversed to port) are recorded in the traceability matrix as pruned or deferred rows, never silently skipped.
+- Contract freeze: the REST, WS and MCP shapes are the judge's goldens; the schema is the TS migrations; the `LOOM_HOME` layout is whatever the TS daemon writes.
+- **Remaining P5 work: none.** The one open item is a rule, not a task: a bugfix on the primary repo after the freeze that changes behaviour re-syncs the judge copy first, so the port never ports a moving target (already in `judge/README.md`).
+
+## 3. P6: spec extraction, what is still worth doing
+
+The plan's P6 produces six artifacts per subsystem. Here is what each is worth now.
+
+| P6 artifact | Already exists | Do now | Do not |
+|---|---|---|---|
+| 1 Contract inventory (routes, tools, schemas, tables, env vars, config keys) | yes: `routes.tsv`, `tools.tsv`, `features.tsv`, the schema dumps from the migrations, the `LOOM_*` variable list in `crates/loom/tests/env-vars.tsv` | the P8 card that owns a surface lists its rows from these files in the PR | regenerate it |
+| 2 Behavioural requirements in EARS form, each linked to a scenario | partly: 1,104 scenarios with `covers` text, 1,794 triage rules with verdicts | nothing new for what a scenario already pins; for each gap-inventory row the card writes its requirement as a test or a one-line rule in the PR | write EARS prose for behaviour a scenario already asserts |
+| 3 State machines as transition tables | no | write the three that the code is built around, as part of the first card of their step: session `Phase` and its transitions (P8-5 card 1, from TS `ProcessState`, `Resumability` and the `Live` flags), task and card states (P8-3), gate op states (P8-7) | write tables for the long tail (worker lifecycle is covered by the gate and session tables plus the scenarios) |
+| 4 External-contract notes (claude, codex, git behaviour the subsystem depends on) | partly: the spike results, the fake-claude fixture, the TS CLAUDE.md invariants | one short note per step that touches an external tool: `loom-engine` (claude version, footer text, hook payloads), `loom-git` (minimum git version, flags used, F7) | document codex now |
+| 5 Invariants and prohibitions from the `Do not` sections | yes: the triage CSVs, KEEP and UPDATE rules per subsystem | each PR lists its verdicts (rulebook 28) | re-read the 1,794 records as a batch |
+| 6 Known-quirk register (looks like a bug, is relied on) | partly: `judge/conformance/FINDINGS.md` (F1 to F7), the gap inventory | a quirk found while porting goes into `docs/cutover-notes.md` with the decision (imitate or fix) | hunt quirks speculatively |
+
+**Concretely, a "spec slice" per P8 step** is one document under `docs/spec/<step>.md`, written by the first card of the step (or by the B1 mapping lane just before it), at most two pages, with: the step's contract rows (a list of file references into the TSV files), the state tables of rule 3 above if the step has one, the external-contract note if it has one, the gap-inventory rows the step must close with their closure kind, and the open decisions from `docs/gap-inventory.md` section 4 that the step needs answered. It replaces the plan's "spec pack" for that subsystem. It is a working document: rewrite in place as the step proceeds, no appended history. Size: a half-day of one worker per step, so about 5 to 6 days over the whole port, spread out, not a phase.
+
+## 4. P7: spec validation, what is still worth doing
+
+P7's three activities and what replaces them:
+
+1. **Adversarial reviewer per pack, looking for behaviour with no requirement.** Keep it only where being wrong is expensive: the trust-boundary steps, which already have a Code Reviewer by owner decision (the P8-2 gateway and keys, the MCP role surfaces, the P8-6 and P8-8 git writers and landing path, the P8-7 gate and deploy path, the P8-4 containment code). For those the reviewer receives the step's spec slice, the TS source and the Rust diff, and is asked specifically for TS behaviour with no Rust counterpart. For every other step the B1 lane's per-family `scenario`, `covered-by` or `dropped` verdict is the "no behaviour without a requirement" check, because it is exactly a list of the TS tests with an answer for each.
+2. **Mutation check per subsystem (delete a requirement's behaviour in TS, the scenario must go red).** This already exists for the judge (the seeded mutant set and its recorded kill rate, the G2 ≥90% bar). It does not need repeating per subsystem before porting. What the port adds is the same check on Rust: **each P8 card shows its new tests failing against a seeded one-line bug in the Rust code** (project rule, already in the worker doctrine). That is the per-step mutation check, done by the author at the time.
+3. **G3, "the spec is complete, ≥95% requirements test-linked."** The recommended replacement is a per-step exit check and a standing measure: a step is done when its judge families and its mapped unit tests pass; the standing measure is the B1 `not yet` count, which the lane drives down (739 today). That leaves no go/no-go moment for the bulk port, on the argument that the port is incremental and each step is independently reversible (nothing cuts over until G4); whether to accept that is the owner's call (section 7, item 1).
+
+## 5. What this saves and what it risks
+
+Saved: roughly the two phases the plan sized as the long pole between G2 and the first Rust (spec packs for 20 subsystems and their adversarial reviews). The first P8 cards start as soon as P8-0 lands, with the judge as the oracle.
+
+Risks, stated:
+
+- **A behaviour with no scenario and no unit test is silently lost.** The B1 lane's mapping and the gap inventory are the defence, and they are only as complete as the B1 classification (1,623 of 2,132 test files). The 509 B2 to B4 files (internal logic, TS-specific guards, obsolete) are covered by the triage and by each step's unit tests, not by a mapping. Mitigation: the step's PR lists the TS test files it read (rulebook 28 plus process rule 1).
+- **A trust-boundary mistake the judge cannot see.** Mitigation: the Code Reviewer on every such pack, with the spec slice as input and owner spot-checks, as already decided.
+- **The mapping lane lags the port.** Mitigation: it runs one step ahead and never more (port-order rule 6); if it falls behind, the porter's card starts with the mapping of its own family, which costs a day, not a stall.
+- **Re-doing a judged behaviour differently.** The Rust daemon is a rewrite, so a rule changes in Rust terms (the UPDATE verdicts). Any change a scenario would catch is caught; one it would not is the gap inventory's job.
+
+## 6. Cards, if the owner accepts the recommendation
+
+Nothing in this section is an instruction to file cards. It is what the Lead would file after the owner's answer in section 7.
+
+- **P5:** none; close the phase with a link to this file.
+- **P6 and P7, if folded:** no phase cards. Add "spec slice (`docs/spec/<step>.md`)" and "trust-boundary Code Reviewer" to the DoD of the first card of each P8 step in `docs/port-order.md`, with the B1 mapping lane's prior-step families named as its input. If the owner keeps P6 and P7, the Lead files the plan's phase cards instead and P8 starts after G3.
+- **P8:** the first cards in order are P8-0 (scaffold and scoreboard), then P8-1 (contract, config, store) and the `loom-pty` opening card of P8-4 (the Job Object question and the backends) in parallel; P8-2 starts when P8-1's migrations have landed (its first card is `loom-keys`, which the `loom-engine` cards of P8-4 wait for), and later steps start when their predecessor's exit check has passed.
+- **The B1 mapping lane:** reassign its queue by `node judge/traceability/b1-by-step.mjs`: P8-2 and P8-3 families first (small), then P8-5 (the largest timing-heavy family), then P8-7, P8-8.
+
+## 7. Owner decisions this recommendation depends on
+
+**Decided 2026-12-02 (owner, request `4c0a2a66`): accept all three recommendations below.** Per-step exit checks replace G3, with a go/no-go after P8-2 and P8-5 on the pass counts; a Code Reviewer reviews each trust-boundary step; the first P8-5 cards plus the `loom-pty` opening card are the shakedown, with a stop-and-review after them. The same request settled gap inventory D1 and D2 as FIX; D3, D4, D5 and D7 were decided by the Lead (see the Decided column of `docs/gap-inventory.md` section 4). The three items below stay as the reasoning behind those decisions.
+
+1. **G3 (the go/no-go for the bulk port).** The plan has an owner-visible gate after spec validation. The recommendation replaces it with per-step exit checks (section 4, item 3), so the owner would no longer see a single go or no-go moment. What it risks: the bulk port starts without a statement that the spec is complete. What the owner can keep instead: a go/no-go after P8-2 or P8-5 on the pass counts, which is a cheaper gate than G3 and is informed by real Rust.
+2. **P7's owner review of the trust-boundary specs.** The recommendation substitutes a Code Reviewer on every trust-boundary pack, with the owner spot-checking (the owner decision of 2026-11-10). That is a review of code, not of a spec written before the code. If the owner wants to review the specs themselves, the trust-boundary steps keep a full spec pack.
+3. **P4's shakedown deliverable.** The plan's P4 includes a shakedown of the architecture before the bulk port. Whether the P2 slice can serve: it covers part of it. Evidence: the slice is five crates and 2,768 lines of `crates/**/*.rs`, serves two routes and two tools, and compared equal to TS on the judge's normalizer (36 of 36 parsed values and 34 of 34 raw bodies, `docs/p2b-slice.md` 57 and 60); the spike showed 50 of 50 boots to ready and zero surviving descendants in 80 kill checks (`spikes/pty-host/RESULTS.md` 9, 11 and 33). That shows the contract types, the read-only store, the tier router, the MCP mount and the PTY recipe work. It does not exercise the DB write path, any actor, the drain planner, the gate semaphore, the hook ingress under load, git containment, or the 24 h soak (the spike ran 4 h with 4 sessions on Windows, `RESULTS.md` 37, and did not run the Linux soak, `RESULTS.md` 42), which are the parts the plan's shakedown exists to test. So the slice can serve as the shakedown for the gateway, contract and store path only. The recommendation is that the first session-actor card (P8-5 cards 1 and 2) and the `loom-pty` opening card of P8-4 serve as the shakedown of the rest, with a stop-and-review point after them; the owner decides whether that is enough or a separate shakedown phase runs first.

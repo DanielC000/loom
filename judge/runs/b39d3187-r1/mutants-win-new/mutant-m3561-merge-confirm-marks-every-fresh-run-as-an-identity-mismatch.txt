@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-pty-r3-merge.mjs:110<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-pty-r3-merge.mjs:114<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-pty-r3-merge.mjs:120<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-pty-r3-merge.mjs:127<-runner.mjs:278 worker_merge_confirm: answered
+FAIL  pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs  a merge whose gate fails notifies the manager once and reports notified true, a re-run of the same commit records its rejection but sends nothing more and reports notified false, a rejection for a new commit is a new note, and a rejection for a card already in the done lane is recorded but sent to nobody  (13 checks, 69045ms)
+        x (A) the first gate run of a branch announces itself as genuinely new, names the commit it ran on, and is not served from a cache -- expected {"supersededBy":"genuinely-new","currentIdentity":"e0cf7b702c81e06a4f7f6c6cf3717392af698690"} got {"supersededBy":"identity-mismatch","currentIdentity":"e0cf7b702c81e06a4f7f6c6cf3717392af698690"}
+        x (D) a forced re-run of the same commit announces that it was forced, naming the commit the earlier verdict and this run both cover -- expected {"supersededBy":"forced","cachedVerdictIdentity":"e0cf7b702c81e06a4f7f6c6cf3717392af698690","currentIdentity":"e0cf7b702c81e06a4f7f6c6cf3717392af698690"} got {"supersededBy":"identity-mismatch","cachedVerdictIdentity":"e0cf7b702c81e06a4f7f6c6cf3717392af698690","currentIdentity":"e0cf7b702c81e06a4f7f6c6cf3717392af698690"}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:34524) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs: kept <home>\AppData\Local\Temp\judge-failures\pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-on-1796054064172.log
+
+EXIT=1

@@ -1,0 +1,11 @@
+--- a/judge/ci/cargo-log.mjs
++++ b/judge/ci/cargo-log.mjs
+@@ -32,7 +32,7 @@
+   let bin = "";
+   const tests = [];
+   for (const l of text.split(/\r?\n/)) {
+-    const b = BINARY_LINE.exec(l) ?? DOCTEST_LINE.exec(l);
++    const b = null;
+     if (b) { bin = b[1]; continue; }
+     const m = TEST_LINE.exec(l);
+     if (m) tests.push({ name: m[1], status: m[2], bin });

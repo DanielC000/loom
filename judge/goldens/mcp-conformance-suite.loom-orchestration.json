@@ -1,0 +1,146 @@
+{
+  "completion-complete/completion-complete": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "dns-rebinding-protection/localhost-host-rebinding-rejected": [
+    "SUCCESS",
+    null
+  ],
+  "dns-rebinding-protection/localhost-host-valid-accepted": [
+    "SUCCESS",
+    null
+  ],
+  "elicitation-sep1034-defaults/elicitation-sep1034-general": [
+    "FAILURE",
+    "Server did not request elicitation from client"
+  ],
+  "elicitation-sep1330-enums/elicitation-sep1330-general": [
+    "FAILURE",
+    "Server did not request elicitation from client"
+  ],
+  "json-schema-2020-12/json-schema-2020-12-tool-found": [
+    "FAILURE",
+    "Tool 'json_schema_2020_12_tool' not found. Available tools: <60 tools>"
+  ],
+  "logging-set-level/logging-set-level": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "ping/ping": [
+    "SUCCESS",
+    null
+  ],
+  "prompts-get-embedded-resource/prompts-get-embedded-resource": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "prompts-get-simple/prompts-get-simple": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "prompts-get-with-args/prompts-get-with-args": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "prompts-get-with-image/prompts-get-with-image": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "prompts-list/prompts-list": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "resources-list/resources-list": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "resources-read-binary/resources-read-binary": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "resources-read-text/resources-read-text": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "resources-subscribe/resources-subscribe": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "resources-templates-read/resources-templates-read": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "resources-unsubscribe/resources-unsubscribe": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "server-initialize/server-initialize": [
+    "SUCCESS",
+    null
+  ],
+  "server-sse-multiple-streams/server-sse-multiple-streams-session": [
+    "WARNING",
+    "Server did not provide session ID - multiple streams test may not work correctly"
+  ],
+  "server-sse-polling/server-sse-polling-session": [
+    "WARNING",
+    "Server did not provide session ID - SSE polling tests may not work correctly"
+  ],
+  "server-sse-polling/outgoing-request": [
+    "INFO",
+    null
+  ],
+  "server-sse-polling/incoming-response": [
+    "INFO",
+    null
+  ],
+  "server-sse-polling/server-sse-content-type": [
+    "INFO",
+    null
+  ],
+  "tools-call-audio/tools-call-audio": [
+    "FAILURE",
+    "No audio content found"
+  ],
+  "tools-call-elicitation/tools-call-elicitation": [
+    "FAILURE",
+    "Server did not request elicitation from client"
+  ],
+  "tools-call-embedded-resource/tools-call-embedded-resource": [
+    "FAILURE",
+    "No resource content found"
+  ],
+  "tools-call-error/tools-call-error": [
+    "SUCCESS",
+    "MCP error -32602: Tool test_error_handling not found"
+  ],
+  "tools-call-image/tools-call-image": [
+    "FAILURE",
+    "No image content found"
+  ],
+  "tools-call-mixed-content/tools-call-mixed-content": [
+    "FAILURE",
+    "Expected multiple content items; Missing image content; Missing resource content"
+  ],
+  "tools-call-sampling/tools-call-sampling": [
+    "FAILURE",
+    "Server did not request sampling from client"
+  ],
+  "tools-call-simple-text/tools-call-simple-text": [
+    "SUCCESS",
+    "MCP error -32602: Tool test_simple_text not found"
+  ],
+  "tools-call-with-logging/tools-call-with-logging": [
+    "FAILURE",
+    "Failed: MCP error -32601: Method not found"
+  ],
+  "tools-call-with-progress/tools-call-with-progress": [
+    "FAILURE",
+    "No progress notifications received"
+  ],
+  "tools-list/tools-list": [
+    "SUCCESS",
+    null
+  ]
+}

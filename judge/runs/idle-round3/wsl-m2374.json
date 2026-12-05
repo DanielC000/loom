@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2374-the-boot-no-longer-demotes-the-retired-operator-role",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-taskless-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-says-it-has-no-card",
+  "check": "the boot demotes the retired role to no role and leaves the manager as parent, the task as stored and the session stopped (the stored row is read: a stopped child is archived and not listed) -- expect",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the boot demotes the retired role to no role and leaves the manager as parent, the task as stored and the session stopped (the stored row is read: a stopped child is archived and not listed) -- expect",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the boot demotes the retired role to no role and leaves the manager as parent, the task as stored and the session stopped (the stored row is read: a stopped child is archived and not listed) -- expect",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9cbc14935422315eac5f1390445e0bad2351c4d4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-22T19:29:10.425Z"
+ }
+]

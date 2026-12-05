@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=3261844KB min=2621440KB waited=0s at 2026-12-01T15:43:16.253Z
+OK   m3882-the-prune-counts-every-file-in-the-archive-folder  exit=1  killed (rule-3 confirmed) by resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone: x (retain) the rotation archive in the same folder is untouched -- expected "a rotation archive an agent wrote\n" got undefined  33s
+OK   m3885-the-resume-doc-snapshot-moves-the-doc  exit=1  killed (rule-3 confirmed) by resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone: x (copy) the doc itself is as it was -- expected "# Orchestrator Log\nthe state a manager resumes from\n" got undefined  16s
+OK   m3887-a-reopened-session-log-is-truncated  exit=1  killed (rule-3 confirmed) by session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume: x (resume) the first run's text is still the start of the log -- expected true got false  41s
+OK   m3888-a-session-log-is-never-rotated  exit=1  killed (rule-3 confirmed) by session-log-is-rotated-to-one-prior-generation-when-it-is-over-the-size-limit-at-reopen: x (rotate 1) the first log is now <id>.log.1 byte for byte -- expected "\n--- session log reopened 2026-12-01T15:44:54.847Z (fresh spawn) ---\n\u001b[  44s
+OK   m3889-every-reopen-line-names-a-fresh-spawn  exit=1  killed (rule-3 confirmed) by session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume: x (resume) a reopen line naming a resume follows it -- expected ["resume"] got ["fresh spawn"]  25s
+BAD  m3890-a-second-rotation-does-not-remove-the-prior-generation  exit=0  SURVIVED  9s
+
+5/6 mutants killed (rule-3 confirmed) [5 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

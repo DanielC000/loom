@@ -1,0 +1,384 @@
+tip ce3e97eb, Windows, free RAM KB 4888276, files: b1-fsgit-r3-spawn.mjs b1-fsgit-r4-forkpoint.mjs b1-fsgit-r4-gatetip.mjs b1-fsgit-r4-hold.mjs b1-fsgit-r4-stranded.mjs b1-fsgit-r4-verdicts.mjs b1-fsgit-r5-detached.mjs b1-fsgit-r5-forkbatch.mjs b1-fsgit-r5-landed.mjs b1-fsgit-r5-latelanding.mjs b1-fsgit-r6-reunion.mjs b1-git-vault-spill-survivors.mjs b1-idle-r3-roleless.mjs b1-idle-r5-purge.mjs
+PASS  real tree: round files load without error
+PASS  real tree: every round row is already in b1-tests.tsv
+PASS  real tree: round rows are numerous enough to be the real corpus
+PASS  a tampered round note is reported as drift on exactly that test
+PASS  the later round of the same family wins, with its own row content
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+PASS  control: matching prompts by pid alone gives B the earlier engine's three prompts too
+PASS  a reused pid counts only the prompts after its own boot
+PASS  the earlier session keeps its own three prompts
+PASS  a resume of one session, a second boot under another pid, counts both engines in order
+PASS  a session with no boot has no prompts
+PASS  control: events matched by pid alone hand B the earlier engine's sleep and result
+PASS  eventsOfBoot gives B only its own result, and no sleep
+PASS  eventsOfBoot of A stops at the boot that reused its pid
+PASS  eventsOfSession keeps log order and each session's own events only
+PASS  a resumed session's events from both engines come back in order
+PASS  a boot the log does not hold, or none, has no events
+PASS  isBootOf is false for a non-boot record naming the id
+PASS  bareEscapes: an ESC alone in its chunk is bare even when the next chunk opens with [
+PASS  bareEscapes: an ESC followed by [ inside one chunk is a key sequence, not bare
+PASS  bareEscapes: a chunk-final ESC that shares its chunk and is followed by [ in the next chunk is a split key sequence
+PASS  bareEscapes: two ESC in two chunks count two, and a chunk with none counts none
+PASS  arrivedBefore: a needle that arrived before the event is true, and one that arrived after, absent or with the event absent is false
+PASS  rawArrivalIndex: a needle whole inside one chunk is found at that chunk
+PASS  rawArrivalIndex: a needle split across two chunks, inside its first eight characters, is found where it starts
+PASS  rawArrivalIndex: a needle split across three chunks is found where it starts
+PASS  rawArrivalIndex: a needle split after its eighth character is found where it starts
+PASS  rawArrivalIndex: a tag sharing the needle's first eight characters that arrives first is not the needle
+PASS  rawArrivalIndex: a sharing tag alone, or only the needle's head, is absent
+PASS  rawArrivalIndex: an absent needle, and a log with no stdin, is -1
+PASS  rawArrivalIndex: the index counts every event, not only stdin chunks
+PASS  rawArrivalIndex: an empty needle is -1
+PASS  rawArrivalIndex: a repeated needle gives its first arrival
+PASS  arrivedBefore: a sharing tag that arrived before the event does not stand in for the needle that arrived after it
+PASS  arrivedBefore: a needle split across chunks that starts before the event and completes after it counts as arrived before
+PASS  sleeping: no sleep-start is false
+PASS  sleeping: a sleep-start with no sleep-end is true
+PASS  sleeping: a sleep-start followed by its sleep-end is false
+PASS  sleeping: a second sleep-start after an ended sleep is true again
+PASS  sleeping: an empty log is false
+engine-events selftest: all checks passed
+ok   every hostile key is removed
+ok   every benign key survives
+ok   the input env is not mutated
+ok   the TS strip-list parity keys are removed
+ok   win32: a differently-cased key (Git_Dir) is removed
+ok   the daemon child keeps a scenario's explicit GIT_DIR / GIT_CONFIG_COUNT
+ok   the daemon child drops the host's copies of every other hostile key, incl. GIT_CONFIG_GLOBAL
+ok   the daemon child keeps benign host env
+ok   the daemon child drops the host's NODE_ENV but keeps a scenario's explicit one
+ok   control: a hostile GIT_DIR really redirects an unscrubbed git call
+ok   scrubProcessGitEnv removes them from process.env
+ok   a git call after the scrub targets its own cwd repo
+ok   the global gitconfig is pinned to an empty judge-owned file
+ok   two notes of one tag joined in one turn count two, where counting turns would say one
+ok   each note runs from its own tag onwards
+ok   a note of a different tag between them is not counted, and rides inside the first note
+ok   notes spread over separate turns count the same as when coalesced
+ok   a turn without the tag counts nothing
+ok   an empty list counts nothing
+ok   a duplicated note in one turn is counted twice
+ok   a message duplicated into one turn counts two by occurrence, where counting turns says one
+ok   occurrences add up across turns and a text that is absent counts nothing
+ok   a line of 9000 characters arrives whole
+ok   a written 0x7f (read by the fake as BS) erases one character each
+ok   a written 0x08 (read by the fake as DEL) erases one character each
+ok   Ctrl-U kills the line
+ok   an erase never reaches into a previous prompt
+ok   (setup) a turn that ignores SIGINT
+ok   an ignored Ctrl-C clears what was typed before it, and the text after it submits
+ok   one Ctrl-C byte is one interrupt
+ok   two Ctrl-C bytes in one chunk are two interrupts, the text between them is cleared
+ok   two Ctrl-C bytes in one chunk interrupt twice
+all fake-claude stdin checks passed
+start-retries selftest: ok
+PASS  scrubbed: spelling #0 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #0
+PASS  scrubbed: spelling #1 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #1
+PASS  scrubbed: spelling #2 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #2
+PASS  scrubbed: spelling #3 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #3
+PASS  scrubbed: spelling #4 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #4
+PASS  scrubbed: spelling #5 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #5
+PASS  scrubbed: spelling #6 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #6
+PASS  scrubbed: spelling #7 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #7
+PASS  scrubbed: spelling #8 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #8
+PASS  scrubbed: spelling #9 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #9
+PASS  scrubbed: spelling #10 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #10
+PASS  scrubbed: spelling #11 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #11
+PASS  a POSIX home given as the home dir is scrubbed
+PASS  the placeholder replaces only the path
+PASS  text without the path is unchanged
+PASS  a longer user name sharing the prefix is not partly scrubbed
+PASS  a path at the end of a sentence still scrubs
+PASS  a differently cased spelling is scrubbed when case-insensitive
+PASS  a differently cased spelling is left alone when case-sensitive
+PASS  a regex metacharacter in the name is matched literally
+PASS  an empty home and user scrub nothing
+PASS  a short-name profile path is scrubbed (native)
+PASS  a short-name profile path is scrubbed (lower case, forward slash, ~12)
+PASS  a short-name profile path is scrubbed (escaped, MSYS, WSL, URL-encoded)
+PASS  a short name is left alone off Windows
+PASS  another profile's short name is left alone
+PASS  an 8.3-safe name gets no short form
+PASS  a short name followed by a name character is not scrubbed
+PASS  control: a per-chunk scrub leaks a path split across chunk boundaries
+PASS  a path split across chunk boundaries is scrubbed, because lines are re-assembled first
+PASS  run.mjs: ran to its normal end with real scrubbing
+PASS  run.mjs: no spelling of the home path survives
+PASS  run.mjs: a placeholder stands in for the path
+PASS  control (run.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-chunk.mjs: ran to its normal end with real scrubbing
+PASS  run-chunk.mjs: no spelling of the home path survives
+PASS  run-chunk.mjs: a placeholder stands in for the path
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  a synchronous throw: ran to its normal end with real scrubbing
+PASS  a synchronous throw: no spelling of the home path survives
+PASS  a synchronous throw: a placeholder stands in for the path
+PASS  control (a synchronous throw): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  an unhandled rejection: ran to its normal end with real scrubbing
+PASS  an unhandled rejection: no spelling of the home path survives
+PASS  an unhandled rejection: a placeholder stands in for the path
+PASS  control (an unhandled rejection): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (stdout): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (stdout): no spelling of the home path survives
+PASS  run-mutants.mjs (stdout): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (stdout)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (log file): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (log file): no spelling of the home path survives
+PASS  run-mutants.mjs (log file): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  scrubOwnOutput called twice prints a fatal trace once
+PASS  a Buffer write passes through byte-exact and unscrubbed
+PASS  every leaked line keeps its marker and tail after scrubbing (run.mjs)
+PASS  a golden recorded from home-path-bearing values holds no spelling of the home path
+PASS  a golden shows the placeholder where the home path was
+PASS  control (golden): with the scrubber stubbed out the same write leaks
+PASS  the mcp-conformance log is written through scrubHome (source check, not a run)
+scrub selftest ok
+PASS  the helpers satisfy every case
+PASS  a variant that calls the mutating tool again is caught (15 cases fail)
+PASS  a batch-only re-caller is caught by the batch cases alone
+PASS  a solo-only re-caller is caught by the solo cases alone
+PASS  a variant that ignores the op id gate_status names is caught
+PASS  callSettled, callUntilSettled and batchResultOfLanded satisfy every case
+PASS  the old callSettled (a second call after a pending answer) is caught by the callSettled cases alone
+PASS  a batch reader that replays any settled verdict is caught by the landed cases alone
+PASS  a callUntilSettled that calls again after a pending answer is caught by the until cases alone
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  note grammar: a nested parenthesis is dropped whole
+PASS  note grammar: a semicolon and a sentence stop inside a parenthesis do not split the clause
+PASS  note grammar: a semicolon after the closing parenthesis still splits
+PASS  note grammar: an unclosed parenthesis is a loud error
+PASS  note grammar: a stray closing parenthesis is a loud error
+PASS  note grammar: parentheses closed in the wrong order are a loud error
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 655 pinned rows checked, 100 incomplete (0 in strict rounds)
+(node:8956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  worker-spawn-on-a-card-with-a-live-worker-is-replayed-for-the-same-manager-refused-for-another-and-new-once-the-worker-is-stopped  a second worker_spawn on a card that has a live worker answers that same worker with reused:true and creates no session while the first worker's uncommitted file stays in its worktree, another manager's spawn on the card is refused as the other manager's recent spawn with no new session, and once the first worker is stopped the same spawn answers a new worker session  (10 checks, 18645ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r3-spawn.mjs:97 worker_merge_confirm: answered
+PASS  worker-spawn-without-a-card-gets-its-own-worktree-counts-toward-the-cap-reports-without-a-board-move-and-lands-without-touching-the-board  a worker_spawn with no taskId answers a worker with its own worktree and branch and no card, two of them never share either, a reviewer of a no-commit profile spawns beside a live card worker, the reviewer's done report auto-retires it with no warning and leaves the card where it was, a plain cardless worker's done report with no commits warns and stays live, a cardless worker with a commit lands through worker_merge_confirm without moving any card, and a cardless spawn fills a slot of a cap of two  (17 checks, 25652ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-forkpoint.mjs:19 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-forkpoint.mjs:33 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-forkpoint.mjs:33 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-forkpoint.mjs:33 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-forkpoint.mjs:33 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-forkpoint.mjs:38 worker_merge_confirm: answered
+PASS  merge-confirm-refuses-a-worker-cut-from-a-commit-the-checked-out-branch-never-incorporated  a worker cut from the mainline tip is refused with forkPointDiverged, naming both remedies, once the canonical checkout is on an unrelated branch that diverged earlier, with nothing landed and the checkout untouched, while an ordinary worker whose main advanced and was merged into it three times still lands  (12 checks, 81886ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:25 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:36 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:39 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:43 worker_merge_confirm: answered
+PASS  merge-confirm-refuses-a-pass-when-a-commit-landed-on-the-branch-during-the-gate  a gate that passes while the worker's branch gains a commit is refused as gateTipMoved naming both tips and carrying the gate output, nothing lands, a sibling's confirm is admitted straight after, and a re-call re-gates the new tip and merges it, while a gate with no mid-gate commit merges  (9 checks, 94960ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:52 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:60 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:64 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:69 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:74 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:81 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:84 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:86 worker_merge_confirm: answered
+PASS  merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back  a gate that commits and resets back (branch-ref round trip) or detaches, commits and checks the branch out again (HEAD-only round trip) is refused as gateTipMoved movedAndBack with gated equal to live, while a no-op reset passes, a HEAD move that never returns is refused as head-off-branch and not as a round trip, and a failing gate that did the round trip is not stamped or cached  (13 checks, 161237ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:94 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:105 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-gatetip.mjs:118 worker_merge_confirm: answered
+        > callSettled b1-fsgit-r4-gatetip.mjs:129<-runner.mjs:278 worker_merge_confirm: answered
+PASS  merge-confirm-does-not-reuse-a-self-check-whose-head-was-off-the-branch  a worker's passing run_gate self-check is reused by the merge when its head was the branch tip, and is neither reported current nor reused when it ran detached, when the branch moved after it ran, or when the branch cannot be read, the merge re-gating each time  (11 checks, 126921ms)
+        > callSettled b1-fsgit-r4-hold.mjs:11<-b1-fsgit-r4-hold.mjs:24 merge_batch: answered
+        > callSettled b1-fsgit-r4-hold.mjs:11<-b1-fsgit-r4-hold.mjs:39 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-hold.mjs:47 worker_merge_confirm: answered
+PASS  merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it  a merge_batch candidate whose branch gained a commit while the batch gate ran lands only its gated work, keeps its branch, worktree, card and late commit and is flagged branchAdvancedDuringGate, while an unmoved sibling is finalized; a later batch reports it held without assembling or confirming it, even after it moved again, and only a real worker_merge_confirm lands the late commits  (12 checks, 105797ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-stranded.mjs:25 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-stranded.mjs:29 worker_merge_confirm: answered
+PASS  merge-confirm-refuses-to-judge-stranded-work-when-the-worktrees-common-directory-is-redirected-and-never-replays-that-refusal  a worker that committed to a branch of its own is refused as stranded work, and while its worktree's private common-directory pointer is redirected to a decoy the confirm is refused as strandedVerificationRefused before any gate runs, and once the pointer is restored the re-call is a new op that reaches the real stranded-work refusal naming the worker's branch  (3 checks, 32456ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:23 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:28 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:32 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:37 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:41 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:45 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:46 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:51 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:56 worker_merge_confirm: answered
+PASS  merge-confirm-never-caches-or-lands-a-verdict-the-worktrees-uncommitted-files-decided  a gate that leaves an uncommitted file in the worker's worktree is refused as gateWorktreeDirty during-gate whether it flipped the verdict to fail or to pass, the refusal is never cached and the re-call re-gates, a worktree already dirty before the gate is refused up front at confirm time with no gate run, and a clean pass merges and a clean fail is replayed  (11 checks, 169008ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:62 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:63 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:67 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:69 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:79 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:81 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:85 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:89 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:95 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:98 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:101 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:105 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:109 worker_merge_confirm: answered
+PASS  merge-confirm-replays-a-rejection-only-while-nothing-it-depends-on-moved  a failed gate is replayed on a same-tip re-call, and re-run once main has advanced, whether or not the branch had been forwarded; a squash refused by a dirty canonical checkout, at admission or after a passing gate, is never replayed, the premature re-call spends no gate, and a branch with nothing to squash does replay its refusal  (10 checks, 210272ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:117 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:121 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:127 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:130 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:136 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:139 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r4-verdicts.mjs:142 worker_merge_confirm: answered
+PASS  merge-confirm-never-replays-a-failure-earned-while-the-branch-or-head-moved-or-a-refusal-for-a-canonical-index-lock  a failing gate that committed to the branch, or detached HEAD and committed there, is not replayed once the worker puts the branch back, the re-call re-gates and lands the original commit alone, and a canonical checkout's git index lock refuses the confirm before any gate runs, again on a re-call while it stays, and is not replayed once it is gone  (9 checks, 114400ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-detached.mjs:20 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-detached.mjs:27 worker_merge_confirm: answered
+PASS  merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate  a worker whose worktree was detached and committed to before the confirm gets its passing gate refused as gateTipMoved with headOffBranch, naming the worktree's own head apart from the branch tip, with nothing landed, the detached commit kept and the worktree retained, and once the worktree is back on its branch a re-call gates again and lands  (6 checks, 38666ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-detached.mjs:38 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-detached.mjs:39 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-detached.mjs:49 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-detached.mjs:50 worker_merge_confirm: answered
+PASS  merge-confirm-replays-a-clean-failure-and-re-gates-a-failure-earned-on-a-branch-that-moved-and-stayed  a failing gate that touched nothing is replayed from the cache on a same-tip re-call with no void or unverified flag and no second run, while a failing gate that committed to the branch and left it there is re-gated on the re-call, which announces that it superseded the earlier verdict as an identity mismatch  (3 checks, 65648ms)
+        > callSettled b1-fsgit-r5-forkbatch.mjs:26<-runner.mjs:278 merge_batch: answered
+PASS  merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest  a merge_batch of one worker cut from the mainline and one cut from an unrelated branch the mainline never incorporated lands the first and drops the second naming the fork-point divergence, that recycling cannot clear it and that a fresh worker is the remedy, without aborting the batch or touching the checkout  (5 checks, 76532ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-landed.mjs:19 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-landed.mjs:28 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-landed.mjs:34 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-landed.mjs:37 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-landed.mjs:41 worker_merge_confirm: answered
+PASS  merge-confirm-finishes-a-branch-main-already-carries-without-a-gate-or-a-counter-tick  a confirm of a branch whose work was landed by hand finishes ALREADY_MERGED without running the gate, files one merge_done naming the introducing commit as landedSha and no build_gate event, and leaves main and the interval counter untouched  (9 checks, 115384ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-landed.mjs:50 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-landed.mjs:59 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-landed.mjs:68 worker_merge_confirm: answered
+PASS  merge-confirm-still-finishes-without-a-gate-when-main-changed-a-landed-path-or-a-late-commit-reverted-the-branch  a branch landed by hand is still finished as already landed with no gate when main later changed a path the branch landed, and when a late commit reverted the branch's own file to its fork-point content  (3 checks, 96317ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-landed.mjs:81 worker_merge_confirm: answered
+PASS  merge-confirm-on-a-project-without-a-gate-refuses-a-branch-whose-landing-main-reverted-and-brings-nothing-back  on a project with no gate command, a confirm of a branch landed by hand whose landing main then reverted is refused as landedContentDiverged: merged is false, the reverted file stays absent, main stays on the revert commit and the canonical index is clean  (4 checks, 31742ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-landed.mjs:96 worker_merge_confirm: answered
+PASS  merge-confirm-names-the-commit-that-introduced-the-content-when-a-later-main-commit-re-uses-the-branch-trailer  when a later main commit re-uses the branch trailer over an unrelated path, the already-landed finish still skips the gate and reports the commit that introduced the content as landedSha and in its warning, while the card's recorded merge commit stays the newest trailer commit  (4 checks, 34694ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-landed.mjs:109 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-landed.mjs:118 worker_merge_confirm: answered
+PASS  merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks  a branch landed by hand that then gains a commit on a new path still runs the gate and is not a gate-skipped finish, and one that gains a new edit of a landed path is not finished as already landed, with its branch and worktree untouched  (3 checks, 65731ms)
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-landed.mjs:129 worker_merge_confirm: answered
+PASS  merge-confirm-never-finishes-an-already-landed-branch-whose-worktree-holds-an-uncommitted-file  a branch landed by hand whose worktree holds an uncommitted file is refused rather than finished as already landed, files no merge_done and leaves the file in place  (2 checks, 31742ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r5-latelanding.mjs:45 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-latelanding.mjs:54 worker_merge_confirm: answered
+PASS  merge-batch-retained-branch-lands-only-the-late-range-it-owes-and-releases-the-hold  a branch a batch retained after it reverted one of its own files during the gate is reviewed with that late range shown on its own, and its confirm lands exactly that range as one commit that touches only the reverted file, so main ends without the file and with the branch's other work, the branch is finalized and the commit carries the branch trailer  (13 checks, 63398ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r5-latelanding.mjs:65 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-latelanding.mjs:74 worker_merge_confirm: answered
+PASS  merge-batch-retained-branch-rewritten-is-refused-as-held-and-nothing-lands  a retained branch whose history was rewritten so the batch's assembled tip is no longer its ancestor is reviewed with no late range and a warning and its confirm is refused as HELD naming the rewrite, leaving main, the branch and the worktree as they were  (8 checks, 55801ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r5-latelanding.mjs:80 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-latelanding.mjs:85 worker_merge_confirm: answered
+PASS  merge-batch-retained-branch-moved-after-review-is-refused-by-the-reviewed-tip-rule  a retained branch that gains a commit after its review is refused by the reviewed-tip rule and nothing lands  (6 checks, 58211ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r5-latelanding.mjs:91 merge_batch: answered
+        > callSettled b1-fsgit-r5-latelanding.mjs:95<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-fsgit-r5-latelanding.mjs:100<-runner.mjs:278 merge_batch: answered
+PASS  merge-batch-keeps-reporting-a-retained-branch-held-after-its-branch-is-deleted-by-hand  a branch a batch retained is reported held, not started, with a reason naming worker_merge and that its commits were never gated, in a later batch, and still so once its branch ref was deleted by hand, with main unmoved  (9 checks, 55072ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r5-latelanding.mjs:107 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-latelanding.mjs:116 worker_merge_confirm: answered
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r5-latelanding.mjs:121 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-latelanding.mjs:127 worker_merge_confirm: answered
+PASS  merge-batch-retained-branch-late-commit-main-changed-is-refused-by-name-and-one-main-already-made-lands-nothing  when main edited the file a retained branch's late commit deletes, the review shows no late range and names the commit that does not apply, and the confirm is refused by name with main and the branch unchanged; when main itself deleted that file the review lists the late commit as empty on main with no diff and the confirm lands nothing  (15 checks, 118922ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r5-latelanding.mjs:134 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-latelanding.mjs:141 worker_merge_confirm: answered
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r5-latelanding.mjs:134 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-latelanding.mjs:141 worker_merge_confirm: answered
+PASS  merge-batch-retained-branch-late-revert-still-lands-after-the-worker-merged-main-into-it  a retained branch whose worker then merged an older main commit, or the current main that brought the reverted file back, and committed one more file still lands its late revert and the new file, with the older commit's file and the branch's other work kept  (15 checks, 126199ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r5-latelanding.mjs:149 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-latelanding.mjs:160 worker_merge_confirm: answered
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r5-latelanding.mjs:164 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r5-latelanding.mjs:178 worker_merge_confirm: answered
+PASS  merge-batch-retained-branch-with-a-late-merge-carrying-its-own-content-or-from-a-branch-main-lacks-is-refused-by-name-and-nothing-lands  a retained branch whose worker merged main and added content inside that merge, or merged a side branch that is not on main, is reviewed with no late range and a warning naming the merge, and its confirm is refused with main unmoved and neither the merge's own file nor the file the side branch removed changing on main  (15 checks, 120550ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r6-reunion.mjs:23 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r6-reunion.mjs:29 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r6-reunion.mjs:42 worker_merge_confirm: answered
+PASS  merge-batch-retained-branch-reconfirmed-after-main-reverted-keeps-main-s-revert  a retained branch whose first confirm is rejected by a red gate keeps the union of main it made, and after main reverts its own change the review lists only the branch's late commit and the re-confirm lands it without bringing main's reverted change back  (12 checks, 71194ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r6-reunion.mjs:49 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r6-reunion.mjs:55 worker_merge_confirm: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r6-reunion.mjs:60 worker_merge_confirm: answered
+PASS  merge-batch-retained-branch-reconfirmed-after-main-moved-during-the-gate-keeps-main-s-revert  a retained branch whose first confirm is refused because main moved during its passing gate lands on the next confirm without bringing main's reverted change back  (8 checks, 72789ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r6-reunion.mjs:67 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r6-reunion.mjs:74 worker_merge_confirm: answered
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r6-reunion.mjs:76 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r6-reunion.mjs:82 worker_merge_confirm: answered
+PASS  merge-batch-retained-branch-with-an-unusable-hold-record-is-refused-naming-what-is-missing  a retained branch whose retain event records an assembled tip that is not a commit, or records no tip at all, is refused as held, naming the cause and leaving main and the branch alone  (14 checks, 108766ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r6-reunion.mjs:87 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r6-reunion.mjs:92 worker_merge_confirm: answered
+        > callSettled b1-fsgit-r5-latelanding.mjs:29<-b1-fsgit-r6-reunion.mjs:96 merge_batch: answered
+        > callSettled fsgit.mjs:62<-b1-fsgit-r6-reunion.mjs:99 worker_merge_confirm: answered
+PASS  merge-batch-retained-branch-without-its-branch-ref-or-the-project-gate-is-refused-naming-what-is-missing  a retained branch whose branch ref is gone, or whose project has no gate command any more, is refused as held, naming the cause and leaving main alone  (14 checks, 109547ms)
+PASS  git-checkout-refuses-an-upper-case-refs-prefix-before-any-git-call  project_checkout_branch and the Lead's git_checkout refuse REFS/heads/x and Refs/heads/x with the refs/ prefix reason, leave HEAD where it was, and run no git call that names the branch  (11 checks, 15639ms)
+PASS  git-canonical-calls-ignore-a-replace-ref-planted-in-the-shared-repo  a refs/replace entry planted over a worker's tip does not change the review's changed files or its own-tip subject  (3 checks, 27048ms)
+PASS  git-human-rest-writes-run-every-git-call-with-prompts-off  a human REST branch create, checkout and commit run each of their git calls under GIT_TERMINAL_PROMPT=0, with at least one call of each kind seen  (5 checks, 4876ms)
+        > callSettled b1-git-vault-spill-survivors.mjs:105<-runner.mjs:278 worker_merge_confirm: answered
+PASS  worker-merge-maps-a-multi-type-legacy-bracket-to-its-first-type  a card titled [Bug/Docs] tidy is reviewed and landed as fix: tidy  (2 checks, 31868ms)
+        > callSettled b1-git-vault-spill-survivors.mjs:116<-runner.mjs:278 worker_merge_confirm: answered
+PASS  worker-merge-body-lists-at-most-twenty-of-twenty-five-worker-commits  a 25-commit worker branch lands with a squash body of exactly 20 bullet subjects, the oldest 20, and a visible omission line for the other five  (3 checks, 34661ms)
+PASS  vault-write-refuses-a-sibling-directory-sharing-the-vault-name-prefix  vault_write with a path that climbs to a sibling directory whose name starts with the vault's own is refused as a traversal while the vault does not exist yet, and writes nothing there  (9 checks, 7666ms)
+PASS  mcp-tasks-get-spill-boundary-is-the-inline-budget-itself  tasks_get on a card whose title, blank line and body total exactly 48000 characters stays inline and one character more answers bodyFile  (2 checks, 7709ms)
+PASS  platform-project-task-get-batch-spill-names-its-row-count  project_task_get over three cards whose rows together pass the inline budget answers a pointer with resultsFile, resultsChars and resultsCount 3, the file holding three rows  (3 checks, 7022ms)
+PASS  idle-notice-for-a-taskless-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-says-it-has-no-card  a session stored with the retired operator role, a manager parent and no task is demoted to no role at the next boot and keeps its parent, and once resumed its manager is told when its turn ends that it finished a turn with no card to check  (9 checks, 78197ms)
+PASS  idle-notice-for-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-names-its-task-and-whether-it-reported  workers stored with the retired operator role keep their task through the next boot; once resumed, the manager is told when each ends a turn: the one that never reported did not report, the one that had reported is parked awaiting a reply  (14 checks, 102858ms)
+PASS  idle-watcher-renudges-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-after-its-idle-window  a child stored with the retired operator role and a task, demoted to no role at the next boot and resumed, is on the live-worker list the periodic watcher walks: with a one-minute window it draws the did-NOT-report notice from the watcher while it sits idle  (11 checks, 133266ms)
+PASS  report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one  a manager asleep holds the copies of a worker's progress report and its later done report; reading the latest report with worker_report_get drops only that copy, an unrelated queued message survives, reading the earlier report by id drops that copy too, re-reading changes nothing, the dropped copies' stored messages are marked handed off, and a third worker's unread report still reaches the manager  (18 checks, 97445ms)
+PASS  report-nudge-carried-to-a-recycled-managers-successor-is-dropped-when-the-successor-reads-the-report  a done report held behind a sleeping manager that then recycles follows it to the successor, and the successor reading that report with worker_report_get drops the carried copy from its queue and marks its stored message handed off  (12 checks, 140569ms)
+        > callSettled b1-idle-r5-purge.mjs:132<-runner.mjs:278 worker_merge_confirm: answered
+PASS  report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker  a manager asleep holds a human message and the copies of one worker's progress and done reports and of another worker's done report; landing the first worker with worker_merge_confirm drops both of its copies and marks their stored messages handed off in the order they were queued, while the human message and the other worker's copy stay, as the only two left, and reach the manager when it wakes  (20 checks, 112508ms)
+PASS  worker-merge-review-alone-does-not-drop-the-report-copy-a-busy-manager-holds  a worker's done report held behind a sleeping manager stays queued, and stays unhandled in its stored message, through the manager's worker_merge review and reaches the manager when it wakes  (7 checks, 72032ms)
+        > callSettled b1-idle-r5-purge.mjs:181<-runner.mjs:278 merge_batch: answered
+PASS  report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker  a manager asleep holds the done-report copies of two workers landed together by merge_batch and of a third worker left unlanded; once the batch has landed both, their copies are gone and their stored messages marked handed off, while the third worker's copy stays and reaches the manager when it wakes  (13 checks, 142521ms)
+PASS  idle-notice-saying-a-worker-awaits-the-managers-reply-is-dropped-from-a-busy-managers-queue-once-the-manager-answers-and-the-worker-re-engages  with the manager asleep, two workers that reported progress each leave the whole awaiting-your-reply notice in its queue; the manager then answers one of them, and after that worker takes its turn and goes idle again the drain holds no awaiting-your-reply notice for it, only the later did-NOT-report one, while the worker that was never answered keeps its one notice unmodified  (13 checks, 83094ms)
+PASS  worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction  a worker whose turn ended on an in-progress card with no report is reminded to call worker_report once; the turn that reminder starts ends unreported too and draws no second reminder, read after a worker spawned later has drawn its own first reminder; a worker_message from its manager then re-opens the episode and the next turn end draws one more reminder  (4 checks, 407119ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+49/49 scenarios green, 444 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

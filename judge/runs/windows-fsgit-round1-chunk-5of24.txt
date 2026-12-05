@@ -1,0 +1,41 @@
+chunk 5/24: 17 of 403 scenarios
+gateway-tokens-lifecycle
+companion-lead-mode-flag-rules
+db-legacy-questions-columns-migrate-in-place
+merge-solo-landing-strip-is-surfaced-when-the-forgery-is-first-sole-all-or-the-title
+mcp-tasks-get-and-list-reads-projection-excerpt-alias-and-filters
+mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking
+requests-amend-successor-lineage-and-empty-patch
+task-blockers-resolve-when-done
+contract-responses-orchestration-fleet-and-landing
+e2e-board-done-window
+e2e-settings-project-repos-and-reference-repos
+mcp-memory-roundtrip
+orch-board-column-tools
+manager-checkout-refuses-unsafe-branches
+rest-task-crud
+session-archive-list-restore-and-delete
+tasks-memory-curation-and-wakes
+
+(node:19184) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  gateway-tokens-lifecycle  a gateway token is minted with its plaintext once, listed without a secret, paused, rotated and hard-deleted  (17 checks, 2882ms)
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 13382ms)
+PASS  db-legacy-questions-columns-migrate-in-place  a questions table without read_at, acknowledged_until, type, filed_by_session_id or fulfillment_target opens in place: old rows keep their answers, new columns read null or the decision default, and the human writes and pulls work on them  (22 checks, 20982ms)
+PASS  merge-solo-landing-strip-is-surfaced-when-the-forgery-is-first-sole-all-or-the-title  a reserved-looking subject is stripped and counted whether it is the branch's first commit, its only one, all of them, or the sibling of a plain subject that merely repeats the squash title, and the body never degrades to a bare title  (13 checks, 106937ms)
+PASS  mcp-tasks-get-and-list-reads-projection-excerpt-alias-and-filters  tasks_get takes id or taskId (id wins), excerpts the body by grep or slice before any spill, projects exact key sets; tasks_list hides done cards by default, filters by columns, idPrefix, titleContains and parentId prefix, projects fields and pages with an envelope only when asked  (43 checks, 5661ms)
+PASS  mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking  worker_merge's review warns, naming the file, when a branch adds a file under the project's deny glob (also a non-ASCII name), records it on the merge request event, and stays silent for a non-matching add, a modified file, a rename into the folder and a folder that only shares a prefix  (27 checks, 123220ms)
+PASS  requests-amend-successor-lineage-and-empty-patch  a second session of the same agent can amend the ask the first filed, and an amend naming no field is refused  (4 checks, 11791ms)
+PASS  task-blockers-resolve-when-done  a blocker is reported unresolved until its card reaches the terminal column, identically over REST and MCP  (7 checks, 5108ms)
+PASS  contract-responses-orchestration-fleet-and-landing  worker_spawn, worker_list, worker_status, the merge review, worker_merge_confirm and the worker's own run_gate, gate_status, worker_report and directive_status answer with their full pinned response shapes  (17 checks, 33163ms)
+PASS  e2e-board-done-window  GET board?doneLimit=N windows only the done lane, reports the true doneTotal and effective doneLimit, and fails open on garbage  (11 checks, 317ms)
+PASS  e2e-settings-project-repos-and-reference-repos  project PATCH validates reference repos and registered repos; create refuses a bad reference repo by name  (22 checks, 728ms)
+PASS  mcp-memory-roundtrip  project memory write/read is visible over REST and updates are version-gated  (5 checks, 4987ms)
+PASS  orch-board-column-tools  board_column_create/rename/delete edit the project's lanes, refusing duplicate and missing keys  (8 checks, 5996ms)
+PASS  manager-checkout-refuses-unsafe-branches  project_checkout_branch refuses option-like, range, ref-path and reflog branch names, absent branches, and creation before a landing has established trust  (9 checks, 6500ms)
+PASS  rest-task-crud  task create/get/move/validation/delete  (10 checks, 196ms)
+PASS  session-archive-list-restore-and-delete  a stopped session is archived, listed globally and per project with its snapshot flag, restorable, and only an archived one can be permanently deleted  (19 checks, 10083ms)
+PASS  tasks-memory-curation-and-wakes  memory_list shows every note with its live annotations, memory_history keeps the prior texts of an edit, memory_forget is idempotent and takes the history with it, and wake_cancel cancels one pending wake  (22 checks, 5216ms)
+
+17/17 scenarios green, 269 checks, 0 skipped
+CHUNK 5/24 EXIT=0

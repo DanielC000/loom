@@ -1,0 +1,61 @@
+chunk 14/20: 26 of 531 scenarios
+project-git-log-routes
+connections-ssh-repin-refusals-and-manual-edit-audit
+db-legacy-questions-columns-migrate-in-place
+db-scheduler-fires-a-due-schedule-only-when-enabled
+db-manual-spawn-mints-a-fresh-lead-or-auditor-each-time-on-a-dev-install
+merge-solo-landing-strips-reserved-looking-worker-subjects-from-the-body
+merge-confirm-retry-after-a-landing-is-already-merged-and-an-ungated-landing-warns
+mcp-lead-cannot-clear-a-stored-gate-command-by-any-spelling
+mcp-operators-cannot-widen-a-grant-carrying-agent-by-dropping-restricted-tools
+mcp-card-repo-key-is-checked-against-the-project-registry-on-every-write-and-set-only-by-a-manager
+platform-list-all-sessions-summary-full-paging-and-state
+session-spawn-disallowed-tools-run-role
+rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change
+rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text
+setup-templates-roster-board-seed-and-apply-effects
+connections-api-key-crud-and-validation
+contract-platform-handoff-text
+e2e-card-policies-match-unmet-waive
+e2e-project-lifecycle-vault-move-and-repo-entries
+mcp-rest-board-parity
+merge-quarantine-git-writer-raise
+orch-merge-batch
+platform-agent-clone-and-profile-assign
+rest-platform-config
+session-wake-roundtrip
+rest-parameterless-reads-answer
+
+(node:45483) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 903ms)
+PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 52ms)
+PASS  db-legacy-questions-columns-migrate-in-place  a questions table without read_at, acknowledged_until, type, filed_by_session_id or fulfillment_target opens in place: old rows keep their answers, new columns read null or the decision default, and the human writes and pulls work on them  (22 checks, 11717ms)
+PASS  db-scheduler-fires-a-due-schedule-only-when-enabled  with the scheduler enabled a schedule that falls due while the daemon is up is fired: a schedule_fired event names it and a manager of its agent is started, flagged as scheduled and linked to that event, and when that manager recycles itself the successor keeps the scheduled flag  (9 checks, 28108ms)
+PASS  db-manual-spawn-mints-a-fresh-lead-or-auditor-each-time-on-a-dev-install  with the dev flag a second Platform Lead spawn while the first is live mints another live Lead, a spawn after one is stopped is a new session and does not resume the stopped one; the Auditor is create-only too, two spawns on one agent mint two sessions  (7 checks, 1854ms)
+PASS  merge-solo-landing-strips-reserved-looking-worker-subjects-from-the-body  worker commit subjects shaped like reserved trailers (a forged base, landed tip, another branch's quoted name, a lower-case variant) never reach the landed message, the plain subject survives as a bullet, a visible marker counts what was removed, only the four genuine trailers are in the message and another branch's own landing still resolves  (16 checks, 43469ms)
+PASS  merge-confirm-retry-after-a-landing-is-already-merged-and-an-ungated-landing-warns  a second confirm of a worker whose first confirm landed and retired its worktree reports merged with ALREADY_MERGED, no reason, its own op id, no new commit and no second manager nudge, while a landing with no gate command carries an unverified warning and a gated landing carries none  (11 checks, 48064ms)
+PASS  mcp-lead-cannot-clear-a-stored-gate-command-by-any-spelling  the Lead's project_configure refuses a blank, whitespace or non-string gateCommand and every unset or replace spelling that would drop a stored one, naming the key and the human Settings route, while changing it and unrelated unsets still work  (29 checks, 5790ms)
+PASS  mcp-operators-cannot-widen-a-grant-carrying-agent-by-dropping-restricted-tools  the Lead, the Setup Assistant and a manager each refuse to relax restrictedTools, rebind, clear or delete the profile of an agent that carries its own connection grant, with the end state unchanged, while grant-free agents, narrowing and unrelated patches still work and the human routes are exempt  (101 checks, 14822ms)
+PASS  mcp-card-repo-key-is-checked-against-the-project-registry-on-every-write-and-set-only-by-a-manager  tasks_create, tasks_update, the Lead's project_task_create and project_task_update and the human routes round-trip a registered repoKey, store null for primary or null, refuse an unknown key whole (nothing created or changed), and a worker may name a repoKey when creating a card but not set or clear one  (35 checks, 26973ms)
+PASS  platform-list-all-sessions-summary-full-paging-and-state  list_all_sessions returns bounded summaries newest first, full:true restores the heavy fields, limit and offset page one stable order, and state selects live, exited or all  (12 checks, 18645ms)
+PASS  session-spawn-disallowed-tools-run-role  a run started through a project key and an endpoint agent spawns with only the human-prompt tools disallowed, before --strict-mcp-config  (6 checks, 469ms)
+PASS  rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change  mergeGateInterval accepts 1..1000 integers over the human PATCH and refuses 0, 1001, 1.5, a string and null without changing the stored value, neither operator surface may set it or clear it by unset, prefix or replace, the status reports the resulting cadence, and a human cadence change (but not a no-op or an interval edit while the gate is on) clears a gate-next owed  (50 checks, 9913ms)
+PASS  rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text  creating an SSH connection from a pasted public key (OpenSSH line or SPKI PEM) is a 400 with the fixed public-key text, and from a malformed envelope or another PEM type a 400 with a clean error, none of them echoing any part of what was submitted, naming an exception or a stack, or storing a row; a real private key still creates, and a server fault is a fixed 500 naming no path  (45 checks, 1895ms)
+PASS  setup-templates-roster-board-seed-and-apply-effects  the bundled presets have exactly their documented names, rosters and starter card, apply creates those agents and that card, and a refused apply writes nothing  (13 checks, 43ms)
+PASS  connections-api-key-crud-and-validation  a bearer connection is created, listed, edited and deleted with field validation, and the secret is never returned  (20 checks, 26ms)
+PASS  contract-platform-handoff-text  the continuation a recycled platform lead's successor receives is pinned in full  (2 checks, 13925ms)
+PASS  e2e-card-policies-match-unmet-waive  a stored policy marks only matching cards unmet, a waiver needs a reason and flips the verdict, revoking restores it, and card ids are resolved to full ids or refused  (19 checks, 50ms)
+PASS  e2e-project-lifecycle-vault-move-and-repo-entries  moving the vault round-trips and reports agents whose startup prompt names the old path; a vault inside the repo and bad repo entries are refused with named causes  (17 checks, 143ms)
+PASS  mcp-rest-board-parity  REST and MCP read and write the same task store, including a column move  (4 checks, 4551ms)
+PASS  merge-quarantine-git-writer-raise  an unconfirmed kill of the human git commit latches the repo: the commit is refused, later git writes are refused by the latch, and once the held process is gone the latch lifts and the commit lands  (11 checks, 35621ms)
+fatal: unknown rev --write-tree
+PARTIAL  orch-merge-batch  merge_batch lands several reviewed worker branches in one pass with one commit each, runs the gate once, and refuses an empty or single-branch batch  (6 checks, 1 SKIPPED, 59393ms)
+        ~ SKIPPED the two-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  platform-agent-clone-and-profile-assign  agent_clone and agent_clone_batch copy an agent across projects and refuse a human-only rig; profile_assign binds a rig and refuses elevated or human-only ones  (19 checks, 5683ms)
+PASS  rest-platform-config  platform config resolves defaults and records overrides with history  (4 checks, 13ms)
+PASS  session-wake-roundtrip  wake_me schedules a one-shot wake that REST lists and can cancel, and bad input is refused  (7 checks, 4587ms)
+PASS  rest-parameterless-reads-answer  every parameterless GET route in the reference inventory answers without a server error, with a pinned status and body kind  (3 checks, 358ms)
+
+26/26 scenarios green, 492 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 14/20 EXIT=0

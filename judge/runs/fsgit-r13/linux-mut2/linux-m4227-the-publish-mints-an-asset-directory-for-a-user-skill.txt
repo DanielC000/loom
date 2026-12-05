@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10091884KB min=2621440KB waited=0s at 2026-12-03T02:55:17.714Z
+OK   m4227-the-publish-mints-an-asset-directory-for-a-user-skill  exit=1  killed (rule-3 confirmed) by skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag: x (local) publishing it answers 404 no bundled version and mints no asset directory -- expected [404,{"error":"no bundled version for this skill"},fal  11s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

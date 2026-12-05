@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2615-the-late-range-also-lists-what-main-already-carries",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retained-branch-reconfirmed-after-main-reverted-keeps-main-s-revert",
+  "check": "(review) the late range lists only what will land: the one file the branch's late commit deleted -- expected [1,[\"extra-a.txt\"],1,0] got [1,[\"other.txt\"],1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(review) the late range lists only what will land: the one file the branch's late commit deleted -- expected [1,[\"extra-a.txt\"],1,0] got [1,[\"other.txt\"],1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(review) the late range lists only what will land: the one file the branch's late commit deleted -- expected [1,[\"extra-a.txt\"],1,0] got [1,[\"other.txt\"],1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "eedf0fd1e8ba71b0d2b9afb7a235ff487be9962d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T00:23:53.881Z"
+ },
+ {
+  "id": "m2616-an-assembled-tip-that-is-not-a-commit-is-read-as-a-rewritten-branch",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retained-branch-with-an-unusable-hold-record-is-refused-naming-what-is-missing",
+  "check": "(unreadable) the review presents no late range and warns that the recorded tip could not be read as a commit -- expected [null,true] got [null,false]",
+  "error": null,
+  "confirmation": {
+   "status": "unmutated-red",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(unreadable) the review presents no late range and warns that the recorded tip could not be read as a commit -- expected [null,true] got [null,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(unreadable) the review presents no late range and warns that the recorded tip could not be read as a commit -- expected [null,true] got [null,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "other",
+     "check": null,
+     "error": "teardown: fetch failed | the daemon process is still alive (pid 3696) but is not answering; stderr tail: node-pty\\lib\\conpty_console_list_agent.js:13:26)"
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "eedf0fd1e8ba71b0d2b9afb7a235ff487be9962d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T00:23:53.881Z"
+ }
+]

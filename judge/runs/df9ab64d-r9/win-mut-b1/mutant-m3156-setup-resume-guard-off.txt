@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live  forking the live setup session or an exited one beside a live sibling and resuming an exited one beside a live sibling are 409s with the singleton message that change nothing, while a fork or resume with no live setup session succeeds and a non-setup fork is untouched by the rule  (21 checks, 33186ms)
+        x (B) resuming the exited setup session beside a live sibling is a 409 with the resume singleton message -- expected [409,{"error":"refusing to resume: a live setup session already exists for this agent (the Setup operator is a singleton — never two LIVE setup sessions)"}] got [200,{"id":"ceda056b-62d4-46c1-a6c6-7f83f669727b","projectId":"325a1cc6-151b-4055-b046-60505ef21654","agentId":"2bef81e7-f8d0-430a-9e28-535be56468c9","engineSessionId":"cf0a1d5e-fab2-4e78-a91a-159a6d4fa060","title":null,"reachedReadyAt":"2026-11-28T12:52:31.872Z","cwd":"<home>\\AppData\\Lo
+        x (B) neither refusal changed anything: the sibling is live and the source is still exited -- expected [[["f5585cb0-8859-4fcc-802b-58edc96d41eb","live"]],"exited"] got [[["ceda056b-62d4-46c1-a6c6-7f83f669727b","live"],["f5585cb0-8859-4fcc-802b-58edc96d41eb","live"]],"live"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:3696) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live: kept <home>\AppData\Local\Temp\judge-failures\rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-an-1795870378107.log
+
+EXIT=1

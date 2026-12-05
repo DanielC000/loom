@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled merge-quarantine.mjs:389<-runner.mjs:278 merge_batch: went pending (op 15e8b3d7-985c-48a5-a262-39538cb09744)
+        > merge-quarantine-batch-candidate-commit-raise: the batch merge_batch call went pending (op 15e8b3d7-985c-48a5-a262-39538cb09744): read from gate_status and the manager's settle note
+        > callSettled merge-quarantine.mjs:415<-runner.mjs:278 merge_batch: answered
+        > callSettled merge-quarantine.mjs:419<-runner.mjs:278 merge_batch: answered
+FAIL  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (16 checks, 99737ms)
+        x the candidates are listed in the order the batch was given them: the first, whose commit was killed, names that commit, and the second carries the abort reason and is not started -- expected [2,"d110f163",true,"f2a6588c",true] got [2,"d110f163",false,"f2a6588c",false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:26088) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-batch-candidate-commit-raise: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-batch-candidate-commit-raise-1796073320432.log
+
+EXIT=1

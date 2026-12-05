@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13784244KB min=2621440KB waited=2s at 2026-12-04T18:27:10.588Z
+OK   m4701-resume-ignores-the-task-claim-of-another-live-worker  exit=1  killed (rule-3 confirmed) by db-recycling-a-worker-moves-its-scheduled-wakes-to-the-successor: x a manual resume of the retired session is refused while the successor holds the task (record 936dd348), naming the successor -- expected [409,true]   140s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

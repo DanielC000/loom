@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-confirm-still-finishes-without-a-gate-when-main-changed-a-landed-path-or-a-late-commit-reverted-the-branch  a branch landed by hand is still finished as already landed with no gate when main later changed a path the branch landed, and when a late commit reverted the branch's own file to its fork-point content  (3 checks, 72134ms)
+        x (F) main changed a path the branch landed: the confirm still finishes as already landed with no gate -- expected [true,"already-landed",false] got [false,null,false]
+        x (R) main reverted the landing: the confirm finishes as already landed with no gate and does not bring the reverted file back -- expected [true,"already-landed",false,false,"e7caa7b554d379b98fd34a9ac0259ba5d9f88814"] got [true,null,true,true,"2893ce8a089163b96474abd0407f5d9fa0077984"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:221210) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

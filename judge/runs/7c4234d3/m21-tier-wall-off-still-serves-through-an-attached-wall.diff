@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/remote_guard.rs b/crates/loom-gateway/src/remote_guard.rs
+index a2fb46f16..93b2eced5 100644
+--- a/crates/loom-gateway/src/remote_guard.rs
++++ b/crates/loom-gateway/src/remote_guard.rs
+@@ -159,7 +159,7 @@ impl RemoteWall {
+ /// reads `tier_wall`, so whoever attached a wall, with the wall off the request is treated as walled by nothing and `guard::request_guard`
+ /// refuses every remote-class request (the reference registers no wall hook then, `server.ts:608-610`).
+ pub(crate) fn live_wall(req: &Request) -> Option<Arc<RemoteWall>> {
+-    req.extensions().get::<Arc<RemoteWall>>().filter(|w| w.trust.tier_wall).cloned()
++    req.extensions().get::<Arc<RemoteWall>>().cloned()
+ }
+ 
+ /// `?token=` for a websocket upgrade; a repeated key is no token, as with the reference's query parser.

@@ -1,0 +1,6 @@
+RAM gate passed: FreePhysicalMemory=3355084 KB at 2026-12-01T04:27:46Z
+BAD  m3663-the-idle-classifier-no-longer-leaves-a-usage-capped-worker-out-of-the-managers-unreported-count  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for session d23e5ab1-3a28-4750-9fde-f4be0acf5386 calm |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-9  98s
+BAD  m3668-a-settled-merge-op-is-never-evicted-from-the-workers-row  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for the marker reaching the manager |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/r  179s
+OK   m3669-a-landing-also-drops-a-queued-message-its-worker-sent-without-a-report-id  exit=1  killed (rule-3 confirmed) by landing-a-worker-keeps-a-queued-message-it-sent-that-carries-no-report-id-and-drops-its-tagged-report-copy: x (a) the message the worker sent without a report id is still held, once -- expected 1 got 0  217s
+
+1/3 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

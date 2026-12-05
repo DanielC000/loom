@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9968696KB min=2621440KB waited=0s at 2026-12-03T01:25:53.135Z
+OK   m4222-a-store-only-file-gets-a-base-snapshot  exit=1  killed (rule-3 confirmed) by skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited-binary-orphaned-or-line-ending-only-one: x (orphan) a store-only file stays, gets no base snapshot and the skill reads pristine -- expected ["Still here, orphaned.\n",false,false] got ["Still  16s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

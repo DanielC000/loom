@@ -1,0 +1,4 @@
+FreePhysicalMemory=3935884 (gate >= 2621440, read immediately before the run)
+OK   m3643-every-boot-that-finds-main-moved-skips-its-check  exit=1  killed (rule-3 confirmed) by db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts: x a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expecte  949s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

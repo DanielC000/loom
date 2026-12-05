@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3186-a-loom-tip-cap-skip-does-not-store-the-watermark",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark",
+  "check": "and the watermark is still stored at the new tip -- expected \"ba8ecd0be087e71d9a35843f34218e438aabfd16\" got \"c86e207536f45b0e3bfb61d6bd46e0b6ee155ff7\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "and the watermark is still stored at the new tip -- expected \"0a11eb7d7c3dc84b940febdbf204c3a4ac06ad22\" got \"eba8ff3c2b3679d4873b45fc224c07a07ab2ed9b\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "and the watermark is still stored at the new tip -- expected \"4e503a7826217151f50e4c7252f655def8a08dc1\" got \"30e8a2458b64b53bc446826620aabb02d53fbd64\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "edda843744292034e1cfd316fe6fb9850e695423",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3187-the-cap-event-is-filed-for-every-non-alert-verdict",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark",
+  "check": "control: with no cap trip nothing is filed and the watermark follows main -- expected [0,\"49b1a9493a58226f4aee903c6af2de31b7f5ba36\"] got [1,\"49b1a9493a58226f4aee903c6af2de31b7f5ba36\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "control: with no cap trip nothing is filed and the watermark follows main -- expected [0,\"a053a5b13a461651dbe9af3204ff6d6c5994e753\"] got [1,\"a053a5b13a461651dbe9af3204ff6d6c5994e753\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "control: with no cap trip nothing is filed and the watermark follows main -- expected [0,\"3b12fe96dfa7bda36ff6b8ffaec5a1324d0f6b6d\"] got [1,\"3b12fe96dfa7bda36ff6b8ffaec5a1324d0f6b6d\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "edda843744292034e1cfd316fe6fb9850e695423",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3188-a-repo-path-rebind-that-changes-nothing-still-resets-the-baseline",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "a no-op rebind and a rename keep the watermark and file nothing, and the path is stored as it was spelled -- expected [\"c83c52ef10ced7656df8472bb1a41a77cae942e7\",[],\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a no-op rebind and a rename keep the watermark and file nothing, and the path is stored as it was spelled -- expected [\"d9504bf7670775aacc70d4890b2b73527a2eb185\",[],\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a no-op rebind and a rename keep the watermark and file nothing, and the path is stored as it was spelled -- expected [\"e3b0ba533083650d027c0fa0d1358f6660a0e104\",[],\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "edda843744292034e1cfd316fe6fb9850e695423",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ }
+]

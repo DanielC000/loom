@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=3329048KB min=2621440KB waited=0s at 2026-12-05T04:57:11.571Z
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!
+OK   m4051-the-periodic-tick-recopies-an-archive-that-is-current  exit=1  killed (FIRST-PASS, unconfirmed) by periodic-snapshot-tick-leaves-an-archive-that-is-already-current-alone: x (no-op) the same tick left the current archive as it was -- expected "a sentinel the tick must not overwrite\n" got "{\"type\":\"user\",\"uuid\":\"2  12s
+BAD  m4897-a-tick-that-fires-every-hundred-milliseconds  exit=1  (no-op rewrite: must stay green)  12s
+
+1/1 mutants killed FIRST-PASS ONLY (NOT confirmed); 1 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!
+EXIT=1

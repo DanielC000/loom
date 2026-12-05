@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3125-a-promoted-temp-latch-always-gets-the-repositorys-own-key-as-its-scalar-recorded-key",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots",
+  "check": "(promoted, declined) a temp file of a registered repository whose own latch declines the claim keeps its key as the scalar -- expected [\"<home>\\\\appdata\\\\local\\\\temp\\\\ljr-hb8cb4\",null] got [\"<home>\\\\a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(promoted, declined) a temp file of a registered repository whose own latch declines the claim keeps its key as the scalar -- expected [\"<home>\\\\appdata\\\\local\\\\temp\\\\ljr-bkitom\",null] got [\"<home>\\\\a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(promoted, declined) a temp file of a registered repository whose own latch declines the claim keeps its key as the scalar -- expected [\"<home>\\\\appdata\\\\local\\\\temp\\\\ljr-qlprkk\",null] got [\"<home>\\\\a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ce2b4da2fd57a7a271b22610c65bd88182c29910",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T20:12:21.132Z"
+ }
+]

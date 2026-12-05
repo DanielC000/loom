@@ -1,0 +1,278 @@
+[
+ {
+  "id": "m2571-the-platform-home-marker-is-not-stamped-when-the-home-is-created",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "0720662441c9bdb5f9d838049281e74ffbeb470b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ },
+ {
+  "id": "m2572-the-platform-home-never-reads-its-own-marker",
+  "firstPass": "killed",
+  "scenario": "db-platform-home-marker-is-stamped-at-creation-survives-a-rename-and-a-lost-marker-is-stamped-back-by-name",
+  "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"76c378fb-0fff-4b98-b437-99d42293008b\",{\"ids\":[\"76c378fb-0fff-4b98-b437-99d42293008b\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"7839f940-8cf6-445e-bfec-39c46e1defc7\",{\"ids\":[\"7839f940-8cf6-445e-bfec-39c46e1defc7\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"db35f307-2f20-4ca4-97e8-513347e79814\",{\"ids\":[\"db35f307-2f20-4ca4-97e8-513347e79814\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0720662441c9bdb5f9d838049281e74ffbeb470b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ },
+ {
+  "id": "m2573-the-platform-home-has-no-name-to-fall-back-on",
+  "firstPass": "killed",
+  "scenario": "db-platform-home-marker-is-stamped-at-creation-survives-a-rename-and-a-lost-marker-is-stamped-back-by-name",
+  "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"9b7d4f5a-0873-4973-a318-9cdf9114e6ed\",{\"ids\":[\"9b7d4f5a-0873-4973-a318-9cdf9114e6ed\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"e790f791-d7fc-4d47-b43f-f7f65024bc25\",{\"ids\":[\"8ecadd04-e114-437a-8cc0-aed418fb9c21\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"be2624f6-555c-426e-9fde-070b400d3b13\",{\"ids\":[\"164afa07-5f22-4f09-bf5c-9d56cebc06d7\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0720662441c9bdb5f9d838049281e74ffbeb470b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ },
+ {
+  "id": "m2574-a-platform-marker-naming-an-ordinary-project-is-trusted",
+  "firstPass": "killed",
+  "scenario": "db-platform-home-marker-naming-an-ordinary-project-is-replaced-by-the-platform-homes-own-id",
+  "check": "the platform marker is the Loom Platform home's id again -- expected \"0ed0bd75-6542-48be-9cdc-18bf40dcc705\" got \"01f66e43-d082-4566-bd8a-0fddb246dd97\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the platform marker is the Loom Platform home's id again -- expected \"16dddc83-eefa-4e4e-9f24-af4daed738e3\" got \"b288125f-0228-47b9-947d-535ecab0152b\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the platform marker is the Loom Platform home's id again -- expected \"29b945d8-7f7a-41c5-ba4f-9a12a110957f\" got \"f1d2e160-0884-4354-ad27-014ebe7af4aa\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0720662441c9bdb5f9d838049281e74ffbeb470b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ },
+ {
+  "id": "m2597-a-home-marker-is-never-looked-up-so-a-renamed-platform-home-is-seeded-again",
+  "firstPass": "killed",
+  "scenario": "db-platform-home-marker-is-stamped-at-creation-survives-a-rename-and-a-lost-marker-is-stamped-back-by-name",
+  "check": "a boot after the rename keeps the same two reserved ids and the renamed home keeps its name, so no home named Loom Platform was minted -- expected [{\"ids\":[\"14cbcb2e-1781-4a85-bc4d-23d48b63341e\",\"86ef",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a boot after the rename keeps the same two reserved ids and the renamed home keeps its name, so no home named Loom Platform was minted -- expected [{\"ids\":[\"26916b3f-3a45-4ee4-a0ba-98f7e1fb1ba3\",\"600a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a boot after the rename keeps the same two reserved ids and the renamed home keeps its name, so no home named Loom Platform was minted -- expected [{\"ids\":[\"7fc796d7-6bbd-455c-a1db-72517e4269b8\",\"f9fa",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0720662441c9bdb5f9d838049281e74ffbeb470b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ },
+ {
+  "id": "m2575-an-archived-platform-home-is-not-found-by-name",
+  "firstPass": "killed",
+  "scenario": "db-platform-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted",
+  "check": "the archived platform home is still the only Loom Platform row and the marker is stamped onto it -- expected [[[\"b52a67c4-bf84-492b-8373-c4dde4398d4c\",\"Loom Platform\",\"2020-01-01T00:00:00.000Z\"]],\"b52",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the archived platform home is still the only Loom Platform row and the marker is stamped onto it -- expected [[[\"4f114816-9f6e-4b97-9176-64852b778cb2\",\"Loom Platform\",\"2020-01-01T00:00:00.000Z\"]],\"4f1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the archived platform home is still the only Loom Platform row and the marker is stamped onto it -- expected [[[\"d7685be9-358e-4fae-be8b-1929f628462b\",\"Loom Platform\",\"2020-01-01T00:00:00.000Z\"]],\"d76",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0720662441c9bdb5f9d838049281e74ffbeb470b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ },
+ {
+  "id": "m2576-a-home-found-by-name-is-not-stamped-with-the-marker",
+  "firstPass": "killed",
+  "scenario": "db-platform-home-marker-is-stamped-at-creation-survives-a-rename-and-a-lost-marker-is-stamped-back-by-name",
+  "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"959cbe03-f845-4ad5-af0f-1bd20990a29a\",{\"ids\":[\"3a12a0b8-caaf-48fc-a78f-32688b4084eb\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"b00ca357-3bb7-4d35-b157-6711d0b61754\",{\"ids\":[\"b00ca357-3bb7-4d35-b157-6711d0b61754\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"b6cef2d1-beeb-4a67-a632-9d8a3177982d\",{\"ids\":[\"b6cef2d1-beeb-4a67-a632-9d8a3177982d\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0720662441c9bdb5f9d838049281e74ffbeb470b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ }
+]

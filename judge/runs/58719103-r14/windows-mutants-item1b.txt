@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=3405628KB min=2621440KB waited=216s at 2026-12-01T21:21:29.620Z
+OK   m3917-a-counts-only-list-all-tasks-records-no-board-read  exit=1  killed (rule-3 confirmed) by mcp-the-lead-list-all-tasks-records-a-per-project-board-read-its-idle-nudge-digests: x (4) a countsOnly read moves the anchor past the card the earlier read did not see, so the delta is a measured zero -- [loom:board-delta] since your   194s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

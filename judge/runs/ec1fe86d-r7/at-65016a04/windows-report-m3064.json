@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3064-a-drained-turn-takes-the-held-fyi-and-drops-it",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-rides-the-drained-turn-of-a-busy-manager-first-with-the-queued-text-last",
+  "check": "(drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-24528-mwzmjtps-3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-18524-mwzmkyiy-3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-15588-mwzmm31f-3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "65016a04c69d6fb08d5fe58fcc2042c0d8459915",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ },
+ {
+  "id": "m3065-a-fyi-notice-is-delivered-as-an-ordinary-turn",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn",
+  "check": "(rides) the ordinary turn starts with the block header counting one held notice -- ORD-21832-mwzmpjb4-3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(rides) the ordinary turn starts with the block header counting one held notice -- ORD-50264-mwzmqewz-3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(rides) the ordinary turn starts with the block header counting one held notice -- ORD-30160-mwzmrab2-3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "65016a04c69d6fb08d5fe58fcc2042c0d8459915",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ }
+]

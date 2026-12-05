@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=2812100KB min=2621440KB waited=53s at 2026-12-02T09:28:17.189Z
+
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    32.679s 
+
+EXIT=0

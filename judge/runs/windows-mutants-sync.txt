@@ -1,0 +1,14 @@
+OK   m00-control-identity  exit=0  (control: must be green)  964s
+OK   m116-internal-get-unguarded  exit=1  killed by internal-routes-need-loopback-secret: x GET /internal/merge-quarantine/list without the secret -> 401 -- expected 401 got 200  2s
+OK   m117-internal-get-unguarded-sweep  exit=1  killed by rest-parameterless-reads-answer: x golden status-and-kind -- first diff at line 215: golden "    401," vs actual "    200,"  3s
+OK   m118-quarantine-list-refuses-loopback  exit=1  killed by merge-quarantine-internal-routes: x the quarantine list is empty and ok -- expected {"ok":true,"items":[]} got undefined  2s
+OK   m109-archive-delete-refusal-400  exit=1  killed by session-archive-list-restore-and-delete: x deleting a session that is not archived is refused -- expected [409,{"error":"only an archived session can be permanently deleted"}] got [400,{"erro  12s
+OK   m110-sessions-status-skips-archive  exit=1  killed by companion-read-levers-are-scoped-to-granted-projects: x a stopped session is listed under exited, flagged archived and resumable -- expected ["exited",true,"resumable"] got [null,null,null]  19s
+OK   m111-platform-adopt-tool-renamed  exit=1  killed by mcp-platform-surface: x golden tool-names -- first diff at line 50: golden "  \"session_adopt_orphaned_workers\"," vs actual "  \"session_adopt_orphaned_workers_x\","  7s
+OK   m112-bundled-profile-renamed  exit=1  killed by rest-profiles-seeded: x golden name-role -- first diff at line 27: golden "    \"name\": \"Orchestrator\"," vs actual "    \"name\": \"Orchestrator-x\","  2s
+OK   m113-purge-confirm-name-unchecked  exit=1  killed by project-purge-archived-only-and-confirmed: x a wrong confirmName is refused -- expected [400,{"error":"confirmName must equal the project name exactly"}] got [409,{"error":"confirmName must equ  2s
+OK   m114-adopt-tool-live-manager-allowed  exit=1  killed by platform-adopt-orphaned-workers-refusals: x a live old manager is refused -- expected {"error":"manager a41155eb is still live — stop it first; only a stopped manager's workers can be adopted"  10s
+OK   m119-squash-refusal-drops-git-error  exit=1  killed by merge-confirm-behind-main-needs-a-git-identity: x the reason starts with the failing step and carries git's identity error -- git merge --squash failed  37s
+OK   m115-adopt-route-new-manager-unvalidated  exit=1  killed by session-adopt-orphaned-workers-refusals: x a missing newManagerId is 400 -- expected {"error":"newManagerId (string) is required"} got {"error":"new manager session not found"}  7s
+
+11/11 mutants killed; control green

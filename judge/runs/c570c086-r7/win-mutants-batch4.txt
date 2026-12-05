@@ -1,0 +1,5 @@
+RAM gate passed: FreePhysicalMemory=3260684 KB at 2026-12-01T04:38:45Z
+BAD  m3663-the-idle-classifier-no-longer-leaves-a-usage-capped-worker-out-of-the-managers-unreported-count  exit=1  UNMUTATED-RED (first pass killed by manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absent: x (setup) each manager was sent an idle message once its sleep ended -- expected [true,true] got [false,true])  735s
+BAD  m3668-a-settled-merge-op-is-never-evicted-from-the-workers-row  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for session a40518b4-6a66-4c4d-ba8c-f0000c678d67 idle after its kickoff | prompts=0 boots=1 busy=false status=undefined rea  94s
+
+0/2 mutants killed (rule-3 confirmed) [0 confirmed, 0 unconfirmed, 0 order-dependent, 1 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

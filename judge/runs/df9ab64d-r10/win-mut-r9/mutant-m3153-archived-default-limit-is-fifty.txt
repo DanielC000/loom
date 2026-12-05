@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id  the archived list holds only stopped sessions of every project newest-archived first with project and agent names, pages with limit and offset and a clamped zero limit, falls back on an unparsable limit, filters by role and ignores an unknown role, the per-project archive is scoped and the by-id read resolves an archived session and refuses a live or unknown one  (25 checks, 27910ms)
+        x (A) the cross-project list answers 200 with the four stopped sessions newest-archived first, a total of four, the default limit, and not the live one -- expected [200,["c65c8e07-72bd-4217-84fc-815fc07caefa","d4db9eb6-0be8-4f24-a704-a940620a63df","70155e7e-cb72-455c-9bc4-50f8fb2a160f","3de8819e-ca7c-4f71-9999-e8780f10c55d"],4,100] got [200,["c65c8e07-72bd-4217-84fc-815fc07caefa","d4db9eb6-0be8-4f24-a704-a940620a63df","70155e7e-cb72-455c-9bc4-50f8fb2a160f","3de8819e-ca7c-4f71-9999-e8780f10c55d"],4,50]
+        x (G) an unparsable limit and a negative offset fall back to the defaults -- expected [["c65c8e07-72bd-4217-84fc-815fc07caefa","d4db9eb6-0be8-4f24-a704-a940620a63df","70155e7e-cb72-455c-9bc4-50f8fb2a160f","3de8819e-ca7c-4f71-9999-e8780f10c55d"],100] got [["c65c8e07-72bd-4217-84fc-815fc07caefa","d4db9eb6-0be8-4f24-a704-a940620a63df","70155e7e-cb72-455c-9bc4-50f8fb2a160f","3de8819e-ca7c-4f71-9999-e8780f10c55d"],50]
+        x (G) the per-project archive holds only that project's stopped sessions, newest first, with its own total -- expected [200,["d4db9eb6-0be8-4f24-a704-a940620a63df","3de8819e-ca7c-4f71-9999-e8780f10c55d"],2,100] got [200,["d4db9eb6-0be8-4f24-a704-a940620a63df","3de8819e-ca7c-4f71-9999-e8780f10c55d"],2,50]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 25 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:27832) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id: kept <home>\AppData\Local\Temp\judge-failures\rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-l-1795909953720.log
+
+EXIT=1

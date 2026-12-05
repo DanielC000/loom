@@ -1,0 +1,68 @@
+RAM-GATE MemAvailable=15033224KB min=2621440KB waited=0s at 2026-12-04T07:40:44.058Z
+chunk 13/40: 28 of 1118 scenarios
+platform-housekeeping-routes
+db-legacy-card-policy-waivers-created-at-boot
+db-a-solo-merge-confirm-whose-manager-recycled-mid-gate-is-finished-under-the-successor
+db-board-read-snapshot-is-recorded-by-a-manager-tasks-list-only
+db-manager-exiting-with-live-workers-stays-listed-with-an-alert-and-a-childless-one-is-archived
+db-a-resume-that-throws-does-not-lift-a-workers-retirement-and-a-resume-that-succeeds-does
+merge-staged-residue-of-a-dead-squash-refuses-the-next-merge-until-a-human-clears-it
+merge-gate-skips-a-docs-only-diff-even-with-a-dirty-worktree-and-lands-only-the-commits
+merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate
+merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry
+idle-notice-fires-at-the-end-of-a-workers-very-first-turn
+mcp-tasks-relations-parents-blocks-related-and-discovered-from
+mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request
+mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss
+mcp-companion-my-context-reports-its-bindings-voice-mode-and-last-delivery
+pty-resume-and-fork-of-a-plain-session-are-not-widened-by-the-agents-profile-and-a-live-resume-starts-nothing
+pty-restart-resume-brings-back-the-whole-captured-fleet-across-projects-and-counts-the-one-it-could-not
+pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never
+rest-a-profile-spawn-never-confers-the-workspace-auditor-role
+ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command
+rest-done-card-backfills-its-ship-state-on-first-open-and-serves-it-from-the-column-after
+rest-board-read-keeps-a-live-card-body-and-drops-a-done-cards-to-a-flag
+companion-session-levers-and-transcripts
+contract-tools-list-run
+preset-suggestions-dedupe-adopt-dismiss
+orch-companion-surface-and-skills
+rest-project-lifecycle
+ws-term-attach
+
+(node:3524) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  platform-housekeeping-routes  clearing the usage hold, the provisioning retries and the worktree reclaimers answer their documented shapes on an empty host  (10 checks, 772ms)
+PASS  db-legacy-card-policy-waivers-created-at-boot  method: drop-table. A DB with none of the four card-policy tables gets them at boot with the project-scoped shapes, a waiver can be set, re-set with a new reason, revoked and set again, a retitle records the old title's match, and a further boot keeps the waiver and the match  (10 checks, 2653ms)
+PASS  db-a-solo-merge-confirm-whose-manager-recycled-mid-gate-is-finished-under-the-successor  a solo worker_merge_confirm whose manager recycles while the gate runs still lands the branch, and the one merge_done event is attributed to the successor that now owns the worker, not to the retired manager  (5 checks, 35694ms)
+PASS  db-board-read-snapshot-is-recorded-by-a-manager-tasks-list-only  a manager's tasks_list records one board-read snapshot of the WHOLE non-terminal board under its session and project, whatever filter the call carried; a worker's call and a countsOnly call record nothing  (12 checks, 9852ms)
+PASS  db-manager-exiting-with-live-workers-stays-listed-with-an-alert-and-a-childless-one-is-archived  a manager whose engine exits while two of its workers are still live is not archived: it stays on the live list with an orphaned-fleet notice naming the count and one alert event listing both worker ids, while a manager with no workers, or whose only worker already ended, is archived with no alert, and so is a worker that exits  (12 checks, 55845ms)
+PARTIAL  db-a-resume-that-throws-does-not-lift-a-workers-retirement-and-a-resume-that-succeeds-does  a worker retired by worker_stop is not resumed by a due wake, a human resume whose engine cannot be launched answers 500 and files no retirement lift so the next due wake is still refused, a human resume that succeeds files one lift so a due wake then fires, and a second worker_stop re-arms the retirement so the next due wake is refused again  (1 checks, 1 SKIPPED, 825ms)
+        ~ SKIPPED a synchronous engine-start failure -- on POSIX a missing engine binary fails in the forked child (node-pty unix/pty.cc execvp), so the spawn does not throw synchronously and reconcileFailedSpawn is not reached
+PASS  merge-staged-residue-of-a-dead-squash-refuses-the-next-merge-until-a-human-clears-it  a squash of one branch left staged in the canonical checkout makes the next confirm refuse with a deliberate not-the-branch's-fault wording, leaves the residue and main as they were and lands nothing under the second branch, and the same confirm merges once the residue is reset  (10 checks, 43876ms)
+PASS  merge-gate-skips-a-docs-only-diff-even-with-a-dirty-worktree-and-lands-only-the-commits  a docs-only branch whose worktree also holds an uncommitted file still skips the gate and is not refused as dirty, and only the committed docs content lands  (3 checks, 25472ms)
+PASS  merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate  a worker whose worktree was detached and committed to before the confirm gets its passing gate refused as gateTipMoved with headOffBranch, naming the worktree's own head apart from the branch tip, with nothing landed, the detached commit kept and the worktree retained, and once the worktree is back on its branch a re-call gates again and lands  (6 checks, 26762ms)
+PASS  merge-quarantine-boot-reads-a-torn-temp-latch-of-a-repository-once-and-keeps-an-undeletable-residue-listed-for-the-entry  a torn temp latch file of a repository that is still a repository is deleted at the first boot and leaves one token in the latch it is folded into however often the daemon boots again, and a residue that cannot be deleted (a folder named like the temp file or like the safety temp file) is listed among the entry's orphan latch files and stays on disk, for a repository that is still one and for one that walked up  (14 checks, 5036ms)
+PASS  idle-notice-fires-at-the-end-of-a-workers-very-first-turn  a worker whose kickoff turn is its first and ends with no report draws the did-NOT-report notice at that very edge, and no spawn-broken notice, delivered to a manager that was busy when the worker was spawned  (7 checks, 44959ms)
+PASS  mcp-tasks-relations-parents-blocks-related-and-discovered-from  tasks_update refuses a parent that is too deep, cyclic, self, in another project or that carries too tall a subtree, and rejects a whole patch with an unresolvable relation; blocks refuse 2- and 3-node cycles and self-blocks, resolve when the blocker is done and re-open when it moves back; related is symmetric and discoveredFrom lists its discoveries  (29 checks, 7086ms)
+PASS  mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request  worker_merge on a twelve-file branch of 400 added lines each answers one row per file with its added and removed counts, the totals and the diffstat-only note and no patch, at under a tenth of the size of the full patch, and with fullDiff the same stat rows plus a patch too large to inline, written to a file that holds the whole diff  (8 checks, 24592ms)
+PASS  mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss  worker_merge's review scoped by a bare leading-star pathGlob matches a nested file and its patch, a zero-match glob answers with a hint naming the pattern and every changed file, a slash-containing glob stays literal, a double-star glob matches, and a files miss carries no hint  (14 checks, 24916ms)
+PASS  mcp-companion-my-context-reports-its-bindings-voice-mode-and-last-delivery  a companion's my_context carries a companion block naming each bound channel with its effective voice-reply mode (off until the owner turns it on) and its last delivered reply with the stored send time, the last of two replies wins over the earlier one and over an owner line after them, and a manager's my_context has no companion block  (7 checks, 16065ms)
+PASS  pty-resume-and-fork-of-a-plain-session-are-not-widened-by-the-agents-profile-and-a-live-resume-starts-nothing  a session started plain on an agent whose profile is a worker with an extra allow entry resumes and forks without that entry and in the project's own mode (acceptEdits, not auto) while keeping the task board baseline, whereas a real worker of the same agent resumes with the profile's entry and in auto; a resume of a session that is already live answers with that session and starts no second engine  (15 checks, 4874ms)
+PASS  pty-restart-resume-brings-back-the-whole-captured-fleet-across-projects-and-counts-the-one-it-could-not  a restart intent that names sessions of two projects resumes every one of them: the requester gets the code-is-live turn, a manager of another project whose worker was resumed gets the other-manager turn, each worker gets its task turn, a plain session gets none, a worker's worktree is still there afterwards, and a captured id that no session answers to is counted as unresumable in the boot's fleet line without stopping the rest  (6 checks, 33049ms)
+PASS  pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never  a worker report queued behind a busy manager that then recycles is delivered once to the successor, as its own turn after the successor's kickoff turn ended, together with a held human composer line (also once); the retired manager's prompts do not carry it once its engine exited (no mutant kills that last check)  (11 checks, 42820ms)
+PASS  rest-a-profile-spawn-never-confers-the-workspace-auditor-role  the seeded Workspace Auditor profile can be bound to an agent over REST, but the session a default spawn of that agent starts is a plain one: no role, none of the loom-user-audit surface, the same MCP mounts as an unprofiled agent, while a worker-role profile's session keeps its role  (12 checks, 2673ms)
+PASS  ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command  on the owner's in-app chat /start /status /lang /voice /whoami /export /lock /refresh and /help each answer one chat frame with their exact text, /status reads back what /voice and /lang set, /export dumps the open conversation with its count, /refresh re-sends the persona to the engine, /help marks exactly the DM-only commands, and the engine is typed none of the command lines  (30 checks, 10766ms)
+PASS  rest-done-card-backfills-its-ship-state-on-first-open-and-serves-it-from-the-column-after  GET /api/tasks/:id on a done card whose branch's Loom-Worker-Branch trailer is on main resolves mergedSha (short), a null mergedRepoKey and a parseable mergedDate without touching updatedAt, keeps serving it after the repository directory is gone, answers a never-landed card with mergedSha null, and a project whose repository is gone with 200 and null  (5 checks, 142ms)
+PASS  rest-board-read-keeps-a-live-card-body-and-drops-a-done-cards-to-a-flag  the board read keeps a live card's full body, drops a done card's body down to a hasBody flag that reads true for text and false for whitespace, and the same read after the card leaves done carries the body again  (6 checks, 50ms)
+PASS  companion-session-levers-and-transcripts  session_message, session_steer, session_stop, session_resume and transcript_read act on sessions of act- or read-granted projects only, frame what they send as the owner's, and session_spawn always confirms and only mints a manager or plain session  (28 checks, 31772ms)
+PASS  contract-tools-list-run  a run session's loom-run mount is pinned in full  (9 checks, 2509ms)
+PASS  preset-suggestions-dedupe-adopt-dismiss  a suggestion is deduped against presets and other suggestions, adopting mints a preset once, dismissing hides it, and stale ids conflict  (18 checks, 35ms)
+PASS  orch-companion-surface-and-skills  an enabled companion's orchestration mount carries the companion tools and no manager tools, and its self-authored skills create, refine in place, list, read and remove  (13 checks, 6938ms)
+PASS  rest-project-lifecycle  project create/list/archive/restore/delete lifecycle  (7 checks, 56ms)
+PASS  ws-term-attach  /ws/term streams the engine's PTY bytes and control frames to an authenticated viewer  (3 checks, 6568ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 311 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 13/40 EXIT=0
+EXIT=0

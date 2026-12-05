@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3066-a-slow-spawn-that-succeeds-draws-a-spawn-failed-notice",
+  "firstPass": "killed",
+  "scenario": "pty-worker-spawn-that-outlasts-the-synchronous-wait-and-succeeds-draws-no-spawn-failed-notice",
+  "check": "(ok) the success drew no notice -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(ok) the success drew no notice -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(ok) the success drew no notice -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3950ffde11249ed8cff70b6cf4ca00c8ca0ebc62",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:25:31.847Z"
+ },
+ {
+  "id": "m3074-the-busy-worker-watcher-flags-an-idle-worker-too",
+  "firstPass": "killed",
+  "scenario": "pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none",
+  "check": "(advisory) the idle sibling is named in nothing the first manager received",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(advisory) the idle sibling is named in nothing the first manager received",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(advisory) the idle sibling is named in nothing the first manager received",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3950ffde11249ed8cff70b6cf4ca00c8ca0ebc62",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:25:31.847Z"
+ },
+ {
+  "id": "m3075-a-held-fyi-notice-no-longer-supersedes-its-own-earlier-copy",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-of-a-still-idle-worker-is-superseded-by-the-watchers-renudge-not-added-to",
+  "check": "(supersede) its block counts ONE held notice and ends at its closing tag with the turn's own text after it -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational o",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(supersede) its block counts ONE held notice and ends at its closing tag with the turn's own text after it -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational o",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(supersede) its block counts ONE held notice and ends at its closing tag with the turn's own text after it -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational o",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3950ffde11249ed8cff70b6cf4ca00c8ca0ebc62",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:25:31.847Z"
+ },
+ {
+  "id": "m3076-the-idle-watchers-renudge-enqueues-no-notice",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-of-a-still-idle-worker-is-superseded-by-the-watchers-renudge-not-added-to",
+  "check": "(supersede) that one line is still the wake-parked copy, now naming the second wake's time -- - [loom:worker-idle] worker c8ead321-bced-4b52-8580-7665da14d16c (task d416a163-f705-4323-9c11-4f496f08b0c",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(supersede) that one line is still the wake-parked copy, now naming the second wake's time -- - [loom:worker-idle] worker 17b33dab-8f54-4ad9-9725-ae021b4745de (task b4aaf469-cecc-49ab-84ca-ba0684650b2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(supersede) that one line is still the wake-parked copy, now naming the second wake's time -- - [loom:worker-idle] worker 9bec0ac5-4366-4389-887f-a880302d6233 (task d639442f-2e12-4b1e-a7eb-6d72f18fdf8",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3950ffde11249ed8cff70b6cf4ca00c8ca0ebc62",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:25:31.847Z"
+ }
+]

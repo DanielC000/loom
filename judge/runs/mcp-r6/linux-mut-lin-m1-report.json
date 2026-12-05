@@ -1,0 +1,442 @@
+[
+ {
+  "id": "m2410-scope-denial-never-names-the-other-granted-capability",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-scope-denial-names-the-other-capability-granted-on-the-project",
+  "check": "(b) a project granted only session-status (read) is refused naming both capabilities and the mode -- expected {\"error\":\"project \\\"25d1f83a-815d-4d6e-8a03-a72fef355914\\\" is granted for \\\"session-status",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) a project granted only session-status (read) is refused naming both capabilities and the mode -- expected {\"error\":\"project \\\"69eecccd-7388-48a9-a8c3-d9cd16710466\\\" is granted for \\\"session-status",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) a project granted only session-status (read) is refused naming both capabilities and the mode -- expected {\"error\":\"project \\\"a4e28449-0a78-4c64-bcd6-271fec97ac29\\\" is granted for \\\"session-status",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2411-scope-denial-ignores-a-grant-with-no-project-id",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-scope-denial-names-the-other-capability-granted-on-the-project",
+  "check": "(d) a session-status grant with no project id counts for the companion's own project -- expected {\"error\":\"project \\\"50abd4f1-df3a-4c52-825f-199e89912b72\\\" is granted for \\\"session-status\\\" (read) but",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(d) a session-status grant with no project id counts for the companion's own project -- expected {\"error\":\"project \\\"de15d42e-246b-4f92-a67b-afe7dae6e911\\\" is granted for \\\"session-status\\\" (read) but",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(d) a session-status grant with no project id counts for the companion's own project -- expected {\"error\":\"project \\\"c746da60-6281-4ed7-a264-c70ee79e994d\\\" is granted for \\\"session-status\\\" (read) but",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2412-scope-denial-counts-a-grant-on-any-project",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-scope-denial-names-the-other-capability-granted-on-the-project",
+  "check": "(c) a project with no grant at all gets the plain out-of-scope message -- expected {\"error\":\"project \\\"0871bcf2-db9d-40c5-a93e-efc510ab9aee\\\" is not in your granted scope\"} got {\"error\":\"project \\\"087",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(c) a project with no grant at all gets the plain out-of-scope message -- expected {\"error\":\"project \\\"a9696021-71d0-46d4-87b4-fe0c9b8c76c1\\\" is not in your granted scope\"} got {\"error\":\"project \\\"a96",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(c) a project with no grant at all gets the plain out-of-scope message -- expected {\"error\":\"project \\\"ceb30a8b-5027-427a-99ff-019efc82c8f6\\\" is not in your granted scope\"} got {\"error\":\"project \\\"ceb",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2413-scope-denial-reports-the-wrong-mode",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-scope-denial-names-the-other-capability-granted-on-the-project",
+  "check": "(b) a project granted only session-status (read) is refused naming both capabilities and the mode -- expected {\"error\":\"project \\\"30c8250d-3318-446a-808f-5ffa0b71ec07\\\" is granted for \\\"session-status",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) a project granted only session-status (read) is refused naming both capabilities and the mode -- expected {\"error\":\"project \\\"405878dd-32df-4092-aa86-181bcef0af19\\\" is granted for \\\"session-status",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) a project granted only session-status (read) is refused naming both capabilities and the mode -- expected {\"error\":\"project \\\"49f956cd-5807-43f8-9a41-d34d5c05918a\\\" is granted for \\\"session-status",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2414-assistant-gets-tasks-create-and-tasks-update",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-task-surface-omits-tasks-create-and-tasks-update-and-keeps-every-other-tool",
+  "check": "(a) and neither tasks_create nor tasks_update -- expected [] got [\"tasks_create\",\"tasks_update\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) and neither tasks_create nor tasks_update -- expected [] got [\"tasks_create\",\"tasks_update\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) and neither tasks_create nor tasks_update -- expected [] got [\"tasks_create\",\"tasks_update\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2415-new-conversation-keeps-the-session-grant",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-new-conversation-clears-a-session-scoped-authored-content-grant",
+  "check": "(2) after /new the same kind of authored title is refused with the verbatim-quote error -- expected {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — y",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) after /new the same kind of authored title is refused with the verbatim-quote error -- expected {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — y",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) after /new the same kind of authored title is refused with the verbatim-quote error -- expected {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — y",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2416-close-keeps-the-trust-window-warm",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-new-conversation-clears-a-session-scoped-authored-content-grant",
+  "check": "(3) the window went cold with the reset, so the authored title is proposed again -- expected \"proposed\" got \"created\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the window went cold with the reset, so the authored title is proposed again -- expected \"proposed\" got \"created\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the window went cold with the reset, so the authored title is proposed again -- expected \"proposed\" got \"created\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2417-close-keeps-the-owner-confirm-tokens",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-new-conversation-drops-every-outstanding-proposal",
+  "check": "(1) the stale board_create code is not honoured: it only proposes anew -- {\"error\":\"the confirmed action no longer matches what was proposed — call board_create again to re-propose\"}",
+  "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the stale board_create code is not honoured: it only proposes anew -- {\"error\":\"the confirmed action no longer matches what was proposed — call board_create again to re-propose\"}",
+     "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the stale board_create code is not honoured: it only proposes anew -- {\"error\":\"the confirmed action no longer matches what was proposed — call board_create again to re-propose\"}",
+     "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2419-new-conversation-skips-the-trust-window-close",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-new-conversation-clears-a-session-scoped-authored-content-grant",
+  "check": "(2) after /new the same kind of authored title is refused with the verbatim-quote error -- expected {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — y",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) after /new the same kind of authored title is refused with the verbatim-quote error -- expected {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — y",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) after /new the same kind of authored title is refused with the verbatim-quote error -- expected {\"error\":\"title/body must be a verbatim quote of what the owner said (this turn or a recent one) — y",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2420-grant-write-leaves-the-trust-window-warm",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-grant-changes-bind-the-live-companion-and-a-downgrade-cools-its-trust-window",
+  "check": "(B) the next decision proposes again instead of resolving on the stale window -- expected \"proposed\" got \"resolved\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) the next decision proposes again instead of resolving on the stale window -- expected \"proposed\" got \"resolved\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) the next decision proposes again instead of resolving on the stale window -- expected \"proposed\" got \"resolved\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ }
+]

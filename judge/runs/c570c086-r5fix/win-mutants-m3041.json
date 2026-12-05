@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3041-the-report-reminder-is-sent-again-without-an-episode-end",
+  "firstPass": "killed",
+  "scenario": "worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction",
+  "check": "(a) the later worker's first reminder came after the first worker's reminder turn ended, so the first worker's second timer had expired and drew nothing: it was told once -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the later worker's first reminder came after the first worker's reminder turn ended, so the first worker's second timer had expired and drew nothing: it was told once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the later worker's first reminder came after the first worker's reminder turn ended, so the first worker's second timer had expired and drew nothing: it was told once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7fbf196e72e6c8f692504e9406afe707b1d0f137",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T00:44:14.447Z"
+ }
+]

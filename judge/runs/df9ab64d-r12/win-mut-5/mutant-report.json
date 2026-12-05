@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3741-watcher-marks-any-busy-companion-exhausted",
+  "firstPass": "killed",
+  "scenario": "rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine",
+  "check": "(1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{\"error\":\"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)\"}] got [200,{\"sessionId\":\"d0eb5cba-1602-461d-a292-",
+  "error": "Error: timed out waiting for the companion inside its sleep turn and busy |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r11-co",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{\"error\":\"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)\"}] got [200,{\"sessionId\":\"3e5056c5-2093-444b-b97e-",
+     "error": "Error: timed out waiting for the companion inside its sleep turn and busy |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r11-co"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{\"error\":\"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)\"}] got [200,{\"sessionId\":\"df392724-c9ba-481c-be4b-",
+     "error": "Error: timed out waiting for the companion inside its sleep turn and busy |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r11-co"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e240da9b0d3baf150d1d6442a174910134036ee7",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T07:57:12.645Z"
+ },
+ {
+  "id": "m3742-disabled-companion-reads-alerting",
+  "firstPass": "killed",
+  "scenario": "rest-companion-status-of-a-disabled-companion-never-reads-alerting-or-home-refused-and-reads-both-again-when-re-enabled",
+  "check": "(5) the disabled companion is still listed with its turn counters but reads neither alerting nor a refused home -- expected [\"3efb13eb-9606-4d16-906b-a9fb4231dbea\",false,21,1,21,false,false] got [\"3efb13eb-9606-4d16-906b-a9fb4231dbea\",false,21,1,21,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) the disabled companion is still listed with its turn counters but reads neither alerting nor a refused home -- expected [\"86e15396-5c53-4092-87ef-b8bec33fed7c\",false,21,1,21,false,false] got [\"86e15396-5c53-4092-87ef-b8bec33fed7c\",false,21,1,21,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) the disabled companion is still listed with its turn counters but reads neither alerting nor a refused home -- expected [\"f81fd203-22ee-4d64-ab62-ca469db85a97\",false,21,1,21,false,false] got [\"f81fd203-22ee-4d64-ab62-ca469db85a97\",false,21,1,21,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e240da9b0d3baf150d1d6442a174910134036ee7",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T07:57:12.645Z"
+ }
+]

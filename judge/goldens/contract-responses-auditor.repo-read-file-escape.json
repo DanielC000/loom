@@ -1,0 +1,6 @@
+{
+  "isError": false,
+  "data": {
+    "error": "path escapes the repo root"
+  }
+}

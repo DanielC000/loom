@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  hook-instructions-loaded-files-one-event-per-distinct-load  an InstructionsLoaded hook files one instructions_loaded event naming the session, its manager and card with exactly the loaded file's fields, a repeat of the same file, memory type and reason files nothing, a different reason or file files another, optional fields the hook omits are absent, and a parentless session is its own manager  (13 checks, 14878ms)
+        x the repeat filed nothing: one event per distinct (file, type, reason) -- expected ["/repo/CLAUDE.md|Project|compact","/repo/CLAUDE.md|Project|session_start","/repo/CLAUDE.md|User|session_start","/repo/nested/CLAUDE.md|Project|session_start","/x/AGENTS.md|Local|include"] got ["/repo/CLAUDE.md|Project|compact","/repo/CLAUDE.md|Project|session_start","/repo/CLAUDE.md|Project|session_start","/repo/CLAUDE.md|User|session_start","/repo/nested/CLAUDE.md|Project|session_start","/x/AGENTS.md|Local|include"]
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped
+
+--- stderr ---
+(node:20552) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

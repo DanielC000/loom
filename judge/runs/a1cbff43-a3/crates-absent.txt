@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=2683824KB min=524288KB waited=1s at 2026-12-05T11:48:21.720Z
+# command: nice -n 10 bash <home>/loom-judge/absent-a1cbff43.sh r-a1cbff43-47091925061
+# cwd: <home>/loom-judge/r-a1cbff43-47091925061
+# TMPDIR: <home>/loom-judge/r-a1cbff43-47091925061-tmp
+# source sha: 7a1bff8530d44afdc34f4469f705f30532c3f242 tree: 9fded9c61bf37587bfc244b34fc2e5ec43cb5d4a
+# MemAvailable kB at start: 10672404
+== cargo tree --locked --workspace -i aws-lc-rs
+error: package ID specification `aws-lc-rs` did not match any packages
+== cargo tree --locked --workspace -i openssl
+error: package ID specification `openssl` did not match any packages
+== cargo tree --locked --workspace -i native-tls
+error: package ID specification `native-tls` did not match any packages
+== present control: cargo tree --locked --workspace -i ring
+ring v0.17.14
+├── rcgen v0.14.11
+│   [dev-dependencies]
+EXIT=0
+EXIT=0

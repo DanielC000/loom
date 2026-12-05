@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/guard.rs b/crates/loom-gateway/src/guard.rs
+index 7987dfefc..fd6ac82d2 100644
+--- a/crates/loom-gateway/src/guard.rs
++++ b/crates/loom-gateway/src/guard.rs
+@@ -234,7 +234,7 @@ pub async fn human(State(state): State<AppState>, req: Request, next: Next) -> R
+             return refusal;
+         }
+     }
+-    if passed {
++    if false && passed {
+         return next.run(req).await;
+     }
+     let presented = req.headers().get(header::AUTHORIZATION).and_then(|v| v.to_str().ok());

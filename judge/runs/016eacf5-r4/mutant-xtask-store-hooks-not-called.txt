@@ -1,0 +1,65 @@
+# card 016eacf5 run 'xtask-store-hooks-not-called', commit ab51aa9c0d6b8a2f0c3cb6257c05711f8ce9ccd7, patch mutant-xtask-store-hooks-not-called.diff
+# box MemAvailable: 11469216 kB
+## cargo test --locked -p xtask authz
+warning: function `store_test_hooks` is never used
+  --> xtask/src/authz.rs:45:4
+   |
+45 | fn store_test_hooks(packages: &[Package]) -> Vec<String> {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: `xtask` (bin "xtask" test) generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.71s
+     Running unittests src/main.rs (<home>/loom-judge/r-016eacf5-92695598-target/debug/deps/xtask-efbe6a20081350a1)
+
+running 17 tests
+test authz::tests::a_default_feature_that_mints_is_refused ... ok
+test authz::tests::a_dependents_own_feature_table_cannot_enable_a_mint_feature ... ok
+test authz::tests::a_receiver_is_allowed_only_in_the_witnesss_owner ... ok
+test authz::tests::a_store_feature_that_reaches_test_hooks_is_refused_and_so_is_enabling_it ... FAILED
+test authz::tests::aliasing_or_redefining_a_witness_name_is_found_and_ordinary_uses_pass ... ok
+test authz::tests::a_renamed_dependency_is_caught_through_its_alias ... ok
+test authz::tests::an_optional_marker_and_a_renamed_dependency_do_not_hide_a_table_enable ... FAILED
+test authz::tests::comments_strings_and_longer_identifiers_are_not_mint_tokens ... ok
+test authz::tests::dependents_are_the_members_that_name_loom_authz ... ok
+test authz::tests::loom_mcp_minting_a_human_is_refused ... ok
+test authz::tests::store_test_hooks_pass_only_from_a_dev_dependency ... FAILED
+test authz::tests::testing_in_a_release_dependency_is_refused ... ok
+test authz::tests::every_spelling_of_a_mint_token_is_found_with_its_receiver ... ok
+test authz::tests::testing_through_a_feature_table_is_refused ... ok
+test authz::tests::the_gateway_minting_an_agent_is_refused ... ok
+test authz::tests::the_owners_and_dev_testing_pass ... ok
+test authz::tests::the_scan_refuses_every_mint_token_outside_an_owned_witness_path ... ok
+
+failures:
+
+---- authz::tests::a_store_feature_that_reaches_test_hooks_is_refused_and_so_is_enabling_it stdout ----
+
+thread 'authz::tests::a_store_feature_that_reaches_test_hooks_is_refused_and_so_is_enabling_it' (629479) panicked at xtask/src/authz.rs:292:9:
+assertion failed: check(&ws).iter().any(|f|
+        f == "loom-store: feature hooks must not enable test-hooks")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- authz::tests::an_optional_marker_and_a_renamed_dependency_do_not_hide_a_table_enable stdout ----
+
+thread 'authz::tests::an_optional_marker_and_a_renamed_dependency_do_not_hide_a_table_enable' (629481) panicked at xtask/src/authz.rs:276:9:
+assertion failed: check(&ws).iter().any(|f|
+        f.starts_with("loom-mcp: enables, from its own [features] `opt`, loom-store/test-hooks"))
+
+---- authz::tests::store_test_hooks_pass_only_from_a_dev_dependency stdout ----
+
+thread 'authz::tests::store_test_hooks_pass_only_from_a_dev_dependency' (629486) panicked at xtask/src/authz.rs:261:9:
+assertion failed: check(&ws).iter().any(|f|
+        f ==
+            "loom-mcp: enables loom-store/test-hooks outside dev-dependencies")
+
+
+failures:
+    authz::tests::a_store_feature_that_reaches_test_hooks_is_refused_and_so_is_enabling_it
+    authz::tests::an_optional_marker_and_a_renamed_dependency_do_not_hide_a_table_enable
+    authz::tests::store_test_hooks_pass_only_from_a_dev_dependency
+
+test result: FAILED. 14 passed; 3 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p xtask --bin xtask`
+test exit=101
+# run dir removed

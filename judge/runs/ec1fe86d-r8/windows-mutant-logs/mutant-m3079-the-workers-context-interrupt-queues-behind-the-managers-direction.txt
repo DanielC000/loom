@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-worker-interrupt-is-delivered-ahead-of-the-managers-queued-direction-which-follows-as-its-own-later-turn  a busy worker holding a manager direction that is measured at 88% during its turn is interrupted, the interrupt text reaches its terminal before the direction, and the direction is not discarded but is delivered once as a turn of its own after the interrupt's turn  (4 checks, 100836ms)
+        ! Error: timed out waiting for the marker reaching a2f2177c-c0b3-4346-a819-854b7258d107 |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/83bb2162aa1c/judge/lib/client.mjs:30:9) |     at async afterQueued (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/83bb2162aa1c/judge/lib/notes.mjs:14:3) |     at async Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/83bb2162aa1c/judge/scenarios/b1-pty-r8-interrupt.mjs:68:5)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:38516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-worker-interrupt-is-delivered-ahead-of-the-managers-queued-direction-which-follows-as-its-own-later-turn: kept <home>\AppData\Local\Temp\judge-failures\pty-worker-interrupt-is-delivered-ahead-of-the-managers-queued-direction-which-f-1795908764313.log
+
+EXIT=1

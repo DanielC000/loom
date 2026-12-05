@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3246-the-decision-record-hook-gate-does-not-look-for-a-decisions-directory",
+  "firstPass": "killed",
+  "scenario": "setup-project-init-project-spawns-a-session-whose-settings-wire-the-decision-record-read-hook-only-while-the-seeded-store-exists",
+  "check": "(git) exactly one Read group under PostToolUse, holding one command hook -- expected [1,1,\"command\"] got [0,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(git) exactly one Read group under PostToolUse, holding one command hook -- expected [1,1,\"command\"] got [0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(git) exactly one Read group under PostToolUse, holding one command hook -- expected [1,1,\"command\"] got [0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "453a9bcfa9605358176eee16ee7dc1fb16aeaac6",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3247-the-decision-record-hook-gate-checks-nothing-in-a-folder-with-no-git-directory",
+  "firstPass": "killed",
+  "scenario": "setup-project-init-project-spawns-a-session-whose-settings-wire-the-decision-record-read-hook-only-while-the-seeded-store-exists",
+  "check": "(vault) exactly one Read group under PostToolUse, holding one command hook -- expected [1,1,\"command\"] got [0,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(vault) exactly one Read group under PostToolUse, holding one command hook -- expected [1,1,\"command\"] got [0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(vault) exactly one Read group under PostToolUse, holding one command hook -- expected [1,1,\"command\"] got [0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "453a9bcfa9605358176eee16ee7dc1fb16aeaac6",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3248-the-decision-record-hook-runs-another-script",
+  "firstPass": "killed",
+  "scenario": "setup-project-init-project-spawns-a-session-whose-settings-wire-the-decision-record-read-hook-only-while-the-seeded-store-exists",
+  "check": "(git) the command is node, the decision-records.mjs script and the home's decision-records dedupe directory -- expected [\"decision-records.mjs\",\"<home>/appdata/local/temp/lj-eulbr8/h/tmp/decision-reco",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(git) the command is node, the decision-records.mjs script and the home's decision-records dedupe directory -- expected [\"decision-records.mjs\",\"<home>/appdata/local/temp/lj-vra24z/h/tmp/decision-reco",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(git) the command is node, the decision-records.mjs script and the home's decision-records dedupe directory -- expected [\"decision-records.mjs\",\"<home>/appdata/local/temp/lj-wqgaj4/h/tmp/decision-reco",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "453a9bcfa9605358176eee16ee7dc1fb16aeaac6",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3249-the-decision-record-hook-is-wired-whatever-the-store",
+  "firstPass": "killed",
+  "scenario": "setup-project-init-project-spawns-a-session-whose-settings-wire-the-decision-record-read-hook-only-while-the-seeded-store-exists",
+  "check": "(control) the same kind of project with its docs directory removed has no Read group -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) the same kind of project with its docs directory removed has no Read group -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) the same kind of project with its docs directory removed has no Read group -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "453a9bcfa9605358176eee16ee7dc1fb16aeaac6",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ }
+]

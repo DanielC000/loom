@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3755-refresh-resends-the-persona-twice",
+  "firstPass": "killed",
+  "scenario": "ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command",
+  "check": "(/refresh) re-sent the persona to the engine exactly once, counted by occurrence in everything typed up to the ordinary line after it -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(/refresh) re-sent the persona to the engine exactly once, counted by occurrence in everything typed up to the ordinary line after it -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(/refresh) re-sent the persona to the engine exactly once, counted by occurrence in everything typed up to the ordinary line after it -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T11:02:16.448Z"
+ }
+]

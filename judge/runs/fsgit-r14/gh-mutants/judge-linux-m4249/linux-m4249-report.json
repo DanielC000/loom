@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4249-pass-a2-does-not-record-its-own-merge-done-in-the-boot-lookup",
+  "firstPass": "killed",
+  "scenario": "db-reconcile-b-a-dangling-request-resolved-for-one-row-in-a-boot-is-not-resolved-again-for-the-other-rows-sharing-its-branch",
+  "check": "(Pass A2) exactly one merge_done is filed for the three rows, flagged as reconciled and filed for the row visited first (the one active last) -- expected [1,true,\"da84129b-8632-4579-8907-2fe1c6101141-p\"] got [3,true,\"da84129b-8632-4579-8907-2fe1c6101141-q\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(Pass A2) exactly one merge_done is filed for the three rows, flagged as reconciled and filed for the row visited first (the one active last) -- expected [1,true,\"4089fc64-1a83-4fc3-86f2-58750c007302-p\"] got [3,true,\"4089fc64-1a83-4fc3-86f2-58750c007302-q\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(Pass A2) exactly one merge_done is filed for the three rows, flagged as reconciled and filed for the row visited first (the one active last) -- expected [1,true,\"14ce551f-5cc3-4abc-a6f5-7a1e636d3f8a-p\"] got [3,true,\"14ce551f-5cc3-4abc-a6f5-7a1e636d3f8a-q\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bc41944950d877c047ee6a4f2e4f3b02902c229",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-03T05:46:19.929Z"
+ }
+]

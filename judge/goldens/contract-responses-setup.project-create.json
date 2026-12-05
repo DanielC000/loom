@@ -1,0 +1,21 @@
+{
+  "isError": false,
+  "data": {
+    "id": "<id:1>",
+    "name": "Contract Setup Project",
+    "repoPath": "<repo>",
+    "vaultPath": "",
+    "config": {},
+    "createdAt": "<ts>",
+    "archivedAt": null,
+    "reserved": false,
+    "referenceRepos": [],
+    "noGateByDesign": false,
+    "denyGlobs": [
+      "mockups/**"
+    ],
+    "repos": [],
+    "vaultOnly": false,
+    "identityWarning": "no commit identity is configured for this repository (git user.name / user.email) — commits here will fail until one is set."
+  }
+}

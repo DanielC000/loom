@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (17 checks, 2687ms)
+        x CLAUDE_CONFIG_DIR is refused -> HTTP 400 -- got 200: {"id":"b92b0e79-1b07-46e8-b3cf-ec0aead9c189","name":"p-19960-mwkhav8a-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-87JKBz","vaultPath":"","config":{"sessionEnv":{"JUDGE_PROBE_KEEP":"••••••••••","CLAUDE_CONFIG_DIR":"••"}},"createdAt":"2026-11-17T09:17:08.929Z","archivedAt":null,"reserve
+        x the reason names the key and the transcript trust gap
+        x a plain key beside CLAUDE_CONFIG_DIR still fails the whole write -> HTTP 400 -- got 200: {"id":"b92b0e79-1b07-46e8-b3cf-ec0aead9c189","name":"p-19960-mwkhav8a-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-87JKBz","vaultPath":"","config":{"sessionEnv":{"JUDGE_PROBE_KEEP":"••••••••••","CLAUDE_CONFIG_DIR":"••","JUDGE_PROBE_NEW":"•••••••••"}},"createdAt":"2026-11-17T09:17:08.92
+        x and it names the key
+        x a lowercase spelling is refused (win32 env names are case-insensitive) -> HTTP 400 -- got 200: {"id":"b92b0e79-1b07-46e8-b3cf-ec0aead9c189","name":"p-19960-mwkhav8a-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-87JKBz","vaultPath":"","config":{"sessionEnv":{"JUDGE_PROBE_KEEP":"••••••••••","CLAUDE_CONFIG_DIR":"••","JUDGE_PROBE_NEW":"•••••••••","claude_config_dir":"••"}},"createdAt
+        x none of the refused writes changed what the engine sees -- expected ["kept-value",null,null] got ["kept-value","new-value",null]
+        x and the stored key set is still exactly the one plain key -- expected ["JUDGE_PROBE_KEEP"] got ["CLAUDE_CONFIG_DIR","JUDGE_PROBE_KEEP","JUDGE_PROBE_NEW","claude_config_dir"]
+
+0/1 scenarios green (stopped at first red: --bail), 17 checks, 0 skipped
+
+--- stderr ---
+(node:19960) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

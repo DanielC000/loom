@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3072-the-worker-stuck-event-records-one-minute-too-many",
+  "firstPass": "killed",
+  "scenario": "pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none",
+  "check": "(event) one worker_stuck event, for the long-turn worker, filed under its manager, with the reason, the minutes and the context -- expected [[\"5974c4f6-79e2-4e13-a9b2-1a546b544607\",\"7479cffc-1214-448f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(event) one worker_stuck event, for the long-turn worker, filed under its manager, with the reason, the minutes and the context -- expected [[\"d4d01736-0870-42d4-8250-1bad2536f4d3\",\"37414e2a-d7f2-45dd",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(event) one worker_stuck event, for the long-turn worker, filed under its manager, with the reason, the minutes and the context -- expected [[\"fae31ecd-53a1-4288-9a3a-bedb3f5b7e12\",\"6a6fd0ac-a709-4609",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "65016a04c69d6fb08d5fe58fcc2042c0d8459915",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ }
+]

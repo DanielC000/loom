@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-without-touching-an-edited-skill-md  a boot restores the SKILL.md of an empty store directory, keeps an edited SKILL.md, and gives a skill seeded before a script shipped that script without changing its edited SKILL.md  (4 checks, 2231ms)
+        x (edited) the edited SKILL.md is byte for byte what the user left -- expected "---\nname: edited-b\ndescription: edited\n---\nMY LOCAL EDIT" got "---\nname: edited-b\ndescription: edited-b desc\n---\n\n# edited-b\n\nShipped.\n"
+        x (stale) the edited SKILL.md beside it is untouched -- expected "---\nname: stale-c\ndescription: edited\n---\nMY LOCAL EDIT" got "---\nname: stale-c\ndescription: stale-c desc\n---\n\n# stale-c\n\nShipped.\n"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:750861) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-without-touching-an-edited-skill-md: kept /tmp/judge-failures/skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-wit-1796260940549.log
+
+EXIT=1

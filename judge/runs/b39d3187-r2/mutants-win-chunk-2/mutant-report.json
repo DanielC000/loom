@@ -1,0 +1,190 @@
+[
+ {
+  "id": "m49-merge-batch-of-one-assembles",
+  "firstPass": "killed",
+  "scenario": "orch-merge-batch",
+  "check": "a batch of one is not batched: it reports no landing and hands the branch to the solo path -- {\"ok\":true,\"opId\":\"41480d1e-80b7-437d-9bf3-96e253fde923\",\"landed\":[{\"workerSessionId\":\"5872c756-ce92-4a1d-a590-6d845bbabe7f\",\"taskId\":\"0e98c5a8-f3d9-450d-8810-b95a3e39c721\",\"branch\":\"loom/fdf66df82315",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a batch of one is not batched: it reports no landing and hands the branch to the solo path -- {\"ok\":true,\"opId\":\"a7b3ced5-f665-4715-abb7-a4e700892cd9\",\"landed\":[{\"workerSessionId\":\"b5f8f26f-0f65-4763-8ab8-8c855740077d\",\"taskId\":\"dba0be47-786b-4cef-815f-d60ec7792b2f\",\"branch\":\"loom/2fcf2fd0edcd",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a batch of one is not batched: it reports no landing and hands the branch to the solo path -- {\"ok\":true,\"opId\":\"341cc0c0-d49a-4f4f-8af8-3c788c3a091f\",\"landed\":[{\"workerSessionId\":\"ce57cc16-68ae-4cbd-8493-7861bb2b6f25\",\"taskId\":\"bcc766b4-4280-4d30-aac6-2fac995ddc18\",\"branch\":\"loom/e1add1057253",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2131-a-canonical-index-lock-refusal-is-replayed-from-the-cache",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-never-replays-a-failure-earned-while-the-branch-or-head-moved-or-a-refusal-for-a-canonical-index-lock",
+  "check": "(lock) once the lock is gone the re-call is a new attempt that gates for real and merges -- expected [1,true,true,true] got [0,false,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(lock) once the lock is gone the re-call is a new attempt that gates for real and merges -- expected [1,true,true,true] got [0,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(lock) once the lock is gone the re-call is a new attempt that gates for real and merges -- expected [1,true,true,true] got [0,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2133-a-gate-tip-moved-refusal-is-replayed-from-the-cache",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back",
+  "check": "(H) never cached: the re-call re-gates for real and merges the gated commit alone -- expected [1,null,true,true,false] got [0,true,false,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(H) never cached: the re-call re-gates for real and merges the gated commit alone -- expected [1,null,true,true,false] got [0,true,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(H) never cached: the re-call re-gates for real and merges the gated commit alone -- expected [1,null,true,true,false] got [0,true,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2138-stripped-session-trailers-are-not-counted",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2212-rejection-for-a-done-card-still-notifies",
+  "firstPass": "killed",
+  "scenario": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+  "check": "(C) a rejection for a done card is recorded and sent to nobody: notified false and no note -- expected [false,false,0,1] got [false,true,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(C) a rejection for a done card is recorded and sent to nobody: notified false and no note -- expected [false,false,0,1] got [false,true,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(C) a rejection for a done card is recorded and sent to nobody: notified false and no note -- expected [false,false,0,1] got [false,true,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ }
+]

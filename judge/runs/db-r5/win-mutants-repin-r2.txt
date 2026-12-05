@@ -1,0 +1,8 @@
+OK   m1675-repin-writes-nothing-onto-the-row  exit=1  killed by db-repin-session-grants-rewrites-the-live-row-only-and-names-what-changed: x every grant lands on the stored row at once -- expected {"connections":["e350a14e-d4a7-497b-bf0c-6eb6f1140d4a"],"capabilities":[{"slug":"jcap-21316-  31s
+OK   m1676-repin-files-its-event-under-the-session-itself  exit=1  killed by db-repin-session-grants-rewrites-the-live-row-only-and-names-what-changed: x its event is filed under its parent manager, not under itself -- expected [1,"f9b14d8f-da28-4929-a6ad-24ad9a1f8ec7","665ffe2c-b2a3-4de6-b36a-a1bd21e  31s
+OK   m1677-repin-files-no-event-for-an-empty-diff  exit=1  killed by db-repin-session-grants-rewrites-the-live-row-only-and-names-what-changed: x and still files its own event, with an empty diff -- expected [2,1,1] got [1,0,1]  31s
+OK   m1678-repin-accepts-an-archived-session  exit=1  killed by db-repin-session-grants-rewrites-the-live-row-only-and-names-what-changed: x an archived session refuses -- expected [409,true] got [200,false]  31s
+OK   m1679-repin-refusal-does-not-name-the-successor  exit=1  killed by db-repin-session-grants-rewrites-the-live-row-only-and-names-what-changed: x a session its recycle superseded refuses and names the successor -- expected [409,true] got [409,false]  30s
+OK   m1680-recycle-after-a-repin-reads-the-agents-live-connections  exit=1  killed by db-repin-session-grants-rewrites-the-live-row-only-and-names-what-changed: x the recycle carries the re-pinned row forward, not the agent's newer grant -- expected [[],["bbe25c86-cd20-4902-937f-7542adb11315"]] got [["bbe25c86  32s
+
+6/6 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

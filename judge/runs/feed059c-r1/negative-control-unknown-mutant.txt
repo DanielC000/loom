@@ -1,0 +1,22 @@
+# normal RAM-gated run; selftest=judge\tools\reap-engines-selftest.mjs; started 2026-12-01T04:39:38.129Z; FreePhysicalMemory=2655008 KB
+burner pids: none
+--- selftest output ---
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: but is not killed when neither the command line nor the creation time could be read: it may be a stranger's pid
+
+false !== true
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/88a388b4632f/judge/tools/reap-engines-selftest.mjs:254:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0
+--- end ---
+exit=1 elapsed=69s burners left alive=0

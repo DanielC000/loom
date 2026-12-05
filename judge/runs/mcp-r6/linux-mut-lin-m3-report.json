@@ -1,0 +1,310 @@
+[
+ {
+  "id": "m2433-dangling-lists-a-worker-whose-worktree-is-gone",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-list-dangling-placeholder-names-a-stopped-workers-unmerged-branch-for-its-own-managers-lineage-only",
+  "check": "(E) the placeholder of a worktree removed by hand is gone on the next read -- {\"workerSessionId\":\"b7b497d9-e395-4da0-8c69-5cfa0ece09fa\",\"taskId\":\"81349632-b88b-4759-a085-cfe2985753e9\",\"processState\":\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(E) the placeholder of a worktree removed by hand is gone on the next read -- {\"workerSessionId\":\"bb40acd9-b848-4c24-af70-429a2de97d2f\",\"taskId\":\"76a30057-a12e-4561-84d0-666501b8ee93\",\"processState\":\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(E) the placeholder of a worktree removed by hand is gone on the next read -- {\"workerSessionId\":\"66ab89aa-b431-40b1-ba85-d4baf9bccd7a\",\"taskId\":\"4d25985d-5cdf-4e7c-bbf5-4415d4a46c02\",\"processState\":\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2434-dangling-lists-a-taskless-worker-with-no-commit",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-list-dangling-placeholder-names-a-stopped-workers-unmerged-branch-for-its-own-managers-lineage-only",
+  "check": "(C) a taskless stopped worker with no commit of its own is not listed at all -- expected [] got [{\"workerSessionId\":\"5ac748e6-5e41-49cc-b2f5-edc795478244\",\"taskId\":null,\"processState\":\"dangling\",\"busy",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(C) a taskless stopped worker with no commit of its own is not listed at all -- expected [] got [{\"workerSessionId\":\"93495d15-2bef-45b0-bdfa-b5c7d99cb2e9\",\"taskId\":null,\"processState\":\"dangling\",\"busy",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(C) a taskless stopped worker with no commit of its own is not listed at all -- expected [] got [{\"workerSessionId\":\"d7a82ff5-d94f-40a3-a72f-ebe72824cbc7\",\"taskId\":null,\"processState\":\"dangling\",\"busy",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2435-dangling-shows-another-managers-workers",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-list-dangling-placeholder-names-a-stopped-workers-unmerged-branch-for-its-own-managers-lineage-only",
+  "check": "(H) a second manager of the project sees none of the first manager's placeholders -- expected [] got [{\"workerSessionId\":\"8de5a646-7566-4c96-9199-c76461b9653f\",\"taskId\":null,\"processState\":\"dangling\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(H) a second manager of the project sees none of the first manager's placeholders -- expected [] got [{\"workerSessionId\":\"9863cd8a-028a-4a52-b3b2-0ec15ca8f6dd\",\"taskId\":null,\"processState\":\"dangling\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(H) a second manager of the project sees none of the first manager's placeholders -- expected [] got [{\"workerSessionId\":\"9ddf7875-801d-438a-be9b-f277cbcb7d97\",\"taskId\":null,\"processState\":\"dangling\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2436-merge-warning-ignores-the-project-flag",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-confirm-warns-about-a-missing-gate-unless-the-project-is-gateless-by-design",
+  "check": "(2) a project flagged gateless by design lands with no warning -- expected [true,null] got [true,\"unverified: no gateCommand is configured for this project — the merge was NOT checked by any build/DoD",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) a project flagged gateless by design lands with no warning -- expected [true,null] got [true,\"unverified: no gateCommand is configured for this project — the merge was NOT checked by any build/DoD",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) a project flagged gateless by design lands with no warning -- expected [true,null] got [true,\"unverified: no gateCommand is configured for this project — the merge was NOT checked by any build/DoD",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2437-merge-warning-ignores-the-entry-flag",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-confirm-warns-about-a-missing-gate-per-registry-entry-and-the-project-flag-silences-every-repo",
+  "check": "(4) a flagged registry entry lands with no warning -- expected [true,null] got [true,\"unverified: no gateCommand is configured for repo \\\"flagged\\\" — the merge was NOT checked by any build/DoD gate\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) a flagged registry entry lands with no warning -- expected [true,null] got [true,\"unverified: no gateCommand is configured for repo \\\"flagged\\\" — the merge was NOT checked by any build/DoD gate\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) a flagged registry entry lands with no warning -- expected [true,null] got [true,\"unverified: no gateCommand is configured for repo \\\"flagged\\\" — the merge was NOT checked by any build/DoD gate\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2438-merge-warning-any-entry-flag-silences-every-repo",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-confirm-warns-about-a-missing-gate-per-registry-entry-and-the-project-flag-silences-every-repo",
+  "check": "(5) its unflagged sibling still warns, naming its own repo key -- expected [true,\"unverified: no gateCommand is configured for repo \\\"sibling\\\" — the merge was NOT checked by any build/DoD gate\"] got ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) its unflagged sibling still warns, naming its own repo key -- expected [true,\"unverified: no gateCommand is configured for repo \\\"sibling\\\" — the merge was NOT checked by any build/DoD gate\"] got ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) its unflagged sibling still warns, naming its own repo key -- expected [true,\"unverified: no gateCommand is configured for repo \\\"sibling\\\" — the merge was NOT checked by any build/DoD gate\"] got ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ },
+ {
+  "id": "m2439-merge-warning-names-the-project-for-every-repo",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-confirm-warns-about-a-missing-gate-per-registry-entry-and-the-project-flag-silences-every-repo",
+  "check": "(5) its unflagged sibling still warns, naming its own repo key -- expected [true,\"unverified: no gateCommand is configured for repo \\\"sibling\\\" — the merge was NOT checked by any build/DoD gate\"] got ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) its unflagged sibling still warns, naming its own repo key -- expected [true,\"unverified: no gateCommand is configured for repo \\\"sibling\\\" — the merge was NOT checked by any build/DoD gate\"] got ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) its unflagged sibling still warns, naming its own repo key -- expected [true,\"unverified: no gateCommand is configured for repo \\\"sibling\\\" — the merge was NOT checked by any build/DoD gate\"] got ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T02:13:22.498Z"
+ }
+]

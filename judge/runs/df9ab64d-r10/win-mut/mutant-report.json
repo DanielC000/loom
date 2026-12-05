@@ -1,0 +1,794 @@
+[
+ {
+  "id": "m2005-git-log-commitless-is-an-error",
+  "firstPass": "killed",
+  "scenario": "rest-git-log-of-a-commitless-repository-is-an-empty-list-on-every-log-route",
+  "check": "all three log routes answer 200 with an empty list on a commitless repository -- expected [[\"primary\",200,[]],[\"reference-repo\",200,[]],[\"registered-repo\",200,[]]] got [[\"primary\",500,{\"error\":\"fatal:",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "all three log routes answer 200 with an empty list on a commitless repository -- expected [[\"primary\",200,[]],[\"reference-repo\",200,[]],[\"registered-repo\",200,[]]] got [[\"primary\",500,{\"error\":\"fatal:",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "all three log routes answer 200 with an empty list on a commitless repository -- expected [[\"primary\",200,[]],[\"reference-repo\",200,[]],[\"registered-repo\",200,[]]] got [[\"primary\",500,{\"error\":\"fatal:",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m2006-git-log-non-repo-is-empty",
+  "firstPass": "killed",
+  "scenario": "rest-git-read-routes-name-the-cause-when-the-repository-is-broken",
+  "check": "all four routes fail with a named git cause: not 200, not the boilerplate, not empty or a URL echo, mentioning the repository -- expected [[\"primary log\",true,true,true,true],[\"primary branches\",true,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "all four routes fail with a named git cause: not 200, not the boilerplate, not empty or a URL echo, mentioning the repository -- expected [[\"primary log\",true,true,true,true],[\"primary branches\",true,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "all four routes fail with a named git cause: not 200, not the boilerplate, not empty or a URL echo, mentioning the repository -- expected [[\"primary log\",true,true,true,true],[\"primary branches\",true,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3163-archived-list-rows-carry-created-at-as-archived-at",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(B) every returned row carries an archivedAt between its own stop request and the read that saw it archived -- expected [true,true,true,true] got [false,false,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) every returned row carries an archivedAt between its own stop request and the read that saw it archived -- expected [true,true,true,true] got [false,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) every returned row carries an archivedAt between its own stop request and the read that saw it archived -- expected [true,true,true,true] got [false,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3164-config-post-validates-the-home-but-never-stores-it",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(2a control) a config POST carrying the session's own in-app home is a 200 and the home now reads back as the own chat, where it was cleared before -- expected [200,{\"channel\":\"in-app\",\"chatId\":\"a47f7",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2a control) a config POST carrying the session's own in-app home is a 200 and the home now reads back as the own chat, where it was cleared before -- expected [200,{\"channel\":\"in-app\",\"chatId\":\"b667b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2a control) a config POST carrying the session's own in-app home is a 200 and the home now reads back as the own chat, where it was cleared before -- expected [200,{\"channel\":\"in-app\",\"chatId\":\"38175",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3256-provision-in-app-home-guard-off",
+  "firstPass": "killed",
+  "scenario": "rest-companion-provision-refuses-a-home-it-cannot-bind-with-the-message-of-its-own-cause",
+  "check": "(1) each refused home is a 400 with the whole text of its own cause -- expected [[400,{\"error\":\"home cannot target the in-app channel before the session exists — its in-app route is bound automaticall",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) each refused home is a 400 with the whole text of its own cause -- expected [[400,{\"error\":\"home cannot target the in-app channel before the session exists — its in-app route is bound automaticall",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) each refused home is a 400 with the whole text of its own cause -- expected [[400,{\"error\":\"home cannot target the in-app channel before the session exists — its in-app route is bound automaticall",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3257-provision-numeric-shape-check-off",
+  "firstPass": "killed",
+  "scenario": "rest-companion-provision-refuses-a-home-it-cannot-bind-with-the-message-of-its-own-cause",
+  "check": "(1) each refused home is a 400 with the whole text of its own cause -- expected [[400,{\"error\":\"home cannot target the in-app channel before the session exists — its in-app route is bound automaticall",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) each refused home is a 400 with the whole text of its own cause -- expected [[400,{\"error\":\"home cannot target the in-app channel before the session exists — its in-app route is bound automaticall",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) each refused home is a 400 with the whole text of its own cause -- expected [[400,{\"error\":\"home cannot target the in-app channel before the session exists — its in-app route is bound automaticall",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3258-provision-unbound-home-gets-the-numeric-message",
+  "firstPass": "killed",
+  "scenario": "rest-companion-provision-refuses-a-home-it-cannot-bind-with-the-message-of-its-own-cause",
+  "check": "(1) each refused home is a 400 with the whole text of its own cause -- expected [[400,{\"error\":\"home cannot target the in-app channel before the session exists — its in-app route is bound automaticall",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) each refused home is a 400 with the whole text of its own cause -- expected [[400,{\"error\":\"home cannot target the in-app channel before the session exists — its in-app route is bound automaticall",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) each refused home is a 400 with the whole text of its own cause -- expected [[400,{\"error\":\"home cannot target the in-app channel before the session exists — its in-app route is bound automaticall",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3259-provision-unbound-home-is-accepted",
+  "firstPass": "killed",
+  "scenario": "rest-companion-provision-refuses-a-home-it-cannot-bind-with-the-message-of-its-own-cause",
+  "check": "(1) each refused home is a 400 with the whole text of its own cause -- expected [[400,{\"error\":\"home cannot target the in-app channel before the session exists — its in-app route is bound automaticall",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) each refused home is a 400 with the whole text of its own cause -- expected [[400,{\"error\":\"home cannot target the in-app channel before the session exists — its in-app route is bound automaticall",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) each refused home is a 400 with the whole text of its own cause -- expected [[400,{\"error\":\"home cannot target the in-app channel before the session exists — its in-app route is bound automaticall",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3260-binding-post-skips-the-reconcile",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(7) the home that named the old chat is cleared, not left on a chat nothing routes to -- expected null got {\"channel\":\"telegram\",\"chatId\":\"777888999\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) the home that named the old chat is cleared, not left on a chat nothing routes to -- expected null got {\"channel\":\"telegram\",\"chatId\":\"777888999\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) the home that named the old chat is cleared, not left on a chat nothing routes to -- expected null got {\"channel\":\"telegram\",\"chatId\":\"777888999\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3261-binding-delete-skips-the-reconcile",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(1) the home naming the revoked chat is cleared -- expected null got {\"channel\":\"telegram\",\"chatId\":\"444555666\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the home naming the revoked chat is cleared -- expected null got {\"channel\":\"telegram\",\"chatId\":\"444555666\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the home naming the revoked chat is cleared -- expected null got {\"channel\":\"telegram\",\"chatId\":\"444555666\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3262-in-app-route-needs-a-binding-row",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(4) the in-app home survives a full unbind, since in-app has no unbound state -- expected {\"channel\":\"in-app\",\"chatId\":\"0903ee76-3467-469a-8db7-436b8f63aada\"} got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) the in-app home survives a full unbind, since in-app has no unbound state -- expected {\"channel\":\"in-app\",\"chatId\":\"660be752-a91f-4b6b-8b4d-fc2d58ba3d65\"} got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) the in-app home survives a full unbind, since in-app has no unbound state -- expected {\"channel\":\"in-app\",\"chatId\":\"8eec1d22-9326-4a76-a151-69c339c53017\"} got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3263-input-refusal-for-companion-off",
+  "firstPass": "killed",
+  "scenario": "rest-session-input-refuses-a-companion-session-and-delivers-to-a-manager",
+  "check": "(1) the companion session's composer input is a 403 with the whole owner-facing text -- expected [403,{\"error\":\"This is a Companion session — it's driven through Chat, not a raw terminal. Message it f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the companion session's composer input is a 403 with the whole owner-facing text -- expected [403,{\"error\":\"This is a Companion session — it's driven through Chat, not a raw terminal. Message it f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the companion session's composer input is a 403 with the whole owner-facing text -- expected [403,{\"error\":\"This is a Companion session — it's driven through Chat, not a raw terminal. Message it f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3264-input-refusal-text-reworded",
+  "firstPass": "killed",
+  "scenario": "rest-session-input-refuses-a-companion-session-and-delivers-to-a-manager",
+  "check": "(1) the companion session's composer input is a 403 with the whole owner-facing text -- expected [403,{\"error\":\"This is a Companion session — it's driven through Chat, not a raw terminal. Message it f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the companion session's composer input is a 403 with the whole owner-facing text -- expected [403,{\"error\":\"This is a Companion session — it's driven through Chat, not a raw terminal. Message it f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the companion session's composer input is a 403 with the whole owner-facing text -- expected [403,{\"error\":\"This is a Companion session — it's driven through Chat, not a raw terminal. Message it f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3265-twelve-hex-repo-key-accepted",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one",
+  "check": "(A1) a twelve-hex repos key on create is a 400 with the whole task-worktree-key message -- expected [400,{\"error\":\"repos entry key \\\"fa6c83240b61\\\" matches the shape of a task worktree key (12 hex cha",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A1) a twelve-hex repos key on create is a 400 with the whole task-worktree-key message -- expected [400,{\"error\":\"repos entry key \\\"fa6c83240b61\\\" matches the shape of a task worktree key (12 hex cha",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A1) a twelve-hex repos key on create is a 400 with the whole task-worktree-key message -- expected [400,{\"error\":\"repos entry key \\\"fa6c83240b61\\\" matches the shape of a task worktree key (12 hex cha",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3266-stored-twelve-hex-key-not-grandfathered",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one",
+  "check": "(A5) re-submitting the stored twelve-hex key with a new field is a 200 -- expected 200 got 400",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A5) re-submitting the stored twelve-hex key with a new field is a 200 -- expected 200 got 400",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A5) re-submitting the stored twelve-hex key with a new field is a 200 -- expected 200 got 400",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3267-task-key-shape-allows-thirteen-chars",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one",
+  "check": "(A3) a thirteen-hex key is created, 201 -- expected 201 got 400",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A3) a thirteen-hex key is created, 201 -- expected 201 got 400",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A3) a thirteen-hex key is created, 201 -- expected 201 got 400",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3268-task-key-shape-is-case-sensitive",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one",
+  "check": "(A1) the same key in upper case is the same 400 for its own spelling -- expected [400,{\"error\":\"repos entry key \\\"FA6C83240B61\\\" matches the shape of a task worktree key (12 hex characters) — this sha",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A1) the same key in upper case is the same 400 for its own spelling -- expected [400,{\"error\":\"repos entry key \\\"FA6C83240B61\\\" matches the shape of a task worktree key (12 hex characters) — this sha",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A1) the same key in upper case is the same 400 for its own spelling -- expected [400,{\"error\":\"repos entry key \\\"FA6C83240B61\\\" matches the shape of a task worktree key (12 hex characters) — this sha",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3269-task-key-shape-matches-eleven-chars",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one",
+  "check": "(A2) an eleven-hex key is created, 201 -- expected 201 got 400",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A2) an eleven-hex key is created, 201 -- expected 201 got 400",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A2) an eleven-hex key is created, 201 -- expected 201 got 400",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ }
+]

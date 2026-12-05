@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3559-a-clean-boot-over-a-stored-watermark-does-not-store",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing",
+  "check": "a human commit made while down files nothing at boot and the watermark moves to it -- expected [0,\"01695ab9f68e4c96a7cb2c7501799d7c7fd9c38a\"] got [0,\"863e192c426f570f51eb6752dfb18dd218e5eb6b\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a human commit made while down files nothing at boot and the watermark moves to it -- expected [0,\"91b96b61d764b46ecc092fdfa86f5960d55d2ef7\"] got [0,\"16fcc55dc1829df901d3e731101044da16bfbb75\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a human commit made while down files nothing at boot and the watermark moves to it -- expected [0,\"245eb1cb8347f2a410f2d3beed591dad14c4211e\"] got [0,\"bb564938ab9f86dd07d2be2eaad1ef5ce32dda67\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3ecfe1ac129db688f56f097db8fd5eaaf058a225",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3560-a-first-sight-batch-on-a-stray-branch-files-no-notice",
+  "firstPass": "killed",
+  "scenario": "db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched",
+  "check": "a first-sight batch lands, seeds the watermark from the checked-out branch and files ONE low event naming it and the default -- expected [true,2,{\"branch\":\"master\",\"sha\":\"561145ccb0b1b17e9ca3b4e601e98",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a first-sight batch lands, seeds the watermark from the checked-out branch and files ONE low event naming it and the default -- expected [true,2,{\"branch\":\"master\",\"sha\":\"dbb0849ac771385992df0ad3f1aa1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a first-sight batch lands, seeds the watermark from the checked-out branch and files ONE low event naming it and the default -- expected [true,2,{\"branch\":\"master\",\"sha\":\"3f98a9ab4ddc016ffb924efad0e80",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3ecfe1ac129db688f56f097db8fd5eaaf058a225",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ }
+]

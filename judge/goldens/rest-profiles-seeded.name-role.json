@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Bugfix",
+    "role": "worker"
+  },
+  {
+    "name": "Code Reviewer",
+    "role": "worker"
+  },
+  {
+    "name": "Companion",
+    "role": "assistant"
+  },
+  {
+    "name": "Content Strategy",
+    "role": null
+  },
+  {
+    "name": "Dev",
+    "role": "worker"
+  },
+  {
+    "name": "Docs & Vault",
+    "role": "worker"
+  },
+  {
+    "name": "Orchestrator",
+    "role": "manager"
+  },
+  {
+    "name": "Planning & Triage",
+    "role": null
+  },
+  {
+    "name": "Platform-lead",
+    "role": "platform"
+  },
+  {
+    "name": "QA Tester",
+    "role": "worker"
+  },
+  {
+    "name": "Setup Assistant",
+    "role": "setup"
+  },
+  {
+    "name": "Web Designer",
+    "role": "worker"
+  },
+  {
+    "name": "Workspace Auditor",
+    "role": "workspace-auditor"
+  }
+]

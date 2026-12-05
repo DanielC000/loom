@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-fsgit-r4-batch.mjs:13<-b1-fsgit-r4-batch.mjs:48 merge_batch: went pending (op 0b34fdff-514a-4e4e-92c5-f5cdf81d7750) 845ms
+FAIL  merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main  merge_batch lands a branch whose own merge commit only forwards main, with its own commits and no merge commit on main, and drops a branch whose merge brings a side branch main does not have, naming the merge sha and telling it to rebase onto main, while the good branch still lands  (10 checks, 115971ms)
+        x the batch is ok and lands two of the three branches -- expected [true,2] got [true,3]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:22260) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main-1796126294224.log
+
+EXIT=1

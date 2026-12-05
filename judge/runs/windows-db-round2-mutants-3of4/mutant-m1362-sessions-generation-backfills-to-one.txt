@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-sessions-table-without-orchestration-columns-opens-with-null-lineage  a sessions table that predates the orchestration columns opens in place: the old row keeps its engine id and state, and its role, parent, task, worktree, branch, recycled-from and context counters read null with the generation at 0  (5 checks, 4837ms)
+        x its role, parent, task, worktree, branch and recycled-from read null and its generation 0 -- expected [null,null,null,null,null,null,0] got [null,null,null,null,null,null,1]
+        x a further boot keeps the row as it was -- expected ["eng-legacy",0,null] got ["eng-legacy",1,null]
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped
+
+--- stderr ---
+(node:18436) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,3 @@
+scenarios EXIT=0
+m3094 done
+DONE

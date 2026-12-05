@@ -1,0 +1,8 @@
+OK   m311-platform-handoff-text-reworded  exit=1  killed by contract-platform-handoff-text: x golden handoff -- contract-platform-handoff-text.handoff.txt  16s
+OK   m312-tool-response-error-text-changed  exit=1  killed by contract-responses-tasks-board: x golden get-unknown -- contract-responses-tasks-board.get-unknown.json  8s
+OK   m313-spawn-response-drops-capacity  exit=1  killed by contract-responses-orchestration-fleet-and-landing: x golden worker-spawn -- contract-responses-orchestration-fleet-and-landing.worker-spawn.json  36s
+OK   m314-board-read-drops-first-column  exit=1  killed by contract-rest-project-reads: x golden board -- contract-rest-project-reads.board.json  7s
+OK   m315-internal-update-refusal-reworded  exit=1  killed by contract-internal-routes: x golden update-from-source -- contract-internal-routes.update-from-source.json  7s
+OK   m316-batch-landing-trailer-order-swapped  exit=1  killed by contract-batch-landing-commit-messages: x golden messages -- contract-batch-landing-commit-messages.messages.txt  54s
+
+6/6 mutants killed; control NOT green / not run

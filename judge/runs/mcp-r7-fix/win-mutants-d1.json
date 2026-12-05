@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2673-solo-landing-stamps-no-gate-op-id",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-gate-provenance-of-a-landed-card-names-the-gate-that-ran-or-the-skip-and-the-same-op-is-on-its-history-row",
+  "check": "(G) the op id is the merge's own -- expected \"e45eaff2-9bb0-44a4-be8d-296e136fae4a\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) the op id is the merge's own -- expected \"acd8b5c5-3af7-49f4-9298-9d05167398dd\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) the op id is the merge's own -- expected \"460d293b-3d04-44be-bd5f-1314ce0eb68f\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fdf72d0952064a2f1fa9a1f666e1a477997ef9ae",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ },
+ {
+  "id": "m2674-solo-landing-stamps-no-gated-head",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-gate-provenance-of-a-landed-card-names-the-gate-that-ran-or-the-skip-and-the-same-op-is-on-its-history-row",
+  "check": "(G) the gated head is a full 40-hex sha -- null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) the gated head is a full 40-hex sha -- null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) the gated head is a full 40-hex sha -- null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fdf72d0952064a2f1fa9a1f666e1a477997ef9ae",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ }
+]

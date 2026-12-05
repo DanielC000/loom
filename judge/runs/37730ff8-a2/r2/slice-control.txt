@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=1233212KB min=524288KB waited=0s at 2026-12-05T10:56:02.018Z
+# command: nice -n 10 bash ../r-37730ff8-f3-judge2.sh slice-control
+# cwd: <home>/loom-judge/r-37730ff8-f3
+# TMPDIR: <home>/loom-judge/r-37730ff8-f3-tmp
+# source sha: 1060d799c14a5c50ea5a80a85caff397e56de1d4 tree: a901675081557fe68d6aa74ae1e3fb0797760130
+# MemAvailable kB at start: 11384232
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/gateway_token_routes.rs
+   Compiling loom v0.0.0 (<home>/loom-judge/r-37730ff8-f3-ctl/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 26.96s
+RAW-DIFFER  POST create, name 5 -> 400
+RAW-DIFFER  POST create, name null -> 400
+compared 53 rows (reference TS daemon vs candidate, same fixture DB): a difference
+SLICE-CONTROL-EXIT=1
+EXIT=0

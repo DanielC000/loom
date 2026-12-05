@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  vault-routes-refuse-an-overwrite-of-a-hard-linked-file-but-delete-unlinks-a-hard-link-or-a-link-without-following-it  the vault write route refuses to overwrite a file that shares its inode with a file outside the vault and leaves both untouched while an ordinary overwrite works, the delete route removes a hard-linked vault path and only the vault's own entry, removes an in-vault alias link and a dangling link by unlinking them while the real file stays, a write through that alias is still refused, and a write under a parent that is a dangling directory link creates nothing outside  (8 checks, 1175ms)
+        x (2) deleting the in-vault alias link succeeds -- expected [200,true] got [400,null]
+        x (2) the link is gone and the real file it pointed at is untouched -- expected [null,"the real note\n"] got [{"dev":2080,"mode":41471,"nlink":1,"uid":1000,"gid":1000,"rdev":0,"blksize":4096,"ino":2923717,"size":23,"blocks":0,"atimeMs":1795163535654.4255,"mtimeMs":1795163535654.4255,"ctimeMs":1795163535654.4255,"birthtimeMs":1795163535654.4255},"the real note\n"]
+        ! Error: EEXIST: file already exists, symlink '/tmp/ljr-gxq34r/real.md' -> '/tmp/ljr-gxq34r/alias.md' |     at Object.symlinkSync (node:fs:1885:11) |     at Object.run (file://<home>/loom-0676103d-r3-private/judge/scenarios/b1-fsgit-r3-vaultlinks.mjs:94:10) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:1377) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,34 @@
+diff --git a/crates/loom-gateway/src/rate_limit.rs b/crates/loom-gateway/src/rate_limit.rs
+index 14d998070..4d9f82dff 100644
+--- a/crates/loom-gateway/src/rate_limit.rs
++++ b/crates/loom-gateway/src/rate_limit.rs
+@@ -164,6 +164,16 @@ impl RemoteRateLimiter {
+         self.ip_failed.allow(ip, self.fail_attempts, now_ms)
+     }
+ 
++    pub fn reset_ip_failed(&mut self, ip: &str) {
++        if let Some(e) = self.ip_failed.entries.remove(ip) {
++            self.ip_failed.by_touch.remove(&e.touched);
++        }
++    }
++
++    pub fn is_ip_failed_locked(&self, ip: &str) -> bool {
++        self.ip_failed.entries.get(ip).is_some_and(|e| e.hits.len() as f64 >= self.fail_attempts)
++    }
++
+     /// The per-token cap, keyed on the verified token id. Call only AFTER the token verified.
+     pub fn allow_token(&mut self, token_id: &str, now_ms: u64) -> bool {
+         self.token.allow(token_id, self.per_token_per_min, now_ms)
+diff --git a/crates/loom-gateway/src/remote_guard.rs b/crates/loom-gateway/src/remote_guard.rs
+index 0dd6210da..bd36da2af 100644
+--- a/crates/loom-gateway/src/remote_guard.rs
++++ b/crates/loom-gateway/src/remote_guard.rs
+@@ -205,6 +205,8 @@ pub async fn wall(mut req: Request, next: Next) -> Response {
+         }
+     };
+     if let Some(verified) = verified {
++        let ip_key = crate::rate_limit::rate_limit_key_for_ip(req.extensions().get::<ConnectInfo<std::net::SocketAddr>>().map(|c| c.0.ip()));
++        wall.limiter().reset_ip_failed(&ip_key);
+         if let Some(refusal) = wall.refuse_over_token_cap(&verified.id) {
+             return refusal;
+         }

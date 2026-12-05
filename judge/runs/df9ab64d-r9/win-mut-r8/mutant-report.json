@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3012-released-readopt-overwrites-an-unverifiable-copy",
+  "firstPass": "killed",
+  "scenario": "rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape",
+  "check": "(9) a repo whose git state cannot be read reads unknown and the readopt is a 409 that says so, the disk untouched -- expected [\"unknown\",409,{\"error\":\"'orchestrate' at this project: could not verify w",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(9) a repo whose git state cannot be read reads unknown and the readopt is a 409 that says so, the disk untouched -- expected [\"unknown\",409,{\"error\":\"'orchestrate' at this project: could not verify w",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(9) a repo whose git state cannot be read reads unknown and the readopt is a 409 that says so, the disk untouched -- expected [\"unknown\",409,{\"error\":\"'orchestrate' at this project: could not verify w",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d40cb272571dac2f45d359befb213435fe0a0de7",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3021-repos-stored-stale-shaped-key-is-no-longer-grandfathered",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-alias-and-a-registry-edit-beside-a-live-worktree-and-grandfathers-only-the-stored-legacy-keys",
+  "check": "(E1) a repoPath-only rebind succeeds beside the stored stale-shaped key, which survives unchanged -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-vtgBfl\",[{\"key\":\"svc.stale-1\",\"path\":\"<home>\\\\AppD",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(E1) a repoPath-only rebind succeeds beside the stored stale-shaped key, which survives unchanged -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-6pWI90\",[{\"key\":\"svc.stale-1\",\"path\":\"<home>\\\\AppD",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(E1) a repoPath-only rebind succeeds beside the stored stale-shaped key, which survives unchanged -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-WbAU7g\",[{\"key\":\"svc.stale-1\",\"path\":\"<home>\\\\AppD",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d40cb272571dac2f45d359befb213435fe0a0de7",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3022-repos-stored-case-pair-is-no-longer-grandfathered",
+  "firstPass": "killed",
+  "scenario": "rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-alias-and-a-registry-edit-beside-a-live-worktree-and-grandfathers-only-the-stored-legacy-keys",
+  "check": "(G1) a repoPath-only rebind succeeds beside the stored case-only-distinct pair, which survives -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-s5J1O2\",[{\"key\":\"Svc\",\"path\":\"<home>\\\\AppData\\\\Local\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G1) a repoPath-only rebind succeeds beside the stored case-only-distinct pair, which survives -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-HkVIv3\",[{\"key\":\"Svc\",\"path\":\"<home>\\\\AppData\\\\Local\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G1) a repoPath-only rebind succeeds beside the stored case-only-distinct pair, which survives -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-kx8jXC\",[{\"key\":\"Svc\",\"path\":\"<home>\\\\AppData\\\\Local\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d40cb272571dac2f45d359befb213435fe0a0de7",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3028-retained-redirected-worktree-is-not-marked-as-refused",
+  "firstPass": "killed",
+  "scenario": "rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-as-a-verification-refusal",
+  "check": "(d) it is named as a verification refusal with a dirty-tree reason and the refused probe -- expected [true,\"dirty-tree\",\"the worktree's own dirty-tree probe refused (a redirected commondir)\"] got [nul",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(d) it is named as a verification refusal with a dirty-tree reason and the refused probe -- expected [true,\"dirty-tree\",\"the worktree's own dirty-tree probe refused (a redirected commondir)\"] got [nul",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(d) it is named as a verification refusal with a dirty-tree reason and the refused probe -- expected [true,\"dirty-tree\",\"the worktree's own dirty-tree probe refused (a redirected commondir)\"] got [nul",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d40cb272571dac2f45d359befb213435fe0a0de7",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ }
+]

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10409852KB min=2621440KB waited=0s at 2026-12-03T03:16:51.310Z
+OK   m4231-the-preflight-text-is-never-appended  exit=1  killed (rule-3 confirmed) by skills-the-obsidian-preflight-text-is-appended-to-pickup-and-session-end-copies-only-when-obsidian-autostart-is-on: x (on) loom-pickup and loom-session-end are the stored text, one blank line, and the real fragment -- expected ["---\nname: loom-pickup\ndescription:   20s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

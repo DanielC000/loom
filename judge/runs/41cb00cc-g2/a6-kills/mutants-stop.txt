@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=2264492KB min=524288KB waited=0s at 2026-12-04T12:04:19.704Z
+RAM-OK MemAvailable 9944548 kB >= 6815744 kB (0 admitted in the last 150s)
+RUN-START shared
+OK   m4180-a-graceful-stop-writes-one-interrupt-at-first  exit=1  killed (rule-3 confirmed) by session-graceful-stop-of-an-engine-ignoring-ctrl-c-sends-four-interrupts-then-escalates: x the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 3  61s
+OK   m4181-a-graceful-stop-writes-three-interrupts-at-first  exit=1  killed (rule-3 confirmed) by session-graceful-stop-of-an-engine-ignoring-ctrl-c-sends-four-interrupts-then-escalates: x the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 5  37s
+OK   m4182-the-escalation-retry-writes-one-interrupt  exit=1  killed (rule-3 confirmed) by session-graceful-stop-of-an-engine-ignoring-ctrl-c-sends-four-interrupts-then-escalates: x the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 3  36s
+OK   m4183-the-escalation-retry-writes-no-interrupt-at-first  exit=1  killed (rule-3 confirmed) by session-graceful-stop-of-an-engine-ignoring-ctrl-c-sends-four-interrupts-then-escalates: x the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 3  36s
+OK   m4184-the-escalation-retry-writes-three-interrupts  exit=1  killed (rule-3 confirmed) by session-graceful-stop-of-an-engine-ignoring-ctrl-c-sends-four-interrupts-then-escalates: x the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 5  36s
+OK   m4199-control-identity-a6-scenarios  exit=0  (control: must be green)  156s
+
+5/5 mutants killed (rule-3 confirmed) [5 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+RUN-END shared exit=0
+EXIT=0

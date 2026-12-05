@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-board-read-snapshot-is-recorded-by-a-manager-tasks-list-only  a manager's tasks_list records one board-read snapshot of the WHOLE non-terminal board under its session and project, whatever filter the call carried; a worker's call and a countsOnly call record nothing  (12 checks, 14719ms)
+        x a worker's tasks_list records no snapshot -- expected [] got ["board_read:041c3927-5fd1-4685-97bc-32f0c27987c3:8ba2b472-59e9-4bb1-b669-9d375edb95ba"]
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped
+
+--- stderr ---
+(node:12560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,35 @@
+chunk 0/40: 14 of 523 scenarios
+project-rename-archive-restore
+db-legacy-project-memory-columns-migrate-in-place
+db-seeded-image-gen-capability-has-its-pinned-recipe-and-single-tool-grant
+merge-gate-runs-for-every-diff-not-provably-inert
+mcp-deferral-with-a-legacy-bare-blocker-id-still-reads-and-clears
+orch-escalation-appends-links-and-never-clobbers
+cli-stop-presents-the-loopback-secret-and-falls-back-to-a-signal-when-refused
+rest-merge-gate-state-is-per-repo-and-a-cadence-change-clears-every-repo
+contract-responses-tasks-board
+e2e-profile-harness-persistence
+merge-quarantine-present-index-lock
+persist-restart-keeps-state
+session-grant-drift-and-repin
+config-tiers-human-elevated-agent
+
+(node:699) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-rename-archive-restore  PATCH renames a project, archive hides it into the archived list, restore brings it back, and unknown ids are 404  (16 checks, 1093ms)
+PASS  db-legacy-project-memory-columns-migrate-in-place  a project memory table without version, request_ids, trigger_glob and expires_at opens in place: old notes read version 1 and no links, predicate or expiry, keep their text, pin and tags, gate edits by version, take the new fields, and an expired migrated note stops riding kickoffs but stays readable  (13 checks, 51458ms)
+PASS  db-seeded-image-gen-capability-has-its-pinned-recipe-and-single-tool-grant  the image-gen capability seeded into a fresh home is a pinned npm package that needs a connection and a scratch dir, grants only the generate_image tool (not the server wildcard or generate_video), carries a description that names the spend-guard gap and the owner-set cap, and is not seeded twice by a further boot  (7 checks, 2069ms)
+PASS  merge-gate-runs-for-every-diff-not-provably-inert  a diff confined to a bundled SKILL.md, mixing docs with a source file, empty, in an unknown top-level directory, renaming a source file into docs/, in directories that only look like docs/, or in a root CLAUDE.md still runs the gate command, and a skill-only diff is a red reduced gate, never a skip  (6 checks, 167624ms)
+PASS  mcp-deferral-with-a-legacy-bare-blocker-id-still-reads-and-clears  a card whose stored blocker column holds a bare id from before blocker lists reads that id back as a plain string, stays deferred while the blocker is open and clears when it lands  (3 checks, 7093ms)
+PASS  orch-escalation-appends-links-and-never-clobbers  a re-escalation appends dated detail beside the original and a Lead's triage note, a retitled follow-up links both ways when exactly one card is open and lists candidates when several are, and a severity bump appends its payload  (15 checks, 4924ms)
+PASS  cli-stop-presents-the-loopback-secret-and-falls-back-to-a-signal-when-refused  loom stop sends the loopback secret as a bearer credential on POST /internal/shutdown, reports a graceful stop and removes its PID file when the daemon accepts it, and when the daemon refuses it with 401 says so and still ends the recorded process  (9 checks, 477ms)
+PASS  rest-merge-gate-state-is-per-repo-and-a-cadence-change-clears-every-repo  on a project with a second registered repo the merge-gate status names the repo it was asked about and defaults to the primary, gate-next owes only the repo it names, and a human cadence change (not a no-op) clears the owed flag on every repo of the project with a cleared ring row on each  (14 checks, 1092ms)
+PASS  contract-responses-tasks-board  tasks_create, tasks_get, tasks_list and tasks_update answer with their full pinned response shapes  (8 checks, 4607ms)
+PASS  e2e-profile-harness-persistence  a profile's harness persists, a partial PUT omitting it keeps it with its siblings, codex is refused alongside restrictedTools, and a clear-then-switch lands atomically  (16 checks, 20ms)
+PASS  merge-quarantine-present-index-lock  a real .git/index.lock in the canonical repo refuses the confirm as a lock refusal, not a quarantine, raises no latch, and the same confirm lands once the lock is gone  (6 checks, 24728ms)
+PASS  persist-restart-keeps-state  projects, agents, tasks and config survive a graceful daemon restart  (4 checks, 2248ms)
+PASS  session-grant-drift-and-repin  grant drift and re-pin are for manager, worker and lead sessions only: a plain session is a 409, an unknown one a 404, and a manager reports no drift and re-pins  (8 checks, 9249ms)
+PASS  config-tiers-human-elevated-agent  human-only config keys are accepted over REST, refused to the elevated platform agent, and unreachable to managers  (6 checks, 10107ms)
+
+14/14 scenarios green, 131 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 0/40 EXIT=0

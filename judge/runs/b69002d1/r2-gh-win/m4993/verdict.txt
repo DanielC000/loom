@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13694816KB min=2621440KB waited=3s at 2026-12-05T13:01:41.221Z
+OK   m4993-allow-superseded-lifts-the-claim-seen-by-seq  exit=1  killed (rule-3 confirmed) by seq-finding-resume-ignores-the-task-holder: x the stopped worker is refused while the task is held -> HTTP 409 -- got 200: {"id":"b10aa74b-91eb-4489-85eb-8a5017b099f9","projectId":"720e6c08-e80d  233s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

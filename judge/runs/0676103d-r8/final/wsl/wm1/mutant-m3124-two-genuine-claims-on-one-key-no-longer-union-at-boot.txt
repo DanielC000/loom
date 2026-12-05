@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-unions-the-latch-of-a-folder-that-lost-its-repository-into-its-enclosing-repository-latch-so-both-stay-held  the latch of a plain subfolder S filed under a key that was its own before it lost its repository is moved at boot to the key it now shares with the enclosing repository R and joined with R's genuine latch: one entry holding both tokens, held for R and for S, lifted together by one clear  (4 checks, 2337ms)
+        x (boot) one entry is listed, for S or for R, armed at R's key and still at the old key S's latch was filed under -- expected [1,true,["890ca4d47359f8b85c9c6c6f","d2afeec646e146cd405ff3e7"]] got [2,true,["890ca4d47359f8b85c9c6c6f","d2afeec646e146cd405ff3e7"]]
+        x (files) the file filed under the old key is gone and R's file holds both tokens -- expected [["890ca4d47359f8b85c9c6c6f.json"],["tok-r","tok-s"]] got [["890ca4d47359f8b85c9c6c6f.json","890ca4d47359f8b85c9c6c6f.json.tmp-safety-184130-b274c617"],["tok-s"]]
+        x (held for both) a clear of the repository the entry is not listed under is answered as quarantined by the entry and lifts nothing -- expected [true,false,true,[],"repoPath is quarantined by ANOTHER repo's own, separate quarantine (repoPath '/tmp/ljr-JKmZFe/legacy-submodule-subdir', latch id '890ca4d47359f8b85c9c6c6f') that this clear never addressed — use POST /internal/merge-quarantine/clear-by-path with {\"repoPath\":\"/tmp/ljr-JKmZFe/l got [true,true,true,[],"repoPath is quarantined by ANOTHER repo's own, separate quarantine (repoPath '/tmp/ljr-JKmZFe/legacy-submodule-subdir', latch id '890ca4d47359f8b85c9c6c6f') that this clear never addressed — use POST /internal/merge-quarantine/clear-by-path with {\"repoPath\":\"/tmp/ljr-JKmZFe/le
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:184083) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-unions-the-latch-of-a-folder-that-lost-its-repository-into-its-enclosing-repository-latch-so-both-stay-held: kept /tmp/judge-failures/merge-quarantine-boot-unions-the-latch-of-a-folder-that-lost-its-repository-into-1795870780470.log
+
+EXIT=1

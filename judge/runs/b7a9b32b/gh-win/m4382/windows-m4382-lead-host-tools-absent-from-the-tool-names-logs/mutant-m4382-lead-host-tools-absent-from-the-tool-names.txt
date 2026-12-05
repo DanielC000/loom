@@ -1,0 +1,45 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 9315ms)
+        x golden tool-names -- mcp-platform-surface.tool-names.json
+golden 73 lines, actual 63 lines; first difference at line 16
+      "git_create_branch",
+      "git_push",
+  -   "host_create",
+  -   "host_doctor",
+  -   "host_job_define",
+  -   "host_job_list",
+  -   "host_job_remove",
+  -   "host_list",
+  -   "host_probe_key",
+  -   "host_remove",
+  -   "host_update",
+  -   "idle_report",
+  -   "list_all_agents",
+  -   "list_all_profiles",
+  - ... 15 more golden line(s)
+  +   "idle_report",
+  +   "list_all_agents",
+  +   "list_all_profiles",
+  +   "list_all_projects",
+  +   "list_all_schedules",
+  +   "list_all_sessions",
+  +   "list_all_tasks",
+  +   "platform_config_get",
+  +   "profile_assign",
+  +   "profile_create",
+  +   "profile_delete",
+  +   "profile_get",
+  + ... 5 more actual line(s)
+      "project_init",
+      "project_memory_search",
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:4212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-platform-surface: kept <home>\AppData\Local\Temp\judge-failures\mcp-platform-surface-1796420729095.log
+
+EXIT=1

@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-repin-session-grants-rewrites-the-live-row-only-and-names-what-changed  re-pinning a live manager's grants writes every changed grant onto its row at once without restarting its engine and answers a diff of exactly the changed fields, a second call with nothing changed answers an empty diff, narrowing the agent and profile again empties the row, a worker's re-pin is filed under its parent manager, and a recycled-away or archived session refuses with a 409 that names its successor  (34 checks, 23649ms)
+        x every grant lands on the stored row at once -- expected {"connections":["0df3c790-9fe8-4147-b65e-70bb87623140"],"capabilities":[{"slug":"jcap-4509-mworrvbc-4"}],"restrictedTools":true,"noCommit":true,"skills":["orchestrate"],"vaultWrite":true,"browserTesting":true,"documentConversion":true} got {"connections":[],"capabilities":[],"restrictedTools":false,"noCommit":false,"skills":null,"vaultWrite":false,"browserTesting":false,"documentConversion":false}
+        x and the route answers the same row and its id -- expected ["d2e16bde-2bfd-4501-a28a-5b050cc0d4b0",{"connections":["0df3c790-9fe8-4147-b65e-70bb87623140"],"capabilities":[{"slug":"jcap-4509-mworrvbc-4"}],"restrictedTools":true,"noCommit":true,"skills":["orchestrate"],"vaultWrite":true,"browserTesting":true,"documentConversion":true}] got ["d2e16bde-2bfd-4501-a28a-5b050cc0d4b0",{"connections":[],"capabilities":[],"restrictedTools":false,"noCommit":false,"skills":null,"vaultWrite":false,"browserTesting":false,"documentConversion":false}]
+        x a second call with nothing changed answers an empty diff -- expected [200,{}] got [200,{"browserTesting":{"old":false,"new":true},"documentConversion":{"old":false,"new":true},"capabilities":{"old":[],"new":[{"slug":"jcap-4509-mworrvbc-4"}]},"restrictedTools":{"old":false,"new":true},"noCommit":{"old":false,"new":true},"skills":{"old":null,"new":["orchestrate"]},"connections":{"o
+        x and still files its own event, with an empty diff -- expected [2,1,1] got [2,0,2]
+        x and the diff names the same eight fields, connections from the old list to empty -- expected [["browserTesting","capabilities","connections","documentConversion","noCommit","restrictedTools","skills","vaultWrite"],{"old":["0df3c790-9fe8-4147-b65e-70bb87623140"],"new":[]}] got [[],null]
+        x a worker is re-pinnable -- expected [200,["0df3c790-9fe8-4147-b65e-70bb87623140"],["connections"]] got [200,[],["connections"]]
+
+0/1 scenarios green (stopped at first red: --bail), 34 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:4509) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-event-triggers-keep-their-scope-and-target-and-list-edit-and-delete-them  an event trigger's accepted event kinds are listed by the refusal of an unknown one (non-empty, no duplicates, no card-lifecycle kind, the abandoned-recovery failure in and its sibling mechanics out); a wake trigger keeps its project scope and target session, a spawn trigger with no project keeps a null scope and its agent, a disabled one is still listed, an edit flips enabled, switches to a spawn shape and clears the project scope, and a delete removes it from the list  (18 checks, 6935ms)
+        x it keeps its kind, mode, project scope and target session and has no agent -- expected ["worker_stuck","wake","f34ad6bf-89c2-4054-84a8-69a0fa0090eb","c45bfc60-e2e4-4537-8e50-7269411042b8",null] got ["worker_stuck","wake",null,"c45bfc60-e2e4-4537-8e50-7269411042b8",null]
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped
+
+--- stderr ---
+(node:18756) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

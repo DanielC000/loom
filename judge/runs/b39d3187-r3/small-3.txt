@@ -1,0 +1,29 @@
+RAM-GATE FreePhysicalMemory=3079228KB min=2621440KB waited=0s at 2026-12-01T23:00:11.717Z
+(node:24148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+[shard 0] (node:21276) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 0] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1] (node:14856) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 1] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1] PASS  manager-checkout-refuses-a-branch-with-no-trust-record-until-the-owner-adopts-it  project_checkout_branch refuses an existing branch that Loom never trusted, naming create:true and the owner's reset route and leaving canonical alone, and once the human reset route has adopted that branch from a manual checkout the switch to it succeeds  (5 checks, 34696ms)
+[shard 0] PASS  merge-solo-confirm-is-not-fooled-by-a-forged-tip-advance-ref-and-never-refuses-an-unreviewed-worker  a worker that writes a refs/loom/tip-advance ref naming its reviewed tip does not launder a later commit, which is still refused, while a worker that was never reviewed lands as before  (3 checks, 54076ms)
+[shard 1]         > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:81 merge_batch: answered 6367ms
+[shard 1] PASS  merge-batch-retained-branch-moved-after-review-is-refused-by-the-reviewed-tip-rule  a retained branch that gains a commit after its review is refused by the reviewed-tip rule and nothing lands  (6 checks, 55904ms)
+[shard 0]         > callSettled b1-fsgit-r4-hold.mjs:12<-b1-fsgit-r4-hold.mjs:25 merge_batch: answered 5910ms
+[shard 1] PASS  mcp-companion-board-reach-authored-content-opt-in-lets-the-companion-write-its-own-card-text-on-that-project-only  without the per-project authoredContent flag a companion's non-verbatim card text is refused cold and warm, with it the text is proposed cold and filed on the owner's code, created directly once warm, a board_update carrying authored title and body applies warm and proposes cold, a closed-vocabulary update is unaffected, and one project's flag never opens another's  (25 checks, 47653ms)
+[shard 0]         > callSettled b1-fsgit-r4-hold.mjs:12<-b1-fsgit-r4-hold.mjs:40 merge_batch: answered 7213ms
+[shard 0] PASS  merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it  a merge_batch candidate whose branch gained a commit while the batch gate ran lands only its gated work, keeps its branch, worktree, card and late commit and is flagged branchAdvancedDuringGate, while an unmoved sibling is finalized; a later batch reports it held without assembling or confirming it, even after it moved again, and only a real worker_merge_confirm lands the late commits  (12 checks, 104561ms)
+[shard 1] PASS  connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest  no agent surface (worker, assistant, setup, platform) exposes a connection or host-key tool, and a stored connection secret appears nowhere in the daemon's data directory  (32 checks, 24676ms)
+[shard 1]         > callSettled orch-worker-tools.mjs:257<-runner.mjs:280 worker_merge_confirm: answered 3706ms
+[shard 1] PASS  orch-worker-recycle-and-revive  worker_recycle hands a worker's worktree to a fresh generation, and worker_revive forks a merged worker onto a follow-up card; bad targets are refused  (11 checks, 50536ms)
+[shard 1] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+[shard 0] PASS  idle-notice-queued-for-a-busy-manager-is-dropped-when-the-worker-re-engages  a did-NOT-report notice held in a busy manager's queue is removed when the manager then messages that worker and the worker takes its turn, leaving only the notice for the worker's later idle edge, while a sibling that was never answered keeps its one held notice  (12 checks, 83157ms)
+[shard 0] PASS  mcp-merge-gate-provenance-of-a-landed-card-names-the-gate-that-ran-or-the-skip-and-the-same-op-is-on-its-history-row  with the gate off and an interval of one, the first landing is skipped and its card's mergeGate says gateRan false with the interval reason and no op or head, its history row is skipped, and the second landing runs the gate so its card's mergeGate carries the merge's own op id and the 40-hex head the gate ran on, which are the same on its history row  (12 checks, 58070ms)
+[shard 0]         > callSettled contract.mjs:19<-contract-responses-orchestration.mjs:56 worker_merge_confirm: answered 4590ms
+[shard 0] PASS  contract-responses-orchestration-fleet-and-landing  worker_spawn, worker_list, worker_status, the merge review, worker_merge_confirm and the worker's own run_gate, gate_status, worker_report and directive_status answer with their full pinned response shapes  (17 checks, 32774ms)
+[shard 0] PASS  manager-checkout-refuses-unsafe-branches  project_checkout_branch refuses option-like, range, ref-path and reflog branch names, absent branches, and creation before a landing has established trust  (9 checks, 8860ms)
+[shard 0] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+11/11 scenarios green, 144 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries (2 shards)
+EXIT=0

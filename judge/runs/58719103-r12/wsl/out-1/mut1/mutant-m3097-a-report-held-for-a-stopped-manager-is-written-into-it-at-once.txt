@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-report-held-for-a-stopped-manager-is-redriven-once-when-it-is-resumed  a worker's done report held behind a busy manager stays undelivered while that manager is stopped, and when the manager is resumed with no daemon restart in between it is handed over exactly once and the stored message is marked delivered  (7 checks, 18700ms)
+        x while the manager is stopped the report is neither written into its terminal (its sleep command, read in the same log, is the control) nor marked delivered -- expected [false,true,false] got [true,true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:13464) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-report-held-for-a-stopped-manager-is-redriven-once-when-it-is-resumed: kept /tmp/judge-failures/db-a-report-held-for-a-stopped-manager-is-redriven-once-when-it-is-resumed-1795980411254.log
+
+EXIT=1

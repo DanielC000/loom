@@ -1,0 +1,21 @@
+{
+  "status": 200,
+  "body": {
+    "entries": [
+      {
+        "id": "<id:1>",
+        "changedKeys": [
+          "orchestration"
+        ],
+        "prior": {},
+        "next": {
+          "orchestration": {
+            "maxConcurrentWorkers": 2
+          }
+        },
+        "actor": "human",
+        "createdAt": "<ts>"
+      }
+    ]
+  }
+}

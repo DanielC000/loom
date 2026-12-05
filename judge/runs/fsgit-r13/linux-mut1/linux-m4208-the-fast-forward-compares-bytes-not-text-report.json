@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4208-the-fast-forward-compares-bytes-not-text",
+  "firstPass": "killed",
+  "scenario": "skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one",
+  "check": "(pristine) the copy is now the shipped text -- expected \"---\\nname: pristine\\ndescription: pristine desc\\n---\\n\\n# pristine\\n\\nLine one.\\nNEW doctrine A.\\nLine two.\\nNEW doctrine B.\" got \"---\\nname: pristine\\ndescription: pristine desc\\n---\\n\\n# p",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(pristine) the copy is now the shipped text -- expected \"---\\nname: pristine\\ndescription: pristine desc\\n---\\n\\n# pristine\\n\\nLine one.\\nNEW doctrine A.\\nLine two.\\nNEW doctrine B.\" got \"---\\nname: pristine\\ndescription: pristine desc\\n---\\n\\n# p",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(pristine) the copy is now the shipped text -- expected \"---\\nname: pristine\\ndescription: pristine desc\\n---\\n\\n# pristine\\n\\nLine one.\\nNEW doctrine A.\\nLine two.\\nNEW doctrine B.\" got \"---\\nname: pristine\\ndescription: pristine desc\\n---\\n\\n# p",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-03T00:54:13.796Z"
+ }
+]

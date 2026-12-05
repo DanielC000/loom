@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2592-a-redirected-spawn-is-not-delivered-to-the-live-manager",
+  "firstPass": "killed",
+  "scenario": "db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one",
+  "check": "the matched events reached the live manager as a prompt -- undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the matched events reached the live manager as a prompt -- undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the matched events reached the live manager as a prompt -- undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3d9df88bbb3ed838b24391866d65d6d146dec623",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T21:52:44.688Z"
+ },
+ {
+  "id": "m2593-a-spawn-of-an-agent-with-a-live-manager-starts-a-second-manager",
+  "firstPass": "killed",
+  "scenario": "db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one",
+  "check": "a spawn redirect is on record under the live manager, from the event trigger, for its agent -- expected [\"event-trigger\",\"6e89d662-cf84-4101-b10c-1e235dfaa923\"] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a spawn redirect is on record under the live manager, from the event trigger, for its agent -- expected [\"event-trigger\",\"667565d9-2ca7-4c35-8254-df1537e82562\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a spawn redirect is on record under the live manager, from the event trigger, for its agent -- expected [\"event-trigger\",\"548f034b-1625-4f10-9149-1fbc8d8a56d6\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3d9df88bbb3ed838b24391866d65d6d146dec623",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T21:52:44.688Z"
+ }
+]

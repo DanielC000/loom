@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=3041604KB min=524288KB waited=0s at 2026-12-03T02:30:00.333Z
+BASE_SHA=7312a5ec17e1ba7af51d1ba9d658aa42bb5a7c27
+MUTANT m7: 2^53 boundary
+FILE crates/loom-contract/src/number.rs
+- v.abs() < 9_007_199_254_740_992.0
++ v.abs() <= 9_007_199_254_740_992.0
+RED LINES (5):
+test error::tests::a_refusal_keeps_its_code_and_differs_from_a_fault_and_from_another_code ... ok
+test number::tests::values_at_and_past_two_to_the_53_stay_floats ... FAILED
+thread 'number::tests::values_at_and_past_two_to_the_53_stay_floats' (1059547) panicked at crates/loom-contract/src/number.rs:50:9:
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-contract --lib`
+CARGO_EXIT=101
+MUTANT m7 KILLED
+EXIT=0

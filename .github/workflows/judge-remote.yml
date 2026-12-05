@@ -1,0 +1,98 @@
+name: Judge (remote run)
+
+# Fires only for a push to a judge-run/** branch: a one-commit snapshot (judge/ci/make-snapshot.mjs) whose judge/ci/run-request.json says what to run.
+# ci.yml (pull_request, push to main), pages.yml (push to main) and release.yml (v* tags) do not match such a push; do not open a pull request from it.
+# Every log is scrubbed and checked before upload; nothing but .txt/.json files from `out/` is published.
+run-name: judge ${{ github.ref_name }}
+
+on:
+  push:
+    branches:
+      - "judge-run/**"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    # deleting the branch afterwards is also a push event
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      retention: ${{ steps.plan.outputs.retention }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - id: plan
+        run: node judge/ci/plan.mjs --request judge/ci/run-request.json
+
+  run:
+    needs: plan
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: ${{ matrix.timeoutMinutes || 350 }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      # a hosted windows image ships an inbox wsl.exe with no distro, which the scrubber reads as a failed WSL user query and every log then draws a SCRUB-WARNING; a name that does not exist is "no WSL"
+      JUDGE_WSL_EXE: none
+      # the compiler every cargo and Rust-scenarios job builds with: a runner image bump never changes it under the evidence
+      RUST_TOOLCHAIN: 1.99.0
+    steps:
+      # belt and braces: a tracked path over 200 characters is refused by `cargo xtask check`, but without this step a hosted Windows checkout would fail on one past MAX_PATH
+      - if: runner.os == 'Windows'
+        run: git config --global core.longpaths true
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.6.4 # the root packageManager
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          # a cargo job skips pnpm install, so no store exists and the cache's post step would fail the job
+          cache: ${{ matrix.kind != 'cargo' && 'pnpm' || '' }}
+
+      - if: matrix.kind == 'cargo' || (matrix.kind == 'scenarios' && matrix.target == 'rust')
+        run: rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --no-self-update && rustup default "$RUST_TOOLCHAIN"
+
+      # a cargo job drives no TypeScript, so it needs neither the install nor the build
+      - if: matrix.kind != 'cargo'
+        run: pnpm install --frozen-lockfile
+
+      - if: matrix.kind != 'cargo'
+        run: pnpm build
+
+      # run-job.mjs: provenance, then the steps job-steps.mjs lists for the job (preflight and chunk, a mutant, cargo test, or the Rust build and scenarios) through gated-run (RAM gate, fail-closed scrub, --run-s below the job limit so the log is written)
+      - name: Judge job
+        run: node judge/ci/run-job.mjs out
+        env:
+          JOB: ${{ toJSON(matrix) }}
+
+      - name: Scrub and check before upload
+        id: public
+        if: always()
+        run: node judge/ci/seal.mjs out
+        env:
+          PRIVACY_DENYLIST: ${{ secrets.PRIVACY_DENYLIST }}
+
+      - name: Upload logs
+        if: always() && steps.public.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: judge-${{ matrix.name }}
+          path: out
+          retention-days: ${{ fromJSON(needs.plan.outputs.retention) }}
+          if-no-files-found: error

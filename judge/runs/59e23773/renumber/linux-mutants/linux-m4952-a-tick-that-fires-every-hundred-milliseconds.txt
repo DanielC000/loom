@@ -1,0 +1,7 @@
+RAM-GATE MemAvailable=11376924KB min=2621440KB waited=0s at 2026-12-05T05:09:42.990Z
+OK   m4952-a-tick-that-fires-every-hundred-milliseconds  exit=0  (no-op rewrite: must stay green)  10s
+
+no-op mutant(s) whose paired mutant did not run and get killed: m4952-a-tick-that-fires-every-hundred-milliseconds -> m4051
+
+0/0 mutants killed (rule-3 confirmed); 1 no-op rewrite(s) 1 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

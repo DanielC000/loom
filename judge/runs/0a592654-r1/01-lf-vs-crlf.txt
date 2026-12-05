@@ -1,0 +1,55 @@
+Suspect 1 (LF vs CRLF): rust-port tip 19f9a89e, WSL Ubuntu-22.04, git 2.34.1, node 22.22.1, built/run in ~/0a592654-r1/{lf,crlf}.
+LF tree: 0 CR in judge/run.mjs. CRLF tree: 89 CR (89 LF).
+Result: 0/4 green on BOTH trees, identical failing checks. RULED OUT.
+
+== LF run ==
+tree=lf CR=0 git=git version 2.34.1 node=v22.22.1
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:1444) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-by-id-and-by-path: kept /tmp/judge-failures/merge-quarantine-clear-by-id-and-by-path-1795972893890.log
+FAIL  merge-quarantine-clear-by-id-and-by-path  a latch is cleared by its id or by its recorded repo path (never by a wrong one), each answer names what was lifted, and a later raise on the same repo latches and clears again  (8 checks, 146483ms)
+        x the first re-call of the confirm that raised it is handed that confirm's own verdict, once -- expected [false,true,"git merge --squash's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it; canonical repo may need manual inspection: git merge --squash (canonical) exceeded 15000ms, killed, but did not die within 15000ms — giving up (hung git child?)"] got [true,null,null]
+        ! Error: timed out waiting for the quarantine latch |     at waitFor (file://<home>/0a592654-r1/lf/judge/lib/client.mjs:30:9) |     at async raise (file://<home>/0a592654-r1/lf/judge/scenarios/merge-quarantine.mjs:55:3) |     at async Object.run (file://<home>/0a592654-r1/lf/judge/scenarios/merge-quarantine.mjs:145:5)
+[diag] merge-quarantine-auto-clears-when-the-held-process-dies: kept /tmp/judge-failures/merge-quarantine-auto-clears-when-the-held-process-dies-1795972950026.log
+FAIL  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (5 checks, 60142ms)
+        x the first re-call of the raising confirm is handed its own verdict, once -- expected [false,true] got [true,null]
+[diag] merge-quarantine-solo-transient: kept /tmp/judge-failures/merge-quarantine-solo-transient-1795973026069.log
+FAIL  merge-quarantine-solo-transient  a squash commit and then its cleanup reset that hang and are killed (confirmed) end as a transient refusal, not a quarantine: no latch, the squash residue is named, a re-confirm is refused on that residue, and the confirm lands once the canonical tree is clean  (8 checks, 72035ms)
+        x the confirm's own verdict is transient, never a quarantine -- expected [false,true,null] got [false,null,null]
+        x it says the cleanup failed after a confirmed-killed retry and names the staged residue -- expected "squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received (reset --hard (commit-failure cleanup) failed after a confirmed-killed retry — canonical repo may have STAGED residue; run `git diff --cached` in the canonical checkout to inspect i got "canonical repo has staged, uncommitted changes unrelated to 'loom/7691040f1343' — a human must resolve the canonical checkout by hand"
+[diag] merge-quarantine-leaked-index-lock-removed-and-retried: kept /tmp/judge-failures/merge-quarantine-leaked-index-lock-removed-and-retried-1795973084039.log
+FAIL  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (7 checks, 57969ms)
+        x the verdict is the plain squash-commit failure -- expected [false,true,null,null,"squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received"] got [true,null,null,null,null]
+        x it says the squash never committed and the canonical repo is untouched -- expected "squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received; squash was attempted but never committed — canonical repo untouched, worktree retained. Re-task a rebase." got undefined
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/4 scenarios green, 28 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=1
+
+== CRLF run ==
+tree=crlf CR=89 git=git version 2.34.1 node=v22.22.1
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:5685) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-by-id-and-by-path: kept /tmp/judge-failures/merge-quarantine-clear-by-id-and-by-path-1795973273455.log
+FAIL  merge-quarantine-clear-by-id-and-by-path  a latch is cleared by its id or by its recorded repo path (never by a wrong one), each answer names what was lifted, and a later raise on the same repo latches and clears again  (8 checks, 146643ms)
+        x the first re-call of the confirm that raised it is handed that confirm's own verdict, once -- expected [false,true,"git merge --squash's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it; canonical repo may need manual inspection: git merge --squash (canonical) exceeded 15000ms, killed, but did not die within 15000ms — giving up (hung git child?)"] got [true,null,null]
+        ! Error: timed out waiting for the quarantine latch |     at waitFor (file://<home>/0a592654-r1/crlf/judge/lib/client.mjs:30:9) |     at async raise (file://<home>/0a592654-r1/crlf/judge/scenarios/merge-quarantine.mjs:55:3) |     at async Object.run (file://<home>/0a592654-r1/crlf/judge/scenarios/merge-quarantine.mjs:145:5)
+[diag] merge-quarantine-auto-clears-when-the-held-process-dies: kept /tmp/judge-failures/merge-quarantine-auto-clears-when-the-held-process-dies-1795973329767.log
+FAIL  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (5 checks, 60322ms)
+        x the first re-call of the raising confirm is handed its own verdict, once -- expected [false,true] got [true,null]
+[diag] merge-quarantine-solo-transient: kept /tmp/judge-failures/merge-quarantine-solo-transient-1795973405825.log
+FAIL  merge-quarantine-solo-transient  a squash commit and then its cleanup reset that hang and are killed (confirmed) end as a transient refusal, not a quarantine: no latch, the squash residue is named, a re-confirm is refused on that residue, and the confirm lands once the canonical tree is clean  (8 checks, 72044ms)
+        x the confirm's own verdict is transient, never a quarantine -- expected [false,true,null] got [false,null,null]
+        x it says the cleanup failed after a confirmed-killed retry and names the staged residue -- expected "squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received (reset --hard (commit-failure cleanup) failed after a confirmed-killed retry — canonical repo may have STAGED residue; run `git diff --cached` in the canonical checkout to inspect i got "canonical repo has staged, uncommitted changes unrelated to 'loom/94fc576df4c6' — a human must resolve the canonical checkout by hand"
+[diag] merge-quarantine-leaked-index-lock-removed-and-retried: kept /tmp/judge-failures/merge-quarantine-leaked-index-lock-removed-and-retried-1795973463764.log
+FAIL  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (7 checks, 57939ms)
+        x the verdict is the plain squash-commit failure -- expected [false,true,null,null,"squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received"] got [true,null,null,null,null]
+        x it says the squash never committed and the canonical repo is untouched -- expected "squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received; squash was attempted but never committed — canonical repo untouched, worktree retained. Re-task a rebase." got undefined
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/4 scenarios green, 28 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=1

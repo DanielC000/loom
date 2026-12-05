@@ -1,0 +1,17 @@
+OK   m319-worker-surface-description-changed  exit=1  killed by contract-tools-list-worker: x golden orchestration -- contract-tools-list-worker.orchestration.json  10s
+OK   m320-setup-surface-description-changed  exit=1  killed by contract-tools-list-setup: x golden setup -- contract-tools-list-setup.setup.json  8s
+OK   m321-auditor-surface-description-changed  exit=1  killed by contract-tools-list-auditor: x golden audit -- contract-tools-list-auditor.audit.json  8s
+OK   m322-workspace-auditor-surface-description-changed  exit=1  killed by contract-tools-list-workspace-auditor: x golden user-audit -- contract-tools-list-workspace-auditor.user-audit.json  8s
+OK   m323-assistant-surface-description-changed  exit=1  killed by contract-tools-list-assistant: x golden orchestration -- contract-tools-list-assistant.orchestration.json  4s
+OK   m324-run-surface-description-changed  exit=1  killed by contract-tools-list-run: x golden run -- contract-tools-list-run.run.json  4s
+OK   m325-only-the-managers-tasks-list-differs  exit=1  killed by contract-tools-list-manager: x golden tasks -- contract-tools-list-plain.tasks.json  11s
+OK   m326-tasks-memory-not-found-reworded  exit=1  killed by contract-responses-tasks-memory-wake: x golden memory-read-unknown -- contract-responses-tasks-memory-wake.memory-read-unknown.json  9s
+OK   m327-question-ask-answers-with-another-key  exit=1  killed by contract-responses-orchestration-project: x golden question-ask -- contract-responses-orchestration-project.question-ask.json  10s
+OK   m328-platform-seeded-profile-renamed  exit=1  killed by contract-responses-platform: x golden list-profiles -- contract-responses-platform.list-profiles.json  9s
+OK   m329-setup-project-create-default-deny-glob-changed  exit=1  killed by contract-responses-setup: x golden project-create -- contract-responses-setup.project-create.json  8s
+OK   m330-auditor-escape-refusal-reworded  exit=1  killed by contract-responses-auditor: x golden repo-read-file-escape -- contract-responses-auditor.repo-read-file-escape.json  13s
+OK   m331-workspace-auditor-prompt-read-drops-name  exit=1  killed by contract-responses-workspace-auditor: x golden agent-prompt-read -- contract-responses-workspace-auditor.agent-prompt-read.json  8s
+OK   m332-capability-registry-label-changed  exit=1  killed by contract-rest-global-reads: x golden capabilities -- contract-rest-global-reads.capabilities.json  3s
+OK   m333-hook-refusal-body-changed  exit=1  killed by contract-internal-routes: x golden hook-wrong-token -- contract-internal-routes.hook-wrong-token.json  8s
+
+15/15 mutants killed; control NOT green / not run

@@ -1,0 +1,310 @@
+[
+ {
+  "id": "m2498-worker-warn-repeats-for-the-same-session",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own",
+  "check": "one worker_context_high event is filed under the worker's manager with its percent and its card -- expected [1,\"ca83c2fb-b5c8-443a-853d-f4090f4d0182\",\"1d7d0868-d070-443f-a00d-c0f956b98756\",{\"pct\":65}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one worker_context_high event is filed under the worker's manager with its percent and its card -- expected [1,\"d2a694fa-7825-43f7-9559-b19b47ee9131\",\"1068833a-cc6b-42b0-960e-d276a17be2f0\",{\"pct\":65}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one worker_context_high event is filed under the worker's manager with its percent and its card -- expected [1,\"6c05d734-8941-4091-bb04-621b600c1911\",\"c4738326-5e71-4f8e-9b69-08a32136b366\",{\"pct\":65}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2499-worker-warn-ignores-a-projects-disabled-ratio",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own",
+  "check": "the worker under the floor has no event and the worker of the project with the warning off has no event and no notice -- expected [0,0,0] got [0,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker under the floor has no event and the worker of the project with the warning off has no event and no notice -- expected [0,0,0] got [0,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker under the floor has no event and the worker of the project with the warning off has no event and no notice -- expected [0,0,0] got [0,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2500-worker-warn-drops-the-auto-compact-clause",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own",
+  "check": "the manager is told the worker, its card prefix, its percent and window, that auto-compact is off and what to do -- expected \"[loom:worker-context-high] worker aac873c8-c945-4f37-8519-6e1479f8c47f (ta",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager is told the worker, its card prefix, its percent and window, that auto-compact is off and what to do -- expected \"[loom:worker-context-high] worker a22b1572-1153-4e11-acd2-702615f3d582 (ta",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager is told the worker, its card prefix, its percent and window, that auto-compact is off and what to do -- expected \"[loom:worker-context-high] worker 240bcfee-6629-47c4-98b0-1bc789253d11 (ta",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2501-worker-interrupt-fires-on-an-idle-worker",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager",
+  "check": "the idle worker over the same floor has no interrupt event though a later tick judged it -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the idle worker over the same floor has no interrupt event though a later tick judged it -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the idle worker over the same floor has no interrupt event though a later tick judged it -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2502-worker-interrupt-repeats-for-the-same-worker",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager",
+  "check": "each worker was interrupted once and its manager told once, though the first worker stayed over the floor through a second measured turn -- expected [[1],[1]] got [[2],[1]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each worker was interrupted once and its manager told once, though the first worker stayed over the floor through a second measured turn -- expected [[1],[1]] got [[2],[1]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each worker was interrupted once and its manager told once, though the first worker stayed over the floor through a second measured turn -- expected [[1],[1]] got [[2],[1]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2503-worker-interrupt-text-allows-amending",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager",
+  "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag (a Windows pty folds that line break away), before the late-delivery stamp the daemon appends -- ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag (a Windows pty folds that line break away), before the late-delivery stamp the daemon appends -- ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag (a Windows pty folds that line break away), before the late-delivery stamp the daemon appends -- ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ },
+ {
+  "id": "m2504-manager-is-not-told-of-a-worker-interrupt",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager",
+  "check": "the manager is told which worker, its card prefix and percent, and to recycle it once it reports -- expected \"[loom:worker-context-interrupt] worker dd60ccbe-7634-4202-91ff-4397c176e869 (task 31aa683b",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager is told which worker, its card prefix and percent, and to recycle it once it reports -- expected \"[loom:worker-context-interrupt] worker d061026d-b0f7-4969-a872-179a5fdb3bd1 (task 7cb2043b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager is told which worker, its card prefix and percent, and to recycle it once it reports -- expected \"[loom:worker-context-interrupt] worker 4d9188df-3c99-41a6-9b35-322e69c5e1d4 (task a07c9216",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c43f23a797e2b12921f8518dd785e4a19e8ee845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T22:38:38.507Z"
+ }
+]

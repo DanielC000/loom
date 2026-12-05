@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13698020KB min=2621440KB waited=3s at 2026-12-04T18:27:20.722Z
+OK   m00-control-identity  exit=0  (control: must be green)  129s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

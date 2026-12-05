@@ -1,0 +1,11 @@
+--- a/judge/ci/run-job.mjs
++++ b/judge/ci/run-job.mjs
+@@ -19,7 +19,7 @@
+ // a filtered or named run splits into this many shard processes (one daemon each); the box sets it from its measured headroom, every other caller keeps one
+ const FILTER_JOBS = filterJobs(process.env);
+ const node = (args, opts = {}) => spawnSync(process.execPath, args, { cwd: root, stdio: "inherit", ...opts }).status ?? 2;
+-const gated = (step) => node([path.join(root, "judge", "tools", "gated-run.mjs"), "--wait-s", String(WAIT_S), "--run-s", String(step.runS), path.join(out, step.log), "--", step.cmd, ...step.args], { env: { ...process.env, ...step.env } });
++const gated = (step) => node([path.join(root, "judge", "tools", "gated-run.mjs"), "--wait-s", String(WAIT_S), "--run-s", String(step.runS), path.join(out, step.log), "--", step.cmd, ...step.args], { env: { ...process.env } });
+ 
+ const statuses = [node([path.join(root, "judge", "ci", "provenance.mjs"), path.join(out, `${job.name}-provenance.txt`), job.name])];
+ for (const step of stepsFor(job, { root, out, node: process.execPath, platform: process.platform, filterJobs: FILTER_JOBS })) {

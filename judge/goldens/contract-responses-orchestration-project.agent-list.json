@@ -1,0 +1,16 @@
+{
+  "isError": false,
+  "data": [
+    {
+      "id": "<id:1>",
+      "name": "mgr",
+      "role": null,
+      "profileId": null,
+      "position": 0,
+      "browserTesting": false,
+      "documentConversion": false,
+      "restrictedTools": false,
+      "harness": null
+    }
+  ]
+}

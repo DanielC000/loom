@@ -1,0 +1,21 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled merge-quarantine.mjs:342<-runner.mjs:278 merge_batch: went pending (op e830aecd-2b03-45e4-950e-4c3980d58723)
+        > merge-quarantine-batch-raise: the batch merge_batch call went pending (op e830aecd-2b03-45e4-950e-4c3980d58723): read from gate_status and the manager's settle note
+        > callSettled merge-quarantine.mjs:367<-runner.mjs:278 merge_batch: answered
+        > callSettled merge-quarantine.mjs:45<-merge-quarantine.mjs:369 worker_merge_confirm: answered
+        > callSettled merge-quarantine.mjs:373<-runner.mjs:278 merge_batch: answered
+FAIL  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed, keeps every worker, a second batch is refused, and after a clear the same batch is a real attempt that lands  (16 checks, 98252ms)
+        x a second batch is refused with the standing reason -- expected {"error":"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>\\AppData\\Local\\Temp\\ljr-un60SL', latch id 'd1b57aa3fd7270d59ce23009', branch '(batch fast-forward)', entered 2026-11-30T20:21:45.864Z): fast-forward m got {"ok":false,"opId":"e830aecd-2b03-45e4-950e-4c3980d58723","landed":[],"fallback":[{"workerSessionId":"ede727b5-3907-4b0a-a293-e41bf980842f","reason":"fast-forward merge's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it (canonical main may alrea
+        x the same batch is a real attempt now and lands both branches -- expected [true,2,["ede727b5-3907-4b0a-a293-e41bf980842f","e4cbcfb5-31bf-4656-8bdc-5600f10291ef"],[]] got [false,null,[],[{"workerSessionId":"ede727b5-3907-4b0a-a293-e41bf980842f","reason":"fast-forward merge's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it (canonical main may already be at 186c483567d57bc347df72c14b05d74de4263b69 if the merge its
+        x main holds both landings, in order -- expected ["feat(judge): batch b","feat(judge): batch a"] got ["init"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:34788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-batch-raise: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-batch-raise-1796070113547.log
+
+EXIT=1

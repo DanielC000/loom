@@ -1,0 +1,27 @@
+# 422d3003 — `parked-gate-stale` needs `idleMs`, not elapsed time alone, to call a gate wedged
+
+## Narrative
+
+`parked-gate-stale` — mirrors `parked-background-stale`'s reasoning, with a card 422d3003 fix: `minutesSinceStart` (elapsed since GateSemaphore ADMISSION — see the paragraph below) alone NEVER establishes a wedge. `gate-runner.ts`'s own auto-extend keeps a step's timeout alive for as long as the child keeps producing output (`GATE_EXTEND_IDLE_MS`), so a long-running gate is routinely just working hard — origin finding: a real gate read `elapsedMs` 24.8min / `idleMs` 1.3s (actively producing output) and the OLD elapsed-only rule here called it "may be wedged" and headlined `worker_stop`, which would have destroyed genuinely in-progress work. `idleMs` — `Date.now() - lastOutputAt`, the SAME liveness clock `gate_status`/`gate_queue` already expose and that mirrors `gate-runner.ts`'s own internal auto-extend decision, never a second independently-computed number — is the actual discriminator, so this only fires once idleMs has crossed `GATE_EXTEND_IDLE_MS`: the SAME point past which the gate's OWN machinery would also stop rescuing it. `minutesSinceStart >= BACKGROUND_PARK_STALE_MINUTES` stays as an ADDITIONAL, necessary-but-not-sufficient precondition (an idle blip seconds into a run — e.g. a slow install step with no output yet — shouldn't alone read as a wedge either); both must hold. `lastOutputAt` is null for a window between admission and the runner's first liveness event that is PROVEN BOUNDED, not merely assumed brief (card 166ba5d9 closed the open question this comment used to carry as an unproven assumption — see {@link GateSnapshotEntry.lastOutputAt}'s own doc for the full proof: every git op in that window is timeout-raced to a hard ≤120s ceiling, orders of magnitude under both `GATE_EXTEND_IDLE_MS` and `BACKGROUND_PARK_STALE_MINUTES` below, and `runGateStep` stamps `lastOutputAt` as its first synchronous statement before the gate's child even spawns — so a genuinely wedged gate can never reproduce this null window past that bound). That means this branch correctly reads a null `idleMs` here as "not yet evidence of a wedge" (never a fabricated 0) WITHOUT risking a false negative: by the time `minutesSinceStart >= BACKGROUND_PARK_STALE_MINUTES` could ever hold, `lastOutputAt` is guaranteed already non-null.
+
+## Do not
+
+- Do not classify a parked `run_gate` as stale from `minutesSinceStart` alone (card 422d3003) — check `idleMs` (time since `lastOutputAt`) crossing `GATE_EXTEND_IDLE_MS` too, the same discriminator `gate-runner.ts`'s own auto-extend uses; a long-running gate is routinely just working hard.
+- Do not treat a null `lastOutputAt` as a fabricated 0 or as wedge evidence — that window is proven bounded (card `166ba5d9`), not merely assumed brief.
+
+## Source
+
+Inline comment in `packages/daemon/src/sessions/service.ts` (`classifyIdleWorker`): lines 12814-12837 (through "guaranteed already non-null."), as of commit `a07c5092c871d47f25aeb2ec160958306294a043`. Relocated by card `3f40210c`; no wording changed, wrapped source lines joined into a flowing paragraph, the leading list-bullet marker and `*` comment markers stripped. The remainder of this same source line (the `minutesSinceStart`-measured-from-admission correction) is a distinct card and its own record: see `docs/decisions/865c528e-minutessincestart-measured-from-admission-not-registry-startedat.md`. Card `166ba5d9` is referenced here as related context rather than covered by this record — out of this record's scope.
+
+## DoD-3 — the stale-gate notice's embedded figures are a classification-time snapshot, not two disagreeing clocks
+
+Card 422d3003 DoD-3, origin finding: a `[loom:worker-idle]` `parked-gate-stale` notice said "~21 min" while `gate_queue`, read moments later, showed 24.8 min — NOT evidence of two different clocks. `minutesSinceStart`/`idleMs` in that notice are computed from the SAME GateSemaphore fields `gate_status`/`gate_queue` read live (`since`/`lastOutputAt`). The gap is DELIVERY LAG: `notifyManagerOfIdleWorker`'s message is enqueued via `pty.enqueueStdin`, which (per its own doc) waits for the target's turn to end if the manager is mid-turn when the watchdog fires — so the embedded numbers are a snapshot from CLASSIFICATION time, not from whenever the manager actually reads them, and can already be visibly stale by then. The message now says so explicitly and points the reader at a live re-check (`gate_status`/`gate_queue`) rather than asking them to trust the embedded figures as current.
+
+### Do not (2)
+
+- Do not read a discrepancy between a notice's embedded elapsed figure and a live `gate_status`/`gate_queue` read as evidence of two disagreeing clocks — both are read from the same GateSemaphore fields; the gap is delivery lag in `pty.enqueueStdin`, not a computation bug.
+- Do not word a stale-gate notice's embedded numbers as current — state them as a classification-time snapshot and point the reader at a live re-check first.
+
+## Source (2)
+
+Inline comment in `packages/daemon/src/sessions/service.ts` (`notifyManagerOfIdleWorker`'s `parked-gate-stale` message-building block, the "ELAPSED-FIGURE RECONCILIATION" comment): lines 9813-9820, as of main `c51b7bc2` (introducing commit `1773239838345bbd1f2ad7ff48661f48717ae70e`, `fix(daemon): the run_gate idle-watchdog calls a gate "may be wedged" from elapsedMs alone and recommends worker_stop — idleMs was 1.3s, the gate was producing output`). Extraction tranche 35.

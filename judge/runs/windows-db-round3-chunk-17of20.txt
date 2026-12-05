@@ -1,0 +1,71 @@
+chunk 17/20: 26 of 531 scenarios
+oauth-callback-refuses-bad-requests
+db-legacy-connections-columns-migrate-in-place
+db-legacy-tasks-deferral-columns-keep-their-rows
+db-event-triggers-keep-their-scope-and-target-and-list-edit-and-delete-them
+merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse
+manager-checkout-refuses-a-branch-name-that-collides-by-case-or-directory
+vault-commit-never-runs-a-hand-planted-hook-fsmonitor-or-signing-program
+mcp-operator-project-reads-mask-session-env-and-alert-webhook
+mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home
+mcp-worker-capacity-reports-the-resolved-cap-on-spawn-and-on-every-list-row
+orch-gate-history-cancelled-outcome-and-failing-test
+requests-stale-flag-follows-the-routing-session
+rest-project-write-and-read-responses-mask-session-env
+rest-proxy-listener-checks-host-origin-funnel-and-credential
+tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap
+contract-internal-routes
+contract-tools-list-worker
+e2e-connections-edit-and-oauth-scopes
+e2e-terminal-shell-echo
+mcp-memory-roundtrip
+orch-events-search-and-idle-report
+orch-manager-end-and-recycle
+platform-lead-own-lifecycle
+rest-schedules-crud
+session-start-ready
+tasks-memory-curation-and-wakes
+
+(node:18152) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 1473ms)
+PASS  db-legacy-connections-columns-migrate-in-place  a connections table without its oauth, project scope, ssh, plain-http and api-key-header columns opens in place: the old row keeps its name, host and sealed secret bytes, reads as a global non-oauth non-ssh row, an http host is flagged and not rewritten, and new scoped, header and plain-http rows work  (17 checks, 6298ms)
+PASS  db-legacy-tasks-deferral-columns-keep-their-rows  a tasks table without deferred_items and deferred_until_event opens in place: every populated column survives, the new ones read [] and null, appended hand-offs and a set trigger persist, and a corrupt stored trigger reads as null  (14 checks, 9707ms)
+PASS  db-event-triggers-keep-their-scope-and-target-and-list-edit-and-delete-them  an event trigger's accepted event kinds are listed by the refusal of an unknown one (non-empty, no duplicates, no card-lifecycle kind, the abandoned-recovery failure in and its sibling mechanics out); a wake trigger keeps its project scope and target session, a spawn trigger with no project keeps a null scope and its agent, a disabled one is still listed, an edit flips enabled, switches to a spawn shape and clears the project scope, and a delete removes it from the list  (18 checks, 5067ms)
+PASS  merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse  when main already carries the branch's content at a path that is edited again in the canonical checkout, the confirm finishes without a gate as ALREADY_MERGED and keeps the newer edit, and with a late commit on a new path the real gate runs, the late content lands and the edit is still kept  (11 checks, 61454ms)
+PASS  manager-checkout-refuses-a-branch-name-that-collides-by-case-or-directory  project_checkout_branch refuses to create or switch to a name that differs from an existing branch only by case (packed or loose) and a new name whose directory spelling collides with an existing branch, naming the real branch, without moving HEAD or creating a ref, while the exact spelling and a non-colliding sibling still work  (26 checks, 37684ms)
+PASS  vault-commit-never-runs-a-hand-planted-hook-fsmonitor-or-signing-program  a vault write through the human route still commits when the vault's own git carries a hand-planted pre-commit hook, a post-commit hook, a core.fsmonitor script or commit.gpgsign with a failing gpg.program, and none of the three runs, while the same hook, monitor and signer do run under a plain git command in a control vault  (1 checks, 3242ms)
+PASS  mcp-operator-project-reads-mask-session-env-and-alert-webhook  project_get, project_update and list_all_projects on the Platform Lead and the Setup Assistant return sessionEnv as same-length filler and the alert webhook url as a scheme-only placeholder, never touch the stored values, and leave siblings and bare projects alone  (37 checks, 11693ms)
+PASS  mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home  a project whose repo path is the operational home refuses a manager-role profile by the Lead's agent_update, profile_assign, a profile role flip and a template, while worker-role profiles and an ordinary project are unaffected and no manager session can start there  (20 checks, 14506ms)
+PASS  mcp-worker-capacity-reports-the-resolved-cap-on-spawn-and-on-every-list-row  with a project cap of two worker_spawn answers the resolved cap, live, inFlight and free, a third spawn is refused with the cap error and no capacity field but a queued marker, every worker_list row (the queue placeholder too) carries the same capacity, and a stopped worker frees a slot in the next list with no new spawn  (16 checks, 9367ms)
+PASS  orch-gate-history-cancelled-outcome-and-failing-test  a cancelled worker gate reads outcome cancelled and never reject, and a rejected row recovers the failing test name from the gate output  (9 checks, 60158ms)
+PASS  requests-stale-flag-follows-the-routing-session  a pending ask whose routing session is live reads stale:false, once that session exits it reads stale:true, and an answered ask is never stale  (5 checks, 11743ms)
+PASS  rest-project-write-and-read-responses-mask-session-env  create, rename, config PATCH, archive, restore, the archived list and the setup project-init (vault and git) answer with sessionEnv values as same-length filler, never touch the stored value, add no sessionEnv to a bare project and prune an empty one  (42 checks, 3731ms)
+PASS  rest-proxy-listener-checks-host-origin-funnel-and-credential  every request on the trusted-proxy listener is remote-class whatever its Host: the loopback secret is no credential and opens no write, a Host that is not the trusted entry (a loopback one, a trailing dot, userinfo, another or no port) is refused host-header-not-allowed, an Origin that is not the entry's own is refused cross-origin, an absent Origin passes with a token, a Funnel-fronted request is refused, and the same checks hold on a WebSocket upgrade  (27 checks, 3679ms)
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/adr/aadd1122-adr.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/55554444-mid.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/99998888-huge.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/9d270820-real.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/deadc0de-fake.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/investigations/bbcc3344-incident/findings.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/bar.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/huge.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/mid.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/s.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/z.txt', LF will be replaced by CRLF the next time Git touches it
+PASS  tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap  decisions_for verifies sha: anchors against real history, refuses a path escape, reads the adr and investigations stores, resolves a symbol to its file, and names a file too large to scan  (15 checks, 6799ms)
+PASS  contract-internal-routes  the loopback internal routes answer with their full pinned status and body (update refusal, quarantine list/clear, shutdown without credentials, hook refusals)  (10 checks, 6516ms)
+PASS  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 6502ms)
+PASS  e2e-connections-edit-and-oauth-scopes  a bearer edit moving the host persists without leaking the secret; an oauth2 google connection stores exactly the ticked scopes; an ssh edit of only the user keeps the pin while a host move needs a new one  (18 checks, 80ms)
+PASS  e2e-terminal-shell-echo  a plain shell spawned over REST streams a typed command's real output to a loopback viewer, and is listed until deleted  (9 checks, 1271ms)
+PASS  mcp-memory-roundtrip  project memory write/read is visible over REST and updates are version-gated  (5 checks, 5021ms)
+PASS  orch-events-search-and-idle-report  events_search filters by kind and session, validates kinds, and idle_report records a snooze  (8 checks, 5997ms)
+PASS  orch-manager-end-and-recycle  end_me refuses while the manager has live workers and stops it otherwise; recycle_me hands the seat to a successor and closes the old session  (6 checks, 58890ms)
+PASS  platform-lead-own-lifecycle  idle_report snoozes, resume_doc_check contains its paths, recycle_me hands the seat to a successor and end_me stops the Lead  (14 checks, 20100ms)
+PASS  rest-schedules-crud  schedule create/list/delete and unknown-delete is idempotent  (9 checks, 207ms)
+PASS  session-start-ready  a session boots the external engine, captures its engine id via the hook and reaches ready  (5 checks, 5028ms)
+PASS  tasks-memory-curation-and-wakes  memory_list shows every note with its live annotations, memory_history keeps the prior texts of an edit, memory_forget is idempotent and takes the history with it, and wake_cancel cancels one pending wake  (22 checks, 5228ms)
+
+26/26 scenarios green, 376 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 17/20 EXIT=0

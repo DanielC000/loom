@@ -1,0 +1,9 @@
+OK   m3386-control-identity-rest-r11-scenarios  exit=0  (control: must be green)  77s
+BAD  m3395-recycle-leaves-the-exhaustion-mark  exit=0  SURVIVED  27s
+OK   m3403-media-frame-mime-type-fixed-to-png  exit=1  killed (rule-3 confirmed) by ws-companion-send-media-pushes-one-media-frame-with-the-files-bytes-name-and-type-never-records-it-refuses-an-oversize-file: x (5) the same file by absolute path is reported sent and its frame carries the basename and a non-image type -- expected [{"status":"sent"},"report.p  67s
+OK   m3404-media-frame-name-upper-cased  exit=1  killed (rule-3 confirmed) by ws-companion-send-media-pushes-one-media-frame-with-the-files-bytes-name-and-type-never-records-it-refuses-an-oversize-file: x (1) the viewer got exactly one media frame: this chat, the file's own name, image/png, and its exact bytes as base64 -- expected [{"type":"media","c  129s
+OK   m3405-media-size-cap-off  exit=1  killed (rule-3 confirmed) by ws-companion-send-media-pushes-one-media-frame-with-the-files-bytes-name-and-type-never-records-it-refuses-an-oversize-file: x (3) the over-cap file is refused with the send-failed reason -- expected {"error":"couldn't deliver the file (send-failed)"} got {"status":"sent"}  40s
+OK   m3165-media-delivery-recorded-to-chat-history  exit=1  killed (rule-3 confirmed) by ws-companion-send-media-pushes-one-media-frame-with-the-files-bytes-name-and-type-never-records-it-refuses-an-oversize-file: x (2) the deliveries wrote nothing to the chat history beyond the owner lines that asked for them: every new row is an owner line, none carries a file  40s
+
+4/5 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

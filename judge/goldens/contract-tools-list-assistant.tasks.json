@@ -1,0 +1,368 @@
+[
+  {
+    "name": "decisions_for",
+    "description": "The index over this project's `@decision <id>` (card) and `@decision sha:<id>` (verified commit) source anchors and their decision records (docs/adr/, docs/decisions/, docs/investigations/<id>-*/findings.md) — an ESCAPE HATCH for what the on-Read injection hook can't answer positionally, not the primary way to read a record (a plain Read covering an anchor line already surfaces the record's title + 'Do not' section(s), or a no-Do-not note, plus a pointer to the full record). `query` is optional; its shape picks the mode: an 8-hex id (e.g. \"a32533a1\") -> REVERSE lookup on a card anchor; \"sha:<8hex>\" (e.g. \"sha:c70a5e0e\") -> the same lookup on a verified-commit anchor (an unverifiable sha reports record:null, like a bare id with no card record — never treated as resolved). Either returns {ns, id, record, anchoredIn: [{file,line}...], orphan, skippedFiles, scopeNote?}. orphan:true means nothing cites this id, OR it has no resolvable record but IS cited — check `record` and `anchoredIn` to tell which. skippedFiles names every file NOT scanned for size; when non-empty, `orphan` is NOT a proven absence — double-check with `git grep`. Only THIS project's own repoPath is searched; orphan:true with `scopeNote` means not anchored+recorded HERE, not that it doesn't exist in another project. A path-shaped string (contains \"/\" or \"\\\\\", or ends in a file extension) -> every anchor in that ONE file, each item {ns, id, line, record, orphan}, plus file-level `skippedForSize` (true: the file exceeded the byte cap and was NOT scanned — anchorCount:0/decisions:[] then means \"did not look\", not \"has none\"); an anchored id with no record is flagged `orphan:true` (for a sha anchor this includes a commit that no longer verifies, even if a same-named record file exists). Anything else -> a best-effort, language-agnostic SYMBOL lookup (a trivial declaration-name match, not a symbol table; resolves 0, 1 or several files) whose results each run through the path mode. Omitted/blank -> the FULL repo index {orphanAnchors, orphanRecords, skippedFiles} (an anchored id with no record; a record nothing anchors; orphanAnchors items carry `ns`; a non-empty skippedFiles means both orphan lists are incomplete). The index is rebuilt fresh on every call from this project's `repoPath`, never cached. Record bodies are NOT inlined (only {path,title}) — Read the record path for the full text. The no-query index also carries `recordCount`, `recordsByStore` {adr,decisions,investigations} and `injections` {total,truncated,bytes,sessions,byStore,first,last,scope} — how many records the on-Read hook has injected for this repo on this host (metadata-only counter, never record content).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "memory_forget",
+    "description": "Delete a project-scoped memory note by key. Idempotent — deleting a missing key returns {ok:true,deleted:false}, never an error. Mirrors memory_write's own refusal shape: REFUSED with {error} if this specific call is CONFIRMED to have originated from a sub-agent (a Task/Agent sub-call), rather than your own top-level turn — project memory is shared, durable knowledge; deleting it is a deliberate curation decision the calling agent should make directly, not through a delegated sub-agent. An UNCERTAIN attribution never refuses (fail-open) — only a positively-confirmed sub-agent call is rejected.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "memory_history",
+    "description": "Read ONE project-scoped memory note's APPEND-ONLY prior-text history by key — every PAST version of its `text`, newest-first. A row exists only for an UPDATE that actually changed `text` (a metadata-only patch — title/pinned/tags/etc with `text` omitted or resent byte-identical — never writes one, and neither does the key's own first `memory_write`, which has no prior text to record). Each row is {id,projectId,key,version,oldText,newText,updatedAt} — `version` is the note's `ProjectMemoryEntry.version` that this transition PRODUCED, so `oldText` was the note's text as of `version - 1` and `newText` is its text as of `version`. An unknown or never-edited key returns `{entries:[]}`, never an error — no history existing yet is a normal answer, not a fault. `limit` (optional, default 50, max 200) bounds how many rows come back from this one read; the STORE itself also keeps only the newest 50 rows per key, oldest pruned automatically on every edit. `memory_forget` DELETES this key's history too, in the same transaction as the note itself — a forgotten note's past text is gone, not just hidden; a later `memory_write` under the same key starts a brand-new lineage, it does not resume the deleted one.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "memory_list",
+    "description": "List this project's SHARED memory notes (pinned first, then most-recently-updated). Returns NEWLINE-DELIMITED JSON, one note per line. Each note carries `requestAnnotations` — one line per linked `requestIds` entry, resolved against the requests store's LIVE state at THIS read (never frozen at write time): `[linked request <id>: <STATE> as of <date>]`, or a fail-visible \"request not found — may be deleted\"/\"not found in this project\" if the id doesn't resolve. Each note also carries `everDelivered` (`retrievalCount > 0`) — false means this note has NEVER once been included in an actually-injected kickoff digest (a merely-explicit memory_read/memory_list doesn't count), regardless of whether it's pinned or matched by a related-tier search — if you wrote a note and it shows `everDelivered:false`, nobody has received it yet. Each note also carries `backlinks` — one line per OTHER note whose text `[[wikilinks]]` to this note's key, resolved live at THIS read (never stored, never counted against this note's own byte cap); `[]` is a measured zero (nothing links here), not an absent field; past 20 inbound links a trailing line reports \"showing 20 of N\" rather than truncating silently. Each note also carries `unresolvedOutboundLinks` — every `[[wikilink]]` key THIS note's own text cites that does NOT exist in this project's memory store, resolved live at THIS read; `[]` is a measured zero (every target resolves, or there are none), not an absent field. Never auto-stripped from `text` — a target may be a typo, a note not written yet, or a deliberate reference into a different memory system this store has no visibility into. Each note also carries `expired` (`expiresAt` set AND already past) — an expired note is NOT deleted, it's still returned here in full; `expired:true` just means it's currently excluded from every kickoff tier (pinned and related). Above ~48000 chars (a per-note write cap bounds one row, but not the ROW COUNT) the notes spill to a scratch file instead of inlining, and the response becomes a `{notesFile,notesChars,rowCount,note}` pointer at that same NDJSON text — page it with Read or grep it.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "memory_read",
+    "description": "Read ONE project-scoped memory note in full by key. Carries `requestAnnotations` — one line per linked `requestIds` entry, resolved against the requests store's LIVE state at THIS read (never frozen at write time): `[linked request <id>: <STATE> as of <date>]`, or a fail-visible \"request not found — may be deleted\"/\"not found in this project\" if the id doesn't resolve. Also carries `backlinks` — one line per OTHER note whose text `[[wikilinks]]` to THIS note's key, resolved live at THIS read (never stored, never counted against this note's own byte cap); `[]` is a measured zero (nothing links here), not an absent field; past 20 inbound links a trailing line reports \"showing 20 of N\" rather than truncating silently. Also carries `unresolvedOutboundLinks` — every `[[wikilink]]` key THIS note's own text cites that does NOT exist in this project's memory store, resolved live at THIS read; `[]` is a measured zero (every target resolves, or there are none), not an absent field. Never auto-stripped from `text` — a target may be a typo, a note not written yet, or a deliberate reference into a different memory system this store has no visibility into. Also carries `mentions` — the cards (`{kind:\"card\",id}`), `@decision` anchors (`kind:\"decision\"`) and file paths (`kind:\"path\"`) THIS note cites that at least one OTHER live note also cites, found live at THIS read with no `[[wikilink]]` needed; capped at 10, with `mentionsTruncated:true` when more exist than are listed; `[]` is a measured zero. A bare 8-hex id only counts when it matches exactly one card on this project. Single-note read only — `memory_list` does not carry it. Also carries `expired` (`expiresAt` set AND already past) — the note is still returned here in full either way; `expired:true` just means it's currently excluded from every kickoff tier.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "memory_write",
+    "description": "Write (or UPDATE) a project-scoped note into this project's SHARED memory — durable knowledge every worker/manager sees at kickoff, across sessions. `key` is a short stable slug (letters/digits/-/_ only) that identifies this note: writing the SAME key again UPDATES it in place (no duplicate accumulation) — prefer refining an existing key over minting a near-duplicate. `text` is the note body. `pinned:true` marks it especially important — pinned notes are offered to EVERY kickoff and never auto-evicted — a long pinned note is injected as its lead plus a `memory_read` pointer, and a \"never-drop\" note as its title, first rule line and key only (read the body with `memory_read`; a note under ~400 chars goes whole), so put the rule FIRST: the first line that isn't a date/version stamp or heading is the rule; leave it false/omitted for a note that should surface only when RELEVANT (full-text matched against the kickoff/task text). When the digest budget can't fit every pinned note, they are delivered newest-updated first, so an old critical pinned note can be dropped — tag it `\"never-drop\"` (via `tags`) to pack it ahead of every other pinned note; a dropped never-drop note is reported as a distinct ALARM, but can still fail to fit if it alone exceeds the whole budget. `\"never-drop\"` is inert on an unpinned note (this response says so). On a pinned note it returns a `neverDropStatus` giving that floor tier's current size against the read-side digest budget (`memory.budgetTokens`) — informational, never blocks. UNPINNED notes are bounded too (`memory.maxNotes`, a per-project cap on unpinned rows; pinned are exempt): at the cap, every write anywhere in the project evicts the single most-evictable unpinned row (never-retrieved notes first, oldest first) — a note you just wrote can BE that row and vanish within minutes of a sibling write with no prior signal. When the project is at/over the cap and this note is unpinned, the response carries an `evictionStatus` ({nextEvictionCandidate, unpinnedCount, maxNotes, writesUntilEviction, message}): `nextEvictionCandidate:true` means the VERY NEXT write by ANYONE will delete this note; `writesUntilEviction` estimates the writes left at its current rank. ONLY landing in a RENDERED kickoff digest resets a note's rank — `memory_read`/`memory_list` do NOT save it. Informational, never blocks. If the note must survive, put its content somewhere durable outside project memory (the task card or your report); do NOT pin just to dodge the cap, since pinning spends the separately-budgeted pinned tier and gives up the note's FTS-relevance recall path (a pinned note rides every kickoff, or is dropped from it). Optional `title` (short label, max 200 chars) and `tags` (string[]). `title` (or, if omitted, `key`) is rendered into every delivered note's digest header as `### {title} ({key})`; both consume `memory.budgetTokens` on every kickoff like `text` does, so keep the title short. Write declarative facts/decisions worth remembering across sessions, not throwaway task chatter. `text` ALONE is capped at 4000 bytes (the header's bytes are separate and uncapped here); a too-long write is rejected with `bytesOver` + the current note (if any) so you can trim without re-fetching. A note that is (after this write) `pinned:true` AND tagged `\"never-drop\"` — i.e. IN the floor tier — is held to a LOWER, SEPARATE cap of 2000 bytes, and this one BLOCKS (it is not the `neverDropStatus` advisory): that tier rides on EVERY future kickoff regardless of relevance. Rejected the same way (`bytesOver` + `current`), on ANY write leaving the note pinned+never-drop and over 2000 bytes, including a metadata-only update; no grandfather clause. For dense safety/operational prose, PREFER splitting the overflow into a separate cross-linked key over trimming. Unpinning the note, or dropping `\"never-drop\"`, falls back to the general 4000-byte cap and makes the note evictable. UPDATING AN EXISTING KEY IS A TRUE PATCH: `title`/`pinned`/`tags`/`text` you OMIT are left UNCHANGED, never reset to a default — pass only `key`+`baseVersion` to edit metadata and leave the body byte-identical, or only `key`+`text`+`baseVersion` to edit the body alone. To CLEAR `pinned`/`tags`, pass them explicitly (`pinned:false`, `tags:[]`); `text` cannot be blanked to empty. `text` stays REQUIRED when `key` names a BRAND-NEW note. The response echoes the resulting `pinned`/`tags`/`title`/`text`. UPDATING A NOTE THAT ALREADY EXISTS REQUIRES `baseVersion` — the `version` you last read for this key (from memory_read, memory_list, or a prior memory_write's response; NOT its `updatedAt` timestamp). Omitting it, or passing a stale one, is REJECTED with `conflict:true` and `current` (the note as it stands now) instead of overwriting someone else's write — re-read, merge your change into `current.text`, and retry with `baseVersion: current.version`. A brand-new key needs no base, and omitted `title`/`pinned`/`tags` default to \"\"/false/[] on create. Optional `requestIds`: link this note to Request ids (from `question_ask`) instead of writing their state into `text` — every read (kickoff injection, memory_read, memory_list) re-resolves each id's LIVE state and appends `[linked request <id>: <STATE> as of <date>]`, so a note written while a request is PENDING self-corrects once answered. Omitting `requestIds` on an update keeps the links (PATCH semantics); pass `[]` to clear. Optional `triggerGlob` — a path-glob predicate that gates a `pinned:true` note's delivery to a kickoff whose text names a matching path, instead of pinning it globally: where the glob matches the note rides the pinned tier; on every other kickoff it stays FULLY reachable via full-text search. Only meaningful on a note that is (post-write) `pinned:true` and NOT tagged `\"never-drop\"` (never-drop always bypasses any trigger, so tagging both leaves it inert); the response's `triggerGateStatus` says which applies. PATCH semantics: omit to keep, `\"\"` to clear back to unconditional pinning, or a glob (e.g. `\"src/memory/**\"`) to set it — matched against path-like substrings found literally in the RECEIVING session's kickoff/task text, not real touched files. On a BRAND-NEW key only, the response may carry a `nearDuplicateStatus` ({message, key, score, coverage}) when the new note's title+text closely resembles an EXISTING note (local FTS5 check, no metered tokens) — advisory, never blocks; consider updating the NAMED key instead of accumulating a near-duplicate. Never present on an update. If `text` contains a `[[wikilink]]` whose target key does not exist in this project's memory, the response carries an `unresolvedLinkStatus` ({message, unresolvedKeys}) — advisory, never blocks, the link is never stripped. The target may be a typo, a note not yet written, or a deliberate reference into a DIFFERENT memory system; treat it as a prompt to double-check, not an error. Optional `expiresAt` — an ISO date/datetime (UTC, e.g. \"2026-12-01\") past which this note is excluded from EVERY kickoff tier (pinned AND related), for a note that should compete for context only while something stays true. The note is NOT deleted: `memory_read`/`memory_list` keep returning it, annotated `expired:true`, and it still counts toward `memory.maxNotes` eviction and near-duplicate matching; only kickoff delivery is gated. PATCH semantics as `triggerGlob`: omit to keep, `\"\"` to clear (never expires), or a date to set; it must parse as a valid date or the write is rejected. The response may carry an `expiryStatus` ({message, alreadyExpired?}) when `expiresAt` is set — advisory; `alreadyExpired:true` means the date has ALREADY passed, so the note won't ride any kickoff tier until cleared or moved forward. REFUSED with {error} if this call is CONFIRMED to have originated from a sub-agent (a Task/Agent sub-call) rather than your own top-level turn — call this directly. An UNCERTAIN attribution never refuses (fail-open).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requestIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "triggerGlob": {
+          "type": "string"
+        },
+        "expiresAt": {
+          "type": "string"
+        },
+        "baseVersion": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "task_request_get",
+    "description": "Read ONE Request connected to a task, IN FULL: {id,type,title,body,options,recommendation,state,taskId,createdAt,answeredAt} plus its answer by type — `chosenOption`+`note` for \"decision\"/\"input\", `approved`+`note`+`scope`+`expiresAt`+`lapsed`+`fulfillment` for \"permission\" (all null/false until answered) — `scope`/`expiresAt` are the human's ACTUAL decided grant (distinct from the ask-time REQUESTED scope/expiry), and `lapsed` is a read-time-derived flag, true only once `expiresAt` is set AND in the past. ADVISORY ONLY — Loom persists + surfaces this grant but never itself enforces, blocks, or revokes it; a recycled successor should re-read this rather than trust a predecessor's belief about a prior 'standing' grant. `fulfillment: {state, detail}` — an APPROVAL is an AUTHORIZATION, not evidence the human-only write it authorizes actually happened; this reports whether it was OBSERVED, recomputed fresh on every read (never cached): \"unknown\" (no checkable target was declared at ask time — the default), \"unwritable\" (a target was declared but can never be observed — `detail` says why), \"not_yet_done\" (declared, checked, not yet true — a MEASURED false, never confused with \"unknown\"), or \"fulfilled\". Set at ask time via `question_ask`'s `fulfillmentTarget` — see that tool's own doc. `ack` ONLY (never the secret) for \"credential\" (null until provided). NON-CONSUMING: unlike question_pull, reading this never flips the request's state — re-readable across turns/agents. `id` is the REQUEST id — full id or an unambiguous 8-char id-prefix (from tasks_get's `requests.items`/task_requests_list) — never a task/card id. Optional `taskId` (full id or an unambiguous 8-char id-prefix) further scopes the lookup — if given, the request must be connected to THAT task or this errors. An optional `projectId` is tolerated but ignored — this tool is already scoped to the caller's own project (mirrors tasks_get). A request that exists but belongs to a DIFFERENT project's board reads as not-found-here, distinctly worded from a request that doesn't exist anywhere.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "taskId": {
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "task_requests_list",
+    "description": "List every Request (from question_ask) connected to ONE task — pending + answered + consumed + cancelled alike — as lightweight NEWLINE-DELIMITED JSON rows: {id,type,title,state,answeredAt}. NON-CONSUMING: unlike question_pull (which drains + consumes), this is a stable, re-readable reference you can call again later or from a different agent/turn and still see the same requests. Above ~48000 chars the rows spill to a scratch file instead of inlining, and the response becomes a `{rowsFile,rowsChars,rowCount,note}` pointer at that same NDJSON text (one request per line) — page it with Read or grep it. Use task_request_get(id) for the full body/options/recommendation + answer. taskId accepts the full id OR an unambiguous 8-char id-prefix (mirrors tasks_get).",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "taskId"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "tasks_get",
+    "description": "Read ONE full task (title + body) by id; project-scoped. Also returns the card's structure: `parentId`, `parent` ({id,title,columnKey}), `children` ({done,total,items}: `done`/`total` are always exact, `items` is capped at 100) and `relations` ({blockedBy,blocks,related,discoveredFrom,discoveries}; each blockedBy/blocks entry carries `resolved` — true once the blocker is terminal or merged; an entry with `released:true` is auto-released deferral HISTORY, not a declared dependency — don't send it back in a blockedBy/blocks write). id accepts the full id OR an unambiguous 8-char id-prefix (mirrors project_get). `taskId` is accepted as an ALIAS for `id` (matches the taskId param name every sibling task tool uses) — pass either one (if both, id wins). An optional `projectId` is tolerated but ignored — this tool is already scoped to the caller's own project. Also returns `deferredStuck` (only meaningful while deferred:true) — see tasks_list's own description for the full contract; it's the same field. Also returns a `requests` summary ({total, answered, pending, cancelled, items:[{id,type,title,state}]}) of any Requests connected to this task (soft-linked via taskId at question_ask time) — a task you're working may already carry a prior owner decision you'd otherwise miss; read one in full via task_request_get, or list them all via task_requests_list. Also returns this card's OWN outbound `deferredItems` ([{id,text,toTaskId,status,createdAt,updatedAt}]) — sub-items THIS card's DoD deferred onto other cards via `tasks_defer_item` — AND `incomingDeferredItems` ({total,open,acknowledged,declined,items:[{itemId,text,status,fromTaskId,fromTaskTitle,createdAt,updatedAt}]}), the INBOUND view: every item ANY other card on this board has deferred onto THIS one, regardless of that donor card's own state. Read `incomingDeferredItems.open` before assuming a card with no obvious open work is actually idle — a hand-off nobody has acknowledged shows up here even if the donor card has already closed. Flip an item's status with `tasks_defer_item_ack`. Also returns `merged`: {sha,date,verification?} of this card's squash-merge on the project repo, else null (null = not proven merged, not 'never merged'; don't trust a stale handoff claiming this card is unbuilt without checking). `verification`: content (byte-verified, strongest) | pathset (same files landed) | trailer-only | ledger; see tasks_list for the tiers. It is recomputed on every read; `mergedVerificationAtMerge` is the value frozen at landing, and the two may legitimately differ once the branch is deleted. `mergedVerificationAtMerge:null` on a merged card is never an anomaly. `mergeGate` (merged cards only, else null) is the landing's recorded gate provenance: {gateRan, skipReason, gateOpId, gatedTip, overrideReason?, redSelfCheckOpId?}; `gateRan:null` = a landing recorded before this was stamped (unknown, not 'no gate'), `gateRan:false` = nothing was run for it (never a pass), and a gate claim should cite `gateOpId` (read its verdict with `gate_status`/`gate_history`). `fields:[...]` (same contract as `tasks_list`'s) projects the task down to ONLY the given top-level keys (unknown names are silently ignored; `id` is NOT auto-added); it is applied AFTER the spill decision, so an oversized body still spills even when `fields` omits it. `bodyGrep` (case-insensitive substring, not a regex; returns matching lines + `bodyGrepMatches`, where 0 means no match, not an empty body) or `bodySlice` ([start,end), String.slice semantics, out-of-range end clamped) excerpt `body` server-side before the spill decision (pass at most one; both is an error). The response then carries `bodyExcerpt:true` and `bodyCharsFull` (the original body length), and `body` (or `bodyFile`, if the excerpt itself spills) holds only the excerpt.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "taskId": {
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bodyGrep": {
+          "type": "string"
+        },
+        "bodySlice": {
+          "type": "array",
+          "items": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "tasks_list",
+    "description": "List this project's board tasks. `parentId` (full id or id-prefix) returns only that card's direct children; `ready:true` returns only READY work — cards in the workReady lane that are not held, not deferred, and have no open `blockedBy` edge (combine with `parentId` to see what is ready inside one epic). Each summary row carries `parentId`. Returns NEWLINE-DELIMITED JSON — one task object per line, NOT a JSON array — so a wide read stays Read/grep-pageable even if it spills to a file. Above ~48000 chars the rows are written to a scratch file instead of inlining, and the response becomes a `{rowsFile,rowsChars,rowCount,note}` pointer at that same NDJSON text (one task per line) — page it with Read or grep it; re-call with a narrower filter/limit to inline instead. DEFAULT: a lightweight SUMMARY ({id,title,columnKey,position,priority,updatedAt,merged,repoKey,deferred,deferredUntilTaskId,deferredStuck,deferredAt,deferredReason,held,heldBy}) — bodies OMITTED, terminal/done cards EXCLUDED. Pass includeBody:true for full bodies, or tasks_get(id) for one card. `held` is the owner's SOLE brake — `worker_spawn` refuses to dispatch onto a held:true card — and `heldBy` (`\"human\"|\"agent\"|null`) is server-stamped provenance of who set it; both are now projected here, so triaging the board no longer requires a per-card tasks_get to see a hold. deferredUntilTaskId (when set) names the task(s) this card is auto-cleared behind — a bare id for one blocker, or an array for several; deferred flips to false here once EVERY named blocker's merged state resolves non-null (one of several landing does not clear a multi-blocker card). `deferredReason` is the reason required on a manual deferral (deferred:true with no deferredUntilTaskId); null on an auto-deferral or when not deferred. `deferredAt` is the server-stamped instant the current deferral started; null when not deferred. `deferredStuck` (only meaningful while deferred:true) is `true` when the release condition can no longer be shown to resolve — a named blocker is deleted, or sits in the terminal (done) column with no proven merge (e.g. it closed with zero commits). With several blockers it is an OR: ANY one going dangling/closed-with-no-merge sets it. It is a fail-toward-VISIBLE signal, not proof the blocker will never ship; a stuck card is worth a manual look. `merged` is this card's git-derived ship state — {sha,date,verification?} of its squash-merge commit on this project's repo, else null (null = NOT PROVEN merged, not 'never merged'; treat a predecessor's 'unbuilt'/'won't-do' claim as suspect if merged is non-null). `verification`: \"content\" (byte-verified against a still-live branch tip, strongest) | \"pathset\" (same FILES landed, per a persisted path-set trailer) | \"trailer-only\" (trailer presence alone, weaker) | \"ledger\" (matched against Loom's own merge ledger and re-verified reachable; typically answers once the branch is gone, e.g. on an `orchestration.commitTrailers:\"off\"` project). Absent means unknown, not unverified. `merged.verification` is recomputed on every read; a full row (includeBody:true) ALSO carries `mergedVerificationAtMerge`, the value frozen at landing, and the two may legitimately differ once the branch is deleted — not a bug. `mergedVerificationAtMerge:null` on a merged card is never an anomaly (a solo ALREADY_MERGED/boot-reconcile landing, a `noop` batch landing, a batch landing on a `commitTrailers:\"off\"` project, or pre-fix history). Filters: columns:[...] (only those column keys), excludeDone:false (include done), minPriority:p0|p1|p2|p3 (only tasks at or above it; lower number = higher priority), idPrefix (only ids starting with this), titleContains (case-insensitive title substring) — prefer a scoped filter over paging a huge window. fields:[...] projects each returned row down to ONLY the given top-level key names, e.g. fields:[\"id\",\"title\",\"columnKey\",\"priority\",\"held\",\"deferred\",\"merged\"] (dropping deferredReason, the field most likely to blow the inline budget on a wide read). Un-asked-for fields are genuinely ABSENT, an unknown field name is silently ignored, and `id` is NOT auto-added. Ignored when countsOnly:true. Capped at 100 rows by default (the DEFAULT limit when you pass none) — page with limit/offset. COMPLETENESS SIGNAL: with NO offset/limit passed and the whole matching set fits in one page, returns the bare NDJSON rows (an EMPTY match returns the explicit envelope {rows:[],total:0,returned:0,...}, never an empty response); otherwise, or whenever you pass offset/limit explicitly, it returns a page envelope: {rows,total,returned,offset,nextOffset} inline, or {rowsFile,rowsChars,rowCount,note,total,returned,offset,nextOffset} when the rows spilled to a file. `total` is the TRUE matching-row count before this call's offset/limit slice; `nextOffset` is offset+returned while more remains, else null. Page by calling again with offset:nextOffset until it is null; a `rowCount`/`returned` equal to your `limit` never by itself means \"that's everything\" unless `nextOffset` is null. Pass countsOnly:true to answer \"how many cards, by column/priority\" WITHOUT fetching row bodies — returns {total, byColumn, byPriority}; the same filters apply, limit/offset/includeBody are ignored.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludeDone": {
+          "type": "boolean"
+        },
+        "includeBody": {
+          "type": "boolean"
+        },
+        "minPriority": {
+          "type": "string",
+          "enum": [
+            "p0",
+            "p1",
+            "p2",
+            "p3"
+          ]
+        },
+        "idPrefix": {
+          "type": "string"
+        },
+        "titleContains": {
+          "type": "string"
+        },
+        "parentId": {
+          "type": "string"
+        },
+        "ready": {
+          "type": "boolean"
+        },
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "countsOnly": {
+          "type": "boolean"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "wake_cancel",
+    "description": "Cancel one of your pending wake-ups by id.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "wakeId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "wakeId"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "wake_list",
+    "description": "List your pending wake-ups.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "wake_me",
+    "description": "Provide exactly one of `delaySeconds`/`minutes` or `wakeAt` (ISO). Schedule a one-shot wake-up: end your turn and go idle; you'll be re-prompted with `note` (or its alias `reason`) when it fires (re-submits as a fresh turn; auto-resumed if stopped). `minutes` is sugar for delaySeconds (×60) — if both are given, delaySeconds (the explicit form) wins. Use to WAIT for a known external process/condition — a build, render, deploy — instead of busy-polling. Min 30s, max 24h.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "delaySeconds": {
+          "type": "number"
+        },
+        "minutes": {
+          "type": "number"
+        },
+        "wakeAt": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  }
+]

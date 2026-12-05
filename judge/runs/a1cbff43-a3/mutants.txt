@@ -1,0 +1,110 @@
+RAM-GATE FreePhysicalMemory=2553996KB min=524288KB waited=0s at 2026-12-05T11:46:02.568Z
+# command: nice -n 10 bash <home>/loom-judge/mut-a1cbff43.sh r-a1cbff43-47091925061
+# cwd: <home>/loom-judge/r-a1cbff43-47091925061
+# TMPDIR: <home>/loom-judge/r-a1cbff43-47091925061-tmp
+# source sha: 7a1bff8530d44afdc34f4469f705f30532c3f242 tree: 9fded9c61bf37587bfc244b34fc2e5ec43cb5d4a
+# MemAvailable kB at start: 10735948
+# baseline
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.24s
+baseline-exit=0
+=== m01: m01-proxy-binds-the-bind-host.diff 
+test listener::tests::the_proxy_listener_binds_127_0_0_1_only_and_marks_its_requests ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.42s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m02: m02-a-failed-tls-load-still-counts-as-loaded.diff 
+test listener::tests::a_remote_bind_that_cannot_be_served_is_refused_with_its_reasons_and_never_opened_as_plain_http ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.21s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m03: m03-the-port-collision-is-not-refused.diff 
+test listener::tests::a_remote_bind_that_cannot_be_served_is_refused_with_its_reasons_and_never_opened_as_plain_http ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.21s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m04: m04-close-does-not-cancel.diff 
+test listener::tests::close_destroys_every_socket_and_frees_the_port ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 30.03s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m05: m05-the-connection-runs-inside-accept.diff 
+test listener::tests::a_stalled_handshake_does_not_hold_up_the_next_connection ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 10.02s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m06: m06-no-handshake-deadline.diff 
+test listener::tests::a_peer_that_never_finishes_the_tls_handshake_is_dropped_after_10_seconds ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.21s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m07: m07-no-header-read-timeout.diff 
+test listener::tests::a_header_block_that_is_not_finished_in_10_seconds_is_cut ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.21s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m08: m08-no-request-deadline.diff 
+test listener::tests::an_announced_body_that_never_arrives_is_cut_at_30_seconds ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.20s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m09: m09-no-keep-alive-limit.diff 
+test listener::tests::a_header_block_finished_in_time_is_served_and_the_connection_then_idles_out_after_5_seconds ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.21s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m10: m10-an-upgraded-socket-keeps-its-deadline.diff 
+test listener::tests::an_idle_upgraded_websocket_is_not_cut_at_60_seconds ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.22s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m11: m11-the-remote-listener-does-not-mark-its-requests.diff 
+test listener::tests::every_request_on_the_remote_listener_is_remote_class_even_from_a_loopback_peer ... FAILED
+test listener::tests::the_wall_reads_the_same_store_as_the_sockets_so_a_rotated_secret_opens_and_the_old_one_does_not ... FAILED
+test listener::tests::the_remote_origin_and_host_rules_hold_over_a_real_remote_socket ... FAILED
+test listener::tests::a_revoked_socket_already_in_the_slow_consumer_path_gets_1008_not_1013 ... FAILED
+test listener::tests::each_token_change_closes_a_remote_tls_socket_with_1008_and_its_reason_and_an_edit_that_keeps_it_usable_closes_nothing ... FAILED
+test result: FAILED. 14 passed; 5 failed; 0 ignored; 0 measured; 198 filtered out; finished in 30.05s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m12: m12-the-proxy-listener-does-not-mark-its-requests.diff 
+test listener::tests::the_proxy_listener_binds_127_0_0_1_only_and_marks_its_requests ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.23s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m13: m13b-wire-the-cache.diff m13-the-wall-reads-a-cached-copy-of-the-records.diff 
+error: patch failed: crates/loom-gateway/src/listener/mod.rs:237
+error: crates/loom-gateway/src/listener/mod.rs: patch does not apply
+PATCH-FAILED judge/runs/a1cbff43-a3/mutants/m13-the-wall-reads-a-cached-copy-of-the-records.diff
+=== m14: m14-close-slow-ignores-the-token-change.diff 
+test listener::tests::a_revoked_socket_already_in_the_slow_consumer_path_gets_1008_not_1013 ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.22s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m15: m15-the-wall-keeps-the-configured-port.diff 
+test listener::tests::every_request_on_the_remote_listener_is_remote_class_even_from_a_loopback_peer ... FAILED
+test listener::tests::the_remote_origin_and_host_rules_hold_over_a_real_remote_socket ... FAILED
+test listener::tests::each_token_change_closes_a_remote_tls_socket_with_1008_and_its_reason_and_an_edit_that_keeps_it_usable_closes_nothing ... FAILED
+test listener::tests::the_wall_reads_the_same_store_as_the_sockets_so_a_rotated_secret_opens_and_the_old_one_does_not ... FAILED
+test listener::tests::the_proxy_listener_binds_127_0_0_1_only_and_marks_its_requests ... FAILED
+test listener::tests::a_revoked_socket_already_in_the_slow_consumer_path_gets_1008_not_1013 ... FAILED
+test result: FAILED. 13 passed; 6 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.05s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m16: m16-a-refused-remote-listener-is-fatal.diff 
+test listener::tests::a_refused_remote_listener_only_warns_and_the_daemon_stays_loopback_only ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.40s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m17: m17-a-refused-tls-load-reports-https-active.diff 
+test listener::tests::a_remote_bind_that_cannot_be_served_is_refused_with_its_reasons_and_never_opened_as_plain_http ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.21s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+=== m18: m18-a-remote-origin-matches-on-the-host-alone.diff 
+test listener::tests::the_remote_origin_and_host_rules_hold_over_a_real_remote_socket ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 198 filtered out; finished in 0.21s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+exit=101
+DONE
+EXIT=0
+EXIT=0

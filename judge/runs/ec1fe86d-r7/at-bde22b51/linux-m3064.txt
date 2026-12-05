@@ -1,0 +1,4 @@
+OK   m3064-a-drained-turn-takes-the-held-fyi-and-drops-it  exit=1  killed (rule-3 confirmed) by pty-held-fyi-rides-the-drained-turn-of-a-busy-manager-first-with-the-queued-text-last: x (drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-9977-mx027a75-3  244s
+OK   m3070-a-project-window-of-zero-no-longer-turns-the-busy-worker-watchdog-off  exit=1  killed (rule-3 confirmed) by pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none: x (off) nothing the second manager received names its worker's long turn  902s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2584-the-retirement-is-filed-under-another-event-kind",
+  "firstPass": "killed",
+  "scenario": "db-resume-a-wake-aimed-at-a-retired-recycle-successor-is-redirected-to-its-live-predecessor-and-an-ordinary-archived-manager-is-resumed",
+  "check": "the retirement is on record for the successor under its predecessor -- expected [1,\"87f7a8d5-f503-45e7-a8de-196c9f47fcc3\",\"87f7a8d5-f503-45e7-a8de-196c9f47fcc3\"] got [0,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the retirement is on record for the successor under its predecessor -- expected [1,\"a39eae5b-35ca-4c24-8d5b-b95bd3594c11\",\"a39eae5b-35ca-4c24-8d5b-b95bd3594c11\"] got [0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the retirement is on record for the successor under its predecessor -- expected [1,\"80fff579-2202-4b4c-8549-120ac586957f\",\"80fff579-2202-4b4c-8549-120ac586957f\"] got [0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0720662441c9bdb5f9d838049281e74ffbeb470b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ }
+]

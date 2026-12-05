@@ -1,0 +1,7 @@
+# NEGATIVE CONTROLS on a scratch copy of the fixed tree (never the worktree)
+## mutant 1: COMMAND_LINE_ATTEMPTS = 1 (no retry)
+AssertionError [ERR_ASSERTION]: a read that times out twice and then succeeds returns its command line
+## mutant 2: kill whether or not identity was verified
+AssertionError [ERR_ASSERTION]: but is not killed on an unread command line: it may be a stranger's pid
+## restored
+identical

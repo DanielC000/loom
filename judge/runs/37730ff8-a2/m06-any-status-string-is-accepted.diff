@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/gateway_token_routes.rs b/crates/loom-gateway/src/gateway_token_routes.rs
+index 94ac5f778..5245b5bd0 100644
+--- a/crates/loom-gateway/src/gateway_token_routes.rs
++++ b/crates/loom-gateway/src/gateway_token_routes.rs
+@@ -87,7 +87,7 @@ pub async fn edit(State(state): State<AppState>, Path(token_id): Path<String>, h
+     let name = input.get("name").and_then(Value::as_str).map(str::to_owned);
+     let status = match input.get("status") {
+         None => None,
+-        Some(Value::String(status)) if STATUSES.contains(&status.as_str()) => Some(KeyStatus::from(status.as_str())),
++        Some(Value::String(status)) => Some(KeyStatus::from(status.as_str())),
+         Some(_) => return invalid("status must be active|paused|revoked"),
+     };
+     if let Err(e) = state.store.gateway_token_update(token_id.clone(), name, status.clone()).await {

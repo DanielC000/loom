@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3094-a-held-report-is-written-into-the-busy-terminal-at-once",
+  "firstPass": "killed",
+  "scenario": "mcp-a-done-report-to-a-live-busy-manager-is-queued-and-files-no-wake-trigger",
+  "check": "(2) the queued report's bytes reach the manager's terminal only after its sleeping turn has ended -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"prompt\",\"hook\",\"hook\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the queued report's bytes reach the manager's terminal only after its sleeping turn has ended -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"prompt\",\"hook\",\"hook\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the queued report's bytes reach the manager's terminal only after its sleeping turn has ended -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"prompt\",\"hook\",\"hook\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d6a984e79e1987429dd105084f65dccdf8d04f1c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:06.710Z"
+ }
+]

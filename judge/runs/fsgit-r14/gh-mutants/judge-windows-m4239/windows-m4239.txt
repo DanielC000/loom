@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13672940KB min=2621440KB waited=4s at 2026-12-03T05:49:04.936Z
+OK   m4239-the-periodic-snapshot-ignores-an-interval-of-zero  exit=1  killed (rule-3 confirmed) by db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled: x (interval 0) no periodic snapshot followed the boot one -- expected ["loom-2026-12-03T05-49-10.729Z.db"] got ["loom-2026-12-03T05-49-12.186Z.db","lo  58s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

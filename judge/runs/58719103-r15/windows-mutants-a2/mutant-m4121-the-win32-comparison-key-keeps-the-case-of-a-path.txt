@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-root-on-windows  question_ask accepts an image attachment under the project's repository named exactly as it is on disk, filing one request with the stored label and the PNG's dimensions, and on Windows refuses the repository directory itself, named in upper case, for the same reason as its exact spelling; elsewhere the upper-case spelling is a different path and is not asserted  (4 checks, 9534ms)
+        x (2) the upper-case spelling of the repository directory is refused with the same reason as its exact spelling, the path aside -- expected "attachments[0]: attachment path is a root itself, not a file inside one: <P>" got "attachments[0]: attachment path is outside every allowed root: <P> — allowed roots are the project repo root (<home>\\AppData\\Local\\Temp\\ljr-HWk5MY); the project's worker worktrees (<home>\\AppData\\Local\\Temp\\lj-qO7fZb\\h-worktrees\\f16ce6d9-3609-4cf0-912e-e2de122eb8f6); t
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:26676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-root-on-windows: kept <home>\AppData\Local\Temp\judge-failures\mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-ro-1796219888849.log
+
+EXIT=1

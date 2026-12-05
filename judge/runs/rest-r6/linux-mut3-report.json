@@ -1,0 +1,310 @@
+[
+ {
+  "id": "m2544-zero-reply-alert-fires-on-every-turn-past-the-threshold",
+  "firstPass": "killed",
+  "scenario": "rest-companion-status-flips-to-alerting-after-twenty-turns-without-a-reply-records-one-event-and-a-landed-reply-clears-it",
+  "check": "(4) a further turn stays alerting with the same alert turn and no second event -- expected [true,21,21,1] got [true,22,21,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) a further turn stays alerting with the same alert turn and no second event -- expected [true,21,21,1] got [true,22,21,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) a further turn stays alerting with the same alert turn and no second event -- expected [true,21,21,1] got [true,22,21,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ },
+ {
+  "id": "m2545-a-delivered-chat-reply-leaves-the-alert-armed",
+  "firstPass": "killed",
+  "scenario": "rest-companion-status-flips-to-alerting-after-twenty-turns-without-a-reply-records-one-event-and-a-landed-reply-clears-it",
+  "check": "(7) a landed chat_reply clears the flag and the alert turn -- expected [false,null] got [true,21]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) a landed chat_reply clears the flag and the alert turn -- expected [false,null] got [true,21]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) a landed chat_reply clears the flag and the alert turn -- expected [false,null] got [true,21]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ },
+ {
+  "id": "m2546-usage-counts-a-repeated-message-id-twice",
+  "firstPass": "killed",
+  "scenario": "rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window",
+  "check": "(1) the totals carry the token sums with the repeated message id counted once, the priced cost and the cache hit ratio -- expected {\"samples\":3,\"inputTokens\":13400,\"outputTokens\":3600,\"cacheCreationTo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the totals carry the token sums with the repeated message id counted once, the priced cost and the cache hit ratio -- expected {\"samples\":3,\"inputTokens\":13400,\"outputTokens\":3600,\"cacheCreationTo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the totals carry the token sums with the repeated message id counted once, the priced cost and the cache hit ratio -- expected {\"samples\":3,\"inputTokens\":13400,\"outputTokens\":3600,\"cacheCreationTo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ },
+ {
+  "id": "m2547-usage-by-project-ranks-cheapest-first",
+  "firstPass": "killed",
+  "scenario": "rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window",
+  "check": "(1) byProject lists the dearer project first with its name and the same measures -- expected [{\"projectId\":\"384b78a9-5556-435a-9a8f-32295f3db19e\",\"projectName\":\"usage-b-476605-mwue8fuf-2\",\"samples\":1,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) byProject lists the dearer project first with its name and the same measures -- expected [{\"projectId\":\"49e6608a-cd67-4440-8fe8-d2c18b9d7086\",\"projectName\":\"usage-b-476710-mwue8r2n-2\",\"samples\":1,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) byProject lists the dearer project first with its name and the same measures -- expected [{\"projectId\":\"6741d345-73b3-4389-919c-f6ed708e579c\",\"projectName\":\"usage-b-476815-mwue92bo-2\",\"samples\":1,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ },
+ {
+  "id": "m2548-usage-since-is-not-floored-at-a-year",
+  "firstPass": "killed",
+  "scenario": "rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window",
+  "check": "(5) a since older than a year is floored at about a year back -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) a since older than a year is floored at about a year back -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) a since older than a year is floored at about a year back -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ },
+ {
+  "id": "m2549-usage-task-partition-without-a-project-filter",
+  "firstPass": "killed",
+  "scenario": "rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window",
+  "check": "(3) the task partition is not added without a project filter -- expected [false,false] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the task partition is not added without a project filter -- expected [false,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the task partition is not added without a project filter -- expected [false,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ },
+ {
+  "id": "m2550-usage-project-filter-is-ignored",
+  "firstPass": "killed",
+  "scenario": "rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window",
+  "check": "(2) a project filter narrows the totals and every breakdown to that project and echoes it -- expected [\"53b49716-da08-4183-b17e-5f1046225a8d\",{\"samples\":2,\"inputTokens\":3400,\"outputTokens\":1600,\"cache",
+  "error": "TypeError: Cannot read properties of undefined (reading 'costUsd') |     at money (fil<repo>/judge/scenarios/b1-rest-r6-usage.mjs:9:51) |     at Object.run (fil<repo>/judge/scenarios/b1-rest-r6-usage.",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) a project filter narrows the totals and every breakdown to that project and echoes it -- expected [\"6d9bf20f-32fb-4935-88e4-123e963dd9d5\",{\"samples\":2,\"inputTokens\":3400,\"outputTokens\":1600,\"cache",
+     "error": "TypeError: Cannot read properties of undefined (reading 'costUsd') |     at money (fil<repo>/judge/scenarios/b1-rest-r6-usage.mjs:9:51) |     at Object.run (fil<repo>/judge/scenarios/b1-rest-r6-usage."
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) a project filter narrows the totals and every breakdown to that project and echoes it -- expected [\"cccda192-dc7d-4235-9473-31ed8a0e6688\",{\"samples\":2,\"inputTokens\":3400,\"outputTokens\":1600,\"cache",
+     "error": "TypeError: Cannot read properties of undefined (reading 'costUsd') |     at money (fil<repo>/judge/scenarios/b1-rest-r6-usage.mjs:9:51) |     at Object.run (fil<repo>/judge/scenarios/b1-rest-r6-usage."
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ }
+]

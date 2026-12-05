@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  db-legacy-questions-table-created-at-boot  a DB with no questions table gets one at boot with a working ask, answer and pull cycle  (5 checks, 9491ms)
+FAIL  db-legacy-questions-columns-migrate-in-place  a questions table without read_at, acknowledged_until, type, filed_by_session_id or fulfillment_target opens in place: old rows keep their answers, new columns read null or the decision default, and the human writes and pulls work on them  (22 checks, 17847ms)
+        x a never-read row reads readAt null and keeps its snooze, state and body -- expected [null,"2099-01-01T00:00:00.000Z","pending","pure blocker, no options"] got ["2026-01-01T00:00:00.000Z","2099-01-01T00:00:00.000Z","pending","pure blocker, no options"]
+        x mark-read reports the id it updated -- expected [200,{"updated":["94336e21-e07b-4a05-b5ca-2389cd770fa6"]}] got [200,{"updated":[]}]
+
+1/2 scenarios green (stopped at first red: --bail), 27 checks, 0 skipped
+
+--- stderr ---
+(node:17548) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

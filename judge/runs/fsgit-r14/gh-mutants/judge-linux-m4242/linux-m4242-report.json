@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4242-a-fresh-install-gets-an-empty-snapshot",
+  "firstPass": "killed",
+  "scenario": "db-backup-a-boot-snapshots-an-existing-database-with-the-data-a-crash-left-in-the-write-ahead-log-and-a-fresh-install-writes-none",
+  "check": "(fresh install) the first boot of an empty home wrote no snapshot -- expected [] got [\"loom-2026-12-03T05-45-22.535Z.db\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(fresh install) the first boot of an empty home wrote no snapshot -- expected [] got [\"loom-2026-12-03T05-45-26.429Z.db\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(fresh install) the first boot of an empty home wrote no snapshot -- expected [] got [\"loom-2026-12-03T05-45-30.282Z.db\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bc41944950d877c047ee6a4f2e4f3b02902c229",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-03T05:45:04.515Z"
+ }
+]

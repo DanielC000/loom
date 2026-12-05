@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-companion-status-of-a-disabled-companion-never-reads-alerting-or-home-refused-and-reads-both-again-when-re-enabled  a companion that reached alerting after twenty turns without a reply and whose telegram home binding was PLANTED flagged non-private reads alerting and homeRouteRefused true, the same companion switched off by PUT enabled false is still listed with its turn counters and reads both false, and switched back on reads both true again  (10 checks, 21415ms)
+        x (setup) the enabled companion reads alerting with twenty owed and its planted-flagged home refused -- expected [true,true,20,true] got [true,true,20,false]
+        x (5) the re-enabled companion reads alerting and its refused home again with the same counters -- expected [true,true,true,21,21] got [true,true,false,21,21]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:24412) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-companion-status-of-a-disabled-companion-never-reads-alerting-or-home-refused-and-reads-both-again-when-re-enabled: kept <home>\AppData\Local\Temp\judge-failures\rest-companion-status-of-a-disabled-companion-never-reads-alerting-or-home-refus-1796118712727.log
+
+EXIT=1

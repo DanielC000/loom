@@ -1,0 +1,38 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+
+disallowed-methods = [
+    { path = "std::fs::read", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::read_to_string", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::write", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::read_dir", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::create_dir", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::create_dir_all", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::remove_file", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::remove_dir", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::remove_dir_all", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::rename", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::copy", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::metadata", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::symlink_metadata", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::canonicalize", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::File::open", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::File::create", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::fs::OpenOptions::open", reason = "blocking fs in async code: go through the FsBudget wrappers (rulebook 14)" },
+    { path = "std::process::Command::spawn", reason = "blocking child in async code: use tokio::process inside containment (rulebook 14)" },
+    { path = "std::process::Command::output", reason = "blocking child in async code: use tokio::process inside containment (rulebook 14)" },
+    { path = "std::process::Command::status", reason = "blocking child in async code: use tokio::process inside containment (rulebook 14)" },
+    { path = "std::process::Child::wait", reason = "blocking child in async code: use tokio::process inside containment (rulebook 14)" },
+    { path = "std::process::Child::wait_with_output", reason = "blocking child in async code: use tokio::process inside containment (rulebook 14)" },
+    { path = "std::net::TcpStream::connect", reason = "blocking socket in async code: use tokio::net (rulebook 14)" },
+    { path = "std::thread::sleep", reason = "blocking sleep in async code: use tokio::time (rulebook 14)" },
+    { path = "std::env::var", reason = "the process environment is read once, in loom::env::Env::read (rulebook 14)" },
+    { path = "std::env::var_os", reason = "the process environment is read once, in loom::env::Env::read (rulebook 14)" },
+    { path = "std::env::vars", reason = "the process environment is read once, in loom::env::Env::read (rulebook 14)" },
+    { path = "std::env::vars_os", reason = "the process environment is read once, in loom::env::Env::read (rulebook 14)" },
+    { path = "std::env::set_var", reason = "the daemon never changes its own environment (rulebook 14)" },
+    { path = "std::env::remove_var", reason = "the daemon never changes its own environment (rulebook 14)" },
+    { path = "std::env::home_dir", reason = "reads HOME or USERPROFILE live: the user home comes from loom::env::Env (rulebook 14)" },
+    { path = "std::env::temp_dir", reason = "reads TMPDIR, TMP or TEMP live: a test uses CARGO_TARGET_TMPDIR, the daemon uses its home (rulebook 14)" },
+]

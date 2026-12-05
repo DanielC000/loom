@@ -1,0 +1,71 @@
+RAM-GATE FreePhysicalMemory=13794528KB min=2621440KB waited=3s at 2026-12-03T09:58:55.696Z
+chunk 29/40: 28 of 1118 scenarios
+audit-requests-list
+db-legacy-tasks-oldest-shape-backfills-and-keeps-cas
+db-mainline-boot-first-sight-on-a-stray-branch-with-a-resolvable-default-stays-unseeded-and-files-one-low-event-once
+db-fresh-home-seeds-the-companion-profile-and-agent-once
+db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor
+db-setup-home-seeds-one-reserved-platform-home-with-its-lead-operator-and-checklist-and-a-reboot-adds-nothing
+merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second
+skills-a-planted-manifest-cannot-delete-outside-the-skills-directory-or-turn-injection-off
+vault-write-commits-when-the-vault-folder-is-spelled-another-way-and-still-backs-off-for-a-real-subfolder
+merge-quarantine-boot-heals-a-torn-final-latch-named-at-its-own-repository-s-key-in-place-without-leaving-a-second-file
+report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one
+mcp-memory-expires-at-is-validated-patched-annotated-and-never-hides-the-note-from-reads
+mcp-startup-mode-cycles-is-human-only-and-bounded
+mcp-memory-write-flags-a-near-duplicate-of-another-note-only-on-a-new-key
+merge-gate-interval-counter-resets-after-a-green-periodic-gate
+pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones
+pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note
+merge-gate-interval-owed-state-last-failure-and-gate-next
+rest-sessionenv-is-masked-on-the-platform-and-setup-home-reads
+rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell
+rest-web-bundle-names-the-bundle-index-html-references
+rest-skill-file-diff-and-file-resolve-keep-a-diverged-reference-file-or-take-the-shipped-one-and-refuse-stale-hashes-and-untracked-paths
+contract-responses-auditor
+e2e-gateway-remote-vault-and-attachments
+main-moved-outside-loom-files-a-high-alert-at-the-next-landing
+worker-redirect-flushes-queue
+seq-gate-queue
+hook-token-bound-to-session
+
+(node:8720) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (15 checks, 22690ms)
+PASS  db-legacy-tasks-oldest-shape-backfills-and-keeps-cas  a tasks table with none of the migrated columns opens in place: version backfills to 1 and gates edits by compare-and-set, merge and deferral provenance read null and are never invented, a hold gains a human holder, and deferred defaults off and survives omitted patches  (19 checks, 9423ms)
+PASS  db-mainline-boot-first-sight-on-a-stray-branch-with-a-resolvable-default-stays-unseeded-and-files-one-low-event-once  a project whose repo is checked out on a branch other than its resolvable default has no watermark seeded at boot and gets one low first-sight-declined event naming both branches, and a second boot files nothing more  (5 checks, 6270ms)
+PASS  db-fresh-home-seeds-the-companion-profile-and-agent-once  a fresh home carries one Companion profile (assistant role, restricted tools, a description and an icon) and one Companion agent in the Platform home bound to it with a light persona prompt and listed after the operator, with no session or companion config created; a further boot seeds neither again and keeps a customised profile and agent prompt  (11 checks, 3491ms)
+PASS  db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor  a worker's done report held behind a busy manager that then recycles itself is re-stored as a queued message naming the successor with the worker still the sender, the old stored message is marked delivered as superseded, and the successor receives the report exactly once while the predecessor never does after its recycle  (7 checks, 44049ms)
+PASS  db-setup-home-seeds-one-reserved-platform-home-with-its-lead-operator-and-checklist-and-a-reboot-adds-nothing  a fresh install without the dev flag has exactly one reserved project, the Platform home bound to the data directory, holding an operator agent named Platform bound to the platform-lead profile with the lead prompt, pinned as the lead by id, with the five-card getting-started checklist on the backlog column, and a reboot adds no project, no agent and no card  (12 checks, 4250ms)
+PASS  merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second  the latch of a registered repository D that is missing, filed under a name that is not its key and recording the key of a registered repository E, is left byte for byte, E's torn latch at its own key is left as written and not healed, and E is still held with D's token through the list  (5 checks, 4040ms)
+PASS  skills-a-planted-manifest-cannot-delete-outside-the-skills-directory-or-turn-injection-off  a manifest committed in the repository naming a path that climbs out of .claude/skills, an empty name or a dot is not pruned (a sibling directory and the repo's own skill survive, neither entry is written back), and a manifest holding a non-list record for another session does not stop the session's skills being delivered  (11 checks, 12395ms)
+PASS  vault-write-commits-when-the-vault-folder-is-spelled-another-way-and-still-backs-off-for-a-real-subfolder  a vault write commits its note when the vault folder, itself the root of its repository, is spelled with the extended-length prefix, in a different letter case, or through a junction, and writes without committing when the vault is a plain subfolder of a bigger repository  (5 checks, 3667ms)
+PASS  merge-quarantine-boot-heals-a-torn-final-latch-named-at-its-own-repository-s-key-in-place-without-leaving-a-second-file  a torn final latch file named at the key of a registered repository that is present is rewritten in place at boot into a placeholder latch naming that repository, the repository is held, and after a restart there is still exactly one file for its key  (2 checks, 5329ms)
+PASS  report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one  a manager asleep holds the copies of a worker's progress report and its later done report; reading the latest report with worker_report_get drops only that copy, an unrelated queued message survives, reading the earlier report by id drops that copy too, re-reading changes nothing, the dropped copies' stored messages are marked handed off, and a third worker's unread report still reaches the manager  (18 checks, 97413ms)
+PASS  mcp-memory-expires-at-is-validated-patched-annotated-and-never-hides-the-note-from-reads  memory_write refuses an unparseable or over-long expiresAt storing nothing and accepts a good one, keeps it when omitted on a later write, clears it on an empty string, answers expiryStatus only for a set date with alreadyExpired only for a past one, and memory_read and memory_list return an expired note whole annotated expired true beside expired false for a live one  (16 checks, 7968ms)
+PASS  mcp-startup-mode-cycles-is-human-only-and-bounded  permission.startupModeCycles is bounded 0..20 on the human route and refused on every agent route (a manager's project_update, the Setup Assistant's configure and update, the Lead's set), and the Lead may not unset it by key, by prefix or by replace  (33 checks, 18715ms)
+PASS  mcp-memory-write-flags-a-near-duplicate-of-another-note-only-on-a-new-key  memory_write of a new key whose text nearly repeats another note answers nearDuplicateStatus naming that note, while an unrelated note, an update to an existing key and short generic notes carry none  (11 checks, 8587ms)
+PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 111860ms)
+PASS  pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones  the Platform Lead's last idle nudge before it is silenced ends with one linked-fixes line naming exactly the open escalation whose fix card landed, in singular wording  (9 checks, 27078ms)
+PASS  pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note  a merge whose gate fails with one FAIL line is refused with the bare reason build gate failed and a gateDetail naming the failed step, the failing test, a count of one, the stderr tail, exit code 1, no signal and no timeout, and the manager's one rejection note carries the step, the failing test, the output tail and the steps line without a multi-match caveat; a gate with no recognisable marker names no failing test and says why; a gate with two FAIL lines names the last one and says one of two matching lines  (13 checks, 77835ms)
+PASS  merge-gate-interval-owed-state-last-failure-and-gate-next  a red periodic gate refuses the landing without advancing the counter and leaves a gate owed and the failure on the status route, the owed gate runs on the next landing and clears both, and gate-next owes the next landing a gate under a wide interval  (14 checks, 93268ms)
+PASS  rest-sessionenv-is-masked-on-the-platform-and-setup-home-reads  the reserved homes' GET /api/platform/home and /api/setup/home mask a stored sessionEnv at the same length and keep the other config verbatim  (15 checks, 3391ms)
+PASS  rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell  the trusted-proxy listener serves the web shell and its assets to a trusted Host with no token (and a client-router deep link, and HEAD /), never an API path, an MCP path or another method, still needs the trusted Host and Origin and refuses Funnel, serves nothing outside the web dist or a dotfile inside it, and is not rate limited for static bytes  (16 checks, 3927ms)
+PASS  rest-web-bundle-names-the-bundle-index-html-references  GET /api/web-bundle answers 200 with exactly {webBundle} naming the entry script the built index.html references (never the stylesheet, never the first file on disk), agrees with GET /api/deploy-status, follows a rebuild, and reports null for a dist with no index.html and for a dist that is gone  (6 checks, 2241ms)
+PASS  rest-skill-file-diff-and-file-resolve-keep-a-diverged-reference-file-or-take-the-shipped-one-and-refuse-stale-hashes-and-untracked-paths  the update-diff of a bundled skill lists SKILL.md first and each reference file with only its path and two flags; a reference file edited beside an older base reads customized with an update available and file-diff serves its three versions with a shipped hash; taking mine leaves the file byte-identical, sets that file's base to the shipped text and leaves SKILL.md's store copy untouched, writes no backup and clears the update flag while it stays customized; taking shipped overwrites only that file, backs the edit up and reads in sync; a wrong hash is a 409 that names the current hash and changes nothing for either take; SKILL.md, an in-sync file, a missing path, a bad take and a missing hash are refused, traversal and untracked and ./-spelled paths are 404s  (23 checks, 2045ms)
+PASS  contract-responses-auditor  the auditor's session, request, repo and transcript reads answer with their full pinned response shapes  (7 checks, 11885ms)
+PASS  e2e-gateway-remote-vault-and-attachments  vault raw files and request attachments are refused without a gateway token and served with exact bytes and hardening headers with one; HEAD sizes without a body  (23 checks, 9219ms)
+        > callSettled merge-hardening.mjs:16<-merge-hardening.mjs:23 worker_merge_confirm: answered 4430ms
+        > callSettled merge-hardening.mjs:16<-merge-hardening.mjs:29 worker_merge_confirm: answered 4723ms
+PASS  main-moved-outside-loom-files-a-high-alert-at-the-next-landing  a commit made on main outside Loom after a landing leaves the next landing in place but files one high mainline_moved_outside_loom alert naming the branch  (7 checks, 56551ms)
+PASS  worker-redirect-flushes-queue  worker_redirect discards superseded queued direction and leaves exactly one authoritative entry  (3 checks, 33765ms)
+        > callSettled seq-gates.mjs:164<-seq-gates.mjs:71 worker_merge_confirm: answered 10031ms
+        > callSettled seq-gates.mjs:164<-seq-gates.mjs:71 worker_merge_confirm: answered 10200ms
+PASS  seq-gate-queue  seeded gate-queue sequences (seeds 20261122,20261123, one fixed round plan per seed, every command kind per seed): the cap, arrival order, a strict cancel of a queued op, the retain-window replay, a merge reusing a worker's own green self-check, and a merge racing a run for the cap  (46 checks, 191247ms)
+PASS  hook-token-bound-to-session  a hook credential drives only its own session, is not an MCP credential, and is never logged  (11 checks, 5088ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 364 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 29/40 EXIT=0
+EXIT=0

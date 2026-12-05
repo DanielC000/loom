@@ -1,0 +1,49 @@
+# Card b39d3187, step 1: classification of every `callSettled` call site (no code changed)
+
+`callSettled` (`judge/lib/client.mjs:68`) calls, and on `{status:"pending"}` sleeps 1 s and calls again with the same args. 98 call sites, read one by one (`grep -rnE "callSettled\(" judge`): 59 `worker_merge_confirm`, 33 `merge_batch`, 4 `deploy`, 1 generic (`lib/contract.mjs:19`, reached only from `contract-responses-orchestration.mjs:56` with `settled:true`, tool `worker_merge_confirm`). `callVerdictAcrossLatch` (`client.mjs:84`) has no caller outside `client.mjs` (grep over `judge/`); it is dead.
+
+All reference line numbers are the reference copy under `packages/daemon/src` in this worktree.
+
+## What the reference does on a second call
+
+- `worker_merge_confirm` -> `confirmWorkerMergeTracked` -> `pendingOps.attach` (`sessions/service.ts:28162`), key `merge:<workerSessionId>`, sync wait `SYNC_ATTACH_BUDGET_MS` = 12 s (`pending-ops.ts:974`). Retention: `retainMs` + `retainVerdictUntilSuperseded` + identity (`service.ts:28377-28388`). A second call while the op RUNS attaches to it (attach-idempotent). After it settles, a second call replays the verdict only if `usableRetainedHit` says so (`pending-ops.ts:407`); an outcome in `NEVER_CACHED_OUTCOMES` (`pending-ops.ts:77`: squash-refused, quarantined, solo-merge-transient, gate-owed, worktree-dirty, stale-base, policy-refused, ff-unverified, post-gate-error, ...) is never replayed, so the second call starts a FRESH merge. A cacheable outcome (merged, an ordinary red `rejected` gate) is replayed while the branch head is unchanged.
+- `merge_batch` -> `mergeBatchTracked` (`service.ts:24477`) -> `pendingOps.attach` at `25863` (batch key, same retention opts at `26023-26024`, `classifyOutcome` maps cancelled / branch-diverted / unverified to never-cached outcomes). BUT every early-return path (`24728-24790`, `24918`, `24945`, `25498-25650`, `25788`, `25838`) runs `runFallback` (defined `24635`) BEFORE any attach exists: a second call re-runs that and starts real per-branch confirms again. So a batch is attach-idempotent only while its attach op is running, and never when it settled with a fallback/refusal verdict.
+- `deploy` -> `deployOwnProject` (`service.ts:6364`): a plain async method, no `pendingOps.attach`, answers `{deployed, reason?, exitCode?, outputTail?, opId?}` in one call (MCP wrapper `mcp/orchestration.ts:5762-5800` just `ok(r)`). It never answers `status:"pending"`, so `callSettled` never loops on it today, and a second call WOULD run the deploy command again (no dedupe; `@decision bed91595`).
+
+## Classes
+
+| class | tool | pending protocol | 2nd call attach-idempotent | can read a never-cached outcome | proposed replacement |
+|---|---|---|---|---|---|
+| **D** | `deploy` | none (sync result) | no (`service.ts:6364`) | n/a (no cache) | plain `call` |
+| **S-fast** | `worker_merge_confirm`, the op answers inside 12 s (no gate or a fast `PASS`/`FAIL` command), verdict is landing / ordinary red gate | yes, never reached | yes while running; cached after | only where the scenario asserts a refusal (see S-refusal) | `callSettled` rewritten as: call once; a non-pending answer returns as it is (this is every one of these sites in practice) |
+| **S-refusal** | `worker_merge_confirm`, scenario asserts a never-cached verdict (squash-refused, quarantine, transient, gate-owed, dirty tree, stale base, ...) | yes | NO after settle | yes, by construction | same rewritten `callSettled`; on `pending` it never calls again. It reads `gate_status(opId)` until settled, and if the settled outcome is one the daemon never replays it throws (naming the REST route `soloVerdictOfOp`, `lib/verdict-of-op.mjs`) instead of re-calling; the sites that can really go pending move to `soloVerdictOfOp` |
+| **S-long** | `worker_merge_confirm`, the scenario holds the gate on purpose (the answer is expected after the 12 s wait) and awaits it in the background | yes, exercised | yes while running; verdict landed or red = cached | no (outcomes asserted are landed / gate-red) | rewritten `callSettled`: one call; on `pending`, poll `gate_status(opId)` (read-only) to `settled`; the settled gate outcome is cacheable -> ONE re-call that must carry the same `opId` (a different opId throws) |
+| **B-fast** | `merge_batch`, answers inside 12 s | yes, never reached | no (fallback runs before attach on early paths) | yes (`batch-head-moved`, `landed-content-diverged`, ff-unverified, quarantined) | rewritten `callSettled` (call once; non-pending returned as is) |
+| **B-pending** | `merge_batch`, op outlasts 12 s (`b1-merge:177` 15 s gate; `b1-db-r13-batch:57-68` held gate; merge-quarantine raises) | yes | while the attach op runs only | yes | `batchVerdictOfOp` (`lib/verdict-of-op.mjs`): one call, `gate_status(opId)` poll, never a second `merge_batch`; where a scenario reads batch fields (`ok`, `landed`, `fallback`) that gate_status does not carry, it either asserts them from the answer when not pending or from `gate_status` + events (as `merge-quarantine` already does) |
+
+## Per call site (file:line -> class)
+
+`worker_merge_confirm` (59):
+- S-fast, landing / red gate / no-gate, answers at once (no hold, no slow gate in the file): `fsgit.mjs:62`; `b1-db-r2-landing:29,39,49,61`; `b1-db-r6-killedit:95`; `b1-db-r8-merge:25`; `b1-fsgit-r2-landing:77,142`; `b1-fsgit-r4-gatetip:129`; `b1-git-vault-spill-survivors:105,116`; `b1-idle-r5-purge:132`; `b1-mcp-r1-manager:233,241`; `b1-mcp-r6-companion:31`; `b1-mcp-r7-gates:65`; `b1-merge:50,73,83,109`; `b1-persistence-survivors:25,67`; `b1-pty-r3-merge:34,44,50,106,109,113,119`; `b1-pty-r3-purge:63`; `b1-pty-r4-gate:21,25,40`; `b1-pty-r4-nudge:81,102`; `b1-pty-r5-merge:25,31`; `b1-reach:52,105,113,133`; `contract-landings:27`; `merge-hardening:15,54,59`; `orch-worker-tools:29,60,256`; `orchestration:38,86`; `contract-responses-orchestration:56` via `pinCall` settled. Of these the ones whose assertion is a refusal that is never cached (S-refusal, so `refused` / `squashRefused` / `quarantined` / gate-owed / dirty / stale-base verdicts): `b1-reach:105`, `merge-hardening:54`, `b1-pty-r3-merge:44,109`, `b1-fsgit-r4-gatetip:129`, `b1-db-r8-merge:25`, `b1-fsgit-r2-landing:77`. I will confirm each one's asserted field by reading it before editing (not yet done for the whole list: the S-fast / S-refusal split above is by file-level reading, and the per-site split is the first thing step 2 settles).
+- S-refusal on a latched repo: `merge-quarantine:45` (the shared `confirm` helper; 2 call paths), `merge-quarantine:220` (already the case 0a592654 handled: raise by `soloVerdictOfOp`, refusals answer at once).
+- S-long (gate held on purpose, answer awaited in the background): `b1-idle-r2-parks:91,128`; `b1-idle-r6-merge:20`; `b1-reach:269`; `seq-gates:146` (fast) and `seq-gates:163` (a gate racing a `run_gate`, may queue behind it past 12 s).
+
+`merge_batch` (33): B-fast: `b1-db-r15-ffunverified:19,28`; `b1-db-r2-landing:71`; `b1-db-r8-merge:38`; `b1-fsgit-r1-refusals:93,146,170,178,209,222`; `b1-fsgit-r5-forkbatch:26`; `b1-fsgit-r5-latelanding:29,95,100`; `b1-idle-r5-purge:181`; `b1-mcp-r1-manager:235`; `b1-merge:111,124,148,156,168`; `contract-landings:44`; `b1-fsgit-r4-batch:13` and `b1-fsgit-r4-hold:11` (a `batch(f, ...ws)` helper each). B-pending: `b1-merge:177` (15 s gate, then main moves; asserts `fallback` with `started:true`), `b1-db-r13-batch:9` (helper; held gate, `first` and `second` called concurrently on purpose to assert one attach, with a raw call between), and `merge-quarantine:132,274,280,367,373,415,419` (already read via `batchVerdictOfOp` for the raise; the refused / again calls answer at once).
+
+`deploy` (4): D: `orch-admin-tools:174,180,185,186`.
+
+## Not decided yet, to settle in step 2 after approval
+
+1. `b1-db-r13-batch` deliberately calls the same batch twice at once to prove one attach; that proof is the overlap and must stay as two calls, so it keeps raw `call` for both and only the verdict read changes.
+2. `merge-quarantine` still has its own two helper uses (`confirm` at `:45`); they become the shared rewritten `callSettled` unchanged in effect.
+3. Whether a `pending` answer from `worker_merge_confirm` can have its full `ConfirmMergeResult` read without re-calling: `gate_status(opId)` gives the gate-level verdict, not the result (the result is delivered once, via attach's consume-on-read). So for S-long the one re-call after a cacheable settle is safe only if the settled outcome is cacheable, and the rewrite refuses to re-call otherwise.
+4. Follow-up (b) of the card: no scenario asserts `freshMint` / `cacheHit` of a `worker_merge_confirm` result (reference `mcp/orchestration.ts:84-150`); step 2 proposes pinning them where a scenario already makes the call (`b1-merge:73,83`, `b1-pty-r3-merge:106-113`: the re-confirm after a landing is a cache hit, a first call after a changed branch is a fresh mint).
+
+## Proposed changes after approval
+
+1. `client.mjs`: `callSettled` makes ONE `call`; non-pending is returned; `pending` is resolved only by the read-only `gate_status(opId)` poll, with the never-replayed rule above; a different opId throws; delete `callVerdictAcrossLatch`.
+2. `lib/verdict-of-op.mjs`: generalise `batchVerdictOfOp` / add a `pollSettled(orch, opId)` shared by both (no third mechanism).
+3. `orch-admin-tools.mjs:174-186`: `callSettled` -> `call`.
+4. `b1-merge:177`, `b1-db-r13-batch`: B-pending sites onto `batchVerdictOfOp`.
+5. Selftest `tools/verdict-of-op-selftest.mjs` extended (or a sibling) with a fake client over every class: the mutating call exactly once, a different opId throws, a settle between ticks, a settle before the first answer, null answers.
+6. Re-run every changed caller filtered on Windows and on a NEW WSL LF tree (batch scenarios Windows only), plus every mutant whose filter names a changed scenario, rule 3 with `--log-dir`; new mutants m3561-m3580.

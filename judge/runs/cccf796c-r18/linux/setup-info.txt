@@ -1,0 +1,10 @@
+tip f6c6f4a2f (git archive with core.autocrlf=false core.eol=lf)
+git git version 2.34.1 node v22.22.1 pnpm 10.6.4
+text files with CR (grep -rlI): 7
+install.ps1
+spikes/pty-host/corpus/linux-acceptEdits.bin
+spikes/pty-host/corpus/linux-auto.bin
+spikes/pty-host/corpus/linux-plan.bin
+spikes/pty-host/corpus/windows-acceptEdits.bin
+spikes/pty-host/corpus/windows-auto.bin
+spikes/pty-host/corpus/windows-plan.bin

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3120-a-temp-latch-in-any-name-is-read-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched",
+  "check": "(lax) the record under `.tmp-foo` is not armed: its folder is not listed -- expected undefined got {\"id\":\"36e425919d2aff819e9ce662\",\"ids\":[\"36e425919d2aff819e9ce662\"],\"repoPath\":\"<home>\\\\AppData\\\\Loca",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(lax) the record under `.tmp-foo` is not armed: its folder is not listed -- expected undefined got {\"id\":\"64745f56bbb81f812db2ee1f\",\"ids\":[\"64745f56bbb81f812db2ee1f\"],\"repoPath\":\"<home>\\\\AppData\\\\Loca",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(lax) the record under `.tmp-foo` is not armed: its folder is not listed -- expected undefined got {\"id\":\"79a2249332857a184aa41449\",\"ids\":[\"79a2249332857a184aa41449\"],\"repoPath\":\"<home>\\\\AppData\\\\Loca",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "088814d92007a6039575ef567b2e92d29b21ca08",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T11:18:21.897Z"
+ },
+ {
+  "id": "m3121-a-safety-temp-latch-is-never-read-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched",
+  "check": "(safety) the record under `.tmp-safety-<pid>-<hex>` is armed: its folder is listed once -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(safety) the record under `.tmp-safety-<pid>-<hex>` is armed: its folder is listed once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(safety) the record under `.tmp-safety-<pid>-<hex>` is armed: its folder is listed once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "088814d92007a6039575ef567b2e92d29b21ca08",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T11:18:21.897Z"
+ }
+]

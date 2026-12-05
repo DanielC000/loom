@@ -1,0 +1,5 @@
+mem=4188660
+OK   m2995-a-main-latch-read-at-boot-is-not-armed-at-the-key-its-own-scalar-field-recorded  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own: x (reboot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected ["4df5b1a43b960adf85f9291f","7755b58c04cfd92fc7261  37s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

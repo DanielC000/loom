@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-fsgit-r5-forkbatch.mjs:26<-runner.mjs:280 merge_batch: answered 10295ms
+FAIL  merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest  a merge_batch of one worker cut from the mainline and one cut from an unrelated branch the mainline never incorporated lands the first and drops the second naming the fork-point divergence, that recycling cannot clear it and that a fresh worker is the remedy, without aborting the batch or touching the checkout  (5 checks, 77574ms)
+        x (D) the stray is left to its own confirm with a reason naming the divergence, that recycling cannot clear it, and a fresh worker -- [{"workerSessionId":"42483cc8-a48a-4ee3-a495-f36dd9e73c83","reason":"loom/36985a70ddce: this worker's branch was cut from 1e8b5751, which is not an ancestor of the current batch lineage (782f8de2) — the canonical checkout moved to a different lineage while this worker was unmerged. This cannot be cleared by recycling or rebasing this worker. Remedy: either switch the canonical checkout back to the branch this worker was cut from, or re-dispatch the work on a fresh worker cut from the current mainline (e.g. cherry-pick these commits there).","started":true}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:43568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest-1796136606587.log
+
+EXIT=1

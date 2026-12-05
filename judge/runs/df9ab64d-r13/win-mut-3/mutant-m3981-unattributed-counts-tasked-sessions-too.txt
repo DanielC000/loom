@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed  after a manager, two tasked workers, a review worker of one of those tasks and a plain session append usage to their transcripts and exit, GET /api/usage/sessions/history with taskBreakdown for the project ranks the tasks by cost with their title and column, sums the review worker into the task it reviewed, puts the manager's usage under orchestrationOverhead and the plain session's under unattributed, the three together equal the totals, and each session reports its role  (11 checks, 34106ms)
+        x (3) the plain session's usage is the whole unattributed bucket -- expected {"samples":1,"inputTokens":800,"outputTokens":100,"cacheCreationTokens":0,"cacheReadTokens":0,"costUsd":0.0039,"cacheHitRatio":0} got {"samples":4,"inputTokens":7800,"outputTokens":1700,"cacheCreationTokens":100,"cacheReadTokens":1000,"costUsd":0.049575,"cacheHitRatio":0.11235955056179775}
+        x (4) the task rows, the overhead and the unattributed bucket sum to the totals -- expected {"samples":5,"inputTokens":12800,"outputTokens":2700,"costUsd":0.079575} got {"samples":8,"inputTokens":19800,"outputTokens":4300,"costUsd":0.12525}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:7056) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed: kept <home>\AppData\Local\Temp\judge-failures\rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overh-1796177873255.log
+
+EXIT=1

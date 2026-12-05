@@ -1,0 +1,6 @@
+OK   m1420-inert-diff-needs-only-one-docs-path  exit=1  killed by merge-gate-runs-for-every-diff-not-provably-inert: x every one of them merged through a real gate run -- expected [] got ["(C) docs plus one source file: merged=true gateRan=false commandRan=false reas  218s
+OK   m1421-inert-diff-accepts-an-empty-diff  exit=1  killed by merge-gate-runs-for-every-diff-not-provably-inert: x (D) an empty diff is not read as inert: the gate command ran -- expected true got false  218s
+OK   m1422-inert-prefix-matches-without-its-slash  exit=1  killed by merge-gate-runs-for-every-diff-not-provably-inert: x every one of them merged through a real gate run -- expected [] got ["(G) docs-internal/ and docsfoo.md: merged=true gateRan=false commandRan=false   219s
+OK   m1423-inert-allowlist-takes-an-unknown-directory  exit=1  killed by merge-gate-runs-for-every-diff-not-provably-inert: x every one of them merged through a real gate run -- expected [] got ["(E) an unknown top-level directory: merged=true gateRan=false commandRan=false  218s
+
+4/4 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

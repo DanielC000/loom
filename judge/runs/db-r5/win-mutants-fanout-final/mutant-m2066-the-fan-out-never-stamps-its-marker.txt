@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-boot-fans-the-grants-of-a-profile-out-to-its-agents-once-keeping-only-what-each-project-reaches  a database that still holds credential grants on its profiles and none on its agents is migrated at boot so each agent holds its profile's connections and capabilities united with its own, minus connections scoped to another project and with a capability's cross-project binding stripped but its slug kept, the summary records the moved, dropped, stripped and dangling grants and the orphan profile, a null-role profile's fanned-out grants are recorded as exempt, and a second boot changes nothing  (22 checks, 5704ms)
+        x the marker is stamped and the summary lists the three bound agents of the granting profile -- expected ["string",1,false,3] got ["object",1,false,3]
+        x the notice marker is stamped -- expected "string" got "object"
+        x a second boot does not run the fan-out again, the edit survives and the others are unchanged -- expected [[["976c561d-f8a7-4ec1-89b9-b175649e851d"],[{"slug":"cap-x","connectionId":"b80abe0c-abf3-4287-ab95-ab372d3e8fd5"},{"slug":"cap-y"}]],[["976c561d-f8a7-4ec1-89b9-b175649e851d"],[{"slug":"cap-x","connectionId":"b80abe0c-abf3-4287-ab95-ab372d3e8fd5"},{"slug":"cap-y"}]],[["976c561d-f8a7-4ec1-89b9-b17564 got [[["976c561d-f8a7-4ec1-89b9-b175649e851d","b80abe0c-abf3-4287-ab95-ab372d3e8fd5","conn-ghost-deleted"],[{"slug":"cap-x","connectionId":"b80abe0c-abf3-4287-ab95-ab372d3e8fd5"},{"slug":"cap-y"}]],[["976c561d-f8a7-4ec1-89b9-b175649e851d"],[{"slug":"cap-x","connectionId":"b80abe0c-abf3-4287-ab95-ab372d3
+
+0/1 scenarios green (stopped at first red: --bail), 22 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:10304) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

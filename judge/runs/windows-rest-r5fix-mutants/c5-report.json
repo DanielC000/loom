@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m2362-acknowledge-signals-no-frame",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-questions-signal-is-one-contentless-frame-per-inbox-change-and-none-for-a-no-op",
+  "check": "(3) acknowledging pushes one frame -- expected [200,[{\"t\":\"questions\"}]] got [200,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) acknowledging pushes one frame -- expected [200,[{\"t\":\"questions\"}]] got [200,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) acknowledging pushes one frame -- expected [200,[{\"t\":\"questions\"}]] got [200,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e79d6e611f82174d42607443c40594786feb621",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2363-mark-read-signals-even-when-nothing-changed",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-questions-signal-is-one-contentless-frame-per-inbox-change-and-none-for-a-no-op",
+  "check": "(2) marking it read again changes nothing and pushes none -- expected [200,{\"updated\":[]},[]] got [200,{\"updated\":[]},[{\"t\":\"questions\"}]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) marking it read again changes nothing and pushes none -- expected [200,{\"updated\":[]},[]] got [200,{\"updated\":[]},[{\"t\":\"questions\"}]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) marking it read again changes nothing and pushes none -- expected [200,{\"updated\":[]},[]] got [200,{\"updated\":[]},[{\"t\":\"questions\"}]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e79d6e611f82174d42607443c40594786feb621",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2364-questions-frame-carries-content",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-questions-signal-is-one-contentless-frame-per-inbox-change-and-none-for-a-no-op",
+  "check": "(1) a new Request pushes exactly one frame and it is exactly {t:questions} -- expected [{\"t\":\"questions\"}] got [{\"t\":\"questions\",\"count\":1}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a new Request pushes exactly one frame and it is exactly {t:questions} -- expected [{\"t\":\"questions\"}] got [{\"t\":\"questions\",\"count\":1}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a new Request pushes exactly one frame and it is exactly {t:questions} -- expected [{\"t\":\"questions\"}] got [{\"t\":\"questions\",\"count\":1}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e79d6e611f82174d42607443c40594786feb621",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2370-notice-dismiss-with-nothing-to-dismiss-signals-late",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-questions-signal-is-one-contentless-frame-per-inbox-change-and-none-for-a-no-op",
+  "check": "(5) a trailing quiet round after the last no-op sees no late frame either -- expected [] got [{\"t\":\"questions\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) a trailing quiet round after the last no-op sees no late frame either -- expected [] got [{\"t\":\"questions\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) a trailing quiet round after the last no-op sees no late frame either -- expected [] got [{\"t\":\"questions\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e79d6e611f82174d42607443c40594786feb621",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2365-new-request-signals-no-frame",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-questions-signal-is-one-contentless-frame-per-inbox-change-and-none-for-a-no-op",
+  "check": "(1) a new Request pushes exactly one frame and it is exactly {t:questions} -- expected [{\"t\":\"questions\"}] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a new Request pushes exactly one frame and it is exactly {t:questions} -- expected [{\"t\":\"questions\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a new Request pushes exactly one frame and it is exactly {t:questions} -- expected [{\"t\":\"questions\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e79d6e611f82174d42607443c40594786feb621",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ }
+]

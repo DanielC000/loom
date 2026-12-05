@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-confirm-never-caches-or-lands-a-verdict-the-worktrees-uncommitted-files-decided  a gate that leaves an uncommitted file in the worker's worktree is refused as gateWorktreeDirty during-gate whether it flipped the verdict to fail or to pass, the refusal is never cached and the re-call re-gates, a worktree already dirty before the gate is refused up front at confirm time with no gate run, and a clean pass merges and a clean fail is replayed  (11 checks, 149018ms)
+        x (A) after the worker discards the file the re-call re-gates (a second run), is not the first op's verdict, and merges -- expected [2,true,true,true] got [1,false,false,false]
+        x (B) the re-call re-gated for real, and on the clean tree the committed work genuinely fails -- expected [2,true,false,null,false] got [1,false,false,{"phase":"during-gate","detail":"uncommitted edits present when the gate settled"},false]
+        x (D) after cleanup the re-call gates once and merges (the refusal was not cached) -- expected [1,true,true] got [0,false,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:30344) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

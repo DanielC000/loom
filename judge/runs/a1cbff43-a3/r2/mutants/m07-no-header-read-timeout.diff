@@ -1,0 +1,12 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index d9491a1d0..7fde3543f 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -218,7 +218,6 @@ where
+     });
+     let served = hyper::server::conn::http1::Builder::new()
+         .timer(TokioTimer::new())
+-        .header_read_timeout(limits.headers)
+         .max_buf_size(MAX_HEADER_BYTES)
+         .serve_connection(io, service)
+         .with_upgrades()

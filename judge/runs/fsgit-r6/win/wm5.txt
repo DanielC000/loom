@@ -1,0 +1,5 @@
+mem=5532824
+OK   m2619-a-late-range-lands-without-a-gate-command  exit=1  killed (rule-3 confirmed) by merge-batch-retained-branch-without-its-branch-ref-or-the-project-gate-is-refused-naming-what-is-missing: x (no-gate) the confirm is refused as HELD because a late range lands only through the gated union, with main untouched and the branch at its tip -- e  537s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

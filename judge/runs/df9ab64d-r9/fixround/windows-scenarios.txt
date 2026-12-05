@@ -1,0 +1,9 @@
+(node:24292) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id  the archived list holds only stopped sessions of every project newest-archived first with project and agent names, pages with limit and offset and a clamped zero limit, falls back on an unparsable limit, filters by role and ignores an unknown role, the per-project archive is scoped and the by-id read resolves an archived session and refuses a live or unknown one  (23 checks, 27759ms)
+PASS  rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home  PUT /api/companion/home and the config routes' home field refuse an in-app chat owned by another session with the same 400 text and leave the stored home as it was, while the session's own chat, an unbound telegram chat and a non-numeric telegram id keep their own messages  (14 checks, 2352ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 37 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries

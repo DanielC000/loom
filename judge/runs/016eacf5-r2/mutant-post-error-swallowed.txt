@@ -1,0 +1,65 @@
+# card 016eacf5 run 'post-error-swallowed', commit b5b10ab7a57f98078caac1c818f99700ad9446f0, patch mutant-post-error-swallowed.diff
+# box MemAvailable: 11192288 kB
+## cargo test --locked -p loom-store --lib
+test session_nudge::tests::the_idle_policy_a_nudge_a_disposition_and_the_reset_each_touch_their_own_columns ... ok
+test session_write::tests::a_capability_patch_writes_only_the_columns_it_names ... ok
+test session_write::tests::a_lineage_patch_keeps_absent_fields_and_clears_null_ones ... ok
+test session_write::tests::a_setter_reports_whether_a_row_changed_and_bumps_last_activity ... ok
+test session_write::tests::a_sampler_split_into_read_then_write_admits_every_racer ... ok
+test session_write::tests::boot_recovery_returns_the_rows_as_they_were_and_leaves_no_session_live ... ok
+test session_write::tests::a_turn_counter_split_into_read_then_write_loses_every_increment_but_one ... ok
+test session_write::tests::context_counters_keep_the_stored_model_when_a_reading_has_none ... ok
+test tasks::tests::a_card_in_a_registered_repo_is_refused_even_when_the_primary_is_not_a_repository ... ok
+test tasks::tests::a_card_on_a_project_bound_to_a_path_that_exists_is_refused_because_merged_needs_git ... ok
+test tasks::tests::a_card_on_another_project_is_found_by_exact_id_or_an_eight_character_prefix ... ok
+test tasks::tests::a_path_that_does_not_exist_has_no_ship_state_to_scan ... ok
+test session_write::tests::the_memory_digests_never_touch_last_activity_and_a_missing_session_reads_as_never_delivered ... ok
+test session_write::tests::the_sampler_write_needs_a_busy_row_and_an_unchanged_stamp_and_an_unmeasured_row_matches_none ... ok
+test tasks::tests::a_plain_card_is_supported ... ok
+test session_write::tests::the_worktree_list_and_the_resume_list_filter_as_their_names_say ... ok
+test tasks::tests::a_project_bound_to_a_subdirectory_of_a_repository_is_refused_because_git_walks_up ... ok
+test session_write::tests::racing_samplers_holding_one_stamp_have_exactly_one_winner ... ok
+test session_write::tests::racing_turn_completions_each_count ... ok
+test sessions::tests::a_session_resolves_to_its_project_unless_it_is_a_run_session ... ok
+test session_write::tests::recovery_split_into_read_then_flip_flips_a_session_it_never_reported ... ok
+test tasks::tests::a_project_override_replaces_the_columns_and_names_the_terminal_lane ... ok
+test tasks::tests::a_project_with_card_policies_refuses_every_card ... ok
+test tasks::tests::a_repo_registry_that_does_not_parse_is_refused_not_ignored ... ok
+test tasks::tests::the_legacy_hold_title_matcher_uses_the_ascii_word_boundary ... ok
+test time::tests::an_iso_string_reads_back_to_its_instant_and_anything_else_reads_as_none ... ok
+test time::tests::known_instants_match_javascript ... ok
+test time::tests::now_has_the_shape_of_a_javascript_iso_string ... ok
+test tasks::tests::an_unknown_project_has_no_context ... ok
+test session_write::tests::the_real_recovery_reports_exactly_what_it_flips ... ok
+test tasks::tests::board_columns_come_back_exactly_as_stored ... ok
+test tasks::tests::columns_that_do_not_parse_are_refused_rather_than_replaced_by_the_default ... ok
+test tasks::tests::each_state_the_slice_cannot_resolve_is_refused ... ok
+test tasks::tests::the_deferral_alias_is_a_bare_id_for_one_blocker_and_an_array_for_several ... ok
+test sessions::tests::a_pinned_codex_provider_reads_and_a_malformed_one_reads_as_the_sentinel ... ok
+test tasks::tests::the_bulk_column_read_crosses_its_chunk_boundary_and_omits_unknown_ids ... ok
+test tasks::tests::a_held_backfill_that_fails_part_way_leaves_no_marker_and_no_flag ... ok
+test tasks::tests::a_held_backfill_whose_marker_cannot_be_written_flags_nothing ... ok
+test tasks::tests::the_held_backfill_flags_title_matches_as_human_held_once ... ok
+
+failures:
+
+---- projects::tests::an_error_from_post_rolls_back_the_config_write_and_the_history_row stdout ----
+
+thread 'projects::tests::an_error_from_post_rolls_back_the_config_write_and_the_history_row' (551383) panicked at crates/loom-store/src/projects.rs:371:9:
+assertion failed: matches!(failed, Err(StoreError::Invariant("post refused")))
+
+---- projects::tests::the_post_write_step_shares_the_transaction_and_runs_before_the_after_read stdout ----
+
+thread 'projects::tests::the_post_write_step_shares_the_transaction_and_runs_before_the_after_read' (551412) panicked at crates/loom-store/src/projects.rs:541:9:
+assertion failed: failed.is_err()
+
+
+failures:
+    projects::tests::an_error_from_post_rolls_back_the_config_write_and_the_history_row
+    projects::tests::the_post_write_step_shares_the_transaction_and_runs_before_the_after_read
+
+test result: FAILED. 411 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.76s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+test exit=101
+# run dir removed

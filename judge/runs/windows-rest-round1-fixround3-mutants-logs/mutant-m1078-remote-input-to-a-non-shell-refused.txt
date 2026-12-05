@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-session-input-and-stop-refuse-a-host-shell-and-a-token-cannot-delete-one  POST /api/sessions/:id/input and /stop on a host shell's id answer 409 on the loopback surface and for a remote token and change nothing, a remote token's DELETE /api/terminals/:id is refused 403, and the loopback DELETE ends the shell  (16 checks, 4208ms)
+        x for a remote token too, an id that is no shell is not a 409 (the control for the remote refusal) -- expected [200,"session-dead"] got [409,null]
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped
+
+--- stderr ---
+(node:16672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

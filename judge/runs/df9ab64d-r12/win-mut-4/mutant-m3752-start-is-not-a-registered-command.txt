@@ -1,0 +1,24 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command  on the owner's in-app chat /start /status /lang /voice /whoami /export /lock /refresh and /help each answer one chat frame with their exact text, /status reads back what /voice and /lang set, /export dumps the open conversation with its count, /refresh re-sends the persona to the engine, /help marks exactly the DM-only commands, and the engine is typed none of the command lines  (30 checks, 19222ms)
+        x (/start) answers one chat frame -- no matching frame; got []
+        x (/start) says hello -- expected "👋 I'm your Loom companion — I'm here. Send me a message anytime." got undefined
+        x (/export) with nothing said in the open conversation is the friendly empty ack -- expected "📤 Nothing to export yet — this conversation is empty." got "📤 Conversation export (1 message):\n\n**You** (2026-12-01T10:04:35.036Z):\n/start"
+        x (/export) one message reads singular -- expected "📤 Conversation export (1 message):" got "📤 Conversation export (2 messages):"
+        x (/export) the dump labels the speaker You and carries the line verbatim, after the heading -- "📤 Conversation export (2 messages):\n\n**You** (2026-12-01T10:04:35.036Z):\n/start\n\n**You** (2026-12-01T10:04:50.433Z):\nhello there"
+        x (/export) three messages read plural -- expected "📤 Conversation export (3 messages):" got "📤 Conversation export (4 messages):"
+        x (/export) the dump lists the owner's line then the typed tool line, then the companion's reply, each labelled and verbatim -- expected ["**You** ():\nhello there","**You** ():\nFAKE:MCP loom-orchestration chat_reply {\"text\":\"hi! how can I help?\"}","**Companion** ():\nhi! how can I help?"] got ["**You** ():\n/start","**You** ():\nhello there","**You** ():\nFAKE:MCP loom-orchestration chat_reply {\"text\":\"hi! how can I help?\"}","**Companion** ():\nhi! how can I help?"]
+        x (/help) every command line is marked (DM only) exactly when it is one of the five DM-only commands -- expected [["lang",false],["voice",false],["new",true],["reset",true],["status",false],["whoami",false],["lock",true],["refresh",true],["export",true],["start",false],["help",false]] got [["lang",false],["voice",false],["new",true],["reset",true],["status",false],["whoami",false],["lock",true],["refresh",true],["export",true],["startx",false],["help",false]]
+        x (/help) the descriptions are the registered ones -- expected ["/lang – Set your voice language, e.g. /lang en","/voice – Turn voice replies on, off, or auto (the agent decides per reply)","/new – Start a fresh conversation — forgets everything said so far","/reset – Alias of /new — start a fresh conversation","/status – Show your current voice reply and langu got ["/lang – Set your voice language, e.g. /lang en","/voice – Turn voice replies on, off, or auto (the agent decides per reply)","/new – Start a fresh conversation — forgets everything said so far","/reset – Alias of /new — start a fresh conversation","/status – Show your current voice reply and langu
+        x none of the command lines was typed to the engine, which was typed the ordinary line once -- expected [[],1] got [["/start"],1]
+        x the commands' acks were not recorded as companion history: the open conversation holds the owner lines and the one reply, no ack row -- expected [["user","hello there"],["user","FAKE:MCP loom-orchestration chat_reply {\"text\":\"hi! how can I help?\"}"],["companion","hi! how can I help?"],["user","an ordinary line after the commands"]] got [["user","/start"],["user","hello there"],["user","FAKE:MCP loom-orchestration chat_reply {\"text\":\"hi! how can I help?\"}"],["companion","hi! how can I help?"],["user","an ordinary line after the commands"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 30 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:33052) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command: kept <home>\AppData\Local\Temp\judge-failures\ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-e-1796119491983.log
+
+EXIT=1

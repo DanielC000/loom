@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second  the latch of a registered repository D that is missing, filed under a name that is not its key and recording the key of a registered repository E, is left byte for byte, E's torn latch at its own key is left as written and not healed, and E is still held with D's token through the list  (5 checks, 3822ms)
+        x (boot) E's torn file is left as written -- expected "{" got "{\n  \"repoPath\": \"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-afOMJ5\",\n  \"branch\": \"d-branch\",\n  \"reason\": \"D's own prior raise, resolvedKey manufactured to collide with E\",\n  \"enteredAt\": 1795970091781,\n  \"tokens\": [\n    \"d-token\",\n    \"2caf1a3e-bddc-4bd5-968a-
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:34020) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-reposi-1795970153415.log
+
+EXIT=1

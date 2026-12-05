@@ -1,0 +1,6 @@
+{
+  "source": "primary repo, branch main, paths packages/**, bin/** and docs/decisions/**",
+  "sha": "12c61c67773d8a571360ce270394f8699441526f",
+  "subject": "feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft",
+  "forkPoint": "934382b4"
+}

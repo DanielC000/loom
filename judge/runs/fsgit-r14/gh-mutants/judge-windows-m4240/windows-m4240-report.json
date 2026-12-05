@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4240-the-periodic-snapshot-ignores-the-enabled-switch",
+  "firstPass": "killed",
+  "scenario": "db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled",
+  "check": "(disabled) no periodic snapshot followed the boot one -- expected [\"loom-2026-12-03T05-48-12.334Z.db\"] got [\"loom-2026-12-03T05-48-14.118Z.db\",\"loom-2026-12-03T05-48-14.518Z.db\",\"loom-2026-12-03T05-48-14.933Z.db\",\"loom-2026-12-03T05-48-15.344Z.db\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(disabled) no periodic snapshot followed the boot one -- expected [\"loom-2026-12-03T05-48-24.245Z.db\"] got [\"loom-2026-12-03T05-48-24.245Z.db\",\"loom-2026-12-03T05-48-24.876Z.db\",\"loom-2026-12-03T05-48-25.287Z.db\",\"loom-2026-12-03T05-48-25.699Z.db\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(disabled) no periodic snapshot followed the boot one -- expected [\"loom-2026-12-03T05-48-36.307Z.db\"] got [\"loom-2026-12-03T05-48-37.779Z.db\",\"loom-2026-12-03T05-48-38.184Z.db\",\"loom-2026-12-03T05-48-38.585Z.db\",\"loom-2026-12-03T05-48-38.990Z.db\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bc41944950d877c047ee6a4f2e4f3b02902c229",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-03T05:47:40.901Z"
+ }
+]

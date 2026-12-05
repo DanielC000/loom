@@ -1,0 +1,45 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  contract-tools-list-manager  a manager session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 9214ms)
+        x golden tasks -- contract-tools-list-plain.tasks.json
+golden 748 lines, actual 369 lines; first difference at line 194
+      },
+      {
+  -     "name": "tasks_create",
+  -     "description": "Create a task on this project's board. priority p0|p1|p2|p3 (low number = higher priority...
+  -     "inputSchema": {
+  -       "$schema": "http://json-schema.org/draft-07/schema#",
+  -       "type": "object",
+  -       "properties": {
+  -         "parentId": {
+  -           "anyOf": [
+  -             {
+  -               "type": "string"
+  -             },
+  -             {
+  - ... 471 more golden line(s)
+  +     "name": "tasks_get",
+  +     "description": "Read ONE full task (title + body) by id; project-scoped. Also returns the card's structur...
+  +     "inputSchema": {
+  +       "$schema": "http://json-schema.org/draft-07/schema#",
+  +       "type": "object",
+  +       "properties": {
+  +         "id": {
+  +           "type": "string"
+  +         },
+  +         "taskId": {
+  +           "type": "string"
+  +         },
+  + ... 92 more actual line(s)
+            }
+          },
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:7856) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-tools-list-manager: kept <home>\AppData\Local\Temp\judge-failures\contract-tools-list-manager-1796418585771.log
+
+EXIT=1

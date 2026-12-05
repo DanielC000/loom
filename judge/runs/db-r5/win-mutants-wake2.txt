@@ -1,0 +1,3 @@
+OK   m2062-a-wake-nudge-is-never-stored-when-it-is-held  exit=1  killed by db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end: x the wake that fell due mid-turn is stored as a queued message  71s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

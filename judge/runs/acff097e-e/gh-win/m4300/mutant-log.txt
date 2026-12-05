@@ -1,0 +1,19 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled merge-hardening.mjs:67<-runner.mjs:280 worker_merge_confirm: answered 3561ms
+FAIL  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere lands under Loom's fallback identity while the canonical repo has no git identity, and under the configured identity once it has one  (8 checks, 53318ms)
+        x with no git identity the confirm lands anyway, not refused as a squash failure -- expected [true,null] got [false,true]
+        x main moved to the landing and holds both edits -- expected [true,"line 1 worker\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12 main\n"] got [false,"line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12 main\n"]
+        x the landing commit is made under Loom's fallback identity -- expected "Loom <loom@localhost>" got "judge <judge@loom.test>"
+        x the second review sees a branch two commits behind main -- expected 2 got 1
+        x and main holds all three edits -- expected "line 1 worker\nline 2\nline 3\nline 4\nline 5\nline 6 worker\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12 main\n" got "line 1\nline 2\nline 3\nline 4\nline 5\nline 6 worker\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12 main\n"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2496) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-confirm-behind-main-needs-a-git-identity: kept <home>\AppData\Local\Temp\judge-failures\merge-confirm-behind-main-needs-a-git-identity-1796406678519.log
+
+EXIT=1

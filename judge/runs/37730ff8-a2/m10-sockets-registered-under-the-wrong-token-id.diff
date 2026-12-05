@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/token_sockets.rs b/crates/loom-gateway/src/token_sockets.rs
+index 6696bf1eb..3e6f350fc 100644
+--- a/crates/loom-gateway/src/token_sockets.rs
++++ b/crates/loom-gateway/src/token_sockets.rs
+@@ -113,7 +113,7 @@ impl TokenSockets {
+     /// token. A change before the registration is seen by that read and one after it by `close_all`, so no change slips between the wall's check
+     /// and the registry (a deliberate tightening of the reference, which only registers).
+     pub async fn admit(&self, store: &Store, token_id: &str, generation: Option<&str>) -> Result<Registration, Refused> {
+-        let registration = self.register(token_id);
++        let registration = self.register("shared");
+         match store.gateway_token_get(token_id.to_owned()).await {
+             Ok(None) => Err(Refused::Changed(TokenChange::Deleted)),
+             Ok(Some(token)) if token.status == KeyStatus::Paused => Err(Refused::Changed(TokenChange::Paused)),

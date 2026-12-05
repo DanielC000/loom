@@ -1,0 +1,78 @@
+{
+  "status": 200,
+  "body": {
+    "columns": [
+      {
+        "key": "inbox",
+        "label": "Inbox",
+        "role": "intake"
+      },
+      {
+        "key": "backlog",
+        "label": "Backlog",
+        "role": "defaultLanding"
+      },
+      {
+        "key": "todo",
+        "label": "To Do",
+        "role": "workReady"
+      },
+      {
+        "key": "in_progress",
+        "label": "In Progress",
+        "role": "active"
+      },
+      {
+        "key": "waiting",
+        "label": "Waiting",
+        "role": "parked"
+      },
+      {
+        "key": "review",
+        "label": "Review",
+        "role": "review"
+      },
+      {
+        "key": "done",
+        "label": "Done",
+        "role": "terminal"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "<id:1>",
+        "projectId": "<id:2>",
+        "title": "feat(judge): rest card",
+        "body": "rest body",
+        "columnKey": "backlog",
+        "position": "<epoch>",
+        "priority": "p1",
+        "held": false,
+        "deferred": false,
+        "deferredUntilTaskId": null,
+        "parentId": null,
+        "deferredStuck": false,
+        "deferredAt": null,
+        "deferredReason": null,
+        "deferredItems": [],
+        "deferredUntilEvent": null,
+        "heldBy": null,
+        "heldRequestId": null,
+        "repoKey": null,
+        "mergedSha": null,
+        "mergedRepoKey": null,
+        "mergedDate": null,
+        "mergedVerification": null,
+        "mergedStampSource": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "version": 1,
+        "hasBody": true,
+        "childCount": 0,
+        "childDone": 0,
+        "blockedByOpen": 0,
+        "blockedByFirst": null
+      }
+    ]
+  }
+}

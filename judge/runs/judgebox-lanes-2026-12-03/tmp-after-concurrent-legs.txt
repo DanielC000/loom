@@ -1,0 +1,40 @@
+AFTER 2026-12-03T01:23:22Z
+new /tmp entries owned by <boxuser> since stamp:
+  /tmp/loom-secret-match-731952
+  /tmp/gated-run-IpM1gK
+  /tmp/lj-uobHfQ
+  /tmp/loom-store-731993-ThreadId(2)
+  /tmp/loom-store-git-731993-ThreadId(7)
+  /tmp/loom-gw-731964-5
+  /tmp/loom-gw-731964-3
+  /tmp/loom-secret-reuse-731952
+  /tmp/loom-gw-731964-1
+  /tmp/ljr-hXiAnO
+  /tmp/lj-WNupNz
+  /tmp/loom-gw-731964-9
+  /tmp/loom-store-monorepo-731993-ThreadId(11)
+  /tmp/lj-eNfYgv
+  /tmp/loom-secret-mode-731952
+  /tmp/loom-gw-731964-10
+  /tmp/loom-store-731993-ThreadId(4)
+  /tmp/ljr-FINrVT
+  /tmp/ljr-ubDzHA
+  /tmp/loom-gw-731964-8
+  /tmp/judge-failures
+  /tmp/judge-kill-activity
+  /tmp/loom-store-731993-ThreadId(3)
+  /tmp/loom-secret-empty-mode-731952
+  /tmp/loom-gw-731964-0
+  /tmp/loom-gw-731964-2
+  /tmp/loom-secret-empty-731952
+  /tmp/loom-gw-731964-7
+  /tmp/ljr-NExT2I
+  /tmp/loom-store-registry-731993-ThreadId(6)
+count: 32
+/home/<boxuser>/loom-judge/r-68bafaf02fd0fcd4f8cb3625f0027425c23ea826-a67c59cc
+/home/<boxuser>/loom-judge/r-68bafaf02fd0fcd4f8cb3625f0027425c23ea826-c69e1d6d
+/home/<boxuser>/loom-judge/r-71d0995e90f6858f6cb6c1c6207f36d97eda575c-5d288094
+/home/<boxuser>/loom-judge/r-8e8151b138ecfd93637a4a949a24debe347ee66e-837bd162
+/home/<boxuser>/loom-judge/r-8e8151b138ecfd93637a4a949a24debe347ee66e-d8eaa8f6
+/home/<boxuser>/loom-judge/r-d85c3bcc-20523
+/home/<boxuser>/loom-judge/r-edbbaeccf03e009901ff597aff490bdc4a612bda-8a426e0e

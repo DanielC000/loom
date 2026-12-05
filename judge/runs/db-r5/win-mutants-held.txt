@@ -1,0 +1,6 @@
+OK   m1691-a-held-report-is-queued-as-a-warning  exit=1  killed by db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash: x it is agent-kind, from the reporting worker, and carries the report event's id -- expected ["agent","1e8806b4-2dcb-4a46-9faa-73ebb8814475","14b4fb67  26s
+OK   m1692-a-held-report-is-stored-from-the-system  exit=1  killed by db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash: x it is agent-kind, from the reporting worker, and carries the report event's id -- expected ["agent","3690ec9b-972f-4268-8c84-0bf7214a1f01","8c96df5a  26s
+OK   m1693-the-stored-report-loses-its-report-event-id  exit=1  killed by db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash: x it is agent-kind, from the reporting worker, and carries the report event's id -- expected ["agent","8d2d666e-8a20-43ef-bf09-402c9ed6424b","96a5d0a2  26s
+BAD  m1694-a-queued-message-is-never-redriven-after-a-restart  exit=0  SURVIVED  26s
+
+3/4 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,3 @@
+OK   m2151-the-stale-index-lock-event-is-filed-under-the-cleared-kind  exit=1  killed (rule-3 confirmed) by vault-auto-committer-files-one-stale-lock-event-naming-the-project-when-an-old-index-lock-blocks-its-commit: x (S) exactly one stale-lock event for the project exists after a later retry too -- expected 1 got 0  276s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

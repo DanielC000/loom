@@ -1,0 +1,64 @@
+{
+  "isError": false,
+  "data": {
+    "override": {},
+    "resolved": {
+      "rateLimit": {
+        "defaultBackoffMs": 18000000,
+        "resetBufferMs": 10000,
+        "deadlineAfterResetMs": 1800000,
+        "deadlineNoResetMs": 21600000,
+        "recencyWindowMs": 21600000,
+        "exhaustedThresholdPct": 95,
+        "loopBreakerMaxRecaps": 3,
+        "loopBreakerQuickGapMs": 180000,
+        "loopBreakerBackoffBaseMs": 1800000,
+        "loopBreakerBackoffCeilingMs": 14400000
+      },
+      "watchers": {
+        "contextWatchMs": 60000,
+        "idleWatchMs": 60000,
+        "rateLimitWatchMs": 60000,
+        "usagePollMs": 60000,
+        "wakeMs": 60000,
+        "schedulerMs": 60000,
+        "reconcileMs": 10000,
+        "snapshotMs": 420000,
+        "crashRecoveryWatchMs": 60000,
+        "pollMs": 60000
+      },
+      "timeouts": {
+        "gitOpMs": 15000,
+        "gitLocalMs": 15000,
+        "gitPushMs": 45000,
+        "provisionMs": 180000,
+        "busyStaleMs": 300000,
+        "runMs": 600000
+      },
+      "connections": {
+        "requestTimeoutMs": 20000,
+        "maxResponseBytes": 1000000,
+        "rateLimitMax": 30,
+        "rateLimitWindowMs": 300000
+      },
+      "coalesceAgentMessages": false,
+      "companionVoiceEnabled": false,
+      "mutedBrowserNotifications": [],
+      "sharedVaultRoots": [],
+      "attachmentRetentionDays": 30,
+      "remoteAccess": {
+        "enabled": false,
+        "bindHost": "127.0.0.1",
+        "rateLimit": {
+          "perIpPerMin": 120,
+          "perTokenPerMin": 600,
+          "authFailLockout": {
+            "maxAttempts": 5,
+            "windowMs": 600000,
+            "lockoutMs": 900000
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+RAM-GATE FreePhysicalMemory=13824404KB min=2621440KB waited=0s at 2026-12-03T02:03:52.078Z
+chunk 0/40: 28 of 1118 scenarios
+mainline-watermark-follows-a-managers-branch-create-and-switch-back-so-landings-onto-each-branch-each-file-a-repoint-record-and-no-high-alert
+companion-auto-recycle-flag-rules
+db-resume-a-wake-aimed-at-the-oldest-of-two-recycled-managers-lands-on-the-newest-live-one-and-resumes-neither-stale-row
+db-recycle-resolved-a-stranded-across-restart-record-naming-the-real-successor-is-not-an-open-alert
+db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin
+db-a-resume-that-throws-leaves-the-session-exited-and-keeps-its-archive-state-and-lineage
+merge-canonical-unstaged-edit-on-a-branch-path-refuses-before-the-gate
+graceful-stop-that-cannot-write-its-shutdown-marker-still-exits-cleanly-leaves-no-crash-log-and-archives-the-live-transcript
+merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip
+vault-write-never-git-inits-or-commits-a-vault-folder-spelled-as-a-network-or-device-form-and-still-commits-the-ordinary-spelling
+worker-merge-maps-a-multi-type-legacy-bracket-to-its-first-type
+idle-notice-for-a-worker-parked-on-a-background-task-turns-stale-after-twenty-minutes-and-not-before
+mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card
+mcp-agent-config-writes-refuse-a-human-only-permission-mode
+mcp-worker-list-last-engine-output-advances-with-output-and-freezes-when-the-worker-is-silent
+orch-worker-advisories-short-hold-redirect-count-and-idle
+pty-kickoff-memory-pinned-notes-come-newest-first-and-rotate-until-every-note-was-delivered
+pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches
+companion-write-routes-refuse-a-non-assistant-session
+ws-frame-size-cap-closes-an-oversized-frame-with-1009
+ws-term-resizes-a-host-shell-for-well-formed-sizes-only
+rest-audit-timelines-and-diff-replay-a-planted-recycled-wave
+setup-templates-roster-board-seed-and-apply-effects
+contract-manager-continuation-text
+e2e-settings-project-repos-and-reference-repos
+merge-quarantine-batch-candidate-commit-raise
+platform-project-init-archive-and-templates
+session-archive-list-restore-and-delete
+
+(node:3284) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  mainline-watermark-follows-a-managers-branch-create-and-switch-back-so-landings-onto-each-branch-each-file-a-repoint-record-and-no-high-alert  after the manager creates a branch and later switches back to the first one, a worker's landing onto each branch merges onto the checked-out branch only and files no high moved-outside-Loom alert, while each checkout files its own low re-point record  (9 checks, 79670ms)
+PASS  companion-auto-recycle-flag-rules  the auto-recycle flag defaults off, persists both ways, refuses non-booleans, unknown, non-companion and unconfigured targets, and the ordinary config PUT can neither set nor clear it  (18 checks, 8815ms)
+PASS  db-resume-a-wake-aimed-at-the-oldest-of-two-recycled-managers-lands-on-the-newest-live-one-and-resumes-neither-stale-row  an event trigger aimed at a manager that was recycled twice is redirected to the newest live manager of the agent, filed under it, with the trigger re-pointed there and neither stale manager resumed  (7 checks, 61420ms)
+PASS  db-recycle-resolved-a-stranded-across-restart-record-naming-the-real-successor-is-not-an-open-alert  a manager whose log holds a stranded-across-restart record naming the successor it then really has (the other event kind the open-alert read selects, same detail key as an unresolved alert), and which recycles cleanly into that successor and reaches ready, gets no resolved event: only an unresolved alert is an open alert  (5 checks, 11198ms)
+PASS  db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin  creating a project pins the real top level of its primary repo and of each extra repo at bind time, without a pin for a repo that is not bound, and deleting the project retires its own pins and no other project's  (7 checks, 8946ms)
+PASS  db-a-resume-that-throws-leaves-the-session-exited-and-keeps-its-archive-state-and-lineage  a resume of a stopped session whose engine cannot be launched answers 500 and leaves the row exited with the failed-start error, a previously archived plain session and worker stay archived, a failed resume of a recycled successor keeps its recycled-from link, and the next resume once the engine launches goes live  (13 checks, 72778ms)
+PASS  merge-canonical-unstaged-edit-on-a-branch-path-refuses-before-the-gate  a canonical file edited but not staged on a path the branch also changes refuses the confirm before the gate runs, with the file untouched, the branch kept and a merge_rejected event, and a reason that sends the manager to the Platform Lead rather than to a rebase  (8 checks, 27698ms)
+PASS  graceful-stop-that-cannot-write-its-shutdown-marker-still-exits-cleanly-leaves-no-crash-log-and-archives-the-live-transcript  with a directory standing where last-shutdown.json would be written, a graceful stop still exits with code 0, writes no crash.log, archives a live session's transcript after the failed marker write, and the next boot comes up and leaves that directory alone  (5 checks, 7787ms)
+        > callSettled b1-fsgit-r4-batch.mjs:13<-b1-fsgit-r4-batch.mjs:96 merge_batch: went pending (op 58859db7-af1e-42f6-a844-3fc73283d43f) 12718ms
+PASS  merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip  merge_batch lands each of a branch's own commits with the worker's author and date, strips a worker's Claude-Session trailer from every landed commit and counts them per branch while keeping its own branch trailer on the tip, lands a tip whose message is a lone form-feed with its quoted stale branch trailer stripped, and leaves out a tip whose message is empty, naming the cleanup defect  (11 checks, 98130ms)
+PASS  vault-write-never-git-inits-or-commits-a-vault-folder-spelled-as-a-network-or-device-form-and-still-commits-the-ordinary-spelling  with a project's stored vault path rewritten to a UNC admin-share, DOS device or NT native spelling of a real folder, a vault file overwrite, create and delete commit nothing and never create a repository in that folder, and the same folder spelled ordinarily is then initialised and committed by the next write  (15 checks, 2242ms)
+        > callSettled b1-git-vault-spill-survivors.mjs:105<-runner.mjs:280 worker_merge_confirm: answered 3174ms
+PASS  worker-merge-maps-a-multi-type-legacy-bracket-to-its-first-type  a card titled [Bug/Docs] tidy is reviewed and landed as fix: tidy  (2 checks, 28824ms)
+PASS  idle-notice-for-a-worker-parked-on-a-background-task-turns-stale-after-twenty-minutes-and-not-before  a worker whose progress report flagged a background task 22 minutes ago draws the stale notice, queued for a busy manager, that names the age and says the flag may be dead, while one flagged 18 minutes ago draws the held no-reply-owed notice and none is queued  (15 checks, 91989ms)
+PASS  mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card  tasks_get, task_requests_list and task_request_get on a card list a Request whose stored card link was cut to the card id's first eight characters beside a full-id Request, a legacy Request the human has answered reads as answered, and a second project's Request carrying the same eight characters is not listed for the first card  (6 checks, 11215ms)
+PASS  mcp-agent-config-writes-refuse-a-human-only-permission-mode  a manager's project_update, the Setup Assistant's project_configure and project_update and the Lead's project_configure refuse permission.mode default, plan and bypassPermissions with the human-only wording and store nothing, while acceptEdits is still accepted and the human route accepts default and plan  (31 checks, 16870ms)
+PASS  mcp-worker-list-last-engine-output-advances-with-output-and-freezes-when-the-worker-is-silent  a live worker's lastEngineOutputAt is a number that advances when the engine prints again after a delivered message and stays frozen across reads while the worker is idle, it differs from lastActivity, and worker_status carries the same reading  (8 checks, 29655ms)
+PASS  orch-worker-advisories-short-hold-redirect-count-and-idle  worker_message carries no advisory on an idle delivery or a short hold, and worker_redirect's advisory names the exact discarded count and the re-send remedy only when something was discarded  (8 checks, 27570ms)
+PASS  pty-kickoff-memory-pinned-notes-come-newest-first-and-rotate-until-every-note-was-delivered  with a budget that fits some but not all equal-size pinned notes the first kickoff takes the newest notes and drops the oldest, successive kickoffs rotate so that every note is delivered at least once, and a dropped note is marked as never delivered exactly while no earlier kickoff carried it  (12 checks, 62657ms)
+PASS  pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches  a merge whose gate fails naming widget.spec.js sends the manager a rejection note carrying one deferred-trigger line naming that file and the card watching it, with the pointer and retention wording, a worker's self-check that fails late the same way sends the worker a gate-failed note carrying that line too, and the same failure in a project where no card watches it carries no trigger line  (18 checks, 89430ms)
+PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 9609ms)
+PASS  ws-frame-size-cap-closes-an-oversized-frame-with-1009  a /ws/fleet or /ws/term frame over 8 MiB is closed 1009 and its payload never acted on, a frame just under it is processed and the socket stays open, and the daemon serves a new socket afterwards  (9 checks, 7278ms)
+PASS  ws-term-resizes-a-host-shell-for-well-formed-sizes-only  a /ws/term resize frame with whole positive columns and rows inside the bounds resizes a host shell terminal (read back from the shell itself), while a string, negative, zero, huge, fractional or null dimension leaves the size as it was and the socket open, and a valid resize after them still works  (11 checks, 5383ms)
+PASS  rest-audit-timelines-and-diff-replay-a-planted-recycled-wave  the audit reads number a session's events in time order with an actor map, union a wave's manager and worker events including a cross-tree send, diff the current wave against its predecessor by outcome-bearing signature with per-kind deltas, resolve the predecessor when b is omitted, and refuse unknown or missing ids  (19 checks, 7971ms)
+PASS  setup-templates-roster-board-seed-and-apply-effects  the bundled presets have exactly their documented names, rosters and starter card, apply creates those agents and that card, and a refused apply writes nothing  (13 checks, 213ms)
+PASS  contract-manager-continuation-text  the continuation a recycled manager's successor receives is pinned in full  (2 checks, 25877ms)
+PASS  e2e-settings-project-repos-and-reference-repos  project PATCH validates reference repos and registered repos; create refuses a bad reference repo by name  (22 checks, 867ms)
+        > callSettled merge-quarantine.mjs:389<-runner.mjs:280 merge_batch: went pending (op c9271932-601c-455c-be39-5210504ff4cc) 13624ms
+        > merge-quarantine-batch-candidate-commit-raise: the batch merge_batch call went pending (op c9271932-601c-455c-be39-5210504ff4cc): read from gate_status and the manager's settle note
+        > callSettled merge-quarantine.mjs:415<-runner.mjs:280 merge_batch: answered 993ms
+        > callSettled merge-quarantine.mjs:419<-runner.mjs:280 merge_batch: answered 9049ms
+PASS  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (16 checks, 92675ms)
+PASS  platform-project-init-archive-and-templates  project_init builds a project under the sanctioned base, project_archive soft-archives it and refuses the reserved home, template_apply stands up a template once  (24 checks, 6809ms)
+PASS  session-archive-list-restore-and-delete  a stopped session is archived, listed globally and per project with its snapshot flag, restorable, and only an archived one can be permanently deleted  (19 checks, 12760ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 343 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 0/40 EXIT=0
+EXIT=0

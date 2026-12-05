@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2820-kickoff-startup-prompt-separator-loses-its-blank-lines",
+  "firstPass": "killed",
+  "scenario": "contract-worker-kickoff-full-text",
+  "check": "golden kickoff -- contract-worker-kickoff-full-text.kickoff.txt",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden kickoff -- contract-worker-kickoff-full-text.kickoff.txt",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden kickoff -- contract-worker-kickoff-full-text.kickoff.txt",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7e5b78b46fd708377d2fb956e46ff08a60fae9c9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T17:43:37.382Z"
+ },
+ {
+  "id": "m2821-worker-interrupt-tag-and-text-share-a-line",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager",
+  "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag, before the late-delivery stamp the daemon appends -- expected \"[loom:worker-context-interrupt:re",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag, before the late-delivery stamp the daemon appends -- expected \"[loom:worker-context-interrupt:re",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag, before the late-delivery stamp the daemon appends -- expected \"[loom:worker-context-interrupt:re",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7e5b78b46fd708377d2fb956e46ff08a60fae9c9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T17:43:37.382Z"
+ }
+]

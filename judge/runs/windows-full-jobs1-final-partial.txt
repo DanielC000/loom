@@ -1,0 +1,101 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  project-rename-archive-restore  PATCH renames a project, archive hides it into the archived list, restore brings it back, and unknown ids are 404  (16 checks, 1892ms)
+  TREE n=4 ws=234MB commit=469MB | conhost:1/7/1 daemon:1/158/272 git:1/8/34 judge:1/61/162
+PASS  board-column-order  PUT columns/order reorders the columns by key, refuses a stale or malformed list, and an unknown project is 404  (9 checks, 173ms)
+  TREE n=3 ws=229MB commit=437MB | conhost:1/7/1 daemon:1/159/274 judge:1/62/161
+PASS  project-links-lifecycle  a link joins two distinct existing projects once, is listed, and deleting it is idempotent  (11 checks, 326ms)
+PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 319ms)
+PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 34ms)
+PASS  gateway-tokens-lifecycle  a gateway token is minted with its plaintext once, listed without a secret, paused, rotated and hard-deleted  (17 checks, 20ms)
+  TREE n=6 ws=271MB commit=464MB | cmd:1/8/7 conhost:2/16/3 daemon:1/170/290 judge:1/64/161 powershell:1/13/2
+  TREE n=7 ws=387MB commit=669MB | cmd:1/9/7 conhost:2/16/3 daemon:1/171/290 fake-claude:1/48/146 judge:1/64/161 powershell:1/79/61
+  TREE n=6 ws=308MB commit=609MB | cmd:1/9/7 conhost:2/16/3 daemon:1/171/291 fake-claude:1/49/146 judge:1/64/162
+  TREE n=6 ws=308MB commit=609MB | cmd:1/9/7 conhost:2/16/3 daemon:1/171/291 fake-claude:1/49/146 judge:1/64/162
+PASS  event-triggers-crud  an event trigger needs a known event kind, a mode and its matching target, can be edited and disabled, and is deleted idempotently  (19 checks, 5052ms)
+  TREE n=6 ws=414MB commit=591MB | conhost:1/7/1 daemon:1/178/297 git:1/6/2 judge:1/67/171 powershell:2/156/121
+PASS  schedule-cron-preview  preview answers valid with a summary and the next three fire times for a good cron, and valid:false (not an error) for an empty or bad one  (7 checks, 48ms)
+PASS  platform-housekeeping-routes  clearing the usage hold, the provisioning retries and the worktree reclaimers answer their documented shapes on an empty host  (10 checks, 60ms)
+PASS  merge-gate-status-and-gate-next  the merge-gate status reports cadence and counters, gate-next marks the next landing as gated, and unknown projects or repos are 404  (9 checks, 176ms)
+  TREE n=5 ws=280MB commit=506MB | conhost:1/7/1 daemon:1/185/298 git:1/9/34 judge:1/70/171 powershell:1/9/2
+  TREE n=7 ws=425MB commit=649MB | conhost:1/7/1 daemon:1/174/288 git:2/17/68 judge:1/71/171 powershell:2/154/121
+  TREE n=6 ws=370MB commit=555MB | conhost:2/10/2 daemon:1/175/288 git:1/3/1 judge:1/74/174 powershell:1/108/90
+PASS  merge-quarantine-internal-routes  the loopback quarantine routes validate their bodies, report nothing quarantined on a clean repo, and list no entries  (13 checks, 205ms)
+PASS  audit-and-card-policy-reads  audit timelines and card-policy views answer 404 for unknown ids and an empty shape for a card with no policy, and waivers validate their body  (13 checks, 203ms)
+PASS  delivered-credentials-views  delivered credentials list empty for a project, an unknown project is 404, and revoking validates the reason and the id  (4 checks, 210ms)
+PASS  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 291ms)
+PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 433ms)
+PASS  mainline-watermark-reset-and-commondir-repin  the watermark reset answers reset:true, repin refuses a toplevel that is not the live one by naming it, and accepts the live one  (10 checks, 252ms)
+  TREE n=5 ws=393MB commit=613MB | conhost:1/7/1 daemon:1/185/305 git:1/9/34 judge:1/74/173 powershell:1/117/99
+  TREE n=7 ws=411MB commit=602MB | cmd:1/3/2 conhost:2/16/3 daemon:1/198/324 judge:1/74/173 powershell:2/121/101
+  TREE n=10 ws=608MB commit=855MB | cmd:2/11/9 conhost:2/16/3 daemon:1/190/309 fake-claude:1/49/146 judge:1/74/173 powershell:3/269/216
+  TREE n=6 ws=338MB commit=638MB | cmd:1/9/7 conhost:2/16/3 daemon:1/190/309 fake-claude:1/49/146 judge:1/74/173
+  TREE n=6 ws=338MB commit=639MB | cmd:1/9/7 conhost:2/16/3 daemon:1/190/309 fake-claude:1/49/146 judge:1/74/173
+  TREE n=6 ws=338MB commit=639MB | cmd:1/9/7 conhost:2/16/3 daemon:1/190/309 fake-claude:1/49/146 judge:1/74/173
+PASS  shell-terminals-lifecycle  a plain shell terminal needs a project, is listed alive, and deleting it removes it from the list; the default shell is reported  (9 checks, 336ms)
+PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 10ms)
+PASS  project-purge-archived-only-and-confirmed  an archived project can be purged only with its exact name, after a preview, and an active or unknown one is refused  (10 checks, 196ms)
+  TREE n=6 ws=338MB commit=639MB | cmd:1/9/7 conhost:2/16/3 daemon:1/190/309 fake-claude:1/49/146 judge:1/74/173
+  TREE n=6 ws=338MB commit=639MB | cmd:1/9/7 conhost:2/16/3 daemon:1/190/309 fake-claude:1/49/146 judge:1/74/173
+  TREE n=6 ws=338MB commit=639MB | cmd:1/9/7 conhost:2/16/3 daemon:1/190/309 fake-claude:1/49/146 judge:1/74/173
+PASS  session-adopt-orphaned-workers-refusals  the human adopt route needs a newManagerId and refuses unknown sessions and the same session  (4 checks, 5062ms)
+  TREE n=6 ws=454MB commit=630MB | conhost:2/13/2 daemon:1/200/323 judge:1/74/174 powershell:2/167/132
+PASS  audit-surface-and-role-gate  an auditor session mounts exactly the audit tools, and no other role reaches the audit router  (12 checks, 24724ms)
+  TREE n=7 ws=613MB commit=773MB | conhost:1/8/1 daemon:1/192/333 judge:1/63/160 powershell:4/350/278
+PASS  audit-list-sessions-and-transcripts  list_sessions lists sessions across projects as bounded summaries with scope, state and project filters, and transcript_read pages a live or archived transcript and refuses a short prefix and a path escape  (21 checks, 15724ms)
+  TREE n=7 ws=541MB commit=714MB | conhost:2/13/2 daemon:1/205/347 judge:1/69/166 powershell:3/254/199
+PASS  audit-repo-reads  repo_read_file, repo_grep and repo_glob read the source repo with bounds and refuse paths that leave it, binary files and bad patterns  (20 checks, 5446ms)
+  TREE n=6 ws=444MB commit=620MB | conhost:2/13/2 daemon:1/199/322 judge:1/69/166 powershell:2/164/129
+PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (14 checks, 16443ms)
+  TREE n=8 ws=642MB commit=801MB | conhost:2/13/2 daemon:1/208/351 judge:1/71/171 powershell:4/349/277
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 8955ms)
+  TREE n=8 ws=492MB commit=764MB | conhost:3/23/4 daemon:2/242/470 judge:1/72/170 powershell:2/155/121
+PASS  audit-file-finding-on-the-dev-platform-home  audit_file_finding files a severity-tagged card onto the reserved Platform board once per title, refuses nothing it should accept, and an end_me with no scan report files its own low-severity finding  (11 checks, 20311ms)
+  TREE n=6 ws=256MB commit=488MB | conhost:2/16/3 daemon:1/155/280 git:2/12/35 judge:1/73/171
+PASS  board-columns-stale-save-protocol  a stale column editor gets a 409 naming added and removed keys with the current layout and moves nothing, a clean save re-homes removed columns' cards, and baseKeys is validated  (21 checks, 431ms)
+  TREE n=4 ws=246MB commit=454MB | conhost:2/16/3 daemon:1/156/280 judge:1/74/171
+PASS  board-explicit-columns-override-the-default  a project's explicit column layout replaces the platform default and a fresh project still reads the default  (4 checks, 330ms)
+  TREE n=8 ws=389MB commit=679MB | cmd:1/9/8 conhost:3/24/4 daemon:1/166/297 fake-claude:1/49/146 judge:1/73/170 powershell:1/68/54
+PASS  companion-auto-recycle-flag-rules  the auto-recycle flag defaults off, persists both ways, refuses non-booleans, unknown, non-companion and unconfigured targets, and the ordinary config PUT can neither set nor clear it  (18 checks, 5537ms)
+  TREE n=12 ws=636MB commit=827MB | conhost:4/30/5 daemon:1/190/334 git:2/22/68 judge:1/73/170 powershell:4/321/251
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 11699ms)
+  TREE n=12 ws=734MB commit=990MB | cmd:1/9/8 conhost:3/24/4 daemon:1/235/399 fake-claude:1/48/144 judge:1/74/171 powershell:5/344/264
+PASS  companion-config-heartbeat-prompt-and-home  the masked config reports a raw null heartbeatPrompt beside the resolved default, round-trips a real override, and a non-companion session cannot be configured  (7 checks, 5732ms)
+  TREE n=10 ws=663MB commit=840MB | conhost:3/23/4 daemon:1/227/371 git:1/7/34 judge:1/75/171 powershell:4/331/260
+PASS  companion-session-state-scope-and-order  sessions_status state live equals the default, exited and all stay inside the granted project, and an exited page is capped newest first with a true total  (15 checks, 29489ms)
+  TREE n=8 ws=595MB commit=768MB | conhost:2/16/3 daemon:1/237/379 judge:1/74/170 powershell:4/268/215
+PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 96ms)
+  TREE n=12 ws=729MB commit=924MB | cmd:1/9/7 conhost:3/24/4 daemon:1/212/338 fake-claude:1/49/146 judge:1/74/170 powershell:5/360/258
+PASS  connections-api-key-limits-and-no-tool-surface  an API-key create refuses missing and over-long fields without writing a row, and no MCP surface exposes a connection tool  (13 checks, 10881ms)
+  TREE n=12 ws=656MB commit=841MB | conhost:4/30/5 daemon:1/220/354 git:2/22/68 judge:1/74/171 powershell:4/310/242
+PASS  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 99ms)
+  TREE n=8 ws=351MB commit=562MB | conhost:3/23/4 daemon:1/201/323 git:1/11/34 judge:1/74/171 powershell:2/42/30
+PASS  worker-run-gate-result-detail-and-manager-surface  run_gate results carry timing, steps and the op id for pass and fail, a failing run records its exit status and output, the op shows in the manager's gate history, and run_gate is not on the manager surface  (8 checks, 47433ms)
+  TREE n=12 ws=679MB commit=859MB | conhost:4/30/5 daemon:1/233/367 git:2/22/68 judge:1/75/172 powershell:4/317/247
+PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 104765ms)
+  TREE n=10 ws=501MB commit=707MB | conhost:4/30/5 daemon:1/192/317 git:2/22/68 judge:1/77/174 powershell:2/180/143
+PASS  merge-review-diff-green-cleanup-and-conflict-path  worker_merge reports the branch's files and diff, a green confirm removes the worktree and moves the card to done, and a conflicting branch is refused with the repo clean, nothing landed and the worktree kept  (12 checks, 56920ms)
+  TREE n=12 ws=672MB commit=848MB | conhost:4/31/5 daemon:1/226/355 git:2/22/68 judge:1/75/172 powershell:4/317/247
+PASS  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (9 checks, 132779ms)
+  TREE n=12 ws=690MB commit=892MB | conhost:4/30/5 daemon:1/224/380 git:2/22/68 judge:1/77/173 powershell:4/337/266
+PASS  session-kickoff-once-never-on-resume-and-handoff-on-recycle  a worker's kickoff reaches its engine exactly once, a resume delivers nothing new, and a recycled manager's successor receives its continuation exactly once  (8 checks, 49266ms)
+  TREE n=12 ws=680MB commit=858MB | conhost:4/30/5 daemon:1/231/363 git:2/23/68 judge:1/79/175 powershell:4/316/246
+PASS  orch-gate-history-fields-opid-scope-and-surface  gate_history rows carry duration, cap, concurrency, the op id that gate_status resolves and gateRan, are scoped to the caller's own project, and the tool is absent from a worker's surface  (12 checks, 73835ms)
+  TREE n=10 ws=792MB commit=1055MB | conhost:3/23/4 daemon:2/322/590 judge:1/81/178 powershell:4/365/283
+PASS  orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause  two worker_spawn calls fired together get distinct sessions, worktrees and branches, and the kill switch latches the global pause until resume  (7 checks, 9200ms)
+  TREE n=8 ws=328MB commit=580MB | conhost:4/30/5 daemon:1/197/329 git:2/22/68 judge:1/79/177
+PASS  orch-worker-set-mode-validation-and-audit  worker_set_mode refuses bypassPermissions, unknown modes, plan for a worker and a worker that is not the caller's, and every accepted call files a set_worker_mode event under the manager  (11 checks, 19887ms)
+  TREE n=12 ws=659MB commit=846MB | conhost:4/30/5 daemon:1/197/337 git:2/22/68 judge:1/81/178 powershell:4/328/257
+PASS  orch-escalation-appends-links-and-never-clobbers  a re-escalation appends dated detail beside the original and a Lead's triage note, a retitled follow-up links both ways when exactly one card is open and lists candidates when several are, and a severity bump appends its payload  (15 checks, 6432ms)
+  TREE n=8 ws=580MB commit=855MB | conhost:3/23/4 daemon:2/309/541 judge:1/80/178 powershell:2/168/132
+PASS  orch-manager-writes-stay-inside-its-own-project  a manager's agent, schedule and profile writes refuse a foreign project's agent or schedule, name the blocking foreign or archived reference on profile_delete, and leave the foreign state untouched  (25 checks, 8365ms)
+  TREE n=6 ws=409MB commit=712MB | conhost:3/23/4 daemon:2/306/532 judge:1/80/176
+PASS  event-triggers-watermark-seed-allowlist-and-atomic-edits  an event trigger's watermark is seeded to the bus max on create and re-enable and not on a no-op enable, rate_limit_bailed is allowed while its siblings are not, rejected edits change nothing, and target normalisation follows the mode  (21 checks, 32207ms)
+  TREE n=8 ws=350MB commit=589MB | conhost:4/31/5 daemon:1/216/337 git:2/22/68 judge:1/82/179
+PASS  orch-worker-advisories-short-hold-redirect-count-and-idle  worker_message carries no advisory on an idle delivery or a short hold, and worker_redirect's advisory names the exact discarded count and the re-send remedy only when something was discarded  (8 checks, 26634ms)
+  TREE n=12 ws=677MB commit=859MB | conhost:4/31/5 daemon:1/206/341 git:2/22/68 judge:1/83/179 powershell:4/336/265
+PASS  orch-worker-message-idle-delivers-and-busy-queues-at-position-one  a message to an idle worker is delivered at once, a message to a busy worker is queued at position 1  (2 checks, 25602ms)
+  TREE n=10 ws=738MB commit=981MB | conhost:3/23/4 daemon:2/320/556 judge:1/84/181 powershell:4/310/241
+PASS  platform-cross-project-task-defaults-guards-and-paging  project_task_create lands on the default lane, refuses an unknown project, project_task_get and project_task_update refuse a card of another project, and list_all_tasks pages with a stable envelope  (9 checks, 7096ms)
+  TREE n=6 ws=413MB commit=714MB | conhost:3/23/4 daemon:2/307/532 judge:1/82/179
+PASS  platform-list-all-sessions-summary-full-paging-and-state  list_all_sessions returns bounded summaries newest first, full:true restores the heavy fields, limit and offset page one stable order, and state selects live, exited or all  (12 checks, 21973ms)
+  TREE n=6 ws=412MB commit=713MB | conhost:3/23/4 daemon:2/307/531 judge:1/81/178

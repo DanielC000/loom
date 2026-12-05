@@ -1,0 +1,5 @@
+OK   m3751-help-drops-the-dm-only-flag  exit=1  killed (rule-3 confirmed) by ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command: x (/help) every command line is marked (DM only) exactly when it is one of the five DM-only commands -- expected [["lang",false],["voice",false],["new  66s
+OK   m3752-start-is-not-a-registered-command  exit=1  killed (rule-3 confirmed) by ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command: x (/start) answers one chat frame -- no matching frame; got []  59s
+OK   m3753-export-labels-the-owner-me  exit=1  killed (rule-3 confirmed) by ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command: x (/export) the dump labels the speaker You and carries the line verbatim, after the heading -- "📤 Conversation export (1 message):\n\n**Me** (2026-1  39s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

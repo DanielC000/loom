@@ -1,0 +1,5 @@
+OK   m3748-whoami-adds-a-sender-line-in-a-dm  exit=1  killed (rule-3 confirmed) by ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command: x (/whoami) names the in-app channel and this companion's own chat id and no sender line -- expected "🪪 Channel: in-app\nChat: 2a56371e-1a24-43a0-b63  66s
+OK   m3749-export-count-always-plural  exit=1  killed (rule-3 confirmed) by ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command: x (/export) one message reads singular -- expected "📤 Conversation export (1 message):" got "📤 Conversation export (1 messages):"  41s
+OK   m3750-refresh-acks-without-resending-the-persona  exit=1  killed (rule-3 confirmed) by ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command: x (/refresh) re-sent the persona to the engine exactly once -- expected 1 got 0  99s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

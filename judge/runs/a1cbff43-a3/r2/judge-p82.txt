@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=4210152KB min=524288KB waited=1s at 2026-12-05T12:40:52.219Z
+# command: nice -n 10 bash <home>/loom-judge/r-a1cbff43-345226421-tmp/judge.sh rest-loopback-port-treats-proxy-shaped-requests-as-forwarded,rest-proxy-listener-fails-closed-behind-real-reverse-proxies,rest-proxy-listener-opens-only-with-a-token-and-a-valid-config,rest-proxy-failed-token-flood-is-throttled-and-never-locks-out-a-valid-token,e2e-gateway-per-token-rate-limit
+# cwd: <home>/loom-judge/r-a1cbff43-345226421
+# TMPDIR: <home>/loom-judge/r-a1cbff43-345226421-tmp
+# source sha: 34b150f866ea4e26954f4b6112edcdff7883f597 tree: b3f0bbd584884236b5ec47eb592bace5e7ed4447
+# MemAvailable kB at start: 10617216
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.2s using pnpm v10.6.4
+
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    28.619s 
+
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-a1cbff43-345226421/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/r-a1cbff43-345226421/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 15.18s
+built
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+(node:1966541) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  rest-loopback-port-treats-proxy-shaped-requests-as-forwarded  a request on the daemon's own loopback port that carries X-Forwarded-For (or any other proxy-shaped header) is refused 403 proxy-shaped-header while no proxy mode is configured, and once a trusted-proxy listener exists it is the forwarded class there (401 token required on a Tier-1 read, 403 forbidden for the shell and Tier-0 routes), while a trusted entry Host on that port is refused host-header-not-allowed and a plain loopback request is unchanged  (10 checks, 580ms)
+PASS  rest-proxy-listener-fails-closed-behind-real-reverse-proxies  behind a real reverse proxy that keeps the Host the listener serves normally (a token gets 200, none gets 401, a Tier-0 read 403, a WebSocket is token-gated), while one that rewrites the Host to loopback, or forwards a client-chosen loopback Host, is refused and never served as loopback  (9 checks, 610ms)
+PASS  rest-proxy-failed-token-flood-is-throttled-and-never-locks-out-a-valid-token  behind the trusted-proxy listener a flood of wrong tokens answers 401 for exactly the shared failure budget and 429 after it (the failed-auth text, the token-required code and a Retry-After), a valid token is served throughout, and the failure path stays throttled  (7 checks, 578ms)
+PASS  rest-proxy-listener-opens-only-with-a-token-and-a-valid-config  the trusted-proxy listener opens only when remote access is enabled with a proxy port and a trusted origin and a gateway token exists: with no token the daemon warns it is not opening it and stays loopback-only, and with no proxy port, remote access disabled or no usable origin nothing opens at all  (11 checks, 1204ms)
+PASS  e2e-gateway-per-token-rate-limit  a remote token past its per-minute cap gets 429 with a Retry-After in 1..60s while other tokens and the loopback surface are untouched  (7 checks, 60832ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+5/5 scenarios green, 44 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0
+EXIT=0

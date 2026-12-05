@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended  a manager's message queued behind a worker's sleeping turn, after a human typed a sleeping line into its terminal, reaches the engine only once the human's own turn has ended  (8 checks, 46087ms)
+        x the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 15, sleep ends 14,20
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:37512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended: kept <home>\AppData\Local\Temp\judge-failures\pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-o-1796192902081.log
+
+EXIT=1

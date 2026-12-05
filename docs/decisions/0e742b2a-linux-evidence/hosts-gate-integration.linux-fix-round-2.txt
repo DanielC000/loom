@@ -1,0 +1,136 @@
+PASS  (A) offloaded self-check settled green
+PASS  (A) the LOCAL gate seam was never called (it ran on the host)
+PASS  (A) the result is stamped where:host:<id>
+PASS  (A) the worker_gate verdict row carries where + hostOutcome pass
+PASS  (A) per-host lanes are idle again after the run (gate_queue.hosts omits idle hosts)
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-off opId=eae8dc85-39e7-4824-88ab-66254d7c9db0 site=admit t=3280.939 iso=2026-12-03T01:33:45.484Z
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-off opId=eae8dc85-39e7-4824-88ab-66254d7c9db0 site=beginSquash t=3435.231 iso=2026-12-03T01:33:45.639Z
+[merge] loom/3a41f8e824e0: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[git] resolveMainlineBranch failed for <run>/.tmp/loom-hgi-root-wbxHjY/repo-off: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[gate:repo-guard] delete repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-off opId=eae8dc85-39e7-4824-88ab-66254d7c9db0 site=releaseMergeRepoGuard t=3830.176 iso=2026-12-03T01:33:46.034Z
+PASS  (B) a remote self-check pass is NOT reused: the local gate ran for real
+PASS  (B) the landing still succeeded through the LOCAL gate
+PASS  (B) build_gate names why: reuseRefusalReasons includes last-check-remote
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-adv opId=aa003106-4e61-4d61-b868-ee809cbbbc88 site=admit t=6642.235 iso=2026-12-03T01:33:48.846Z
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-adv opId=aa003106-4e61-4d61-b868-ee809cbbbc88 site=beginSquash t=6800.541 iso=2026-12-03T01:33:49.004Z
+[merge] loom/87c71b820a80: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[git] resolveMainlineBranch failed for <run>/.tmp/loom-hgi-root-wbxHjY/repo-adv: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[gate:repo-guard] delete repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-adv opId=aa003106-4e61-4d61-b868-ee809cbbbc88 site=releaseMergeRepoGuard t=7199.883 iso=2026-12-03T01:33:49.403Z
+PASS  (C) advisory leg: the remote leg failed (exit 7) yet the landing was decided by the LOCAL gate and merged
+PASS  (C) advisory leg: exactly one host_gate event, where host:<id>, passed:false, outcome fail
+PASS  (C) advisory leg is reported on the result and is not a pass
+PASS  (C) the remote leg is NOT in gate_history (a remote verdict never sits beside a local one)
+[give-up] this.pty does not implement hasAmbiguousMatch — auto-join (card 4a0af485, Requirement A) is DISABLED for every dispatch from this process; a manual resend after a give-up/PARKED notice can now duplicate. Expected only in a test harness using a hermetic PtyStub, never in production (this.pty is statically typed as the concrete PtyHost).
+[nudge] enqueue into manager hgi-req-mgr-1796261622602-l2bvs THREW (TypeError) — the nudge was NOT delivered
+PASS  (C) REQUIRED leg that fails refuses the landing, local gate never spawned
+PASS  (C) nothing landed on main
+[nudge] enqueue into manager hgi-lost-mgr-1796261622602-l2bvs THREW (TypeError) — the nudge was NOT delivered
+PASS  (C) REQUIRED leg + killed link = host-lost = NOT a pass: the landing is refused
+PASS  (C) the refused result names the leg outcome host-lost
+PASS  (D) a worker's own-scope gate_cancel of its manager's merge (extra-leg phase) is refused
+PASS  (D) a worker's own-scope gate_cancel of one of the manager's LEG ops is refused
+PASS  (D) both legs are still running after the refused worker cancels
+PASS  (D) the manager's gate_cancel(<merge opId>) with TWO legs resolves (no ambiguity) and reports a MERGE cancel
+PASS  (D) the merge is cancelled (never lands) even though both legs were advisory
+PASS  (D) nothing landed on main
+PASS  (D) every leg was stopped (lanes idle)
+[nudge] enqueue into manager hgi-ivr-mgr-1796261622602-l2bvs THREW (TypeError) — the nudge was NOT delivered
+PASS  (E) interval-ungated + REQUIRED failing leg: the landing is refused (the leg ran)
+PASS  (E) nothing landed on main
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-iva opId=ccc7c541-54a2-4267-b38a-6a7af270126a site=acquireRepoGuardOnly t=30711.828 iso=2026-12-03T01:34:12.915Z
+[merge] loom/28d193415816: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[git] resolveMainlineBranch failed for <run>/.tmp/loom-hgi-root-wbxHjY/repo-iva: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[gate:repo-guard] delete repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-iva opId=ccc7c541-54a2-4267-b38a-6a7af270126a site=acquireRepoGuardOnly-release t=31192.404 iso=2026-12-03T01:34:13.396Z
+PASS  (E) interval-ungated + ADVISORY leg: lands, and the advisory leg was not run (today's behaviour)
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-off2 opId=7fa5196b-2412-4f61-9714-10d9b8786d9a site=acquireRepoGuardOnly t=32074.580 iso=2026-12-03T01:34:14.278Z
+[merge] loom/ed52784eb002: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[git] resolveMainlineBranch failed for <run>/.tmp/loom-hgi-root-wbxHjY/repo-off2: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[gate:repo-guard] delete repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-off2 opId=7fa5196b-2412-4f61-9714-10d9b8786d9a site=acquireRepoGuardOnly-release t=32554.209 iso=2026-12-03T01:34:14.758Z
+PASS  (E) the human's explicit gate-OFF switch skips a required leg, and the result says so
+PASS  (F) merge_batch refuses a project with a REQUIRED compute-host leg, naming the solo path, landing nothing
+PASS  (G) a remote PASS does not clear a real local timeout streak
+PASS  (G) gate_history surfaces where + hostOutcome for the remote run (not a plain worker pass)
+PASS  (G) the remote run timed out (a remote fail, never a pass)
+PASS  (G) a remote TIMEOUT neither counts toward the local timeout breaker nor sweeps local processes
+[nudge] enqueue into manager hgi-hlost-mgr-1796261622602-l2bvs THREW (TypeError) — the nudge was NOT delivered
+PASS  (H) required leg + host-lost: refused and flagged hostLegTransient (never cached)
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-hlost opId=5893b9f7-8979-4fa0-9d2e-7635977b578b site=admit t=54761.675 iso=2026-12-03T01:34:36.965Z
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-hlost opId=5893b9f7-8979-4fa0-9d2e-7635977b578b site=beginSquash t=54926.446 iso=2026-12-03T01:34:37.130Z
+[merge] loom/b8310d0e68d6: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[git] resolveMainlineBranch failed for <run>/.tmp/loom-hgi-root-wbxHjY/repo-hlost: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[gate:repo-guard] delete repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-hlost opId=5893b9f7-8979-4fa0-9d2e-7635977b578b site=releaseMergeRepoGuard t=55336.758 iso=2026-12-03T01:34:37.540Z
+PASS  (H) a re-confirm after the host-lost leg mints a FRESH op and re-runs the leg (second host_gate event, lands)
+[nudge] enqueue into manager hgi-hfail-mgr-1796261622602-l2bvs THREW (TypeError) — the nudge was NOT delivered
+PASS  (H) required leg + genuine remote fail: refused, NOT flagged transient, text does not claim it is uncached
+PASS  (H) the genuine remote fail IS replayed from the cache at the same branch and main tip: the leg did not run again
+PASS  (H) merge_batch refusal for a required leg is flagged hostLegTransient
+[batch-merge] loom/df691fdacd02: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[batch-merge] loom/f58a1e145604: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-hbat opId=1f6e1c13-fdbd-4a24-bfc1-40f372e9d40e site=admit t=59053.896 iso=2026-12-03T01:34:41.257Z
+[git] resolveMainlineBranch failed for <run>/.tmp/loom-hgi-root-wbxHjY/repo-hbat: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[gate:repo-guard] delete repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-hbat opId=1f6e1c13-fdbd-4a24-bfc1-40f372e9d40e site=releaseMergeRepoGuard t=59168.345 iso=2026-12-03T01:34:41.372Z
+PASS  (H) after a human unsets `required` the batch refusal is gone (not replayed from the cache)
+PASS  (I) project_host_configure / the REST route (setProjectHost) refuse required:true when the project has no gateCommand
+PASS  (I) an advisory (non-required) leg is still allowed without a gateCommand
+[nudge] enqueue into manager hgi-nogate-mgr-1796261622602-l2bvs THREW (TypeError) — the nudge was NOT delivered
+PASS  (I) a required leg with no gateCommand REFUSES the landing (nothing landed, no leg run, never cached)
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-boff opId=2e33cd0f-68af-4024-b09b-b55d018692a3 site=acquireRepoGuardOnly t=61013.461 iso=2026-12-03T01:34:43.217Z
+[merge] loom/53bf731dbbae: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[git] resolveMainlineBranch failed for <run>/.tmp/loom-hgi-root-wbxHjY/repo-boff: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[gate:repo-guard] delete repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-boff opId=2e33cd0f-68af-4024-b09b-b55d018692a3 site=acquireRepoGuardOnly-release t=61504.064 iso=2026-12-03T01:34:43.707Z
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-boff opId=00be2167-143b-4310-b145-a1fa3680ea9e site=acquireRepoGuardOnly t=62435.643 iso=2026-12-03T01:34:44.639Z
+[merge] loom/ccb859a90b73: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[gate:repo-guard] delete repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-boff opId=00be2167-143b-4310-b145-a1fa3680ea9e site=acquireRepoGuardOnly-release t=62921.429 iso=2026-12-03T01:34:45.125Z
+PASS  (J) gate-OFF + required leg: the batch does not refuse for the leg, reports hostLegsSkipped, and no leg ran
+PASS  (K) unit: a remote GREEN after a local red does NOT clear it
+PASS  (K) unit: a remote host-busy is ignored entirely (no red invented)
+PASS  (K) unit: a remote host-lost is ignored entirely (no red invented)
+PASS  (K) unit: a remote refused is ignored entirely (no red invented)
+PASS  (K) unit: a remote unverified is ignored entirely (no red invented)
+PASS  (K) unit: a remote timeout is ignored entirely (no red invented)
+PASS  (K) unit: a remote genuine FAIL counts as red
+PASS  (K) unit: a LOCAL green after a remote fail clears it (a real local verdict)
+PASS  (K) unit: a remote infra outcome never hides an older local red
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-kseq opId=bc0ed93d-4d79-46c0-9f9a-7fb51280ae6a site=admit-worker t=63290.574 iso=2026-12-03T01:34:45.494Z
+[gate:repo-guard] delete repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-kseq opId=bc0ed93d-4d79-46c0-9f9a-7fb51280ae6a site=release-worker t=63361.485 iso=2026-12-03T01:34:45.565Z
+PASS  (K) sequence: the local self-check is red
+PASS  (K) sequence: offload enabled, the remote self-check on the same head is green
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-kseq opId=6d55be37-3116-479b-9762-cb90fb6ff7c9 site=admit t=66258.802 iso=2026-12-03T01:34:48.462Z
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-kseq opId=6d55be37-3116-479b-9762-cb90fb6ff7c9 site=beginSquash t=66422.841 iso=2026-12-03T01:34:48.626Z
+[merge] loom/314d432ab799: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[git] resolveMainlineBranch failed for <run>/.tmp/loom-hgi-root-wbxHjY/repo-kseq: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[gate:repo-guard] delete repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-kseq opId=6d55be37-3116-479b-9762-cb90fb6ff7c9 site=releaseMergeRepoGuard t=66834.924 iso=2026-12-03T01:34:49.038Z
+PASS  (K) sequence: the interval landing is STILL gated (the local red stands; no ungated landing)
+PASS  (K) a remote genuine fail was recorded
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-kfail opId=932b1250-f392-4899-b54c-24f2a1cd6086 site=admit t=69947.082 iso=2026-12-03T01:34:52.150Z
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-kfail opId=932b1250-f392-4899-b54c-24f2a1cd6086 site=beginSquash t=70110.867 iso=2026-12-03T01:34:52.314Z
+[merge] loom/a7465a8dcec5: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[git] resolveMainlineBranch failed for <run>/.tmp/loom-hgi-root-wbxHjY/repo-kfail: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[gate:repo-guard] delete repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-kfail opId=932b1250-f392-4899-b54c-24f2a1cd6086 site=releaseMergeRepoGuard t=70524.530 iso=2026-12-03T01:34:52.728Z
+PASS  (K) a remote genuine fail on the tip forces the interval landing's local gate
+PASS  (K) a remote infra outcome (unreachable host) is a non-pass that is not a genuine fail
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-kinfra opId=ce4d04d7-cc3d-4810-8864-65ae16350f85 site=acquireRepoGuardOnly t=71708.872 iso=2026-12-03T01:34:53.912Z
+[merge] loom/4772c15609f3: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[git] resolveMainlineBranch failed for <run>/.tmp/loom-hgi-root-wbxHjY/repo-kinfra: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[gate:repo-guard] delete repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-kinfra opId=ce4d04d7-cc3d-4810-8864-65ae16350f85 site=acquireRepoGuardOnly-release t=72202.902 iso=2026-12-03T01:34:54.406Z
+PASS  (K) ...and does NOT force the local gate: the interval landing stays ungated
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-lthrow opId=89c29dc8-34ca-430a-ae06-115aca698d3f site=admit t=76952.155 iso=2026-12-03T01:34:59.156Z
+[gate:repo-guard] add repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-lthrow opId=89c29dc8-34ca-430a-ae06-115aca698d3f site=beginSquash t=77117.234 iso=2026-12-03T01:34:59.321Z
+[merge] loom/8948c3170f1a: no recorded cut base (legacy worker) — landing without the fork-point ancestry check
+[git] resolveMainlineBranch failed for <run>/.tmp/loom-hgi-root-wbxHjY/repo-lthrow: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[gate:repo-guard] delete repoPath=<run>/.tmp/loom-hgi-root-wbxHjY/repo-lthrow opId=89c29dc8-34ca-430a-ae06-115aca698d3f site=releaseMergeRepoGuard t=77539.476 iso=2026-12-03T01:34:59.743Z
+PASS  (L) the confirm still settles (no rejection from the leg set) and both legs are reported, the throwing one as refused
+PASS  (L) the merge-level leg registration is gone once every leg settled
+
+ALL PASS

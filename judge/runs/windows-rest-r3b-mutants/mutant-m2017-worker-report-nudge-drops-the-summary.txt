@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-worker-report-done-moves-the-card-to-review-and-notifies-the-manager  a worker whose turn calls worker_report done moves its card to review, files a worker_report event for the manager and the manager's session receives a [loom:worker-report] message  (5 checks, 26934ms)
+        x the manager's engine received the framed [loom:worker-report] notification naming the summary -- [loom:worker-report] worker 5a1d028c-ae76-405e-81c7-24783fda8fda (task 3592b0c6-645d-43b6-a62e-30c2067f987a) — done | ctx: unknown | auto-retired (declared no-op done (noChanges), 0 commits ahead — its concurrency slot is freed, no worker_stop needed)
+        ~ 1 fake engine process(es) outlived the daemon's stop and died within the bound
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 1 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:18872) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

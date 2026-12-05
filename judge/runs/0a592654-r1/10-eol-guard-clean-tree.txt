@@ -1,0 +1,3 @@
+EOL guard on the committed tree at c5841d57 (09-eol-guard-final.txt above was written while the guard saw it as bare LF, so its failure is the file itself, not the tree):
+
+✅ ALL PASS — the guard fires on a simulated flip in a real fixture repo, and every tracked AND untracked text file in this repo currently matches its implied line-ending policy.

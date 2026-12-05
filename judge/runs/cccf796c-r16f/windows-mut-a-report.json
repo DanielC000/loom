@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3643-every-boot-that-finds-main-moved-skips-its-check",
+  "firstPass": "killed",
+  "scenario": "db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts",
+  "check": "a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expected [0,\"cb7c9bd16a76bb0b1a366469a4201da508bd6854\",\"cb7c9bd16a76bb0b1a366469a4201da508bd6854\"] got [0,\"a2bc379557a6f6f778b3889bb7d17c7d37b315ad\",\"cb7c9bd16a76bb0b1a366469a4201da508bd6854\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expected [0,\"e20f7be8391260c6b8a182ff85412ec30d70ecfc\",\"e20f7be8391260c6b8a182ff85412ec30d70ecfc\"] got [0,\"32424b9ba6530e5969c9211b58e58f72d95899c9\",\"e20f7be8391260c6b8a182ff85412ec30d70ecfc\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expected [0,\"e8119f524a1ce32888041a5117ec0e5dafa53709\",\"e8119f524a1ce32888041a5117ec0e5dafa53709\"] got [0,\"c1fea5a53262c9a042099fa01b63e4ead1ae4490\",\"e8119f524a1ce32888041a5117ec0e5dafa53709\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11589260d462d80aa4009beb3704fa4a7bfadbec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ }
+]

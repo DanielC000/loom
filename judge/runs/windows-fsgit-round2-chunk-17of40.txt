@@ -1,0 +1,33 @@
+chunk 17/40: 13 of 523 scenarios
+oauth-callback-refuses-bad-requests
+db-legacy-tasks-deferral-columns-keep-their-rows
+merge-forged-landing-with-the-right-trailer-and-the-wrong-content-is-not-read-as-merged
+mcp-manager-requests-list-filters-hides-consumed-and-never-consumes
+mcp-session-boot-reflects-the-project-permission-mode-and-role-pins
+connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest
+rest-internal-update-is-refused-through-the-trusted-proxy-listener
+companion-board-writes-confirm-and-authored-content
+contract-tools-list-assistant
+presets-crud-and-validation
+internal-update-refused-for-a-from-source-daemon
+rest-project-create-validation
+session-unknown-ids
+
+(node:14636) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 1635ms)
+PASS  db-legacy-tasks-deferral-columns-keep-their-rows  a tasks table without deferred_items and deferred_until_event opens in place: every populated column survives, the new ones read [] and null, appended hand-offs and a set trigger persist, and a corrupt stored trigger reads as null  (14 checks, 9659ms)
+PASS  merge-forged-landing-with-the-right-trailer-and-the-wrong-content-is-not-read-as-merged  a commit on main that carries one card's Loom-Worker-Branch trailer but another branch's content leaves that card reading not merged while its branch is live, and a commit with the card's own content under its trailer reads merged by content  (6 checks, 45558ms)
+PASS  mcp-manager-requests-list-filters-hides-consumed-and-never-consumes  requests_list is scoped to the caller's project with no projectId argument, filters by state and type, hides consumed rows unless asked, narrows to the caller's own agent with mine, and reading never changes a request's state  (20 checks, 17883ms)
+PASS  mcp-session-boot-reflects-the-project-permission-mode-and-role-pins  a plain session in a project whose human-set mode is plan or default (with no startup mode cycles) boots in that mode, a spawned worker is pinned out of it, and the Setup Assistant (which cannot leave plan mode) carries ExitPlanMode in its disallowed tools while the Lead does not  (13 checks, 14091ms)
+PASS  connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest  no agent surface (worker, assistant, setup, platform) exposes a connection or host-key tool, and a stored connection secret appears nowhere in the daemon's data directory  (32 checks, 23475ms)
+PASS  rest-internal-update-is-refused-through-the-trusted-proxy-listener  POST /internal/update reaching the daemon through the trusted-proxy listener, with a gateway token or with the loopback secret, is refused 403 and starts nothing, while the same POST from the loopback surface with the secret is still the from-source 409  (3 checks, 3028ms)
+PASS  companion-board-writes-confirm-and-authored-content  board_create and board_update act only on act-granted projects from the owner's own turn with the owner's own words, confirm once then stay warm, authored_content_grant lets one write author its own text, and board_relocate always confirms  (27 checks, 17306ms)
+PASS  contract-tools-list-assistant  a Companion (assistant role) session's mounts, its own loom-tasks list included, are pinned in full  (7 checks, 743ms)
+PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 28ms)
+PASS  internal-update-refused-for-a-from-source-daemon  POST /internal/update refuses with 409 on a daemon that is not a packaged install, and needs the loopback secret  (3 checks, 15ms)
+PASS  rest-project-create-validation  project create rejects missing name, non-git and missing repo  (4 checks, 198ms)
+PASS  session-unknown-ids  unknown session ids are refused cleanly across session routes  (3 checks, 14ms)
+
+13/13 scenarios green, 150 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 17/40 EXIT=0

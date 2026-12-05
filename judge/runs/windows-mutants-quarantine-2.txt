@@ -1,0 +1,25 @@
+OK   m243-restored-latch-lifts-on-the-next-merge-attempt  exit=1  killed by merge-quarantine-latch-survives-a-restart: x a confirm attempted after the held process died is still refused with the standing reason -- expected [false,true,"canonical repo is QUARANTINED aft  84s
+OK   m244-batch-quarantined-outcome-is-cached  exit=1  killed by merge-quarantine-batch-raise: x a second batch is refused with the standing reason -- expected {"error":"canonical repo is QUARANTINED after an earlier operation's git process tree  98s
+OK   m245-batch-index-lock-outcome-is-cached  exit=1  killed by merge-quarantine-batch-present-index-lock: x with the lock gone the same batch is a real attempt and lands both branches -- expected [true,2,[]] got [false,null,[{"workerSessionId":"9131b9c0-83  50s
+OK   m246-solo-index-lock-outcome-is-cached  exit=1  killed by merge-quarantine-present-index-lock: x with the lock gone the same confirm is a real attempt and lands -- expected true got false  31s
+
+4/4 mutants killed; control NOT green / not run
+--- control over the whole family (all 11 merge-quarantine scenarios; the m248 line in this section is the first, wrong find that survived and was replaced) ---
+OK   m247-quarantine-family-control  exit=0  (control: must be green)  862s
+BAD  m248-corrupt-latch-placeholder-wording  exit=0  SURVIVED  67s
+
+0/1 mutants killed; control green
+--- m248 with its corrected find ---
+OK   m248-corrupt-latch-placeholder-wording  exit=1  killed by merge-quarantine-corrupt-latch-still-refuses-after-a-restart: x the repo is latched again, as a boot placeholder naming the corrupt latch file -- expected [["a450b6d8583012778c415e01","<tmp>/  67s
+
+1/1 mutants killed; control NOT green / not run
+--- one-off with csc hidden (JUDGE_CSC pointing at a missing file), scenarios skipped cleanly ---
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PARTIAL  merge-quarantine-latch-survives-a-restart  a latch outlives a daemon restart with the same fields and is cleared only by a human  (1 checks, 1 SKIPPED, 1819ms)
+        ~ SKIPPED raising a quarantine -- no C# compiler (csc.exe) to build the git stand-in on this host
+PARTIAL  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed, keeps every worker, a second batch is refused, and after a c
+        ~ SKIPPED raising a quarantine -- no C# compiler (csc.exe) to build the git stand-in on this host
+PARTIAL  merge-quarantine-git-writer-raise  an unconfirmed kill of the human git commit latches the repo: the commit is refused, later git writes are refused by the latch, and once the held process is
+        ~ SKIPPED raising a quarantine -- no C# compiler (csc.exe) to build the git stand-in on this host
+
+3/3 scenarios green, 3 checks, 3 skipped

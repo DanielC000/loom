@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-idle-r5-purge.mjs:182<-runner.mjs:280 merge_batch: answered 7777ms
+FAIL  report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker  a manager asleep holds the done-report copies of two workers landed together by merge_batch and of a third worker left unlanded; once the batch has landed both, their copies are gone and their stored messages marked handed off, while the third worker's copy stays and reaches the manager when it wakes  (13 checks, 144167ms)
+        x (a) both landed workers' copies left the queue and the third worker's copy stayed -- expected [0,0,1] got [1,1,1]
+        x (a) the landed workers' stored messages are marked handed off once each and the third worker's is not -- expected [1,1,0] got [0,0,0]
+        x (b) the manager received neither landed worker's report once it woke -- expected [false,false] got [true,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:46060) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker: kept <home>\AppData\Local\Temp\judge-failures\report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing--1796137066744.log
+
+EXIT=1

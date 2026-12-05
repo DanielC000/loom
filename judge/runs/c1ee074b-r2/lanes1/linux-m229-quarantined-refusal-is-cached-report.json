@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m229-quarantined-refusal-is-cached",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-raise-refuse-and-clear",
+  "check": "the code confirm that was refused lands now, running the gate: the refusal was never cached -- expected [true,true] got [false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the code confirm that was refused lands now, running the gate: the refusal was never cached -- expected [true,true] got [false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the code confirm that was refused lands now, running the gate: the refusal was never cached -- expected [true,true] got [false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T03:56:01.156Z"
+ }
+]

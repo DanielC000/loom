@@ -1,0 +1,14 @@
+# test: -p loom-store --lib project_guard::
+diff --git a/a/crates/loom-store/src/project_guard.rs b/b/crates/loom-store/src/project_guard.rs
+index 2d1ae42..99cfd95 100644
+--- a/a/crates/loom-store/src/project_guard.rs
++++ b/b/crates/loom-store/src/project_guard.rs
+@@ -57,7 +57,7 @@ fn check(conn: &Connection, id: &str, guard: &Guard) -> Result<Result<Project, R
+     if project.reserved {
+         return Ok(Err(Refusal::Reserved));
+     }
+-    if guard.action == ProjectAction::Purge && project.archived_at.is_none() {
++    if false {
+         return Ok(Err(Refusal::NotArchived));
+     }
+     let live = live_session_count(conn, id)?;

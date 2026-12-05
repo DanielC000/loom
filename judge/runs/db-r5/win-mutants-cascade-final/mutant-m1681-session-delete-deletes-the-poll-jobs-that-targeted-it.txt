@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-deleting-a-session-removes-what-it-owns-and-clears-what-only-targets-it  the database holds exactly the known set of foreign keys onto sessions, and deleting an archived worker, an agent with an archived worker or a whole project removes the session's pending wakes and the session itself while a poll job, an event trigger and a webhook endpoint that targeted it survive with their session reference cleared  (18 checks, 28351ms)
+        x after a session delete: the poll job, the trigger and the webhook survive with their session cleared -- expected [null,null,null] got [null,null,null]
+        x after an agent delete: the poll job, the trigger and the webhook survive with their session cleared -- expected [null,null,null] got [null,null,null]
+        x after a project delete: the poll job, the trigger and the webhook survive with their session cleared -- expected [null,null,null] got [null,null,null]
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:14568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,21 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-merge.mjs:149<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-merge.mjs:157<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-merge.mjs:169<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-merge.mjs:178<-runner.mjs:278 merge_batch: went pending (op 7c43338b-b0cc-4447-9c35-4f9a7fa84ae6)
+FAIL  batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves  merge_batch lands branches oldest author date first whatever order they are named in, a branch carrying only a main-forward merge lands without it, a branch carrying a merge of other content is dropped, and a batch whose main moved during the gate is forfeited and lands nothing  (11 checks, 231915ms)
+        x only the clean branch lands -- expected ["5b87a4d3-6b74-4f13-b3fd-5311e54af77a"] got ["8cb2cc74-a687-4863-b42e-95eb9346ee78","5b87a4d3-6b74-4f13-b3fd-5311e54af77a"]
+        x the content-merge branch is dropped for its merge commit and told to rebase -- null
+        x it was not landed commit by commit: neither the side branch's own commit nor the merge commit is on main -- expected false got true
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:39268) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+warning: in the working copy of 'moved.txt', LF will be replaced by CRLF the next time Git touches it
+[diag] batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves: kept <home>\AppData\Local\Temp\judge-failures\batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-m-1796060581466.log
+
+EXIT=1

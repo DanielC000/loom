@@ -1,0 +1,6 @@
+tip=a7131294dffa39412258eac1b6d44d4ade375cb1 tree=ca264c7d4e8c80383feff56a9c7675c3e07de400
+node v22.22.1 git git version 2.34.1 pnpm 10.6.4
+CR count (files holding a CR byte): 7
+install exit=0
+build exit=0
+archive: git -c core.autocrlf=false -c core.eol=lf archive HEAD -o x.tar on Windows; tar -x -f into a new dir under ~/58719103-r15/ (t5); pnpm install --frozen-lockfile and pnpm build

@@ -1,0 +1,11 @@
+--- a/judge/ci/cargo-log.mjs
++++ b/judge/ci/cargo-log.mjs
+@@ -29,7 +29,7 @@
+   else if (totals.passed + totals.failed === 0) problems.push("cargo ran 0 tests (a filter that matches nothing exits 0)");
+   const tests = text.split(/\r?\n/).map((l) => TEST_LINE.exec(l)).filter(Boolean).map((m) => ({ name: m[1], status: m[2] }));
+   for (const want of expectTests) {
+-    const hits = tests.filter((t) => t.name === want || t.name.endsWith(`::${want}`));
++    const hits = tests.filter((t) => t.name === want || t.name.endsWith(want));
+     const names = [...new Set(hits.map((t) => t.name))];
+     if (names.length > 1) { problems.push(`expected test ${want} is ambiguous, it names ${names.length} tests: ${names.join(", ")}`); continue; }
+     if (!hits.length) problems.push(`expected test ${want} never ran`);

@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-first-boot-without-the-dev-flag-seeds-the-platform-lead-profile-but-no-platform-home-or-auditor  a daemon booted with LOOM_DEV unset seeds every core profile and the platform-lead profile with role platform, does not seed the Platform-audit profile and has no dev Loom Platform home, and a second boot changes none of that  (9 checks, 2400ms)
+        x first boot: there is no dev home and no dev agent -- expected [null,[]] got [{"id":"1639a35c-2f5f-46e4-8301-d6bc21f9ce38","name":"Loom Platform","repoPath":"/tmp/lj-8ddNuK/h","vaultPath":"/tmp/lj-8ddNuK/h","config":{},"createdAt":"2026-11-20T09:20:12.002Z","archivedAt":null,"reserved":true,"referenceRepos":[],"noGateByDesign":false,"denyGlobs":[],"repos":[],"vaultOnly":true
+        x second boot: there is no dev home and no dev agent -- expected [null,[]] got [{"id":"1639a35c-2f5f-46e4-8301-d6bc21f9ce38","name":"Loom Platform","repoPath":"/tmp/lj-8ddNuK/h","vaultPath":"/tmp/lj-8ddNuK/h","config":{},"createdAt":"2026-11-20T09:20:12.002Z","archivedAt":null,"reserved":true,"referenceRepos":[],"noGateByDesign":false,"denyGlobs":[],"repos":[],"vaultOnly":true
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:3295) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads  worker_list, worker_status and the worker's own my_context read ctxMidTurn true only while the worker is busy and its stored context reading is at or after its last activity, false for an older reading, an unmeasured one and an idle worker  (15 checks, 14877ms)
+        x a busy worker with a reading an hour after its last activity reads true on all three reads -- expected [true,true,true] got [true,true,false]
+        x a busy worker whose reading is stamped the same instant as its last activity reads true on all three reads -- expected [true,true,true] got [true,true,false]
+        x a busy worker whose reading is a millisecond newer than its last activity reads true on all three reads -- expected [true,true,true] got [true,true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:889) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads: kept /tmp/judge-failures/mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-sta-1796122115748.log
+
+EXIT=1

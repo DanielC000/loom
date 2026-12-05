@@ -1,0 +1,59 @@
+### node judge/tools/check-row-notes.mjs
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 655 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+### node judge/traceability/map-b1.mjs --check
+(node:45632) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 733, covered-by 82, candidate 0, not yet 773, dropped 35; reviewed 923, round rows 688
+exit=0
+### node judge/traceability/build-matrix.mjs --check
+(Use `node --trace-warnings ...` to show where the warning was created)
+TRACEABILITY.md is current
+round rows: 688 rows reproduce in b1-tests.tsv
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 733, covered-by 82, candidate 0, not yet 773, dropped 35; reviewed 923, round rows 688
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 655 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+### node judge/mutants/run-mutants.mjs --check-finds
+2377 mutant(s): every find matches exactly once
+exit=0
+### node judge/tools/mutant-verdict-selftest.mjs
+PASS  exit 2 (harness error) is NOT killed
+PASS  exit 0 survives
+PASS  a control at exit 0 is ok, at exit 1 is not
+PASS  a noop at exit 0 is ok, at exit 1 with only a notes failure is not
+
+mutant verdict selftest green
+exit=0
+### node judge/tools/run-mutants-cli-selftest.mjs
+PASS  control: a mutant of fixtures/fake-claude.mjs is not refused (--check-finds passes)
+PASS  on an old git the requirement-marked mutants read SKIPPED (requirement), run nothing, and exit 3
+PASS  a simulated host that would run a real mutant exits 2 naming it, runs and copies nothing
+PASS  an empty JUDGE_HOST_GIT exits 2 before any mutant runs
+PASS  an unparseable JUDGE_HOST_GIT exits 2 before any mutant runs
+PASS  a real host with no runnable git exits 2 instead of skipping
+exit=0
+### node judge/tools/verdict-of-op-selftest.mjs
+PASS  the helpers satisfy every case
+PASS  a variant that calls the mutating tool again is caught (15 cases fail)
+PASS  a batch-only re-caller is caught by the batch cases alone
+PASS  a solo-only re-caller is caught by the solo cases alone
+PASS  a variant that ignores the op id gate_status names is caught
+exit=0
+### node packages/daemon/test/working-tree-eol-guard.mjs
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/0a592654-r5/mutants-win/mutant-m3531-batch-settle-note-lists-candidates-reversed.txt  expected all-crlf, found CRLF=0 bareLF=15
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/0a592654-r5/mutants-win/mutant-m3534-batch-settle-note-swaps-the-candidates-reasons.txt  expected all-crlf, found CRLF=0 bareLF=15
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/0a592654-r5/mutants-win/mutant-report.json  expected all-crlf, found CRLF=0 bareLF=222
+  FIX: run this ONE command from the worktree root to rewrite exactly the files listed above to their expected line endings, then re-run the guard:
+       node packages/daemon/test/working-tree-eol-guard.mjs --fix
+FAIL  every tracked text file's WORKING-TREE bytes on disk, AND every untracked-but-present text file's (never added to git — see this file's header for why those are scanned too), match the line-ending policy .gitattributes + core.autocrlf(=true) imply for it (found 9 violation(s) across 11122 file(s) scanned: 11113 tracked + 9 untracked)
+
+❌ 1 FAILURE(S).
+exit=1
+### EOL guard after --fix (the first run above failed on this round's own untracked LF evidence files; --fix rewrote them)
+FAIL  every tracked text file's WORKING-TREE bytes on disk, AND every untracked-but-present text file's (never added to git — see this file's header for why those are scanned too), match the line-en
+
+❌ 1 FAILURE(S).
+### privacy grep (NUL-stripped) over runs/0a592654-r1..r5
+privacy: 28 lines hit over r1..r5 (matched '<owner-os-user-name>|Users/|.wslconfig|AppData'); 0 name a real profile path: 25 are scrubbed <home>\AppData paths, 1 is a .wslconfig warning description (r2), 2 are quotes of the pattern itself (r3, r4); 0 hits in r5 are anything but scrubbed AppData paths

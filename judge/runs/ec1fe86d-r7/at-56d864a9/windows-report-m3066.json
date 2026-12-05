@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3066-a-slow-spawn-that-succeeds-draws-a-spawn-failed-notice",
+  "firstPass": "killed",
+  "scenario": "pty-worker-spawn-that-outlasts-the-synchronous-wait-and-fails-draws-one-spawn-failed-notice-naming-its-op-and-one-that-succeeds-draws-none",
+  "check": "(ok) the success drew no second notice -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(ok) the success drew no second notice -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(ok) the success drew no second notice -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "56d864a98e86bd613d005f080d65e471b338f89e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ },
+ {
+  "id": "m3067-the-spawn-failed-notice-names-the-manager-in-place-of-the-op",
+  "firstPass": "killed",
+  "scenario": "pty-worker-spawn-that-outlasts-the-synchronous-wait-and-fails-draws-one-spawn-failed-notice-naming-its-op-and-one-that-succeeds-draws-none",
+  "check": "(fail) it names the task, then the op id the pending answer carried, then the start error -- [loom:spawn-failed] task aea79f6f-64fe-4604-9c87-89c503556943 [op b9d2b739-e7a3-4a46-b138-602a4534c5c6]: Fi",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(fail) it names the task, then the op id the pending answer carried, then the start error -- [loom:spawn-failed] task b4fbce13-4802-4a37-9f5b-d36115c87c89 [op 8ade5471-7ee0-417f-a32b-91dc92dbffd9]: Fi",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(fail) it names the task, then the op id the pending answer carried, then the start error -- [loom:spawn-failed] task 98aec1ba-65f1-48a6-a620-2d4cb91be280 [op a31f7bac-6979-4672-b958-75a42e11f451]: Fi",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "56d864a98e86bd613d005f080d65e471b338f89e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ },
+ {
+  "id": "m3068-the-spawn-failed-notice-no-longer-says-to-call-worker-spawn-again",
+  "firstPass": "killed",
+  "scenario": "pty-worker-spawn-that-outlasts-the-synchronous-wait-and-fails-draws-one-spawn-failed-notice-naming-its-op-and-one-that-succeeds-draws-none",
+  "check": "(fail) it ends by telling the manager to call worker_spawn again, with no predecessor attribution -- [loom:spawn-failed] task 9001897f-c5c7-4ddf-9cf5-7afb7646d9b7 [op 59e5fb48-f0d5-448a-832c-0b1a8b378",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(fail) it ends by telling the manager to call worker_spawn again, with no predecessor attribution -- [loom:spawn-failed] task 31cd4889-2ac3-449e-837e-42d0e29c8071 [op 7e5c4739-5c22-4527-9ccf-3a40124c8",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(fail) it ends by telling the manager to call worker_spawn again, with no predecessor attribution -- [loom:spawn-failed] task 894f7f41-fbc3-4d0d-b807-23dfcde8a49b [op 445938b8-6231-458f-8efd-f5e278bb9",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "56d864a98e86bd613d005f080d65e471b338f89e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ },
+ {
+  "id": "m3069-the-spawn-failed-notice-carries-no-start-error",
+  "firstPass": "killed",
+  "scenario": "pty-worker-spawn-that-outlasts-the-synchronous-wait-and-fails-draws-one-spawn-failed-notice-naming-its-op-and-one-that-succeeds-draws-none",
+  "check": "(fail) it names the task, then the op id the pending answer carried, then the start error -- [loom:spawn-failed] task 036b95ee-26d4-4952-835c-acb676aaf44f [op 8afa7d8e-b095-4142-a0e7-7c36812e0f6c]: ; ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(fail) it names the task, then the op id the pending answer carried, then the start error -- [loom:spawn-failed] task 0b74b254-e96d-407d-ae30-f2f90a452e47 [op b152c05a-5f71-477b-abb0-4904a5d41123]: ; ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(fail) it names the task, then the op id the pending answer carried, then the start error -- [loom:spawn-failed] task 2ebfadd7-664c-4830-bdc6-3d5fe781b12e [op 8387141d-02f7-497f-a5f6-cc9badac86e4]: ; ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "56d864a98e86bd613d005f080d65e471b338f89e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ }
+]

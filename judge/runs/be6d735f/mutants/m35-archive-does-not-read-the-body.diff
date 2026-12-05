@@ -1,0 +1,15 @@
+# test: -p loom-gateway --lib project_routes::
+diff --git a/a/crates/loom-gateway/src/project_routes.rs b/b/crates/loom-gateway/src/project_routes.rs
+index e994307..6b68854 100644
+--- a/a/crates/loom-gateway/src/project_routes.rs
++++ b/b/crates/loom-gateway/src/project_routes.rs
+@@ -83,9 +83,6 @@ pub async fn archive(
+     headers: axum::http::HeaderMap,
+     body: axum::body::Body,
+ ) -> Reply {
+-    if let Err(refusal) = object_body(&headers, body).await {
+-        return Ok(*refusal);
+-    }
+     let action = ProjectAction::Archive;
+     match state.store.project_act(id.clone(), guard(&state, &id, action, Confirm::NotAsked)).await.map_err(|e| ApiError::from_error(&e))? {
+         Acted::Refused(r) => Err(refusal_error(action, &r)),

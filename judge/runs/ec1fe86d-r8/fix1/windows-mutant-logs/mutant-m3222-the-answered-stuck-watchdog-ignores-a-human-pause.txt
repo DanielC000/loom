@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager  a manager with two answered questions older than fifteen minutes is told each once by title, the questions answered five minutes ago, still pending, already pulled or filed as a notice are not, and a manager that snoozed itself, one that was paused and one that reported done are told nothing until each is released and then are told  (29 checks, 52186ms)
+        x the snoozed, paused and done managers are told nothing though a tick judged their stuck questions -- expected [0,0,0] got [0,1,0]
+        x (control) the paused and the done managers, judged by that later tick, are still told nothing -- expected [0,0] got [1,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 29 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:26372) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager: kept <home>\AppData\Local\Temp\judge-failures\pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-r-1795936235866.log
+
+EXIT=1

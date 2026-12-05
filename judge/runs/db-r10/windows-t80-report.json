@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2580-a-wake-is-never-redirected-to-the-live-holder-of-the-agent",
+  "firstPass": "killed",
+  "scenario": "db-resume-a-wake-aimed-at-a-recycled-manager-is-redirected-to-its-newest-live-successor-and-never-resumes-the-stale-row",
+  "check": "a trigger aimed at the recycled manager is redirected to its live successor, filed under the successor by the event trigger -- expected [\"3639d472-0094-42b4-ad12-0375ac91850d\",\"event-trigger\"] got [nu",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a trigger aimed at the recycled manager is redirected to its live successor, filed under the successor by the event trigger -- expected [\"4194ff2a-e70b-4515-bfad-880a5ad9bc01\",\"event-trigger\"] got [nu",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a trigger aimed at the recycled manager is redirected to its live successor, filed under the successor by the event trigger -- expected [\"f684d44a-173d-475c-86aa-c9321a85a399\",\"event-trigger\"] got [nu",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0720662441c9bdb5f9d838049281e74ffbeb470b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ }
+]

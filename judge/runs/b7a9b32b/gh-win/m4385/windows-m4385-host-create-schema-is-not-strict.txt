@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13704636KB min=2621440KB waited=3s at 2026-12-04T21:45:34.349Z
+OK   m4385-host-create-schema-is-not-strict  exit=1  killed (rule-3 confirmed) by mcp-lead-host-create-refuses-key-material-and-creates-nothing: x (privateKey) the whole refusal -- expected {"isError":true,"data":"MCP error -32602: Input validation error: Invalid arguments for tool host_create:  40s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

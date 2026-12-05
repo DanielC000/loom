@@ -1,0 +1,62 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one  a skill written over REST carries a permissionWidening array on the list and single reads naming each hazard its content holds, in the detector's order, for every shape of the detector table (an allowed-tools or hooks key, quoted, flow and explicit keys, a misshapen fence, inline and fenced shell, a leading byte-order mark), the key is absent rather than an empty array for a clean skill and for each near miss, the field follows an edit in both directions, and no bundled skill is flagged for its fence  (140 checks, 3304ms)
+        x (A) L72: the list row carries the same vectors -- expected ["allowed-tools"] got "ABSENT"
+        x (A) L84: the list row carries the same vectors -- expected ["allowed-tools","hooks","shell-inline","shell-fenced"] got "ABSENT"
+        x (A) L74: the list row carries the same vectors -- expected ["hooks"] got "ABSENT"
+        x (A) L76: the list row carries the same vectors -- expected ["shell-inline"] got "ABSENT"
+        x (A) L78: the list row carries the same vectors -- expected ["shell-fenced"] got "ABSENT"
+        x (A) L86: the list row carries the same vectors -- expected ["allowed-tools","shell-inline","shell-fenced"] got "ABSENT"
+        x (A) L89: the list row carries the same vectors -- expected ["allowed-tools"] got "ABSENT"
+        x (A) L94: the list row carries the same vectors -- expected ["allowed-tools"] got "ABSENT"
+        x (A) L96: the list row carries the same vectors -- expected ["hooks"] got "ABSENT"
+        x (A) L102: the list row carries the same vectors -- expected ["allowed-tools","frontmatter-unrecognized"] got "ABSENT"
+        x (A) L104: the list row carries the same vectors -- expected ["hooks","frontmatter-unrecognized"] got "ABSENT"
+        x (A) L106: the list row carries the same vectors -- expected ["allowed-tools"] got "ABSENT"
+        x (A) L108: the list row carries the same vectors -- expected ["allowed-tools","frontmatter-unrecognized"] got "ABSENT"
+        x (A) L110: the list row carries the same vectors -- expected ["hooks","frontmatter-unrecognized"] got "ABSENT"
+        x (A) L112: the list row carries the same vectors -- expected ["allowed-tools","frontmatter-unrecognized"] got "ABSENT"
+        x (A) L117: the list row carries the same vectors -- expected ["shell-fenced"] got "ABSENT"
+        x (A) L120: the list row carries the same vectors -- expected ["shell-fenced"] got "ABSENT"
+        x (A) L122: the list row carries the same vectors -- expected ["shell-fenced"] got "ABSENT"
+        x (A) L128: the list row carries the same vectors -- expected ["hooks","frontmatter-unrecognized"] got "ABSENT"
+        x (A) L142: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L144: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L146: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L149: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L151: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L153: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L155: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L157: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L159: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L169: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L176: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L178: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L180: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L182: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L184: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L186: the list row carries the same vectors -- expected ["allowed-tools"] got "ABSENT"
+        x (A) L200: the list row carries the same vectors -- expected ["frontmatter-fence-unrecognized"] got "ABSENT"
+        x (A) L207: the list row carries the same vectors -- expected ["frontmatter-fence-unrecognized"] got "ABSENT"
+        x (A) L209: the list row carries the same vectors -- expected ["frontmatter-fence-unrecognized"] got "ABSENT"
+        x (A) L211: the list row carries the same vectors -- expected ["frontmatter-fence-unrecognized"] got "ABSENT"
+        x (A) L214: the list row carries the same vectors -- expected ["frontmatter-fence-unrecognized"] got "ABSENT"
+        x (A) L222: the list row carries the same vectors -- expected ["hooks","frontmatter-fence-unrecognized"] got "ABSENT"
+        x (A) L299: the list row carries the same vectors -- expected ["hooks"] got "ABSENT"
+        x (A) L309: the list row carries the same vectors -- expected ["frontmatter-fence-unrecognized"] got "ABSENT"
+        x (A) L321: the list row carries the same vectors -- expected ["hooks"] got "ABSENT"
+        x (A) L415: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (A) L439: the list row carries the same vectors -- expected ["shell-inline"] got "ABSENT"
+        x (B) the clean skill omits the key and the allowed-tools skill carries it -- expected ["ABSENT",["allowed-tools"]] got ["ABSENT","ABSENT"]
+        x (B) editing a vector in makes the field appear and editing it out removes the key again, on the list and the single read -- expected [["hooks"],"ABSENT",["hooks"],"ABSENT"] got ["ABSENT","ABSENT",["hooks"],"ABSENT"]
+        x (C) a byte-order-marked hooks skill and unrecognized-syntax skill carry their vectors on the list -- expected [["hooks"],["frontmatter-unrecognized"]] got ["ABSENT","ABSENT"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 140 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:48664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one: kept <home>\AppData\Local\Temp\judge-failures\rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-o-1795793520355.log
+
+EXIT=1

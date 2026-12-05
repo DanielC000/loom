@@ -1,0 +1,16 @@
+diff --git a/crates/loom-gateway/src/remote_guard.rs b/crates/loom-gateway/src/remote_guard.rs
+index 0dd6210da..dcd3ae476 100644
+--- a/crates/loom-gateway/src/remote_guard.rs
++++ b/crates/loom-gateway/src/remote_guard.rs
+@@ -204,8 +204,9 @@ pub async fn wall(mut req: Request, next: Next) -> Response {
+             Err(_) => None,
+         }
+     };
+-    if let Some(verified) = verified {
+-        if let Some(refusal) = wall.refuse_over_token_cap(&verified.id) {
++    if let Some(_verified) = verified {
++        let ip_key = crate::rate_limit::rate_limit_key_for_ip(req.extensions().get::<ConnectInfo<std::net::SocketAddr>>().map(|c| c.0.ip()));
++        if let Some(refusal) = wall.refuse_over_token_cap(&ip_key) {
+             return refusal;
+         }
+         req.extensions_mut().insert(WallPassed);

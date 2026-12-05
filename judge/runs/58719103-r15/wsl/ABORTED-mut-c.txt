@@ -1,0 +1,2 @@
+RAM-GATE MemAvailable=7456268KB min=2621440KB waited=0s at 2026-12-02T15:34:48.699Z
+ABORTED: killed on the manager's pause order before it finished; never cited

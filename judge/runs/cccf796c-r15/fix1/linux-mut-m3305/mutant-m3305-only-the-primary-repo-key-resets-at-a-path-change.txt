@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a-key-drops-its-baseline  re-pathing one key of the repos registry resets that key's watermark only and files one event naming it, and removing a key drops its watermark and files one event with no target path  (7 checks, 2506ms)
+        x the repath resets x only and files one event naming x and the new path -- expected [null,"c0a41a72ccf406a3b2a4bf2aaf72e5103ba289da",1,"x","/tmp/ljr-qXzxJ9"] got [{"branch":"master","sha":"c0a41a72ccf406a3b2a4bf2aaf72e5103ba289da"},"c0a41a72ccf406a3b2a4bf2aaf72e5103ba289da",0,null,null]
+        ! Error: ENOENT: no such file or directory, realpath '<home>/cccf796c-r15fix/t-2/undefined' |     at Function.native (node:fs:2853:18) |     at normPath (file://<home>/cccf796c-r15fix/t-2/judge/lib/mainline.mjs:22:60) |     at Object.run (file://<home>/cccf796c-r15fix/t-2/judge/scenarios/b1-db-r15-mainline.mjs:115:64)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:87648) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a-key-drops-its-baseline: kept /tmp/judge-failures/db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a--1795967495957.log
+
+EXIT=1

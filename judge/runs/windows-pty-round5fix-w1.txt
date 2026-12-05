@@ -1,0 +1,5 @@
+winmem=2954800
+OK   m2498-worker-warn-repeats-for-the-same-session  exit=1  killed (rule-3 confirmed) by pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own: x one worker_context_high event is filed under the worker's manager with its percent and its card -- expected [1,"58aa2d11-82fd-4978-8296-17fc7ecea22b  652s
+OK   m2502-worker-interrupt-repeats-for-the-same-worker  exit=1  killed (rule-3 confirmed) by pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager: x each worker was interrupted once and its manager told once, though the first worker stayed over the floor through a second measured turn -- expected  569s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

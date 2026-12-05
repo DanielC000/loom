@@ -1,0 +1,59 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "xtask"]
+exclude = ["spikes/pty-host", "spikes/pty-job","xtask/fixtures/mint-absent"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[workspace.dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio", "query", "matched-path", "ws"] }
+http = "1"
+rmcp = { version = "3.10", default-features = false, features = ["server", "transport-streamable-http-server"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_path_to_error = "0.1"
+subtle = "2"
+sha2 = "0.11"
+aes-gcm = { version = "0.10.3", default-features = false, features = ["aes", "alloc", "zeroize"] }
+zeroize = "1"
+aes = { version = "0.8", features = ["zeroize"] }
+base64 = "0.23"
+getrandom = "0.3"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "net", "signal", "time"] }
+tracing = "0.1"
+url = "2"
+unicode-general-category = "1"
+# TLS and the remote listener's own accept loop (card a1cbff43): the `ring` provider is passed explicitly, so no process-wide default and no aws-lc-rs
+rustls = { version = "=0.23.47", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "=0.26.6", default-features = false, features = ["ring", "tls12"] }
+rustls-pki-types = { version = "=1.16.0", features = ["std"] }
+hyper-util = { version = "=0.1.21", default-features = false, features = ["tokio"] }
+tokio-util = { version = "=0.7.20", default-features = false, features = ["rt"] }
+uuid = { version = "1", default-features = false, features = ["v4"] }
+tracing-subscriber = "0.3"
+
+loom-authz = { path = "crates/loom-authz" }
+loom-contract = { path = "crates/loom-contract" }
+loom-keys = { path = "crates/loom-keys" }
+loom-store = { path = "crates/loom-store" }
+loom-mcp = { path = "crates/loom-mcp" }
+loom-gateway = { path = "crates/loom-gateway" }
+loom-pty = { path = "crates/loom-pty" }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+await_holding_lock = "deny"
+
+[profile.dev]
+debug = "line-tables-only"

@@ -1,0 +1,310 @@
+[
+ {
+  "id": "m2551-retained-worktree-project-filter-is-ignored",
+  "firstPass": "killed",
+  "scenario": "rest-retained-worktrees-lists-stopped-workers-that-hold-work-with-their-reason-and-excludes-a-clean-one",
+  "check": "(d) another project's filter is empty -- expected {\"count\":0,\"entries\":[]} got {\"count\":3,\"entries\":[{\"worktreePath\":\"/tmp/lj-WKvine/h-worktrees/630d856f-8537-4c7b-b0b0-b5e2fc2bcadd/349ad38673a6\",\"bra",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(d) another project's filter is empty -- expected {\"count\":0,\"entries\":[]} got {\"count\":3,\"entries\":[{\"worktreePath\":\"/tmp/lj-9G7JyW/h-worktrees/90c9b23c-2b86-4d8e-a395-beccd4ac736c/f16a35b5ac73\",\"bra",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(d) another project's filter is empty -- expected {\"count\":0,\"entries\":[]} got {\"count\":3,\"entries\":[{\"worktreePath\":\"/tmp/lj-TgPpj8/h-worktrees/9eaf5d1c-dcfd-4841-868a-459527fca6b0/3b61cd2367b8\",\"bra",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ },
+ {
+  "id": "m2552-retained-worktree-age-is-a-day-too-old",
+  "firstPass": "killed",
+  "scenario": "rest-retained-worktrees-lists-stopped-workers-that-hold-work-with-their-reason-and-excludes-a-clean-one",
+  "check": "(a) the committed worker's worktree is listed as unmerged commits, one ahead -- expected {\"worktreePath\":\"/tmp/lj-okcCcw/h-worktrees/e8dcd409-5920-433a-ac5f-38f3fe16fc6f/f5f20cae72bd\",\"branch\":\"loom/f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the committed worker's worktree is listed as unmerged commits, one ahead -- expected {\"worktreePath\":\"/tmp/lj-y2Ejl0/h-worktrees/0384f18f-8b26-46c1-97d8-0245c1e16633/69f205e192c3\",\"branch\":\"loom/6",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the committed worker's worktree is listed as unmerged commits, one ahead -- expected {\"worktreePath\":\"/tmp/lj-WaFBM8/h-worktrees/a2c7dcf6-16fa-42ad-8da7-a091c808b36d/8948d9de655e\",\"branch\":\"loom/8",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ },
+ {
+  "id": "m2553-retained-worktree-with-both-reads-dirty-tree",
+  "firstPass": "killed",
+  "scenario": "rest-retained-worktrees-lists-stopped-workers-that-hold-work-with-their-reason-and-excludes-a-clean-one",
+  "check": "(b2) the worker with both is listed as both, one ahead -- expected {\"worktreePath\":\"/tmp/lj-yuQLo5/h-worktrees/55ed247d-bc4e-4e4c-8ede-aacd79ea516f/9d2cc7c6484d\",\"branch\":\"loom/9d2cc7c6484d\",\"sessionI",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b2) the worker with both is listed as both, one ahead -- expected {\"worktreePath\":\"/tmp/lj-yLGwLC/h-worktrees/656ef09e-ac13-4a06-bde9-9187ff7b86f7/c5ff4589291c\",\"branch\":\"loom/c5ff4589291c\",\"sessionI",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b2) the worker with both is listed as both, one ahead -- expected {\"worktreePath\":\"/tmp/lj-fsdmQ8/h-worktrees/f6a50897-b8aa-4461-934c-aff18153d37f/973c811245d6\",\"branch\":\"loom/973c811245d6\",\"sessionI",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ },
+ {
+  "id": "m2554-skill-merge-no-longer-fast-forwards-a-cosmetic-difference",
+  "firstPass": "killed",
+  "scenario": "rest-skill-adopt-fast-forwards-a-never-edited-copy-keeps-a-real-edit-and-reset-recovers-a-copy-behind-both",
+  "check": "(1) the merge preview is a clean fast-forward that equals the shipped text -- expected [200,true,true,null] got [200,false,false,[{\"mine\":\"\",\"base\":\"\",\"shipped\":\"verify before reporting it done.\\n\"}]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the merge preview is a clean fast-forward that equals the shipped text -- expected [200,true,true,null] got [200,false,false,[{\"mine\":\"\",\"base\":\"\",\"shipped\":\"verify before reporting it done.\\n\"}]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the merge preview is a clean fast-forward that equals the shipped text -- expected [200,true,true,null] got [200,false,false,[{\"mine\":\"\",\"base\":\"\",\"shipped\":\"verify before reporting it done.\\n\"}]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ },
+ {
+  "id": "m2555-skill-adopt-leaves-the-base-behind",
+  "firstPass": "killed",
+  "scenario": "rest-skill-adopt-fast-forwards-a-never-edited-copy-keeps-a-real-edit-and-reset-recovers-a-copy-behind-both",
+  "check": "(1) the store copy and the base are now the shipped text and both flags are clear -- expected [true,true,{\"bundled\":true,\"customized\":false,\"updateAvailable\":false}] got [true,false,{\"bundled\":true,\"c",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the store copy and the base are now the shipped text and both flags are clear -- expected [true,true,{\"bundled\":true,\"customized\":false,\"updateAvailable\":false}] got [true,false,{\"bundled\":true,\"c",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the store copy and the base are now the shipped text and both flags are clear -- expected [true,true,{\"bundled\":true,\"customized\":false,\"updateAvailable\":false}] got [true,false,{\"bundled\":true,\"c",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ },
+ {
+  "id": "m2556-skill-merge-preview-answers-without-an-update",
+  "firstPass": "killed",
+  "scenario": "rest-skill-adopt-fast-forwards-a-never-edited-copy-keeps-a-real-edit-and-reset-recovers-a-copy-behind-both",
+  "check": "(3) merge-preview and adopt are both refused for it -- expected [{\"error\":\"no update available\"},{\"error\":\"no update available\"}] got [{\"clean\":true,\"merged\":\"---\\nname: loom-session-end\\ndescription:",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) merge-preview and adopt are both refused for it -- expected [{\"error\":\"no update available\"},{\"error\":\"no update available\"}] got [{\"clean\":true,\"merged\":\"---\\nname: loom-session-end\\ndescription:",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) merge-preview and adopt are both refused for it -- expected [{\"error\":\"no update available\"},{\"error\":\"no update available\"}] got [{\"clean\":true,\"merged\":\"---\\nname: loom-session-end\\ndescription:",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ },
+ {
+  "id": "m2557-skill-adopt-answers-without-an-update",
+  "firstPass": "killed",
+  "scenario": "rest-skill-adopt-fast-forwards-a-never-edited-copy-keeps-a-real-edit-and-reset-recovers-a-copy-behind-both",
+  "check": "(1) adopting again is refused with no update available -- expected [409,{\"error\":\"no update available\"}] got [200,{\"name\":\"loom-task-start\",\"content\":\"---\\nname: loom-task-start\\ndescription: Use when",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) adopting again is refused with no update available -- expected [409,{\"error\":\"no update available\"}] got [200,{\"name\":\"loom-task-start\",\"content\":\"---\\nname: loom-task-start\\ndescription: Use when",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) adopting again is refused with no update available -- expected [409,{\"error\":\"no update available\"}] got [200,{\"name\":\"loom-task-start\",\"content\":\"---\\nname: loom-task-start\\ndescription: Use when",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc8b7150d322c9ff401a7247a58b27a7f0583bbe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T07:25:42.983Z"
+ }
+]

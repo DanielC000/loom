@@ -1,0 +1,2 @@
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 660 pinned rows checked, 100 incomplete (0 in strict rounds)

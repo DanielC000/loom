@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2611-a-stale-key-latch-is-not-re-filed-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-migrates-a-latch-filed-under-a-stale-subfolder-key-so-a-clear-removes-it-for-good",
+  "check": "(boot) the latch directory holds the top-level file with the planted fields and no stale file -- expected [[\"998e731d054f99a06eb979d7.json\"],\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-royse1\\\\teamA\",\"pre-upgr",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) the latch directory holds the top-level file with the planted fields and no stale file -- expected [[\"f678baffb80cf5c9adab8781.json\"],\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-D7J6q3\\\\teamA\",\"pre-upgr",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) the latch directory holds the top-level file with the planted fields and no stale file -- expected [[\"0b5ae68d6cd787222a14c99c.json\"],\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Zr48Q8\\\\teamA\",\"pre-upgr",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "eedf0fd1e8ba71b0d2b9afb7a235ff487be9962d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T00:23:53.881Z"
+ },
+ {
+  "id": "m2612-two-latches-of-one-repository-keep-the-newer-raise",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unites-latches-of-two-subfolder-projects-of-one-repository-keeping-the-earlier-raise",
+  "check": "(boot) one quarantine is listed with the earlier latch's identity and time -- expected [1,\"older-branch\",\"the older, longest-outstanding raise\",1795574197724] got [1,\"newer-branch\",\"a second, newer ra",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) one quarantine is listed with the earlier latch's identity and time -- expected [1,\"older-branch\",\"the older, longest-outstanding raise\",1795574201378] got [1,\"newer-branch\",\"a second, newer ra",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) one quarantine is listed with the earlier latch's identity and time -- expected [1,\"older-branch\",\"the older, longest-outstanding raise\",1795574205019] got [1,\"newer-branch\",\"a second, newer ra",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "eedf0fd1e8ba71b0d2b9afb7a235ff487be9962d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T00:23:53.881Z"
+ },
+ {
+  "id": "m2613-a-latch-filed-under-a-direct-path-hash-is-matched-to-no-project",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-an-unreadable-latch-under-a-subfolder-hash-with-its-own-project-and-not-the-others",
+  "check": "(final) exactly one latch is listed and it is the subfolder project's, as a placeholder with a corrupt-latch reason -- expected [1,[[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-6EEovO\\\\teamA\",true,true,true]]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(final) exactly one latch is listed and it is the subfolder project's, as a placeholder with a corrupt-latch reason -- expected [1,[[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-ZDKyhR\\\\teamA\",true,true,true]]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(final) exactly one latch is listed and it is the subfolder project's, as a placeholder with a corrupt-latch reason -- expected [1,[[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Rrni1B\\\\teamA\",true,true,true]]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "eedf0fd1e8ba71b0d2b9afb7a235ff487be9962d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T00:23:53.881Z"
+ },
+ {
+  "id": "m2610-a-stale-index-lock-is-alerted-again-on-every-retry",
+  "firstPass": "killed",
+  "scenario": "vault-auto-committer-files-one-stale-lock-event-naming-the-project-when-an-old-index-lock-blocks-its-commit",
+  "check": "(S) exactly one stale-lock event for the project exists after a later retry too -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) exactly one stale-lock event for the project exists after a later retry too -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) exactly one stale-lock event for the project exists after a later retry too -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "eedf0fd1e8ba71b0d2b9afb7a235ff487be9962d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T00:23:53.881Z"
+ }
+]

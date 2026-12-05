@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m99-ungated-landing-check-skipped",
+  "firstPass": "killed",
+  "scenario": "merge-gate-interval-and-ungated-landing-check",
+  "check": "a red safety-net check refuses the ungated landing -- expected [false,true,false] got [true,null,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a red safety-net check refuses the ungated landing -- expected [false,true,false] got [true,null,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a red safety-net check refuses the ungated landing -- expected [false,true,false] got [true,null,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m188-batch-lands-on-a-red-gate",
+  "firstPass": "killed",
+  "scenario": "batch-merge-red-gate-conflict-drop-order-and-authorship",
+  "check": "a red gate does not land the batch -- {\"pending\":false,\"opId\":\"12798aaf-008e-4b9a-a68d-76906bc7111f\",\"verdict\":{\"ok\":true,\"opId\":\"12798aaf-008e-4b9a-a68d-76906bc7111f\",\"landed\":[{\"workerSessionId\":\"64c0f62e-a4eb-477a-a4c5-d7e9b8bfccdf\",\"t",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a red gate does not land the batch -- {\"pending\":false,\"opId\":\"36671758-a5df-4605-9bcc-7f5cfde34dc3\",\"verdict\":{\"ok\":true,\"opId\":\"36671758-a5df-4605-9bcc-7f5cfde34dc3\",\"landed\":[{\"workerSessionId\":\"cb5f3c74-7ed8-46a4-b4f2-6f1db3e90f9f\",\"t",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a red gate does not land the batch -- {\"pending\":false,\"opId\":\"9f9cdf52-7102-485b-b237-f92ee72eb51e\",\"verdict\":{\"ok\":true,\"opId\":\"9f9cdf52-7102-485b-b237-f92ee72eb51e\",\"landed\":[{\"workerSessionId\":\"fddb5b95-dd78-4e59-909d-f033746c5ae1\",\"t",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m252-batch-stamps-the-trailer-on-every-landed-commit",
+  "firstPass": "killed",
+  "scenario": "batch-merge-red-gate-conflict-drop-order-and-authorship",
+  "check": "only the branch's tip commit carries its Loom-Worker-Branch trailer -- expected [true,false] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the branch's tip commit carries its Loom-Worker-Branch trailer -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the branch's tip commit carries its Loom-Worker-Branch trailer -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m253-batch-lands-newest-work-first",
+  "firstPass": "killed",
+  "scenario": "batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves",
+  "check": "the older work is on main first although it was named second -- expected [2,\"feat(judge): landing older\",\"feat(judge): landing newer\"] got [2,\"feat(judge): landing newer\",\"feat(judge): landing older\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the older work is on main first although it was named second -- expected [2,\"feat(judge): landing older\",\"feat(judge): landing newer\"] got [2,\"feat(judge): landing newer\",\"feat(judge): landing older\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the older work is on main first although it was named second -- expected [2,\"feat(judge): landing older\",\"feat(judge): landing newer\"] got [2,\"feat(judge): landing newer\",\"feat(judge): landing older\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m254-batch-ignores-main-moving-during-the-gate",
+  "firstPass": "killed",
+  "scenario": "batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves",
+  "check": "the settle note says the batch landed nothing, routes both candidates to a per-branch re-gate and names main advancing as each one's reason -- expected [true,true,false,true,true] got [true,true,false,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the settle note says the batch landed nothing, routes both candidates to a per-branch re-gate and names main advancing as each one's reason -- expected [true,true,false,true,true] got [true,true,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the settle note says the batch landed nothing, routes both candidates to a per-branch re-gate and names main advancing as each one's reason -- expected [true,true,false,true,true] got [true,true,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ }
+]

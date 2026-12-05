@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m232-clear-by-id-drops-the-id",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-id-and-by-path",
+  "check": "clearing an id nothing is latched under lifts nothing and echoes the id -- expected [200,{\"ok\":true,\"wasQuarantined\":false,\"id\":\"000000000000000000000000\",\"liftedRepoPaths\":[],\"releasedStillBlockedRep",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "clearing an id nothing is latched under lifts nothing and echoes the id -- expected [200,{\"ok\":true,\"wasQuarantined\":false,\"id\":\"000000000000000000000000\",\"liftedRepoPaths\":[],\"releasedStillBlockedRep",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "clearing an id nothing is latched under lifts nothing and echoes the id -- expected [200,{\"ok\":true,\"wasQuarantined\":false,\"id\":\"000000000000000000000000\",\"liftedRepoPaths\":[],\"releasedStillBlockedRep",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f28a28c3e86256799b0bef09e4ef6afb6b6d83b9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ },
+ {
+  "id": "m235-cleanup-retry-failure-not-transient",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-solo-transient",
+  "check": "the confirm was rejected as a transient squash failure -- expected [\"ea9dee03-0bf4-4845-ad06-c24a8c582fbf\",\"solo_merge_transient\"] got [\"ea9dee03-0bf4-4845-ad06-c24a8c582fbf\",\"merge_failed\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the confirm was rejected as a transient squash failure -- expected [\"5db90596-304b-4354-ae2f-7c0027a50441\",\"solo_merge_transient\"] got [\"5db90596-304b-4354-ae2f-7c0027a50441\",\"merge_failed\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the confirm was rejected as a transient squash failure -- expected [\"881f68b0-648c-4253-899b-dabc15a9285b\",\"solo_merge_transient\"] got [\"881f68b0-648c-4253-899b-dabc15a9285b\",\"merge_failed\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f28a28c3e86256799b0bef09e4ef6afb6b6d83b9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ },
+ {
+  "id": "m236-leaked-lock-never-removed",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-leaked-index-lock-removed-and-retried",
+  "check": "the confirm was rejected as an ordinary merge failure, not a transient one or a quarantine -- expected [\"a78fdbce-8896-45e4-b806-ba6491cac1fa\",\"merge_failed\"] got [\"a78fdbce-8896-45e4-b806-ba6491cac1f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the confirm was rejected as an ordinary merge failure, not a transient one or a quarantine -- expected [\"bfddf860-e5d5-49e6-ab8d-9bbc03613a3a\",\"merge_failed\"] got [\"bfddf860-e5d5-49e6-ab8d-9bbc03613a3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the confirm was rejected as an ordinary merge failure, not a transient one or a quarantine -- expected [\"3932ace7-4fe0-4458-8d66-b67695289806\",\"merge_failed\"] got [\"3932ace7-4fe0-4458-8d66-b6769528980",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f28a28c3e86256799b0bef09e4ef6afb6b6d83b9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ },
+ {
+  "id": "m238-held-process-death-never-auto-clears",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-auto-clears-when-the-held-process-dies",
+  "check": "the latch lifted itself once the held process was gone -- expected [true,0] got [false,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the latch lifted itself once the held process was gone -- expected [true,0] got [false,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the latch lifted itself once the held process was gone -- expected [true,0] got [false,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f28a28c3e86256799b0bef09e4ef6afb6b6d83b9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ }
+]

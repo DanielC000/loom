@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m2049-events-unknown-kind-ignored",
+  "firstPass": "killed",
+  "scenario": "rest-orchestration-events-read-filters-by-kind-across-managers-and-rejects-an-unknown-kind",
+  "check": "(rest) an unknown kind is a 400, alone or beside a valid one, never a partial answer -- expected [400,400,false] got [200,200,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(rest) an unknown kind is a 400, alone or beside a valid one, never a partial answer -- expected [400,400,false] got [200,200,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(rest) an unknown kind is a 400, alone or beside a valid one, never a partial answer -- expected [400,400,false] got [200,200,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2053-harness-drain-lists-stopped-sessions",
+  "firstPass": "killed",
+  "scenario": "rest-harness-drain-lists-exactly-the-live-sessions-a-fresh-spawn-would-move-and-recomputes",
+  "check": "(2c) a listed session that is not live never counts as pending -- expected [false,true] got [true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2c) a listed session that is not live never counts as pending -- expected [false,true] got [true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2c) a listed session that is not live never counts as pending -- expected [false,true] got [true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2054-harness-drain-project-scope-ignored",
+  "firstPass": "killed",
+  "scenario": "rest-harness-drain-lists-exactly-the-live-sessions-a-fresh-spawn-would-move-and-recomputes",
+  "check": "(2) the project scope narrows to that project's drifting session -- expected [[\"059db785-6837-48cc-92fc-81df7f7dc462\"],[\"d7309718-e1b9-4ac2-8160-1ff471de6263\"]] got [[\"059db785-6837-48cc-92fc-81df7f7d",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the project scope narrows to that project's drifting session -- expected [[\"f8430e87-2fe7-4696-b9ed-ba9ef2c7fd0a\"],[\"8b7c1091-edb1-41c0-9d82-cdc8005d6827\"]] got [[\"8b7c1091-edb1-41c0-9d82-cdc8005d",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the project scope narrows to that project's drifting session -- expected [[\"d7ea5480-dafa-47f4-8e02-7b52f300ee47\"],[\"d1766206-3ec4-4b63-aa62-3fb5a1d2f962\"]] got [[\"d1766206-3ec4-4b63-aa62-3fb5a1d2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2057-clear-hold-cascade-skips-a-bailed-only-session",
+  "firstPass": "killed",
+  "scenario": "rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes",
+  "check": "(B) the global clear-hold answers 200 and counts the bailed live session as resumed -- expected [200,true] got [200,false]",
+  "error": "Error: timed out waiting for the held turn is re-submitted by the cascade |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r4-rat",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) the global clear-hold answers 200 and counts the bailed live session as resumed -- expected [200,true] got [200,false]",
+     "error": "Error: timed out waiting for the held turn is re-submitted by the cascade |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r4-rat"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) the global clear-hold answers 200 and counts the bailed live session as resumed -- expected [200,true] got [200,false]",
+     "error": "Error: timed out waiting for the held turn is re-submitted by the cascade |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r4-rat"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2252-card-policy-unreadable-config-not-blocking",
+  "firstPass": "killed",
+  "scenario": "rest-card-policy-read-routes-render-the-view-and-fail-closed",
+  "check": "(G4) the drawer's one row is the configuration verdict, unreadable -- expected [[\"unreadable\"],[\"unreadable\"]] got [[\"met\"],[\"met\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G4) the drawer's one row is the configuration verdict, unreadable -- expected [[\"unreadable\"],[\"unreadable\"]] got [[\"met\"],[\"met\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G4) the drawer's one row is the configuration verdict, unreadable -- expected [[\"unreadable\"],[\"unreadable\"]] got [[\"met\"],[\"met\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ }
+]

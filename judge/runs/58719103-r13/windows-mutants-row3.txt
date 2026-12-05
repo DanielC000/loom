@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=5371156KB min=2621440KB waited=0s at 2026-12-01T09:25:43Z
+OK   m3782-an-idle-worker-with-a-late-reading-reads-mid-turn  exit=1  killed (rule-3 confirmed) by mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads: x an idle worker reads ctxMidTurn false on all three reads even with a reading after its last activity -- expected [false,false,false] got [true,true,  92s
+OK   m3783-a-reading-stamped-at-the-turn-start-reads-stale  exit=1  killed (rule-3 confirmed) by mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads: x a busy worker whose reading is stamped the same instant as its last activity reads true on all three reads -- expected [true,true,true] got [false,f  55s
+OK   m3784-a-reading-older-than-the-turn-reads-mid-turn  exit=1  killed (rule-3 confirmed) by mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads: x a busy worker with a reading an hour after its last activity reads true on all three reads -- expected [true,true,true] got [false,false,false]  56s
+OK   m3785-a-busy-worker-with-no-reading-reads-mid-turn  exit=1  killed (rule-3 confirmed) by mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads: x a busy worker with no stored reading at all reads false, not null, on all three reads -- expected [false,false,false] got [true,true,true]  55s
+BAD  m3786-the-fleet-list-never-reads-mid-turn  exit=0  SURVIVED  18s
+OK   m3787-my-context-never-reads-mid-turn  exit=1  killed (rule-3 confirmed) by mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads: x a busy worker with a reading an hour after its last activity reads true on all three reads -- expected [true,true,true] got [true,false,true]  55s
+
+5/6 mutants killed (rule-3 confirmed) [5 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

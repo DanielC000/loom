@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=3535368KB min=524288KB waited=0s at 2026-12-03T02:30:53.193Z
+BASE_SHA=7312a5ec17e1ba7af51d1ba9d658aa42bb5a7c27
+MUTANT m1: served platform key order
+FILE crates/loom-contract/src/config/types.rs
+-     pub rate_limit: RateLimitConfig,
+-     pub watchers: WatcherConfig,
++     pub watchers: WatcherConfig,
++     pub rate_limit: RateLimitConfig,
+RED LINES (5):
+test error::tests::a_refusal_keeps_its_code_and_differs_from_a_fault_and_from_another_code ... ok
+test the_served_platform_config_keeps_the_ts_key_order ... FAILED
+thread 'the_served_platform_config_keeps_the_ts_key_order' (1064760) panicked at crates/loom-contract/tests/config_vectors.rs:62:5:
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+error: test failed, to rerun pass `-p loom-contract --test config_vectors`
+CARGO_EXIT=101
+MUTANT m1 KILLED
+EXIT=0

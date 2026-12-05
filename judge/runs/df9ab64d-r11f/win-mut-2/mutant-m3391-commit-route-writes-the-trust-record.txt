@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts  the human commit route answers willFreezeMainlineTrust true when the commit landed on the branch the stored watermark names, leaves the field out when no watermark exists, when the watermark names another branch and when the commit failed on a clean tree, and never moves the watermark itself  (13 checks, 6496ms)
+        x (S1) the route did not write a trust record: the watermark is still the stored one and no per-branch trust row exists -- expected [{"branch":"master","sha":"45c6a1d02c97a0812af2b6a7aa95cbb651ea5820"},null] got [{"branch":"master","sha":"7107f71fe8fba5161498e43b1e6a89977ce3903b"},null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:44256) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts: kept <home>\AppData\Local\Temp\judge-failures\rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-main-1795986630647.log
+
+EXIT=1

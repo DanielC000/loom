@@ -1,0 +1,93 @@
+RAM-GATE FreePhysicalMemory=3398224KB min=524288KB waited=0s at 2026-12-03T03:33:27.229Z
+=== MUTANT agent-grants-filtered-by-slug (migrate/fanout.rs, sed 's/capabilities: parse_array(caps.as_deref()),/capabilities: profile_grants(caps.as_deref()),/')
+DIFF @@ -136,7 +136,7 @@
+DIFF                  project_id: r.get(1)?,
+DIFF                  name: r.get(2)?,
+DIFF                  connections: parse_connections(conns.as_deref()),
+DIFF -                capabilities: parse_array(caps.as_deref()),
+DIFF +                capabilities: profile_grants(caps.as_deref()),
+DIFF              })
+DIFF          })?
+DIFF          .collect::<Result<_, _>>()?)
+test migrate::tests::only_the_profiles_grants_are_filtered_by_slug_an_agents_are_carried_as_stored ... FAILED
+test result: FAILED. 43 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.54s
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+=== MUTANT history-needs-both-sides (migrate/purge.rs, sed 's/if prior_changed || next_changed/if prior_changed \&\& next_changed/')
+DIFF @@ -55,7 +55,7 @@
+DIFF          let side = |blob: &mut Value| blob.as_object_mut().is_some_and(&mask);
+DIFF          let prior_changed = side(&mut prior);
+DIFF          let next_changed = side(&mut next);
+DIFF -        if prior_changed || next_changed {
+DIFF +        if prior_changed && next_changed {
+DIFF              tx.execute(
+DIFF                  "UPDATE project_config_history SET prior_json = ?, next_json = ? WHERE id = ?",
+DIFF                  rusqlite::params![serde_json::to_string(&prior)?, serde_json::to_string(&next)?, id],
+test migrate::tests::a_history_side_is_masked_even_when_the_other_side_is_not_an_object ... FAILED
+test migrate::tests::an_unparseable_webhook_url_in_history_becomes_stars ... FAILED
+test migrate::tests::legacy_cleartext_session_env_and_alert_webhook_history_is_masked_idempotently ... FAILED
+test result: FAILED. 41 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.36s
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+COMPARE-FAILING-INPUTS=3
+=== MUTANT webhook-masker-keeps-the-host (migrate/purge.rs, sed 's/format!("{}:\/\/\*\*\*", parsed.scheme())/format!("{}:\/\/{}", parsed.scheme(), parsed.host_str().unwrap_or("***"))/')
+DIFF @@ -83,7 +83,7 @@
+DIFF  /// `<scheme>//***` for a URL the WHATWG parser accepts (what `new URL` does), `***` otherwise.
+DIFF  pub(super) fn mask_alert_webhook_url(url: &str) -> String {
+DIFF      match url::Url::parse(url) {
+DIFF -        Ok(parsed) => format!("{}://***", parsed.scheme()),
+DIFF +        Ok(parsed) => format!("{}://{}", parsed.scheme(), parsed.host_str().unwrap_or("***")),
+DIFF          Err(_) => "***".into(),
+DIFF      }
+DIFF  }
+test migrate::tests::a_history_side_is_masked_even_when_the_other_side_is_not_an_object ... FAILED
+test migrate::tests::the_webhook_masker_matches_the_vectors_the_ts_masker_produced ... FAILED
+test migrate::tests::legacy_cleartext_session_env_and_alert_webhook_history_is_masked_idempotently ... FAILED
+test result: FAILED. 41 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.28s
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+COMPARE-FAILING-INPUTS=3
+=== MUTANT js-whitespace-without-feff (migrate/backfill.rs, sed 's/ || c == '\\u{FEFF}'//')
+DIFF @@ -154,7 +154,7 @@
+DIFF  
+DIFF  /// ECMAScript `WhiteSpace` + `LineTerminator`: Unicode `White_Space` without U+0085, plus U+FEFF.
+DIFF  fn is_js_whitespace(c: char) -> bool {
+DIFF -    (c.is_whitespace() && c != '\u{85}') || c == '\u{FEFF}'
+DIFF +    (c.is_whitespace() && c != '\u{85}')
+DIFF  }
+DIFF  
+DIFF  /// `Number.isFinite(Number(text))`: blank is 0, `0x`/`0o`/`0b` radix literals count, anything else must parse as a
+test migrate::tests::number_finiteness_matches_javascript ... FAILED
+test result: FAILED. 43 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.47s
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+=== MUTANT js-whitespace-with-nel (migrate/backfill.rs, sed 's/ && c != '\\u{85}'//')
+DIFF @@ -154,7 +154,7 @@
+DIFF  
+DIFF  /// ECMAScript `WhiteSpace` + `LineTerminator`: Unicode `White_Space` without U+0085, plus U+FEFF.
+DIFF  fn is_js_whitespace(c: char) -> bool {
+DIFF -    (c.is_whitespace() && c != '\u{85}') || c == '\u{FEFF}'
+DIFF +    (c.is_whitespace()) || c == '\u{FEFF}'
+DIFF  }
+DIFF  
+DIFF  /// `Number.isFinite(Number(text))`: blank is 0, `0x`/`0o`/`0b` radix literals count, anything else must parse as a
+test migrate::tests::number_finiteness_matches_javascript ... FAILED
+test result: FAILED. 43 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.25s
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+=== MUTANT lock-dropped-after-boot (db_thread.rs, sed 's/Self::start(conn, Some(Arc::new(lock)))/{ drop(lock); Self::start(conn, None) }/')
+DIFF @@ -48,7 +48,7 @@
+DIFF          })
+DIFF          .await
+DIFF          .map_err(|_| StoreError::Panicked)??;
+DIFF -        Self::start(conn, Some(Arc::new(lock)))
+DIFF +        { drop(lock); Self::start(conn, None) }
+DIFF      }
+DIFF  
+DIFF      fn start(conn: Connection, home: Option<Arc<HomeLock>>) -> Result<Self, StoreError> {
+test a_second_process_on_a_held_home_is_refused_until_the_holder_exits ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+error: test failed, to rerun pass `-p loom-store --test two_process`
+error: 1 target failed:
+=== DONE b
+EXIT=0

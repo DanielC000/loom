@@ -1,0 +1,20 @@
+# judgebox run, commit 9995743b281e9f7e1af973af8725b035617f9aa2 tree 8995e5b7930ca11b84b07cee8b67263c7b723704 (card c9166747 round 2, codexProvider wire shape on GET /api/sessions, reference TS daemon vs candidate (judge/tools/slice-codex-provider-probe.mjs); it shows, it asserts nothing). Whole log, nothing tail-cut.
+commit 9995743b281e9f7e1af973af8725b035617f9aa2 tree 8995e5b7930ca11b84b07cee8b67263c7b723704
+=== codex provider probe
+SAME      valid (stored "{\"id\":\"x\",\"baseUrl\":\"https://h\",\"connectionId\":\"c\"}")
+    reference: {"id":"x","baseUrl":"https://h","connectionId":"c"}
+    candidate: {"id":"x","baseUrl":"https://h","connectionId":"c"}
+DIFFERENT valid, keys reordered (stored "{\"connectionId\":\"c\",\"id\":\"x\"}")
+    reference: {"connectionId":"c","id":"x"}
+    candidate: {"id":"x","connectionId":"c"}
+SAME      malformed (stored "oops")
+    reference: {"id":"<malformed-stored-value>"}
+    candidate: {"id":"<malformed-stored-value>"}
+DIFFERENT present null (stored "{\"id\":\"x\",\"baseUrl\":null}")
+    reference: {"id":"x","baseUrl":null}
+    candidate: {"id":"<malformed-stored-value>"}
+SAME      empty (stored "")
+    reference: (key absent)
+    candidate: (key absent)
+EXIT-probe=0
+DONE

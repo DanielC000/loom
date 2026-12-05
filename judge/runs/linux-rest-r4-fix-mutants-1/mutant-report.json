@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m2250-repos-duplicate-entry-path-allowed",
+  "firstPass": "killed",
+  "scenario": "rest-project-repos-registry-round-trips-and-refuses-bad-entries-on-create-update-and-init",
+  "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A10 two entries on one path\",201,\"got undefined\",false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A10 two entries on one path\",201,\"got undefined\",false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A10 two entries on one path\",201,\"got undefined\",false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2251-repos-non-repo-path-allowed",
+  "firstPass": "killed",
+  "scenario": "rest-project-repos-registry-round-trips-and-refuses-bad-entries-on-create-update-and-init",
+  "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A4 a path that is not a git repository\",201,\"got undefined\",false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A4 a path that is not a git repository\",201,\"got undefined\",false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A4 a path that is not a git repository\",201,\"got undefined\",false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2254-watermark-reset-adopts-a-sha-that-is-not-the-live-head",
+  "firstPass": "killed",
+  "scenario": "rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head",
+  "check": "(H) on a git repo the reset answers reset true and the event's adopted trust is the repo's real checked-out branch and tip -- expected [{\"reset\":true},{\"branch\":\"master\",\"sha\":\"c177294c291a5b582189e36",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(H) on a git repo the reset answers reset true and the event's adopted trust is the repo's real checked-out branch and tip -- expected [{\"reset\":true},{\"branch\":\"master\",\"sha\":\"169560939f1348386dd5365",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(H) on a git repo the reset answers reset true and the event's adopted trust is the repo's real checked-out branch and tip -- expected [{\"reset\":true},{\"branch\":\"master\",\"sha\":\"d0a1a3b6dc7f17b58102ab7",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2255-approved-request-counts-an-agent-written-authorize",
+  "firstPass": "killed",
+  "scenario": "rest-card-policy-approved-request-counts-only-a-human-authorization",
+  "check": "(A1) an authorize the agent wrote through question_resolve does not satisfy the requirement -- expected \"unmet\" got \"met\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A1) an authorize the agent wrote through question_resolve does not satisfy the requirement -- expected \"unmet\" got \"met\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A1) an authorize the agent wrote through question_resolve does not satisfy the requirement -- expected \"unmet\" got \"met\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2256-approved-request-ignores-a-consumed-grant",
+  "firstPass": "killed",
+  "scenario": "rest-card-policy-status-read-equals-the-per-card-view-and-keeps-the-trust-rules",
+  "check": "(T3) a human authorization already consumed by the manager's pull still counts -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(T3) a human authorization already consumed by the manager's pull still counts -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(T3) a human authorization already consumed by the manager's pull still counts -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2249-repos-vault-alias-allowed",
+  "firstPass": "killed",
+  "scenario": "rest-project-repos-registry-round-trips-and-refuses-bad-entries-on-create-update-and-init",
+  "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A9 a path aliasing the vault path\",400,\"got \\\"vaultPath equals/aliases the code repo at /tmp/ljr-Bx1f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A9 a path aliasing the vault path\",400,\"got \\\"vaultPath equals/aliases the code repo at /tmp/ljr-JyQt",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A9 a path aliasing the vault path\",400,\"got \\\"vaultPath equals/aliases the code repo at /tmp/ljr-O0kI",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ }
+]

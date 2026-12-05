@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2164-a-held-branch-whose-ref-is-gone-is-released",
+  "firstPass": "killed",
+  "scenario": "merge-batch-keeps-reporting-a-retained-branch-held-after-its-branch-is-deleted-by-hand",
+  "check": "(gone) a hand-deleted branch does not release the hold: still reported held and not started -- expected [false,true,true] got [true,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(gone) a hand-deleted branch does not release the hold: still reported held and not started -- expected [false,true,true] got [true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(gone) a hand-deleted branch does not release the hold: still reported held and not started -- expected [false,true,true] got [true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "db3fe182065aa0d74cfd876a1e2c4d8bf20a69d0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ }
+]

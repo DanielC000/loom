@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one  a skill written over REST carries a permissionWidening array on the list and single reads naming each hazard its content holds, in the detector's order, for every shape of the detector table (an allowed-tools or hooks key, quoted, flow and explicit keys, a misshapen fence, inline and fenced shell, a leading byte-order mark), the key is absent rather than an empty array for a clean skill and for each near miss, the field follows an edit in both directions, and no bundled skill is flagged for its fence  (140 checks, 3558ms)
+        x (A) L415: the single read answers 200 with the written content and the vectors ["frontmatter-unrecognized"] -- expected [200,"pw-415","﻿---\n? weird-key\n: value\n---\nbody\n",["frontmatter-unrecognized"]] got [200,"pw-415","﻿---\n? weird-key\n: value\n---\nbody\n","ABSENT"]
+        x (A) L415: the list row carries the same vectors -- expected ["frontmatter-unrecognized"] got "ABSENT"
+        x (C) a byte-order-marked hooks skill and unrecognized-syntax skill carry their vectors on the list -- expected [["hooks"],["frontmatter-unrecognized"]] got ["ABSENT","ABSENT"]
+        x (C) and on the single read, the content keeping its mark -- expected [[["hooks"],["frontmatter-unrecognized"]],[true,true]] got [["ABSENT","ABSENT"],[true,true]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 140 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:35028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one: kept <home>\AppData\Local\Temp\judge-failures\rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-o-1795793494793.log
+
+EXIT=1

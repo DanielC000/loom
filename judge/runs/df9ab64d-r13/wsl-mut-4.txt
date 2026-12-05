@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=5223344KB min=2621440KB waited=0s at 2026-12-02T03:49:19.218Z
+OK   m3988-media-with-no-viewer-is-a-failed-send  exit=1  killed (rule-3 confirmed) by ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded: x (1) a send_media that ran with no viewer attached is reported sent -- expected [{"status":"sent"}] got [{"error":"couldn't deliver the file (send-fa  75s
+OK   m3989-media-with-no-viewer-is-recorded-to-history  exit=1  killed (rule-3 confirmed) by ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded: x (3) neither media delivery is recorded: the chat history holds only the owner's three lines -- expected [["user","FAKE:SLEEP 4000"],["user","FAKE:MC  45s
+OK   m3990-recycles-are-not-serialized  exit=1  killed (rule-3 confirmed) by rest-companion-recycle-of-an-exhausted-companion-posted-twice-together-recycles-once-and-refuses-the-second-as-not-exhausted: x (1) one of the two is a 200 for the companion's session and the other the whole 409 not-exhausted text -- expected [[200,409],"dcdc5447-ec6b-4582-ab  82s
+OK   m3992-term-stdin-reaches-a-companion  exit=1  killed (rule-3 confirmed) by ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-honoured-while-a-manager-session-is-written: x (1) the stdin frame itself never reached the companion's engine, and its socket is still open -- expected [0,null] got [1,null]  31s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

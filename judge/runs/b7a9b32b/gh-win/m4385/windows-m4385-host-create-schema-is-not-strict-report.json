@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4385-host-create-schema-is-not-strict",
+  "firstPass": "killed",
+  "scenario": "mcp-lead-host-create-refuses-key-material-and-creates-nothing",
+  "check": "(privateKey) the whole refusal -- expected {\"isError\":true,\"data\":\"MCP error -32602: Input validation error: Invalid arguments for tool host_create: [\\n  {\\n    \\\"code\\\": \\\"unrecognized_keys\\\",\\n    \\\"keys\\\": [\\n      \\\"privateKey\\\"\\n",
+  "error": "TypeError: Cannot read properties of undefined (reading 'id') |     at Object.run (<repo>/judge/scenarios/b1-reach.mjs:290:94) |     at process.processTicksAndRejections (node:internal/process/task_qu",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(privateKey) the whole refusal -- expected {\"isError\":true,\"data\":\"MCP error -32602: Input validation error: Invalid arguments for tool host_create: [\\n  {\\n    \\\"code\\\": \\\"unrecognized_keys\\\",\\n    \\\"keys\\\": [\\n      \\\"privateKey\\\"\\n",
+     "error": "TypeError: Cannot read properties of undefined (reading 'id') |     at Object.run (<repo>/judge/scenarios/b1-reach.mjs:290:94) |     at process.processTicksAndRejections (node:internal/process/task_qu"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(privateKey) the whole refusal -- expected {\"isError\":true,\"data\":\"MCP error -32602: Input validation error: Invalid arguments for tool host_create: [\\n  {\\n    \\\"code\\\": \\\"unrecognized_keys\\\",\\n    \\\"keys\\\": [\\n      \\\"privateKey\\\"\\n",
+     "error": "TypeError: Cannot read properties of undefined (reading 'id') |     at Object.run (<repo>/judge/scenarios/b1-reach.mjs:290:94) |     at process.processTicksAndRejections (node:internal/process/task_qu"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47c4a6d0e97d20b800a6a2b424a77caef1a09488",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T21:45:10.429Z"
+ }
+]

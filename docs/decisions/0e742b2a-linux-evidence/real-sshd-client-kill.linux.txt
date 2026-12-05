@@ -1,0 +1,24 @@
+user-mode sshd pid=835801 port=42617
+<   trap on_hup HUP INT TERM PIPE
+>   trap 'echo "TRAP-SIGNAL pid=$PID" >> "$RUNDIR/hup.log"; on_hup' HUP INT TERM PIPE
+<   if [ -n "$HUPPED" ]; then on_hup; fi
+>   if [ -n "$HUPPED" ]; then echo "PPID-POLL cur=$cur parent0=$PARENT0" >> "$RUNDIR/hup.log"; on_hup; fi
+<     if [ -n "$cur" ] && [ "$cur" != "$PARENT0" ]; then on_hup; fi
+>     if [ -n "$cur" ] && [ "$cur" != "$PARENT0" ]; then echo "PPID-POLL cur=$cur parent0=$PARENT0" >> "$RUNDIR/hup.log"; on_hup; fi
+[A-sigpipe-instrumented] ssh client pid=835825 (exact, captured at spawn)
+[A-sigpipe-instrumented] command pid=835862 pgid=835857 alive; runner pgid check: 1
+main: line 34: 835825 Killed                  $SSHC 127.0.0.1 "$ARGS" < $P/src.tar > $P/out-$name 2> $P/err-$name
+[A-sigpipe-instrumented] RESULT group 835857 GONE after .901863335 s
+[A-sigpipe-instrumented] hup.log: TRAP-SIGNAL pid=835857
+[B-ppid-instrumented] parent shell pid=835921 (the runner's PPID)
+[B-ppid-instrumented] command pid=836078 pgid=836073 alive; runner pgid check: 1
+main: line 34: 835921 Killed                  sh -c "$ARGS < $P/src.tar > $P/out-$name 2> $P/err-$name & echo \$! > $P/runnerpid-$name; sleep 600"
+[B-ppid-instrumented] RESULT group 836073 GONE after .892970797 s
+[B-ppid-instrumented] hup.log: PPID-POLL cur=1 parent0=835921
+[C-unmodified-real-runner] ssh client pid=836201 (exact, captured at spawn)
+[C-unmodified-real-runner] command pid=836290 pgid=836285 alive; runner pgid check: 1
+main: line 34: 836201 Killed                  $SSHC 127.0.0.1 "$ARGS" < $P/src.tar > $P/out-$name 2> $P/err-$name
+[C-unmodified-real-runner] RESULT group 836285 GONE after 1.119149616 s
+[C-unmodified-real-runner] hup.log: (none - unmodified runner)
+sshd pid 835801 stopped
+leftover sleep 30x processes: 0

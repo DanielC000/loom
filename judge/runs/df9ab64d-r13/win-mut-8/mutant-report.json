@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3985-prune-ignores-the-configured-retention",
+  "firstPass": "killed",
+  "scenario": "rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention",
+  "check": "(4) after the first tick the wide read holds only the samples within the thirty-day retention -- expected [{\"samples\":4,\"inputTokens\":650,\"outputTokens\":65,\"costUsd\":3.25},[{\"day\":\"2026-11-12\",\"samples\":1,\"inputTokens\":300,\"outputTokens\":30,\"costUsd\":1.5},{\"day\":\"2026-11-29\",\"samples\":1,\"inputTok",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) after the first tick the wide read holds only the samples within the thirty-day retention -- expected [{\"samples\":4,\"inputTokens\":650,\"outputTokens\":65,\"costUsd\":3.25},[{\"day\":\"2026-11-12\",\"samples\":1,\"inputTokens\":300,\"outputTokens\":30,\"costUsd\":1.5},{\"day\":\"2026-11-29\",\"samples\":1,\"inputTok",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) after the first tick the wide read holds only the samples within the thirty-day retention -- expected [{\"samples\":4,\"inputTokens\":650,\"outputTokens\":65,\"costUsd\":3.25},[{\"day\":\"2026-11-12\",\"samples\":1,\"inputTokens\":300,\"outputTokens\":30,\"costUsd\":1.5},{\"day\":\"2026-11-29\",\"samples\":1,\"inputTok",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e87cc4c701bebcb890c52dfd7b9e5b0498dbc076",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ }
+]

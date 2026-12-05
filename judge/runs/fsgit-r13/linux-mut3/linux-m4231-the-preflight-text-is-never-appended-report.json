@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4231-the-preflight-text-is-never-appended",
+  "firstPass": "killed",
+  "scenario": "skills-the-obsidian-preflight-text-is-appended-to-pickup-and-session-end-copies-only-when-obsidian-autostart-is-on",
+  "check": "(on) loom-pickup and loom-session-end are the stored text, one blank line, and the real fragment -- expected [\"---\\nname: loom-pickup\\ndescription: Use when resuming work or getting up to speed on a Loom task — \\\"pickup\\\", \\\"continue\\\", \\\"what were we doing\\\", \\\"get back to\\\". Reads the project boar",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(on) loom-pickup and loom-session-end are the stored text, one blank line, and the real fragment -- expected [\"---\\nname: loom-pickup\\ndescription: Use when resuming work or getting up to speed on a Loom task — \\\"pickup\\\", \\\"continue\\\", \\\"what were we doing\\\", \\\"get back to\\\". Reads the project boar",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(on) loom-pickup and loom-session-end are the stored text, one blank line, and the real fragment -- expected [\"---\\nname: loom-pickup\\ndescription: Use when resuming work or getting up to speed on a Loom task — \\\"pickup\\\", \\\"continue\\\", \\\"what were we doing\\\", \\\"get back to\\\". Reads the project boar",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-03T01:27:56.204Z"
+ }
+]

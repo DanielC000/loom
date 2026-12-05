@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (8 checks, 71288ms)
+        x the confirm was rejected as an ordinary merge failure, not a transient one or a quarantine -- expected ["a78fdbce-8896-45e4-b806-ba6491cac1fa","merge_failed"] got ["a78fdbce-8896-45e4-b806-ba6491cac1fa","solo_merge_transient"]
+        x the leaked lock was removed and the retried reset cleaned the index -- expected [false,""] got [false,"one.txt\n"]
+        x the verdict is the plain squash-commit failure -- expected [false,true,null,null,"squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received"] got [false,null,true,null,"squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received (reset --hard (commit-failure cleanup) was confirmed-killed and undefined — canonical repo may have STAGED residue; run `git diff --cached` in the canonical ch
+        x it says the squash never committed and the canonical repo is untouched -- expected "squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received; squash was attempted but never committed — canonical repo untouched, worktree retained. Re-task a rebase." got "squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received (reset --hard (commit-failure cleanup) was confirmed-killed and undefined — canonical repo may have STAGED residue; run `git diff --cached` in the canonical checkout to inspect it —
+        x the next confirm is a real attempt and lands -- expected true got false
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:25484) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-leaked-index-lock-removed-and-retried: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-leaked-index-lock-removed-and-retried-1795993132220.log
+
+EXIT=1

@@ -1,0 +1,43 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "id": "<id:1>",
+      "projectId": "<id:2>",
+      "agentId": "<id:3>",
+      "title": null,
+      "cwd": "<repo>",
+      "processState": "live",
+      "resumability": "resumable",
+      "createdAt": "<ts>",
+      "lastError": null,
+      "role": null,
+      "browserTesting": false,
+      "documentConversion": false,
+      "restrictedTools": false,
+      "noCommit": false,
+      "skills": null,
+      "connections": [],
+      "vaultWrite": false,
+      "companionLeadMode": false,
+      "scheduledSpawn": false,
+      "capabilities": [],
+      "parentSessionId": null,
+      "taskId": null,
+      "worktreePath": null,
+      "branch": null,
+      "reviewBaseSha": null,
+      "cutBaseSha": null,
+      "reviewOfTaskId": null,
+      "repoKey": null,
+      "recycledFrom": null,
+      "ctxUpdatedAt": null,
+      "rateLimitedUntil": null,
+      "rateLimitDeadline": null,
+      "rateLimitBailedAt": null,
+      "contextExhaustedAt": null,
+      "archivedAt": null,
+      "forcedPlain": true
+    }
+  ]
+}

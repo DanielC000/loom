@@ -1,0 +1,12 @@
+seeded: the pending batch's expected skipReason changed to all-candidates-kept, Windows, tip 7e5bb3f0+one-line seed
+(node:47812) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+[diag] merge-quarantine-batch-candidate-commit-raise: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-batch-candidate-commit-raise-1795992039083.log
+FAIL  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (13 checks, 99864ms)
+        x its recorded outcome, skip reason, reason and counts -- expected ["skipped",false,"all-candidates-kept","the batch gate never ran: every candidate was dropped at assembly and handed to its own worker_merge_confirm (read that op's own gate_status for whether it landed); totalDurationMs includes those fallback runs",0,false] got ["skipped",false,"all-candidates-dropped","the batch gate never ran: every candidate was dropped at assembly and handed to its own worker_merge_confirm (read that op's own gate_status for whether it landed); totalDurationMs includes those fallback runs",0,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=1

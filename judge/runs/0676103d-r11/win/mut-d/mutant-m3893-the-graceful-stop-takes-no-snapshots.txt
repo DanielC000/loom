@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  graceful-stop-snapshots-a-live-session-s-engine-transcript-into-the-archive  a graceful stop of the daemon archives the transcript of a session that was live and not yet archived, byte for byte  (2 checks, 8555ms)
+        x (stop) the transcript is archived byte for byte -- expected "{\"type\":\"user\",\"uuid\":\"d41b6510-a72d-4196-b595-1e1598821b8b\",\"timestamp\":\"2026-12-01T15:53:44.052Z\",\"sessionId\":\"6d105e8e-2499-4cfb-8a5c-526dd5c64009\",\"cwd\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-tUkWCP\",\"message\":{\"role\":\"user\",\"content\":\"judge fake s got undefined
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:36348) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] graceful-stop-snapshots-a-live-session-s-engine-transcript-into-the-archive: kept <home>\AppData\Local\Temp\judge-failures\graceful-stop-snapshots-a-live-session-s-engine-transcript-into-the-archive-1796140429962.log
+
+EXIT=1

@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-idle-r2-parks.mjs:92<-runner.mjs:278 worker_merge_confirm: went pending (op 934e6512-fcc9-4b9f-b377-ffe6f17b76ab)
+FAIL  idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action  a worker that reported progress, was answered by its manager and then went idle while its own branch sat in a merge gate draws the fyi notice naming that gate and its running phase and saying no action is needed, held on an idle manager and delivered inside its next real turn, while the same worker state with no merge in flight draws the did-NOT-report notice  (21 checks, 90390ms)
+        x (a) the whole notice is read to its closing sentence, past the merge-done tag it names, and the span ends with that sentence -- [loom:worker-idle] worker 56520560-709e-4d18-9c90-2adfb0db0d8c (task 7e298f90-f07c-4a79-81b1-92235f7adec9) is idle while its merge gate 934e6512-fcc9-4b9f-b377-ffe6f17b76ab (running) runs on its own branch — no action needed; it will settle on its own and you'll get a [loom:merge-done]/[loom:merge-failed] nudge when it does. Only step in if you want to check on it: gate_status(934e6512-fcc9-4b9f-b377-ffe6f17b76ab) / gate_queue, or worker_merge_confirm 56520560-709e-4d18-9c90-2adfb0db0d8c.
+
+        x (a) it does not claim the worker did NOT report and names no worker_merge tool of any kind anywhere in the notice -- [loom:worker-idle] worker 56520560-709e-4d18-9c90-2adfb0db0d8c (task 7e298f90-f07c-4a79-81b1-92235f7adec9) is idle while its merge gate 934e6512-fcc9-4b9f-b377-ffe6f17b76ab (running) runs on its own branch — no action needed; it will settle on its own and you'll get a [loom:merge-done]/[loom:merge-failed] nudge when it does. Only step in if you want to check on it: gate_status(934e6512-fcc9-4b9f-b377-ffe6f17b76ab) / gate_queue, or worker_merge_confirm 56520560-709e-4d18-9c90-2adfb0db0d8c.
+
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:33836) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action: kept <home>\AppData\Local\Temp\judge-failures\idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and--1796068460282.log
+
+EXIT=1

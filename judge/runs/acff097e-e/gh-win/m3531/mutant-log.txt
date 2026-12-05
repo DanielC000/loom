@@ -1,0 +1,19 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled merge-quarantine.mjs:343<-runner.mjs:280 merge_batch: went pending (op 06dd7d8a-24e2-4b89-b1c3-510a1c0073be) 13617ms
+        > merge-quarantine-batch-raise: the batch merge_batch call went pending (op 06dd7d8a-24e2-4b89-b1c3-510a1c0073be): read from gate_status and the manager's settle note
+        > callSettled merge-quarantine.mjs:369<-runner.mjs:280 merge_batch: answered 896ms
+        > callSettled merge-quarantine.mjs:371<-runner.mjs:280 merge_batch: answered 1022ms
+        > callSettled merge-quarantine.mjs:377<-runner.mjs:280 merge_batch: went pending (op 167fedb7-10c9-44f5-a0c4-86b54f334b03) 12877ms
+FAIL  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed, keeps every worker, a second batch is refused, and after a clear the same batch is a real attempt that lands  (18 checks, 140195ms)
+        x the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- [loom:merge-batch-failed] merge_batch [op 06dd7d8a-24e2-4b89-b1c3-510a1c0073be] landed nothing via the batch path (fast-forward merge's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it (canonical main may already be at 10813c31ae74d1caea5f10c06702a75b44a8160e if the merge itself landed before the kill); canonical repo may need manual inspection: git merge --ff-only (canonical, batch fast-forward) exceeded 15000ms, killed, but did not die within 15000ms — giving up (hung git child?)) — 0 candidate(s) routed to an individual worker_merge_confirm instead (each already notified separately); 2 candidate(s) NOT started — re-run worker_merge_confirm on them by hand (see per-candidate reasons). Per-candidate reasons: worker 27327be4: fast-forward merge's git process tree could not be confirmed dead after a kill — refusing further cleanup to 
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:5052) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-batch-raise: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-batch-raise-1796406847830.log
+
+EXIT=1

@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/remote_guard.rs b/crates/loom-gateway/src/remote_guard.rs
+index 84c93e21e..c99b4e413 100644
+--- a/crates/loom-gateway/src/remote_guard.rs
++++ b/crates/loom-gateway/src/remote_guard.rs
+@@ -107,7 +107,7 @@ impl RemoteWall {
+             Some(self.hosts.iter().any(|host| {
+                 let host = if host.contains(':') { format!("[{host}]") } else { host.clone() };
+                 Url::parse(&format!("{}://{host}:{}", endpoint.scheme(), endpoint.port))
+-                    .is_ok_and(|u| u.origin().ascii_serialization().to_lowercase() == given)
++                    .is_ok_and(|u| u.host_str().is_some_and(|h| given.contains(h)))
+             }))
+         })();
+         Some(allowed.unwrap_or(false))

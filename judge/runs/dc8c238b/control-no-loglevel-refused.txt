@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=4014440KB min=2621440KB waited=64s at 2026-12-05T10:30:04.357Z
+SCRUB-REFUSED: the host home path or user name survived scrubbing; 142 bytes withheld
+EXIT=0
+JUDGE-SOURCE-SHA=1bab063b62d62bed043458908eec5e166fd27873  (appended by hand: the refused output withheld the line the command printed)

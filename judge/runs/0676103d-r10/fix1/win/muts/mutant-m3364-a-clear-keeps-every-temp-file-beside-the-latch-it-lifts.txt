@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-when-no-folder-shares-the-key  a clear by path of a repository R that no other registered folder shares the key of lifts its latch and sweeps a temp file beside it whose tokens R's latch already held, so no file is left and nothing is held  (3 checks, 3701ms)
+        x (clear) R's latch is lifted, R is named as lifted, and no co-occupant is reported -- expected {"ok":true,"wasQuarantined":true,"repoPath":"<home>\\AppData\\Local\\Temp\\ljr-FZ2jX1","liftedRepoPaths":["<home>\\AppData\\Local\\Temp\\ljr-FZ2jX1"],"releasedStillBlockedRepoPaths":[],"stillBlockedCoOccupants":[]} got {"ok":true,"wasQuarantined":true,"repoPath":"<home>\\AppData\\Local\\Temp\\ljr-FZ2jX1","reason":"this identity's own quarantine is lifted, but a latch file it referenced holds 1 other repo's own outstanding token (<home>\\AppData\\Local\\Temp\\ljr-FZ2jX1, content-parsed — see con
+        x (clear) no file is left, and nothing is held -- expected [[],0] got [["d7e9466bc26a2b13e2eb9530.json.tmp-88884-cafed004"],0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:25240) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-when-no-folder-shares-the-key: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-w-1795970214670.log
+
+EXIT=1

@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=2919708KB min=524288KB waited=0s at 2026-12-04T13:42:59.083Z
+# card 016eacf5 mutant run 'read-outside-f', tree d303d8ce77ba3458fb0f2ac79c32da7cc1d7da50
+# box MemAvailable: 11081676 kB
+## cargo test -p loom-gateway --lib config_routes::tests::two_
+   Compiling thiserror v2.0.21
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_path_to_error v0.1.20
+test config_routes::tests::two_platform_patches_of_different_keys_both_survive ... FAILED
+test config_routes::tests::two_project_patches_of_different_keys_both_survive ... FAILED
+failures:
+---- config_routes::tests::two_platform_patches_of_different_keys_both_survive stdout ----
+thread 'config_routes::tests::two_platform_patches_of_different_keys_both_survive' (455692) panicked at crates/loom-gateway/src/config_routes.rs:537:9:
+a lost update: {"schedulerEnabled":true}
+---- config_routes::tests::two_project_patches_of_different_keys_both_survive stdout ----
+thread 'config_routes::tests::two_project_patches_of_different_keys_both_survive' (455693) panicked at crates/loom-gateway/src/config_routes.rs:553:9:
+a lost update: {"docLint":true}
+failures:
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 119 filtered out; finished in 0.03s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test exit=101
+EXIT=0

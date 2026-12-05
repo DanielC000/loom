@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10208528KB min=2621440KB waited=0s at 2026-12-03T02:54:55.530Z
+OK   m4225-the-drift-flag-compares-the-store-text-byte-for-byte  exit=1  killed (rule-3 confirmed) by skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag: x (drift) the skill is bundled and a line-ending and trailing-newline difference reads unedited -- expected [true,false] got [true,true]  10s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

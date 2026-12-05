@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3295-a-stale-watermark-that-no-longer-resolves-is-explained",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ },
+ {
+  "id": "m3296-a-boot-alert-is-never-filed",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"843f16371e06301f86306b40e484b4fc5aa08c67\",\"8d14cd5186d84829737b19092ee871072ff0b055\"] got [0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"5ecc41e59e38d1bf2daadf8d89214b9d54b63b91\",\"e5fd4a0bb6d609ae68d1ff57c9533e4ee9e91e1a\"] got [0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"4ad1a96d48fbbbdb4eb6bf427daf31b3108e3549\",\"d67798a35e820b08c1837a41076b926d6b8f836e\"] got [0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ },
+ {
+  "id": "m3297-the-stray-branch-first-sight-notice-is-not-filed",
+  "firstPass": "killed",
+  "scenario": "db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once",
+  "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [0,null,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [0,null,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [0,null,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ }
+]

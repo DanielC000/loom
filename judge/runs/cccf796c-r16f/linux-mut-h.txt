@@ -1,0 +1,7 @@
+SKIP m3549-a-batch-over-a-moved-tip-files-no-trust-freeze  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+SKIP m3550-a-corrupt-watermark-refusal-drops-its-flag  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+SKIP m3560-a-first-sight-batch-on-a-stray-branch-files-no-notice  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 3 skipped (requirement)
+NOTHING RAN: every selected mutant was skipped for platform or a host requirement (exit 3)
+EXIT=3

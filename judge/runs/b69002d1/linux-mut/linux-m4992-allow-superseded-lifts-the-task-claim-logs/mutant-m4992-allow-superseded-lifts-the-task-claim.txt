@@ -1,0 +1,17 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  db-task-claim-restore-and-resume-of-a-stopped-worker-are-refused-while-another-worker-holds-its-task-and-allowed-once-it-stops  an archived worker whose task has since been given to another live worker is refused by both human doors (archive restore and REST resume, each of which passes allowSuperseded) with the same 409 naming the holder, stays archived with no new engine, and is restored once the holder stops  (13 checks, 43389ms)
+        x (restore) the archived worker is refused with 409 and the whole reason naming the holder -- expected [409,"cannot resume this worker: its task already has a live worker (cb34dbee-f2c7-49bd-9aa0-41ee9756e16b); stop or recycle it before resuming"] got [200,null]
+        x (resume) the same worker through the REST resume gets the same 409 and the same whole reason -- expected [409,"cannot resume this worker: its task already has a live worker (cb34dbee-f2c7-49bd-9aa0-41ee9756e16b); stop or recycle it before resuming"] got [200,null]
+        x the refused worker is still on the archive, exited, with no engine started for it -- expected ["exited",null,1] got [null,{"id":"53278865-01b9-41df-b2cf-50f47f84b6d6","projectId":"34032d5a-68e3-4518-814e-65ffb77fa5af","agentId":"46c871f8-8558-4a5d-accf-a8e3dff5f56d","engineSessionId":"73b7136e-bcbf-4b50-ab7d-639f872ddb1a","title":null,"reachedReadyAt":"2026-12-05T11:41:07.847Z","cwd":"<home>/loom-judge/r-f2
+        x the holder is still the only live worker on the task -- expected ["cb34dbee-f2c7-49bd-9aa0-41ee9756e16b"] got ["53278865-01b9-41df-b2cf-50f47f84b6d6","cb34dbee-f2c7-49bd-9aa0-41ee9756e16b"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1847122) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-task-claim-restore-and-resume-of-a-stopped-worker-are-refused-while-another-worker-holds-its-task-and-allowed-once-it-stops: kept <home>/loom-judge/r-f2892c5c5f690bfefe0e1f99523c194f0220d791-41e3e4c9/t/judge-failures/db-task-claim-restore-and-resume-of-a-stopped-worker-are-refused-while-another-w-1796470899532.log
+
+EXIT=1

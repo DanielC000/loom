@@ -1,0 +1,24 @@
+freeRAM_KB=5813384 forced-pending dist, 5 args
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+[shard 0] (node:45944) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 0] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1] (node:38380) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 1] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1]         > callSettled b1-fsgit-r5-forkbatch.mjs:26<-runner.mjs:280 merge_batch: went pending (op 15b49159-f595-4d7c-b2c7-9aa9e58e3f3c) 452ms
+[shard 0]         > callSettled b1-fsgit-r1-refusals.mjs:94<-runner.mjs:280 merge_batch: went pending (op eea5761b-bc6f-4dd2-a1e1-b011c84a8e19) 625ms
+[shard 1] PASS  merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest  a merge_batch of one worker cut from the mainline and one cut from an unrelated branch the mainline never incorporated lands the first and drops the second naming the fork-point divergence, that recycling cannot clear it and that a fresh worker is the remedy, without aborting the batch or touching the checkout  (5 checks, 76766ms)
+[shard 0] PASS  merge-batch-assembles-only-reviewed-unmoved-and-never-reviewed-branches  merge_batch does not assemble a branch that gained a commit after its review, reports it started:false with the re-review message and both tips, never confirms it on its own and keeps its branch, commit and card, while a reviewed unmoved branch and a never reviewed one land  (8 checks, 77378ms)
+[shard 0]         > callSettled b1-merge.mjs:110<-runner.mjs:280 worker_merge_confirm: went pending (op 41ecb995-3416-4fc6-a239-06d299cc349d) 89ms
+[shard 0]         > callSettled b1-merge.mjs:112<-runner.mjs:280 merge_batch: went pending (op e262c6ff-87b1-44ff-8700-68a5fcfdf68e) 354ms
+[shard 1] PASS  pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note  a merge whose gate fails with one FAIL line is refused with the bare reason build gate failed and a gateDetail naming the failed step, the failing test, a count of one, the stderr tail, exit code 1, no signal and no timeout, and the manager's one rejection note carries the step, the failing test, the output tail and the steps line without a multi-match caveat; a gate with no recognisable marker names no failing test and says why; a gate with two FAIL lines names the last one and says one of two matching lines  (13 checks, 78476ms)
+[shard 1] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+[shard 0]         > callSettled b1-merge.mjs:125<-runner.mjs:280 merge_batch: went pending (op 62fe2c78-4e05-40a3-b7f5-e39cbbd886ff)
+[shard 0] PASS  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (9 checks, 124937ms)
+[shard 0] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+4/4 scenarios green, 35 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries (2 shards)
+
+(node:43304) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

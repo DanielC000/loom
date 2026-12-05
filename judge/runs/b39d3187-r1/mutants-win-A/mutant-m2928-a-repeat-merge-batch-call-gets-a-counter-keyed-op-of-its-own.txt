@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-db-r13-batch.mjs:10<-b1-db-r13-batch.mjs:62 merge_batch: went pending (op d7d9fc32-e2aa-454a-b4cb-cd93ccfdb3ac)
+        > callSettled b1-db-r13-batch.mjs:10<-b1-db-r13-batch.mjs:68 merge_batch: answered
+FAIL  merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result  a second merge_batch for the same candidate set, fired while the first batch's gate is held, attaches to the first: the gate runs once and both callers get the same op id and the same landed commits  (3 checks, 76227ms)
+        x (held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected ["pending","string",[[true,true]],1] got ["pending","string",[[false,true],[true,true]],1]
+        ! Error: the replay of settled merge_batch op d7d9fc32-e2aa-454a-b4cb-cd93ccfdb3ac answered {"ok":false,"opId":"ee665d79-d13a-42b4-90c9-fb4e3ec47512","landed":[],"fallback":[{"workerSessionId":"04dd2bc7-9eef-4b4c-b76f-615d94f500d1","reason":"failed to resolve branch tip: loom/10a94956225e does not resolve to an exact refs/heads/loom/10a94956225e","started":true},{"workerSessionId":"2efe928 |     at batchResultOfLanded (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/60911988f416/judge/lib/verdict-of-op.mjs:68:78) |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) |     at async batch (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/60911988f416/judge/scenarios/b1-db-r13-batch.mjs:10:36)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:3896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-c-1796063502253.log
+
+EXIT=1

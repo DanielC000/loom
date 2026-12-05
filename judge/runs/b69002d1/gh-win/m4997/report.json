@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4997-spawn-in-flight-does-not-refuse-the-resume",
+  "firstPass": "killed",
+  "scenario": "db-task-claim-resume-of-a-stopped-worker-is-refused-while-a-spawn-on-its-task-is-in-flight-and-then-names-the-new-holder",
+  "check": "the resume is refused with 409 and the whole spawn-in-flight reason -- expected [409,\"cannot resume this worker: its task has a spawn or recycle in flight; resume after it settles\"] got [200,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the resume is refused with 409 and the whole spawn-in-flight reason -- expected [409,\"cannot resume this worker: its task has a spawn or recycle in flight; resume after it settles\"] got [200,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the resume is refused with 409 and the whole spawn-in-flight reason -- expected [409,\"cannot resume this worker: its task has a spawn or recycle in flight; resume after it settles\"] got [200,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "03c4378d17cf34761790fe5ee1adfd45bfeb3268",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T11:56:05.937Z"
+ }
+]

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2315-a-never-started-recycle-successor-is-listed-as-dangling-work",
+  "firstPass": "killed",
+  "scenario": "db-a-a-worker-recycle-successor-that-dies-before-session-start-is-unlinked-and-reported-to-its-manager",
+  "check": "worker_list shows the predecessor's unmerged work as dangling and the successor that never started as none -- expected [true,false] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "worker_list shows the predecessor's unmerged work as dangling and the successor that never started as none -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "worker_list shows the predecessor's unmerged work as dangling and the successor that never started as none -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0eed1cac70fef3b61b3b498682bd6aab87db0522",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ },
+ {
+  "id": "m2303-a-replayed-finalize-files-a-second-merge-done",
+  "firstPass": "killed",
+  "scenario": "db-a-a-landed-worker-confirmed-again-files-no-second-merge-done",
+  "check": "and the restarted plain confirm files no second merge_done event -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "and the restarted plain confirm files no second merge_done event -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "and the restarted plain confirm files no second merge_done event -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0eed1cac70fef3b61b3b498682bd6aab87db0522",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ }
+]

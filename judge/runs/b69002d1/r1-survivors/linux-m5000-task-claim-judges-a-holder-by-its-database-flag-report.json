@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m5000-task-claim-judges-a-holder-by-its-database-flag",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "034f2a87072c9cad533e204cfbe5aa89113ea9b2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T11:16:11.683Z"
+ }
+]

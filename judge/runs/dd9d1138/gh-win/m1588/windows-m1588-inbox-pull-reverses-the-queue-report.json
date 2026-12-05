@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1588-inbox-pull-reverses-the-queue",
+  "firstPass": "killed",
+  "scenario": "mcp-inbox-pull-returns-and-clears-the-queued-messages-in-order-and-pulled-ones-never-reach-the-engine",
+  "check": "(H) in arrival order -- [\"PULLED-THREE\",\"PULLED-TWO\",\"PULLED-ONE\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(H) in arrival order -- [\"PULLED-THREE\",\"PULLED-TWO\",\"PULLED-ONE\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(H) in arrival order -- [\"PULLED-THREE\",\"PULLED-TWO\",\"PULLED-ONE\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b70027d8c0369dad28aa07a5fe7574958d0af04c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T21:09:57.078Z"
+ }
+]

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-git-push-warns-when-the-commit-identity-does-not-suit-the-origin-host-and-never-blocks-the-push  the push route publishes to the branch's tracked remote and adds a warning only when a self-hosted origin meets a GitHub noreply identity or a GitHub origin (a subdomain included) meets a real address, parses scp-like, https and ssh origins, and a repo with no origin still pushes with no warning  (21 checks, 9504ms)
+        x (forgejo-real) the push is a 200 whose whole body is ok, the branch and no warning key -- expected [200,{"ok":true,"branch":"master"}] got [200,{"ok":true,"branch":"master","warning":"Commit identity judge@example.com is a GitHub noreply address, but origin (git.example.com) is self-hosted — this email is unroutable there. Consider a real identity for this remote."}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:42192) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-git-push-warns-when-the-commit-identity-does-not-suit-the-origin-host-and-never-blocks-the-push: kept <home>\AppData\Local\Temp\judge-failures\rest-git-push-warns-when-the-commit-identity-does-not-suit-the-origin-host-and-n-1795873627524.log
+
+EXIT=1

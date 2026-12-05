@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13725860KB min=2621440KB waited=4s at 2026-12-04T19:14:23.856Z
+OK   m2241-watermark-reset-keeps-the-alert-marker  exit=1  killed (rule-3 confirmed) by rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head: x (A) the watermark and the alert marker are gone -- expected [null,null] got [null,"{\"branch\":\"renamed-main\",\"from\":\"aaaaaaaaaaaaaaaaaaaaaaaaa  79s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

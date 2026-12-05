@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited-binary-orphaned-or-line-ending-only-one  a boot takes the shipped text over a reference file nobody edited and keeps the old one as a one-time backup; edited, binary, store-only and CRLF-only files are left as they were, a second boot changes nothing  (10 checks, 3142ms)
+        x (pristine) the reference file is the shipped text, its base is too, and it reads pristine -- expected ["NEW doctrine - safety guidance added.\n","NEW doctrine - safety guidance added.\n",{"customized":false,"updateAvailable":false,"mdCustomized":false,"mdUpdateAvailable":false}] got ["OLD doctrine.\n","OLD doctrine.\n",{"customized":false,"updateAvailable":true,"mdCustomized":false,"mdUpdateAvailable":false}]
+        x (pristine) the old text was kept as a one-time backup -- expected "OLD doctrine.\n" got undefined
+        x (mixed) an edited SKILL.md does not stop a pristine reference file advancing, and is itself untouched -- expected ["NEW reference content.\n","---\nname: mixed\ndescription: mixed desc\n---\n\n# mixed\n\nOriginal - EDITED BY THE USER.\n",true] got ["OLD reference content.\n","---\nname: mixed\ndescription: mixed desc\n---\n\n# mixed\n\nOriginal - EDITED BY THE USER.\n",true]
+        x (second boot) a second boot leaves every file as it was and the backup as the first overwrite made it -- expected [["OLD doctrine.\n","ORIGINAL doctrine, EDITED.\n","OLD reference content.\n","---\nname: mixed\ndescription: mixed desc\n---\n\n# mixed\n\nOriginal - EDITED BY THE USER.\n","Line one.\r\nLine two.\r\nLine three.\r\n","Still here, orphaned.\n","BRAND NEW CONTENT.\n","ORIGINAL doctrine, USER EDITED.\ got [["OLD doctrine.\n","ORIGINAL doctrine, EDITED.\n","OLD reference content.\n","---\nname: mixed\ndescription: mixed desc\n---\n\n# mixed\n\nOriginal - EDITED BY THE USER.\n","Line one.\r\nLine two.\r\nLine three.\r\n","Still here, orphaned.\n","BRAND NEW CONTENT.\n","ORIGINAL doctrine, USER EDITED.\
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:764396) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited-binary-orphaned-or-line-ending-only-one: kept /tmp/judge-failures/skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited--1796261051463.log
+
+EXIT=1

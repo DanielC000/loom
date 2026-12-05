@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-solo-landing-commit-message-follows-the-two-project-switches  a solo landing writes the four reserved trailers and the worker commit log by default, either one can be switched off on its own through the project's orchestration config, and the task still reads as merged by content with its sha in every combination  (28 checks, 228409ms)
+        x (1) both on: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,"5e480f2f500105ca8f706729f56166c64de69710","master",true] got [false,null,null,true]
+        x (2) trailers off: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,"b7c21ff5557717b728a19b21f15ca2ad28f5cb74","master",true] got [false,null,null,true]
+        x (3) body off: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,"06ce53b1894f12a78272fbefc0d62fabbbfa5927","master",true] got [false,null,null,true]
+        x (4) both off: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,"8aacba75974a0b6a6584f5e6b0cd5fc73bdb2ae1","master",true] got [false,null,null,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 28 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:40172) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-solo-landing-commit-message-follows-the-two-project-switches: kept <home>\AppData\Local\Temp\judge-failures\merge-solo-landing-commit-message-follows-the-two-project-switches-1795939756524.log
+
+EXIT=1

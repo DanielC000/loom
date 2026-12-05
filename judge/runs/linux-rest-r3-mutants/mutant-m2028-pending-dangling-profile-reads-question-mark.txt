@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-pending-bindings-queue-lists-requested-bindings-until-the-requesting-agent-is-granted  an answered provisioning credential ask with a binding is listed on GET /api/pending-bindings with resolved connection, profile, agent and project names, no secret and alreadyGranted false, and stays listed after the answer is consumed; its connection reads autoProvisioned true beside a hand-made one false; only the requesting agent's grant of the connection through POST /api/agents/:id applies the binding and leaves the queue, without granting the named profile, with a fresh-spawn note on a granting save only; an ask with no binding queues nothing; a dangling profile id is listed under its raw id  (15 checks, 5648ms)
+        x (F) a dangling profile id is listed under its raw id and never already granted -- expected ["does-not-exist",false] got ["?",false]
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:1283) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

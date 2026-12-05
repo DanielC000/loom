@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13655828KB min=2621440KB waited=3s at 2026-12-04T17:50:45.042Z
+OK   m4303-quarantine-raiser-verdict-is-never-replayed  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x the same batch asked again while its latch stands gets the raising op's own verdict, landing nothing -- expected [false,"48dea922-be1e-4e91-85ed-2cf  626s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,61 @@
+RAM-GATE FreePhysicalMemory=3209884KB min=2621440KB waited=1s at 2026-12-04T22:55:17.203Z
+(node:35276) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"P8-0":1,"P8-2":91,"P8-3":29,"P8-5":149,"P8-6":5,"P8-7":441,"P8-8":211,"P8-9":62,"P8-10":66,"P8-11":15,"P8-12":60,"dropped":4}
+<ref *1> node:child_process:921
+    throw err;
+    ^
+
+Error: spawnSync git ENOBUFS
+    at Object.spawnSync (node:internal/child_process:1120:20)
+    at spawnSync (node:child_process:868:24)
+    at execFileSync (node:child_process:911:15)
+    at [eval]:1:136
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:449:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:447:60)
+    at evalFunction (node:internal/process/execution:87:30)
+    at evalScript (node:internal/process/execution:99:3) {
+  errno: -4060,
+  code: 'ENOBUFS',
+  syscall: 'spawnSync git',
+  path: 'git',
+  spawnargs: [ 'status', '--porcelain' ],
+  error: [Circular *1],
+  status: null,
+  signal: 'SIGTERM',
+  output: [
+    null,
+    Buffer(1052672) [Uint8Array] [
+       65,  32,  32,  46,  99,  97, 114, 103, 111,  47,  99, 111,
+      110, 102, 105, 103,  46, 116, 111, 109, 108,  10,  65,  32,
+       32,  46, 103, 105, 116,  97, 116, 116, 114, 105,  98, 117,
+      116, 101, 115,  10,  65,  32,  32,  46, 103, 105, 116, 104,
+      117,  98,  47,  73,  83,  83,  85,  69,  95,  84,  69,  77,
+       80,  76,  65,  84,  69,  47,  98, 117, 103,  95, 114, 101,
+      112, 111, 114, 116,  46, 109, 100,  10,  65,  32,  32,  46,
+      103, 105, 116, 104, 117,  98,  47,  73,  83,  83,  85,  69,
+       95,  84,  69,  77,
+      ... 1052572 more items
+    ],
+    Buffer(0) [Uint8Array] []
+  ],
+  pid: 24752,
+  stdout: Buffer(1052672) [Uint8Array] [
+     65,  32,  32,  46,  99,  97, 114, 103, 111,  47,  99, 111,
+    110, 102, 105, 103,  46, 116, 111, 109, 108,  10,  65,  32,
+     32,  46, 103, 105, 116,  97, 116, 116, 114, 105,  98, 117,
+    116, 101, 115,  10,  65,  32,  32,  46, 103, 105, 116, 104,
+    117,  98,  47,  73,  83,  83,  85,  69,  95,  84,  69,  77,
+     80,  76,  65,  84,  69,  47,  98, 117, 103,  95, 114, 101,
+    112, 111, 114, 116,  46, 109, 100,  10,  65,  32,  32,  46,
+    103, 105, 116, 104, 117,  98,  47,  73,  83,  83,  85,  69,
+     95,  84,  69,  77,
+    ... 1052572 more items
+  ],
+  stderr: Buffer(0) [Uint8Array] []
+}
+
+Node.js v22.16.0
+EXIT=1

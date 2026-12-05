@@ -1,0 +1,19 @@
+// A .txt copy of the stand-in ssh the round-2 legs used (LOOM_SSH_RUN_STUB=<this file as .mjs>, KH_DIR=<run dir>, KH_NAME=<file name>).
+// It runs the real ssh with a FRESH known_hosts file of this run: the `ssh -G` and `echo $HOME` probes of gated-run --remote use their own file (known_hosts-probe),
+// so they can never fill the file ssh-run's calls use, and every call is logged to calls.txt with how many entries that file held before it (a leg can only fail on the
+// known-hosts warning while that count is 0 at its first call). DROP_LOGLEVEL=1 strips `-o LogLevel=ERROR`, which is how a control makes the warning appear.
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+
+const dir = process.env.KH_DIR;
+const args = process.argv.slice(2);
+const probe = args.includes("-G") || args.at(-1) === "echo $HOME";
+const khFile = path.join(dir, probe ? "known_hosts-probe" : (process.env.KH_NAME ?? "known_hosts"));
+const entries = fs.existsSync(khFile) ? fs.readFileSync(khFile, "utf8").split("\n").filter(Boolean).length : 0;
+fs.appendFileSync(path.join(dir, "calls.txt"), `${probe ? "probe" : "leg  "} known_hosts=${path.basename(khFile)} entries-before=${entries}${process.env.DROP_LOGLEVEL ? " LogLevel=dropped" : ""}\n`);
+const extra = ["-o", `UserKnownHostsFile=${khFile}`, "-o", "GlobalKnownHostsFile=/dev/null", "-o", "StrictHostKeyChecking=accept-new"];
+const at = args.indexOf("--");
+const final = at < 0 ? [...extra, ...args] : [...args.slice(0, at), ...extra, ...args.slice(at)];
+if (process.env.DROP_LOGLEVEL) for (let i = final.length - 1; i >= 0; i--) if (final[i] === "LogLevel=ERROR") final.splice(i - 1, 2);
+spawn("ssh", final, { stdio: "inherit" }).on("exit", (c) => process.exit(c ?? 255));

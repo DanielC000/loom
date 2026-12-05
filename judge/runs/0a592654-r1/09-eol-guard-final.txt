@@ -1,0 +1,5 @@
+EOL guard rerun after committing 08 and running --fix (08's own EOL-guard exit=1 was the then-untracked 08 file itself, bare LF):
+
+❌ 1 FAILURE(S).
+exit=1
+privacy grep (names, email, home paths) over judge/runs/0a592654-r1: no match

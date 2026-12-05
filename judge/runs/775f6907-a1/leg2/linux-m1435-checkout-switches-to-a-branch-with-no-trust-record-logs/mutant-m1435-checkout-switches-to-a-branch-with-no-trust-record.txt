@@ -1,0 +1,15 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  manager-checkout-refuses-a-branch-with-no-trust-record-until-the-owner-adopts-it  project_checkout_branch refuses an existing branch that Loom never trusted, naming create:true and the owner's reset route and leaving canonical alone, and once the human reset route has adopted that branch from a manual checkout the switch to it succeeds  (5 checks, 27194ms)
+        x (TRUST) an existing branch with no trust record is refused and canonical stays on main -- expected [false,true,"master"] got [false,null,"master"]
+        x (TRUST) the refusal says there is no trusted baseline and names both remedies -- project_checkout_branch failed unexpectedly: Cannot read properties of null (reading 'slice')
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1239097) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] manager-checkout-refuses-a-branch-with-no-trust-record-until-the-owner-adopts-it: kept <home>/loom-judge/r-6d829d85365a823858d33db68f9064799137154f-f655cbd2/t/judge-failures/manager-checkout-refuses-a-branch-with-no-trust-record-until-the-owner-adopts-it-1796411090557.log
+
+EXIT=1

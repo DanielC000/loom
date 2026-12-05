@@ -1,0 +1,250 @@
+[
+ {
+  "id": "m3962-a-recovered-successor-stays-linked",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "48072f41ff9e5f412aa04549d68d53517f1ea8b1",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3963-a-recovered-successor-is-not-archived",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it",
+  "check": "the successor carries the recycle-failed reason and one retirement event names it and the predecessor -- expected [\"[loom:recycle-failed] this session never reached ready — its recycle predecessor a650ede0 has recovered (or remains) the fleet owner; this session is not resumable.\",[[\"a8da58f7-b311-4a2b-8",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor carries the recycle-failed reason and one retirement event names it and the predecessor -- expected [\"[loom:recycle-failed] this session never reached ready — its recycle predecessor 7ee2c541 has recovered (or remains) the fleet owner; this session is not resumable.\",[[\"2bcf34f4-e698-4b8d-8",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor carries the recycle-failed reason and one retirement event names it and the predecessor -- expected [\"[loom:recycle-failed] this session never reached ready — its recycle predecessor 743e84c8 has recovered (or remains) the fleet owner; this session is not resumable.\",[[\"5af7c709-7ee3-4557-8",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "48072f41ff9e5f412aa04549d68d53517f1ea8b1",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3968-both-kinds-defer-against-the-manager-cap",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once",
+  "check": null,
+  "error": "Error: timed out waiting for the auditor's fire |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-db-r18-budget.mjs:19:5) |     at asyn",
+  "confirmation": null,
+  "judgeSha": "48072f41ff9e5f412aa04549d68d53517f1ea8b1",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3969-a-deferred-schedule-ends-the-pass",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once",
+  "check": null,
+  "error": "Error: timed out waiting for the auditor's fire |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-db-r18-budget.mjs:19:5) |     at asyn",
+  "confirmation": null,
+  "judgeSha": "48072f41ff9e5f412aa04549d68d53517f1ea8b1",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3970-a-fire-is-not-counted-against-its-budget-within-the-pass",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once",
+  "check": null,
+  "error": "Error: timed out waiting for the second manager's deferral |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-db-r18-budget.mjs:20:5) | ",
+  "confirmation": null,
+  "judgeSha": "48072f41ff9e5f412aa04549d68d53517f1ea8b1",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3971-a-deferral-is-filed-on-every-pass",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once",
+  "check": "that later pass re-read both earlier deferred schedules and filed nothing more for them -- expected [1,1] got [2,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "that later pass re-read both earlier deferred schedules and filed nothing more for them -- expected [1,1] got [2,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "that later pass re-read both earlier deferred schedules and filed nothing more for them -- expected [1,1] got [2,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "48072f41ff9e5f412aa04549d68d53517f1ea8b1",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3972-a-changed-deferral-reason-is-not-filed-again",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-scheduler-a-deferral-is-filed-again-when-its-reason-changes-between-passes-and-stamps-the-new-time",
+  "check": null,
+  "error": "Error: timed out waiting for the second deferral |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-db-r18-budget.mjs:55:20) |     at as",
+  "confirmation": null,
+  "judgeSha": "48072f41ff9e5f412aa04549d68d53517f1ea8b1",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3973-a-live-workspace-auditor-does-not-use-the-auditor-budget",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "48072f41ff9e5f412aa04549d68d53517f1ea8b1",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3974-the-boot-clears-an-enabled-schedules-deferral-without-recording-the-miss",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one",
+  "check": "the enabled schedule's due time moved to the next cron slot and its deferral became the miss, stamped later -- expected [\"2026-12-31T23:00:00.000Z\",\"missed — daemon down (was due 2026-12-02T02:47:45.745Z)\",true,null] got [\"2026-12-31T23:00:00.000Z\",null,true,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the enabled schedule's due time moved to the next cron slot and its deferral became the miss, stamped later -- expected [\"2026-12-31T23:00:00.000Z\",\"missed — daemon down (was due 2026-12-02T02:47:56.076Z)\",true,null] got [\"2026-12-31T23:00:00.000Z\",null,true,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the enabled schedule's due time moved to the next cron slot and its deferral became the miss, stamped later -- expected [\"2026-12-31T23:00:00.000Z\",\"missed — daemon down (was due 2026-12-02T02:48:06.408Z)\",true,null] got [\"2026-12-31T23:00:00.000Z\",null,true,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "48072f41ff9e5f412aa04549d68d53517f1ea8b1",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ },
+ {
+  "id": "m3975-the-boot-reconciles-a-schedule-that-is-not-yet-due",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one",
+  "check": "the schedule whose due time is in the future keeps its deferral and its due time and has no missed event -- expected [\"manager cap (1) reached\",\"2026-12-02T02:48:47.026Z\",\"2027-01-01T23:00:00.000Z\",0] got [\"missed — daemon down (was due 2027-01-01T23:00:00.000Z)\",\"2026-12-02T02:48:48.878Z\",\"2027-01-01T23:00",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the schedule whose due time is in the future keeps its deferral and its due time and has no missed event -- expected [\"manager cap (1) reached\",\"2026-12-02T02:48:57.499Z\",\"2027-01-01T23:00:00.000Z\",0] got [\"missed — daemon down (was due 2027-01-01T23:00:00.000Z)\",\"2026-12-02T02:48:59.325Z\",\"2027-01-01T23:00",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the schedule whose due time is in the future keeps its deferral and its due time and has no missed event -- expected [\"manager cap (1) reached\",\"2026-12-02T02:49:07.835Z\",\"2027-01-01T23:00:00.000Z\",0] got [\"missed — daemon down (was due 2027-01-01T23:00:00.000Z)\",\"2026-12-02T02:49:09.635Z\",\"2027-01-01T23:00",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "48072f41ff9e5f412aa04549d68d53517f1ea8b1",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:06:31.896Z"
+ }
+]

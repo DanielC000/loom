@@ -1,0 +1,8 @@
+free KB before: 4042948; tip 7bb74987
+OK   m234-batch-may-have-landed-wording  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates as not started with tha  563s
+OK   m244-batch-quarantined-outcome-is-cached  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x a second batch is refused with the standing reason -- expected {"error":"canonical repo is QUARANTINED after an earlier operation's git process tree  300s
+OK   m267-batch-commit-kill-raises-no-latch  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-candidate-commit-raise: x the unconfirmed kill raised one latch -- expected 1 got 0  704s
+OK   m3521-batch-quarantine-fallback-reason-is-generic  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates as not started with tha  333s
+OK   m3522-batch-not-started-candidate-reported-started  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates as not started with tha  334s
+
+5/5 mutants killed (rule-3 confirmed) [5 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

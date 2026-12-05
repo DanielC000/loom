@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-platform-lead-recycle-keeps-its-question-and-wake-targets-with-the-successor  a pending question a Platform Lead asked, and the poll job, event trigger and webhook endpoint that target it, follow the Lead to its recycle successor and the question stays pending  (5 checks, 5632ms)
+        x the poll job, the trigger and the webhook now target the successor -- expected {"poll":"b9f431d3-3b68-427c-b2fc-0cfc1ebf0ffa","trigger":"b9f431d3-3b68-427c-b2fc-0cfc1ebf0ffa","webhook":"b9f431d3-3b68-427c-b2fc-0cfc1ebf0ffa"} got {"poll":"b9f431d3-3b68-427c-b2fc-0cfc1ebf0ffa","trigger":"245532b7-4f88-4958-85b0-322b8fd28164","webhook":"b9f431d3-3b68-427c-b2fc-0cfc1ebf0ffa"}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:64602) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-platform-lead-recycle-keeps-its-question-and-wake-targets-with-the-successor: kept /tmp/judge-failures/db-a-platform-lead-recycle-keeps-its-question-and-wake-targets-with-the-successo-1795913105427.log
+
+EXIT=1

@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index d9491a1d0..49bc4a395 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -130,7 +130,7 @@ pub async fn bind_proxy(
+     let reasons = proxy_listener_refusal_reasons(cfg, token_exists, loopback_port, remote_port);
+     let Some(port) = cfg.proxy_port.filter(|_| reasons.is_empty()) else { return Err(reasons) };
+     let port = port_of(port).ok_or_else(|| vec!["remoteAccess.proxyPort is not a valid port".to_owned()])?;
+-    let listener = TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, port))
++    let listener = TcpListener::bind((cfg.bind_host.as_str(), port))
+         .await
+         .map_err(|e| vec![format!("could not listen on 127.0.0.1:{port} ({e})")])?;
+     let port = listener.local_addr().map_err(|e| vec![format!("could not read the bound address ({e})")])?.port();

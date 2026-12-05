@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-the-full-session-lists-read-an-unset-harness-as-null-and-a-set-one-as-stored-and-the-summary-omits-it  list_all_sessions on the Lead and list_sessions on the auditor, with full:true, carry a harness key on every row, null for a session that never set one and the stored value for one set to codex, and list_all_sessions without full carries no harness key on either row  (5 checks, 20490ms)
+        x list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected ["codex",null] got ["codex",null]
+        x list_all_sessions full:true: the harness key is present on both rows -- expected [true,true] got [true,false]
+        x audit list_sessions full:true: the set harness reads as stored and the unset one reads null -- expected ["codex",null] got ["codex",null]
+        x audit list_sessions full:true: the harness key is present on both rows -- expected [true,true] got [true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:49368) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-the-full-session-lists-read-an-unset-harness-as-null-and-a-set-one-as-stored-and-the-summary-omits-it: kept <home>\AppData\Local\Temp\judge-failures\mcp-the-full-session-lists-read-an-unset-harness-as-null-and-a-set-one-as-stored-1796004070325.log
+
+EXIT=1

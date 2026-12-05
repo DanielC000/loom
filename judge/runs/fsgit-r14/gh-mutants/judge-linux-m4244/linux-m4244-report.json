@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4244-the-adopt-leaves-a-pristine-reference-file-where-it-was",
+  "firstPass": "killed",
+  "scenario": "skill-adopt-writes-the-resolved-text-and-advances-a-pristine-reference-file-and-a-second-adopt-answers-409",
+  "check": "(adopt, resolved text) the stored SKILL.md is the resolved text and the pristine reference file advanced to the shipped one -- expected [\"---\\nname: adoptmanual\\ndescription: adoptmanual desc\\n---\\n\\n# adoptmanual\\n\\nOriginal - user edit.\\nNEW shipped SKILL.md line.\\n\",\"NEW adopt doctrine.\\n\"] got [\"---\\nname: adoptmanual\\nde",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(adopt, resolved text) the stored SKILL.md is the resolved text and the pristine reference file advanced to the shipped one -- expected [\"---\\nname: adoptmanual\\ndescription: adoptmanual desc\\n---\\n\\n# adoptmanual\\n\\nOriginal - user edit.\\nNEW shipped SKILL.md line.\\n\",\"NEW adopt doctrine.\\n\"] got [\"---\\nname: adoptmanual\\nde",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(adopt, resolved text) the stored SKILL.md is the resolved text and the pristine reference file advanced to the shipped one -- expected [\"---\\nname: adoptmanual\\ndescription: adoptmanual desc\\n---\\n\\n# adoptmanual\\n\\nOriginal - user edit.\\nNEW shipped SKILL.md line.\\n\",\"NEW adopt doctrine.\\n\"] got [\"---\\nname: adoptmanual\\nde",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bc41944950d877c047ee6a4f2e4f3b02902c229",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-03T05:45:02.182Z"
+ }
+]

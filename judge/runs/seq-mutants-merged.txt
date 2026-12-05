@@ -1,0 +1,14 @@
+# m500-m508 on the tree merged with rust-port (merge f40be907)
+OK   m500-seq-blocks-cycle-allowed  exit=1  killed by seq-board-state-machine: x board seed 101: the live blockedBy set is the declared blockers plus the card a deferral waits on (held 21/22 steps) -- first violated at step 12 (b  26s
+OK   m501-seq-version-bumps-on-any-write  exit=1  killed by seq-board-state-machine: x board seed 101: the version never decreases and moves by exactly one when the title or body changed (held 5/6 steps) -- first violated at step 5 (mo  26s
+OK   m502-seq-agent-clears-owner-hold  exit=1  killed by seq-board-state-machine: x board seed 101: the card's lane, priority, hold, deferral and title match the model (held 37/38 steps) -- first violated at step 20 (unhold-denied:   27s
+OK   m503-seq-gate-cap-plus-one  exit=1  killed by seq-gate-queue: x gates seed 20261122: running ops never exceed the cap (held 5/6 steps) -- first violated at step 2 (fire: run_gate from worker 2 (red) on a new comm  191s
+OK   m505-seq-any-hostname-counts-as-loopback  exit=1  killed by mcp-conformance-suite: x golden loom-tasks -- mcp-conformance-suite.loom-tasks.json  29s
+OK   m506-seq-mcp-mount-issues-session-ids  exit=1  killed by mcp-protocol-edges: x a notification is accepted with 202 and no body -- expected [202,""] got [400,"{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32000,\"message\":\"Bad Req  7s
+
+6/6 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+OK   m504-seq-live-worker-claim-ignored  exit=1  killed by seq-session-lifecycle: x sessions seed 20261111: worker_list shows exactly the model's live workers once the engines have settled (held 9/10 steps) -- first violated at step  147s
+OK   m507-seq-gate-cancel-is-a-noop  exit=1  killed by seq-gate-queue: x gates seed 20261122: cancelling an op that is still queued answers cancelled for the queued phase (held 0/1 steps) -- first violated at step 3 (canc  197s
+OK   m508-seq-merge-never-reuses-the-self-check  exit=1  killed by seq-gate-queue: x gates seed 20261122: the merge of a branch whose head just passed its own run_gate reports the self-check it reused and ran no gate (held 0/1 steps)  194s
+
+3/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

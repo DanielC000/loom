@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11049832KB min=2621440KB waited=0s at 2026-12-04T22:01:21.234Z
+OK   m4388-host-create-drops-its-dedicated-connection  exit=1  killed (rule-3 confirmed) by mcp-lead-host-create-refuses-key-material-and-creates-nothing: x (control) the connection list gained exactly the host's dedicated connection -- expected ["b69df164-1dbd-4f5b-b2a8-d3e315863423"] got []  29s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

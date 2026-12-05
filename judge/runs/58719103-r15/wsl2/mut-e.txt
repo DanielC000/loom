@@ -1,0 +1,8 @@
+RAM-GATE MemAvailable=7450060KB min=2621440KB waited=0s at 2026-12-02T15:59:12.854Z
+OK   m4141-a-wikilinked-id-is-not-masked-out-of-the-card-mentions  exit=1  killed (rule-3 confirmed) by mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path: x (7) an id inside a wikilink is masked out, so the bare citation elsewhere has no sharer: mentions, whole -- expected [[],false] got [[{"kind":"card"  44s
+OK   m4142-an-id-inside-a-decision-anchor-is-also-a-card-mention  exit=1  killed (rule-3 confirmed) by mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path: x (7) an id inside an anchor is a decision mention and never also a card mention: mentions, whole -- expected [[{"kind":"decision","id":"5043f578"}],f  26s
+OK   m4143-a-bare-ratio-is-a-path-mention  exit=1  killed (rule-3 confirmed) by mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path: x (4) two notes sharing only a bare ratio and a one-letter pair are not connected: mentions, whole -- expected [[],false] got [[{"kind":"path","id":"3  26s
+OK   m4144-an-unresolvable-hex-token-is-a-card-mention  exit=1  killed (rule-3 confirmed) by mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path: x (3) a hex token that resolves to no task is not a card mention even when two notes cite it: mentions, whole -- expected [[],false] got [[{"kind":"ca  26s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

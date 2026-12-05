@@ -1,0 +1,6 @@
+# command: nice -n 10 cargo fmt --all -- --check
+# cwd: <home>/loom-judge/r-7c4234d3-d7e1
+# TMPDIR: <home>/loom-judge/r-7c4234d3-d7e1-tmp
+# source sha: c49a7f3b36d492b3ac361a8ffe7c8402a03f84ca
+# MemAvailable kB at start: 11555760
+EXIT=0

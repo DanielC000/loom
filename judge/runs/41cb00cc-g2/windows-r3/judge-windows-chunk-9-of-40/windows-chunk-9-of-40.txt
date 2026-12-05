@@ -1,0 +1,69 @@
+RAM-GATE FreePhysicalMemory=13719268KB min=2621440KB waited=3s at 2026-12-03T03:54:56.607Z
+chunk 9/40: 28 of 1118 scenarios
+capability-catalog-crud
+db-legacy-credential-requests-backfill-deliveries
+db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean
+db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner
+db-worker-dying-in-progress-is-recorded-and-the-manager-told-but-a-reported-or-stopped-worker-is-not
+db-a-held-warning-message-keeps-its-kind-and-its-give-up-lineage-across-a-manager-recycle
+merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate
+manager-checkout-refuses-a-trusted-branch-whose-tip-moved-by-any-route-and-names-the-mismatch-even
+vault-write-never-initialises-a-repo-inside-a-repo-it-does-not-own
+merge-quarantine-boot-lists-a-missing-repository-once-when-an-unrelated-torn-latch-is-read-beside-its-latch
+idle-nudge-for-a-taskless-worker-says-it-never-called-worker-report
+mcp-manager-question-notice-advisory-and-bounded-pull
+mcp-a-solo-merge-confirm-refuses-a-card-title-carrying-an-html-entity-and-lands-a-clean-one
+mcp-lead-project-update-rebinds-the-repo-path-only-for-an-ordinary-project-without-live-worktrees
+mcp-companion-grant-changes-bind-the-live-companion-and-a-downgrade-cools-its-trust-window
+platform-lead-recycle-guards-lineage-and-chain
+pty-restart-resume-tells-a-session-with-an-unsent-draft-that-the-draft-was-lost
+pty-merge-whose-gate-lands-the-branch-itself-and-fails-records-the-rejection-but-tells-the-manager-nothing
+rest-git-writes-refuse-the-operational-home-and-leave-it-alone
+ws-companion-send-media-pushes-one-media-frame-with-the-files-bytes-name-and-type-never-records-it-refuses-an-oversize-file
+rest-git-branches-tags-each-worker-branch-with-its-card-title-and-whether-it-landed
+rest-card-policy-status-read-equals-the-per-card-view-and-keeps-the-trust-rules
+companion-tools-appear-with-their-grant
+contract-tools-list-setup
+requests-cancel-amend-and-dismiss
+orch-escalation-and-refusals
+rest-version
+session-hook-token-required
+
+(node:6892) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 1493ms)
+PASS  db-legacy-credential-requests-backfill-deliveries  answered and consumed credential Requests with no delivery rows are backfilled into deliveries once at boot (pending, provisioned and cancelled ones are not), keep their sealed bytes and answer time, a further boot adds none, and a table without undeliverable_notified_at or the provisioning columns opens in place  (15 checks, 12568ms)
+PASS  db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean  a manager recycle whose wake move fails once is retried: it answers the successor with no halt, files a complete event without failed steps and no transfer-failed event, and the worker, wake and question all belong to the successor  (11 checks, 14973ms)
+PASS  db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner  a crash while a recycle's successor never started, the predecessor's engine transcript having been removed, makes the next boot file one stranded event naming the successor, show the predecessor exited on the live list with the orphaned-fleet banner, clear the settle marker, leave the wake on the successor and the successor linked  (9 checks, 10545ms)
+PASS  db-worker-dying-in-progress-is-recorded-and-the-manager-told-but-a-reported-or-stopped-worker-is-not  a worker whose engine exits while its task is still in progress gets one worker_exited_without_report event under its manager, naming its task and branch, and its manager is sent an EXITED nudge that points at the transcript and the merge review and is not the idle copy, with the card left in progress, while a worker that reported done before it exited and a worker its manager stopped leave neither an event nor a nudge  (14 checks, 67648ms)
+PASS  db-a-held-warning-message-keeps-its-kind-and-its-give-up-lineage-across-a-manager-recycle  a stored warning-kind message of a manager that recycles before it is delivered is stored again for the successor still of kind warning, with its root message id and its give-up chain depth carried as they were, and the old copy is marked delivered as superseded  (3 checks, 11801ms)
+        > callSettled b1-fsgit-r1-refusals.mjs:171<-runner.mjs:280 merge_batch: answered 3551ms
+        > callSettled b1-fsgit-r1-refusals.mjs:179<-runner.mjs:280 merge_batch: answered 180ms
+PASS  merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate  a merge_batch naming one branch whose work main already carries routes it to the per-branch fallback as started, adds no commit and runs no gate, files exactly one merge_done and moves the card to done, and naming it again changes nothing  (7 checks, 30026ms)
+PASS  manager-checkout-refuses-a-trusted-branch-whose-tip-moved-by-any-route-and-names-the-mismatch-even  (the even-numbered routes of ten) after a trusted branch's tip is moved outside Loom by delete and recreate, branch -f onto a descendant or an unrelated commit, a forged porcelain-looking update-ref message, a commit made through a parked worktree or a commit carrying a forged Loom trailer, project_checkout_branch refuses the switch and files a HIGH alert whose evidence names untrusted-tip-mismatch, also when canonical was already checked out on the moved branch, while an untouched trusted branch switches  (20 checks, 183029ms)
+PASS  vault-write-never-initialises-a-repo-inside-a-repo-it-does-not-own  a vault write whose vault is a folder of some other git repository, or a folder made to look like a bare repository inside one, writes the file but commits nothing and creates no repository of its own, while a vault in no repository at all is initialised and committed  (4 checks, 1484ms)
+PASS  merge-quarantine-boot-lists-a-missing-repository-once-when-an-unrelated-torn-latch-is-read-beside-its-latch  a latch of a repository that does not exist, filed at the key of a real registered repository, is listed once at boot and on two later boots when a torn latch file that matches no registered repository is read beside it, and a clear of the missing repository by its path lifts it for good  (5 checks, 6686ms)
+PASS  idle-nudge-for-a-taskless-worker-says-it-never-called-worker-report  a worker spawned without a card whose turn ends draws a nudge that says it never called worker_report and that there is no board card to check, delivered to a manager that was busy when it went idle  (6 checks, 45947ms)
+PASS  mcp-manager-question-notice-advisory-and-bounded-pull  a notice that carries action or fulfillmentTarget is filed with a non-blocking advisory (other shapes get none), and question_pull returns an oldest-first prefix within its size budget with a remaining count, consuming only what it returned  (17 checks, 8295ms)
+PASS  mcp-a-solo-merge-confirm-refuses-a-card-title-carrying-an-html-entity-and-lands-a-clean-one  worker_merge_confirm refuses a card whose title carries an HTML entity, whether the entity came from an edit or from a per-call allow at the write boundary, leaving main, the branch and the card untouched and recording one merge_rejected event, lands a clean title with that title as the one squash subject, and does not refuse an entity title whose content already landed out of band  (19 checks, 95184ms)
+PASS  mcp-lead-project-update-rebinds-the-repo-path-only-for-an-ordinary-project-without-live-worktrees  the Lead's project_update takes repoPath, refuses a non-repository and the reserved home project and an unknown project, is blocked by a live worktree session (naming it) until that worker exits, updates name and vaultPath beside repoPath, and the Setup Assistant's project_update has no repoPath so a smuggled one rejects the whole call  (17 checks, 19681ms)
+PASS  mcp-companion-grant-changes-bind-the-live-companion-and-a-downgrade-cools-its-trust-window  revoking the session-steer grant stops the very next steer from landing without a respawn (the tool is gone and nothing reaches the target), and downgrading then re-upgrading a decisions-relay grant makes the next decision propose again where the warm window had resolved it directly  (15 checks, 24397ms)
+PASS  platform-lead-recycle-guards-lineage-and-chain  recycle_me refuses a blank continuation without tearing anything down, a second recycle of the same Lead, hands over a gen+1 successor that inherits the warm-up and the handoff, chains to gen+2, and a second Lead cannot be spawned beside the successor  (17 checks, 20075ms)
+PASS  pty-restart-resume-tells-a-session-with-an-unsent-draft-that-the-draft-was-lost  a session that had an unsent draft in its input box when the restart was captured is told so on resume: a worker gets the note on its continue turn, a bystander manager and a plain session that would otherwise resume silently get a turn that is only the note, and the requester's code-is-live turn carries it, while a bystander manager without a draft still gets nothing  (5 checks, 46528ms)
+PASS  pty-merge-whose-gate-lands-the-branch-itself-and-fails-records-the-rejection-but-tells-the-manager-nothing  a merge whose gate squash-merges the worker's branch into the canonical repo itself and then exits 1 is still answered merged false for a failed gate, files one merge_rejected event marked suppressed and answers notified false, and the manager is sent no rejection note for that worker, while the same plain red for another worker sends its note, files an event that is not suppressed and answers notified true  (8 checks, 54089ms)
+PASS  rest-git-writes-refuse-the-operational-home-and-leave-it-alone  the human git routes (checkout, branch, commit, push) refuse a project whose repo is Loom's own data directory or lives inside a git repo rooted there, naming the operational home, creating no branch, staging nothing and keeping HEAD, while an ordinary project's writes work  (18 checks, 2636ms)
+PASS  ws-companion-send-media-pushes-one-media-frame-with-the-files-bytes-name-and-type-never-records-it-refuses-an-oversize-file  send_media pushes one media frame to the attached owner chat carrying the file's exact bytes as base64, its own name or the one given and a type chosen by extension, writes nothing to the chat history, and an over-cap file pushes nothing  (11 checks, 12339ms)
+PASS  rest-git-branches-tags-each-worker-branch-with-its-card-title-and-whether-it-landed  GET git/branches keeps current and all, adds a worker array naming a worker branch's card title and merged flag: a branch whose Loom-Worker-Branch trailer is on main reads merged:true, an unlanded one merged:false, and a loom/ branch no session maps reads taskTitle null and merged false  (6 checks, 9159ms)
+PASS  rest-card-policy-status-read-equals-the-per-card-view-and-keeps-the-trust-rules  the project's card-policy status lists exactly the cards a policy applies to with blocking equal to the per-card view's unmet and unreadable rows, counts a human authorization, one the manager already pulled (consumed) and a standing grant not yet lapsed, and ignores an agent-written authorize, a lapsed grant, a denial, a decision-type Request and a Request filed by another project  (18 checks, 16581ms)
+PASS  companion-tools-appear-with-their-grant  a companion's MCP surface is its base tools until a capability is granted, each capability adds exactly its own tools, read mode withholds the act tools, and revoking a grant removes them again  (17 checks, 8686ms)
+PASS  contract-tools-list-setup  a setup operator's loom-tasks and loom-setup tools/list are pinned in full  (7 checks, 7575ms)
+PASS  requests-cancel-amend-and-dismiss  a manager amends then cancels its own pending ask, the human dismisses another, and neither can clobber an answer  (16 checks, 8147ms)
+PASS  orch-escalation-and-refusals  platform_escalate files a card on the Platform board and escalation_status tracks it; inbox_pull, resume_doc_check and recycle_reattempt answer or refuse as documented  (9 checks, 7809ms)
+PASS  rest-version  GET /api/version reports a semver string  (3 checks, 22ms)
+PASS  session-hook-token-required  POST /internal/hook refuses a missing or wrong per-session token  (3 checks, 7560ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 321 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 9/40 EXIT=0
+EXIT=0

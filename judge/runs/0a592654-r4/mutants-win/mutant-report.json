@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m234-batch-may-have-landed-wording",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates as not started with that reason -- [loom:merge-batch-failed] merge_batch [o",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates as not started with that reason -- [loom:merge-batch-failed] merge_batch [o",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates as not started with that reason -- [loom:merge-batch-failed] merge_batch [o",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bb74987cb4905432221ba496247f4b1150e5b8d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ },
+ {
+  "id": "m244-batch-quarantined-outcome-is-cached",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "a second batch is refused with the standing reason -- expected {\"error\":\"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a second batch is refused with the standing reason -- expected {\"error\":\"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a second batch is refused with the standing reason -- expected {\"error\":\"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bb74987cb4905432221ba496247f4b1150e5b8d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ },
+ {
+  "id": "m267-batch-commit-kill-raises-no-latch",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-candidate-commit-raise",
+  "check": "the unconfirmed kill raised one latch -- expected 1 got 0",
+  "error": "TypeError: Cannot read properties of undefined (reading 'repoPath') |     at Object.run (fil<repo>/judge/scenarios/merge-quarantine.mjs:395:92) |     at process.processTicksAndRejections (node:interna",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the unconfirmed kill raised one latch -- expected 1 got 0",
+     "error": "TypeError: Cannot read properties of undefined (reading 'repoPath') |     at Object.run (fil<repo>/judge/scenarios/merge-quarantine.mjs:395:92) |     at process.processTicksAndRejections (node:interna"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the unconfirmed kill raised one latch -- expected 1 got 0",
+     "error": "TypeError: Cannot read properties of undefined (reading 'repoPath') |     at Object.run (fil<repo>/judge/scenarios/merge-quarantine.mjs:395:92) |     at process.processTicksAndRejections (node:interna"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bb74987cb4905432221ba496247f4b1150e5b8d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ },
+ {
+  "id": "m3521-batch-quarantine-fallback-reason-is-generic",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates as not started with that reason -- [loom:merge-batch-failed] merge_batch [o",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates as not started with that reason -- [loom:merge-batch-failed] merge_batch [o",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates as not started with that reason -- [loom:merge-batch-failed] merge_batch [o",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bb74987cb4905432221ba496247f4b1150e5b8d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ },
+ {
+  "id": "m3522-batch-not-started-candidate-reported-started",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates as not started with that reason -- [loom:merge-batch-failed] merge_batch [o",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates as not started with that reason -- [loom:merge-batch-failed] merge_batch [o",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates as not started with that reason -- [loom:merge-batch-failed] merge_batch [o",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7bb74987cb4905432221ba496247f4b1150e5b8d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ }
+]

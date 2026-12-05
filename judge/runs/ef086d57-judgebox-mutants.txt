@@ -1,0 +1,53 @@
+RAM-GATE FreePhysicalMemory=4058524KB min=524288KB waited=1s at 2026-12-04T07:32:24.720Z
+# card ef086d57 mutants on judgebox, commit 2affa884746933ce9caefcb67e730b990d6870b6 tree f33d6f9118d707716e61033944e7033e2c1fa0c7; each mutant edits the source, builds and runs the loom-gateway lib tests
+## control (no mutation)
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+warning: in the working copy of 'crates/loom-gateway/src/guard.rs', LF will be replaced by CRLF the next time Git touches it
+## mutant m1: -        Some(peer) if !is_loopback_peer(peer) => Some((StatusCode::FORBIDDEN, "forbidden").into_response()), +        Some(peer) if false && !is_loopback_peer(peer) => Some((StatusCode::FORBIDDEN, "forbidden").into_response()), 
+test guard::tests::the_whole_guard_over_the_reference_table_for_a_human_route ... FAILED
+test api::tests::the_test_seed_route_exists_only_in_test_mode_needs_the_secret_and_refuses_what_it_cannot_seed ... FAILED
+test result: FAILED. 30 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+warning: in the working copy of 'crates/loom-gateway/src/guard.rs', LF will be replaced by CRLF the next time Git touches it
+## mutant m2: -        None => Some(refuse(StatusCode::UNAUTHORIZED, "unauthorized — peer address undeterminable")), +        None => None, 
+test guard::tests::the_whole_guard_over_the_reference_table_for_a_human_route ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+warning: in the working copy of 'crates/loom-gateway/src/lib.rs', LF will be replaced by CRLF the next time Git touches it
+## mutant m3: -        .route(Tier::Human, Verb::Post, "/internal/shutdown", api::shutdown) +        .route(Tier::Public, Verb::Post, "/internal/shutdown", api::shutdown) 
+test tier::tests::every_internal_route_is_human_tier_and_no_row_repeats ... FAILED
+test guard::tests::the_whole_guard_over_the_reference_table_for_a_human_route ... FAILED
+test tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for ... FAILED
+test result: FAILED. 29 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+warning: in the working copy of 'crates/loom-gateway/src/lib.rs', LF will be replaced by CRLF the next time Git touches it
+## mutant m4: +pub fn rogue() -> Router { Router::new().route("/api/rogue", axum::routing::get(|| async { "x" })) } 
+test tier::tests::no_source_file_registers_a_route_outside_the_tier_module ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+warning: in the working copy of 'crates/loom-gateway/src/web.rs', LF will be replaced by CRLF the next time Git touches it
+## mutant m5: -    segments.iter().all(|s| !s.starts_with('.')).then_some(segments) +    Some(segments) 
+test web::tests::a_request_path_that_could_leave_the_dist_or_names_a_dotfile_names_no_file ... FAILED
+test web::tests::no_path_shape_reaches_a_file_outside_the_dist_or_a_dotfile ... FAILED
+test result: FAILED. 30 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+warning: in the working copy of 'crates/loom-gateway/src/web.rs', LF will be replaced by CRLF the next time Git touches it
+## mutant m6: -    if decoded.contains(['\0', '\\', ':']) { +    if decoded.contains(['\0']) { 
+test web::tests::a_request_path_that_could_leave_the_dist_or_names_a_dotfile_names_no_file ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+warning: in the working copy of 'crates/loom-gateway/src/web.rs', LF will be replaced by CRLF the next time Git touches it
+## mutant m7: -    let inside = resolved.starts_with(&canonical_root) && resolved.components().all(|c| !matches!(c, Component::ParentDir)); +    let inside = true || resolved.starts_with(&canonical_root) && resolved.components().all(|c| !matche
+test web::tests::a_link_that_leaves_the_dist_is_not_followed ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+warning: in the working copy of 'crates/loom-gateway/src/web.rs', LF will be replaced by CRLF the next time Git touches it
+## mutant m8: +    if true { return false; } 
+test tier::tests::an_unlisted_path_under_the_daemons_prefixes_is_a_json_404_with_no_credential ... FAILED
+test web::tests::the_daemons_own_prefixes_are_reserved_and_lookalikes_are_not ... FAILED
+test web::tests::the_shell_an_asset_and_the_spa_fallback_are_served_and_the_daemons_prefixes_stay_json_404 ... FAILED
+test result: FAILED. 29 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+warning: in the working copy of 'crates/loom-gateway/src/tier.rs', LF will be replaced by CRLF the next time Git touches it
+## mutant m9: -        let rows: &[Verb] = if verb == Verb::Get { &[Verb::Get, Verb::Head] } else { &[verb] }; +        let rows: &[Verb] = if verb == Verb::Get { &[Verb::Get] } else { &[verb] }; 
+test tier::tests::a_head_probe_of_a_human_get_is_refused_like_the_get_and_a_public_head_answers ... FAILED
+test tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for ... FAILED
+test result: FAILED. 30 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+warning: in the working copy of 'crates/loom-gateway/src/web.rs', LF will be replaced by CRLF the next time Git touches it
+## mutant m10: -    let decoded = percent_decode(request_path)?; +    let decoded = request_path.to_owned(); 
+test web::tests::a_request_path_that_could_leave_the_dist_or_names_a_dotfile_names_no_file ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+0
+EXIT=0

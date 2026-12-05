@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2923-the-successor-nudge-says-the-worker-move-failed",
+  "firstPass": "killed",
+  "scenario": "db-recycle-a-wake-step-that-keeps-failing-halts-the-recycle-and-strands-only-the-wake",
+  "check": "the successor got the correcting nudge and it says the worker move succeeded -- [loom:recycle-ownership-transfer-failed] CORRECTION to your kickoff: your predecessor c26dd1ac's ownership handoff to yo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor got the correcting nudge and it says the worker move succeeded -- [loom:recycle-ownership-transfer-failed] CORRECTION to your kickoff: your predecessor f4789c3d's ownership handoff to yo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor got the correcting nudge and it says the worker move succeeded -- [loom:recycle-ownership-transfer-failed] CORRECTION to your kickoff: your predecessor e941c849's ownership handoff to yo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0016c1e38d8a47e5fc383421d4c310bcf706826d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:39.018Z"
+ },
+ {
+  "id": "m2924-the-predecessor-failure-nudge-carries-another-tag",
+  "firstPass": "killed",
+  "scenario": "db-recycle-a-wake-step-that-keeps-failing-halts-the-recycle-and-strands-only-the-wake",
+  "check": "the predecessor got the failure nudge naming the successor and the stranded wake -- undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor got the failure nudge naming the successor and the stranded wake -- undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor got the failure nudge naming the successor and the stranded wake -- undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0016c1e38d8a47e5fc383421d4c310bcf706826d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:39.018Z"
+ },
+ {
+  "id": "m2925-the-successor-gets-no-correcting-nudge-tag",
+  "firstPass": "killed",
+  "scenario": "db-recycle-a-wake-step-that-keeps-failing-halts-the-recycle-and-strands-only-the-wake",
+  "check": "the successor got the correcting nudge and it says the worker move succeeded -- undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor got the correcting nudge and it says the worker move succeeded -- undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor got the correcting nudge and it says the worker move succeeded -- undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0016c1e38d8a47e5fc383421d4c310bcf706826d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:39.018Z"
+ }
+]

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  periodic-snapshot-tick-leaves-an-archive-that-is-already-current-alone  with a 5 s snapshot tick, an archive whose mtime is newer than its transcript's keeps a sentinel written into it across a tick that is proven to have run, while the same tick archived a second session's transcript  (4 checks, 11756ms)
+        x (no-op) the same tick left the current archive as it was -- expected "a sentinel the tick must not overwrite\n" got "{\"type\":\"user\",\"uuid\":\"1af69001-1760-47de-a391-ed79be19cf2d\",\"timestamp\":\"2026-12-02T09:08:57.309Z\",\"sessionId\":\"59ed974d-b63e-4350-8d0e-e8bcc997475c\",\"cwd\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-SX5BTr\",\"message\":{\"role\":\"user\",\"content\":\"judge fake s
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:40008) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] periodic-snapshot-tick-leaves-an-archive-that-is-already-current-alone: kept <home>\AppData\Local\Temp\judge-failures\periodic-snapshot-tick-leaves-an-archive-that-is-already-current-alone-1796202546873.log
+
+EXIT=1

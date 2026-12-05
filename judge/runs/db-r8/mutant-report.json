@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2280-a-resume-of-a-live-session-answers-a-row-without-its-cut-base",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base",
+  "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"74faa8fa-937f-4771-bfed-6d1d7d3c8101\",\"f6a9e7a26d0bbd10d05c76a90aa1c35553acff90\",\"f6a9e7a26d0bbd10d0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"9df59fee-5c13-40da-8c41-942009798d23\",\"805945b13c94f8c14c296d1c0f6218e454074e6c\",\"805945b13c94f8c14c",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"58dfcd95-a604-4617-964e-3c190e5d7afa\",\"af9c0574fac60584c3dc1468b5c4aa789786466a\",\"af9c0574fac60584c3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "acaf1b1d39557ec4d491fbb7621c55bd7272c0bb",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-22T17:21:38.367Z"
+ },
+ {
+  "id": "m2281-a-resume-of-a-live-session-clears-its-stored-cut-base",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base",
+  "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"a03f369d-c2fd-48e2-b768-b5de2d857440\",\"66e18a322aa15c3b77c67cd6d823fe1349757e44\",\"66e18a322aa15c3b77",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"0e9af8f8-5a54-44ee-95c2-ac8dedaac5c6\",\"dd98293a3ad7c831691e1d450a63108000e16dbf\",\"dd98293a3ad7c83169",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"3b40418d-baad-4e9f-ba22-aa13ff4bbd4e\",\"f3a0afc9e1ee613862daf524f9a64adbb778e733\",\"f3a0afc9e1ee613862",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "acaf1b1d39557ec4d491fbb7621c55bd7272c0bb",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-22T17:21:38.367Z"
+ },
+ {
+  "id": "m2282-a-resume-of-a-live-session-answers-another-row",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base",
+  "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"926c3fd6-283c-4567-8713-9bc1c6f62dc3\",\"07e40c8dd2d4726b45e3ea4aceb859cd178c387e\",\"07e40c8dd2d4726b45",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"bc0c9c40-f1fa-4b16-b01c-4bd471519096\",\"ec6264825f948c0538a751c0eda3d962344c0f09\",\"ec6264825f948c0538",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a resume of the live successor answers the same row and leaves its cut base alone -- expected [200,\"eb81f798-ae5e-4ad6-9d00-aa4fee0ba263\",\"b7cfc2582f4d0206a0f63c7fa9c4483432c96f56\",\"b7cfc2582f4d0206a0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "acaf1b1d39557ec4d491fbb7621c55bd7272c0bb",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-22T17:21:38.367Z"
+ }
+]

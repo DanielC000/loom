@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event  a canonical checkout moved to another branch while the daemon is down gives one high boot event with the divert evidence and no watermark change, a nudge to the live manager that names both branches and the remedies, no second event at the next boot, and then a solo landing is refused with nothing moved while the stray branch's new tip files one more event  (12 checks, 71195ms)
+        x a checkout moved off the watermark's branch while down files ONE high boot event with the divert evidence, the expected and observed branches, the stray tip as suspect, and no manager -- expected [1,"high","boot",["branch-diverted"],"master","judge-stray-branch",["8ead4555ad44835ea446293b0c11a34596944c5b"],"8ead4555ad44835ea446293b0c11a34596944c5b",""] got [1,"high","boot",["branch-diverted"],"judge-stray-branch","master",["8ead4555ad44835ea446293b0c11a34596944c5b"],"8ead4555ad44835ea446293b0c11a34596944c5b",""]
+        x the refused landing files ONE more event, from the landing path with no source, for the stray branch's new tip, and one more nudge reaches the manager -- expected [1,["branch-diverted"],"judge-stray-branch","ed754ab3848abb5a7e28333964f079086e5909f6",1] got [1,["branch-diverted"],"master","ed754ab3848abb5a7e28333964f079086e5909f6",1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-l-1796015533319.log
+
+EXIT=1

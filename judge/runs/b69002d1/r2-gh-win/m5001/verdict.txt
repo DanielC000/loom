@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13720228KB min=2621440KB waited=3s at 2026-12-05T13:01:37.849Z
+OK   m5001-resuming-the-live-holder-is-not-a-no-op  exit=1  killed (rule-3 confirmed) by db-task-claim-restore-and-resume-of-a-stopped-worker-are-refused-while-another-worker-holds-its-task-and-allowed-once-it-stops: x the no-op resume started no new engine for the holder, read after the later boots (m5001 kills it on Windows only) -- expected 1 got 2  354s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

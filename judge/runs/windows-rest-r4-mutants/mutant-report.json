@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2249-repos-vault-alias-allowed",
+  "firstPass": "killed",
+  "scenario": "rest-project-repos-registry-round-trips-and-refuses-bad-entries-on-create-update-and-init",
+  "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A9 a path aliasing the vault path\",400,\"got \\\"vaultPath equals/aliases the code repo at <home>\\\\\\\\App",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A9 a path aliasing the vault path\",400,\"got \\\"vaultPath equals/aliases the code repo at <home>\\\\\\\\App",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A3c-A10) every bad registry is a 400 naming its rule and creates no project -- expected [] got [[\"A9 a path aliasing the vault path\",400,\"got \\\"vaultPath equals/aliases the code repo at <home>\\\\\\\\App",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "110b710f0e293a817659f3bef89357c657e77b90",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:02:08.425Z"
+ },
+ {
+  "id": "m2252-card-policy-unreadable-config-not-blocking",
+  "firstPass": "killed",
+  "scenario": "rest-card-policy-read-routes-render-the-view-and-fail-closed",
+  "check": "(G4) the drawer's one row is the configuration verdict, unreadable -- expected [[\"unreadable\"],[\"unreadable\"]] got [[\"met\"],[\"met\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G4) the drawer's one row is the configuration verdict, unreadable -- expected [[\"unreadable\"],[\"unreadable\"]] got [[\"met\"],[\"met\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G4) the drawer's one row is the configuration verdict, unreadable -- expected [[\"unreadable\"],[\"unreadable\"]] got [[\"met\"],[\"met\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "110b710f0e293a817659f3bef89357c657e77b90",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:02:08.425Z"
+ }
+]

@@ -1,0 +1,22 @@
+OK   m229-quarantine-family-control  exit=0  (control: must be green)  207s
+OK   m229-quarantined-refusal-is-cached  exit=1  killed by merge-quarantine-raise-refuse-and-clear: x the code confirm that was refused lands now, running the gate: the refusal was never cached -- expected [true,true] got [false,false]  112s
+
+1/1 mutants killed; control green
+OK   m231-quarantine-list-reports-unregistered  exit=1  killed by merge-quarantine-raise-refuse-and-clear: x its fields -- expected ["11bb7720e711e410a0f295d1",["11bb7720e711e410a0f295d1"],"<tmp>/ljr-75YO5v","loom/156b98d5d  131s
+OK   m232-clear-by-id-drops-the-id  exit=1  killed by merge-quarantine-clear-by-id-and-by-path: x clearing an id nothing is latched under lifts nothing and echoes the id -- expected [200,{"ok":true,"wasQuarantined":false,"id":"0000000000000000000  108s
+OK   m233-refusal-wording-drops-the-no-mutation-promise  exit=1  killed by merge-quarantine-raise-refuse-and-clear: x the manager is told the squash's reason, then the standing refusal -- [loom:merge-rejected] worker 71dcf5b0-1fca-4185-8239-327b9b6a25c3 (task c64303  129s
+
+3/3 mutants killed; control NOT green / not run
+OK   m234-batch-may-have-landed-wording  exit=1  killed by merge-quarantine-batch-raise: x the batch's own verdict lands nothing, is flagged quarantined and says main may already be at the target -- expected [false,[],true,"fast-forward me  110s
+OK   m235-cleanup-retry-failure-not-transient  exit=1  killed by merge-quarantine-solo-transient: x the confirm was rejected as a transient squash failure -- expected ["7fced00f-60d2-4237-99dd-abb3cdddcf09","solo_merge_transient"] got ["7fced00f-60  91s
+OK   m236-leaked-lock-never-removed  exit=1  killed by merge-quarantine-leaked-index-lock-removed-and-retried: x the confirm was rejected as an ordinary merge failure, not a transient one or a quarantine -- expected ["77fdb2c4-d00a-4f0b-9f56-291e8ef34550","merg  71s
+OK   m237-index-lock-refusal-unflagged  exit=1  killed by merge-quarantine-present-index-lock: x the confirm is refused as an index-lock refusal and not as a quarantine -- expected [false,true,null,false] got [false,null,null,false]  30s
+
+4/4 mutants killed; control NOT green / not run
+OK   m238-held-process-death-never-auto-clears  exit=1  killed by merge-quarantine-auto-clears-when-the-held-process-dies: x the latch lifted itself once the held process was gone -- expected [true,0] got [false,1]  112s
+OK   m239-boot-does-not-restore-latches  exit=1  killed by merge-quarantine-latch-survives-a-restart: x the same latch, field for field, is listed after the restart -- expected [{"id":"a212acca4a4375acdaca671d","ids":["a212acca4a4375acdaca671d"],"repoP  74s
+OK   m240-confirm-refusal-not-flagged-quarantined  exit=1  killed by merge-quarantine-raise-refuse-and-clear: x a code landing is refused with the standing reason before any gate -- expected [false,true,false,"canonical repo is QUARANTINED after an earlier ope  111s
+OK   m241-git-writer-latch-names-another-operation  exit=1  killed by merge-quarantine-git-writer-raise: x one latch is listed, named for the writer's commit and carrying no op id -- expected [1,"<tmp>/ljr-vJD1w5","(GitWr  39s
+OK   m242-batch-index-lock-refusal-unflagged  exit=1  killed by merge-quarantine-batch-present-index-lock: x the batch is refused as an index-lock refusal, landing nothing -- expected [false,true,null,[]] got [false,null,null,[]]  50s
+
+5/5 mutants killed; control NOT green / not run

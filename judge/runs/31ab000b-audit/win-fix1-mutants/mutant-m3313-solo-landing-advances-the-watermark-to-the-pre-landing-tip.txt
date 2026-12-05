@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-solo-landing-commit-message-follows-the-two-project-switches  a solo landing writes the four reserved trailers and the worker commit log by default, either one can be switched off on its own through the project's orchestration config, and the task still reads as merged by content with its sha in every combination  (24 checks, 129101ms)
+        x (1) both on: the mainline watermark, read as the start of a created branch, is the landed sha on the landed branch -- expected [true,"6ac6a4582732598b252437d67fbc29399f995487","master"] got [false,null,null]
+        x (2) trailers off: the mainline watermark, read as the start of a created branch, is the landed sha on the landed branch -- expected [true,"371f9e1dc1a4bf0f872bf2fd23eeb25dfea3269d","master"] got [false,null,null]
+        x (3) body off: the mainline watermark, read as the start of a created branch, is the landed sha on the landed branch -- expected [true,"e978f34c6cf19c661d6a1b318c9eb260237c3f87","master"] got [false,null,null]
+        x (4) both off: the mainline watermark, read as the start of a created branch, is the landed sha on the landed branch -- expected [true,"6e86dc533e6457a34f8bc97004e58eab2d07f947","master"] got [false,null,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 24 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2416) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-solo-landing-commit-message-follows-the-two-project-switches: kept <home>\AppData\Local\Temp\judge-failures\merge-solo-landing-commit-message-follows-the-two-project-switches-1795929415997.log
+
+EXIT=1

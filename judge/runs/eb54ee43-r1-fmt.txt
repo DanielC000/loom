@@ -1,0 +1,545 @@
+RAM-GATE FreePhysicalMemory=2577548KB min=524288KB waited=0s at 2026-12-04T12:35:18.570Z
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+MEM MemAvailable:   11296820 kB
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/escalations/tests.rs:39:
+     put(&conn, "escalation_triaged", Some("e3"), json!({"destinationProjectId": "d1"}));
+     put(&conn, "escalation_triaged", Some("e4"), json!({}));
+     put(&conn, "other_kind", Some("e5"), link("d1", "t1"));
+-    assert_eq!(find_triage(&conn, "e1").unwrap(), Some(TriageLink { destination_project_id: "d2".into(), destination_task_id: "t2".into() }));
++    assert_eq!(
++        find_triage(&conn, "e1").unwrap(),
++        Some(TriageLink { destination_project_id: "d2".into(), destination_task_id: "t2".into() })
++    );
+     for none in ["e2", "e3", "e4", "e5"] {
+         assert_eq!(find_triage(&conn, none).unwrap(), None, "{none}");
+     }
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/escalations/tests.rs:52:
+     let conn = mem();
+     insert_project(&conn, "plat");
+     insert_project(&conn, "other");
+-    for (id, project, column) in [("e1", "plat", "todo"), ("e2", "plat", "done"), ("e3", "plat", "todo"), ("e4", "plat", "todo"), ("e5", "other", "todo")] {
++    for (id, project, column) in
++        [("e1", "plat", "todo"), ("e2", "plat", "done"), ("e3", "plat", "todo"), ("e4", "plat", "todo"), ("e5", "other", "todo")]
++    {
+         card(&conn, id, project, column);
+     }
+     put(&conn, "escalation_triaged", Some("e1"), link("d1", "old"));
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/escalations/tests.rs:62:
+     put(&conn, "escalation_triaged", Some("e5"), link("d5", "t"));
+     put(&conn, "escalation_triaged", Some("e4"), link("d4", "t"));
+     let all = triage_links(&conn, "plat", None, 10).unwrap();
+-    let key = |l: &[TriagedEscalation]| l.iter().map(|t| (t.escalation_task_id.clone(), t.link.destination_task_id.clone())).collect::<Vec<_>>();
+-    assert_eq!(key(&all), [("e4".into(), "t".into()), ("e2".into(), "t".into()), ("e1".into(), "new".into())], "newest link first; the incomplete one and another project's are out");
++    let key =
++        |l: &[TriagedEscalation]| l.iter().map(|t| (t.escalation_task_id.clone(), t.link.destination_task_id.clone())).collect::<Vec<_>>();
++    assert_eq!(
++        key(&all),
++        [("e4".into(), "t".into()), ("e2".into(), "t".into()), ("e1".into(), "new".into())],
++        "newest link first; the incomplete one and another project's are out"
++    );
+     assert_eq!(all[2].column_key, "todo");
+     let open = triage_links(&conn, "plat", Some("done"), 10).unwrap();
+     assert_eq!(key(&open), [("e4".into(), "t".into()), ("e1".into(), "new".into())]);
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/escalations/tests.rs:70:
+-    assert_eq!(key(&triage_links(&conn, "plat", Some("done"), 1).unwrap()), [("e4".into(), "t".into())], "limit bounds the open population");
++    assert_eq!(
++        key(&triage_links(&conn, "plat", Some("done"), 1).unwrap()),
++        [("e4".into(), "t".into())],
++        "limit bounds the open population"
++    );
+ }
+ 
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/escalations.rs:66:
+ /// The latest link of every escalation card on the Platform board, newest link first, in one read. Cards in
+ /// `terminal_key`'s column are excluded in the query, so `limit` bounds the OPEN population. A row whose detail is
+ /// malformed or incomplete is skipped.
+-pub(crate) fn triage_links(conn: &Connection, platform_project_id: &str, terminal_key: Option<&str>, limit: i64) -> Result<Vec<TriagedEscalation>, StoreError> {
++pub(crate) fn triage_links(
++    conn: &Connection,
++    platform_project_id: &str,
++    terminal_key: Option<&str>,
++    limit: i64,
++) -> Result<Vec<TriagedEscalation>, StoreError> {
+     let rows = query_all(
+         conn,
+         "SELECT e.task_id, t.column_key, e.detail_json
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/escalations.rs:99:
+         self.call(move |conn| find_triage(conn, &escalation_task_id)).await
+     }
+ 
+-    pub async fn escalation_triage_links(&self, platform_project_id: String, terminal_key: Option<String>, limit: i64) -> Result<Vec<TriagedEscalation>, StoreError> {
++    pub async fn escalation_triage_links(
++        &self,
++        platform_project_id: String,
++        terminal_key: Option<String>,
++        limit: i64,
++    ) -> Result<Vec<TriagedEscalation>, StoreError> {
+         self.call(move |conn| triage_links(conn, &platform_project_id, terminal_key.as_deref(), limit)).await
+     }
+ }
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads/tests.rs:61:
+     assert_eq!(ids(&two), ["a", "b"]);
+     assert_eq!(two[0].detail, Some(json!({"n": "a"})));
+     assert!(recent_by_kinds(&conn, &[], 5).unwrap().is_empty());
+-    assert_eq!(latest_for_manager_by_kind(&conn, "m", "a").unwrap().unwrap().id, recent_by_kinds(&conn, &strings(&["a"]), 1).unwrap()[0].id);
++    assert_eq!(
++        latest_for_manager_by_kind(&conn, "m", "a").unwrap().unwrap().id,
++        recent_by_kinds(&conn, &strings(&["a"]), 1).unwrap()[0].id
++    );
+     assert_eq!(latest_for_manager_by_kind(&conn, "m", "zzz").unwrap(), None);
+ }
+ 
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads/tests.rs:141:
+     put(&conn, "recycle_failed", "m", None, None, json!({}));
+     put(&conn, "other", "m", None, None, json!({"failedSuccessorId": "s3"}));
+     assert_eq!(failed_recycle_successor_ids(&conn).unwrap(), HashSet::from(["s1".to_owned(), "s2".to_owned()]));
+-    for (kind, branch) in [("batch_merge_branch_retained", json!("a")), ("merge_branch_retained", json!("a")), ("merge_branch_retained", json!("")), ("merge_branch_retained", json!(7))] {
++    for (kind, branch) in [
++        ("batch_merge_branch_retained", json!("a")),
++        ("merge_branch_retained", json!("a")),
++        ("merge_branch_retained", json!("")),
++        ("merge_branch_retained", json!(7)),
++    ] {
+         put(&conn, kind, "m", None, None, json!({"branch": branch}));
+     }
+     put(&conn, "merge_branch_retained", "m", None, None, json!({}));
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads.rs:65:
+     query_events(conn, &format!("WHERE kind IN ({}) ORDER BY ts DESC, rowid DESC LIMIT ?", marks(kinds.len())), params_from_iter(params))
+ }
+ 
+-pub(crate) fn latest_for_manager_by_kind(conn: &Connection, manager_session_id: &str, kind: &str) -> Result<Option<OrchestrationEvent>, StoreError> {
++pub(crate) fn latest_for_manager_by_kind(
++    conn: &Connection,
++    manager_session_id: &str,
++    kind: &str,
++) -> Result<Option<OrchestrationEvent>, StoreError> {
+     Ok(query_events(conn, "WHERE manager_session_id = ? AND kind = ? ORDER BY ts DESC, rowid DESC LIMIT 1", [manager_session_id, kind])?
+         .into_iter()
+         .next())
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads.rs:73:
+ 
+ /// The latest idle report or escalation of a manager with `seq` below `before_seq`: what precedes an event in that
+ /// manager's idle episode (decision 3d5fcd00, keyed on `seq`, never on the manager's state now).
+-pub(crate) fn latest_idle_episode_before(conn: &Connection, manager_session_id: &str, before_seq: i64) -> Result<Option<OrchestrationEvent>, StoreError> {
++pub(crate) fn latest_idle_episode_before(
++    conn: &Connection,
++    manager_session_id: &str,
++    before_seq: i64,
++) -> Result<Option<OrchestrationEvent>, StoreError> {
+     Ok(query_events(
+         conn,
+         "WHERE manager_session_id = ?1 AND kind IN ('idle_report','idle_escalated') AND seq < ?2 ORDER BY seq DESC LIMIT 1",
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads.rs:84:
+ }
+ 
+ /// Whether a nudge already went out for this lineage and item set; a recorded-but-never-sent one does not count.
+-pub(crate) fn has_nudged_for_lineage_items(conn: &Connection, kind: &str, lineage_root_id: &str, items_key: &str) -> Result<bool, StoreError> {
++pub(crate) fn has_nudged_for_lineage_items(
++    conn: &Connection,
++    kind: &str,
++    lineage_root_id: &str,
++    items_key: &str,
++) -> Result<bool, StoreError> {
+     exists(
+         conn,
+         "SELECT 1 FROM orchestration_events WHERE kind = ? AND json_extract(detail_json, '$.lineageRootId') = ?
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads.rs:97:
+     query_events(conn, "WHERE worker_session_id = ? ORDER BY ts, rowid", [worker_session_id])
+ }
+ 
+-pub(crate) fn for_worker_kinds(conn: &Connection, worker_session_id: &str, kinds: &[String]) -> Result<Vec<OrchestrationEvent>, StoreError> {
++pub(crate) fn for_worker_kinds(
++    conn: &Connection,
++    worker_session_id: &str,
++    kinds: &[String],
++) -> Result<Vec<OrchestrationEvent>, StoreError> {
+     if kinds.is_empty() {
+         return Ok(vec![]);
+     }
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads.rs:104:
+     let mut params = vec![SqlValue::Text(worker_session_id.into())];
+     params.extend(texts(kinds));
+-    query_events(conn, &format!("WHERE worker_session_id = ? AND kind IN ({}) ORDER BY ts, rowid", marks(kinds.len())), params_from_iter(params))
++    query_events(
++        conn,
++        &format!("WHERE worker_session_id = ? AND kind IN ({}) ORDER BY ts, rowid", marks(kinds.len())),
++        params_from_iter(params),
++    )
+ }
+ 
+ pub(crate) fn for_task_kind(conn: &Connection, task_id: &str, kind: &str) -> Result<Vec<OrchestrationEvent>, StoreError> {
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads.rs:147:
+ 
+ /// The `seq` of the latest event of `kind` for a branch in one repo scope (`None` is the primary repo), `seq` being the
+ /// only total order (decision 9ac3a739).
+-pub(crate) fn latest_seq_for_branch(conn: &Connection, branch: &str, kind: &str, repo_key: Option<&str>) -> Result<Option<i64>, StoreError> {
++pub(crate) fn latest_seq_for_branch(
++    conn: &Connection,
++    branch: &str,
++    kind: &str,
++    repo_key: Option<&str>,
++) -> Result<Option<i64>, StoreError> {
+     let rows = query_all(
+         conn,
+         "SELECT seq, detail_json FROM orchestration_events WHERE kind = ? AND json_extract(detail_json, '$.branch') = ? ORDER BY seq DESC",
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads.rs:241:
+ pub(crate) fn worker_ids_with_kind(conn: &Connection, kinds: &[String]) -> Result<Vec<String>, StoreError> {
+     query_all(
+         conn,
+-        &format!("SELECT DISTINCT worker_session_id FROM orchestration_events WHERE kind IN ({}) AND worker_session_id IS NOT NULL", marks(kinds.len())),
++        &format!(
++            "SELECT DISTINCT worker_session_id FROM orchestration_events WHERE kind IN ({}) AND worker_session_id IS NOT NULL",
++            marks(kinds.len())
++        ),
+         params_from_iter(texts(kinds)),
+         |r| r.get(0),
+     )
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads.rs:289:
+         self.call(move |conn| recent_by_kinds(conn, &kinds, limit)).await
+     }
+ 
+-    pub async fn events_latest_for_manager_by_kind(&self, manager_session_id: String, kind: String) -> Result<Option<OrchestrationEvent>, StoreError> {
++    pub async fn events_latest_for_manager_by_kind(
++        &self,
++        manager_session_id: String,
++        kind: String,
++    ) -> Result<Option<OrchestrationEvent>, StoreError> {
+         self.call(move |conn| latest_for_manager_by_kind(conn, &manager_session_id, &kind)).await
+     }
+ 
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads.rs:296:
+-    pub async fn events_latest_idle_episode_before(&self, manager_session_id: String, before_seq: i64) -> Result<Option<OrchestrationEvent>, StoreError> {
++    pub async fn events_latest_idle_episode_before(
++        &self,
++        manager_session_id: String,
++        before_seq: i64,
++    ) -> Result<Option<OrchestrationEvent>, StoreError> {
+         self.call(move |conn| latest_idle_episode_before(conn, &manager_session_id, before_seq)).await
+     }
+ 
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads.rs:300:
+-    pub async fn events_has_nudged_for_lineage_items(&self, kind: String, lineage_root_id: String, items_key: String) -> Result<bool, StoreError> {
++    pub async fn events_has_nudged_for_lineage_items(
++        &self,
++        kind: String,
++        lineage_root_id: String,
++        items_key: String,
++    ) -> Result<bool, StoreError> {
+         self.call(move |conn| has_nudged_for_lineage_items(conn, &kind, &lineage_root_id, &items_key)).await
+     }
+ 
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads.rs:305:
+         self.call(move |conn| for_worker(conn, &worker_session_id)).await
+     }
+ 
+-    pub async fn events_for_worker_kinds(&self, worker_session_id: String, kinds: Vec<String>) -> Result<Vec<OrchestrationEvent>, StoreError> {
++    pub async fn events_for_worker_kinds(
++        &self,
++        worker_session_id: String,
++        kinds: Vec<String>,
++    ) -> Result<Vec<OrchestrationEvent>, StoreError> {
+         self.call(move |conn| for_worker_kinds(conn, &worker_session_id, &kinds)).await
+     }
+ 
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/event_reads.rs:325:
+         self.call(move |conn| gate_op_events(conn, &op_id)).await
+     }
+ 
+-    pub async fn events_latest_seq_for_branch(&self, branch: String, kind: String, repo_key: Option<String>) -> Result<Option<i64>, StoreError> {
++    pub async fn events_latest_seq_for_branch(
++        &self,
++        branch: String,
++        kind: String,
++        repo_key: Option<String>,
++    ) -> Result<Option<i64>, StoreError> {
+         self.call(move |conn| latest_seq_for_branch(conn, &branch, &kind, repo_key.as_deref())).await
+     }
+ 
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/events.rs:166:
+         seed_session(&conn, "s", &[]);
+         let got = stamped(&conn, "merge_done", "s", None, None, json!({"b": 1, "a": 2}));
+         assert_eq!(got.as_deref(), Some(r#"{"b":1,"a":2,"projectId":"p"}"#));
+-        assert_eq!(stamped(&conn, "merge_done", "", Some("s"), None, Value::Null).as_deref(), Some(r#"{"projectId":"p"}"#), "no detail becomes the stamp alone");
++        assert_eq!(
++            stamped(&conn, "merge_done", "", Some("s"), None, Value::Null).as_deref(),
++            Some(r#"{"projectId":"p"}"#),
++            "no detail becomes the stamp alone"
++        );
+     }
+ 
+     #[test]
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/events.rs:177:
+         insert_row(&conn, "agents", &[("id", "qa"), ("project_id", "q"), ("name", "qa")]);
+         insert_row(&conn, "sessions", &[("id", "m"), ("project_id", "q"), ("agent_id", "qa")]);
+         assert_eq!(stamped(&conn, "merge_done", "m", Some("w"), None, json!({})).as_deref(), Some(r#"{"projectId":"p"}"#));
+-        assert_eq!(stamped(&conn, "merge_done", "m", Some(""), None, json!({})).as_deref(), Some(r#"{"projectId":"q"}"#), "an empty worker id is falsy");
++        assert_eq!(
++            stamped(&conn, "merge_done", "m", Some(""), None, json!({})).as_deref(),
++            Some(r#"{"projectId":"q"}"#),
++            "an empty worker id is falsy"
++        );
+     }
+ 
+     #[test]
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/events.rs:186:
+         insert_project(&conn, "p");
+         insert_row(&conn, "tasks", &[("id", "t"), ("project_id", "p")]);
+         assert_eq!(stamped(&conn, "merge_done", "gone", None, Some("t"), json!({})).as_deref(), Some(r#"{"projectId":"p"}"#));
+-        assert_eq!(stamped(&conn, "merge_done", "gone", Some("gone"), Some("none"), json!({"x": 1})).as_deref(), Some(r#"{"x":1}"#), "a miss stamps nothing");
++        assert_eq!(
++            stamped(&conn, "merge_done", "gone", Some("gone"), Some("none"), json!({"x": 1})).as_deref(),
++            Some(r#"{"x":1}"#),
++            "a miss stamps nothing"
++        );
+     }
+ 
+     #[test]
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/events.rs:193:
+     fn a_detail_that_names_its_project_or_a_kind_that_is_not_durable_is_left_alone() {
+         let conn = mem();
+         seed_session(&conn, "s", &[]);
+-        assert_eq!(stamped(&conn, "merge_done", "s", None, None, json!({"projectId": "other"})).as_deref(), Some(r#"{"projectId":"other"}"#));
+-        assert_eq!(stamped(&conn, "merge_done", "s", None, None, json!({"projectId": null})).as_deref(), Some(r#"{"projectId":null}"#), "the key is present");
++        assert_eq!(
++            stamped(&conn, "merge_done", "s", None, None, json!({"projectId": "other"})).as_deref(),
++            Some(r#"{"projectId":"other"}"#)
++        );
++        assert_eq!(
++            stamped(&conn, "merge_done", "s", None, None, json!({"projectId": null})).as_deref(),
++            Some(r#"{"projectId":null}"#),
++            "the key is present"
++        );
+         assert_eq!(stamped(&conn, "worker_cut_base_restamped", "s", None, None, json!({"a": 1})).as_deref(), Some(r#"{"a":1}"#));
+         assert_eq!(stamped(&conn, "worker_cut_base_restamped", "s", None, None, Value::Null), None, "no detail is a NULL column");
+     }
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/events.rs:201:
+ 
+     #[test]
+     fn the_kinds_this_crate_already_writes_are_unchanged_by_the_stamp() {
+-        for kind in ["commondir_trust_pinned", "worker_cut_base_restamped", "recycle_successor_retired", "session_message_queued", "session_message_delivered"] {
++        for kind in [
++            "commondir_trust_pinned",
++            "worker_cut_base_restamped",
++            "recycle_successor_retired",
++            "session_message_queued",
++            "session_message_delivered",
++        ] {
+             assert!(!DURABLE_AUDIT_EVENT_KINDS.contains(&kind), "{kind} is stamped now, so its detail changed from TS");
+         }
+         assert!(DURABLE_AUDIT_EVENT_KINDS.contains(&"mainline_moved_outside_loom"), "the mainline writers carry their own projectId");
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/projects.rs:255:
+         assert_eq!(ids(list_picker(&conn).unwrap()), ["p-a", "p-b"]);
+         assert_eq!(ids(list_all(&conn).unwrap()), ["home", "p-a", "p-b"]);
+         assert_eq!(ids(list_archived(&conn).unwrap()), ["older", "old"]);
+-        assert_eq!(ids(list_including_archived(&conn).unwrap()), ["home", "p-a", "p-b", "old", "older"], "every project, archived and reserved too, by name");
++        assert_eq!(
++            ids(list_including_archived(&conn).unwrap()),
++            ["home", "p-a", "p-b", "old", "older"],
++            "every project, archived and reserved too, by name"
++        );
+     }
+ 
+     #[test]
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/queued_messages/tests.rs:5:
+ 
+ fn queue(conn: &Connection, msg_id: Option<&str>, worker: &str) {
+     let detail = msg_id.map_or(json!({"sender": "mgr"}), |id| json!({"msgId": id, "sender": "mgr"}));
+-    append(conn, &NewEvent { manager_session_id: "mgr", worker_session_id: Some(worker), kind: "session_message_queued", detail, task_id: None }).unwrap();
++    append(
++        conn,
++        &NewEvent { manager_session_id: "mgr", worker_session_id: Some(worker), kind: "session_message_queued", detail, task_id: None },
++    )
++    .unwrap();
+ }
+ 
+ fn marker(conn: &Connection, msg_id: Option<&str>, reason: Option<&str>) {
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/queued_messages/tests.rs:54:
+ #[test]
+ fn the_anti_join_is_planned_through_the_delivered_msgid_index() {
+     let conn = mem();
+-    let plan: Vec<String> = crate::repo::query_all(
+-        &conn,
+-        &format!("EXPLAIN QUERY PLAN SELECT id FROM orchestration_events WHERE {UNRESOLVED}"),
+-        [],
+-        |r| r.get::<_, String>(3),
+-    )
+-    .unwrap();
++    let plan: Vec<String> =
++        crate::repo::query_all(&conn, &format!("EXPLAIN QUERY PLAN SELECT id FROM orchestration_events WHERE {UNRESOLVED}"), [], |r| {
++            r.get::<_, String>(3)
++        })
++        .unwrap();
+     assert!(plan.iter().any(|step| step.contains("idx_orch_events_delivered_msgid")), "{plan:?}");
+ }
+ 
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/queued_messages/tests.rs:72:
+     assert_eq!(delivered_at(&conn, "m").unwrap(), None, "a reasoned marker never delivered the text");
+     conn.execute("UPDATE orchestration_events SET ts = '2026-01-05T00:00:00.000Z'", []).unwrap();
+     marker(&conn, Some("m"), None);
+-    conn.execute("UPDATE orchestration_events SET ts = '2026-01-03T00:00:00.000Z' WHERE json_extract(detail_json, '$.reason') IS NULL", []).unwrap();
++    conn.execute("UPDATE orchestration_events SET ts = '2026-01-03T00:00:00.000Z' WHERE json_extract(detail_json, '$.reason') IS NULL", [])
++        .unwrap();
+     marker(&conn, Some("m"), None);
+     assert_eq!(delivered_at(&conn, "m").unwrap().as_deref(), Some("2026-01-03T00:00:00.000Z"));
+ }
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/queued_messages/tests.rs:136:
+             gate.wait().await;
+             if !delivered {
+                 let detail = json!({"msgId": "m"});
+-                store.call(move |c| append(c, &NewEvent { manager_session_id: "", kind: DELIVERED_KIND, detail, ..Default::default() })).await.unwrap();
++                store
++                    .call(move |c| append(c, &NewEvent { manager_session_id: "", kind: DELIVERED_KIND, detail, ..Default::default() }))
++                    .await
++                    .unwrap();
+             }
+             !delivered
+         }
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/queued_messages.rs:59:
+ }
+ 
+ /// Every cross-project message from one project to another, whichever sessions sent and received it.
+-pub(crate) fn cross_project_from_to(conn: &Connection, from_project_id: &str, to_project_id: &str) -> Result<Vec<OrchestrationEvent>, StoreError> {
++pub(crate) fn cross_project_from_to(
++    conn: &Connection,
++    from_project_id: &str,
++    to_project_id: &str,
++) -> Result<Vec<OrchestrationEvent>, StoreError> {
+     query_events(
+         conn,
+         "WHERE kind = 'cross_project_message' AND json_extract(detail_json, '$.originProjectId') = ?
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/queued_messages.rs:92:
+         if let Some(reason) = reason {
+             detail["reason"] = Value::String(reason.to_owned());
+         } else if let Some(recipient) = resolution.recipient.as_deref().filter(|r| !r.is_empty()) {
+-            let turn_seq: Option<Option<i64>> = tx.query_row("SELECT turn_seq FROM sessions WHERE id = ?", [recipient], |r| r.get(0)).optional()?;
++            let turn_seq: Option<Option<i64>> =
++                tx.query_row("SELECT turn_seq FROM sessions WHERE id = ?", [recipient], |r| r.get(0)).optional()?;
+             if let Some(turn_seq) = turn_seq {
+                 detail["turnSeqAtDelivery"] = json!(turn_seq.unwrap_or(0));
+             }
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/queued_messages.rs:128:
+         self.call(move |conn| delivered_at(conn, &msg_id)).await
+     }
+ 
+-    pub async fn cross_project_messages_from_to(&self, from_project_id: String, to_project_id: String) -> Result<Vec<OrchestrationEvent>, StoreError> {
++    pub async fn cross_project_messages_from_to(
++        &self,
++        from_project_id: String,
++        to_project_id: String,
++    ) -> Result<Vec<OrchestrationEvent>, StoreError> {
+         self.call(move |conn| cross_project_from_to(conn, &from_project_id, &to_project_id)).await
+     }
+ 
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/recycle/tests.rs:147:
+     seed_session(&conn, "fresh", &[("recycled_from", "pred"), ("pending_owner_msg_excerpt", "ask"), ("pending_owner_msg_count", "2")]);
+     child(&conn, "k1", "fresh", "live");
+     child(&conn, "k2", "fresh", "exited");
+-    for (table, column) in [("wakes", "session_id"), ("event_triggers", "target_session_id"), ("poll_jobs", "session_id"), ("webhook_endpoints", "target_session_id")] {
++    for (table, column) in [
++        ("wakes", "session_id"),
++        ("event_triggers", "target_session_id"),
++        ("poll_jobs", "session_id"),
++        ("webhook_endpoints", "target_session_id"),
++    ] {
+         let row_id = format!("{table}-1");
+         insert_row(&conn, table, &[("id", row_id.as_str()), (column, "fresh")]);
+     }
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/recycle/tests.rs:166:
+     assert_eq!((sorted(moved.children), moved.questions_moved), (vec!["k1".to_owned(), "k2".to_owned()], 1));
+     assert_eq!(session_column(&h.conn, "fresh", "recycled_from"), None);
+     assert_eq!((parent_of(&h.conn, "k1").as_deref(), parent_of(&h.conn, "k2").as_deref()), (Some("pred"), Some("pred")));
+-    for (table, column) in [("wakes", "session_id"), ("event_triggers", "target_session_id"), ("poll_jobs", "session_id"), ("webhook_endpoints", "target_session_id"), ("questions", "session_id")] {
++    for (table, column) in [
++        ("wakes", "session_id"),
++        ("event_triggers", "target_session_id"),
++        ("poll_jobs", "session_id"),
++        ("webhook_endpoints", "target_session_id"),
++        ("questions", "session_id"),
++    ] {
+         assert_eq!(owner(&h, table, column).as_deref(), Some("pred"), "{table}");
+     }
+     assert_eq!(owner(&h, "questions", "filed_by_session_id").as_deref(), Some("fresh"));
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/recycle/tests.rs:209:
+ }
+ 
+ fn finishing_event() -> EventInput {
+-    EventInput { manager_session_id: "mgr".into(), kind: "halted_recycle_completed".into(), detail: json!({"deadSuccessorId": "fresh"}), ..Default::default() }
++    EventInput {
++        manager_session_id: "mgr".into(),
++        kind: "halted_recycle_completed".into(),
++        detail: json!({"deadSuccessorId": "fresh"}),
++        ..Default::default()
++    }
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/recycle/tests.rs:246:
+         .unwrap();
+     store.call(|c| append(c, &finishing_event().as_new()).map(|_| ())).await.unwrap();
+     assert!(store.recycle_clear_halted_pending("pred".into()).await.is_err());
+-    let events = store.call(|c| Ok(count(c, "SELECT count(*) FROM orchestration_events WHERE kind = 'halted_recycle_completed'"))).await.unwrap();
++    let events =
++        store.call(|c| Ok(count(c, "SELECT count(*) FROM orchestration_events WHERE kind = 'halted_recycle_completed'"))).await.unwrap();
+     assert_eq!((events, store.recycle_list_halted_pending().await.unwrap().len()), (1, 1), "the retry would file the event a second time");
+     assert!(store.recycle_finish_halted_pending("pred".into(), finishing_event()).await.is_err());
+-    let events = store.call(|c| Ok(count(c, "SELECT count(*) FROM orchestration_events WHERE kind = 'halted_recycle_completed'"))).await.unwrap();
++    let events =
++        store.call(|c| Ok(count(c, "SELECT count(*) FROM orchestration_events WHERE kind = 'halted_recycle_completed'"))).await.unwrap();
+     assert_eq!(events, 1, "the one-closure finish adds none when it fails");
+ }
+ 
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/recycle/tests.rs:297:
+                 .await
+                 .unwrap();
+             gate.wait().await;
+-            store.call(|c| Ok(c.execute("UPDATE sessions SET parent_session_id = 'new' WHERE parent_session_id = 'old'", [])?)).await.unwrap();
++            store
++                .call(|c| Ok(c.execute("UPDATE sessions SET parent_session_id = 'new' WHERE parent_session_id = 'old'", [])?))
++                .await
++                .unwrap();
+             ids
+         }
+     })
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/recycle.rs:129:
+ /// Undoes a halted recycle's link and moves everything back onto the predecessor, and stamps the halted marker, in one
+ /// transaction (decision 54434e27). The link is cut only if it still names this predecessor. Idempotent: a boot-reconcile
+ /// continuation after a crash moves zero rows the second time.
+-pub(crate) fn reparent_halted_recycle_lineage(conn: &Connection, fresh_id: &str, predecessor_id: &str) -> Result<HaltedReparent, StoreError> {
++pub(crate) fn reparent_halted_recycle_lineage(
++    conn: &Connection,
++    fresh_id: &str,
++    predecessor_id: &str,
++) -> Result<HaltedReparent, StoreError> {
+     in_tx(conn, |tx| {
+-        let link: Option<Option<String>> = tx.query_row("SELECT recycled_from FROM sessions WHERE id = ?", [fresh_id], |r| r.get(0)).optional()?;
++        let link: Option<Option<String>> =
++            tx.query_row("SELECT recycled_from FROM sessions WHERE id = ?", [fresh_id], |r| r.get(0)).optional()?;
+         if link.flatten().as_deref() == Some(predecessor_id) {
+             tx.execute("UPDATE sessions SET recycled_from = NULL WHERE id = ?", [fresh_id])?;
+         }
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/recycle.rs:174:
+ /// Live managers a scheduler spawned: its own manager-cap gate. A standing manager (`scheduled_spawn = 0`) shares the role
+ /// but never counts, or a standing fleet would starve every cadence (card 53edd8d5).
+ pub(crate) fn count_live_scheduled_managers(conn: &Connection) -> Result<i64, StoreError> {
+-    Ok(conn.query_row("SELECT COUNT(*) FROM sessions WHERE role = 'manager' AND scheduled_spawn = 1 AND process_state = 'live'", [], |r| r.get(0))?)
++    Ok(conn.query_row(
++        "SELECT COUNT(*) FROM sessions WHERE role = 'manager' AND scheduled_spawn = 1 AND process_state = 'live'",
++        [],
++        |r| r.get(0),
++    )?)
+ }
+ 
+ pub(crate) fn count_live_auditors(conn: &Connection) -> Result<i64, StoreError> {
+Diff in <home>/loom-judge/eb54ee43-r1/crates/loom-store/src/recycle.rs:181:
+-    Ok(conn.query_row("SELECT COUNT(*) FROM sessions WHERE role IN ('auditor', 'workspace-auditor') AND process_state = 'live'", [], |r| r.get(0))?)
++    Ok(conn.query_row(
++        "SELECT COUNT(*) FROM sessions WHERE role IN ('auditor', 'workspace-auditor') AND process_state = 'live'",
++        [],
++        |r| r.get(0),
++    )?)
+ }
+ 
+ impl Store {
+EXIT-fmt=1
+EXIT=0

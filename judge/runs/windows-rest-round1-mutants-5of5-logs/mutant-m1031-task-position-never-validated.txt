@@ -1,0 +1,26 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite  a human title/body save holding a stale baseVersion is a 409 conflict carrying the current card and changing nothing, a current one, an omitted one and a field-only move with a bogus one are accepted, and a non-finite or non-numeric position is a 400 that writes nothing from the same patch  (30 checks, 2662ms)
+        x position "abc" is a 400 -- expected 400 got 200
+        x position "abc": nothing was written, the same patch's priority too -- expected [7,"p2"] got ["abc","p0"]
+        x position "5" is a 400 -- expected 400 got 200
+        x position "5": nothing was written, the same patch's priority too -- expected [7,"p2"] got [5,"p0"]
+        x position null is a 400 -- expected 400 got 500
+        x position null: nothing was written, the same patch's priority too -- expected [7,"p2"] got [5,"p0"]
+        x position 1e999 is a 400 -- expected 400 got 200
+        x position 1e999: nothing was written, the same patch's priority too -- expected [7,"p2"] got [null,"p0"]
+        x position -1e999 is a 400 -- expected 400 got 200
+        x position -1e999: nothing was written, the same patch's priority too -- expected [7,"p2"] got [null,"p0"]
+        x position true is a 400 -- expected 400 got 500
+        x position true: nothing was written, the same patch's priority too -- expected [7,"p2"] got [null,"p0"]
+        x position [1] is a 400 -- expected 400 got 500
+        x position [1]: nothing was written, the same patch's priority too -- expected [7,"p2"] got [null,"p0"]
+        x position {} is a 400 -- expected 400 got 500
+        x position {}: nothing was written, the same patch's priority too -- expected [7,"p2"] got [null,"p0"]
+
+0/1 scenarios green (stopped at first red: --bail), 30 checks, 0 skipped
+
+--- stderr ---
+(node:13228) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

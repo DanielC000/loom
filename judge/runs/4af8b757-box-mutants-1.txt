@@ -1,0 +1,11 @@
+# judgebox run, commit 2885fa8970b5a615d2c29a42f6ab8f27c2ca1e40 tree cb1417608249b02899128d751f75750caeda2ca9 (card 4af8b757, mutants m2-m6; m1, m7, m8 patterns did not match this copy's CRLF layout, see mutants-2)
+commit 2885fa8970b5a615d2c29a42f6ab8f27c2ca1e40
+MUTANT m1-cas-guard-dropped: PATTERN NOT FOUND
+MUTANT m2-pending-excerpt-overwrites: KILLED by a_reparent_moves_the_episode_overwrites_the_target_and_clears_the_source, the_first_owner_message_keeps_its_excerpt_and_time_and_later_ones_only_count, racing_owner_messages_keep_the_first_excerpt_and_count_every_one, test result: FAILED. 44 passed; 3 failed; 0 ignored; 0 measured; 251 filtered out; finished in 3.04s
+MUTANT m3-deadline-overwrites: KILLED by the_first_deadline_of_an_episode_is_kept_until_it_is_cleared, racing_caps_keep_the_first_deadline_armed, test result: FAILED. 45 passed; 2 failed; 0 ignored; 0 measured; 251 filtered out; finished in 3.07s
+MUTANT m4-exhausted-clears-any-error: KILLED by an_unrelated_error_written_around_the_clear_survives_in_either_order, the_resume_clear_drops_only_a_mark_with_its_own_error, test result: FAILED. 45 passed; 2 failed; 0 ignored; 0 measured; 251 filtered out; finished in 2.88s
+MUTANT m5-turn-counter-sets-one: KILLED by racing_turn_completions_each_count, test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 2.91s
+MUTANT m6-merge-keeps-later: KILLED by a_merge_keeps_the_earlier_episode_and_sums_the_counts, test result: FAILED. 46 passed; 1 failed; 0 ignored; 0 measured; 251 filtered out; finished in 3.18s
+MUTANT m7-recover-reads-after-flip: PATTERN NOT FOUND
+MUTANT m8-reparent-keeps-source: PATTERN NOT FOUND
+MUTANTS DONE

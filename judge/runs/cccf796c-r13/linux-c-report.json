@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m2916-the-transfer-failed-event-names-no-stranded-wake",
+  "firstPass": "killed",
+  "scenario": "db-recycle-a-wake-step-that-keeps-failing-halts-the-recycle-and-strands-only-the-wake",
+  "check": "exactly one transfer-failed event names only the wake as stranded: no stranded worker, no stranded question -- expected [1,[\"wakes\"],[\"d25ba191-d184-493f-890a-15726aa5ea63\"],[],[]] got [1,[\"wakes\"],[]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one transfer-failed event names only the wake as stranded: no stranded worker, no stranded question -- expected [1,[\"wakes\"],[\"57ccfab0-a3af-44e6-a106-449631b59aa3\"],[],[]] got [1,[\"wakes\"],[]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one transfer-failed event names only the wake as stranded: no stranded worker, no stranded question -- expected [1,[\"wakes\"],[\"c2a40ee6-314f-4d55-b965-64e693acb374\"],[],[]] got [1,[\"wakes\"],[]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ },
+ {
+  "id": "m2917-the-complete-event-zeroes-the-worker-count-on-a-halt",
+  "firstPass": "killed",
+  "scenario": "db-recycle-a-wake-step-that-keeps-failing-halts-the-recycle-and-strands-only-the-wake",
+  "check": "exactly one complete event names the wakes step and still reports the true worker count -- expected [1,[\"wakes\"],1] got [1,[\"wakes\"],0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one complete event names the wakes step and still reports the true worker count -- expected [1,[\"wakes\"],1] got [1,[\"wakes\"],0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one complete event names the wakes step and still reports the true worker count -- expected [1,[\"wakes\"],1] got [1,[\"wakes\"],0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ },
+ {
+  "id": "m2918-the-manager-recycle-never-moves-its-questions",
+  "firstPass": "killed",
+  "scenario": "db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean",
+  "check": "the worker, the wake and the question all belong to the successor -- expected [\"8e483a16-02d8-498d-987b-83b8de7bcede\",[\"ef5e7fb3-0576-4497-a626-2bd855e67022\"],0,\"8e483a16-02d8-498d-987b-83b8de7bcede\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker, the wake and the question all belong to the successor -- expected [\"1792d4b4-f357-41f3-98f1-fb7be897b048\",[\"5aa75a45-3237-42d4-b4b4-6034797f20f1\"],0,\"1792d4b4-f357-41f3-98f1-fb7be897b048\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker, the wake and the question all belong to the successor -- expected [\"4c0d51a0-f18f-48d4-a023-d1cd87cf53c5\",[\"30567149-2cba-487d-9b60-2739e9277868\"],0,\"4c0d51a0-f18f-48d4-a023-d1cd87cf53c5\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ },
+ {
+  "id": "m2923-the-successor-nudge-says-the-worker-move-failed",
+  "firstPass": "killed",
+  "scenario": "db-recycle-a-wake-step-that-keeps-failing-halts-the-recycle-and-strands-only-the-wake",
+  "check": "the successor got the correcting nudge and it says the worker move succeeded -- [loom:recycle-ownership-transfer-failed] CORRECTION to your kickoff: your predecessor a1181e48's ownership handoff to yo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor got the correcting nudge and it says the worker move succeeded -- [loom:recycle-ownership-transfer-failed] CORRECTION to your kickoff: your predecessor 8cc396f4's ownership handoff to yo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor got the correcting nudge and it says the worker move succeeded -- [loom:recycle-ownership-transfer-failed] CORRECTION to your kickoff: your predecessor 1d36b4eb's ownership handoff to yo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ },
+ {
+  "id": "m2924-the-predecessor-failure-nudge-carries-another-tag",
+  "firstPass": "killed",
+  "scenario": "db-recycle-a-wake-step-that-keeps-failing-halts-the-recycle-and-strands-only-the-wake",
+  "check": "the predecessor got the failure nudge naming the successor and the stranded wake -- undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor got the failure nudge naming the successor and the stranded wake -- undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor got the failure nudge naming the successor and the stranded wake -- undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ },
+ {
+  "id": "m2925-the-successor-gets-no-correcting-nudge-tag",
+  "firstPass": "killed",
+  "scenario": "db-recycle-a-wake-step-that-keeps-failing-halts-the-recycle-and-strands-only-the-wake",
+  "check": "the successor got the correcting nudge and it says the worker move succeeded -- undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor got the correcting nudge and it says the worker move succeeded -- undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor got the correcting nudge and it says the worker move succeeded -- undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ }
+]

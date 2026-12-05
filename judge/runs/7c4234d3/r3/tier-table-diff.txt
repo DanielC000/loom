@@ -1,0 +1,10 @@
+# command: bash judge/runs/7c4234d3/r3/tier-table-diff.sh <repo root>   (rows of packages/daemon/src/gateway/trust-tier.ts lines 42-181 against crates/loom-gateway/src/remote_tier.rs)
+# cwd: <repo root>
+# source sha: c49a7f3b36d492b3ac361a8ffe7c8402a03f84ca
+reference rows: 81  TIER_ONE rows: 81  PORTED+UNPORTED rows: 81
+--- reference only (missing from TIER_ONE):
+--- TIER_ONE only (not in reference):
+--- TIER_ONE vs the test's lists, differences:
+none
+--- check: this script finds the mainline-trust row in the reference: 1
+EXIT=0

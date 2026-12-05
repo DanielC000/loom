@@ -1,0 +1,6 @@
+OK   m3350-a-union-of-two-latches-is-never-marked-of-unknown-provenance-when-a-third-repository-owns-the-key  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository: x (clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,"latch id 'a9f4258ed548306b990e8175' is am  29s
+OK   m3351-a-union-is-not-marked-unknown-when-the-latch-standing-at-the-key-holds-it-by-a-secondary-claim  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository: x (clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,"latch id '04506a2b73c96178a5a374a1' is am  17s
+BAD  m3352-a-union-is-not-marked-unknown-when-the-incoming-latch-claims-the-key-of-a-third-repository  exit=0  SURVIVED  6s
+BAD  m3353-a-latch-that-holds-a-key-by-a-stale-claim-is-no-longer-evicted-by-the-genuine-one-and-the-two-are-not-unioned  exit=0  SURVIVED  6s
+
+2/4 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

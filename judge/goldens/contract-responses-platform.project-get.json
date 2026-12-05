@@ -1,0 +1,57 @@
+{
+  "isError": false,
+  "data": {
+    "id": "<id:1>",
+    "name": "Contract Project",
+    "repoPath": "<repo>",
+    "vaultPath": "",
+    "referenceRepos": [],
+    "repos": [],
+    "config": {},
+    "createdAt": "<ts>",
+    "archivedAt": null,
+    "reserved": false,
+    "noGateByDesign": false,
+    "denyGlobs": [
+      "mockups/**"
+    ],
+    "vaultOnly": false,
+    "columns": [
+      {
+        "key": "inbox",
+        "label": "Inbox",
+        "role": "intake"
+      },
+      {
+        "key": "backlog",
+        "label": "Backlog",
+        "role": "defaultLanding"
+      },
+      {
+        "key": "todo",
+        "label": "To Do",
+        "role": "workReady"
+      },
+      {
+        "key": "in_progress",
+        "label": "In Progress",
+        "role": "active"
+      },
+      {
+        "key": "waiting",
+        "label": "Waiting",
+        "role": "parked"
+      },
+      {
+        "key": "review",
+        "label": "Review",
+        "role": "review"
+      },
+      {
+        "key": "done",
+        "label": "Done",
+        "role": "terminal"
+      }
+    ]
+  }
+}

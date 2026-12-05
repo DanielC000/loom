@@ -1,0 +1,33 @@
+{
+  "mode": "scenarios",
+  "oses": [
+    "windows"
+  ],
+  "target": "rust",
+  "scenarios": [
+    "project-rename-archive-restore",
+    "project-links-lifecycle",
+    "project-purge-archived-only-and-confirmed",
+    "db-legacy-usage-samples-task-id-column-and-index",
+    "db-legacy-projects-columns-migrate-in-place",
+    "db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys",
+    "db-mainline-ledger-worker-branch-column-and-index-arrive-with-the-migration",
+    "db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin",
+    "db-backup-c-a-backup-directory-that-cannot-be-made-does-not-stop-the-daemon",
+    "db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows",
+    "rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one",
+    "rest-platform-config-validates-the-remote-access-block-and-no-project-config-can-set-it",
+    "rest-project-config-bounds-every-orchestration-and-memory-number",
+    "rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json",
+    "rest-daemon-without-a-web-dist-still-serves-its-api",
+    "rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string",
+    "rest-project-create-validation",
+    "rest-project-lifecycle",
+    "rest-project-config-override",
+    "rest-project-paths-expand-a-leading-tilde-against-the-daemons-home"
+  ],
+  "tag": "cc7649ae-winscen2",
+  "retention_days": 7,
+  "sourceTip": "ada676af34ac87abba6c4e27b3d650868666791c",
+  "sourceTree": "76dcd36440a529f835b798111c7ad61c9a0132b8"
+}

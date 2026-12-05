@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-an-unreadable-latch-under-a-subfolder-hash-with-its-own-project-and-not-the-others  a latch file that is not valid JSON, filed under the hash of one subfolder-bound project's own folder, quarantines that project's repository with a corrupt-latch reason and leaves an unrelated registered repository free, and the same holds for a leftover temp file of that hash  (4 checks, 3177ms)
+        x (final) exactly one latch is listed and it is the subfolder project's, as a placeholder with a corrupt-latch reason -- expected [1,[["/tmp/ljr-ibCznA/teamA",true,true,true]]] got [2,[["/tmp/ljr-ibCznA/teamA",true,true,true],["/tmp/ljr-HH8adM",true,true,true]]]
+        x (final) the unrelated repository is not listed -- expected false got true
+        x (final) a clear by the project's path lifts it -- expected [true,true,0] got [true,true,1]
+        x (tmp) a leftover temp file that is not valid JSON narrows the same way: only the subfolder project's repository is listed -- expected [1,[["/tmp/ljr-ibCznA/teamA",true]],false] got [2,[["/tmp/ljr-ibCznA/teamA",true],["/tmp/ljr-HH8adM",true]],true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:3633) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

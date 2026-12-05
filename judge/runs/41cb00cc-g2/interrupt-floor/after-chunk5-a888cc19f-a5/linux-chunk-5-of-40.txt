@@ -1,0 +1,74 @@
+RAM-GATE MemAvailable=9689404KB min=2621440KB waited=0s at 2026-12-04T06:45:28.934Z
+chunk 5/40: 28 of 1118 scenarios
+project-rename-archive-restore
+connections-ssh-repin-refusals-and-manual-edit-audit
+merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict
+db-scheduler-a-deferral-is-filed-again-when-its-reason-changes-between-passes-and-stamps-the-new-time
+db-manual-spawn-mints-a-fresh-lead-or-auditor-each-time-on-a-dev-install
+db-a-manager-recycle-moves-its-wake-targets-and-its-cap-queued-spawn-onto-the-successor
+merge-solo-confirm-does-not-count-the-daemons-own-main-union-as-unreviewed-work
+manager-checkout-refuses-while-a-worker-branch-is-unmerged-even-when-its-name-is-shadowed
+merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it
+merge-quarantine-boot-never-blocks-the-unrelated-ancestor-repository-when-a-moved-latch-names-the-key-of-a-folder-that-has-since-stopped-being-a-repository
+idle-nudge-wording-reaches-a-busy-manager-for-a-stranded-parked-and-acked-worker
+mcp-setup-surface-is-a-strict-subset-of-the-platform-surface
+mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads
+mcp-tool-argument-aliases-resolve-with-the-canonical-name-winning
+mcp-worker-list-flags-a-worker-that-exited-without-a-report-and-clears-it-for-an-intended-stop-a-no-op-retire-or-a-moved-card
+main-moved-outside-loom-two-ledger-hops-from-trust-files-no-alert
+pty-agent-profile-confers-its-role-allowlist-and-model-on-a-default-start-and-a-profile-less-agent-stays-plain
+pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager
+session-spawn-disallowed-tools-run-role
+rest-companion-status-and-home-put-refuse-a-home-on-a-binding-flagged-non-private-by-plant
+rest-task-undefer-clears-the-deferral-fields-and-folds-the-reason-into-the-body
+rest-connection-edit-validates-the-host-like-create-and-forgives-a-resent-legacy-host
+tasks-version-counter-is-content-only
+contract-tools-list-platform
+requests-decision-ask-answer-pull
+orch-agent-and-profile-admin
+platform-schedules-and-requests
+session-spawn-recipe
+
+(node:2669350) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-rename-archive-restore  PATCH renames a project, archive hides it into the archived list, restore brings it back, and unknown ids are 404  (16 checks, 891ms)
+PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 44ms)
+        > callSettled b1-db-r13-batch.mjs:30<-runner.mjs:280 merge_batch: answered 4392ms
+        > callSettled b1-db-r13-batch.mjs:47<-runner.mjs:280 merge_batch: answered 2754ms
+PASS  merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict  merge_batch files one batch_merge_dropped event per dropped candidate carrying the batch op id, its branch and its own reason, even when nothing landed, and flags a candidate that conflicts with a landed one  (9 checks, 85017ms)
+PASS  db-scheduler-a-deferral-is-filed-again-when-its-reason-changes-between-passes-and-stamps-the-new-time  a manager schedule deferred by the manager cap and then changed to the auditor kind while the auditor budget is full is deferred again for the new reason, with a second event and a later stamp  (9 checks, 11840ms)
+PASS  db-manual-spawn-mints-a-fresh-lead-or-auditor-each-time-on-a-dev-install  with the dev flag a second Platform Lead spawn while the first is live mints another live Lead, a spawn after one is stopped is a new session and does not resume the stopped one; the owner's resume of a stopped Lead succeeds while two others are live; the Auditor is create-only too, two spawns on one agent mint two sessions  (9 checks, 3875ms)
+PASS  db-a-manager-recycle-moves-its-wake-targets-and-its-cap-queued-spawn-onto-the-successor  a poll job, an event trigger and a webhook endpoint that target a manager, and a spawn queued behind the worker cap, follow the manager to its successor on a recycle: the targets name the successor, the queued spawn is listed for the successor only and starts as a worker of the successor once the slot frees  (9 checks, 23733ms)
+PASS  merge-solo-confirm-does-not-count-the-daemons-own-main-union-as-unreviewed-work  when main moves after the review the confirm unions main into the worker's branch itself and still lands, keeping the commit main gained  (4 checks, 26766ms)
+PASS  manager-checkout-refuses-while-a-worker-branch-is-unmerged-even-when-its-name-is-shadowed  project_checkout_branch refuses to switch while a worker's branch is unmerged, naming that worker and pointing at worker_merge_confirm, also when a same-named tag or a refs/remotes/<name>/HEAD ref hides the branch from git's short names, and the same call succeeds once the worker has landed  (14 checks, 46246ms)
+        > callSettled b1-fsgit-r4-hold.mjs:12<-b1-fsgit-r4-hold.mjs:25 merge_batch: answered 1322ms
+        > callSettled b1-fsgit-r4-hold.mjs:12<-b1-fsgit-r4-hold.mjs:40 merge_batch: answered 1673ms
+PASS  merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it  a merge_batch candidate whose branch gained a commit while the batch gate ran lands only its gated work, keeps its branch, worktree, card and late commit and is flagged branchAdvancedDuringGate, while an unmoved sibling is finalized; a later batch reports it held without assembling or confirming it, even after it moved again, and only a real worker_merge_confirm lands the late commits  (12 checks, 82675ms)
+PASS  merge-quarantine-boot-never-blocks-the-unrelated-ancestor-repository-when-a-moved-latch-names-the-key-of-a-folder-that-has-since-stopped-being-a-repository  a latch of a subfolder raised while it shared the key of its enclosing repository T is, after T stops being a repository and the subfolder gets one of its own, kept on the subfolder alone through three boots, and the repository enclosing T, whose own key was never the latch's, is never quarantined by it  (9 checks, 4402ms)
+PASS  idle-nudge-wording-reaches-a-busy-manager-for-a-stranded-parked-and-acked-worker  a worker whose turn ends with no worker_report draws the did-NOT-report nudge naming the transcript and the merge review, one that reported progress draws the parked-awaiting-your-reply copy, one the manager has answered since its progress report is stalled again and draws the did-NOT-report copy, each exactly once and each delivered to a manager that was busy when the worker went idle  (23 checks, 123082ms)
+PASS  mcp-setup-surface-is-a-strict-subset-of-the-platform-surface  every tool on the Setup Assistant's router is also on the Platform Lead's, the Lead has more, and the elevated git, vault and session tools stay off the Setup surface  (6 checks, 9570ms)
+PASS  mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads  worker_list, worker_status and the worker's own my_context read ctxMidTurn true only while the worker is busy and its stored context reading is at or after its last activity, false for an older reading, an unmeasured one and an idle worker  (15 checks, 14542ms)
+PASS  mcp-tool-argument-aliases-resolve-with-the-canonical-name-winning  worker_spawn, worker_message, worker_redirect, platform_escalate, question_ask, idle_report and tasks_update accept their documented alias name, prefer the canonical name when both are given, and refuse a call with neither (naming both) without acting  (40 checks, 79127ms)
+PASS  mcp-worker-list-flags-a-worker-that-exited-without-a-report-and-clears-it-for-an-intended-stop-a-no-op-retire-or-a-moved-card  a worker whose engine exits without ever reporting stays in worker_list with archivedWithoutReport true (and worker_status agrees) while its card is still in progress, moving the card to review clears it, while a worker the manager stopped and a worker that reported noChanges and auto-retired are never flagged and worker_status reads archivedWithoutReport false for them  (18 checks, 25987ms)
+        > callSettled b1-persistence-survivors.mjs:25<-b1-persistence-survivors.mjs:93 worker_merge_confirm: answered 1272ms
+        > callSettled b1-persistence-survivors.mjs:25<-b1-persistence-survivors.mjs:102 worker_merge_confirm: answered 1245ms
+        > callSettled b1-persistence-survivors.mjs:25<-b1-persistence-survivors.mjs:106 worker_merge_confirm: answered 1235ms
+PASS  main-moved-outside-loom-two-ledger-hops-from-trust-files-no-alert  when the live tip is two landed-commit ledger hops above the trusted tip the next landing files no mainline_moved_outside_loom alert, and a further tip with no ledger row still files exactly one  (6 checks, 63486ms)
+PASS  pty-agent-profile-confers-its-role-allowlist-and-model-on-a-default-start-and-a-profile-less-agent-stays-plain  an agent bound to a manager profile that adds an allow entry and pins a model starts, with no role asked for, as a manager whose turn is the paths block and then the agent's own prompt (the paths block alone when that prompt is blank), whose settings file carries the baseline and the profile's entry and whose argv pins the model; an agent with no profile starts plain with its own prompt as the turn, the default allow list and no model flag; and a default start on an agent bound to a platform or setup profile is a plain session, never elevated  (19 checks, 45486ms)
+PASS  pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager  a busy worker measured during its turn at 88% of its 1M window with the interrupt floor at its default 85% is interrupted once, one worker_context_interrupt event with the percent is filed, the worker is handed the commit-and-report text as a head-of-queue redirect, and its manager is told, while a worker measured at 88% that is idle gets no event until it goes busy with a fresh reading  (14 checks, 101345ms)
+PASS  session-spawn-disallowed-tools-run-role  a run started through a project key and an endpoint agent spawns with only the human-prompt tools disallowed, before --strict-mcp-config  (6 checks, 2522ms)
+PASS  rest-companion-status-and-home-put-refuse-a-home-on-a-binding-flagged-non-private-by-plant  a companion whose telegram home sits on a live binding reads homeRouteRefused false and accepts the same home again, and once the binding row is PLANTED as flagged non-private the status read says homeRouteRefused true and the same home PUT is a 400 naming the flag, not a missing binding  (6 checks, 997ms)
+PASS  rest-task-undefer-clears-the-deferral-fields-and-folds-the-reason-into-the-body  a human POST /api/tasks/:id with deferred:false clears deferredUntilTaskId, deferredReason, deferredAt and deferredUntilEvent that an agent's tasks_update set, folds the outgoing reason into the body beside the original text, and respects a deferredUntilTaskId sent in the same patch  (10 checks, 6703ms)
+PASS  rest-connection-edit-validates-the-host-like-create-and-forgives-a-resent-legacy-host  an api-key edit refuses a scheme, a path, whitespace and a :443 port and an ssh edit a port or a scheme with a 400 and the stored host unchanged, accepts a valid edit, lets a stored invalid host be resent unchanged while the rest of the form saves, and clears the flag once the host is fixed  (11 checks, 1917ms)
+PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 6712ms)
+PASS  contract-tools-list-platform  a platform lead's loom-tasks and loom-platform tools/list are pinned in full  (7 checks, 6742ms)
+PASS  requests-decision-ask-answer-pull  a decision ask is listed, the human's answer is validated against the offered options, and the manager's pull returns it once  (22 checks, 6838ms)
+PASS  orch-agent-and-profile-admin  a manager lists, reads, edits, profiles and deletes agents in its own project, and refuses the unsafe cases  (18 checks, 6999ms)
+PASS  platform-schedules-and-requests  schedule_update validates and applies edits, and the Lead's question tools ask, amend, resolve with the owner's words, cancel and pull  (25 checks, 10460ms)
+PASS  session-spawn-recipe  the engine is spawned interactively with the load-bearing flag set (never headless)  (9 checks, 6695ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 379 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 5/40 EXIT=0
+EXIT=0

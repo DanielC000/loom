@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2490-context-window-ignores-the-managers-model",
+  "firstPass": "killed",
+  "scenario": "pty-context-watcher-nudges-a-manager-over-its-own-projects-ratio-of-its-models-window-once-and-no-one-else",
+  "check": "a manager at 170k tokens of an unknown model is told its context is ~85% of its 200k window, with the whole wind-down instruction -- expected \"[loom:context] Your context is ~85% of your 200k window —",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a manager at 170k tokens of an unknown model is told its context is ~85% of its 200k window, with the whole wind-down instruction -- expected \"[loom:context] Your context is ~85% of your 200k window —",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a manager at 170k tokens of an unknown model is told its context is ~85% of its 200k window, with the whole wind-down instruction -- expected \"[loom:context] Your context is ~85% of your 200k window —",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5ed7371bf152172a455e1b4ea260896e92449936",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ }
+]

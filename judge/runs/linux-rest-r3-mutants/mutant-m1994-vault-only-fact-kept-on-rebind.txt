@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-vault-only-fact-is-stamped-at-creation-and-kept-through-a-git-init-or-a-nested-vault  a project created from a vault folder alone is stamped vaultOnly: it stays vault-only after the folder is git-initialised and when the folder is nested in a notes repository, so unbinding its vault path is refused 400 naming the vault-only project and changing nothing, while a repoPath-only rebind to a real repository answers 200 and clears the fact, a relocation of both paths together keeps it, and the Platform Lead's project_update clears it the same way  (9 checks, 5518ms)
+        x (C1) a repoPath-only rebind off a vault-only project is 200, rebinds, leaves the vault path and clears the fact in the same write -- expected [200,"/tmp/ljvo-c1-new-Pd41tV","/tmp/ljvo-c1-OSm7PR",false] got [200,"/tmp/ljvo-c1-new-Pd41tV","/tmp/ljvo-c1-OSm7PR",true]
+        x (C3) the Platform Lead's project_update of a repoPath-only rebind succeeds and clears the fact -- expected [null,false] got [null,true]
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:11422) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

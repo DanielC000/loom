@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15007152KB min=2621440KB waited=0s at 2026-12-03T05:45:15.109Z
+OK   m4240-the-periodic-snapshot-ignores-the-enabled-switch  exit=1  killed (rule-3 confirmed) by db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled: x (disabled) no periodic snapshot followed the boot one -- expected ["loom-2026-12-03T05-45-22.350Z.db"] got ["loom-2026-12-03T05-45-24.133Z.db","loom  49s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,11 @@
+--- a/judge/ci/collect.mjs
++++ b/judge/ci/collect.mjs
+@@ -108,7 +108,7 @@
+     else if (!/^EXIT=\d+/m.test(fs.readFileSync(pre, "utf8"))) problems.push(`job ${p.job}: the preflight never finished (no EXIT= line)`);
+   }
+   let tests = "";
+-  if (job?.kind === "cargo" && text !== null) {
++  if (job?.kind === "cargo" && text !== null && flag !== "--tree") {
+     // a job the hard cap killed is already flagged incomplete below and collected for its log; its missing test result line is not a second problem
+     if (!incomplete.includes(p.job)) for (const m of cargoLogProblems(text, request.expectTests)) problems.push(`job ${p.job}: ${m}`);
+     const totals = cargoTotals(text);

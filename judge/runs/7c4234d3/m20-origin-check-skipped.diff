@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/guard.rs b/crates/loom-gateway/src/guard.rs
+index 7987dfefc..f0f1b3d73 100644
+--- a/crates/loom-gateway/src/guard.rs
++++ b/crates/loom-gateway/src/guard.rs
+@@ -176,7 +176,7 @@ pub async fn request_guard(req: Request, next: Next) -> Response {
+     let origin = headers.get(header::ORIGIN).map(|o| o.to_str().unwrap_or("\u{0}")).filter(|o| !o.is_empty());
+     let origin_ok =
+         |o: &str| remote_wall.and_then(|w| w.origin_allowed(o)).unwrap_or_else(|| is_loopback_name(origin_hostname(o).as_deref()));
+-    if origin.is_some_and(|o| !origin_ok(o)) {
++    if false && origin.is_some_and(|o| !origin_ok(o)) {
+         return refuse(StatusCode::FORBIDDEN, "cross-origin request refused");
+     }
+     let on_api_route = req.extensions().get::<MatchedPath>().is_some_and(|m| m.as_str().starts_with("/api/"));

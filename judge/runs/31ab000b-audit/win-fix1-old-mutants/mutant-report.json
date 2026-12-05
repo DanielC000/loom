@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m1224-trailers-written-although-switched-off",
+  "firstPass": "killed",
+  "scenario": "merge-solo-landing-commit-message-follows-the-two-project-switches",
+  "check": "(2) trailers off: the reserved trailers are absent from the whole message -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) trailers off: the reserved trailers are absent from the whole message -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) trailers off: the reserved trailers are absent from the whole message -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "724e6e121e4121fa0cc62e0e3a3b6a25f405ae65",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:21:41.892Z"
+ },
+ {
+  "id": "m1225-log-body-written-although-switched-off",
+  "firstPass": "killed",
+  "scenario": "merge-solo-landing-commit-message-follows-the-two-project-switches",
+  "check": "(3) body off: the worker commit log is absent -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) body off: the worker commit log is absent -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) body off: the worker commit log is absent -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "724e6e121e4121fa0cc62e0e3a3b6a25f405ae65",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:21:41.892Z"
+ },
+ {
+  "id": "m1226-log-body-never-written",
+  "firstPass": "killed",
+  "scenario": "merge-solo-landing-commit-message-follows-the-two-project-switches",
+  "check": "(1) both on: the worker commit log is present -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) both on: the worker commit log is present -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) both on: the worker commit log is present -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "724e6e121e4121fa0cc62e0e3a3b6a25f405ae65",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:21:41.892Z"
+ }
+]

@@ -1,0 +1,3 @@
+OK   m1695-a-resume-does-not-redrive-the-stored-messages  exit=1  killed by db-a-report-held-for-a-stopped-manager-is-redriven-once-when-it-is-resumed: x after the resume the report was handed over exactly once and is marked delivered -- expected [1,true] got [0,false]  64s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

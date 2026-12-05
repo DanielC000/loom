@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite  a human title/body save holding a stale baseVersion is a 409 conflict carrying the current card and changing nothing, a current one, an omitted one and a field-only move with a bogus one are accepted, and a non-finite or non-numeric position is a 400 that writes nothing from the same patch  (51 checks, 6919ms)
+        x a field-only move with no baseVersion succeeds without advancing the version -- expected [200,3] got [200,4]
+        x a field-only move with a bogus baseVersion succeeds without advancing the version -- expected [200,3] got [200,5]
+
+0/1 scenarios green (stopped at first red: --bail), 51 checks, 0 skipped
+
+--- stderr ---
+(node:18048) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

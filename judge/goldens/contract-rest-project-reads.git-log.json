@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "hash": "<sha>",
+      "message": "init"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  hook-tool-attribution-joins-a-subagent-pre-tool-hook-to-the-mcp-call-it-names  a PreToolUse hook from a subagent naming mcp__loom-tasks__memory_write makes that session's next loom-tasks memory_write refuse naming the subagent type, while the same hook naming the other router's memory_write does not  (6 checks, 12285ms)
+        x the next loom-tasks memory_write is refused naming the subagent type -- {"id":"3188a656-89e7-45e3-afeb-bfb92037db6d","projectId":"d327e032-3311-4796-bdb9-2c5cc8754754","key":"sub-11956-mwki0d8h-5","title":"","text":"hello","pinned":false,"tags":[],"createdAt":"2026-11-17T09:36:58.635Z","updatedAt":"2026-11-17T09:36:58.635Z","lastRetrievedAt":null,"retrievalCount":0,"ver
+        x but does not refuse this router's memory_write -- {"error":"memory_write REFUSED — this call was attributed to a sub-agent (agentType=Explore), not your own top-level turn. Project memory is shared, durable knowledge — call memory_write directly from your own reasoning, not through a delegated Task/Agent sub-call."}
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped
+
+--- stderr ---
+(node:11956) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

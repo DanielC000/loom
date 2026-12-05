@@ -1,0 +1,4 @@
+OK   m3064-a-drained-turn-takes-the-held-fyi-and-drops-it  exit=1  killed (rule-3 confirmed) by pty-held-fyi-rides-the-drained-turn-of-a-busy-manager-first-with-the-queued-text-last: x (drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-39480-mwzd5168-3  265s
+OK   m3065-a-fyi-notice-is-delivered-as-an-ordinary-turn  exit=1  killed (rule-3 confirmed) by pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn: x (rides) the ordinary turn starts with the block header counting one held notice -- ORD-5544-mwzdaqn7-3  205s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

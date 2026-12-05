@@ -1,0 +1,21 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live  forking the live setup session or an exited one beside a live sibling and resuming an exited one beside a live sibling are 409s with the singleton message that change nothing, while a fork or resume with no live setup session succeeds and a non-setup fork is untouched by the rule  (21 checks, 32815ms)
+        x (A) forking the live setup session itself is a 409 with the fork singleton message -- expected [409,{"error":"refusing to fork: a live setup session already exists for this agent (the Setup operator is a singleton — never two LIVE setup sessions)"}] got [200,{"id":"ede61b1d-86ae-4856-bcd3-7f1606a060c5","projectId":"5d1f56f0-2cc4-43ca-8d8d-54b6a6d1da89","agentId":"379cb409-47f3-40fb-8428-92943b906326","engineSessionId":"a3ac213e-8089-44b2-98b1-29d0d4b478ac","title":null,"cwd":"<home>\\AppData\\Local\\Temp\\lj-HzSb5z\\h","processState":"liv
+        x (A) no row was minted and the source is still live -- expected [["684c2f0c-eeb3-4506-9b0d-b39a60860e6d","live"]] got [["ede61b1d-86ae-4856-bcd3-7f1606a060c5","live"],["684c2f0c-eeb3-4506-9b0d-b39a60860e6d","live"]]
+        x (B) forking the exited setup session beside a live sibling is the same 409 -- expected [409,{"error":"refusing to fork: a live setup session already exists for this agent (the Setup operator is a singleton — never two LIVE setup sessions)"}] got [200,{"id":"e279fa7b-1b6b-4ea9-a24f-7d33de2a6a2f","projectId":"5d1f56f0-2cc4-43ca-8d8d-54b6a6d1da89","agentId":"379cb409-47f3-40fb-8428-92943b906326","engineSessionId":"7178668c-f1ee-4bc3-a992-7e2b2c131a94","title":null,"cwd":"<home>\\AppData\\Local\\Temp\\lj-HzSb5z\\h","processState":"liv
+        x (B) neither refusal changed anything: the sibling is live and the source is still exited -- expected [[["ede61b1d-86ae-4856-bcd3-7f1606a060c5","live"]],"exited"] got [[["e279fa7b-1b6b-4ea9-a24f-7d33de2a6a2f","live"],["ede61b1d-86ae-4856-bcd3-7f1606a060c5","live"]],"exited"]
+        x (C control) resuming the exited setup session with no live setup session succeeds as the same live session -- expected [200,"684c2f0c-eeb3-4506-9b0d-b39a60860e6d","setup"] got [409,null,null]
+        x (C control) and it is live while the other stays exited -- expected ["live","exited"] got ["exited","exited"]
+        x (A) resuming the live setup session itself is an idempotent 200, never refused -- expected [200,"684c2f0c-eeb3-4506-9b0d-b39a60860e6d"] got [409,null]
+        x (C control) and exactly that forked session is the live setup session -- expected [["5c37e345-3a6c-4f1b-a231-7e89873e3b89","live","setup"]] got [["5c37e345-3a6c-4f1b-a231-7e89873e3b89","live","setup"],["e279fa7b-1b6b-4ea9-a24f-7d33de2a6a2f","live","setup"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:38960) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live: kept <home>\AppData\Local\Temp\judge-failures\rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-an-1795870208653.log
+
+EXIT=1

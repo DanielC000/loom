@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-sessions-whose-engine-transcript-is-gone-are-marked-dead-at-boot  at boot a stopped session whose engine transcript no longer exists is marked dead while a stopped session whose transcript is there stays resumable  (3 checks, 14329ms)
+        x the stopped session with no transcript was marked dead -- expected ["dead","exited"] got ["resumable","exited"]
+        x a further boot leaves both as they were -- expected ["dead","resumable"] got ["resumable","resumable"]
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped
+
+--- stderr ---
+(node:4804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

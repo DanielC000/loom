@@ -1,0 +1,3 @@
+OK   m2587-a-view-only-restore-keeps-the-archive-stamp  exit=1  killed (rule-3 confirmed) by db-resume-refuses-a-retired-recycle-successor-to-an-event-trigger-wake-by-the-marker-alone-after-a-view-only-restore: x a view-only restore clears the archive stamp and leaves the successor dead and unresumed -- expected [200,"e92d45cf-2571-4eed-aad8-613b7e6630fa",nul  389s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

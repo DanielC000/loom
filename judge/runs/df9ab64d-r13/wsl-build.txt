@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=5650072KB min=2621440KB waited=0s at 2026-12-02T03:30:27.178Z
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.9s using pnpm v10.6.4
+@loom/web:stamp: 
+@loom/web:stamp: fatal: not a git repository (or any of the parent directories): .git
+@loom/web:stamp: fatal: not a git repository (or any of the parent directories): .git
+
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    31.274s 
+
+BUILD-DONE
+EXIT=0

@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=6054124KB min=2621440KB waited=0s at 2026-12-02T03:30:04.200Z
+a8524b105e25219d5a6be6a4c44081a9e8f67dfc
+tree commit tree sha: f35ec763bc1613369358dfb20615bc55f983324e
+git git version 2.34.1 node v22.22.1 pnpm 10.6.4
+CR text files: 7
+./install.ps1
+./spikes/pty-host/corpus/linux-acceptEdits.bin
+./spikes/pty-host/corpus/linux-auto.bin
+./spikes/pty-host/corpus/linux-plan.bin
+./spikes/pty-host/corpus/windows-acceptEdits.bin
+./spikes/pty-host/corpus/windows-auto.bin
+./spikes/pty-host/corpus/windows-plan.bin
+EXIT=0

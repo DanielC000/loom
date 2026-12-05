@@ -1,0 +1,130 @@
+=== R1: wiring serves a no-op sink (MemAvailable=11559932kB, commit 2e0be0104add3c973f830514fe8b36d2a22cb481 tree fafce3b8fe9ffe00d9962d7ced5a58c1337caa6b)
+--- diff
+-            gate_owed: Arc::new(ClearGateOwed),
++            gate_owed: { struct Off; impl loom_gateway::MergeGateCadenceSink for Off { fn cadence_changed(&self, _: &loom_store::Transaction<'_>, _: &str) -> Result<(), loom_store::StoreError> { Ok(()) } } Arc::new(Off) },
+--- tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test the_daemons_wiring_clears_gate_owed_on_a_cadence_patch ... FAILED
+thread 'the_daemons_wiring_clears_gate_owed_on_a_cadence_patch' (1618146) panicked at crates/loom/tests/boot_order.rs:163:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.22s
+error: test failed, to rerun pass `-p loom --test boot_order`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.26s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+=== R2: get inserts a default row (MemAvailable=11144500kB, commit 2e0be0104add3c973f830514fe8b36d2a22cb481 tree fafce3b8fe9ffe00d9962d7ced5a58c1337caa6b)
+--- diff
+-    Ok(row.map(|(_, s)| s).unwrap_or_default())
++    if row.is_none() { put(conn, project_id, repo_key, &MergeGateState::default())?; } Ok(row.map(|(_, s)| s).unwrap_or_default())
+--- tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test the_daemons_wiring_clears_gate_owed_on_a_cadence_patch ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.16s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+test merge_gate_state::tests::a_state_round_trips_and_a_missing_row_reads_as_all_zero ... FAILED
+thread 'merge_gate_state::tests::a_state_round_trips_and_a_missing_row_reads_as_all_zero' (1620138) panicked at crates/loom-store/src/merge_gate_state.rs:156:9:
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.26s
+error: test failed, to rerun pass `-p loom-store --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+=== R3: a real column reads as 0 (MemAvailable=11119904kB, commit 2e0be0104add3c973f830514fe8b36d2a22cb481 tree fafce3b8fe9ffe00d9962d7ced5a58c1337caa6b)
+--- diff
+-        Value::Real(f) if f.is_finite() => f as i64,
++        Value::Real(_) => 0,
+--- tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test the_daemons_wiring_clears_gate_owed_on_a_cadence_patch ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.15s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+test merge_gate_state::tests::a_column_of_the_wrong_type_reads_as_ts_number_or_zero_and_never_errors ... FAILED
+thread 'merge_gate_state::tests::a_column_of_the_wrong_type_reads_as_ts_number_or_zero_and_never_errors' (1622118) panicked at crates/loom-store/src/merge_gate_state.rs:193:9:
+assertion `left == right` failed
+  left: (0, true)
+ right: (2, true)
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.27s
+error: test failed, to rerun pass `-p loom-store --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+=== R4: integer column read strictly (errors on a real) (MemAvailable=11125392kB, commit 2e0be0104add3c973f830514fe8b36d2a22cb481 tree fafce3b8fe9ffe00d9962d7ced5a58c1337caa6b)
+--- diff
+-            ungated_since_last_pass: number_or_zero(r.get("ungated_since_last_pass")?),
++            ungated_since_last_pass: r.get::<_, i64>("ungated_since_last_pass")?,
+--- tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test the_daemons_wiring_clears_gate_owed_on_a_cadence_patch ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.15s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+test merge_gate_state::tests::a_column_of_the_wrong_type_reads_as_ts_number_or_zero_and_never_errors ... FAILED
+thread 'merge_gate_state::tests::a_column_of_the_wrong_type_reads_as_ts_number_or_zero_and_never_errors' (1624101) panicked at crates/loom-store/src/merge_gate_state.rs:192:55:
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.26s
+error: test failed, to rerun pass `-p loom-store --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+=== R5: empty text is truthy (MemAvailable=11089196kB, commit 2e0be0104add3c973f830514fe8b36d2a22cb481 tree fafce3b8fe9ffe00d9962d7ced5a58c1337caa6b)
+--- diff
+-        Value::Text(t) => !t.is_empty(),
++        Value::Text(_) => true,
+--- tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test the_daemons_wiring_clears_gate_owed_on_a_cadence_patch ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.16s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+test merge_gate_state::tests::a_column_of_the_wrong_type_reads_as_ts_number_or_zero_and_never_errors ... FAILED
+thread 'merge_gate_state::tests::a_column_of_the_wrong_type_reads_as_ts_number_or_zero_and_never_errors' (1626084) panicked at crates/loom-store/src/merge_gate_state.rs:194:9:
+assertion `left == right` failed
+  left: (0, true)
+ right: (0, false)
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.26s
+error: test failed, to rerun pass `-p loom-store --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+=== R6: get ignores the repo key (MemAvailable=11073376kB, commit 2e0be0104add3c973f830514fe8b36d2a22cb481 tree fafce3b8fe9ffe00d9962d7ced5a58c1337caa6b)
+--- diff
+-        .query_row("SELECT * FROM project_merge_gate_state WHERE project_id = ?1 AND repo_key = ?2", [project_id, repo_key], state)
++        .query_row("SELECT * FROM project_merge_gate_state WHERE project_id = ?1 AND ?2 IS NOT NULL", [project_id, repo_key], state)
+-            "SELECT ungated_since_last_pass, gate_owed, recent_json, updated_at FROM project_merge_gate_state WHERE project_id = ?1 AND repo_key = ?2",
++            "SELECT ungated_since_last_pass, gate_owed, recent_json, updated_at FROM project_merge_gate_state WHERE project_id = ?1 AND ?2 IS NOT NULL",
+--- tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test the_daemons_wiring_clears_gate_owed_on_a_cadence_patch ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.16s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+test merge_gate_state::tests::a_column_of_the_wrong_type_reads_as_ts_number_or_zero_and_never_errors ... FAILED
+test merge_gate_state::tests::only_the_repos_that_owe_a_gate_are_written_and_they_share_one_at ... FAILED
+thread 'merge_gate_state::tests::a_column_of_the_wrong_type_reads_as_ts_number_or_zero_and_never_errors' (1628067) panicked at crates/loom-store/src/merge_gate_state.rs:193:9:
+assertion `left == right` failed
+  left: (0, false)
+ right: (2, true)
+thread 'merge_gate_state::tests::only_the_repos_that_owe_a_gate_are_written_and_they_share_one_at' (1628072) panicked at crates/loom-store/src/merge_gate_state.rs:242:9:
+assertion `left == right` failed: a repo owing nothing is not written
+  left: (2, 0, "[{\"at\":\"2026-12-05T10:00:00.000Z\",\"result\":\"cleared\",\"opId\":null,\"fromSha\":null,\"toSha\":null,\"reason\":\"cadence-changed\"}]", "2026-12-05T01:03:02.175Z")
+ right: (5, 0, "[]", "old")
+test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.26s
+error: test failed, to rerun pass `-p loom-store --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+done

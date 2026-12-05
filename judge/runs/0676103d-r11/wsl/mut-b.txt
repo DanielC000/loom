@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=2650880KB min=2621440KB waited=21s at 2026-12-01T17:35:37.440Z
+OK   m3887-a-reopened-session-log-is-truncated  exit=1  killed (rule-3 confirmed) by session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume: x (resume) the first run's text is still the start of the log -- expected true got false  31s
+OK   m3888-a-session-log-is-never-rotated  exit=1  killed (rule-3 confirmed) by session-log-is-rotated-to-one-prior-generation-when-it-is-over-the-size-limit-at-reopen: x (rotate 1) the first log is now <id>.log.1 byte for byte -- expected "\n--- session log reopened 2026-12-01T17:36:09.937Z (fresh spawn) ---\nJudge f  31s
+OK   m3889-every-reopen-line-names-a-fresh-spawn  exit=1  killed (rule-3 confirmed) by session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume: x (resume) a reopen line naming a resume follows it -- expected ["resume"] got ["fresh spawn"]  18s
+OK   m3891-the-periodic-tick-takes-no-snapshots  exit=1  killed (rule-3 confirmed) by periodic-snapshot-copies-a-live-session-s-engine-transcript-to-the-archive-and-refreshes-it-when-the-transcript-grows: x (tick) the archive file appeared while the session was live  280s
+OK   m3892-an-archived-transcript-is-never-refreshed  exit=1  killed (rule-3 confirmed) by periodic-snapshot-copies-a-live-session-s-engine-transcript-to-the-archive-and-refreshes-it-when-the-transcript-grows: x (growth) the archive caught up with the longer transcript -- 494 vs 574  139s
+OK   m3893-the-graceful-stop-takes-no-snapshots  exit=1  killed (rule-3 confirmed) by graceful-stop-snapshots-a-live-session-s-engine-transcript-into-the-archive: x (stop) the transcript is archived byte for byte -- expected "{\"type\":\"user\",\"uuid\":\"e5abdf4f-fc95-4111-b757-5a516859629d\",\"timestamp\":\"20  34s
+
+6/6 mutants killed (rule-3 confirmed) [6 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

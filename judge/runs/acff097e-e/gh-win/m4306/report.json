@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4306-adopt-refusal-drops-the-parked-wording",
+  "firstPass": "killed",
+  "scenario": "platform-adopt-orphaned-workers-refusals",
+  "check": "a stopped manager with no live workers is refused -- expected {\"error\":\"manager 7223c700 has no live workers (and no parked ones) to adopt\"} got {\"error\":\"manager 7223c700 has no live workers to adopt\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a stopped manager with no live workers is refused -- expected {\"error\":\"manager d5e78bd2 has no live workers (and no parked ones) to adopt\"} got {\"error\":\"manager d5e78bd2 has no live workers to adopt\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a stopped manager with no live workers is refused -- expected {\"error\":\"manager cda03902 has no live workers (and no parked ones) to adopt\"} got {\"error\":\"manager cda03902 has no live workers to adopt\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6442b2dbf1572ea0992b7d5bb5107cb5f3c5d43c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T17:50:29.243Z"
+ }
+]

@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m3199-skill-read-spills-a-small-skill",
+  "firstPass": "killed",
+  "scenario": "mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline",
+  "check": "(B) a small skill stays inline: its name and content, and no file -- expected [[\"content\",\"name\"],true] got [[\"contentChars\",\"contentFile\",\"name\",\"note\"],null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) a small skill stays inline: its name and content, and no file -- expected [[\"content\",\"name\"],true] got [[\"contentChars\",\"contentFile\",\"name\",\"note\"],null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) a small skill stays inline: its name and content, and no file -- expected [[\"content\",\"name\"],true] got [[\"contentChars\",\"contentFile\",\"name\",\"note\"],null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3200-a-held-message-reports-itself-not-queued",
+  "firstPass": "killed",
+  "scenario": "mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields",
+  "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3201-a-held-message-lands-immediately",
+  "firstPass": "killed",
+  "scenario": "mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields",
+  "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3202-a-held-message-reports-no-busy-time",
+  "firstPass": "killed",
+  "scenario": "mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields",
+  "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3203-a-dead-session-is-reported-held",
+  "firstPass": "killed",
+  "scenario": "mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields",
+  "check": "(gone) an id that is no session answers undelivered, session-dead, not queued, with no position and no landing time -- expected [200,false,\"session-dead\",false,null,null] got [200,false,\"held\",false,n",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(gone) an id that is no session answers undelivered, session-dead, not queued, with no position and no landing time -- expected [200,false,\"session-dead\",false,null,null] got [200,false,\"held\",false,n",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(gone) an id that is no session answers undelivered, session-dead, not queued, with no position and no landing time -- expected [200,false,\"session-dead\",false,null,null] got [200,false,\"held\",false,n",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3204-a-held-message-reports-the-wrong-position",
+  "firstPass": "killed",
+  "scenario": "mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields",
+  "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",2,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",2,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",2,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ }
+]

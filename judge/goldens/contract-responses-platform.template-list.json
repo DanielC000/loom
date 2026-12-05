@@ -1,0 +1,53 @@
+{
+  "isError": false,
+  "data": [
+    {
+      "name": "Software team (orchestrated)",
+      "description": "A full orchestrated team: an Orchestrator plans and delegates to four specialist workers (Dev, Bugfix, QA Tester, Web Designer) and a no-commit Code Reviewer.",
+      "agents": [
+        {
+          "name": "Orchestrator",
+          "profileName": "Orchestrator"
+        },
+        {
+          "name": "Dev",
+          "profileName": "Dev"
+        },
+        {
+          "name": "Bugfix",
+          "profileName": "Bugfix"
+        },
+        {
+          "name": "QA Tester",
+          "profileName": "QA Tester"
+        },
+        {
+          "name": "Web Designer",
+          "profileName": "Web Designer"
+        },
+        {
+          "name": "Code Reviewer",
+          "profileName": "Code Reviewer"
+        }
+      ]
+    },
+    {
+      "name": "Solo builder",
+      "description": "A minimal team for a solo project: an Orchestrator plans and delegates to a single Dev worker, with a no-commit Code Reviewer to check its work.",
+      "agents": [
+        {
+          "name": "Orchestrator",
+          "profileName": "Orchestrator"
+        },
+        {
+          "name": "Dev",
+          "profileName": "Dev"
+        },
+        {
+          "name": "Code Reviewer",
+          "profileName": "Code Reviewer"
+        }
+      ]
+    }
+  ]
+}

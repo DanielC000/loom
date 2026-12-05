@@ -1,0 +1,5 @@
+BAD  m02-task-priority-unvalidated  exit=1  NOT KILLED (crash/error only): ! Error: worker_spawn failed: null |     at Ctx.worker (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/bd35c3ddc1f1/jud  164s
+OK   m11-done-allowed-with-queued-direction  exit=1  killed by worker-done-refused-while-direction-queued: x done is refused and names the queued direction -- {"reported":true,"deliveryStatus":"delivered-live","autoRetired":true}  34s
+OK   m20-shutdown-unguarded  exit=1  killed by contract-internal-routes: x golden shutdown-no-credential -- contract-internal-routes.shutdown-no-credential.json  24s
+
+2/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

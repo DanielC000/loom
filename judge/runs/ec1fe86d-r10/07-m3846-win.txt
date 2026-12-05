@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=4238236KB min=2621440KB waited=0s at 2026-12-01T17:04:12.393Z
+OK   m3846-a-redirect-interrupts-a-worker-whose-stop-is-under-way  exit=1  killed (rule-3 confirmed) by pty-redirect-to-a-worker-being-stopped-writes-no-escape-and-delivers-nothing-while-a-redirect-to-a-busy-worker-not-being-stopped-writes-one: x the stopping worker was sent no bare ESC byte and the control worker exactly one -- expected [0,1] got [1,1]  323s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

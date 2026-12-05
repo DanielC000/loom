@@ -1,0 +1,24 @@
+== sleeping() real
+PASS  sleeping: no sleep-start is false
+PASS  sleeping: a sleep-start with no sleep-end is true
+PASS  sleeping: a sleep-start followed by its sleep-end is false
+PASS  sleeping: a second sleep-start after an ended sleep is true again
+PASS  sleeping: an empty log is false
+engine-events selftest: all checks passed
+exit=0
+== sleeping() false
+PASS  sleeping: no sleep-start is false
+FAIL  sleeping: a sleep-start with no sleep-end is true 
+PASS  sleeping: a sleep-start followed by its sleep-end is false
+FAIL  sleeping: a second sleep-start after an ended sleep is true again 
+PASS  sleeping: an empty log is false
+2 check(s) failed
+exit=1
+== sleeping() true
+FAIL  sleeping: no sleep-start is false 
+PASS  sleeping: a sleep-start with no sleep-end is true
+FAIL  sleeping: a sleep-start followed by its sleep-end is false 
+PASS  sleeping: a second sleep-start after an ended sleep is true again
+FAIL  sleeping: an empty log is false 
+3 check(s) failed
+exit=1

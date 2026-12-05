@@ -1,0 +1,574 @@
+[
+ {
+  "id": "m2135-a-merge-of-a-side-branch-main-lacks-is-a-pure-forward",
+  "firstPass": "killed",
+  "scenario": "merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main",
+  "check": "the batch is ok and lands two of the three branches -- expected [true,2] got [true,3]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch is ok and lands two of the three branches -- expected [true,2] got [true,3]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch is ok and lands two of the three branches -- expected [true,2] got [true,3]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2136-a-merge-with-resolution-content-is-a-pure-forward",
+  "firstPass": "killed",
+  "scenario": "merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main",
+  "check": "(3) the hand-resolved merge is left out, its reason naming the merge sha and conflict-resolution content, not unreachability, and the rebase remedy -- [{\"workerSessionId\":\"ed56d0a4-ebd3-42cb-b7a5-32e6",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the hand-resolved merge is left out, its reason naming the merge sha and conflict-resolution content, not unreachability, and the rebase remedy -- [{\"workerSessionId\":\"b84909e1-d6b4-4a15-952c-d5d5",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the hand-resolved merge is left out, its reason naming the merge sha and conflict-resolution content, not unreachability, and the rebase remedy -- [{\"workerSessionId\":\"89e86819-481a-4390-8b3c-31a3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2137-a-workers-session-trailer-is-not-stripped",
+  "firstPass": "killed",
+  "scenario": "merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip",
+  "check": "(8) no landed commit carries a Claude-Session trailer -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(8) no landed commit carries a Claude-Session trailer -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(8) no landed commit carries a Claude-Session trailer -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2138-stripped-session-trailers-are-not-counted",
+  "firstPass": "killed",
+  "scenario": "merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip",
+  "check": "(8) the tainted branch counts both stripped trailers and the clean branch none -- expected [2,0] got [0,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(8) the tainted branch counts both stripped trailers and the clean branch none -- expected [2,0] got [0,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(8) the tainted branch counts both stripped trailers and the clean branch none -- expected [2,0] got [0,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2139-a-tip-that-would-land-unreadable-is-landed",
+  "firstPass": "killed",
+  "scenario": "merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip",
+  "check": "the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2140-a-form-feed-only-first-paragraph-is-predicted-blank",
+  "firstPass": "killed",
+  "scenario": "merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip",
+  "check": "the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m1965-a-merge-in-flight-no-longer-classifies-its-worker-as-merge-parked",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action",
+  "check": "(a) one notice for the worker whose branch is in its merge gate -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) one notice for the worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) one notice for the worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m1966-merge-parked-notice-no-longer-says-no-action-is-needed",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action",
+  "check": "(a) it says no action is needed and that a merge-done or merge-failed notice follows -- [loom:worker-idle] worker 98bb47be-69ee-4cb6-a1b5-acbc6a90ae7f (task bfd7ba32-c893-4a46-8b1f-054f84b57595) is id",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) it says no action is needed and that a merge-done or merge-failed notice follows -- [loom:worker-idle] worker 710e451c-1c56-4301-b7b6-b5e848e979e9 (task cd809630-be14-4131-bf5f-4e1338940819) is id",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) it says no action is needed and that a merge-done or merge-failed notice follows -- [loom:worker-idle] worker 79035726-0720-4544-b63f-ca8692118efc (task fe194442-9a8d-48d2-927b-b330f63a90f7) is id",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m1967-merge-parked-notice-is-no-longer-an-fyi-copy",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action",
+  "check": "(a) one notice for the worker whose branch is in its merge gate -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) one notice for the worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) one notice for the worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m1968-merge-parked-notice-drops-the-gate-phase",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-merge-waits-for-the-gate-lane-names-the-queued-phase",
+  "check": "it names the merge op and its queued phase -- [loom:worker-idle] worker 4c349116-0620-4180-b863-ec9f777fd639 (task 97ac3fd7-ece4-4e83-b0ed-13d006d2c070) is idle while its merge gate ecd55848-d22b-4bf9",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it names the merge op and its queued phase -- [loom:worker-idle] worker 7047cf35-03a2-4068-a67f-7cc7c6760ddb (task b42bcc74-bc85-4755-85c3-8a7b514c6c65) is idle while its merge gate 476d955b-83d2-4cb6",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it names the merge op and its queued phase -- [loom:worker-idle] worker be85c82b-8ea0-4afa-9140-5dcbee521d37 (task 7e31ae00-8a4c-491f-9faf-e9af777f6611) is idle while its merge gate b50d4a41-4ea2-458b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m1978-merge-parked-notice-recommends-worker-merge-confirm-in-its-closing-sentence",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action",
+  "check": "(a) the whole notice is read to its closing sentence, past the merge-done tag it names, and the span ends with that sentence -- [loom:worker-idle] worker 56520560-709e-4d18-9c90-2adfb0db0d8c (task 7e2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the whole notice is read to its closing sentence, past the merge-done tag it names, and the span ends with that sentence -- [loom:worker-idle] worker f00a5e16-941a-4c3f-9bdf-be381b185632 (task 6bd",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the whole notice is read to its closing sentence, past the merge-done tag it names, and the span ends with that sentence -- [loom:worker-idle] worker 75cb41a4-eae3-46cd-ab1b-b2155cd7f239 (task feb",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2377-the-merge-parked-notice-grows-a-trailing-sentence",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action",
+  "check": "(a) the whole notice is read to its closing sentence, past the merge-done tag it names, and the span ends with that sentence -- [loom:worker-idle] worker f6c55726-e657-42e4-bd97-323de43d8103 (task a3b",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the whole notice is read to its closing sentence, past the merge-done tag it names, and the span ends with that sentence -- [loom:worker-idle] worker 6c657205-51c9-4a5d-a01c-5f624baa05a5 (task f47",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the whole notice is read to its closing sentence, past the merge-done tag it names, and the span ends with that sentence -- [loom:worker-idle] worker 5ecff6dd-d4d1-4f1f-a7ff-a87438a5be3e (task 121",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3326-a-merge-in-flight-parks-only-a-worker-that-has-reported",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-not-the-missing-report",
+  "check": "(a) one notice for the never-reported worker whose branch is in its merge gate -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) one notice for the never-reported worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) one notice for the never-reported worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4a88f71b1cb26ba9dfb069376e8f78815af0130",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ }
+]

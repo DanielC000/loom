@@ -1,0 +1,7 @@
+mem=3999920
+OK   m3122-a-stale-claim-on-another-registered-repository-s-key-is-no-longer-declined-at-boot  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-genuine-one-is-read-first: x (boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [["<home>\\AppData\\Local\\Temp\\ljr-V  21s
+OK   m3123-a-genuine-latch-no-longer-evicts-a-stale-claim-on-its-key-at-boot  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-contaminated-one-is-read-first: x (boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [["<home>\\AppData\\Local\\Temp\\ljr-3  20s
+OK   m3124-two-genuine-claims-on-one-key-no-longer-union-at-boot  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-unions-the-latch-of-a-folder-that-lost-its-repository-into-its-enclosing-repository-latch-so-both-stay-held: x (boot) one entry is listed, for S or for R, armed at R's key and still at the old key S's latch was filed under -- expected [1,true,["46a2db80a394ab  19s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low  a rebind over a boot alert marker nobody has been told about files a high rebind event that carries the discarded alert and says it was unread, a rebind over a delivered marker stays low with no discarded alert, and both delete the marker  (11 checks, 3593ms)
+        x the rebind over a delivered marker stays low with no discarded alert, and the marker is deleted -- expected [1,"low",null,null] got [1,"high",{"branch":"master","from":"aaaaaaaa11111111","to":"bbbbbbbb22222222","evidence":["reflog-raw-write"],"suspectShas":["bbbbbbbb22222222"]},null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low: kept /tmp/judge-failures/db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-even-1795970779027.log
+
+EXIT=1

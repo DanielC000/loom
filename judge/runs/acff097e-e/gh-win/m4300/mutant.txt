@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13785352KB min=2621440KB waited=3s at 2026-12-04T17:50:27.105Z
+OK   m4300-solo-squash-step-drops-the-fallback-identity  exit=1  killed (rule-3 confirmed) by merge-confirm-behind-main-needs-a-git-identity: x with no git identity the confirm lands anyway, not refused as a squash failure -- expected [true,null] got [false,true]  270s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

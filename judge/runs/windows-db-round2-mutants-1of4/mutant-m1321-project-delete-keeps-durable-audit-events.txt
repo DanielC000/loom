@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-deleting-an-agent-keeps-durable-audit-events-and-drops-bookkeeping  deleting an agent removes its sessions' bookkeeping events but keeps the durable-audit ones, which stay findable by project through the project id stamped on them and invisible to another project; deleting a whole project wipes both  (8 checks, 25339ms)
+        x a project delete is the one full wipe: its durable event goes too and the survivor stays -- expected ["ev-gate-19796-mwltck8n-7"] got ["ev-doomed-19796-mwltck8n-8","ev-gate-19796-mwltck8n-7"]
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped
+
+--- stderr ---
+(node:19796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,148 @@
+### node judge/tools/check-row-notes.mjs
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 660 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+### node judge/traceability/map-b1.mjs --check
+(node:42504) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 738, covered-by 82, candidate 0, not yet 768, dropped 35; reviewed 918, round rows 693
+exit=0
+### node judge/traceability/build-matrix.mjs --check
+(node:18336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TRACEABILITY.md is current
+superseded (information): worker-idle-wake-parked.mjs: scenario (b1-idle-round1.tsv, round 1) -> scenario (b1-idle-round2.tsv, round 2)
+superseded (information): worker-idle-background-park.mjs: scenario (b1-idle-round1.tsv, round 1) -> scenario (b1-idle-round2.tsv, round 2)
+superseded (information): operational-home-manager-profile-guard.mjs: not yet (b1-mcp-round1.tsv, round 1) -> scenario (b1-mcp-round2.tsv, round 2)
+superseded (information): ws-term-slow-viewer.mjs: not yet (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): gateway-token-socket-ignore-close.mjs: not yet (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): ws-field-type-hardening.mjs: scenario (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): cli-update-no-pid-record.mjs: scenario (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): sessionenv-redact-read-routes.mjs: scenario (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): merge-gate-interval-config.mjs: scenario (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): worker-idle-mid-first-turn.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round3.tsv, round 3)
+superseded (information): worker-idle-merge-parked.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round3.tsv, round 3)
+superseded (information): role-less-taskless-idle-worker.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round3.tsv, round 3)
+superseded (information): idle-worker-watcher.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round4.tsv, round 4)
+superseded (information): fork-point-ancestry.mjs: scenario (b1-fsgit-round4.tsv, round 4) -> scenario (b1-fsgit-round5.tsv, round 5)
+superseded (information): worker-report-nudge.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round5.tsv, round 5)
+superseded (information): idle-worker-nudge-race.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round5.tsv, round 5)
+superseded (information): worker-capacity.mjs: scenario (b1-mcp-round3.tsv, round 3) -> scenario (b1-mcp-round5.tsv, round 5)
+superseded (information): resume-mode-cycles.mjs: not yet (b1-pty-round4.tsv, round 4) -> scenario (b1-pty-round5.tsv, round 5)
+superseded (information): merge-reject-notify-suppress.mjs: scenario (b1-pty-round3.tsv, round 3) -> scenario (b1-pty-round5.tsv, round 5)
+superseded (information): recycle-purges-stale-context-nudge.mjs: not yet (b1-pty-round4.tsv, round 4) -> not yet (b1-pty-round5.tsv, round 5)
+superseded (information): ws-fleet-subscription-cap.mjs: not yet (b1-rest-round1.tsv, round 1) -> not yet (b1-rest-round5.tsv, round 5)
+superseded (information): worker-spawn-prespawn-throw-marks-exited.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): worker-spawn-phantom-stop-honesty.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): session-resume-prespawn-throw-marks-exited.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): session-resume-prespawn-throw-restores-archive-state.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): session-resume-prespawn-throw-preserves-recycled-from.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): worker-recycle-prespawn-throw-marks-exited.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): worker-recycle-retry-after-prespawn-failure.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): manager-recycle-prespawn-throw-unlinks-predecessor.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): session-startmanager-prespawn-throw-marks-exited.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): profile-update-non-clobber.mjs: not yet (b1-db-round2.tsv, round 2) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): sibling-session-sweep.mjs: not yet (b1-db-round2.tsv, round 2) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): platform-lead-recycle-prespawn-throw-restores-old.mjs: not yet (b1-db-round4.tsv, round 4) -> not yet (b1-db-round6.tsv, round 6)
+superseded (information): resume-retirement-lift-after-spawn-success.mjs: not yet (b1-db-round4.tsv, round 4) -> not yet (b1-db-round6.tsv, round 6)
+superseded (information): reconcile-failed-spawn-kills-live-orphan.mjs: not yet (b1-db-round4.tsv, round 4) -> not yet (b1-db-round6.tsv, round 6)
+superseded (information): createpty-throw-reconciles-live-flip-spawn-sites.mjs: not yet (b1-db-round4.tsv, round 4) -> not yet (b1-db-round6.tsv, round 6)
+superseded (information): batch-merge-late-range-landing.mjs: scenario (b1-fsgit-round5.tsv, round 5) -> scenario (b1-fsgit-round6.tsv, round 6)
+superseded (information): vault-commit-index-lock.mjs: scenario (b1-fsgit-round4.tsv, round 4) -> scenario (b1-fsgit-round6.tsv, round 6)
+superseded (information): worker-idle-merge-parked.mjs: scenario (b1-idle-round3.tsv, round 3) -> scenario (b1-idle-round6.tsv, round 6)
+superseded (information): idle-worker-nudge-race.mjs: scenario (b1-idle-round5.tsv, round 5) -> scenario (b1-idle-round6.tsv, round 6)
+superseded (information): idle-worker-watcher.mjs: scenario (b1-idle-round4.tsv, round 4) -> scenario (b1-idle-round6.tsv, round 6)
+superseded (information): worker-idle-spawn-broken-contradiction.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round6.tsv, round 6)
+superseded (information): recycle-purges-stale-context-nudge.mjs: not yet (b1-pty-round5.tsv, round 5) -> scenario (b1-pty-round6.tsv, round 6)
+superseded (information): platform-lead-recycle-prespawn-throw-restores-old.mjs: not yet (b1-db-round6.tsv, round 6) -> scenario (b1-db-round7.tsv, round 7)
+superseded (information): createpty-throw-reconciles-live-flip-spawn-sites.mjs: not yet (b1-db-round6.tsv, round 6) -> scenario (b1-db-round7.tsv, round 7)
+superseded (information): resume-retirement-lift-after-spawn-success.mjs: not yet (b1-db-round6.tsv, round 6) -> scenario (b1-db-round7.tsv, round 7)
+superseded (information): orchestration-fields-projection.mjs: scenario (b1-mcp-round5.tsv, round 5) -> scenario (b1-mcp-round7.tsv, round 7)
+superseded (information): repo-entry-no-gate-by-design.mjs: scenario (b1-mcp-round6.tsv, round 6) -> scenario (b1-mcp-round7.tsv, round 7)
+superseded (information): worker-report-nudge-purge.mjs: scenario (b1-pty-round3.tsv, round 3) -> scenario (b1-pty-round8.tsv, round 8)
+superseded (information): worker-report-nudge-purge-on-merge.mjs: scenario (b1-pty-round3.tsv, round 3) -> scenario (b1-pty-round8.tsv, round 8)
+superseded (information): worktree-retained-backlog.mjs: scenario (b1-rest-round6.tsv, round 6) -> scenario (b1-rest-round8.tsv, round 8)
+superseded (information): worker-report-nudge-purge-on-merge.mjs: scenario (b1-pty-round8.tsv, round 8) -> scenario (b1-pty-round9.tsv, round 9)
+superseded (information): redirect-worker-context-interrupt.mjs: not yet (b1-pty-round5.tsv, round 5) -> scenario (b1-pty-round9.tsv, round 9)
+superseded (information): recycle-purges-stale-context-nudge.mjs: scenario (b1-pty-round6.tsv, round 6) -> scenario (b1-pty-round9.tsv, round 9)
+superseded (information): setup-home.mjs: scenario (b1-db-round9.tsv, round 9) -> scenario (b1-db-round10.tsv, round 10)
+superseded (information): resume-refuses-retired-recycle-successor.mjs: not yet (b1-db-round9.tsv, round 9) -> scenario (b1-db-round10.tsv, round 10)
+superseded (information): recycle-halted-successor-self-recycles.mjs: not yet (b1-db-round9.tsv, round 9) -> not yet (b1-db-round10.tsv, round 10)
+superseded (information): project-init-decision-record-store.mjs: scenario (b1-fsgit-round9.tsv, round 9) -> scenario (b1-fsgit-round10.tsv, round 10)
+superseded (information): merge-quarantine-e7652e06-boot-freshness-discriminator.mjs: scenario (b1-fsgit-round8.tsv, round 8) -> scenario (b1-fsgit-round10.tsv, round 10)
+superseded (information): merge-quarantine-pass1-degraded-key-writes.mjs: scenario (b1-fsgit-round7.tsv, round 7) -> scenario (b1-fsgit-round10.tsv, round 10)
+superseded (information): recycle-halted-successor-self-recycles.mjs: not yet (b1-db-round10.tsv, round 10) -> scenario (b1-db-round11.tsv, round 11)
+superseded (information): card-policy-waiver-route.mjs: scenario (b1-rest-round4.tsv, round 4) -> scenario (b1-rest-round11.tsv, round 11)
+superseded (information): recycle-halted-successor-self-recycles.mjs: scenario (b1-db-round11.tsv, round 11) -> scenario (b1-db-round12.tsv, round 12)
+superseded (information): task-requests-legacy-prefix.mjs: not yet (b1-mcp-round1.tsv, round 1) -> scenario (b1-mcp-round12.tsv, round 12)
+superseded (information): recycle-halted-successor-self-recycles.mjs: scenario (b1-db-round12.tsv, round 12) -> scenario (b1-db-round13.tsv, round 13)
+superseded (information): wake-survives-failed-delivery.mjs: not yet (b1-db-round13.tsv, round 13) -> scenario (b1-db-round14.tsv, round 14)
+superseded (information): recycle-reattempt-watch-standdown.mjs: not yet (b1-db-round13.tsv, round 13) -> scenario (b1-db-round14.tsv, round 14)
+superseded (information): mainline-watch-rebind-reset.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-watch-boot-dedupe.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-watch-first-sight-no-stray-seed.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-watch-ff-unverified.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-ledger-landed-tip-migration.mjs: not yet (b1-db-round1.tsv, round 1) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): wake-auto-cancel-on-settle.mjs: scenario (b1-db-round14.tsv, round 14) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): recycle-manager-halted-successor-dies.mjs: scenario (b1-db-round14.tsv, round 14) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): merge-done-crash-recovery.mjs: scenario (b1-db-round7.tsv, round 7) -> scenario (b1-db-round15.tsv, round 15)
+round rows: 693 rows reproduce in b1-tests.tsv
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 738, covered-by 82, candidate 0, not yet 768, dropped 35; reviewed 918, round rows 693
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 660 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+### node judge/mutants/run-mutants.mjs --check-finds
+2420 mutant(s): every find matches exactly once
+exit=0
+### node judge/tools/check-label-length.mjs
+ok: no new check label over 150 characters, no stale allowlist entry
+exit=0
+### timeout 300 node judge/tools/verdict-of-op-selftest.mjs
+PASS  the helpers satisfy every case
+PASS  a variant that calls the mutating tool again is caught (15 cases fail)
+PASS  a batch-only re-caller is caught by the batch cases alone
+PASS  a solo-only re-caller is caught by the solo cases alone
+PASS  a variant that ignores the op id gate_status names is caught
+PASS  callSettled, callUntilSettled and batchResultOfLanded satisfy every case
+PASS  the old callSettled (a second call after a pending answer) is caught by the callSettled cases alone
+PASS  a batch reader that replays any settled verdict is caught by the landed cases alone
+PASS  a callUntilSettled that calls again after a pending answer is caught by the until cases alone
+exit=0
+### node packages/daemon/test/working-tree-eol-guard.mjs
+PASS  (fixture) an unpinned text=auto file under core.autocrlf=true resolves to policy "crlf"
+PASS  (fixture) the eol=lf-pinned file resolves to policy "lf" regardless of core.autocrlf
+PASS  (fixture) GREEN: clean.json's own CRLF content evaluates ok before any flip
+PASS  (fixture) GREEN: pinned.md's own LF content evaluates ok (the pinned-file case)
+PASS  (fixture) sanity: the simulated flip actually changed the bytes
+PASS  (fixture) RED PROOF: the flipped bytes are caught against the SAME policy the clean bytes passed
+PASS  (fixture) RED PROOF: a flipped file still passes an "lf" policy (proves this is a targeted check, not a blanket fail)
+PASS  (fixture) RED CASE: a never-`git add`ed new file is now VISIBLE to the untracked-file enumerator (this is the exact blindness the card fixes)
+PASS  (fixture) the untracked enumerator does NOT pick up already-tracked files (clean.json/pinned.md stay out of it — no double-scanning)
+PASS  (fixture) `git check-attr` resolves .gitattributes for an untracked path too (no tracked-status requirement)
+PASS  (fixture) RED PROOF: the never-added bare-LF file evaluates as a real violation once scanned (this is the fix, not just visibility)
+PASS  (fixture) DoD-3(b) NEGATIVE CONTROL: the never-added but CORRECT file does NOT spuriously fail
+PASS  (fixture) DoD-3(c): the tracked-file walk stays byte-identical — still finds exactly .gitattributes + clean.json + pinned.md, unaffected by the two new untracked files
+PASS  (fixture) IGNORED-FILE POLARITY: a .gitignore-matched file is NOT swept into the untracked population, even though its own content would otherwise violate the policy
+PASS  (fixture) sanity: excluding the ignored file didn't also hide the two genuinely-untracked files from the same scan
+PASS  (fixture) NESTED-DIR RECURSION: a brand-new, 2-level-deep untracked directory is fully recursed — the .ts sibling is enumerated individually, never collapsed to one directory-level entry
+PASS  (fixture) card d854889d FIX PROOF: the nested .cs file (the real incident's exact file+shape) is enumerated too — with no extension allowlist left to exclude it
+PASS  (fixture) the nested .ts file's own bare-LF bytes evaluate as a real violation against its resolved crlf policy
+PASS  (fixture) the nested .cs file's own bare-LF bytes evaluate as a real violation too, once it reaches evaluate() at all
+PASS  (fixture) DOTFILE PROOF: an extensionless dotfile is enumerated with no extension filter in the way (path.extname(".customrc") === "" — no allowlist entry could ever have matched it)
+PASS  (fixture) the dotfile's own bare-LF bytes evaluate as a real violation once it reaches evaluate() at all
+PASS  (unit) containsNul detects a real embedded NUL byte
+PASS  (unit) containsNul negative control: an ordinary buffer with no NUL returns false
+PASS  sanity: the tracked-file walk found a non-trivial population (found 11451 file(s), no extension filter)
+[working-tree-eol-guard] population: 1 untracked file(s) found alongside 11451 tracked (state the actual population, not just a bare "found 0")
+PASS  sanity: .gitattributes' real eol=lf pin(s) actually resolve to ≥1 tracked file (found 48) — proves check-attr reads .gitattributes rather than defaulting
+PASS  sanity: .gitattributes' real eol=crlf pin (install.ps1) resolves to ≥1 tracked file (found 1)
+[working-tree-eol-guard] binary-by-content tracked file(s) this guard skipped: 18 (docs/images/hero.png, docs/images/screenshot-board.png, docs/images/screenshot-companion.png, docs/images/screenshot-gates.png, docs/images/screenshot-platform.png, docs/images/screenshot-project.png, docs/images/screenshot-skills.png, docs/images/screenshot-terminal.png, docs/images/screenshot-terminals.png, docs/images/social-card.png, judge/fixtures/slice/loom.db, judge/runs/0a592654-r2/README.md, packages/web/design/mockups/01-orchestration.png, packages/web/design/mockups/02-workspace.png, packages/web/design/mockups/03-board.png, packages/web/design/mockups/04-vault.png, packages/web/design/mockups/05-mission-control.png, packages/web/design/mockups/06-review-panel.png)
+PASS  card d854889d: every binary-by-content skip this guard made is confirmed binary by git's own ls-files --eol resolution (found 0 unconfirmed: none)
+PASS  card d854889d: nothing git itself resolves as binary (-text) among tracked files was missed by this guard's own skip (found 0 missed: none)
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/b39d3187-r1/static-checks-after-merge.txt  expected all-crlf, found CRLF=0 bareLF=134
+  FIX: run this ONE command from the worktree root to rewrite exactly the files listed above to their expected line endings, then re-run the guard:
+       node packages/daemon/test/working-tree-eol-guard.mjs --fix
+FAIL  every tracked text file's WORKING-TREE bytes on disk, AND every untracked-but-present text file's (never added to git — see this file's header for why those are scanned too), match the line-ending policy .gitattributes + core.autocrlf(=true) imply for it (found 1 violation(s) across 11452 file(s) scanned: 11451 tracked + 1 untracked)
+
+❌ 1 FAILURE(S).
+exit=1

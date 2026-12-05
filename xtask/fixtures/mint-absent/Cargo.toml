@@ -1,0 +1,13 @@
+[package]
+name = "mint-absent"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+loom-authz = { path = "../../../crates/loom-authz" }
+
+[features]
+mint = ["loom-authz/mint-human", "loom-authz/mint-elevated", "loom-authz/mint-agent"]

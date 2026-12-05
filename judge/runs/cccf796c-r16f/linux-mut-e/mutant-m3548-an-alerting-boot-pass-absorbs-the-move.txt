@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing  a human commit made while the daemon is down is silent at boot and moves the watermark, the next landing files one trust-freeze event and one nudge, a move of main made while down files one boot event whose nudge reaches the live manager and leaves the watermark, the next landing re-detects it with one more event and nudge, and a further boot and landing add nothing  (18 checks, 110373ms)
+        x the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected ["4fcf7eec38674bce59ea22a78b92df63f8828c18",1,true] got ["034c02aa90f7870f71aecd3a38717d637654fb2d",1,true]
+        x the landing re-detects the move: ONE sourceless event naming the same tip, a second nudge, one boot and one freeze event, watermark at the landed tip -- expected [1,true,2,1,1,"0cf95861a1445d57936666ba15590a4399faccf0"] got [0,null,1,1,1,"0cf95861a1445d57936666ba15590a4399faccf0"]
+        x a further boot and landing add no event of any of the three kinds and no nudge to the new engine -- expected [1,1,1,0] got [0,1,1,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:39883) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing: kept /tmp/judge-failures/db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-tru-1796087070304.log
+
+EXIT=1

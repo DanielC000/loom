@@ -1,0 +1,19 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled merge-quarantine.mjs:394<-runner.mjs:280 merge_batch: went pending (op e68e559c-d00b-4ac8-aa3d-3210da54e86a) 14157ms
+        > merge-quarantine-batch-candidate-commit-raise: the batch merge_batch call went pending (op e68e559c-d00b-4ac8-aa3d-3210da54e86a): read from gate_status and the manager's settle note
+        > callSettled merge-quarantine.mjs:421<-runner.mjs:280 merge_batch: answered 1197ms
+        > callSettled merge-quarantine.mjs:423<-runner.mjs:280 merge_batch: answered 1408ms
+        > callSettled merge-quarantine.mjs:427<-runner.mjs:280 merge_batch: answered 12918ms
+FAIL  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (18 checks, 124924ms)
+        x the candidates are listed in the order the batch was given them: the first, whose commit was killed, names that commit, and the second carries the abort reason and is not started -- expected [2,"cf882ccc",true,"9b4017d4",true] got [2,"cf882ccc",false,"9b4017d4",false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:5680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-batch-candidate-commit-raise: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-batch-candidate-commit-raise-1796406780071.log
+
+EXIT=1

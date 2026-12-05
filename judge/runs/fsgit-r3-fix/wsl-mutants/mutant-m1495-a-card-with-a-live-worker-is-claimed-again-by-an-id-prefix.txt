@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  worker-spawn-on-a-card-with-a-live-worker-is-replayed-for-the-same-manager-refused-for-another-and-new-once-the-worker-is-stopped  a second worker_spawn on a card that has a live worker answers that same worker with reused:true and creates no session while the first worker's uncommitted file stays in its worktree, another manager's spawn on the card is refused as the other manager's recent spawn with no new session, and once the first worker is stopped the same spawn answers a new worker session  (10 checks, 10605ms)
+        x (1p) the same manager's spawn by id prefix is refused with the live-worker text naming the full card id and the first worker -- expected "worker_spawn taskId '212eff2e-c1b7-4795-af70-64215f7e31a0' already has a live worker (9d0b7336-44cf-4642-b54d-33009c6b598b); stop or recycle it before re-spawning" got ""
+        x (3p) another manager's spawn by id prefix is refused with the same text -- expected "worker_spawn taskId '212eff2e-c1b7-4795-af70-64215f7e31a0' already has a live worker (9d0b7336-44cf-4642-b54d-33009c6b598b); stop or recycle it before re-spawning" got ""
+        x (3p) neither prefix spawn created a session and the first worker's file is intact -- expected [["9d0b7336-44cf-4642-b54d-33009c6b598b"],"work in progress — must survive a blocked re-spawn\n"] got [["4b5256bd-ce80-4d73-a153-a92db71cce4e","9d0b7336-44cf-4642-b54d-33009c6b598b","f1d48de5-510f-47b5-b2bc-0cbf9d5ab37a"],"work in progress — must survive a blocked re-spawn\n"]
+        x (4) the same spawn answers a new worker session, which is the one live worker on the card -- expected [true,true] got [true,false]
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:1538) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

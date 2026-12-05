@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "body": {
+    "ok": true,
+    "wasQuarantined": false,
+    "repoPath": "<repo>",
+    "liftedRepoPaths": [],
+    "releasedStillBlockedRepoPaths": [],
+    "stillBlockedCoOccupants": []
+  }
+}

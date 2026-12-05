@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-solo-merge-confirm-refuses-a-card-title-carrying-an-html-entity-and-lands-a-clean-one  worker_merge_confirm refuses a card whose title carries an HTML entity, whether the entity came from an edit or from a per-call allow at the write boundary, leaving main, the branch and the card untouched and recording one merge_rejected event, lands a clean title with that title as the one squash subject, and does not refuse an entity title whose content already landed out of band  (19 checks, 98520ms)
+        x (1) one merge_rejected event names title_html_entity -- expected ["title_html_entity"] got []
+        x (2) main did not move and one title_html_entity refusal was recorded -- expected ["c737fe054c872031c61613e1178ffa722aa7cc0c",["title_html_entity"]] got ["c737fe054c872031c61613e1178ffa722aa7cc0c",[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 19 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:42688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-solo-merge-confirm-refuses-a-card-title-carrying-an-html-entity-and-lands-a-clean-one: kept <home>\AppData\Local\Temp\judge-failures\mcp-a-solo-merge-confirm-refuses-a-card-title-carrying-an-html-entity-and-lands--1796172163859.log
+
+EXIT=1

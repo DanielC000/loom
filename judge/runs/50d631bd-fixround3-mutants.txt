@@ -1,0 +1,18 @@
+== mutant: post runs after the after re-read ==
+test projects::tests::the_post_write_step_shares_the_transaction_and_runs_before_the_after_read ... FAILED
+thread 'projects::tests::the_post_write_step_shares_the_transaction_and_runs_before_the_after_read' (13656) panicked at crates\loom-store\src\projects.rs:441:9:
+  left: Replaced { before: Object {}, after: Object {"docLint": Bool(true)} }
+ right: Replaced { before: Object {}, after: Object {"docLint": Bool(true), "rekeyed": Number(1)} }
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 127 filtered out; finished in 0.06s
+== mutant: the name is computed after the removal (the round-3 probe) ==
+test config_read::tests::names_use_original_array_indices_after_earlier_removals ... FAILED
+thread 'config_read::tests::names_use_original_array_indices_after_earlier_removals' (33592) panicked at crates\loom-store\src\config_read.rs:369:9:
+  left: ["orchestration.rotationMarkers[0].token", "orchestration.rotationMarkers[1]", "orchestration.rotationMarkers[2]"]
+ right: ["orchestration.rotationMarkers[0].token", "orchestration.rotationMarkers[1]"]
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 127 filtered out; finished in 0.00s
+== mutant: names use the current index ==
+test config_read::tests::names_use_original_array_indices_after_earlier_removals ... FAILED
+thread 'config_read::tests::names_use_original_array_indices_after_earlier_removals' (19608) panicked at crates\loom-store\src\config_read.rs:369:9:
+  left: ["orchestration.rotationMarkers[0].token"]
+ right: ["orchestration.rotationMarkers[0].token", "orchestration.rotationMarkers[1]"]
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 127 filtered out; finished in 0.00s

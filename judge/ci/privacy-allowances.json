@@ -1,0 +1,5 @@
+[
+  { "path": "judge/runs/df9ab64d-r11/win-mut-final/mutant-m3402-new-deletes-the-archived-rows.txt", "rule": "bare-name", "reason": "run log recorded before the fixture was renamed: a failing assertion prints the fixture sentence, which names a person; never hand-edited" },
+  { "path": "judge/runs/df9ab64d-r11/win-mut/mutant-m3402-new-deletes-the-archived-rows.txt", "rule": "bare-name", "reason": "run log recorded before the fixture was renamed: a failing assertion prints the fixture sentence, which names a person; never hand-edited" },
+  { "path": "judge/runs/df9ab64d-r11f/win-mut/mutant-m3402-new-deletes-the-archived-rows.txt", "rule": "bare-name", "reason": "run log recorded before the fixture was renamed: a failing assertion prints the fixture sentence, which names a person; never hand-edited" }
+]

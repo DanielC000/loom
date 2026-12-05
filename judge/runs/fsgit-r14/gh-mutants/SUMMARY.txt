@@ -1,0 +1,48 @@
+sourceTree=42a784d183341baf62eb0d6ab468dcaac8f4e498
+snapshotTree=d97ea01b1340f6a8bab35d09d5627ed96464bb81
+jobsPlanned=38
+mode=mutants
+tag=map-r14-mut2-0b85ec08
+oses=linux,windows
+mutantsRun=m00-control-identity,m4233-the-rotation-keeps-the-newest-by-name-not-by-modified-time,m4234-the-rotation-removes-files-that-are-not-snapshots,m4235-the-boot-takes-no-snapshot,m4236-the-snapshot-name-keeps-the-colons-of-the-timestamp,m4237-the-snapshot-copies-the-main-file-and-leaves-the-write-ahead-log-behind,m4238-a-failed-backup-stops-the-boot,m4239-the-periodic-snapshot-ignores-an-interval-of-zero,m4240-the-periodic-snapshot-ignores-the-enabled-switch,m4241-the-periodic-keep-ignores-the-platform-config,m4242-a-fresh-install-gets-an-empty-snapshot,m4243-control-identity-fsgit-r14-db-backup-scenarios,m4244-the-adopt-leaves-a-pristine-reference-file-where-it-was,m4245-the-session-gets-a-symlink-to-the-store-copy-not-a-copy,m4246-control-identity-fsgit-r13-adopt-scenario,m4247-control-identity-fsgit-r13-session-copy-scenario,m4248-pass-a-does-not-record-its-own-merge-done-in-the-boot-lookup,m4249-pass-a2-does-not-record-its-own-merge-done-in-the-boot-lookup,m4250-control-identity-fsgit-r14-reconcile-scenarios
+coverage=PARTIAL, the listed mutants only
+complete=yes
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=1	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4233-the-rotation-keeps-the-newest-by-name-not-by-modified-time	EXIT=0	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4234-the-rotation-removes-files-that-are-not-snapshots	EXIT=0	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4235-the-boot-takes-no-snapshot	EXIT=0	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4236-the-snapshot-name-keeps-the-colons-of-the-timestamp	EXIT=0	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4237-the-snapshot-copies-the-main-file-and-leaves-the-write-ahead-log-beh	EXIT=0	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4238-a-failed-backup-stops-the-boot	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4239-the-periodic-snapshot-ignores-an-interval-of-zero	EXIT=0	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4240-the-periodic-snapshot-ignores-the-enabled-switch	EXIT=0	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4241-the-periodic-keep-ignores-the-platform-config	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4242-a-fresh-install-gets-an-empty-snapshot	EXIT=0	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4243-control-identity-fsgit-r14-db-backup-scenarios	EXIT=0	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4244-the-adopt-leaves-a-pristine-reference-file-where-it-was	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4245-the-session-gets-a-symlink-to-the-store-copy-not-a-copy	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4246-control-identity-fsgit-r13-adopt-scenario	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4247-control-identity-fsgit-r13-session-copy-scenario	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4248-pass-a-does-not-record-its-own-merge-done-in-the-boot-lookup	EXIT=1	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4249-pass-a2-does-not-record-its-own-merge-done-in-the-boot-lookup	EXIT=0	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+linux-m4250-control-identity-fsgit-r14-reconcile-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m00-control-identity	EXIT=1	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4233-the-rotation-keeps-the-newest-by-name-not-by-modified-time	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4234-the-rotation-removes-files-that-are-not-snapshots	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4235-the-boot-takes-no-snapshot	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4236-the-snapshot-name-keeps-the-colons-of-the-timestamp	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4237-the-snapshot-copies-the-main-file-and-leaves-the-write-ahead-log-b	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4238-a-failed-backup-stops-the-boot	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4239-the-periodic-snapshot-ignores-an-interval-of-zero	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4240-the-periodic-snapshot-ignores-the-enabled-switch	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4241-the-periodic-keep-ignores-the-platform-config	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4242-a-fresh-install-gets-an-empty-snapshot	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4243-control-identity-fsgit-r14-db-backup-scenarios	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4244-the-adopt-leaves-a-pristine-reference-file-where-it-was	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4245-the-session-gets-a-symlink-to-the-store-copy-not-a-copy	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4246-control-identity-fsgit-r13-adopt-scenario	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4247-control-identity-fsgit-r13-session-copy-scenario	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4248-pass-a-does-not-record-its-own-merge-done-in-the-boot-lookup	EXIT=1	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4249-pass-a2-does-not-record-its-own-merge-done-in-the-boot-lookup	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1
+windows-m4250-control-identity-fsgit-r14-reconcile-scenarios	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b85ec08fe2dcfb9aae8403405bbc0cbf0362e0f	run=47044706535.1

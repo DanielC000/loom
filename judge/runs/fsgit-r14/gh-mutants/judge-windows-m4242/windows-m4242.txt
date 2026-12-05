@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13720448KB min=2621440KB waited=3s at 2026-12-03T05:49:38.040Z
+OK   m4242-a-fresh-install-gets-an-empty-snapshot  exit=1  killed (rule-3 confirmed) by db-backup-a-boot-snapshots-an-existing-database-with-the-data-a-crash-left-in-the-write-ahead-log-and-a-fresh-install-writes-none: x (fresh install) the first boot of an empty home wrote no snapshot -- expected [] got ["loom-2026-12-03T05-49-40.516Z.db"]  28s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0
