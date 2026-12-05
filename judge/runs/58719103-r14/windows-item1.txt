@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=2839424KB min=2621440KB waited=1s at 2026-12-01T21:05:15.090Z
+(node:7276) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  mcp-the-lead-list-all-tasks-records-a-per-project-board-read-its-idle-nudge-digests  a Lead's idle nudge carries the home board's changes since its own last list_all_tasks: no read and a read narrowed to another project leave it not computed, an unfiltered read and a countsOnly read anchor it, and a countsOnly read after a card was made moves the anchor past that card  (23 checks, 37025ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 23 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

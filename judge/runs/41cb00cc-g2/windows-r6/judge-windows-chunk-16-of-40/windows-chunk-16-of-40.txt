@@ -1,0 +1,68 @@
+RAM-GATE FreePhysicalMemory=13718536KB min=2621440KB waited=7s at 2026-12-03T09:21:39.116Z
+chunk 16/40: 28 of 1118 scenarios
+audit-and-card-policy-reads
+db-legacy-human-hold-column-migrates-to-held-once
+db-a-restart-sweep-of-a-surfaced-gate-op-cancels-the-fallback-wake-of-a-live-owner-and-keeps-the-one-of-a-dead-owner
+db-deleting-an-agent-keeps-durable-audit-events-and-drops-bookkeeping
+db-profile-delete-reset-and-assignment-leave-agents-spawnable
+db-a-a-resume-of-an-exited-manager-in-a-barred-project-is-refused-and-leaves-its-live-worker-alone
+merge-unstaged-edits-and-a-moved-submodule-never-block-a-landing-and-survive-a-conflict-cleanup
+merge-taskless-guarded-paths-refuse-a-taskless-landing-only
+merge-confirm-finishes-a-branch-main-already-carries-without-a-gate-or-a-counter-tick
+merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-genuine-one-is-read-first
+idle-watcher-renudges-an-unreported-worker-after-its-idle-window-and-not-one-whose-own-report-is-queued
+mcp-connection-plain-http-opt-in-is-for-private-hosts-only
+mcp-a-second-worker-recycle-of-the-same-worker-is-refused-and-spawns-nothing
+mcp-manager-agent-tools-resolve-an-id-prefix-like-the-reads-and-never-reach-another-project
+mcp-merge-confirm-warns-about-a-missing-gate-unless-the-project-is-gateless-by-design
+pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role
+pty-schedule-prompt-is-stored-trimmed-to-null-when-blank-and-cleared-on-update
+pty-held-fyi-is-dropped-when-its-worker-starts-another-turn-while-another-workers-copy-stays-held
+cli-parses-its-arguments-and-refuses-bad-ones
+ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-honoured-while-a-manager-session-is-written
+rest-worker-report-done-moves-the-card-to-review-and-notifies-the-manager
+rest-harness-switch-now-nudges-no-worker-and-refuses-an-unknown-project-and-a-codex-fleet-default
+companion-bindings-senders-home-pairing
+e2e-board-done-window
+profiles-edit-reset-and-adopt-guards
+orch-peer-message-tools
+rest-task-crud
+setup-project-configure-update-archive
+
+(node:3244) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-and-card-policy-reads  audit timelines and card-policy views answer 404 for unknown ids and an empty shape for a card with no policy, and waivers validate their body  (13 checks, 2629ms)
+PASS  db-legacy-human-hold-column-migrates-to-held-once  a board with a humanHold or roleless blocked column is migrated at the first boot over it: its cards become held by a human in the ready lane, the column leaves the stored layout, an untouched board is not rewritten, and the one-shot marker stops a later boot from moving more  (8 checks, 7942ms)
+PASS  db-a-restart-sweep-of-a-surfaced-gate-op-cancels-the-fallback-wake-of-a-live-owner-and-keeps-the-one-of-a-dead-owner  the boot sweep of two surfaced pending gate ops, one owned by a manager that is back live and one by a stopped session, orphans both ops and cancels the wake set after the gate started only for the live owner, since a notice that reaches no live recipient leaves the fallback wake as the only way back  (3 checks, 17043ms)
+PASS  db-deleting-an-agent-keeps-durable-audit-events-and-drops-bookkeeping  deleting an agent removes its sessions' bookkeeping events but keeps the durable-audit ones, which stay findable by project through the project id stamped on them and invisible to another project; deleting a whole project wipes both  (8 checks, 25744ms)
+PASS  db-profile-delete-reset-and-assignment-leave-agents-spawnable  deleting a profile succeeds and an unknown id is a no-op, an agent that still names the deleted profile spawns as a plain session with its own prompt, resetting an edited bundled profile restores every shipped field on the same row while an unknown id and a user-made profile answer 404, an agent's profile is set, kept by a patch that omits it and cleared by null, and a manager-profile agent spawns as a manager by default but as a plain session when started plain  (21 checks, 12933ms)
+PASS  db-a-a-resume-of-an-exited-manager-in-a-barred-project-is-refused-and-leaves-its-live-worker-alone  resuming an exited manager whose project is bound to the workspace home path is refused with a 409 and the bar's text, leaves its row exited and its still-live worker live under it, files one manager_session_barred event with source resume naming that worker, and the same resume succeeds once the project is bound to an ordinary repo again  (7 checks, 26208ms)
+PASS  merge-unstaged-edits-and-a-moved-submodule-never-block-a-landing-and-survive-a-conflict-cleanup  an unstaged edit to a tracked file and a submodule checked out ahead of its recorded commit do not block a landing and are left as they were, and a landing refused for a real conflict (before its squash phase), or because main gained a conflicting commit during the gate (a gate-base refusal before any write), leaves an unrelated unstaged edit untouched  (16 checks, 147527ms)
+PASS  merge-taskless-guarded-paths-refuse-a-taskless-landing-only  with orchestration.tasklessGuardedPaths set, a worker spawned without a card is refused when its branch changes a guarded path (matched case-insensitively, a rename into or out of the path included) with a reason naming the path and the card remedy, an unguarded taskless worker lands, a carded worker on the same path lands, and clearing the list lets the refused worker land  (18 checks, 168650ms)
+PASS  merge-confirm-finishes-a-branch-main-already-carries-without-a-gate-or-a-counter-tick  a confirm of a branch whose work was landed by hand finishes ALREADY_MERGED without running the gate, files one merge_done naming the introducing commit as landedSha and no build_gate event, and leaves main and the interval counter untouched  (9 checks, 114749ms)
+PASS  merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-genuine-one-is-read-first  a genuine latch is read BEFORE a latch of another registered repository that names its key in its list field: at boot each stays armed at its own key alone, neither carries the other's token, a clear of the genuine one frees only it and the other stays held  (7 checks, 4196ms)
+PASS  idle-watcher-renudges-an-unreported-worker-after-its-idle-window-and-not-one-whose-own-report-is-queued  with a one-minute idle-worker window, a worker idle and unreported past it draws the did-NOT-report notice from the periodic watcher and not before the window, while a worker whose own progress report sits in the busy manager's queue is evaluated in the same pass and draws none  (11 checks, 147670ms)
+PASS  mcp-connection-plain-http-opt-in-is-for-private-hosts-only  a connection's plain-http opt-in defaults off, is accepted only for a private or loopback host form without a default port or a scheme, rejects a public literal or a non-boolean on create and on edit, and no agent tool surface can manage connections  (17 checks, 16858ms)
+PASS  mcp-a-second-worker-recycle-of-the-same-worker-is-refused-and-spawns-nothing  worker_recycle on a worker already recycled answers the already-recycled refusal, whole, creates no second successor, and leaves the first as the one session recycled from it  (4 checks, 27431ms)
+PASS  mcp-manager-agent-tools-resolve-an-id-prefix-like-the-reads-and-never-reach-another-project  a manager's agent_get, agent_update and agent_assign_profile take the 8-character id prefix, name both candidates for an ambiguous prefix and change neither, answer agent not found for an unknown prefix, never resolve another project's agent by prefix and refuse its full id as outside the project; the Lead's agent_get, agent_update and profile_assign resolve the same way  (32 checks, 14492ms)
+PASS  mcp-merge-confirm-warns-about-a-missing-gate-unless-the-project-is-gateless-by-design  a landing on a gateless project reads the unverified warning naming the project, a project flagged noGateByDesign lands with no warning, and a configured gate lands with no warning whether or not the flag is set  (6 checks, 121661ms)
+PASS  pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role  every engine's settings file denies edits of exactly the registered LOOM_HOME files and directories (a drive-rooted and a plain spelling of each on Windows and one on POSIX, no Write rule, and never scratch, workspaces or runs); a manager, worker, Setup Assistant, Auditor, Workspace Auditor and assistant also deny edits of the instruction files, a plain session and the Lead do not; the blanket transcript read deny is carried by the manager, Lead, Setup Assistant, Auditor, Workspace Auditor and assistant and not by a plain session or a worker, whose deny names every other project's transcripts and the home's own and not its own project's; a project's own deny entry survives beside them  (52 checks, 13566ms)
+PASS  pty-schedule-prompt-is-stored-trimmed-to-null-when-blank-and-cleared-on-update  a schedule created with a prompt reads it back, one created with no prompt or a blank prompt reads null, an update that leaves the prompt out keeps it, one that sends null or only white space clears it, and a new prompt replaces it  (18 checks, 2127ms)
+PASS  pty-held-fyi-is-dropped-when-its-worker-starts-another-turn-while-another-workers-copy-stays-held  of two held wake-parked idle notices, the one whose worker then starts a turn is gone from the next turn's block while the other worker's notice, held the same way, is still there  (13 checks, 60409ms)
+PASS  cli-parses-its-arguments-and-refuses-bad-ones  loom --help and -h list the commands, --version and -v print the daemon's version, and an unknown command or flag, a port outside 1-65535 or not a number, and an unknown or empty update channel exit 2 with a message naming the problem and nothing on stdout  (33 checks, 2187ms)
+FAIL  ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-honoured-while-a-manager-session-is-written  a stdin frame sent on /ws/term to a companion session never reaches its engine and leaves the socket open, the repaint frame sent right behind it still reaches the engine as a form feed, and the same two frames at a manager session put the text on that engine's stdin  (0 checks, 111ms)
+        ! Error: daemon exited early ({"code":3221225794,"sig":null}):  |     at DaemonProcess.waitReady (file:///D:/a/loom/loom/judge/lib/daemon.mjs:160:30) |     at async DaemonProcess.startOnce (file:///D:/a/loom/loom/judge/lib/daemon.mjs:145:5) |     at async DaemonProcess.start (file:///D:/a/loom/loom/judge/lib/daemon.mjs:98:20)
+PASS  rest-worker-report-done-moves-the-card-to-review-and-notifies-the-manager  a worker whose turn calls worker_report done moves its card to review, files a worker_report event for the manager and the manager's session receives a [loom:worker-report] message  (5 checks, 27878ms)
+PASS  rest-harness-switch-now-nudges-no-worker-and-refuses-an-unknown-project-and-a-codex-fleet-default  the harness switch-now write answers an empty result when only workers drift and never nudges a worker, is a 404 for an unknown project and a 400 for a non-string one, and refuses with a 409 that names the project when a stored default is codex with fleet scope  (7 checks, 10101ms)
+PASS  companion-bindings-senders-home-pairing  a chat binding needs a companion, a channel, a numeric DM chat id and a scope, a route binds once, allowed senders and pairing codes validate, and a home needs a live binding  (33 checks, 8543ms)
+PASS  e2e-board-done-window  GET board?doneLimit=N windows only the done lane, reports the true doneTotal and effective doneLimit, and fails open on garbage  (11 checks, 407ms)
+PASS  profiles-edit-reset-and-adopt-guards  a bundled profile edit is validated and marks it customized, reset restores it, and bundled-only operations refuse a user profile  (21 checks, 1869ms)
+PASS  orch-peer-message-tools  peer tools appear only once the owner links two projects; a manager messages its linked peer, cannot reach an unlinked, unknown or own project, and reads delivery status only for its own messages  (12 checks, 18288ms)
+PASS  rest-task-crud  task create/get/move/validation/delete  (10 checks, 306ms)
+PASS  setup-project-configure-update-archive  project_configure merges and guards the agent config tier, project_update is atomic, and project_archive refuses the reserved home  (27 checks, 8569ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+27/28 scenarios green, 422 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 16/40 EXIT=1
+EXIT=1

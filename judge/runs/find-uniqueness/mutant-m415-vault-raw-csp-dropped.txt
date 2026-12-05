@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  e2e-gateway-remote-vault-and-attachments  vault raw files and request attachments are refused without a gateway token and served with exact bytes and hardening headers with one; HEAD sizes without a body  (23 checks, 9319ms)
+        x non-PDF raw files carry the sandbox CSP and nosniff -- expected ["sandbox; default-src 'none'","nosniff"] got [null,"nosniff"]
+        x a scriptable SVG is never served inline: it is a forced download under the sandbox CSP -- {"content-type":"image/svg+xml","content-length":"64","x-content-type-options":"nosniff","content-disposition":"attachment","date":"Thu, 19 Nov 2026 22:57:52 GMT","connection":"close"}
+
+0/1 scenarios green (stopped at first red: --bail), 23 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:7988) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

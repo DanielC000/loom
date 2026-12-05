@@ -1,0 +1,72 @@
+RAM-GATE FreePhysicalMemory=3571440KB min=2621440KB waited=0s at 2026-12-04T09:24:30.260Z
+# card 48987a1d judgebox filtered judge, commit e79833cb0cc40c63aadef05f2e79ed9d44fe9758 tree c6f65f55d4a3aadc64dc3097ee00be26be132bb7
+MemAvailable:    9133960 kB
+## pnpm install --frozen-lockfile
+<home>/loom-judge/tools/node/bin/node
+<home>/loom-judge/tools/node/bin/pnpm
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.2s using pnpm v10.6.4
+INSTALL-EXIT=0
+## cargo build -p loom
+   Compiling loom v0.0.0 (<home>/loom-judge/r-48987a1d-e79833cb0cc4/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 23.99s
+BUILD-EXIT=0
+## judge, filtered, against the Rust binary
+engine-events selftest: all checks passed
+all fake-claude stdin checks passed
+start-retries selftest: ok
+SKIP  WSL live: resolveScrubOpts derivation (not WSL, or no interop)
+SKIP  WSL live: wsl.exe derivation (not Windows, or no WSL distro installed)
+scrub selftest ok
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 728 pinned rows checked, 100 incomplete (0 in strict rounds)
+ok: no new check label over 150 characters, no stale allowlist entry
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:3162416) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] ws-fleet-ignores-malformed-and-unknown-frames-and-keeps-serving: kept <home>/loom-judge/r-48987a1d-e79833cb0cc4-t/judge-failures/ws-fleet-ignores-malformed-and-unknown-frames-and-keeps-serving-1796376475598.log
+FAIL  ws-fleet-ignores-malformed-and-unknown-frames-and-keeps-serving  /ws/fleet greets with hello v1 and keeps the socket open and pushing after a bare null, number, string, array, an unknown type, and sub/unsub frames with wrong field types  (29 checks, 135745ms)
+        x after a bare null: a pause is accepted (the daemon is up) -> HTTP 200 -- got 404: {"error":"not found"}
+        x after a bare null: the socket still receives the status push for it -- no matching frame; got []
+        x after a bare null: the socket was never closed -- null
+        x after a bare number: a pause is accepted (the daemon is up) -> HTTP 200 -- got 404: {"error":"not found"}
+        x after a bare number: the socket still receives the status push for it -- no matching frame; got []
+        x after a bare number: the socket was never closed -- null
+        x after a bare string: a pause is accepted (the daemon is up) -> HTTP 200 -- got 404: {"error":"not found"}
+        x after a bare string: the socket still receives the status push for it -- no matching frame; got []
+        x after a bare string: the socket was never closed -- null
+        x after a bare array: a pause is accepted (the daemon is up) -> HTTP 200 -- got 404: {"error":"not found"}
+        x after a bare array: the socket still receives the status push for it -- no matching frame; got []
+        x after a bare array: the socket was never closed -- null
+        x after text that is not JSON: a pause is accepted (the daemon is up) -> HTTP 200 -- got 404: {"error":"not found"}
+        x after text that is not JSON: the socket still receives the status push for it -- no matching frame; got []
+        x after text that is not JSON: the socket was never closed -- null
+        x after an unknown type: a pause is accepted (the daemon is up) -> HTTP 200 -- got 404: {"error":"not found"}
+        x after an unknown type: the socket still receives the status push for it -- no matching frame; got []
+        x after an unknown type: the socket was never closed -- null
+        x after a sub with a numeric managerId: a pause is accepted (the daemon is up) -> HTTP 200 -- got 404: {"error":"not found"}
+        x after a sub with a numeric managerId: the socket still receives the status push for it -- no matching frame; got []
+        x after a sub with a numeric managerId: the socket was never closed -- null
+        x after a sub with a non-numeric sinceSeq: a pause is accepted (the daemon is up) -> HTTP 200 -- got 404: {"error":"not found"}
+        x after a sub with a non-numeric sinceSeq: the socket still receives the status push for it -- no matching frame; got []
+        x after a sub with a non-numeric sinceSeq: the socket was never closed -- null
+        x after an unsub with no managerId: a pause is accepted (the daemon is up) -> HTTP 200 -- got 404: {"error":"not found"}
+        x after an unsub with no managerId: the socket still receives the status push for it -- no matching frame; got []
+        x after an unsub with no managerId: the socket was never closed -- null
+[diag] ws-fleet-refuses-a-connection-past-the-cap: kept <home>/loom-judge/r-48987a1d-e79833cb0cc4-t/judge-failures/ws-fleet-refuses-a-connection-past-the-cap-1796376494485.log
+FAIL  ws-fleet-refuses-a-connection-past-the-cap  the 65th simultaneous /ws/fleet connection is closed 1013 with 'too many fleet connections' and never receives hello, existing sockets keep working, and a freed slot admits a new one  (6 checks, 18883ms)
+        x a pause is accepted -> HTTP 200 -- got 404: {"error":"not found"}
+        x an existing socket still receives pushes at the cap -- no matching frame; got []
+[diag] ws-frame-size-cap-closes-an-oversized-frame-with-1009: kept <home>/loom-judge/r-48987a1d-e79833cb0cc4-t/judge-failures/ws-frame-size-cap-closes-an-oversized-frame-with-1009-1796376494818.log
+FAIL  ws-frame-size-cap-closes-an-oversized-frame-with-1009  a /ws/fleet or /ws/term frame over 8 MiB is closed 1009 and its payload never acted on, a frame just under it is processed and the socket stays open, and the daemon serves a new socket afterwards  (0 checks, 328ms)
+        ! Error: project create failed 404: {"error":"not found"} |     at Ctx.project (file://<home>/loom-judge/r-48987a1d-e79833cb0cc4/judge/lib/runner.mjs:89:33) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/loom-judge/r-48987a1d-e79833cb0cc4/judge/scenarios/b1-rest-r1-ws.mjs:92:15)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/3 scenarios green, 35 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+JUDGE-EXIT=1
+## cleaned the run dir
+EXIT=0

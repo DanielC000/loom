@@ -1,0 +1,5 @@
+OK   m1213-residue-clear-ignores-a-stale-merge-head  exit=1  killed by merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage: x (a) the first confirm merges the two-commit branch -- expected true got false  195s
+OK   m1214-already-merged-reported-as-stage-empty  exit=1  killed by merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage: x (b1) the confirm completes idempotently as ALREADY_MERGED -- expected [true,"ALREADY_MERGED"] got [true,"STAGE_EMPTY_RETRY"]  130s
+OK   m1215-stage-empty-reported-as-already-merged  exit=1  killed by merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage: x (b2) the confirm fails closed as STAGE_EMPTY_RETRY -- expected [false,"STAGE_EMPTY_RETRY"] got [false,"ALREADY_MERGED"]  129s
+
+3/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

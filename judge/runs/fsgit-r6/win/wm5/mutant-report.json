@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2619-a-late-range-lands-without-a-gate-command",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retained-branch-without-its-branch-ref-or-the-project-gate-is-refused-naming-what-is-missing",
+  "check": "(no-gate) the confirm is refused as HELD because a late range lands only through the gated union, with main untouched and the branch at its tip -- expected [false,true,true,\"98d0583ca27df7d502ff0e6f31",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(no-gate) the confirm is refused as HELD because a late range lands only through the gated union, with main untouched and the branch at its tip -- expected [false,true,true,\"7528814f19dac934579945b95c",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(no-gate) the confirm is refused as HELD because a late range lands only through the gated union, with main untouched and the branch at its tip -- expected [false,true,true,\"76815f6b15b77f622ea4382067",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "eedf0fd1e8ba71b0d2b9afb7a235ff487be9962d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T00:23:53.881Z"
+ }
+]

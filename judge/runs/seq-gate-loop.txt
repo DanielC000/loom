@@ -1,0 +1,11 @@
+# seq-gate-queue run 10 times on Windows (seeds 20261122,20261123) on the final code; md5 is of the traced command lists, free is the memory before each run
+run 1 exit=0 command-list-md5=23fccb43 failing-lines=0 free=2721332
+run 2 exit=0 command-list-md5=23fccb43 failing-lines=0 free=2916684
+run 3 exit=0 command-list-md5=23fccb43 failing-lines=0 free=4786176
+run 4 exit=0 command-list-md5=23fccb43 failing-lines=0 free=4090948
+run 5 exit=0 command-list-md5=23fccb43 failing-lines=0 free=5167484
+run 6 exit=0 command-list-md5=23fccb43 failing-lines=0 free=5474316
+run 7 exit=0 command-list-md5=23fccb43 failing-lines=0 free=5310680
+run 8 exit=0 command-list-md5=23fccb43 failing-lines=0 free=4297284
+run 9 exit=0 command-list-md5=23fccb43 failing-lines=0 free=4287896
+run 10 exit=0 command-list-md5=23fccb43 failing-lines=0 free=4553960

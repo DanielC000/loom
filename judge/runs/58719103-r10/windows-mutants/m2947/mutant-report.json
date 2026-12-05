@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2947-expired-note-is-not-a-near-duplicate-candidate",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-an-expired-note-still-counts-as-a-near-duplicate-and-a-new-key-near-it-is-flagged",
+  "check": "(1) a new key repeating the expired note is flagged with that note's key -- expected [\"\",\"expired-original\"] got [\"\",null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a new key repeating the expired note is flagged with that note's key -- expected [\"\",\"expired-original\"] got [\"\",null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a new key repeating the expired note is flagged with that note's key -- expected [\"\",\"expired-original\"] got [\"\",null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3c5669c583f23a1be5cff3cb573fd6f3b95bb178",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:06.710Z"
+ }
+]

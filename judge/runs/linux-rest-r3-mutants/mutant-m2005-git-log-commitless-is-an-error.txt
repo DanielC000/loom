@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-git-log-of-a-commitless-repository-is-an-empty-list-on-every-log-route  a repository with no commit answers 200 with an empty list on the primary, reference-repo and registered-repo log routes and 200 with an empty `all` on the branches route, while a repository with one commit lists exactly that commit  (3 checks, 1487ms)
+        x all three log routes answer 200 with an empty list on a commitless repository -- expected [["primary",200,[]],["reference-repo",200,[]],["registered-repo",200,[]]] got [["primary",500,{"error":"fatal: your current branch 'master' does not have any commits yet"}],["reference-repo",500,{"error":"fatal: your current branch 'master' does not have any commits yet"}],["registered-repo",500,{"error":"fatal: your current branch 'master' does not have any commits yet"}]]
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:12022) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

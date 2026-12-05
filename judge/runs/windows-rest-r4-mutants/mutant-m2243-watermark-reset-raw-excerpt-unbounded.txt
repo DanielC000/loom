@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head  the human watermark reset deletes the stored watermark and an undelivered alert marker and files one human-reset event carrying what it erased (a high severity one when an alert was discarded, a bounded raw excerpt for an unparseable row), is a clean no-op with nothing stored, is a 404 for an unknown project or repo key, resets only the named key, and on a git repo stamps the checked-out branch's trust and says so on the event  (14 checks, 11637ms)
+        x (G) a long unparseable row is carried truncated to 200 characters -- expected [1,200,true] got [1,250,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:1536) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

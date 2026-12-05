@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m2043-waiver-revoke-files-no-event",
+  "firstPass": "killed",
+  "scenario": "rest-card-policy-waiver-routes-validate-record-audit-and-revoke",
+  "check": "(W6) the revoke filed one event naming the requirement and the project -- expected [[\"approved-request\",\"627f736b-1e3d-403e-b48b-b813ce9e1a37\"]] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(W6) the revoke filed one event naming the requirement and the project -- expected [[\"approved-request\",\"2607e031-1677-4e26-8a20-c585709f8fa6\"]] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(W6) the revoke filed one event naming the requirement and the project -- expected [[\"approved-request\",\"1ecb590f-c74d-403e-9564-e4a80aa3603f\"]] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2044-waiver-for-an-unconfigured-policy-accepted",
+  "firstPass": "killed",
+  "scenario": "rest-card-policy-waiver-routes-validate-record-audit-and-revoke",
+  "check": "(W1) every bad waiver is refused with the right status -- expected [[\"unknown task\",404],[\"missing reason\",400],[\"blank reason\",400],[\"unknown requirement kind\",400],[\"malformed policy id\",400],[\"a po",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(W1) every bad waiver is refused with the right status -- expected [[\"unknown task\",404],[\"missing reason\",400],[\"blank reason\",400],[\"unknown requirement kind\",400],[\"malformed policy id\",400],[\"a po",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(W1) every bad waiver is refused with the right status -- expected [[\"unknown task\",404],[\"missing reason\",400],[\"blank reason\",400],[\"unknown requirement kind\",400],[\"malformed policy id\",400],[\"a po",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2046-approved-request-counts-a-lapsed-grant",
+  "firstPass": "killed",
+  "scenario": "rest-card-policy-status-read-equals-the-per-card-view-and-keeps-the-trust-rules",
+  "check": "(T4) a lapsed grant, a denial and a decision-type Request do not count -- expected [1,1,1] got [0,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(T4) a lapsed grant, a denial and a decision-type Request do not count -- expected [1,1,1] got [0,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(T4) a lapsed grant, a denial and a decision-type Request do not count -- expected [1,1,1] got [0,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2047-card-id-prefix-stored-raw",
+  "firstPass": "killed",
+  "scenario": "rest-card-policy-config-write-resolves-card-ids-and-refuses-unknown-ones",
+  "check": "(R1) an unambiguous prefix is accepted and STORED as the card's full id -- expected [200,[\"f79b1d54-667f-4db7-b6ea-fc264c3f94a0\"]] got [200,[\"f79b1d54-6\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(R1) an unambiguous prefix is accepted and STORED as the card's full id -- expected [200,[\"beb1b939-a7d5-4315-ad7c-36f82a97e18a\"]] got [200,[\"beb1b939-a\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(R1) an unambiguous prefix is accepted and STORED as the card's full id -- expected [200,[\"58907def-34d6-46b3-968f-2e47cc000655\"]] got [200,[\"58907def-3\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2241-watermark-reset-keeps-the-alert-marker",
+  "firstPass": "killed",
+  "scenario": "rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head",
+  "check": "(A) the watermark and the alert marker are gone -- expected [null,null] got [null,\"{\\\"branch\\\":\\\"renamed-main\\\",\\\"from\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\",\\\"to\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaa",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the watermark and the alert marker are gone -- expected [null,null] got [null,\"{\\\"branch\\\":\\\"renamed-main\\\",\\\"from\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\",\\\"to\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaa",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the watermark and the alert marker are gone -- expected [null,null] got [null,\"{\\\"branch\\\":\\\"renamed-main\\\",\\\"from\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\",\\\"to\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaa",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2243-watermark-reset-raw-excerpt-unbounded",
+  "firstPass": "killed",
+  "scenario": "rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head",
+  "check": "(G) a long unparseable row is carried truncated to 200 characters -- expected [1,200,true] got [1,250,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) a long unparseable row is carried truncated to 200 characters -- expected [1,200,true] got [1,250,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) a long unparseable row is carried truncated to 200 characters -- expected [1,200,true] got [1,250,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94a313d0a8e24bbffaf23185fc5317e22ecee52e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ }
+]

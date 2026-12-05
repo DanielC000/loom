@@ -1,0 +1,54 @@
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+.loom/
+*.log
+
+# npm-package assembly output (scripts/build-npm-package.mjs) + the packed tarball
+dist-npm/
+*.tgz
+
+# Playwright-MCP artifact dir that appears at the repo root
+.playwright-mcp/
+
+# @playwright/test e2e harness (packages/web/e2e) run artifacts
+test-results/
+playwright-report/
+blob-report/
+
+# Local spike scratch dir (was only in .git/info/exclude → unprotected on a fresh clone)
+spike/
+
+# Python bytecode (packages/daemon/assets/python/*.py run live by the daemon)
+__pycache__/
+*.pyc
+
+# win-job-launcher build output (scripts/build-native-launcher.mjs, from native/win-job-launcher/
+# launcher.cs) — compiled, never committed; the SOURCE lives in packages/daemon/native/ and IS tracked.
+packages/daemon/assets/native/
+
+# Transient verify-run SQLite DBs (migration/backup verification) + their sidecars
+tmp-*verify.db*
+
+# Ad-hoc browser-verification screenshots written to the repo root (cwd) —
+# root-only so tracked assets under docs/, packages/**, site/** are untouched
+/*.png
+
+# Dev-only project-local skills for THIS repo's own self-hosting Claude Code sessions — a mix of the
+# canonical packages/daemon/assets/skills/** (refreshed here by scripts/sync-claude-skills.mjs on every
+# daemon build; never hand-edit those) and any personal, never-bundled skill dirs a dev/owner keeps here
+# too (e.g. ideate). Never commit this dir.
+/.claude/skills/
+
+# Runtime scratch dir graceful-teardown-hard-exit-backstop.mjs mkdtemps under packages/daemon/ (never
+# os.tmpdir() — see that file's own header for why) to patch a copy of graceful-teardown.js's own
+# relative-import closure without ever touching the real packages/daemon/dist (card 01d30507). Normally
+# cleaned up by the test itself; gitignored as a backstop in case a run is killed before cleanup.
+packages/daemon/.tmp-dist-shim-*/
+
+# judge mutant runners' unmutated baseline copy of the daemon dist (removed at start and end of each run)
+packages/daemon/.judge-mutant-*/
+
+# Rust build output
+/target/

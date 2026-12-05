@@ -1,0 +1,8 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:88642) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home  a telegram home needs a live binding to be set; re-binding the channel to another chat or unbinding it clears the home that named the old chat, unbinding a never-bound channel or all channels leaves an in-app home, and the in-app binding survives a per-channel unbind  (32 checks, 1585ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 32 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries

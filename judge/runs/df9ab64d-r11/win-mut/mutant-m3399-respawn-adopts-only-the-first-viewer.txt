@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit  every /ws/term viewer attached before a stop and resume gets, in this order, a reset, the session's engine id and the project's pinned grid, then the successor's own output, and none of them is told the session exited after the successor is up; the stop itself is announced to them with an exit frame first  (19 checks, 40971ms)
+        x (3) viewer 1 is told to reset -- no matching frame; got []
+        x (5) viewer 1 receives the successor's own banner -- no matching frame; got [{"binary":"\u001b[?9001h\u001b[?1004h\u001b[?25l\u001b[2J\u001b[m\u001b[H\u001b]0;C:\\WINDOWS\\system32\\cmd.exe \u0007\u001b[?25hJudge fake Claude Code\r\n? for shortcuts\r\njudge-pid 42460\r\n> "},{"type":"sessionId","id":"2aefcb19-4064-4c9f-bdb9-8dfa88a4ab03"},{"type":"geometry","cols":70,"rows"
+        x (3)(4)(4b) viewer 1: the control frames from the reset on are reset, then the engine id, then the pinned grid -- expected [{"type":"reset"},{"type":"sessionId","id":"2aefcb19-4064-4c9f-bdb9-8dfa88a4ab03"},{"type":"geometry","cols":70,"rows":20}] got []
+        x (5) viewer 1: the successor's banner came after the reset on the same open socket -- closed=null
+        x (5) viewer 1: the first engine's banner is not replayed after the reset -- expected 0 got 1
+        x (6) viewer 1: once the successor is up the viewer is not told the session exited -- expected 0 got 1
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 19 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:32732) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit: kept <home>\AppData\Local\Temp\judge-failures\ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session--1795976168414.log
+
+EXIT=1

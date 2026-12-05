@@ -1,0 +1,37 @@
+chunk 34/40: 13 of 523 scenarios
+connections-ssh-repin-refusals-and-manual-edit-audit
+db-scheduler-fires-a-due-schedule-only-when-enabled
+manager-checkout-refuses-while-a-worker-branch-is-unmerged-even-when-its-name-is-shadowed
+mcp-tasks-get-and-list-reads-projection-excerpt-alias-and-filters
+batch-merge-red-gate-conflict-drop-order-and-authorship
+rest-a-profile-spawn-never-confers-the-workspace-auditor-role
+rest-proxy-listener-opens-only-with-a-token-and-a-valid-config
+contract-responses-auditor
+e2e-gateway-remote-vault-and-attachments
+main-moved-outside-loom-files-a-high-alert-at-the-next-landing
+worker-redirect-flushes-queue
+seq-gate-queue
+hook-token-bound-to-session
+
+(node:57099) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 994ms)
+PASS  db-scheduler-fires-a-due-schedule-only-when-enabled  with the scheduler enabled a schedule that falls due while the daemon is up is fired: a schedule_fired event names it and a manager of its agent is started, flagged as scheduled and linked to that event, and when that manager recycles itself the successor keeps the scheduled flag  (9 checks, 28132ms)
+PASS  manager-checkout-refuses-while-a-worker-branch-is-unmerged-even-when-its-name-is-shadowed  project_checkout_branch refuses to switch while a worker's branch is unmerged, naming that worker and pointing at worker_merge_confirm, also when a same-named tag or a refs/remotes/<name>/HEAD ref hides the branch from git's short names, and the same call succeeds once the worker has landed  (14 checks, 43886ms)
+PASS  mcp-tasks-get-and-list-reads-projection-excerpt-alias-and-filters  tasks_get takes id or taskId (id wins), excerpts the body by grep or slice before any spill, projects exact key sets; tasks_list hides done cards by default, filters by columns, idPrefix, titleContains and parentId prefix, projects fields and pages with an envelope only when asked  (43 checks, 4880ms)
+fatal: unknown rev --write-tree
+PARTIAL  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (1 checks, 1 SKIPPED, 4791ms)
+        ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  rest-a-profile-spawn-never-confers-the-workspace-auditor-role  the seeded Workspace Auditor profile can be bound to an agent over REST, but the session a default spawn of that agent starts is a plain one: no role, none of the loom-user-audit surface, the same MCP mounts as an unprofiled agent, while a worker-role profile's session keeps its role  (12 checks, 617ms)
+PASS  rest-proxy-listener-opens-only-with-a-token-and-a-valid-config  the trusted-proxy listener opens only when remote access is enabled with a proxy port and a trusted origin and a gateway token exists: with no token the daemon warns it is not opening it and stays loopback-only, and with no proxy port, remote access disabled or no usable origin nothing opens at all  (11 checks, 5662ms)
+PASS  contract-responses-auditor  the auditor's session, request, repo and transcript reads answer with their full pinned response shapes  (7 checks, 9700ms)
+PASS  e2e-gateway-remote-vault-and-attachments  vault raw files and request attachments are refused without a gateway token and served with exact bytes and hardening headers with one; HEAD sizes without a body  (23 checks, 6843ms)
+PASS  main-moved-outside-loom-files-a-high-alert-at-the-next-landing  a commit made on main outside Loom after a landing leaves the next landing in place but files one high mainline_moved_outside_loom alert naming the branch  (7 checks, 42809ms)
+PASS  worker-redirect-flushes-queue  worker_redirect discards superseded queued direction and leaves exactly one authoritative entry  (3 checks, 28638ms)
+PARTIAL  seq-gate-queue  seeded gate-queue sequences (seeds 20261122,20261123, one fixed round plan per seed, every command kind per seed): the cap, arrival order, a strict cancel of a queued op, the retain-window replay, a merge reusing a worker's own green self-check, and a merge racing a run for the cap  (44 checks, 2 SKIPPED, 153430ms)
+        ~ SKIPPED gates seed 20261122: a merge after another landing is verified -- this host's git is older than 2.41 and has no --attr-source, which the daemon's verification of a union-merged branch needs (finding F7)
+        ~ SKIPPED gates seed 20261123: a merge after another landing is verified -- this host's git is older than 2.41 and has no --attr-source, which the daemon's verification of a union-merged branch needs (finding F7)
+PASS  hook-token-bound-to-session  a hook credential drives only its own session, is not an MCP credential, and is never logged  (11 checks, 549ms)
+
+13/13 scenarios green, 202 checks, 3 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 34/40 EXIT=0

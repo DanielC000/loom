@@ -1,0 +1,2 @@
+### node packages/daemon/test/working-tree-eol-guard.mjs, after --fix, before this file existed
+✅ ALL PASS — the guard fires on a simulated flip in a real fixture repo, and every tracked AND untracked text file in this repo currently matches its implied line-ending policy.

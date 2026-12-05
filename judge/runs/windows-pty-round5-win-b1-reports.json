@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m2492-context-watcher-ignores-a-projects-disabled-ratio",
+  "firstPass": "killed",
+  "scenario": "pty-context-watcher-nudges-a-manager-over-its-own-projects-ratio-of-its-models-window-once-and-no-one-else",
+  "check": "the opus at the same 170k tokens, the low occupancy, the project that disabled the ratio, the manager under its project's higher ratio and the plain session were not nudged -- expected [0,0,0,0,0] got",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the opus at the same 170k tokens, the low occupancy, the project that disabled the ratio, the manager under its project's higher ratio and the plain session were not nudged -- expected [0,0,0,0,0] got",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the opus at the same 170k tokens, the low occupancy, the project that disabled the ratio, the manager under its project's higher ratio and the plain session were not nudged -- expected [0,0,0,0,0] got",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5ed7371bf152172a455e1b4ea260896e92449936",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2493-context-watcher-uses-one-fixed-ratio-for-every-project",
+  "firstPass": "killed",
+  "scenario": "pty-context-watcher-nudges-a-manager-over-its-own-projects-ratio-of-its-models-window-once-and-no-one-else",
+  "check": "a manager at 600k of a 1M model in a project whose ratio is 0.5 is told ~60% -- expected \"[loom:context] Your context is ~60% of your 1000k window — hand off before it fills. Wind down NOW: run /loom-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a manager at 600k of a 1M model in a project whose ratio is 0.5 is told ~60% -- expected \"[loom:context] Your context is ~60% of your 1000k window — hand off before it fills. Wind down NOW: run /loom-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a manager at 600k of a 1M model in a project whose ratio is 0.5 is told ~60% -- expected \"[loom:context] Your context is ~60% of your 1000k window — hand off before it fills. Wind down NOW: run /loom-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5ed7371bf152172a455e1b4ea260896e92449936",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2494-global-ratio-override-loses-to-the-projects-own-ratio",
+  "firstPass": "killed",
+  "scenario": "pty-context-watcher-global-ratio-override-wins-over-every-projects-own-ratio-in-both-directions",
+  "check": "the manager over the forced ratio but under its own project's higher ratio is told ~75% of its window -- expected [\"[loom:context] Your context is ~75% of your 1000k window — hand off before it fills.",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager over the forced ratio but under its own project's higher ratio is told ~75% of its window -- expected [\"[loom:context] Your context is ~75% of your 1000k window — hand off before it fills.",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager over the forced ratio but under its own project's higher ratio is told ~75% of its window -- expected [\"[loom:context] Your context is ~75% of your 1000k window — hand off before it fills.",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5ed7371bf152172a455e1b4ea260896e92449936",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2495-context-watcher-also-watches-plain-sessions",
+  "firstPass": "killed",
+  "scenario": "pty-context-watcher-nudges-a-manager-over-its-own-projects-ratio-of-its-models-window-once-and-no-one-else",
+  "check": "the opus at the same 170k tokens, the low occupancy, the project that disabled the ratio, the manager under its project's higher ratio and the plain session were not nudged -- expected [0,0,0,0,0] got",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the opus at the same 170k tokens, the low occupancy, the project that disabled the ratio, the manager under its project's higher ratio and the plain session were not nudged -- expected [0,0,0,0,0] got",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the opus at the same 170k tokens, the low occupancy, the project that disabled the ratio, the manager under its project's higher ratio and the plain session were not nudged -- expected [0,0,0,0,0] got",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5ed7371bf152172a455e1b4ea260896e92449936",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2496-manager-nudge-names-the-window-in-capital-k",
+  "firstPass": "killed",
+  "scenario": "pty-context-watcher-nudges-a-manager-over-its-own-projects-ratio-of-its-models-window-once-and-no-one-else",
+  "check": "a manager at 170k tokens of an unknown model is told its context is ~85% of its 200k window, with the whole wind-down instruction -- expected \"[loom:context] Your context is ~85% of your 200k window —",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a manager at 170k tokens of an unknown model is told its context is ~85% of its 200k window, with the whole wind-down instruction -- expected \"[loom:context] Your context is ~85% of your 200k window —",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a manager at 170k tokens of an unknown model is told its context is ~85% of its 200k window, with the whole wind-down instruction -- expected \"[loom:context] Your context is ~85% of your 200k window —",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5ed7371bf152172a455e1b4ea260896e92449936",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ }
+]

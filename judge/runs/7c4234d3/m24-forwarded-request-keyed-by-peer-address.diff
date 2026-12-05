@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/trust.rs b/crates/loom-gateway/src/trust.rs
+index 0747c651f..9debba79c 100644
+--- a/crates/loom-gateway/src/trust.rs
++++ b/crates/loom-gateway/src/trust.rs
+@@ -35,7 +35,7 @@ pub enum RequestClass {
+ impl RequestClass {
+     /// The proxy listener and a forwarded request share one local socket address, so nothing about them can be keyed by address.
+     pub fn is_shared_peer(self) -> bool {
+-        matches!(self, Self::Remote(Via::Proxy | Via::Forwarded))
++        matches!(self, Self::Remote(Via::Proxy))
+     }
+ }
+ 

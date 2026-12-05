@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  skill-adopt-writes-the-resolved-text-and-advances-a-pristine-reference-file-and-a-second-adopt-answers-409  after a boot that recorded the base of a reference file, a shipped change to it is taken by POST /adopt: the human-resolved SKILL.md is written and the pristine reference file advances, and a second adopt answers 409  (7 checks, 3769ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:7012) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

@@ -1,0 +1,4 @@
+RAM-OK MemAvailable 11465320 kB >= 6815744 kB (0 admitted in the last 150s)
+RUN-START shared
+RUN-END shared exit=0
+EXIT=0

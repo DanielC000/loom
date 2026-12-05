@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/board_layout.rs b/crates/loom-store/src/board_layout.rs
+index 040fb99a6..beea9b75f 100644
+--- a/crates/loom-store/src/board_layout.rs
++++ b/crates/loom-store/src/board_layout.rs
+@@ -36,7 +36,7 @@ pub fn apply_board_columns(
+     }
+     let marks = keys.iter().map(|_| "?").collect::<Vec<_>>().join(",");
+     let sweep = format!("UPDATE tasks SET column_key = ?, updated_at = ? WHERE project_id = ? AND column_key NOT IN ({marks})");
+-    conn.execute(&sweep, params_from_iter([landing, now.as_str(), project_id].into_iter().chain(keys.iter().copied())))?;
++    let _ = (&sweep, landing, now.as_str());
+     let mut stored = config.as_object().cloned().unwrap_or_default();
+     stored.insert("kanbanColumns".into(), Value::Array(columns.to_vec()));
+     conn.execute(

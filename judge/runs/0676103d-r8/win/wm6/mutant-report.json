@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3126-a-leftover-temp-latch-is-not-armed-at-the-other-keys-it-records",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots",
+  "check": "(boot, oneTmp) the latch is listed once, armed at its own key and at the key of each missing repository it records -- expected [1,[\"710c82977d95a3975b7729f0\",\"932203e23bf2342f484f3c38\"]] got [1,[\"9322",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot, oneTmp) the latch is listed once, armed at its own key and at the key of each missing repository it records -- expected [1,[\"6103bb198a08182dcefe051c\",\"710c82977d95a3975b7729f0\"]] got [1,[\"6103",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot, oneTmp) the latch is listed once, armed at its own key and at the key of each missing repository it records -- expected [1,[\"710c82977d95a3975b7729f0\",\"c932b296225f19432d59c11f\"]] got [1,[\"c932",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c3ef08a8981a1f41b7f4c75651c1aa79e1b87c7c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T11:18:21.897Z"
+ }
+]

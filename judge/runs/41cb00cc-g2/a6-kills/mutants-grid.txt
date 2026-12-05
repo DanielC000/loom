@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=2643436KB min=524288KB waited=1s at 2026-12-04T11:59:17.432Z
+RAM-OK MemAvailable 11270140 kB >= 6815744 kB (0 admitted in the last 150s)
+RUN-START shared
+OK   m4178-the-engine-pty-ignores-the-pinned-columns  exit=1  killed (rule-3 confirmed) by session-engine-runs-in-the-projects-pinned-pty-grid: x a session of the project's own pinned grid runs in 70 x 20 -- expected [70,20] got [80,20]  83s
+OK   m4179-the-engine-pty-ignores-the-pinned-rows  exit=1  killed (rule-3 confirmed) by session-engine-runs-in-the-projects-pinned-pty-grid: x a session of the project's own pinned grid runs in 70 x 20 -- expected [70,20] got [70,24]  50s
+OK   m4199-control-identity-a6-scenarios  exit=0  (control: must be green)  157s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+RUN-END shared exit=0
+EXIT=0

@@ -1,0 +1,5 @@
+OK   m3037-a-merge-review-drops-the-workers-queued-report-copies  exit=1  killed (rule-3 confirmed) by worker-merge-review-alone-does-not-drop-the-report-copy-a-busy-manager-holds: x (a) the report copy is still queued after the review -- expected 1 got 0  519s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+
+EXIT=0 freeBefore=3255720

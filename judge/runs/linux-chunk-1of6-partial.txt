@@ -1,0 +1,48 @@
+tree a3022a0e8677ecc83cb3bd8242f6ab9a8ad76a8a
+chunk 1/6: 39 of 230 scenarios
+board-column-order
+schedule-cron-preview
+released-skills-views
+session-adopt-orphaned-workers-refusals
+audit-file-finding-on-the-dev-platform-home
+companion-session-state-scope-and-order
+merge-review-diff-green-cleanup-and-conflict-path
+orch-escalation-appends-links-and-never-clobbers
+platform-list-all-sessions-summary-full-paging-and-state
+companion-config-create-needs-a-token-and-a-chat
+platform-cross-project-task-unknown-column-unknown-project-and-prefix
+session-spawn-disallowed-tools-run-role
+session-spawn-disallowed-tools-per-role
+task-blockers-resolve-when-done
+companion-media-and-git-levers
+ws-companion-in-app-chat
+requests-permission-and-credential-answers
+preset-suggestions-dedupe-adopt-dismiss
+mcp-rest-board-parity
+mcp-platform-surface
+orch-agent-and-profile-admin
+orch-served-status-matches-deploy-status
+merge-gate-runs-refuses-red-and-can-be-switched-off
+orch-worker-recycle-and-revive
+worker-redirect-flushes-queue
+persist-restart-keeps-state
+platform-agent-clone-and-profile-assign
+platform-skill-tools
+rest-project-lifecycle
+rest-profile-crud
+rest-git-readonly
+session-grant-drift-and-repin
+session-wake-roundtrip
+session-kickoff-delivered-after-ready
+ws-term-attach
+setup-skill-tools
+tasks-requests-reads-and-decision-index
+rest-write-tier-sweep
+git-writes-branch-checkout-commit-push
+
+PASS  board-column-order  PUT columns/order reorders the columns by key, refuses a stale or malformed list, and an unknown project is 404  (9 checks, 1006ms)
+PASS  schedule-cron-preview  preview answers valid with a summary and the next three fire times for a good cron, and valid:false (not an error) for an empty or bad one  (7 checks, 29ms)
+PASS  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 88ms)
+PASS  session-adopt-orphaned-workers-refusals  the human adopt route needs a newManagerId and refuses unknown sessions and the same session  (4 checks, 4540ms)
+PASS  audit-file-finding-on-the-dev-platform-home  audit_file_finding files a severity-tagged card onto the reserved Platform board once per title, refuses nothing it should accept, and an end_me with no scan report files its own low-severity finding  (11 checks, 17337ms)
+PASS  companion-session-state-scope-and-order  sessions_status state live equals the default, exited and all stay inside the granted project, and an exited page is capped newest first with a true total  (15 checks, 26811ms)

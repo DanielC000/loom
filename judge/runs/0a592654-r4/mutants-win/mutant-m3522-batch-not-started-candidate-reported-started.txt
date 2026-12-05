@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed, keeps every worker, a second batch is refused, and after a clear the same batch is a real attempt that lands  (16 checks, 110855ms)
+        x the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates as not started with that reason -- [loom:merge-batch-failed] merge_batch [op e57397a6-fde0-4c63-986f-fe967e916943] landed nothing via the batch path (fast-forward merge's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it (canonical main may already be at 9ae32195109b1ab2dad71ae11f8cb744b7d3724f if the merge itself landed before the kill); canonical repo may need manual inspection: git merge --ff-only (canonical, batch fast-forward) exceeded 15000ms, killed, but did not die within 15000ms — giving up (hung git child?)) — 2 candidate(s) routed to an individual worker_merge_confirm instead (each already notified separately). Per-candidate reasons: worker 1a0feb69: fast-forward merge's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it (canonical main may already be at 9ae32195109b1ab2dad71ae11f8cb744b7d3724f if the merg
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:25296) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-batch-raise: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-batch-raise-1796004202436.log
+
+EXIT=1

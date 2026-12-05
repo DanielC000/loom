@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/listener/idle.rs b/crates/loom-gateway/src/listener/idle.rs
+index 5c178912d..6eff7414d 100644
+--- a/crates/loom-gateway/src/listener/idle.rs
++++ b/crates/loom-gateway/src/listener/idle.rs
+@@ -56,7 +56,7 @@ impl Phase {
+     pub fn request_started(&self, limits: &Limits, has_body: bool) {
+         let mut state = self.lock();
+         state.kept_alive = false;
+-        state.body_deadline = has_body.then(|| Instant::now() + limits.request);
++        state.body_deadline = (has_body && limits.request.is_zero()).then(|| Instant::now() + limits.request);
+     }
+ 
+     pub fn body_complete(&self) {

@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m2491-manager-nudge-repeats-every-tick",
+  "firstPass": "killed",
+  "scenario": "pty-context-watcher-nudges-a-manager-over-its-own-projects-ratio-of-its-models-window-once-and-no-one-else",
+  "check": "each manager over its own ratio was nudged exactly once, across every tick up to the witness's -- expected [1,1,1,1] got [3,3,3,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each manager over its own ratio was nudged exactly once, across every tick up to the witness's -- expected [1,1,1,1] got [3,3,3,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each manager over its own ratio was nudged exactly once, across every tick up to the witness's -- expected [1,1,1,1] got [3,3,3,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5ed7371bf152172a455e1b4ea260896e92449936",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2497-worker-warn-fires-under-its-floor",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own",
+  "check": "after later ticks the retired worker is still told once, its successor once, the worker at 50% none -- expected [1,1,0] got [1,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "after later ticks the retired worker is still told once, its successor once, the worker at 50% none -- expected [1,1,0] got [1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "after later ticks the retired worker is still told once, its successor once, the worker at 50% none -- expected [1,1,0] got [1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5ed7371bf152172a455e1b4ea260896e92449936",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2498-worker-warn-repeats-for-the-same-session",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own",
+  "check": "one worker_context_high event is filed under the worker's manager with its percent and its card -- expected [1,\"fbd9f568-3e4e-4dfb-aa97-8b18e796a624\",\"8c77de32-d571-48bc-8c54-5c902bf48ede\",{\"pct\":65}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one worker_context_high event is filed under the worker's manager with its percent and its card -- expected [1,\"b1b136a2-ba48-48f8-ad9e-5b7275ba0714\",\"bcbe7f54-06ed-4e03-a100-586d5b3748e9\",{\"pct\":65}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one worker_context_high event is filed under the worker's manager with its percent and its card -- expected [1,\"8bf046ea-f9a6-4666-b063-407a6b1fe76e\",\"cb67d758-c074-4237-9bfa-468d78fc4a9f\",{\"pct\":65}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5ed7371bf152172a455e1b4ea260896e92449936",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2499-worker-warn-ignores-a-projects-disabled-ratio",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own",
+  "check": "the worker under the floor has no event and the worker of the project with the warning off has no event and no notice -- expected [0,0,0] got [0,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker under the floor has no event and the worker of the project with the warning off has no event and no notice -- expected [0,0,0] got [0,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker under the floor has no event and the worker of the project with the warning off has no event and no notice -- expected [0,0,0] got [0,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5ed7371bf152172a455e1b4ea260896e92449936",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2500-worker-warn-drops-the-auto-compact-clause",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own",
+  "check": "the manager is told the worker, its card prefix, its percent and window, that auto-compact is off and what to do -- expected \"[loom:worker-context-high] worker a2e74eec-a684-4a25-8dac-1e63d8f5064e (ta",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager is told the worker, its card prefix, its percent and window, that auto-compact is off and what to do -- expected \"[loom:worker-context-high] worker 34c86d64-73ae-48e7-8575-1ca248d36e62 (ta",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager is told the worker, its card prefix, its percent and window, that auto-compact is off and what to do -- expected \"[loom:worker-context-high] worker b5c179ae-4ec7-404f-a461-8def2caede9f (ta",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5ed7371bf152172a455e1b4ea260896e92449936",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ }
+]

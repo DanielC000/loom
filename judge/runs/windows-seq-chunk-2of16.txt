@@ -1,0 +1,43 @@
+chunk 2/16: 19 of 303 scenarios
+project-links-lifecycle
+project-purge-archived-only-and-confirmed
+connections-create-name-collisions-across-kinds
+platform-lead-recycle-guards-lineage-and-chain
+worker-run-gate-failure-nudge-reaches-the-worker
+companion-decision-resolve-confirm-flow
+contract-responses-platform
+contract-tools-list-worker
+e2e-connections-api-key-header-and-host-rules
+e2e-settings-project-repos-and-reference-repos
+profiles-edit-reset-and-adopt-guards
+merge-quarantine-clear-by-id-and-by-path
+orch-escalation-and-refusals
+worker-spawn-report-merge
+platform-agent-clone-and-profile-assign
+rest-task-relations
+session-diff-of-worker-branch
+session-hook-token-required
+tasks-requests-reads-and-decision-index
+
+PASS  project-links-lifecycle  a link joins two distinct existing projects once, is listed, and deleting it is idempotent  (11 checks, 2534ms)
+PASS  project-purge-archived-only-and-confirmed  an archived project can be purged only with its exact name, after a preview, and an active or unknown one is refused  (10 checks, 221ms)
+PASS  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 114ms)
+PASS  platform-lead-recycle-guards-lineage-and-chain  recycle_me refuses a blank continuation without tearing anything down, a second recycle of the same Lead, hands over a gen+1 successor that inherits the warm-up and the handoff, chains to gen+2, and a second Lead cannot be spawned beside the successor  (17 checks, 20791ms)
+PASS  worker-run-gate-failure-nudge-reaches-the-worker  a worker gate that outlasts the sync wait and then fails pushes exactly one failure nudge naming the op id into the worker's own session  (4 checks, 47118ms)
+PASS  companion-decision-resolve-confirm-flow  decision_resolve needs the owner's own turn, proposes a confirm code the owner must type back, then resolves the request as the owner's answer, stays warm for ordinary decisions, and refuses an option, a note or a project it was not given  (22 checks, 36851ms)
+PASS  contract-responses-platform  the platform lead's list, project, task, template, skill and config tools answer with their full pinned response shapes  (14 checks, 7850ms)
+PASS  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 6848ms)
+PASS  e2e-connections-api-key-header-and-host-rules  apiKeyHeader is stored, validated and cleared on an api-key connection only; a URL-shaped host is refused naming the scheme; plain http is an explicit opt-in  (22 checks, 80ms)
+PASS  e2e-settings-project-repos-and-reference-repos  project PATCH validates reference repos and registered repos; create refuses a bad reference repo by name  (22 checks, 937ms)
+PASS  profiles-edit-reset-and-adopt-guards  a bundled profile edit is validated and marks it customized, reset restores it, and bundled-only operations refuse a user profile  (21 checks, 1888ms)
+PASS  merge-quarantine-clear-by-id-and-by-path  a latch is cleared by its id or by its recorded repo path (never by a wrong one), each answer names what was lifted, and a later raise on the same repo latches and clears again  (15 checks, 107201ms)
+PASS  orch-escalation-and-refusals  platform_escalate files a card on the Platform board and escalation_status tracks it; inbox_pull, resume_doc_check and recycle_reattempt answer or refuse as documented  (9 checks, 6183ms)
+PASS  worker-spawn-report-merge  a manager spawns a worker on a card; its done report moves the card to review; the confirmed merge lands one conventional commit and retires the worker  (18 checks, 36101ms)
+PASS  platform-agent-clone-and-profile-assign  agent_clone and agent_clone_batch copy an agent across projects and refuse a human-only rig; profile_assign binds a rig and refuses elevated or human-only ones  (19 checks, 7485ms)
+PASS  rest-task-relations  task parent/blockedBy relations are validated and reported  (3 checks, 244ms)
+PASS  session-diff-of-worker-branch  a worker's diff shows its committed change as a patch, a session with no branch is 404, and an unknown session is 404  (7 checks, 7515ms)
+PASS  session-hook-token-required  POST /internal/hook refuses a missing or wrong per-session token  (3 checks, 5114ms)
+PASS  tasks-requests-reads-and-decision-index  task_requests_list and task_request_get read a card's Requests without consuming them and scope by task and project, and decisions_for indexes the anchors and records in the project's own repo  (19 checks, 12018ms)
+
+19/19 scenarios green, 264 checks, 0 skipped
+CHUNK 2/16 EXIT=0

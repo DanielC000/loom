@@ -1,0 +1,27 @@
+# normal RAM-gated run; selftest=judge\tools\reap-engines-selftest.mjs; started 2026-12-01T04:38:16.627Z; FreePhysicalMemory=2665004 KB
+burner pids: none
+--- selftest output ---
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: an unread pid created 1 ms after the boot is never killed (stuck inside the margin, dropped as recycled beyond it)
++ actual - expected
+
+  [
+    true,
++   true
+-   false
+  ]
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/88a388b4632f/judge/tools/reap-engines-selftest.mjs:272:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ true, true ],
+  expected: [ true, false ],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v22.16.0
+--- end ---
+exit=1 elapsed=77s burners left alive=0

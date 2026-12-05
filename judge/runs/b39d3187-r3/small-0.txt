@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=3766096KB min=2621440KB waited=0s at 2026-12-01T22:38:50.596Z
+(node:24428) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+[shard 0] (node:20872) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 0] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1] (node:37644) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 1] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 0] PASS  merge-solo-confirm-does-not-count-the-daemons-own-main-union-as-unreviewed-work  when main moves after the review the confirm unions main into the worker's branch itself and still lands, keeping the commit main gained  (4 checks, 35632ms)
+[shard 1] PASS  manager-checkout-refuses-everything-after-main-moves-outside-loom-and-files-one-alert-per-episode  after a commit is made on main outside Loom, project_checkout_branch refuses both the same branch and another trusted one, leaves canonical on main, files a single HIGH mainline_moved_outside_loom alert across repeated refusals, and accepts the retry once the owner's reset has adopted main's new tip  (13 checks, 36224ms)
+[shard 0]         > callSettled fsgit.mjs:66<-b1-fsgit-r4-gatetip.mjs:60 worker_merge_confirm: answered 5184ms
+[shard 1]         > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:92 merge_batch: answered 6207ms
+[shard 1]         > callSettled b1-fsgit-r5-latelanding.mjs:96<-runner.mjs:280 merge_batch: answered 203ms
+[shard 1]         > callSettled b1-fsgit-r5-latelanding.mjs:101<-runner.mjs:280 merge_batch: answered 255ms
+[shard 1] PASS  merge-batch-keeps-reporting-a-retained-branch-held-after-its-branch-is-deleted-by-hand  a branch a batch retained is reported held, not started, with a reason naming worker_merge and that its commits were never gated, in a later batch, and still so once its branch ref was deleted by hand, with main unmoved  (9 checks, 53367ms)
+[shard 1] PASS  mcp-companion-board-create-accepts-a-title-quoted-from-the-last-five-owner-turns-and-no-older  a card title that is a verbatim piece of one of the owner's last five turns (the current one counting) is proposed even when the current turn does not hold it, the turn sixth from the end is out of the window and refused with the verbatim error, text the owner never said is refused, and a title typed in the current turn still proposes  (9 checks, 26412ms)
+[shard 1] PASS  worker-run-gate-pins-the-test-concurrency-env  the gate command a worker's run_gate runs sees exactly three test lanes in its environment  (3 checks, 27872ms)
+[shard 1] PASS  worker-spawn-report-merge  a manager spawns a worker on a card; its done report moves the card to review; the confirmed merge lands one conventional commit and retires the worker  (18 checks, 31278ms)
+[shard 1] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+[shard 0]         > callSettled fsgit.mjs:66<-b1-fsgit-r4-gatetip.mjs:84 worker_merge_confirm: answered 2806ms
+[shard 0]         > callSettled fsgit.mjs:66<-b1-fsgit-r4-gatetip.mjs:86 worker_merge_confirm: answered 77ms
+[shard 0] PASS  merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back  a gate that commits and resets back (branch-ref round trip) or detaches, commits and checks the branch out again (HEAD-only round trip) is refused as gateTipMoved movedAndBack with gated equal to live, while a no-op reset passes, a HEAD move that never returns is refused as head-off-branch and not as a round trip, and a failing gate that did the round trip is not stamped or cached  (13 checks, 151479ms)
+[shard 0] PASS  report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one  a manager asleep holds the copies of a worker's progress report and its later done report; reading the latest report with worker_report_get drops only that copy, an unrelated queued message survives, reading the earlier report by id drops that copy too, re-reading changes nothing, the dropped copies' stored messages are marked handed off, and a third worker's unread report still reaches the manager  (18 checks, 97793ms)
+[shard 0] PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 105790ms)
+[shard 0]         > callSettled contract-landings.mjs:28<-runner.mjs:280 worker_merge_confirm: answered 5150ms
+[shard 0] PASS  contract-solo-landing-commit-message  a solo-landed worker branch becomes one squash commit whose full message (card title subject, worker-commit body, reserved trailers) is pinned  (3 checks, 32951ms)
+[shard 0] PASS  session-manager-and-worker-role-guards  a second live manager on one agent is a 409, and a worker cannot be ended by the human composer route  (5 checks, 14489ms)
+[shard 0] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+11/11 scenarios green, 96 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries (2 shards)
+EXIT=0

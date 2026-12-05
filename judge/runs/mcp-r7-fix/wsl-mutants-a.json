@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2670-gate-history-ignores-the-fields-list",
+  "firstPass": "killed",
+  "scenario": "mcp-fields-projection-gate-history-keeps-exactly-the-asked-keys-pages-from-the-full-set-and-ignores-an-unknown-name-and-never-adds-an-id",
+  "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"batchBranches\",\"batchForfeited\",\"batched\",\"branch\",\"branchCount\",\"concurrentGa",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"batchBranches\",\"batchForfeited\",\"batched\",\"branch\",\"branchCount\",\"concurrentGa",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"batchBranches\",\"batchForfeited\",\"batched\",\"branch\",\"branchCount\",\"concurrentGa",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-25T07:08:09.058Z"
+ },
+ {
+  "id": "m2671-gate-history-never-points-at-a-next-page",
+  "firstPass": "killed",
+  "scenario": "mcp-fields-projection-gate-history-keeps-exactly-the-asked-keys-pages-from-the-full-set-and-ignores-an-unknown-name-and-never-adds-an-id",
+  "check": "(3) a one-row page of a projection still counts the whole set and points at the next page -- expected [2,1,[{\"outcome\":\"reject\"}]] got [2,null,[{\"outcome\":\"reject\"}]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) a one-row page of a projection still counts the whole set and points at the next page -- expected [2,1,[{\"outcome\":\"reject\"}]] got [2,null,[{\"outcome\":\"reject\"}]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) a one-row page of a projection still counts the whole set and points at the next page -- expected [2,1,[{\"outcome\":\"reject\"}]] got [2,null,[{\"outcome\":\"reject\"}]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-25T07:08:09.058Z"
+ },
+ {
+  "id": "m2672-gate-history-projection-adds-the-session-id",
+  "firstPass": "killed",
+  "scenario": "mcp-fields-projection-gate-history-keeps-exactly-the-asked-keys-pages-from-the-full-set-and-ignores-an-unknown-name-and-never-adds-an-id",
+  "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"durationMs\",\"outcome\",\"sessionId\"],[\"durationMs\",\"outcome\",\"sessionId\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"durationMs\",\"outcome\",\"sessionId\"],[\"durationMs\",\"outcome\",\"sessionId\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) every row's keys are exactly the two asked for -- expected [[\"durationMs\",\"outcome\"],[\"durationMs\",\"outcome\"]] got [[\"durationMs\",\"outcome\",\"sessionId\"],[\"durationMs\",\"outcome\",\"sessionId\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-25T07:08:09.058Z"
+ }
+]

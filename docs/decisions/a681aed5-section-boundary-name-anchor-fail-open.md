@@ -1,0 +1,24 @@
+# a681aed5 — section-boundary must anchor on heading DEPTH, never a heading's NAME
+
+## Narrative
+
+`packages/daemon/scripts/rotation-gate.mjs` (the original resume-doc rotation checker) anchored the LIVE-COMMITMENTS-style section's END boundary on a heading's NAME. Once that heading was renamed, the boundary lookup silently fell back to end-of-file, sweeping in an unrelated trailing numbered list and INFLATING the counted-item total. This fails OPEN: a doc that had actually lost real commitments could still read as passing, because the inflated count from the swept-in unrelated list happened to clear the floor.
+
+`rotation-check.ts` is a fresh TypeScript port of the same algorithm (card 1069c8e1) and does not automatically inherit any bug the script already fixed, so this port carries a regression test proving it reproduces the fix, not the bug. `findSectionBoundary` (in `rotation-check.ts`) anchors the section's end STRUCTURALLY by markdown heading DEPTH instead: the first line at or after the section start whose heading level is <= the section heading's own level ends the section, regardless of that heading's name or wording. A deeper heading (e.g. a sub-note nested inside the section) does not prematurely end it; a shallower or same-level heading ends it even if its name has changed. "Same level or shallower" is what gets both cases right.
+
+Re-pointing the original search at a DIFFERENT specific heading name (a patch that keeps the name-based approach but updates the literal string) was rejected as insufficient: it would only relocate the same defect to a new string the next rewrite is just as free to delete or rename. The fix instead drops the dependence on any heading NAME entirely, rather than choosing a better one.
+
+## Do not
+
+- Do not anchor a section boundary on a heading's NAME/text — a rename silently reopens the fail-open behavior this fix closes.
+- Do not treat a `rotation-check.ts` regression test for this bug as optional — it is the proof this TypeScript port did not reintroduce a bug already fixed once in `rotation-gate.mjs`.
+
+## Decision B — the same peer review also restored `MGR122-FLOOR` (rotation-gate.mjs)
+
+RESTORE 2026-09-02, same day, same card: `MGR122-FLOOR` was put BACK into `rotation-gate.mjs`'s `MARKERS` list (11 → 12) after a peer objection to card `bcd3f690`'s bare cut. The peer agreed the announce obligation `MGR122-FLOOR` protected is genuinely retired, but objected that removing the marker AND the matching §LIVE COMMITMENTS numbered item in the same change left NOTHING durable carrying the rule — and had a fresh first-party incident showing exactly this class of loss (a marker-enforcing rotation script is what caught an unrelated rule silently dropped from a DIFFERENT resume doc that same hour). `bcd3f690` otherwise stands unchanged: the floor stays at 12 (see `bcd3f690`/`34a6f07e` for the floor-value lifecycle), and `MY-PEER-SEND-LEDGER`/`ANNOUNCE-CANNOT-CARRY-A-SHA` stay retired. The restored token is cheap to carry — it's already §LIVE COMMITMENTS item 14 in the live doc, and satisfiable via `--rules` from the non-rotating `Orchestrator Rules.md` too. One honest limit noted at the time: a COUNT floor on the LIVE COMMITMENTS section protects how many items survive, never that any SPECIFIC item (like this one) is among them — only a named marker does that.
+
+The SAME peer review also surfaced why the section-boundary bug documented above (the `## Narrative` section) was found in the first place: `countLiveCommitments`'s heading search and the `MARKERS` list both depended, independently, on the SAME retired heading name (`"my-peer-send-ledger"`) — one as a marker token, one as a literal substring the boundary search matched on. Retiring the marker token in `bcd3f690` never touched the separate boundary-search coupling, so once the vault doc dropped that heading (replacing it with `§PEER-CHANNEL`), the boundary search fell back to end-of-file — harmless that day only because nothing else in the doc happened to hold a numbered list below the section. This is the specific incident that instantiates the general "anchor on depth, never name" fix above: the same retired name broke TWO independent mechanisms in this one script, not just one.
+
+## Source
+
+Inline JSDoc in `packages/daemon/src/orchestration/rotation-check.ts` (file header, `findSectionBoundary`'s own doc), as of this tranche's HEAD, prior to compression. Extracted by card `1c247269` (tranche 1 on `orchestration/rotation-check.ts`). Decision B is condensed/paraphrased from the inline file-header comment ("RESTORE 2026-09-02" / "RE-ANCHOR 2026-09-02") in `packages/daemon/scripts/rotation-gate.mjs`, as of base sha `79bf901d` — this section's wording is NOT a verbatim quote of the source comment. Extracted by card `7a4c54f3` (tranche 1 on `packages/daemon/scripts/rotation-gate.mjs`).

@@ -1,0 +1,57 @@
+RAM-GATE FreePhysicalMemory=1875524KB min=524288KB waited=1s at 2026-12-05T14:40:48.093Z
+# command: nice -n 10 cargo test -j 4 --locked <filter> per mutant
+# source sha: 83a79697decdf562fd385b55ff2c587849f38564
+== fmt
+fmt exit=0
+== clippy
+    Checking loom v0.0.0 (<home>/loom-judge/r-be6d735f-q1485729369/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 23.23s
+clippy exit=0
+== test
+test result: ok. 284 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.45s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 435 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.05s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test exit=0
+== mutants
+TREE BEFORE (index crates): c0efc326d51df643 bacc4a412a6a6cd0
+m34 drop-the-containment-that-refuses-device-names KILLED exit=101 file=crates/loom-gateway/src/vault_guard.rs
+   test vault_guard::tests::a_link_that_leaves_the_vault_is_refused_and_one_that_stays_is_served ... FAILED
+   > thread 'vault_guard::tests::a_link_that_leaves_the_vault_is_refused_and_one_that_stays_is_served' (2125539) panicked at crates/loom-gateway/src/vault_guard/tests.rs:77:9:
+   > assertion `left == right` failed: a directory link out of the vault
+   >   left: Some("sibling")
+   >  right: None
+m35 archive-does-not-read-the-body PATCH-FAILED
+m36 restore-does-not-read-the-body PATCH-FAILED
+m37 permanent-does-not-read-the-body PATCH-FAILED
+m38 link-delete-does-not-read-the-body PATCH-FAILED
+m39 a-dotdot-past-the-root-is-clamped-not-refused KILLED exit=101 file=crates/loom-gateway/src/vault_guard.rs
+   test vault_guard::tests::a_dotdot_that_would_climb_above_the_root_is_refused_before_any_file_is_touched ... FAILED
+   > thread 'vault_guard::tests::a_dotdot_that_would_climb_above_the_root_is_refused_before_any_file_is_touched' (2125893) panicked at crates/loom-gateway/src/vault_guard/tests.rs:181:9:
+   > assertion `left == right` failed: ..
+   >   left: Some("/")
+   >  right: None
+m40 the-tree-order-never-folds-case KILLED exit=101 file=crates/loom-gateway/src/vault_guard.rs
+   test vault_guard::tests::the_windows_order_folds_case_with_an_ordinal_tie_break_and_the_unix_order_does_not ... FAILED
+   > thread 'vault_guard::tests::the_windows_order_folds_case_with_an_ordinal_tie_break_and_the_unix_order_does_not' (2126226) panicked at crates/loom-gateway/src/vault_guard/tests.rs:196:5:
+   > assertion `left == right` failed
+   >   left: ["UPPER.MD", "Zed.md", "apple.md", "note.MD", "note.md"]
+   >  right: ["apple.md", "note.MD", "note.md", "UPPER.MD", "Zed.md"]
+m41 a-delete-never-tells-the-viewport-about-questions KILLED exit=101 file=crates/loom-gateway/src/project_routes.rs
+   test project_routes::tests::a_delete_that_removed_a_question_tells_the_viewport_and_one_that_removed_none_does_not ... FAILED
+   > thread 'project_routes::tests::a_delete_that_removed_a_question_tells_the_viewport_and_one_that_removed_none_does_not' (2126538) panicked at crates/loom-gateway/src/project_routes/tests.rs:365:5:
+TREE AFTER (index crates): c0efc326d51df643 bacc4a412a6a6cd0
+A  .cargo/config.toml
+A  .gitattributes
+A  .github/ISSUE_TEMPLATE/bug_report.md
+A  .github/ISSUE_TEMPLATE/config.yml
+A  .github/ISSUE_TEMPLATE/feature_request.md
+A  .github/PULL_REQUEST_TEMPLATE.md
+A  .github/workflows/ci.yml
+A  .github/workflows/judge-remote.yml
+A  .github/workflows/pages.yml
+A  .github/workflows/release.yml
+DONE
+EXIT=0

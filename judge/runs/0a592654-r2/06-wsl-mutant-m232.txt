@@ -1,0 +1,5 @@
+tree=t-1 judge-code sha=772a5e77 (git archive, core.eol=lf); whole-tree CR bytes: 7 files only (spikes/pty-host/corpus/*.bin, install.ps1), 0 in judge/ and packages/ text; git version 2.34.1 node=v22.22.1; mutant m232-clear-by-id
+OK   m232-clear-by-id-drops-the-id  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-id-and-by-path: x clearing an id nothing is latched under lifts nothing and echoes the id -- expected [200,{"ok":true,"wasQuarantined":false,"id":"0000000000000000000  440s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

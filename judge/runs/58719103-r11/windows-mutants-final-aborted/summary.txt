@@ -1,0 +1,9 @@
+BAD  m3095-a-held-gate-notice-is-written-into-the-busy-worker-at-once  exit=1  UNMUTATED-RED (first pass killed by db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake: x the notice's first bytes reach the worker's terminal only after its sleeping turn has ended, none having been written into the turn -- ["boot","hook)  243s
+BAD  m2317-a-gate-notice-handed-over-at-once-leaves-the-fallback-wake-pending  exit=3221225794  SURVIVED  0s
+BAD  m2298-a-held-gate-notice-leaves-the-fallback-wake-pending  exit=3221225794  SURVIVED  0s
+BAD  m2299-a-gate-notice-never-cancels-the-fallback-wake  exit=3221225794  SURVIVED  0s
+BAD  m2300-a-gate-notice-cancels-every-wake-of-the-worker  exit=3221225794  SURVIVED  0s
+BAD  m2301-a-gate-notice-cancels-only-the-wakes-set-before-the-gate  exit=3221225794  SURVIVED  0s
+
+0/6 mutants killed (rule-3 confirmed) [0 confirmed, 0 unconfirmed, 0 order-dependent, 1 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

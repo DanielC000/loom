@@ -1,0 +1,28 @@
+sourceTree=68bafaf02fd0fcd4f8cb3625f0027425c23ea826
+completeness=UNCHECKED, a --tree run has no request to plan from
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4201-the-seed-ignores-the-asset-directory-override	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4202-the-store-ignores-the-asset-directory-override	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4203-the-boot-records-no-base-snapshot-of-a-reference-file	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4204-the-retire-removes-an-edited-retired-skill	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4205-the-retire-removes-a-retired-name-that-is-shipped-again	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4206-the-retire-leaves-the-base-snapshot-behind	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4207-the-fast-forward-advances-an-edited-skill	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4208-the-fast-forward-compares-bytes-not-text	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4209-the-seed-overwrites-an-existing-skill-md	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4210-the-seed-backfills-no-file-into-a-seeded-skill	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4211-a-hollow-skill-directory-is-not-reseeded	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4212-control-identity-fsgit-r13-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4213-the-seed-reads-the-wrong-default-asset-directory	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4214-the-boot-never-runs-the-fast-forward	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4215-the-fast-forward-advances-an-edited-reference-file	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4216-no-reference-file-advances-when-skill-md-has-no-update	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4217-a-reference-file-is-compared-byte-for-byte	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4218-the-reset-leaves-the-base-of-a-reference-file-behind	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4219-the-adopt-guard-ignores-a-pending-reference-update	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4220-an-advanced-reference-file-leaves-no-backup	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4221-a-binary-file-gets-a-base-snapshot	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4222-a-store-only-file-gets-a-base-snapshot	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4223-an-edited-reference-file-reads-as-an-edited-skill-md	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset
+linux-m4224-control-identity-fsgit-r13-reference-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b040ef32b4f68c950c97eaea5d9784845ef91033	run=unset.unset

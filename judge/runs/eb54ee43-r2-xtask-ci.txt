@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=2386180KB min=524288KB waited=1s at 2026-12-04T12:41:09.976Z
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+judgebox run, commit de3c33a321acd2d599768d6d2a20b0e0ef6a6dd8 tree 4660f1d57da62bf2197d068cafe8b60e0879fda9 (card eb54ee43, cargo --locked xtask ci, fresh git archive, nice 10)
+MEM MemAvailable:   11489016 kB
+xtask check: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+xtask ci: ok
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+EXIT-xtask=0
+EXIT=0

@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=3093764KB min=2621440KB waited=1s at 2026-12-02T14:02:21.224Z
+OK   m4036-the-linked-fixes-line-names-a-six-character-id  exit=1  killed (rule-3 confirmed) by pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones: x the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wordin  138s
+OK   m4037-the-lead-never-refreshes-its-linked-fixes  exit=1  killed (rule-3 confirmed) by pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones: x the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wordin  82s
+OK   m4041-a-message-arriving-in-the-unconfirmed-gap-is-submitted-at-once  exit=1  killed (rule-3 confirmed) by pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it: x (setup) a message that arrives after the Enter, while the engine has not confirmed, is not delivered -- expected false got true  582s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

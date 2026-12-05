@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-not-the-missing-report  a worker that never called worker_report, whose own branch sits in a running merge gate, draws the fyi notice naming that gate and saying no action is needed and not the did-NOT-report one, while a never-reported worker with no merge in flight draws the did-NOT-report notice  (17 checks, 70069ms)
+        x (a) one notice for the never-reported worker whose branch is in its merge gate -- expected 1 got 0
+        x (a) the notice rode the idle manager's next real turn inside the fyi block -- ["MARK-20560-mx1w8aes-3"]
+        x (a) it names the merge gate op and its running phase
+        x (a) it says no action is needed and ends with its own closing sentence
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 17 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:20560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-not-the-missing-report: kept /tmp/judge-failures/idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-1795960066313.log
+
+EXIT=1

@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-boot-fans-the-grants-of-a-profile-out-to-its-agents-once-keeping-only-what-each-project-reaches  a database that still holds credential grants on its profiles and none on its agents is migrated at boot so each agent holds its profile's connections and capabilities united with its own, minus connections scoped to another project and with a capability's cross-project binding stripped but its slug kept, the summary records the moved, dropped, stripped and dangling grants and the orphan profile, a null-role profile's fanned-out grants are recorded as exempt, and a second boot changes nothing  (22 checks, 5727ms)
+        x a project-two agent keeps the capability by slug with its project-one binding stripped, and loses project one's connection -- expected [["ebecf9e7-d443-4bc4-924f-cf051040d1e3","8f2cedb2-9072-45c0-a557-ab37b30f0415","conn-ghost-deleted"],[{"slug":"cap-x"},{"slug":"cap-y"}]] got [["ebecf9e7-d443-4bc4-924f-cf051040d1e3","8f2cedb2-9072-45c0-a557-ab37b30f0415","conn-ghost-deleted"],[{"slug":"cap-x","connectionId":"3ff3b629-3ac7-46af-ab42-5b30f1aac0e3"},{"slug":"cap-y"}]]
+        x the summary records the project-two agent's dropped connection and stripped capability binding -- expected [[{"kind":"connection","connectionId":"3ff3b629-3ac7-46af-ab42-5b30f1aac0e3"}],[{"slug":"cap-x","connectionId":"3ff3b629-3ac7-46af-ab42-5b30f1aac0e3"}]] got [[{"kind":"connection","connectionId":"3ff3b629-3ac7-46af-ab42-5b30f1aac0e3"}],[]]
+
+0/1 scenarios green (stopped at first red: --bail), 22 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:6712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

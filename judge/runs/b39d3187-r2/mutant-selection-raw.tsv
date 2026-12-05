@@ -1,0 +1,83 @@
+m49-merge-batch-of-one-assembles	orch-merge-batch	unrecorded
+m96-merge-gate-interval-never-due	merge-gate-interval-and-ungated	unrecorded
+m97-merge-gate-off-still-gates	merge-gate-runs-refuses	unrecorded
+m98-confirmed-merge-skips-the-gate	merge-gate-runs-refuses	unrecorded
+m99-ungated-landing-check-skipped	merge-gate-interval-and-ungated	other-line orch-worker-tools.mjs:67
+m119-squash-refusal-drops-git-error	merge-confirm-behind	unrecorded
+m190-worktree-conflict-never-detected	merge-review-diff-green	unrecorded
+m186-confirm-keeps-the-landed-worktree	merge-review-diff-green	unrecorded
+m187-green-periodic-gate-keeps-the-ungated-counter	merge-gate-interval-counter	unrecorded
+m188-batch-lands-on-a-red-gate	batch-merge-red-gate	other-line b1-merge.mjs:126
+m196-default-merge-review-leaks-the-patch	merge-review-diff-green	unrecorded
+m197-green-gate-keeps-the-last-failure	merge-gate-interval-owed	unrecorded
+m198-red-periodic-gate-owes-nothing	merge-gate-interval-owed	unrecorded
+m199-gate-next-owes-nothing	merge-gate-interval-owed	unrecorded
+m226-docs-only-diff-is-no-longer-inert	merge-gate-skips-a-docs-only	unrecorded
+m247-quarantine-family-control	merge-quarantine-	unrecorded
+m242-batch-index-lock-refusal-unflagged	merge-quarantine-batch-present-index-lock	unrecorded
+m245-batch-index-lock-outcome-is-cached	merge-quarantine-batch-present-index-lock	unrecorded
+m251-owed-gate-ignored-under-a-wide-interval	merge-gate-red-owed-gate-forces	unrecorded
+m252-batch-stamps-the-trailer-on-every-landed-commit	batch-merge-red-gate-conflict	other-line b1-merge.mjs:119
+m253-batch-lands-newest-work-first	batch-merge-lands-oldest	other-line b1-merge.mjs:151
+m254-batch-ignores-main-moving-during-the-gate	batch-merge-lands-oldest	other-line b1-merge.mjs:193
+m255-batch-accepts-a-content-merge-commit	batch-merge-lands-oldest	ON-CHANGED-LINE b1-merge.mjs:170
+m256-batch-drops-a-main-forward-merge	batch-merge-lands-oldest	other-line b1-merge.mjs:158
+m3561-merge-confirm-marks-every-fresh-run-as-an-identity-mismatch	pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated	other-line b1-pty-r3-merge.mjs:112
+m3562-merge-confirm-fresh-run-drops-the-cached-verdict-identity	pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated	other-line b1-pty-r3-merge.mjs:116
+m3563-merge-confirm-fresh-run-drops-the-current-identity	pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated	other-line b1-pty-r3-merge.mjs:112
+m3564-batch-settle-note-counts-no-candidate-as-routed	batch-merge-lands-oldest-work-first	other-line b1-merge.mjs:193
+m3565-forfeited-batch-gate-status-claims-the-batch-landed	batch-merge-lands-oldest-work-first	other-line b1-merge.mjs:190
+m3566-red-batch-gate-is-recorded-as-a-pass	batch-merge-red-gate-conflict-drop-order-and-authorship	other-line b1-merge.mjs:126
+m316-batch-landing-trailer-order-swapped	contract-batch-landing	unrecorded
+m317-batch-landing-trailers-off-for-the-primary-repo	contract-batch-landing	unrecorded
+m668-merge-batch-open-to-foreign-workers	mcp-merge-by-a-foreign-manager	unrecorded
+m667-merge-review-open-to-any-manager	mcp-merge-by-a-foreign-manager	unrecorded
+m669-merge-confirm-open-to-any-manager	mcp-merge-by-a-foreign-manager	unrecorded
+m2673-solo-landing-stamps-no-gate-op-id	mcp-merge-gate-provenance	unrecorded
+m2674-solo-landing-stamps-no-gated-head	mcp-merge-gate-provenance	unrecorded
+m1242-edited-worktree-is-removed-after-a-landing	merge-batch-retains-a-worktree-edited-during-the-gate	unrecorded
+m1370-solo-landing-writes-no-started-marker	db-landing-writes	unrecorded
+m1371-solo-landing-marker-names-a-branch	db-landing-writes	unrecorded
+m1372-batch-landing-marker-is-not-marked-as-a-batch	db-landing-writes	unrecorded
+m2304-the-merge-done-event-names-no-landed-commit	db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-again-adds-none	unrecorded
+m2120-a-moved-branch-tip-after-the-gate-is-not-refused-before-the-squash	merge-confirm-refuses-a-pass-when-a-commit-landed-on-the-branch-during-the-gate	other-line b1-fsgit-r4-gatetip.mjs:28
+m2121-a-branch-that-left-the-gated-commit-and-came-back-is-not-refused	merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back	other-line b1-fsgit-r4-gatetip.mjs:55
+m2122-a-round-trip-refusal-is-never-labelled-moved-and-back	merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back	other-line b1-fsgit-r4-gatetip.mjs:56
+m2129-the-verdict-identity-ignores-the-main-tip	merge-confirm-replays-a-rejection-only-while-nothing-it-depends-on-moved	other-line b1-fsgit-r4-verdicts.mjs:71
+m2130-a-squash-refusal-is-replayed-from-the-cache	merge-confirm-replays-a-rejection-only-while-nothing-it-depends-on-moved	other-line b1-fsgit-r4-verdicts.mjs:91
+m2131-a-canonical-index-lock-refusal-is-replayed-from-the-cache	merge-confirm-never-replays-a-failure-earned-while-the-branch-or-head-moved-or-a-refusal-for-a-canonical-index-lock	other-line b1-fsgit-r4-verdicts.mjs:143
+m2133-a-gate-tip-moved-refusal-is-replayed-from-the-cache	merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back	other-line b1-fsgit-r4-gatetip.mjs:61
+m2137-a-workers-session-trailer-is-not-stripped	merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip	other-line b1-fsgit-r4-batch.mjs:102
+m2138-stripped-session-trailers-are-not-counted	merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip	ON-CHANGED-LINE b1-fsgit-r4-batch.mjs:103
+m2139-a-tip-that-would-land-unreadable-is-landed	merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip	other-line b1-fsgit-r4-batch.mjs:100
+m2140-a-form-feed-only-first-paragraph-is-predicted-blank	merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip	other-line b1-fsgit-r4-batch.mjs:100
+m2152-a-gate-identity-void-is-never-flagged	merge-confirm-never-replays-a-failure-earned-while-the-branch-or-head-moved-or-a-refusal-for-a-canonical-index-lock	recorded-label-not-found
+m2166-a-batch-candidate-cut-from-another-lineage-is-not-set-aside-before-assembly	merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest	unrecorded
+m3034-landing-a-worker-no-longer-drops-its-queued-report-copies	report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker	unrecorded
+m3035-landing-a-worker-drops-every-workers-queued-report-copies	report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker	unrecorded
+m3036-the-copies-a-landing-drops-leave-their-stored-messages-unhandled	report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker	unrecorded
+m3040-a-batch-landing-no-longer-drops-the-landed-workers-queued-report-copies	report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker	unrecorded
+m3056-a-landing-hands-the-dropped-report-copies-off-latest-first	report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker	unrecorded
+m3057-a-landing-also-drops-the-queued-messages-that-carry-no-report-id	report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker	unrecorded
+m1895-landing-a-worker-drops-no-report-note	pty-landing-a-worker-drops-every-queued-report-note-of-that-worker-and-no-others-and-a-review-drops-none	unrecorded
+m1896-landing-a-worker-drops-every-workers-report-notes	pty-landing-a-worker-drops-every-queued-report-note-of-that-worker-and-no-others-and-a-review-drops-none	unrecorded
+m2207-rejection-note-leaves-out-the-steps-line	pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note	unrecorded
+m2208-rejection-note-never-says-the-failing-line-is-one-of-several	pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note	unrecorded
+m2209-rejection-note-leaves-out-the-gate-output-tail	pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note	unrecorded
+m2210-rejection-note-with-no-marker-claims-a-failing-test	pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note	unrecorded
+m2211-repeat-rejection-of-the-same-commit-notifies-again	pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs	other-line b1-pty-r3-merge.mjs:118
+m2212-rejection-for-a-done-card-still-notifies	pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs	other-line b1-pty-r3-merge.mjs:131
+m2213-rejection-dedupe-ignores-which-commit-failed	pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs	other-line b1-pty-r3-merge.mjs:124
+m2218-rejection-note-names-no-failing-test-after-its-label	pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note	unrecorded
+m1897-reviewing-a-branch-drops-its-report-notes	pty-landing-a-worker-drops-every-queued-report-note-of-that-worker-and-no-others-and-a-review-drops-none	unrecorded
+m2235-gate-child-gets-no-project-work-dir	pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off	unrecorded
+m2236-every-gate-child-gets-the-same-op-id	pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off	unrecorded
+m2237-gate-stamp-drops-the-callers-own-env-override	pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off	unrecorded
+m2238-gate-child-env-override-clobbers-the-git-prompt-guard	pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off	unrecorded
+m2339-merge-rejection-note-carries-no-trigger-line	pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches	unrecorded
+m2340-worker-gate-failed-note-carries-no-trigger-line	pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches	unrecorded
+m2341-trigger-line-names-cards-watching-other-test-files	pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches	unrecorded
+m2342-trigger-line-says-logs-expire-by-elapsed-time	pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches	unrecorded
+m2345-gate-child-work-dir-is-the-project-worktree-root	pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off	unrecorded
+m2512-out-of-band-landing-does-not-silence-the-rejection-note	pty-merge-whose-gate-lands-the-branch-itself-and-fails-records-the-rejection-but-tells-the-manager-nothing	unrecorded
+m2513-every-rejection-note-is-silenced	pty-merge-whose-gate-lands-the-branch-itself-and-fails-records-the-rejection-but-tells-the-manager-nothing	unrecorded

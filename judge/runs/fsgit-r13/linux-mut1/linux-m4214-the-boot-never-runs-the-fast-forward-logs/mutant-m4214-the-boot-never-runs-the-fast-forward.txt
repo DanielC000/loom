@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one  a boot advances a skill whose copy equals its base (up to line endings and trailing blanks) to the shipped text, leaves an edited copy byte for byte with its update pending, and a second boot changes nothing  (7 checks, 3272ms)
+        x (pristine) the copy is now the shipped text -- expected "---\nname: pristine\ndescription: pristine desc\n---\n\n# pristine\n\nLine one.\nNEW doctrine A.\nLine two.\nNEW doctrine B." got "---\nname: pristine\ndescription: pristine desc\n---\n\n# pristine\n\nLine one.\nLine two."
+        x (pristine) every line the new text added is in the served copy -- expected [] got ["NEW doctrine A.","NEW doctrine B."]
+        x (pristine) it reads pristine with no update pending -- expected {"customized":false,"updateAvailable":false} got {"customized":false,"updateAvailable":true}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:759752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one: kept /tmp/judge-failures/skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-ed-1796261011619.log
+
+EXIT=1

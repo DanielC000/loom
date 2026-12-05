@@ -1,0 +1,12 @@
+tree sha: f62e7b5d
+all files with a CR (binary included), outside node_modules and .git: 31
+of those, text files (grep -I):
+./spikes/pty-host/corpus/windows-plan.bin
+./spikes/pty-host/corpus/linux-acceptEdits.bin
+./spikes/pty-host/corpus/linux-auto.bin
+./spikes/pty-host/corpus/linux-plan.bin
+./spikes/pty-host/corpus/windows-acceptEdits.bin
+./spikes/pty-host/corpus/windows-auto.bin
+./install.ps1
+CR files under judge/:
+judge/fixtures/slice/loom.db

@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled fsgit.mjs:66<-b1-fsgit-r4-gatetip.mjs:60 worker_merge_confirm: answered 75ms
+        > callSettled fsgit.mjs:66<-b1-fsgit-r4-gatetip.mjs:84 worker_merge_confirm: answered 74ms
+        > callSettled fsgit.mjs:66<-b1-fsgit-r4-gatetip.mjs:86 worker_merge_confirm: answered 75ms
+FAIL  merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back  a gate that commits and resets back (branch-ref round trip) or detaches, commits and checks the branch out again (HEAD-only round trip) is refused as gateTipMoved movedAndBack with gated equal to live, while a no-op reset passes, a HEAD move that never returns is refused as head-off-branch and not as a round trip, and a failing gate that did the round trip is not stamped or cached  (13 checks, 155217ms)
+        x (H) never cached: the re-call re-gates for real and merges the gated commit alone -- expected [1,null,true,true,false] got [0,true,false,false,false]
+        x (M) never cached: the re-call runs the gate again -- expected [2,null,false] got [1,true,false]
+        x (M) control: an ordinary FAIL at an unchanged tip is replayed from the cache (servedFromCache), no third gate run -- expected [2,false,true] got [1,false,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:26760) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back: kept <home>\AppData\Local\Temp\judge-failures\merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-c-1796143521285.log
+
+EXIT=1

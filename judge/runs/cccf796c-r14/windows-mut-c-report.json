@@ -1,0 +1,334 @@
+[
+ {
+  "id": "m2926-the-transfer-failed-event-is-filed-under-another-kind",
+  "firstPass": "killed",
+  "scenario": "db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean",
+  "check": "(control) the same read sees one transfer-failed event under a second manager's successor once the permanent plant makes its wake step fail, and still none under the first successor -- expected [1,0] ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) the same read sees one transfer-failed event under a second manager's successor once the permanent plant makes its wake step fail, and still none under the first successor -- expected [1,0] ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) the same read sees one transfer-failed event under a second manager's successor once the permanent plant makes its wake step fail, and still none under the first successor -- expected [1,0] ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64880d1aeaebcf9dec667a9e575d40791f7d0a44",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3170-a-solo-merge-finalize-keeps-the-confirming-manager-after-a-recycle",
+  "firstPass": "killed",
+  "scenario": "db-a-solo-merge-confirm-whose-manager-recycled-mid-gate-is-finished-under-the-successor",
+  "check": "exactly one merge_done event is filed and it is attributed to the successor -- expected [1,\"3d1a71a9-1044-47f0-9496-68c06a0bb97f\"] got [1,\"77d825a5-a643-447c-99f8-cb7a5b858145\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one merge_done event is filed and it is attributed to the successor -- expected [1,\"c4e7cf1c-b51d-4f70-a2bb-9108e68eaab6\"] got [1,\"9731ebb5-5465-440b-9cf3-ee7c5e0371d3\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one merge_done event is filed and it is attributed to the successor -- expected [1,\"dcae22cc-ae2e-473a-ab14-90ac336b00bc\"] got [1,\"4e0b2216-baf0-4293-bfbc-f254485a5217\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64880d1aeaebcf9dec667a9e575d40791f7d0a44",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3171-the-lineage-owner-adopts-any-parent-of-the-worker",
+  "firstPass": "killed",
+  "scenario": "db-a-solo-merge-confirm-whose-worker-moved-to-an-unrelated-manager-mid-gate-keeps-the-confirming-manager",
+  "check": "exactly one merge_done event is filed and it keeps the confirming manager -- expected [1,\"575d8349-4f95-42aa-ab1b-4358ad3ecf2a\"] got [1,\"f32ded28-6c03-4ec9-9354-38535ae6ade2\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one merge_done event is filed and it keeps the confirming manager -- expected [1,\"f95bac5f-bedd-4fdb-86dd-7568be59b52f\"] got [1,\"f55098e4-f17d-4f80-9487-32dc006c4b94\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one merge_done event is filed and it keeps the confirming manager -- expected [1,\"b2db07e7-9d16-4a91-a773-9f4e9fdd756f\"] got [1,\"5c3c4cd9-ff55-43e3-982d-6419462f5b04\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64880d1aeaebcf9dec667a9e575d40791f7d0a44",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3172-a-gate-settle-notice-targets-the-originating-worker-after-a-recycle",
+  "firstPass": "killed",
+  "scenario": "db-a-gate-completion-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake",
+  "check": "the completion notice reached the successor exactly once and the retired worker never -- expected [1,0] got [0,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the completion notice reached the successor exactly once and the retired worker never -- expected [1,0] got [0,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the completion notice reached the successor exactly once and the retired worker never -- expected [1,0] got [0,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64880d1aeaebcf9dec667a9e575d40791f7d0a44",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3173-the-settle-wake-reap-takes-every-wake-of-the-session",
+  "firstPass": "killed",
+  "scenario": "db-a-gate-completion-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake",
+  "check": "only the wake set before the gate started is left, on the successor -- expected [[\"wake before the gate\"],[]] got [[],[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left, on the successor -- expected [[\"wake before the gate\"],[]] got [[],[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left, on the successor -- expected [[\"wake before the gate\"],[]] got [[],[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64880d1aeaebcf9dec667a9e575d40791f7d0a44",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3174-the-reclaim-leaves-the-workers-on-the-dead-successor",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-halted-successor-that-never-started-and-is-stopped-hands-the-fleet-back-to-the-live-predecessor",
+  "check": "exactly one fleet-recovered event is filed under the predecessor naming the dead successor and the one worker moved back -- expected [1,1,true] got [1,0,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one fleet-recovered event is filed under the predecessor naming the dead successor and the one worker moved back -- expected [1,1,true] got [1,0,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one fleet-recovered event is filed under the predecessor naming the dead successor and the one worker moved back -- expected [1,1,true] got [1,0,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64880d1aeaebcf9dec667a9e575d40791f7d0a44",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3175-the-reclaim-leaves-the-dead-successor-linked-and-unarchived",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-halted-successor-that-never-started-and-is-stopped-hands-the-fleet-back-to-the-live-predecessor",
+  "check": "the dead successor is archived and unlinked from the predecessor, and the never-transferred wake is still the predecessor's -- expected [200,\"d4975900-860c-4d61-8b25-d5f21b70094b\",null,[\"11cb3521-6f96",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the dead successor is archived and unlinked from the predecessor, and the never-transferred wake is still the predecessor's -- expected [200,\"e4480aa3-0c60-4e52-97c2-0fef2546d678\",null,[\"e3459443-518f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the dead successor is archived and unlinked from the predecessor, and the never-transferred wake is still the predecessor's -- expected [200,\"01608166-7019-49a5-be79-04cc57ca63eb\",null,[\"2c52f16c-a580",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64880d1aeaebcf9dec667a9e575d40791f7d0a44",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3176-the-reclaim-files-its-event-under-another-kind",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-halted-recycle-a-halted-successor-that-never-started-and-is-stopped-hands-the-fleet-back-to-the-live-predecessor",
+  "check": null,
+  "error": "TypeError: Cannot read properties of undefined (reading 'detail') |     at stopAndReclaim (fil<repo>/judge/scenarios/b1-db-r14-halted.mjs:22:152) |     at process.processTicksAndRejections (node:inter",
+  "confirmation": null,
+  "judgeSha": "64880d1aeaebcf9dec667a9e575d40791f7d0a44",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3179-any-resolved-marker-for-the-predecessor-stands-the-watch-down",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-halted-recycle-a-resolved-marker-for-an-unrelated-successor-does-not-stand-the-watch-down",
+  "check": null,
+  "error": "TypeError: Cannot read properties of undefined (reading 'detail') |     at stopAndReclaim (fil<repo>/judge/scenarios/b1-db-r14-halted.mjs:22:152) |     at process.processTicksAndRejections (node:inter",
+  "confirmation": null,
+  "judgeSha": "64880d1aeaebcf9dec667a9e575d40791f7d0a44",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ }
+]

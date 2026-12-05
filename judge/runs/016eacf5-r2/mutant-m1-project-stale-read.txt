@@ -1,0 +1,36 @@
+# card 016eacf5 run 'm1-project-stale-read', commit b5b10ab7a57f98078caac1c818f99700ad9446f0, patch mutant-m1-project-stale-read.diff
+# box MemAvailable: 11136344 kB
+## cargo test --locked -p loom-gateway --lib config_routes::tests::two_
+warning: unused variable: `before`
+   --> crates/loom-gateway/src/config_routes.rs:126:23
+    |
+126 |             move |tx, before| -> Result<_, Refusal> {
+    |                       ^^^^^^ help: if this is intentional, prefix it with an underscore: `_before`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom-gateway` (lib test) generated 1 warning (run `cargo fix --lib -p loom-gateway --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.56s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-572623297-target/debug/deps/loom_gateway-e7bb8a8a3364a3d8)
+
+running 2 tests
+test config_routes::tests::two_platform_patches_of_different_keys_both_survive ... ok
+test config_routes::tests::two_project_patches_of_different_keys_both_survive ... FAILED
+
+failures:
+
+---- config_routes::tests::two_project_patches_of_different_keys_both_survive stdout ----
+
+thread 'config_routes::tests::two_project_patches_of_different_keys_both_survive' (541975) panicked at crates/loom-gateway/src/config_routes.rs:575:9:
+a lost update: {"orchestration":{"mergeGate":"off"}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    config_routes::tests::two_project_patches_of_different_keys_both_survive
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 124 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test exit=101
+# run dir removed

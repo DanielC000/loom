@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-idle-nudge-columns-are-added-to-an-old-sessions-table-with-watching-defaults  a sessions table without the four idle-nudge columns opens in place: each is added once, the old row reads the watching policy, zero unanswered nudges and no snooze or nudge time, its other fields are untouched, and a further boot adds nothing twice  (6 checks, 14577ms)
+        x the old row reads watching, zero unanswered and no snooze or nudge time -- expected ["watching",0,null,null] got ["suppressed",0,null,null]
+        x a further boot adds none twice and keeps the values -- expected [[1,1,1,1],"watching"] got [[1,1,1,1],"suppressed"]
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped
+
+--- stderr ---
+(node:3524) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

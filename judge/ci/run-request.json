@@ -1,0 +1,19 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows"
+  ],
+  "packages": [
+    "loom-gateway",
+    "loom-contract"
+  ],
+  "expectTests": [
+    "project_validate::paths::tests::windows::a_segment_ending_in_a_dot_or_space_is_refused_and_the_key_folds_case",
+    "project_validate::vault_path::tests::a_drive_less_rooted_path_is_refused_on_windows_and_a_drive_or_unc_path_is_not",
+    "project_dirs::tests::the_worktrees_dir_is_a_sibling_of_the_home_even_with_a_trailing_separator"
+  ],
+  "tag": "cc7649ae-win2",
+  "retention_days": 7,
+  "sourceTip": "ada676af34ac87abba6c4e27b3d650868666791c",
+  "sourceTree": "76dcd36440a529f835b798111c7ad61c9a0132b8"
+}

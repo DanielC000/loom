@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=3433092KB min=2621440KB waited=11s at 2026-12-01T23:40:46.557Z
+(node:48628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+[shard 0] (node:38560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 0] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1] (node:10680) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 1] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 0]         > callSettled b1-db-r8-merge.mjs:39<-runner.mjs:280 merge_batch: answered 6955ms
+[shard 0] PASS  db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-again-adds-none  workers landed together by merge_batch each have exactly one merge_done event naming the landed commit, and confirming one of them again answers already merged and adds none  (5 checks, 53434ms)
+[shard 0]         > callSettled b1-fsgit-r2-landing.mjs:142<-runner.mjs:280 worker_merge_confirm: answered 1492ms
+[shard 1] PASS  merge-solo-landing-strip-is-surfaced-when-the-forgery-is-first-sole-all-or-the-title  a reserved-looking subject is stripped and counted whether it is the branch's first commit, its only one, all of them, or the sibling of a plain subject that merely repeats the squash title, and the body never degrades to a bare title  (13 checks, 107526ms)
+[shard 0] PASS  merge-confirm-retry-after-a-landing-is-already-merged-and-an-ungated-landing-warns  a second confirm of a worker whose first confirm landed and retired its worktree reports merged with ALREADY_MERGED, no reason, its own op id, no new commit and no second manager nudge, while a landing with no gate command carries an unverified warning and a gated landing carries none  (11 checks, 64528ms)
+[shard 0] PASS  mcp-tasks-get-spill-boundary-is-the-inline-budget-itself  tasks_get on a card whose title, blank line and body total exactly 48000 characters stays inline and one character more answers bodyFile  (2 checks, 7967ms)
+[shard 0] PASS  mcp-companion-scope-denial-names-the-other-capability-granted-on-the-project  a companion's board_list on a project it holds only a different capability on is refused with a message naming the granted capability with its mode and the missing one, a project it holds nothing on gets the plain out-of-scope message, a grant with no project id counts for the companion's own project, and a granted project still reads  (6 checks, 3712ms)
+[shard 1] PASS  merge-confirm-names-the-commit-that-introduced-the-content-when-a-later-main-commit-re-uses-the-branch-trailer  when a later main commit re-uses the branch trailer over an unrelated path, the already-landed finish still skips the gate and reports the commit that introduced the content as landedSha and in its warning, while the card's recorded merge commit stays the newest trailer commit  (4 checks, 31946ms)
+[shard 0] PASS  orch-gate-history-cancelled-outcome-and-failing-test  a cancelled worker gate reads outcome cancelled and never reject, and a rejected row recovers the failing test name from the gate output  (9 checks, 58993ms)
+[shard 0] PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 22339ms)
+[shard 0] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+[shard 1]         > callSettled b1-idle-r5-purge.mjs:182<-runner.mjs:280 merge_batch: answered 6868ms
+[shard 1] PASS  report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker  a manager asleep holds the done-report copies of two workers landed together by merge_batch and of a third worker left unlanded; once the batch has landed both, their copies are gone and their stored messages marked handed off, while the third worker's copy stays and reaches the manager when it wakes  (13 checks, 142357ms)
+[shard 1] PASS  pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches  a merge whose gate fails naming widget.spec.js sends the manager a rejection note carrying one deferred-trigger line naming that file and the card watching it, with the pointer and retention wording, a worker's self-check that fails late the same way sends the worker a gate-failed note carrying that line too, and the same failure in a project where no card watches it carries no trigger line  (18 checks, 90365ms)
+[shard 1]         > callSettled merge-quarantine.mjs:342<-runner.mjs:280 merge_batch: went pending (op 7d27f762-992d-425d-bec7-1f8fe54e4fda) 13803ms
+[shard 1]         > merge-quarantine-batch-raise: the batch merge_batch call went pending (op 7d27f762-992d-425d-bec7-1f8fe54e4fda): read from gate_status and the manager's settle note
+[shard 1]         > callSettled merge-quarantine.mjs:367<-runner.mjs:280 merge_batch: answered 1092ms
+[shard 1]         > callSettled merge-quarantine.mjs:373<-runner.mjs:280 merge_batch: answered 10297ms
+[shard 1] PASS  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed, keeps every worker, a second batch is refused, and after a clear the same batch is a real attempt that lands  (16 checks, 102414ms)
+[shard 1] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+11/11 scenarios green, 113 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries (2 shards)
+EXIT=0

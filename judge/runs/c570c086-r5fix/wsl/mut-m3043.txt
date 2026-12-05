@@ -1,0 +1,4 @@
+OK   m3043-a-worker-re-engaging-no-longer-drops-the-idle-notices-held-for-its-manager  exit=1  killed (rule-3 confirmed) by idle-notice-saying-a-worker-awaits-the-managers-reply-is-dropped-from-a-busy-managers-queue-once-the-manager-answers-and-the-worker-re-engages: x (a) the answered worker has one notice left in the drain, and it is the did-NOT-report one of its later idle edge, not the awaiting-your-reply one i  400s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0 secs=401

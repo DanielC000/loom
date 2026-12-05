@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13661592KB min=2621440KB waited=3s at 2026-12-05T13:01:20.733Z
+OK   m4998-boot-fleet-resume-files-a-claim-refusal-as-a-failure  exit=1  killed (rule-3 confirmed) by db-task-claim-a-boot-fleet-resume-skips-a-worker-whose-task-another-resumed-worker-holds-without-filing-it-as-a-failure: x the one failure the boot filed names the third worker only, not the exited worker held back by the claim -- expected ["5a313e33-30b3-48b3-8bd7-85332  262s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

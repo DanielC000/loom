@@ -1,0 +1,19 @@
+# delivered prompts (first 60 chars) and held confirmations, recycle scenario, OLD fixture (HEAD~ of the change) vs NEW fixture; ids normalised
+== old
+prompt  ## Where things live (this project's absolute paths) - **Repo 
+prompt  ## Worktree - Edit only here (your cwd, on your assigned branc
+prompt  FAKE:SLEEP 30000
+prompt  FAKE:MCP loom-orchestration recycle_me {"continuationPrompt":"
+confirm-held 70000 
+prompt  ## Where things live (this project's absolute paths) - **Repo 
+confirm-held 70000 
+== new
+prompt  ## Where things live (this project's absolute paths) - **Repo 
+prompt  ## Worktree - Edit only here (your cwd, on your assigned branc
+prompt  FAKE:SLEEP 30000
+prompt  FAKE:MCP loom-orchestration recycle_me {"continuationPrompt":"
+prompt  ## Where things live (this project's absolute paths) - **Repo 
+confirm-held 70000 
+== diff old new
+5d4
+< confirm-held 70000 

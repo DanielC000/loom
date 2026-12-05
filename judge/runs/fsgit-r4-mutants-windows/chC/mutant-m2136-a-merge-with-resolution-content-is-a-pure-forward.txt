@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main  merge_batch lands a branch whose own merge commit only forwards main, with its own commits and no merge commit on main, and drops a branch whose merge brings a side branch main does not have, naming the merge sha and telling it to rebase onto main, while the good branch still lands  (10 checks, 132081ms)
+        x (3) the hand-resolved merge is left out, its reason naming the merge sha and conflict-resolution content, not unreachability, and the rebase remedy -- [{"workerSessionId":"9af0e0ec-5b50-45bd-89db-4be3129c7454","reason":"loom/7a474cbb24a2: merge commit 4d35652 merges d407503, which is not reachable from main — rebase onto main","started":true},{"workerSessionId":"0b5b7ce0-1b31-464f-9fce-b94213dff8b5","reason":"loom/582f88ecd462: conflict cherry-picking d37b926 onto the batch","started":true},{"workerSessionId":"e6861f73-efa1-440a-82c3-b96c2e3939a4","reason":"loom/36380e673650: landed content diverges from the expected merge of its reviewed tip 9eb9572 on 1 path(s) (extra-in-merge.txt) — a merge commit in its range may have reverted content that a non-merge commit then re-landed; dropping this branch","started":true}]
+        x (3b) a textually clean merge that adds a file of its own is left out too, naming resolution content -- [{"workerSessionId":"9af0e0ec-5b50-45bd-89db-4be3129c7454","reason":"loom/7a474cbb24a2: merge commit 4d35652 merges d407503, which is not reachable from main — rebase onto main","started":true},{"workerSessionId":"0b5b7ce0-1b31-464f-9fce-b94213dff8b5","reason":"loom/582f88ecd462: conflict cherry-picking d37b926 onto the batch","started":true},{"workerSessionId":"e6861f73-efa1-440a-82c3-b96c2e3939a4","reason":"loom/36380e673650: landed content diverges from the expected merge of its reviewed tip 9eb9572 on 1 path(s) (extra-in-merge.txt) — a merge commit in its range may have reverted content that a non-merge commit then re-landed; dropping this branch","started":true}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:25764) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,39 @@
+chunk 17/20: 16 of 330 scenarios
+oauth-callback-refuses-bad-requests
+mcp-manager-assign-profile-refuses-elevated-and-human-only-profiles
+mcp-tasks-deferral-fields-are-guarded
+orch-gate-history-cancelled-outcome-and-failing-test
+requests-stale-flag-follows-the-routing-session
+companion-lifecycle-flags-and-logs
+contract-manager-startup-text
+e2e-board-bulk-hold-priority
+e2e-settings-project-config-merge-unset-mask
+mcp-rest-board-parity
+merge-quarantine-git-writer-raise
+orch-merge-batch
+platform-agent-clone-and-profile-assign
+rest-platform-config
+session-spawn-recipe
+tasks-requests-reads-and-decision-index
+
+PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 946ms)
+PASS  mcp-manager-assign-profile-refuses-elevated-and-human-only-profiles  a manager's agent_assign_profile refuses profiles of an elevated role or carrying vaultWrite, documentConversion, a non-claude harness or allowDelta, leaving the agent as it was, while clean, browser-testing, explicit-claude and null assignments work  (18 checks, 6294ms)
+PASS  mcp-tasks-deferral-fields-are-guarded  deferredUntilEvent accepts the two kinds, trims its key, refuses an unknown kind or blank key as a whole patch, clears on null and never touches the deferral; a placeholder deferredReason cannot replace a long one without allowTruncate, while flag flips, nulls, short and half-size rewrites still land  (25 checks, 4805ms)
+PASS  orch-gate-history-cancelled-outcome-and-failing-test  a cancelled worker gate reads outcome cancelled and never reject, and a rejected row recovers the failing test name from the gate output  (9 checks, 53403ms)
+PASS  requests-stale-flag-follows-the-routing-session  a pending ask whose routing session is live reads stale:false, once that session exits it reads stale:true, and an answered ask is never stale  (5 checks, 9611ms)
+PASS  companion-lifecycle-flags-and-logs  restricted tools, lead mode and auto-recycle are boolean switches set per companion, recycle needs an exhausted context, upgrade answers the session, and the conversation logs start empty  (22 checks, 7722ms)
+PASS  contract-manager-startup-text  the startup prompt a manager's engine receives when its session starts is pinned in full  (1 checks, 8917ms)
+PASS  e2e-board-bulk-hold-priority  bulk hold/release and priority writes persist per card, stamp heldBy, and a refused write leaves the rest alone  (17 checks, 82ms)
+PASS  e2e-settings-project-config-merge-unset-mask  project config PATCH: deep merge by default, unset/replace grammar, blank clears, sessionEnv masked on read with untouched secrets kept, collisions refused  (40 checks, 122ms)
+PASS  mcp-rest-board-parity  REST and MCP read and write the same task store, including a column move  (4 checks, 4582ms)
+PASS  merge-quarantine-git-writer-raise  an unconfirmed kill of the human git commit latches the repo: the commit is refused, later git writes are refused by the latch, and once the held process is gone the latch lifts and the commit lands  (11 checks, 35777ms)
+fatal: unknown rev --write-tree
+PARTIAL  orch-merge-batch  merge_batch lands several reviewed worker branches in one pass with one commit each, runs the gate once, and refuses an empty or single-branch batch  (6 checks, 1 SKIPPED, 59777ms)
+        ~ SKIPPED the two-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  platform-agent-clone-and-profile-assign  agent_clone and agent_clone_batch copy an agent across projects and refuse a human-only rig; profile_assign binds a rig and refuses elevated or human-only ones  (19 checks, 5896ms)
+PASS  rest-platform-config  platform config resolves defaults and records overrides with history  (4 checks, 14ms)
+PASS  session-spawn-recipe  the engine is spawned interactively with the load-bearing flag set (never headless)  (9 checks, 4554ms)
+PASS  tasks-requests-reads-and-decision-index  task_requests_list and task_request_get read a card's Requests without consuming them and scope by task and project, and decisions_for indexes the anchors and records in the project's own repo  (19 checks, 9500ms)
+
+16/16 scenarios green, 214 checks, 1 skipped
+CHUNK 17/20 EXIT=0

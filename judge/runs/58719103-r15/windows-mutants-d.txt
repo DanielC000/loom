@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=3155492KB min=2621440KB waited=0s at 2026-12-02T14:27:32.987Z
+OK   m4148-a-worker-can-be-recycled-twice  exit=1  killed (rule-3 confirmed) by mcp-a-second-worker-recycle-of-the-same-worker-is-refused-and-spawns-nothing: x (2) the second recycle is refused with the already-recycled reason, whole -- expected "this worker has already been recycled — its successor is live  149s
+OK   m4149-a-manager-can-be-recycled-twice  exit=1  killed (rule-3 confirmed) by mcp-a-second-recycle-me-of-the-same-manager-is-refused-and-spawns-nothing: x (4) the second recycle_me is refused with the already-recycled reason, whole -- expected "this manager has already been recycled — its successor is   56s
+OK   m4150-control-identity-mcp-r15-scenarios  exit=0  (control: must be green)  195s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

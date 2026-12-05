@@ -1,0 +1,42 @@
+# Session-start probe results (judge/tools/session-stall-probe.mjs): rounds of 10 concurrent plain sessions on one shared daemon, two probe processes at once (the gate's two shard daemons).
+
+## Before the fix: raw REST start, hard-stop teardown
+PROBE rounds=120 k=10 sessions=1200 stalls=16 boot p50=1266 p99=2801 max=3238 ready p50=4780 p99=6517 max=7096 (ms)
+PROBE rounds=120 k=10 sessions=1200 stalls=17 boot p50=1247 p99=2781 max=3278 ready p50=4786 p99=6556 max=7092 (ms)
+PROBE rounds=60 k=10 sessions=600 stalls=11 boot p50=1150 p99=3272 max=4147 ready p50=4902 p99=7030 max=7880 (ms)
+PROBE rounds=60 k=10 sessions=600 stalls=8 boot p50=1145 p99=3598 max=3997 ready p50=4909 p99=7354 max=7809 (ms)
+
+## Killer control: same raw start, GRACEFUL teardown (no pty.kill(), no node-pty console-list agent)
+(both probes' daemons stopped answering near round 100 / round 20-30 with 'fetch failed' at the graceful stop: the probes aborted; the rounds before the abort are counted below)
+round 20/120: sessions=200 stalls=0 readyMax=7282ms
+round 30/120: sessions=300 stalls=0 readyMax=7282ms
+round 40/120: sessions=400 stalls=0 readyMax=7282ms
+round 50/120: sessions=500 stalls=0 readyMax=7282ms
+round 60/120: sessions=600 stalls=0 readyMax=7282ms
+round 70/120: sessions=700 stalls=0 readyMax=7282ms
+round 80/120: sessions=800 stalls=0 readyMax=7282ms
+round 90/120: sessions=900 stalls=0 readyMax=7282ms
+round 100/120: sessions=1000 stalls=0 readyMax=7282ms
+round 10/120: sessions=100 stalls=0 readyMax=6868ms
+round 20/120: sessions=200 stalls=0 readyMax=6964ms
+round 30/120: sessions=300 stalls=0 readyMax=6964ms
+round 40/120: sessions=400 stalls=0 readyMax=6964ms
+round 50/120: sessions=500 stalls=0 readyMax=6964ms
+round 60/120: sessions=600 stalls=0 readyMax=6964ms
+round 70/120: sessions=700 stalls=0 readyMax=6964ms
+round 80/120: sessions=800 stalls=0 readyMax=6964ms
+round 90/120: sessions=900 stalls=0 readyMax=6964ms
+PROBE ABORTED: fetch failed; daemon exited=null; stderr tail:  no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+PROBE mode=raw stop=graceful retries=0 rounds=120 k=10 sessions=1200 stalls=1 boot p50=1203 p99=3022 max=3105 ready p50=4879 p99=6841 max=6964 (ms)
+round 10/120: sessions=100 stalls=0 readyMax=6896ms
+round 20/120: sessions=200 stalls=0 readyMax=6896ms
+PROBE ABORTED: fetch failed; daemon exited=null; stderr tail: [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settin
+PROBE mode=raw stop=graceful retries=0 rounds=120 k=10 sessions=1200 stalls=1 boot p50=1184 p99=3012 max=3082 ready p50=5208 p99=6824 max=6896 (ms)
+
+## After the fix (settle + one loud retry): Ctx.session start, hard-stop teardown
+first version (always-on settle query):
+PROBE mode=ctx stop=hard retries=0 rounds=120 k=10 sessions=1200 stalls=0 boot p50=undefined p99=undefined max=-Infinity ready p50=7835 p99=9000 max=9638 (ms)
+PROBE mode=ctx stop=hard retries=0 rounds=120 k=10 sessions=1200 stalls=0 boot p50=undefined p99=undefined max=-Infinity ready p50=7705 p99=8912 max=9205 (ms)
+final version (quiet-window skip):
+PROBE mode=ctx stop=hard retries=0 rounds=120 k=10 sessions=1200 stalls=0 boot p50=undefined p99=undefined max=-Infinity ready p50=8680 p99=10727 max=11417 (ms)
+PROBE mode=ctx stop=hard retries=0 rounds=120 k=10 sessions=1200 stalls=0 boot p50=undefined p99=undefined max=-Infinity ready p50=8753 p99=10945 max=11440 (ms)

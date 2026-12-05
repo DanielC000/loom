@@ -1,0 +1,1102 @@
+[
+ {
+  "id": "m3094-a-held-report-is-written-into-the-busy-terminal-at-once",
+  "firstPass": "killed",
+  "scenario": "mcp-a-done-report-to-a-live-busy-manager-is-queued-and-files-no-wake-trigger",
+  "check": "(2) the first bytes of the queued report reach the manager's terminal only after its sleeping turn has ended -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"prompt\",\"ho",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the first bytes of the queued report reach the manager's terminal only after its sleeping turn has ended -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"prompt\",\"ho",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the first bytes of the queued report reach the manager's terminal only after its sleeping turn has ended -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"prompt\",\"ho",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3095-a-held-gate-notice-is-written-into-the-busy-worker-at-once",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake",
+  "check": "(setup) the notice is held, not yet written into the worker's terminal, while the worker sleeps (its sleep command is read as the control) -- expected [1,false,true] got [1,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "unconfirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the notice is held, not yet written into the worker's terminal, while the worker sleeps (its sleep command is read as the control) -- expected [1,false,true] got [1,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3096-a-held-wake-is-written-into-the-busy-manager-at-once",
+  "firstPass": "killed",
+  "scenario": "db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end",
+  "check": "it is still undelivered while the turn runs: no byte of it is in the engine's terminal (its sleep command is the control) and its stored copy is not marked delivered -- expected [true,false,true,false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it is still undelivered while the turn runs: no byte of it is in the engine's terminal (its sleep command is the control) and its stored copy is not marked delivered -- expected [true,false,true,false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it is still undelivered while the turn runs: no byte of it is in the engine's terminal (its sleep command is the control) and its stored copy is not marked delivered -- expected [true,false,true,false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3097-a-report-held-for-a-stopped-manager-is-written-into-it-at-once",
+  "firstPass": "killed",
+  "scenario": "db-a-report-held-for-a-stopped-manager-is-redriven-once-when-it-is-resumed",
+  "check": "while the manager is stopped the report is neither written into its terminal (its sleep command, read in the same log, is the control) nor marked delivered -- expected [false,true,false] got [true,tru",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "while the manager is stopped the report is neither written into its terminal (its sleep command, read in the same log, is the control) nor marked delivered -- expected [false,true,false] got [true,tru",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "while the manager is stopped the report is neither written into its terminal (its sleep command, read in the same log, is the control) nor marked delivered -- expected [false,true,false] got [true,tru",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3098-a-report-held-across-a-recycle-is-also-written-into-the-retired-manager",
+  "firstPass": "killed",
+  "scenario": "pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never",
+  "check": "the report reached the successor exactly once -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the report reached the successor exactly once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the report reached the successor exactly once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3099-a-refusal-files-a-changed-copy-of-the-first-queued-record",
+  "firstPass": "killed",
+  "scenario": "mcp-refused-done-report-previews-queued-direction-as-a-marked-fragment-without-the-delivery-header-and-leaves-the-queue-untouched",
+  "check": "(5) the same set refused again is worded as refused again, unchanged since the last refusal -- {\"reported\":false,\"refused\":true,\"error\":\"worker_report(done) REFUSED — you have 3 UNRESOLVED instruction",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) the same set refused again is worded as refused again, unchanged since the last refusal -- {\"reported\":false,\"refused\":true,\"error\":\"worker_report(done) REFUSED — you have 3 UNRESOLVED instruction",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) the same set refused again is worded as refused again, unchanged since the last refusal -- {\"reported\":false,\"refused\":true,\"error\":\"worker_report(done) REFUSED — you have 3 UNRESOLVED instruction",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3100-an-empty-task-list-counts-one-returned",
+  "firstPass": "killed",
+  "scenario": "mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character",
+  "check": "(c) an empty list answers an explicit envelope: rows empty, total 0, returned 0 -- expected [true,[],0,0] got [true,[],0,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(c) an empty list answers an explicit envelope: rows empty, total 0, returned 0 -- expected [true,[],0,0] got [true,[],0,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(c) an empty list answers an explicit envelope: rows empty, total 0, returned 0 -- expected [true,[],0,0] got [true,[],0,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3101-a-refused-create-deferral-is-not-surfaced",
+  "firstPass": "killed",
+  "scenario": "mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character",
+  "check": "(b) a manual deferral with no reason names deferredReason in a deferralError, and the card is still created and not deferred -- expected [true,\"3d770990-3c99-47d6-944e-8ea41c9eacd9\",false] got [false,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) a manual deferral with no reason names deferredReason in a deferralError, and the card is still created and not deferred -- expected [true,\"4c98b6d1-be41-4a14-b08a-db70b8f7d1ab\",false] got [false,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) a manual deferral with no reason names deferredReason in a deferralError, and the card is still created and not deferred -- expected [true,\"cb406d40-63c3-4fba-aaef-3ae42ee0e640\",false] got [false,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3102-an-append-answers-the-full-row",
+  "firstPass": "killed",
+  "scenario": "mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character",
+  "check": "(e) an appendBody update answers a short ack: no body key, the id, a numeric version and body among what changed -- expected [false,\"f64af71c-d281-459c-a322-0cdaf24b72a5\",\"number\",[\"body\"]] got [true,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(e) an appendBody update answers a short ack: no body key, the id, a numeric version and body among what changed -- expected [false,\"3cf5d275-c131-4df1-9271-dcb1b2e6f836\",\"number\",[\"body\"]] got [true,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(e) an appendBody update answers a short ack: no body key, the id, a numeric version and body among what changed -- expected [false,\"2a462a45-2d33-453f-a08f-f4aab5ed0acb\",\"number\",[\"body\"]] got [true,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3103-a-bad-memory-key-names-the-wrong-position",
+  "firstPass": "killed",
+  "scenario": "mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character",
+  "check": "(d) a key with a space is refused naming the character and its position -- {\"error\":\"key must be a short slug: letters, digits, '-', '_' only, 1-64 chars — offending character \\\" \\\" at position 3\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(d) a key with a space is refused naming the character and its position -- {\"error\":\"key must be a short slug: letters, digits, '-', '_' only, 1-64 chars — offending character \\\" \\\" at position 3\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(d) a key with a space is refused naming the character and its position -- {\"error\":\"key must be a short slug: letters, digits, '-', '_' only, 1-64 chars — offending character \\\" \\\" at position 3\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3104-a-create-ignores-its-deferral-fields",
+  "firstPass": "killed",
+  "scenario": "mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character",
+  "check": "(b) a create with deferred and deferredUntilTaskId answers no error and stores the card deferred behind the blocker -- expected [null,null,true,\"7e443c45-cc2d-4125-9e41-00bf79109f8e\"] got [null,null,f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) a create with deferred and deferredUntilTaskId answers no error and stores the card deferred behind the blocker -- expected [null,null,true,\"1402a6b2-247b-430e-aa20-5cea01d916de\"] got [null,null,f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) a create with deferred and deferredUntilTaskId answers no error and stores the card deferred behind the blocker -- expected [null,null,true,\"9c468654-5391-454e-8493-c9aec3af4459\"] got [null,null,f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3105-a-recycle-leaves-the-question-on-the-predecessor",
+  "firstPass": "killed",
+  "scenario": "mcp-a-pending-question-follows-its-managers-recycle-so-the-answer-nudge-reaches-the-successor-and-its-question-pull-consumes-it",
+  "check": "(1) the question now belongs to the successor and is still pending -- expected [\"72bde972-3e53-4572-a2ff-f53ab8253694\",\"pending\"] got [\"e06f26e1-1815-4970-9e64-c1edeb0a6f2f\",\"pending\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the question now belongs to the successor and is still pending -- expected [\"76622170-fff7-430f-a32a-38957ef4e5da\",\"pending\"] got [\"7cee741a-2ada-47d0-b077-32ff1c179e6b\",\"pending\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the question now belongs to the successor and is still pending -- expected [\"28be7ced-cf82-4482-8c24-caa825f2ac1f\",\"pending\"] got [\"f27c6b41-5207-40b5-9fb0-5401506ce41b\",\"pending\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3106-a-recycle-moves-the-filer-with-the-routing-session",
+  "firstPass": "killed",
+  "scenario": "mcp-a-question-keeps-its-filer-through-two-manager-recycles-while-its-routing-session-moves-and-both-requests-lists-show-both-fields",
+  "check": "(1) the routing session moved to the successor and the filer is still the asking manager, not the successor -- expected [\"5345d61b-817d-4f09-b748-9383c2f03202\",\"cfea6f4e-2653-4eb0-bf43-8fd89230ffe2\",f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the routing session moved to the successor and the filer is still the asking manager, not the successor -- expected [\"2382102d-bd6f-45fb-a1cb-30aeaf95ee5e\",\"ffc00f69-5308-46d7-96fd-411105ae50d4\",f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the routing session moved to the successor and the filer is still the asking manager, not the successor -- expected [\"0c8d2a4c-a29d-4b12-a30c-91bc6095f68f\",\"55ae8faf-3f8d-460c-bfbd-328ee974a0a7\",f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3107-requests-list-shows-the-routing-session-as-the-filer",
+  "firstPass": "killed",
+  "scenario": "mcp-a-question-keeps-its-filer-through-two-manager-recycles-while-its-routing-session-moves-and-both-requests-lists-show-both-fields",
+  "check": "(3) the manager's requests_list shows the routing session and the original filer -- expected [\"9a7096b8-bd8f-4496-a040-763559e188c9\",\"298c3953-92b4-42f4-9417-6b297a957c73\"] got [\"9a7096b8-bd8f-4496-a0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the manager's requests_list shows the routing session and the original filer -- expected [\"d7a8cd83-fe35-4b4c-b023-840f07622aa2\",\"39471d00-0adc-46d8-9a05-02f3ae840217\"] got [\"d7a8cd83-fe35-4b4c-b0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the manager's requests_list shows the routing session and the original filer -- expected [\"ab44e611-7258-4794-9e04-508784809107\",\"1b686c97-025b-48f7-b405-ac139d47973b\"] got [\"ab44e611-7258-4794-9e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3108-agent-prompt-read-never-spills",
+  "firstPass": "killed",
+  "scenario": "mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline",
+  "check": "(A) an oversized prompt read is a pointer, not the inline prompt: the id, project and name, a file, its length and a note -- expected [[\"id\",\"name\",\"note\",\"projectId\",\"startupPromptChars\",\"startupProm",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) an oversized prompt read is a pointer, not the inline prompt: the id, project and name, a file, its length and a note -- expected [[\"id\",\"name\",\"note\",\"projectId\",\"startupPromptChars\",\"startupProm",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) an oversized prompt read is a pointer, not the inline prompt: the id, project and name, a file, its length and a note -- expected [[\"id\",\"name\",\"note\",\"projectId\",\"startupPromptChars\",\"startupProm",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3109-skill-read-never-spills",
+  "firstPass": "killed",
+  "scenario": "mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline",
+  "check": "(B) an oversized skill read is a pointer: the name, a file, its length and a note, and no inline content -- expected [[\"contentChars\",\"contentFile\",\"name\",\"note\"],\"audbig-40992-mx0pxmfd-5\",53061] got ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) an oversized skill read is a pointer: the name, a file, its length and a note, and no inline content -- expected [[\"contentChars\",\"contentFile\",\"name\",\"note\"],\"audbig-18728-mx0pxu56-5\",53061] got ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) an oversized skill read is a pointer: the name, a file, its length and a note, and no inline content -- expected [[\"contentChars\",\"contentFile\",\"name\",\"note\"],\"audbig-25680-mx0py1tt-5\",53061] got ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3196-agent-prompt-spill-reports-no-length",
+  "firstPass": "killed",
+  "scenario": "mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline",
+  "check": "(A) an oversized prompt read is a pointer, not the inline prompt: the id, project and name, a file, its length and a note -- expected [[\"id\",\"name\",\"note\",\"projectId\",\"startupPromptChars\",\"startupProm",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) an oversized prompt read is a pointer, not the inline prompt: the id, project and name, a file, its length and a note -- expected [[\"id\",\"name\",\"note\",\"projectId\",\"startupPromptChars\",\"startupProm",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) an oversized prompt read is a pointer, not the inline prompt: the id, project and name, a file, its length and a note -- expected [[\"id\",\"name\",\"note\",\"projectId\",\"startupPromptChars\",\"startupProm",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3197-agent-prompt-spills-into-a-shared-scratch",
+  "firstPass": "killed",
+  "scenario": "mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline",
+  "check": "(A) the file is inside this auditor session's own scratch directory -- <home>\\AppData\\Local\\Temp\\lj-qLRA9N\\h\\tmp\\scratch\\shared-scratch\\agent-prompt-read-spills\\f285a758-d3fc-448b-8ad2-706eaa6633a8",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the file is inside this auditor session's own scratch directory -- <home>\\AppData\\Local\\Temp\\lj-8B6UHm\\h\\tmp\\scratch\\shared-scratch\\agent-prompt-read-spills\\07a22cd0-f7d7-4e1f-8951-ecf9266ddc07",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the file is inside this auditor session's own scratch directory -- <home>\\AppData\\Local\\Temp\\lj-ZJ9orf\\h\\tmp\\scratch\\shared-scratch\\agent-prompt-read-spills\\0fec7d36-529a-4ee1-a778-3777c424c372",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3198-skill-spill-holds-only-a-prefix",
+  "firstPass": "killed",
+  "scenario": "mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline",
+  "check": "(B) an oversized skill read is a pointer: the name, a file, its length and a note, and no inline content -- expected [[\"contentChars\",\"contentFile\",\"name\",\"note\"],\"audbig-29072-mx0pzn04-5\",53061] got ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) an oversized skill read is a pointer: the name, a file, its length and a note, and no inline content -- expected [[\"contentChars\",\"contentFile\",\"name\",\"note\"],\"audbig-17112-mx0pzuri-5\",53061] got ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) an oversized skill read is a pointer: the name, a file, its length and a note, and no inline content -- expected [[\"contentChars\",\"contentFile\",\"name\",\"note\"],\"audbig-47172-mx0q02ma-5\",53061] got ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3199-skill-read-spills-a-small-skill",
+  "firstPass": "killed",
+  "scenario": "mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline",
+  "check": "(B) a small skill stays inline: its name and content, and no file -- expected [[\"content\",\"name\"],true] got [[\"contentChars\",\"contentFile\",\"name\",\"note\"],null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) a small skill stays inline: its name and content, and no file -- expected [[\"content\",\"name\"],true] got [[\"contentChars\",\"contentFile\",\"name\",\"note\"],null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) a small skill stays inline: its name and content, and no file -- expected [[\"content\",\"name\"],true] got [[\"contentChars\",\"contentFile\",\"name\",\"note\"],null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3200-a-held-message-reports-itself-not-queued",
+  "firstPass": "killed",
+  "scenario": "mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields",
+  "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3201-a-held-message-lands-immediately",
+  "firstPass": "killed",
+  "scenario": "mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields",
+  "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3202-a-held-message-reports-no-busy-time",
+  "firstPass": "killed",
+  "scenario": "mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields",
+  "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",1,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3203-a-dead-session-is-reported-held",
+  "firstPass": "killed",
+  "scenario": "mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields",
+  "check": "(gone) an id that is no session answers undelivered, session-dead, not queued, with no position and no landing time -- expected [200,false,\"session-dead\",false,null,null] got [200,false,\"held\",false,n",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(gone) an id that is no session answers undelivered, session-dead, not queued, with no position and no landing time -- expected [200,false,\"session-dead\",false,null,null] got [200,false,\"held\",false,n",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(gone) an id that is no session answers undelivered, session-dead, not queued, with no position and no landing time -- expected [200,false,\"session-dead\",false,null,null] got [200,false,\"held\",false,n",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3204-a-held-message-reports-the-wrong-position",
+  "firstPass": "killed",
+  "scenario": "mcp-a-message-to-an-idle-busy-and-unknown-recipient-answers-delivered-held-with-its-landing-and-session-dead-and-never-mixes-their-fields",
+  "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",2,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",2,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(busy) the answer is undelivered, held at position one, queued, landing at the next turn boundary, with a busy time -- expected [false,\"held\",1,true,\"next-turn-boundary\",\"number\"] got [false,\"held\",2,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fc6129ef53b61f7cf048a75125d30b75862fc4e8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ }
+]

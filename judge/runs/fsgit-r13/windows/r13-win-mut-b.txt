@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=2630228KB min=2621440KB waited=11s at 2026-12-03T00:12:23.000Z
+OK   m4207-the-fast-forward-advances-an-edited-skill  exit=1  killed (rule-3 confirmed) by skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one: x (custom) the edited copy is byte for byte what the user left -- expected "---\nname: custom\ndescription: custom desc\n---\n\n# custom\n\nLine one -  33s
+OK   m4208-the-fast-forward-compares-bytes-not-text  exit=1  killed (rule-3 confirmed) by skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one: x (pristine) the copy is now the shipped text -- expected "---\nname: pristine\ndescription: pristine desc\n---\n\n# pristine\n\nLine one.\nNEW doctri  18s
+OK   m4209-the-seed-overwrites-an-existing-skill-md  exit=1  killed (rule-3 confirmed) by skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-without-touching-an-edited-skill-md: x (edited) the edited SKILL.md is byte for byte what the user left -- expected "---\nname: edited-b\ndescription: edited\n---\nMY LOCAL EDIT" got "---  20s
+OK   m4210-the-seed-backfills-no-file-into-a-seeded-skill  exit=1  killed (rule-3 confirmed) by skill-boot-seeds-from-the-bundled-assets-by-default-and-from-LOOM_ASSET_SKILLS-when-set-with-the-base-snapshots-of-every-file: x (backfill) a file the bundle added after the skill was seeded reached the store and recorded its base -- expected ["SECOND new file.\n","SECOND new   27s
+BAD  m4211-a-hollow-skill-directory-counts-as-seeded  exit=0  SURVIVED  4s
+OK   m4212-control-identity-fsgit-r13-scenarios  exit=0  (control: must be green)  19s
+
+4/5 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

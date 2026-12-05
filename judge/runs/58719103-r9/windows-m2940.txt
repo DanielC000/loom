@@ -1,0 +1,3 @@
+OK   m2940-worker-list-reads-no-mismatch  exit=1  killed (rule-3 confirmed) by mcp-worker-reads-a-replayed-fused-or-unmatched-prompt-as-one-lastmismatch-that-follows-the-latest-and-a-clean-worker-as-null: x (2) a replayed prompt: worker_list reads the kind -- expected "replay" got undefined  455s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

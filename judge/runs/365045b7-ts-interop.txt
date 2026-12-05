@@ -1,0 +1,8 @@
+# card 365045b7 TS interop (Windows host), commit 1480e112e5d98efcf428534ff58cabed9d3a8de3
+# crate loom-keys sealed blobs and a minted API key, then the reference TS keys code (decryptSecret, parseApiKey, verifySecret) read them; throwaway example, not committed
+TS decrypts the Rust blob #0: ok
+TS decrypts the Rust blob #1: ok
+TS decrypts the Rust blob #2: ok
+TS decrypts the Rust blob #3: ok
+TS parses and verifies the Rust-minted API key: ok
+interop: all ok

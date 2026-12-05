@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (6 checks, 99280ms)
+        x the latch lifted itself once the held process was gone -- expected [true,0] got [false,1]
+        x the next confirm lands without any human clear -- expected true got false
+        x main has the landing -- expected "feat(judge): one" got "init"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:20614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-auto-clears-when-the-held-process-dies: kept /tmp/judge-failures/merge-quarantine-auto-clears-when-the-held-process-dies-1795996143895.log
+
+EXIT=1

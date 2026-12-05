@@ -1,0 +1,12 @@
+RAM-OK FreePhysicalMemory=2713296
+(node:28924) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+[diag] db-mainline-batch-landings-start-silent-alert-once-on-a-move-made-between-batches-with-a-trust-freeze-and-seed-a-stray-first-sight-with-one-notice: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-batch-landings-start-silent-alert-once-on-a-move-made-between-batche-1796009819596.log
+FAIL  db-mainline-batch-landings-start-silent-alert-once-on-a-move-made-between-batches-with-a-trust-freeze-and-seed-a-stray-first-sight-with-one-notice  a first batch files nothing and stores the landed tip, a worker's bare update-ref of main between batches gives the next batch exactly one move event carrying both evidences and one trust-freeze event with a nudge each while it still lands, the batch after and one after a human commit file nothing, an unreadable watermark row survives a landing byte for byte, and a first-sight batch on a branch other than the resolvable default seeds the watermark with one notice that a repeat does not renew  (13 checks, 248181ms)
+        x a landing over an unreadable watermark row lands and leaves the row byte for byte as it was -- expected [true,2,"not json at all"] got [false,0,"not json at all"]
+        ! Error: worker_spawn failed: {"error":"concurrency cap reached (3)","capQueued":{"opId":"01d3b159-ec2b-493a-88cf-77a54c93f211","managerSessionId":"9cfb1121-fe0b-4a60-9b80-90ffabf7a973","agentId":"5b0b3f03-c729-4ff4-96d7-c8d2623ddcb8","taskId":"1db4de7d-2cec-4236-b102-3e9915ad16c8","kickoffLabel":"judge kickoff","queuedAt":"2026-11-30T03:36:59.592Z"}} |     at Ctx.worker (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/lib/runner.mjs:223:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) |     at async doneWorker (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/lib/fsgit.mjs:54:13)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries

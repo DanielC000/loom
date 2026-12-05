@@ -1,0 +1,96 @@
+PASS  real tree: round files load without error
+PASS  real tree: every round row is already in b1-tests.tsv
+PASS  real tree: round rows are numerous enough to be the real corpus
+PASS  a tampered round note is reported as drift on exactly that test
+PASS  the later round of the same family wins, with its own row content
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+ok   every hostile key is removed
+ok   every benign key survives
+ok   the input env is not mutated
+ok   the TS strip-list parity keys are removed
+skip win32 case-insensitive key check (not win32)
+ok   the daemon child keeps a scenario's explicit GIT_DIR / GIT_CONFIG_COUNT
+ok   the daemon child drops the host's copies of every other hostile key, incl. GIT_CONFIG_GLOBAL
+ok   the daemon child keeps benign host env
+ok   the daemon child drops the host's NODE_ENV but keeps a scenario's explicit one
+ok   control: a hostile GIT_DIR really redirects an unscrubbed git call
+ok   scrubProcessGitEnv removes them from process.env
+ok   a git call after the scrub targets its own cwd repo
+ok   the global gitconfig is pinned to an empty judge-owned file
+ok   the first-notice rule is right on the normal order
+ok   the first-notice rule is wrong when a later turn's notice comes first
+ok   the gen=1 rule is wrong when the kickoff's notice is gen 2
+ok   the normal order gives the kickoff's length
+ok   a later turn's notice first still gives the kickoff's length
+ok   a kickoff notice at gen 2 is still picked
+ok   with two notices for the same reported length, gen 1 wins
+ok   a later turn's notice with none for the kickoff gives null, not the later length
+ok   no notice at all gives null
+ok   two notes of one tag joined in one turn count two, where counting turns would say one
+ok   each note runs from its own tag onwards
+ok   a note of a different tag between them is not counted, and rides inside the first note
+ok   notes spread over separate turns count the same as when coalesced
+ok   a turn without the tag counts nothing
+ok   an empty list counts nothing
+ok   a duplicated note in one turn is counted twice
+ok   a message duplicated into one turn counts two by occurrence, where counting turns says one
+ok   occurrences add up across turns and a text that is absent counts nothing
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 546 pinned rows checked, 100 incomplete (0 in strict rounds)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:404) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  merge-quarantine-boot-migrates-a-latch-filed-under-a-stale-subfolder-key-so-a-clear-removes-it-for-good  a latch a daemon filed under the hash of a subfolder-bound project's own folder is read at boot with its own fields, re-filed under the hash of the repository's top level with the stale file removed, lifted by a clear by its new id, and not brought back by a later boot  (6 checks, 4379ms)
+PASS  merge-quarantine-boot-leaves-a-latch-of-a-repository-top-level-project-where-it-is  a latch filed under the hash of a top-level project's own repository is listed after boot under the same id with no second file filed, so the stale-key re-filing does not touch a latch whose key never changed  (2 checks, 2698ms)
+PASS  merge-quarantine-boot-keeps-an-unreadable-latch-under-a-subfolder-hash-with-its-own-project-and-not-the-others  a latch file that is not valid JSON, filed under the hash of one subfolder-bound project's own folder, quarantines that project's repository with a corrupt-latch reason and leaves an unrelated registered repository free, and the same holds for a leftover temp file of that hash  (4 checks, 3651ms)
+PASS  merge-quarantine-boot-unites-latches-of-two-subfolder-projects-of-one-repository-keeping-the-earlier-raise  two valid latches filed for two subfolder-bound projects of one repository are read at boot as one quarantine of that repository carrying the earlier latch's branch, reason and time, never the later one's  (2 checks, 2286ms)
+PASS  merge-quarantine-boot-keeps-a-latch-of-a-repository-that-is-absent-untouched-and-still-listed-once-it-is-back  a latch filed under the top-level hash of a repository that is missing when the daemon boots is listed with its own fields and its file is neither deleted nor rewritten, and after the repository is back and the daemon is booted again the same latch is still listed under its own branch and reason  (6 checks, 3188ms)
+PASS  merge-quarantine-boot-clear-while-the-repository-is-absent-lifts-the-real-latch-file-for-good  a latch of a repository that is missing at boot is lifted by a clear by its path while the repository is still missing, the latch file is gone with it, and after the repository is back and the daemon is booted again nothing is quarantined  (4 checks, 3192ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+6/6 scenarios green, 24 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck

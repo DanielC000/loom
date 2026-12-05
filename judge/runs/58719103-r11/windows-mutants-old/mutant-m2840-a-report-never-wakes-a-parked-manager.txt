@@ -1,0 +1,21 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-done-report-to-a-live-idle-manager-is-delivered-live-and-wakes-a-manager-that-reported-waiting  a worker's done report to a live idle manager is answered delivered-live and reaches the manager as a prompt carrying its summary, and a manager that reported waiting while its worker was live is nudged after the report, once that worker is gone and with no other new work of its own recorded since, and the nudge comes after the report prompt  (9 checks, 63066ms)
+        x (2) the parked manager is nudged again once the report has been delivered -- 445-f0e8-40bd-bc8a-a1d2dc1a3bfd Stop session_id=b8721bde-7205-4599-b61c-fb76adfcecd8
+[busy] 60787445-f0e8-40bd-bc8a-a1d2dc1a3bfd -> false (stop-hook) afterMs=110
+[pty-reap] root=29728: found=0 killed=0 alreadyGone=0
+[pty-reap] 76e3399d-4735-40e5-9206-1d1416f5c2a5 pid=29728 trigger=exit-reap: confirmed gone (no survivor)
+[pty-reap] 76e3399d-4735-40e5-9206-1d1416f5c2a5 pid=29728 trigger=hard-stop: confirmed gone (no survivor)
+[idle-watcher] skip 60787445-f0e8-40bd-bc8a-a1d2dc1a3bfd reason=snoozed
+
+        x (2) and that nudge comes after the report prompt -- ["## Where things live (this project's abs","[loom:worker-report] worker 76e3399d-473"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:46468) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-done-report-to-a-live-idle-manager-is-delivered-live-and-wakes-a-manager-that-reported-waiting: kept <home>\AppData\Local\Temp\judge-failures\mcp-a-done-report-to-a-live-idle-manager-is-delivered-live-and-wakes-a-manager-t-1795892103995.log
+
+EXIT=1

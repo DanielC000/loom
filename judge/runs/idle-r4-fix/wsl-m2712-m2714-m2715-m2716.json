@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2712-the-idle-classifier-no-longer-leaves-out-a-worker-whose-card-left-the-active-lane",
+  "firstPass": "killed",
+  "scenario": "idle-notice-says-nothing-of-a-worker-that-reported-done-once-its-card-left-the-active-lane-at-the-end-of-its-next-turn",
+  "check": "(a) the done-reported worker drew no notice at its own turn end -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the done-reported worker drew no notice at its own turn end -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the done-reported worker drew no notice at its own turn end -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "91ff278055ae50e2ea5d05c68bea04691c2b2629",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T17:20:50.640Z"
+ },
+ {
+  "id": "m2714-the-idle-classifier-no-longer-leaves-out-a-worker-parked-by-its-usage-cap",
+  "firstPass": "killed",
+  "scenario": "idle-watcher-says-nothing-of-a-worker-parked-by-its-own-usage-cap-while-no-daemon-wide-latch-is-armed",
+  "check": "(a) the worker parked by its own cap drew no idle notice from the watcher -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the worker parked by its own cap drew no idle notice from the watcher -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the worker parked by its own cap drew no idle notice from the watcher -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "91ff278055ae50e2ea5d05c68bea04691c2b2629",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T17:20:50.640Z"
+ },
+ {
+  "id": "m2715-the-periodic-watcher-never-notifies-a-worker-default-board",
+  "firstPass": "killed",
+  "scenario": "idle-watcher-says-nothing-of-a-worker-that-reported-done-or-blocked-once-its-card-left-the-active-lane",
+  "check": "(marker) the watcher's parked-after-done copy for the marker reached its sleeping manager, so a pass that walks the first project's older workers has run",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(marker) the watcher's parked-after-done copy for the marker reached its sleeping manager, so a pass that walks the first project's older workers has run",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(marker) the watcher's parked-after-done copy for the marker reached its sleeping manager, so a pass that walks the first project's older workers has run",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "91ff278055ae50e2ea5d05c68bea04691c2b2629",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T17:20:50.640Z"
+ },
+ {
+  "id": "m2716-the-periodic-watcher-never-notifies-a-worker-planted-park",
+  "firstPass": "killed",
+  "scenario": "idle-watcher-says-nothing-of-a-worker-parked-by-its-own-usage-cap-while-no-daemon-wide-latch-is-armed",
+  "check": "(marker) the watcher's parked-after-done copy for the marker reached its sleeping manager, so a pass that walks the first project's older workers has run",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(marker) the watcher's parked-after-done copy for the marker reached its sleeping manager, so a pass that walks the first project's older workers has run",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(marker) the watcher's parked-after-done copy for the marker reached its sleeping manager, so a pass that walks the first project's older workers has run",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "91ff278055ae50e2ea5d05c68bea04691c2b2629",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T17:20:50.640Z"
+ }
+]

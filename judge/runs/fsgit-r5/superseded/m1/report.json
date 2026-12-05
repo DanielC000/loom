@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2155-a-dirty-worktree-is-finished-as-already-landed",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-never-finishes-an-already-landed-branch-whose-worktree-holds-an-uncommitted-file",
+  "check": "(C) a dirty worktree is not finished as already landed: refused, nothing filed -- expected [null,false,0] got [\"already-landed\",true,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(C) a dirty worktree is not finished as already landed: refused, nothing filed -- expected [null,false,0] got [\"already-landed\",true,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(C) a dirty worktree is not finished as already landed: refused, nothing filed -- expected [null,false,0] got [\"already-landed\",true,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "13620a3c0692f3cb403329162a736c94a492c8c9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ },
+ {
+  "id": "m2154-the-vault-root-comparison-reads-raw-strings",
+  "firstPass": "killed",
+  "scenario": "vault-write-commits-when-the-vault-folder-is-spelled-another-way-and-still-backs-off-for-a-real-subfolder",
+  "check": "(extended-length) the note is written and committed, with no refusal reason -- expected [true,true,null,true] got [true,false,null,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(extended-length) the note is written and committed, with no refusal reason -- expected [true,true,null,true] got [true,false,null,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(extended-length) the note is written and committed, with no refusal reason -- expected [true,true,null,true] got [true,false,null,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "13620a3c0692f3cb403329162a736c94a492c8c9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ }
+]

@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=2314948KB min=524288KB waited=1s at 2026-12-04T12:24:57.632Z
+# mutants, group json, tree of commit 701d4e994ea26a393d04b8c37301f933cec142e1 (each line: one seeded source edit in the box copy, cargo test -p loom-gateway --lib <filter>, edit restored; rc=101 with failing=[...] is RED)
+MUTANT proto-key-allowed rc=101 did-not-compile=0 failing=[fastify_json::tests::a_prototype_poisoned_body_is_refused_wherever_the_key_sits_and_however_it_is_spelled,]
+MUTANT constructor-prototype-allowed rc=101 did-not-compile=0 failing=[fastify_json::tests::a_prototype_poisoned_body_is_refused_wherever_the_key_sits_and_however_it_is_spelled,]
+MUTANT poison-walk-not-recursive rc=101 did-not-compile=0 failing=[fastify_json::tests::a_prototype_poisoned_body_is_refused_wherever_the_key_sits_and_however_it_is_spelled,]
+MUTANT poison-walk-skips-arrays rc=101 did-not-compile=0 failing=[fastify_json::tests::a_prototype_poisoned_body_is_refused_wherever_the_key_sits_and_however_it_is_spelled,]
+MUTANT poison-by-text-search rc=101 did-not-compile=0 failing=[fastify_json::tests::a_prototype_poisoned_body_is_refused_wherever_the_key_sits_and_however_it_is_spelled,fastify_json::tests::a_body_that_only_mentions_the_poisoned_names_is_accepted,]
+MUTANT bom-not-skipped rc=101 did-not-compile=0 failing=[fastify_json::tests::a_leading_byte_order_mark_and_invalid_utf8_are_tolerated_the_way_node_does,]
+MUTANT invalid-utf8-rejected rc=101 did-not-compile=0 failing=[fastify_json::tests::a_leading_byte_order_mark_and_invalid_utf8_are_tolerated_the_way_node_does,]
+MUTANT lone-surrogate-kept rc=101 did-not-compile=0 failing=[fastify_json::tests::a_surrogate_escape_is_read_in_its_own_string_context,fastify_json::tests::an_unpaired_surrogate_escape_becomes_the_replacement_character_and_a_pair_is_kept,]
+MUTANT surrogate-pair-replaced rc=101 did-not-compile=0 failing=[fastify_json::tests::an_unpaired_surrogate_escape_becomes_the_replacement_character_and_a_pair_is_kept,]
+MUTANT lone-low-surrogate-kept rc=101 did-not-compile=0 failing=[fastify_json::tests::an_unpaired_surrogate_escape_becomes_the_replacement_character_and_a_pair_is_kept,]
+MUTANT escape-context-ignored rc=101 did-not-compile=0 failing=[fastify_json::tests::a_surrogate_escape_is_read_in_its_own_string_context,fastify_json::tests::a_number_too_large_for_a_double_becomes_null_and_everything_else_is_untouched,]
+MUTANT overflowing-number-kept rc=101 did-not-compile=0 failing=[fastify_json::tests::a_number_too_large_for_a_double_becomes_null_and_everything_else_is_untouched,]
+MUTANT numbers-rewritten-inside-strings rc=101 did-not-compile=0 failing=[fastify_json::tests::a_number_too_large_for_a_double_becomes_null_and_everything_else_is_untouched,]
+MUTANTS-DONE
+EXIT=0

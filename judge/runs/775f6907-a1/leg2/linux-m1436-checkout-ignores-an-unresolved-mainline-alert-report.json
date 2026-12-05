@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1436-checkout-ignores-an-unresolved-mainline-alert",
+  "firstPass": "killed",
+  "scenario": "manager-checkout-refuses-everything-after-main-moves-outside-loom-and-files-one-alert-per-episode",
+  "check": "(LNDR-2) switching to another trusted branch is refused too, while the alert is unresolved",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(LNDR-2) switching to another trusted branch is refused too, while the alert is unresolved",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(LNDR-2) switching to another trusted branch is refused too, while the alert is unresolved",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4abf3632a6ac7f93050cbf81299bf5180b2a9845",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T19:04:23.118Z"
+ }
+]

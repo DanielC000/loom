@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-legacy-human-hold-column-migrates-to-held-once  a board with a humanHold or roleless blocked column is migrated at the first boot over it: its cards become held by a human in the ready lane, the column leaves the stored layout, an untouched board is not rewritten, and the one-shot marker stops a later boot from moving more  (8 checks, 5824ms)
+        x a card on a humanHold column is held by a human and moved to the ready lane -- expected [true,"human","todo"] got [true,"agent","todo"]
+        x a card on the legacy blocked key of a board with no stored layout is held and moved to the ready lane -- expected [true,"human","todo"] got [true,"agent","todo"]
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped
+
+--- stderr ---
+(node:17520) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

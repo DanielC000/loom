@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2227-worker-exited-note-brings-back-the-old-bare-reassurance",
+  "firstPass": "killed",
+  "scenario": "db-worker-dying-in-progress-is-recorded-and-the-manager-told-but-a-reported-or-stopped-worker-is-not",
+  "check": "the nudge does not carry the old bare reassurance that an empty branch closes as a 0-commit done with full credit and no visible error -- [loom:worker-exited] worker 82410b9b-1a2b-4906-af03-e950b33aa3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the nudge does not carry the old bare reassurance that an empty branch closes as a 0-commit done with full credit and no visible error -- [loom:worker-exited] worker d3f08416-1508-40cd-8cef-fa62064e0e",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the nudge does not carry the old bare reassurance that an empty branch closes as a 0-commit done with full credit and no visible error -- [loom:worker-exited] worker 347d5ddc-b012-4ebb-9d25-bbbbdd358b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ }
+]

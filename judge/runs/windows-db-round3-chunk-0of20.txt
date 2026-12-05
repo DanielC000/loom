@@ -1,0 +1,61 @@
+chunk 0/20: 27 of 531 scenarios
+project-rename-archive-restore
+rest-hard-stop-kills-the-engine
+db-legacy-project-memory-columns-migrate-in-place
+db-board-column-lifecycle-never-orphans-a-card
+db-seeded-image-gen-capability-has-its-pinned-recipe-and-single-tool-grant
+merge-solo-confirm-is-not-fooled-by-a-forged-tip-advance-ref-and-never-refuses-an-unreviewed-worker
+manager-checkout-refuses-while-a-worker-branch-is-unmerged-even-when-its-name-is-shadowed
+mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup
+mcp-tasks-create-guards-titles-priority-and-columns
+mcp-daemon-env-token-does-not-reach-a-spawned-engine
+merge-gate-interval-counter-resets-after-a-green-periodic-gate
+merge-gate-skips-a-docs-only-landing-but-not-a-code-one
+rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable
+rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite
+rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell
+board-column-layout-contract
+contract-responses-platform
+contract-tools-list-manager-supervised
+e2e-fleet-status-push
+requests-permission-and-credential-answers
+mcp-platform-surface
+orch-schedule-tools
+worker-merge-subject-is-coerced
+platform-skill-tools
+rest-vault-write-read
+session-kickoff-delivered-after-ready
+tasks-authenticated-request
+
+(node:16640) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-rename-archive-restore  PATCH renames a project, archive hides it into the archived list, restore brings it back, and unknown ids are 404  (16 checks, 1871ms)
+PASS  rest-hard-stop-kills-the-engine  a hard stop of a live session ends its engine process within the bound, so the runner's teardown never has to be the thing that notices a daemon that leaves the engine running  (3 checks, 4926ms)
+PASS  db-legacy-project-memory-columns-migrate-in-place  a project memory table without version, request_ids, trigger_glob and expires_at opens in place: old notes read version 1 and no links, predicate or expiry, keep their text, pin and tags, gate edits by version, take the new fields, and an expired migrated note stops riding kickoffs but stays readable  (13 checks, 56038ms)
+PASS  db-board-column-lifecycle-never-orphans-a-card  a column layout change never leaves a card on a column that does not exist: a removed lane's cards go to the default landing lane with a warning that names the lane by label, a renamed key carries its cards while a label edit moves none, the guards refuse a layout with no, two or a lost landing or terminal column, a swept orphan, and accent/wip persist  (23 checks, 5106ms)
+PASS  db-seeded-image-gen-capability-has-its-pinned-recipe-and-single-tool-grant  the image-gen capability seeded into a fresh home is a pinned npm package that needs a connection and a scratch dir, grants only the generate_image tool (not the server wildcard or generate_video), carries a description that names the spend-guard gap and the owner-set cap, and is not seeded twice by a further boot  (7 checks, 3417ms)
+PASS  merge-solo-confirm-is-not-fooled-by-a-forged-tip-advance-ref-and-never-refuses-an-unreviewed-worker  a worker that writes a refs/loom/tip-advance ref naming its reviewed tip does not launder a later commit, which is still refused, while a worker that was never reviewed lands as before  (3 checks, 52790ms)
+PASS  manager-checkout-refuses-while-a-worker-branch-is-unmerged-even-when-its-name-is-shadowed  project_checkout_branch refuses to switch while a worker's branch is unmerged, naming that worker and pointing at worker_merge_confirm, also when a same-named tag or a refs/remotes/<name>/HEAD ref hides the branch from git's short names, and the same call succeeds once the worker has landed  (14 checks, 57965ms)
+PASS  mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup  skill_write and skill_edit on the Platform Lead and skill_write on the Setup Assistant refuse allowed-tools, hooks, inline shell and fenced shell content (and their spelling variants) naming the vector and writing nothing, while a clean skill is written and confirm is still required  (18 checks, 12246ms)
+PASS  mcp-tasks-create-guards-titles-priority-and-columns  tasks_create refuses an unknown column leaving no card, defaults to the default lane and to p2, stores titles and bodies byte for byte, and tasks_list filters by minPriority  (15 checks, 5165ms)
+PASS  mcp-daemon-env-token-does-not-reach-a-spawned-engine  a token variable inherited by the daemon's own environment is not passed on to a session's engine  (3 checks, 2497ms)
+PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 106677ms)
+PASS  merge-gate-skips-a-docs-only-landing-but-not-a-code-one  under a red gate command a landing that changes only files under docs/ is let through without running the gate, while a landing that changes code is refused  (3 checks, 54498ms)
+PASS  rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable  a REST profile with role workspace-auditor or auditor is refused 400 while manager, worker, platform, setup and a null role are accepted, and the Setup Assistant's profile_create refuses workspace-auditor, auditor, platform and setup but allows manager and worker  (16 checks, 6588ms)
+PASS  rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite  a human title/body save holding a stale baseVersion is a 409 conflict carrying the current card and changing nothing, a current one, an omitted one and a field-only move with a bogus one are accepted, and a non-finite or non-numeric position is a 400 that writes nothing from the same patch  (51 checks, 5284ms)
+PASS  rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell  the trusted-proxy listener serves the web shell and its assets to a trusted Host with no token (and a client-router deep link, and HEAD /), never an API path, an MCP path or another method, still needs the trusted Host and Origin and refuses Funnel, serves nothing outside the web dist or a dotfile inside it, and is not rate limited for static bytes  (16 checks, 4102ms)
+PASS  board-column-layout-contract  PUT columns validates the layout, rejects a stale editor with 409 and the current layout, and applies a rename  (9 checks, 162ms)
+PASS  contract-responses-platform  the platform lead's list, project, task, template, skill and config tools answer with their full pinned response shapes  (14 checks, 6834ms)
+PASS  contract-tools-list-manager-supervised  a manager's loom-orchestration tools/list on a supervised daemon (LOOM_SUPERVISED=1), with daemon_restart, is pinned in full  (7 checks, 7708ms)
+PASS  e2e-fleet-status-push  /ws/fleet pushes a status frame on each pause/resume that equals GET /api/orchestration/status  (7 checks, 2879ms)
+PASS  requests-permission-and-credential-answers  a permission answer is validated and records scope and expiry, and a credential answer is acknowledged without ever echoing the secret  (15 checks, 7242ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 6989ms)
+PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 7275ms)
+PASS  worker-merge-subject-is-coerced  a card title that is not a conventional commit is coerced to chore: and the review says so  (3 checks, 33823ms)
+PASS  platform-skill-tools  skill_list, skill_write and skill_edit manage user skills behind the confirm gate and refuse bundled skills on a non-dev install  (22 checks, 9078ms)
+PASS  rest-vault-write-read  vault file write/read/list round trip within the project vault  (4 checks, 1388ms)
+PASS  session-kickoff-delivered-after-ready  a worker's kickoff reaches the engine as its first prompt after the SessionStart hook, never on argv  (6 checks, 25006ms)
+PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 11301ms)
+
+27/27 scenarios green, 316 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 0/20 EXIT=0

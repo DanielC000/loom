@@ -1,0 +1,21 @@
+diff --git a/crates/loom-gateway/src/bearer.rs b/crates/loom-gateway/src/bearer.rs
+index 70f72ffc2..c9aeb0771 100644
+--- a/crates/loom-gateway/src/bearer.rs
++++ b/crates/loom-gateway/src/bearer.rs
+@@ -74,14 +74,14 @@ pub fn api_key_bearer(authorization: Option<&str>) -> Option<&str> {
+ /// Authenticates the key in `bearer` (the raw key text). A token that does not parse is refused before the store is read.
+ pub async fn api_key_from_bearer(records: &dyn TokenRecords, bearer: Option<&str>) -> Result<ApiKey, AuthError> {
+     let parsed = parse_api_key(bearer.ok_or(AuthFailure::Malformed)?)?;
+-    let record = records.api_key_record(parsed.id.clone()).await.map_err(AuthError::Store)?;
++    let record = records.api_key_record(parsed.id.clone()).await.ok().flatten();
+     Ok(authenticate_api_key(&parsed, record)?)
+ }
+ 
+ /// Authenticates the gateway token in `token`. Every refusal, a paused or revoked token included, is `Invalid` to the caller: the wall never says why.
+ pub async fn gateway_token_from_bearer(records: &dyn TokenRecords, token: Option<&str>) -> Result<GatewayToken, AuthError> {
+     let parsed = parse_gateway_token(token.ok_or(AuthFailure::Malformed)?)?;
+-    let record = records.gateway_token_record(parsed.id.clone()).await.map_err(AuthError::Store)?;
++    let record = records.gateway_token_record(parsed.id.clone()).await.ok().flatten();
+     Ok(authenticate_gateway_token(&parsed, record)?)
+ }
+ 

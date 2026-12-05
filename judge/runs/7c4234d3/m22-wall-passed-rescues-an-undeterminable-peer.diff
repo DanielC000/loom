@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/guard.rs b/crates/loom-gateway/src/guard.rs
+index 7987dfefc..31cdc4394 100644
+--- a/crates/loom-gateway/src/guard.rs
++++ b/crates/loom-gateway/src/guard.rs
+@@ -229,7 +229,7 @@ pub async fn human(State(state): State<AppState>, req: Request, next: Next) -> R
+     let peer = req.extensions().get::<ConnectInfo<SocketAddr>>().map(|c| c.0);
+     let passed = req.extensions().get::<WallPassed>().is_some();
+     // No bearer rescues an undeterminable peer, the wall's own included (the reference refuses it before it looks at the class).
+-    if peer.is_none() || !passed {
++    if !passed {
+         if let Some(refusal) = peer_refusal(peer) {
+             return refusal;
+         }

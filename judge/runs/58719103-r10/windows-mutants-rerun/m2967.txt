@@ -1,0 +1,3 @@
+OK   m2967-no-layer-excludes-an-expired-pinned-note-from-the-kickoff  exit=1  killed (rule-3 confirmed) by mcp-memory-an-expired-pinned-note-is-left-out-of-a-worker-kickoff-digest-while-a-live-and-a-dated-future-one-ride: x (1) and not the expired pinned note -- ## Worktree- Edit only here (your cwd, on your assigned branch; never the main checkout): `<home>\AppData\Loc  157s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

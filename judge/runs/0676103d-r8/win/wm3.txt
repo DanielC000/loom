@@ -1,0 +1,5 @@
+mem=3978988
+OK   m3119-the-safety-copies-an-earlier-boot-left-are-deleted-before-they-are-read  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-an-unregistered-repository: x (boot 2) every planted token is still in some file -- expected [] got ["X-tok"]  56s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

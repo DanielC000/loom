@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2167-a-gateless-confirm-of-a-branch-whose-landing-main-reverted-lands-it-again",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-on-a-project-without-a-gate-refuses-a-branch-whose-landing-main-reverted-and-brings-nothing-back",
+  "check": "(N) the confirm is refused as landedContentDiverged, not merged -- expected [false,true] got [true,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(N) the confirm is refused as landedContentDiverged, not merged -- expected [false,true] got [true,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(N) the confirm is refused as landedContentDiverged, not merged -- expected [false,true] got [true,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "db3fe182065aa0d74cfd876a1e2c4d8bf20a69d0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ },
+ {
+  "id": "m2168-a-late-merge-that-carries-its-own-content-is-replayed-as-if-it-were-plain",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retained-branch-with-a-late-merge-carrying-its-own-content-or-from-a-branch-main-lacks-is-refused-by-name-and-nothing-lands",
+  "check": "(content-merge) the review shows no late range and its warning names the merge and its resolution content -- expected [null,true,true] got [{\"assembledTip\":\"ae6ac9b4151bc297f65b9d82cbf37bced460296b\",\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(content-merge) the review shows no late range and its warning names the merge and its resolution content -- expected [null,true,true] got [{\"assembledTip\":\"7ab05e6bbf7d3f65d8e917b6325b4fcf6ed5d26b\",\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(content-merge) the review shows no late range and its warning names the merge and its resolution content -- expected [null,true,true] got [{\"assembledTip\":\"15e5f577d0f7e541e77148616a7dd86812cc815a\",\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "db3fe182065aa0d74cfd876a1e2c4d8bf20a69d0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ }
+]

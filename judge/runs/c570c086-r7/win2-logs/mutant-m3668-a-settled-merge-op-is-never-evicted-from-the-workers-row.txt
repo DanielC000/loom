@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one  a worker that never reported, whose merge confirm has settled red, draws the did-NOT-report notice both at a turn end inside the retention window of that settled op and, after the op is gone, at a later turn end, never the merge-parked notice  (8 checks, 189243ms)
+        x (setup) the manager was still busy when the worker's turn ended
+        ! Error: timed out waiting for the marker reaching the manager |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/039f51dfe346/judge/lib/client.mjs:30:9) |     at async drained (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/039f51dfe346/judge/lib/idle.mjs:30:3) |     at async Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/039f51dfe346/judge/scenarios/b1-idle-r7-park.mjs:78:19)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:27516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one: kept <home>\AppData\Local\Temp\judge-failures\idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not--1796098545246.log
+
+EXIT=1

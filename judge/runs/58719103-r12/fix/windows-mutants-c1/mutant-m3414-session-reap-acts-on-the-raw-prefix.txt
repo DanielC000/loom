@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one  session_message, session_reap and session_stop on the Lead each act on the session an eight-character prefix names, refuse a prefix two sessions share with an error naming both in id order, refuse a prefix shorter than eight characters with the too-short error, and answer session not found for an unknown id  (7 checks, 32621ms)
+        x session_reap: the prefix call and the full-id call on the worker both answer without an error and with the same keys (what the reaper killed is not read) -- expected [null,null,["enumerationAttempts","killedPids"]] got ["session not found",null,["error"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:40176) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one: kept <home>\AppData\Local\Temp\judge-failures\mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-sto-1795992893116.log
+
+EXIT=1

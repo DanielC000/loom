@@ -1,0 +1,15 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  mcp-end-user-lead-surface-is-the-dev-surface-minus-daemon-restart  the Platform Lead of a daemon without dev mode lists exactly the tools the pinned dev-mode Lead surface lists, minus daemon_restart, which is omitted from the list entirely  (5 checks, 9536ms)
+        x (2) daemon_restart is absent from the non-dev surface -- ["agent_clone","agent_clone_batch","agent_create","agent_delete","agent_get","agent_prompt_search","agent_update","daemon_restart","end_me","events_search","gate_queue","git_checkout","git_commit","git_create_branch","git_push","host_create","host_doctor","host_job_define","host_job_list","host_job_remove","host_list","host_probe_key","host_remove","host_update","idle_report","list_all_agents","list_all_profiles","list_all_projects","list_all_schedules","list_all_sessions","list_all_tasks","platform_config_get","profile_assign","profile_create","profile_delete","profile_get","profile_update","project_archive","project_configure","project_create","project_get","project_host_configure","project_init","project_memory_search","project_task_create","project_task_get","project_task_update","project_update","question_amend","question_ask","question_cancel","question_pull","question_resolve","recycle_me","resume_doc_check","schedule_create","schedule_delete","schedule_get","schedule_update","session_adopt_orphaned_workers","session_message","session_reap","session_spawn","session_stop","session_transcript","skill_edit","skill_list","skill_write","template_apply","template_list","vault_write"]
+        x (1) the extra tools beyond the dev surface minus daemon_restart -- expected [] got ["daemon_restart"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:3064) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-end-user-lead-surface-is-the-dev-surface-minus-daemon-restart: kept <home>\AppData\Local\Temp\judge-failures\mcp-end-user-lead-surface-is-the-dev-surface-minus-daemon-restart-1796420732053.log
+
+EXIT=1

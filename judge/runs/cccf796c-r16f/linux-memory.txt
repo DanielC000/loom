@@ -1,0 +1,1 @@
+FreePhysicalMemory=4017600 before the WSL run

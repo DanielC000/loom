@@ -1,0 +1,45 @@
+chunk 4/20: 18 of 356 scenarios
+capability-catalog-crud
+audit-suggest-preset-and-end-me
+db-legacy-card-policy-sticky-matches-and-waivers-carry-over
+mcp-gate-status-redacts-another-projects-settled-op
+session-kickoff-once-never-on-resume-and-handoff-on-recycle
+setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role
+tasks-version-counter-is-content-only
+contract-batch-landing-commit-messages
+contract-tools-list-platform-dev
+e2e-fleet-requests-signal-push
+requests-input-and-note-only-answers
+mcp-manager-surface
+orch-project-update-and-archive
+worker-worktree-is-provisioned-per-worktree-without-secrets
+platform-git-and-vault-writes
+rest-orchestration-status
+session-spawn-env-scrub-and-disallowed-tools
+tasks-vault-write-grant
+
+(node:29766) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 975ms)
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 7461ms)
+PASS  db-legacy-card-policy-sticky-matches-and-waivers-carry-over  card-policy matches and waivers recorded in the pre-project-scope tables are carried once into the project-scoped ones: a retitled card keeps its sticky policy and its waiver, a row with no card is not carried, a retitle after the upgrade records its own match, and a further boot keeps everything  (9 checks, 3335ms)
+PASS  mcp-gate-status-redacts-another-projects-settled-op  gate_status answers a manager of another project for a settled op with its outcome only: steps, gateDetail, reason and validatedHead stay with the owning project, and an op that never existed reads the same to both  (12 checks, 27914ms)
+PASS  session-kickoff-once-never-on-resume-and-handoff-on-recycle  a worker's kickoff reaches its engine exactly once, a resume delivers nothing new, and a recycled manager's successor receives its continuation exactly once  (8 checks, 44811ms)
+PASS  setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role  a human template apply onto the reserved setup home succeeds with its manager-role Orchestrator agent  (3 checks, 1131ms)
+PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 4614ms)
+fatal: unknown rev --write-tree
+PARTIAL  contract-batch-landing-commit-messages  a batch landing keeps each branch's own commits, and the full message of every landed commit (the tip with its reserved trailers) is pinned  (1 checks, 1 SKIPPED, 4804ms)
+        ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  contract-tools-list-platform-dev  a platform lead's loom-platform tools/list on a dev daemon (LOOM_DEV=1), with its dev-gated tools, is pinned in full  (7 checks, 5607ms)
+PASS  e2e-fleet-requests-signal-push  /ws/fleet pushes a contentless {t:questions} frame on a new Request and again when it is answered  (7 checks, 5909ms)
+PASS  requests-input-and-note-only-answers  an input ask takes a free-text note, a decision with options also accepts a note alone, and an option on an option-less ask is refused  (7 checks, 4862ms)
+PASS  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 9150ms)
+PASS  orch-project-update-and-archive  project_update renames the manager's own project and refuses another; project_archive archives it  (7 checks, 4893ms)
+PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 11535ms)
+PASS  platform-git-and-vault-writes  git_create_branch, git_checkout, git_commit and git_push act on the project's repo and refuse unsafe input; vault_write confines itself to the vault and commits  (27 checks, 6490ms)
+PASS  rest-orchestration-status  orchestration status and gate queue report an idle fresh daemon  (3 checks, 7ms)
+PASS  session-spawn-env-scrub-and-disallowed-tools  the engine's env drops the daemon's inherited Claude and Anthropic variables, and each role gets its own --disallowedTools set  (12 checks, 10289ms)
+PASS  tasks-vault-write-grant  vault_write appears only under a profile that grants it, writes and commits a note inside the project's vault, and refuses escapes, backslashes, directories and a project with no vault  (15 checks, 13579ms)
+
+18/18 scenarios green, 184 checks, 1 skipped
+CHUNK 4/20 EXIT=0

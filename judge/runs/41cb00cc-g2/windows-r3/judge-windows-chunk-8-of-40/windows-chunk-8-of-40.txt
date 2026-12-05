@@ -1,0 +1,68 @@
+RAM-GATE FreePhysicalMemory=13710328KB min=2621440KB waited=2s at 2026-12-03T03:54:33.888Z
+chunk 8/40: 28 of 1118 scenarios
+setup-home-templates-and-init
+db-legacy-connections-columns-migrate-in-place
+db-halted-recycle-a-live-channel-block-does-not-suppress-the-dead-channel-banner-after-the-predecessor-dies
+db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it
+db-recycled-session-keeps-the-connections-it-was-spawned-with-and-a-fresh-spawn-reads-the-live-grant
+db-a-peer-message-held-for-a-recycled-manager-reaches-the-successor-labelled-as-inherited
+merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one
+manager-checkout-after-a-reset-made-while-main-is-detached-refuses-the-same-tip-again-and-files-a-fresh-alert
+vault-auto-committer-files-one-stale-lock-event-naming-the-project-when-an-old-index-lock-blocks-its-commit
+merge-quarantine-boot-lists-a-missing-repository-once-when-its-latch-and-a-torn-copy-of-the-same-latch-are-both-read
+idle-nudge-is-withheld-for-a-worker-whose-own-report-is-still-queued-for-the-manager
+mcp-manager-requests-list-filters-hides-consumed-and-never-consumes
+mcp-a-worker-that-committed-to-a-branch-of-its-own-is-warned-at-review-and-refused-at-confirm-while-a-normal-worker-lands
+mcp-project-update-warns-about-startup-prompts-naming-a-changed-project-name-or-repo-path
+mcp-companion-new-conversation-clears-a-session-scoped-authored-content-grant
+platform-list-all-sessions-summary-full-paging-and-state
+pty-restart-resume-is-one-coherent-turn-per-nudged-session-and-silent-for-the-rest
+pty-context-watcher-global-ratio-override-wins-over-every-projects-own-ratio-in-both-directions
+requests-stale-flag-follows-the-routing-session
+rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts
+rest-git-log-of-a-commitless-repository-is-an-empty-list-on-every-log-route
+rest-card-policy-approved-request-counts-only-a-human-authorization
+task-blockers-resolve-when-done
+contract-tools-list-manager-linked
+requests-question-resolve-uses-the-owners-words
+orch-board-column-tools
+platform-adopt-orphaned-workers-refusals
+session-stop-escalates-and-reaps-descendants
+
+(node:8808) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 1551ms)
+PASS  db-legacy-connections-columns-migrate-in-place  a connections table without its oauth, project scope, ssh, plain-http and api-key-header columns opens in place: the old row keeps its name, host and sealed secret bytes, reads as a global non-oauth non-ssh row, an http host is flagged and not rewritten, and new scoped, header and plain-http rows work  (17 checks, 4662ms)
+PASS  db-halted-recycle-a-live-channel-block-does-not-suppress-the-dead-channel-banner-after-the-predecessor-dies  a halted successor refused while its predecessor is live files one live-channel blocked event and no banner, and after the predecessor is killed the next refusal files its own dead-channel event and stamps the banner, a further dead attempt files no third event, and the two channels together are two events  (13 checks, 11344ms)
+PASS  db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it  a crash while a recycle's successor never started, the predecessor having an engine transcript, makes the next boot unlink and archive the successor, move the wake back, resume the predecessor, file one fleet-recovered event, clear the settle marker and deliver one recycle-failed nudge  (11 checks, 18808ms)
+PASS  db-recycled-session-keeps-the-connections-it-was-spawned-with-and-a-fresh-spawn-reads-the-live-grant  a manager or worker spawned while its agent holds no connection keeps none after the owner grants one and the session is recycled, a manager started fresh afterwards carries the grant, and a manager's own worker spawn on an agent that now holds a connection is refused as needing the human  (11 checks, 33100ms)
+PASS  db-a-peer-message-held-for-a-recycled-manager-reaches-the-successor-labelled-as-inherited  a peer message held for a busy manager that recycles before reading it is stored again for the successor with the sender unchanged, led by an inherited-by-recycle label naming the predecessor with the original peer frame intact behind it, while a plain manager direction held for a recycled worker is carried without any label  (14 checks, 53637ms)
+        > callSettled b1-fsgit-r1-refusals.mjs:147<-runner.mjs:280 merge_batch: answered 6333ms
+PASS  merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one  a merge_batch whose gate edits two candidates' worktrees without committing lands all three branches, keeps the two edited worktrees and their branches with the edited files listed on the landed rows, keeps the uncommitted files off main, and removes the clean third candidate's worktree and branch  (12 checks, 69524ms)
+PASS  manager-checkout-after-a-reset-made-while-main-is-detached-refuses-the-same-tip-again-and-files-a-fresh-alert  when the owner's reset runs while canonical is on a detached HEAD it adopts nothing, so after a hand commit on main and a reset the same switch to main is refused again with a message that the alert was just filed, and a second HIGH alert with the same from and to is on file  (7 checks, 30390ms)
+PASS  vault-auto-committer-files-one-stale-lock-event-naming-the-project-when-an-old-index-lock-blocks-its-commit  the vault auto-committer of a project, started at boot, files a vault_index_lock_stale event naming the project, the repository and the lock path when its commit is blocked by an index lock older than the staleness threshold, files none before the lock exists, and files no second event for the same lock on a later retry  (8 checks, 21047ms)
+PASS  merge-quarantine-boot-lists-a-missing-repository-once-when-its-latch-and-a-torn-copy-of-the-same-latch-are-both-read  a latch of a repository that does not exist, filed at the key of a real registered repository, and a torn temp copy of the same latch are read at boot as ONE quarantine of the missing repository, listed once with the token of both files in no second item, on the boot and on two later boots, whichever file entered first  (6 checks, 4326ms)
+PASS  idle-nudge-is-withheld-for-a-worker-whose-own-report-is-still-queued-for-the-manager  a worker whose progress report sits in a busy manager's queue draws no idle nudge when its turn ends, while a sibling with no report of its own draws one in the same drain  (12 checks, 65287ms)
+PASS  mcp-manager-requests-list-filters-hides-consumed-and-never-consumes  requests_list is scoped to the caller's project with no projectId argument, filters by state and type, hides consumed rows unless asked, narrows to the caller's own agent with mine, and reading never changes a request's state  (20 checks, 17376ms)
+PASS  mcp-a-worker-that-committed-to-a-branch-of-its-own-is-warned-at-review-and-refused-at-confirm-while-a-normal-worker-lands  worker_merge names the branch the work is stranded on, its tip and its commit count in one warning and shows an empty diff, worker_merge_confirm refuses the empty merge with a reason naming that branch and a stranded merge_rejected event, leaving main, the assigned branch and the card untouched, and a worker on its assigned branch is reviewed without a warning and lands as one commit  (12 checks, 50263ms)
+PASS  mcp-project-update-warns-about-startup-prompts-naming-a-changed-project-name-or-repo-path  the Lead's project_update answers staleStartupPrompts flagging an agent whose prompt holds a /pickup line or a Projects/<name>/ path segment of the old name or the old repo path (naming the stale field and the agent) but not a prose mention or a clean prompt, warns nothing for a same-value or a superset rename, never edits a prompt, and the human PATCH route flags the same way  (17 checks, 7719ms)
+PASS  mcp-companion-new-conversation-clears-a-session-scoped-authored-content-grant  a session-scoped authored-content grant lets the companion author a card title before /new, and after /new the same authored title is refused again, no card is made, and a fresh grant followed by a cold propose and confirm still files one  (12 checks, 15479ms)
+PASS  platform-list-all-sessions-summary-full-paging-and-state  list_all_sessions returns bounded summaries newest first, full:true restores the heavy fields, limit and offset page one stable order, and state selects live, exited or all  (12 checks, 21256ms)
+PASS  pty-restart-resume-is-one-coherent-turn-per-nudged-session-and-silent-for-the-rest  a daemon restart that resumes a requester manager, its worker, a plain session and a bystander manager of another project with nothing to do gives the requester and the worker exactly one turn each, the daemon-restarted note carrying the file-read reset and the requester's code-is-live wording or the worker's continue wording and no bare-continue disclaimer, and gives the plain session and the bystander no turn  (7 checks, 35368ms)
+PASS  pty-context-watcher-global-ratio-override-wins-over-every-projects-own-ratio-in-both-directions  with the daemon's global recycle ratio forced to 0.7, a manager at 60% in a project whose own ratio is 0.2 is not nudged, and a manager at 75% in a project whose own ratio is 0.88 is nudged  (9 checks, 21523ms)
+PASS  requests-stale-flag-follows-the-routing-session  a pending ask whose routing session is live reads stale:false, once that session exits it reads stale:true, and an answered ask is never stale  (5 checks, 13532ms)
+PASS  rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts  the human commit route answers willFreezeMainlineTrust true when the commit landed on the branch the stored watermark names, leaves the field out when no watermark exists, when the watermark names another branch and when the commit failed on a clean tree, and never moves the watermark itself  (13 checks, 12843ms)
+PASS  rest-git-log-of-a-commitless-repository-is-an-empty-list-on-every-log-route  a repository with no commit answers 200 with an empty list on the primary, reference-repo and registered-repo log routes and 200 with an empty `all` on the branches route, while a repository with one commit lists exactly that commit  (3 checks, 868ms)
+PASS  rest-card-policy-approved-request-counts-only-a-human-authorization  a permission Request linked to a card satisfies its approved-request requirement only once the human authorizes it over REST, and a denial, an unanswered Request or an authorize the agent wrote through question_resolve leaves it unmet  (9 checks, 12526ms)
+PASS  task-blockers-resolve-when-done  a blocker is reported unresolved until its card reaches the terminal column, identically over REST and MCP  (7 checks, 7455ms)
+PASS  contract-tools-list-manager-linked  a manager of a project linked to another project also gets the peer tools; its loom-orchestration tools/list is pinned in full  (9 checks, 7721ms)
+PASS  requests-question-resolve-uses-the-owners-words  question_resolve records the owner's own latest message as the answer, refuses without one, and never for an option that was not offered; clear-ssh-approval refuses a non-ssh request  (8 checks, 12148ms)
+PASS  orch-board-column-tools  board_column_create/rename/delete edit the project's lanes, refusing duplicate and missing keys  (8 checks, 7467ms)
+PASS  platform-adopt-orphaned-workers-refusals  session_adopt_orphaned_workers refuses an unknown session, the same session twice, a manager that is still live and a stopped manager with no live workers  (7 checks, 8009ms)
+PASS  session-stop-escalates-and-reaps-descendants  a graceful stop of an engine that ignores Ctrl-C escalates to a hard kill, and no process of the session survives  (7 checks, 14647ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 296 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 8/40 EXIT=0
+EXIT=0

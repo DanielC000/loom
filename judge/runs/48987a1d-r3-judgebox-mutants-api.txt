@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=3198808KB min=524288KB waited=0s at 2026-12-04T12:25:24.091Z
+# mutants, group api, tree of commit 701d4e994ea26a393d04b8c37301f933cec142e1 (each line: one seeded source edit in the box copy, cargo test -p loom-gateway --lib <filter>, edit restored; rc=101 with failing=[...] is RED)
+MUTANT body-refusal-keeps-the-connection rc=101 did-not-compile=0 failing=[api::tests::a_body_that_cannot_be_read_closes_the_connection_and_a_content_type_refusal_does_not,api::tests::a_body_that_is_not_utf8_is_refused_when_decoding_changes_its_length_and_read_lossily_otherwise,]
+MUTANT content-type-refusal-closes rc=101 did-not-compile=0 failing=[api::tests::a_body_that_cannot_be_read_closes_the_connection_and_a_content_type_refusal_does_not,]
+MUTANT content-length-mismatch-allowed rc=101 did-not-compile=0 failing=[api::tests::a_body_that_is_not_utf8_is_refused_when_decoding_changes_its_length_and_read_lossily_otherwise,]
+MUTANT body-limit-raised rc=101 did-not-compile=0 failing=[hook::tests::the_body_is_read_the_way_fastify_reads_it,]
+MUTANT text-plain-parsed-as-json rc=101 did-not-compile=0 failing=[api::tests::the_test_seed_route_exists_only_in_test_mode_needs_the_secret_and_refuses_what_it_cannot_seed,hook::tests::the_body_is_read_the_way_fastify_reads_it,]
+MUTANT missing-content-type-accepted rc=101 did-not-compile=0 failing=[hook::tests::the_body_is_read_the_way_fastify_reads_it,]
+MUTANT seed-refuses-a-body-that-is-no-object rc=101 did-not-compile=0 failing=[api::tests::the_test_seed_route_exists_only_in_test_mode_needs_the_secret_and_refuses_what_it_cannot_seed,]
+MUTANTS-DONE
+EXIT=0

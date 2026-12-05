@@ -1,0 +1,15 @@
+# test: -p loom-gateway --lib project_dirs::
+diff --git a/a/crates/loom-gateway/src/project_dirs.rs b/b/crates/loom-gateway/src/project_dirs.rs
+index bd72f9a..f55ddcd 100644
+--- a/a/crates/loom-gateway/src/project_dirs.rs
++++ b/b/crates/loom-gateway/src/project_dirs.rs
+@@ -140,9 +140,6 @@ fn measure_blocking(dir: &Path, max_entries: usize, max_time: Duration) -> DirUs
+             }
+             seen += 1;
+             let Ok(kind) = entry.file_type() else { continue };
+-            if kind.is_symlink() {
+-                continue;
+-            }
+             if kind.is_dir() {
+                 pending.push(entry.path());
+             } else if kind.is_file() {

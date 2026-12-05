@@ -1,0 +1,17 @@
+Per-leg verdict sets (lines starting PASS/FAIL, trailing durations removed, sorted, sha256 first 16 hex). Produced from the committed dl-*/ logs.
+dl-a tip=3e89abce0 lines=341 PASS=341 FAIL=0 sha=6da7b8228c60af0f scrubSelftestControl=PASS
+dl-b tip=3e89abce0 lines=341 PASS=341 FAIL=0 sha=6da7b8228c60af0f scrubSelftestControl=PASS
+dl-c tip=3e89abce0 lines=341 PASS=341 FAIL=0 sha=6da7b8228c60af0f scrubSelftestControl=PASS
+dl-keep tip=3e89abce0 lines=341 PASS=341 FAIL=0 sha=6da7b8228c60af0f scrubSelftestControl=PASS
+dl-k2 tip=3e89abce0 lines=341 PASS=341 FAIL=0 sha=6da7b8228c60af0f scrubSelftestControl=PASS
+dl-base tip=5050d04ae lines=286 PASS=285 FAIL=1 sha=c98ed13dd87ed16b scrubSelftestControl=FAIL
+dl-base2 tip=5050d04ae lines=286 PASS=285 FAIL=1 sha=c98ed13dd87ed16b scrubSelftestControl=FAIL
+
+RED rows in the base legs:
+dl-base/linux-only.txt:184:FAIL  control (run.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+dl-base2/linux-only.txt:184:FAIL  control (run.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+backtoback/dl-a tip=30843888b lines=341 PASS=341 FAIL=0 sha=6da7b8228c60af0f
+backtoback/dl-b tip=30843888b lines=341 PASS=341 FAIL=0 sha=6da7b8228c60af0f
+backtoback/dl-c tip=30843888b lines=341 PASS=341 FAIL=0 sha=6da7b8228c60af0f
+backtoback/dl-d tip=30843888b lines=341 PASS=341 FAIL=0 sha=6da7b8228c60af0f
+tmp-leg/dl tip=be629117f lines=341 PASS=341 FAIL=0 sha=6da7b8228c60af0f

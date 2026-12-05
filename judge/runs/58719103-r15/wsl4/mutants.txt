@@ -1,0 +1,7 @@
+RAM-GATE MemAvailable=7459636KB min=2621440KB waited=0s at 2026-12-02T18:18:19.067Z
+SKIP m4121-the-win32-comparison-key-keeps-the-case-of-a-path  SKIPPED (platform): only killable on win32, this host is linux — comparisonKey folds case only on win32; on POSIX the mutant changes nothing and the scenario skips its case-flipped check
+OK   m4151-the-root-itself-refusal-counts-the-root-as-matched  exit=1  killed (rule-3 confirmed) by mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-root-on-windows: x (2) naming the repository directory itself is refused whole as a root itself -- expected "attachments[0]: attachment path is a root itself, not a fi  40s
+OK   m4150-control-identity-mcp-r15-scenarios  exit=0  (control: must be green)  246s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 1 skipped (platform), 0 skipped (requirement)
+EXIT=0

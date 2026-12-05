@@ -1,0 +1,293 @@
+tip 2a501a0d, Windows, free RAM KB 3832916, measuring chunk 3/6
+PASS  real tree: round files load without error
+PASS  real tree: every round row is already in b1-tests.tsv
+PASS  real tree: round rows are numerous enough to be the real corpus
+PASS  a tampered round note is reported as drift on exactly that test
+PASS  the later round of the same family wins, with its own row content
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+PASS  control: matching prompts by pid alone gives B the earlier engine's three prompts too
+PASS  a reused pid counts only the prompts after its own boot
+PASS  the earlier session keeps its own three prompts
+PASS  a resume of one session, a second boot under another pid, counts both engines in order
+PASS  a session with no boot has no prompts
+PASS  control: events matched by pid alone hand B the earlier engine's sleep and result
+PASS  eventsOfBoot gives B only its own result, and no sleep
+PASS  eventsOfBoot of A stops at the boot that reused its pid
+PASS  eventsOfSession keeps log order and each session's own events only
+PASS  a resumed session's events from both engines come back in order
+PASS  a boot the log does not hold, or none, has no events
+PASS  isBootOf is false for a non-boot record naming the id
+PASS  bareEscapes: an ESC alone in its chunk is bare even when the next chunk opens with [
+PASS  bareEscapes: an ESC followed by [ inside one chunk is a key sequence, not bare
+PASS  bareEscapes: a chunk-final ESC that shares its chunk and is followed by [ in the next chunk is a split key sequence
+PASS  bareEscapes: two ESC in two chunks count two, and a chunk with none counts none
+PASS  arrivedBefore: a needle that arrived before the event is true, and one that arrived after, absent or with the event absent is false
+PASS  rawArrivalIndex: a needle whole inside one chunk is found at that chunk
+PASS  rawArrivalIndex: a needle split across two chunks, inside its first eight characters, is found where it starts
+PASS  rawArrivalIndex: a needle split across three chunks is found where it starts
+PASS  rawArrivalIndex: a needle split after its eighth character is found where it starts
+PASS  rawArrivalIndex: a tag sharing the needle's first eight characters that arrives first is not the needle
+PASS  rawArrivalIndex: a sharing tag alone, or only the needle's head, is absent
+PASS  rawArrivalIndex: an absent needle, and a log with no stdin, is -1
+PASS  rawArrivalIndex: the index counts every event, not only stdin chunks
+PASS  rawArrivalIndex: an empty needle is -1
+PASS  rawArrivalIndex: a repeated needle gives its first arrival
+PASS  arrivedBefore: a sharing tag that arrived before the event does not stand in for the needle that arrived after it
+PASS  arrivedBefore: a needle split across chunks that starts before the event and completes after it counts as arrived before
+PASS  sleeping: no sleep-start is false
+PASS  sleeping: a sleep-start with no sleep-end is true
+PASS  sleeping: a sleep-start followed by its sleep-end is false
+PASS  sleeping: a second sleep-start after an ended sleep is true again
+PASS  sleeping: an empty log is false
+engine-events selftest: all checks passed
+ok   every hostile key is removed
+ok   every benign key survives
+ok   the input env is not mutated
+ok   the TS strip-list parity keys are removed
+ok   win32: a differently-cased key (Git_Dir) is removed
+ok   the daemon child keeps a scenario's explicit GIT_DIR / GIT_CONFIG_COUNT
+ok   the daemon child drops the host's copies of every other hostile key, incl. GIT_CONFIG_GLOBAL
+ok   the daemon child keeps benign host env
+ok   the daemon child drops the host's NODE_ENV but keeps a scenario's explicit one
+ok   control: a hostile GIT_DIR really redirects an unscrubbed git call
+ok   scrubProcessGitEnv removes them from process.env
+ok   a git call after the scrub targets its own cwd repo
+ok   the global gitconfig is pinned to an empty judge-owned file
+ok   two notes of one tag joined in one turn count two, where counting turns would say one
+ok   each note runs from its own tag onwards
+ok   a note of a different tag between them is not counted, and rides inside the first note
+ok   notes spread over separate turns count the same as when coalesced
+ok   a turn without the tag counts nothing
+ok   an empty list counts nothing
+ok   a duplicated note in one turn is counted twice
+ok   a message duplicated into one turn counts two by occurrence, where counting turns says one
+ok   occurrences add up across turns and a text that is absent counts nothing
+ok   a line of 9000 characters arrives whole
+ok   a written 0x7f (read by the fake as BS) erases one character each
+ok   a written 0x08 (read by the fake as DEL) erases one character each
+ok   Ctrl-U kills the line
+ok   an erase never reaches into a previous prompt
+ok   (setup) a turn that ignores SIGINT
+ok   an ignored Ctrl-C clears what was typed before it, and the text after it submits
+ok   one Ctrl-C byte is one interrupt
+ok   two Ctrl-C bytes in one chunk are two interrupts, the text between them is cleared
+ok   two Ctrl-C bytes in one chunk interrupt twice
+all fake-claude stdin checks passed
+start-retries selftest: ok
+PASS  scrubbed: spelling #0 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #0
+PASS  scrubbed: spelling #1 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #1
+PASS  scrubbed: spelling #2 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #2
+PASS  scrubbed: spelling #3 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #3
+PASS  scrubbed: spelling #4 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #4
+PASS  scrubbed: spelling #5 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #5
+PASS  scrubbed: spelling #6 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #6
+PASS  scrubbed: spelling #7 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #7
+PASS  scrubbed: spelling #8 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #8
+PASS  scrubbed: spelling #9 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #9
+PASS  scrubbed: spelling #10 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #10
+PASS  scrubbed: spelling #11 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #11
+PASS  a POSIX home given as the home dir is scrubbed
+PASS  the placeholder replaces only the path
+PASS  text without the path is unchanged
+PASS  a longer user name sharing the prefix is not partly scrubbed
+PASS  a path at the end of a sentence still scrubs
+PASS  a differently cased spelling is scrubbed when case-insensitive
+PASS  a differently cased spelling is left alone when case-sensitive
+PASS  a regex metacharacter in the name is matched literally
+PASS  an empty home and user scrub nothing
+PASS  a short-name profile path is scrubbed (native)
+PASS  a short-name profile path is scrubbed (lower case, forward slash, ~12)
+PASS  a short-name profile path is scrubbed (escaped, MSYS, WSL, URL-encoded)
+PASS  a short name is left alone off Windows
+PASS  another profile's short name is left alone
+PASS  an 8.3-safe name gets no short form
+PASS  a short name followed by a name character is not scrubbed
+PASS  control: a per-chunk scrub leaks a path split across chunk boundaries
+PASS  a path split across chunk boundaries is scrubbed, because lines are re-assembled first
+PASS  run.mjs: ran to its normal end with real scrubbing
+PASS  run.mjs: no spelling of the home path survives
+PASS  run.mjs: a placeholder stands in for the path
+PASS  control (run.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-chunk.mjs: ran to its normal end with real scrubbing
+PASS  run-chunk.mjs: no spelling of the home path survives
+PASS  run-chunk.mjs: a placeholder stands in for the path
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  a synchronous throw: ran to its normal end with real scrubbing
+PASS  a synchronous throw: no spelling of the home path survives
+PASS  a synchronous throw: a placeholder stands in for the path
+PASS  control (a synchronous throw): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  an unhandled rejection: ran to its normal end with real scrubbing
+PASS  an unhandled rejection: no spelling of the home path survives
+PASS  an unhandled rejection: a placeholder stands in for the path
+PASS  control (an unhandled rejection): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (stdout): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (stdout): no spelling of the home path survives
+PASS  run-mutants.mjs (stdout): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (stdout)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (log file): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (log file): no spelling of the home path survives
+PASS  run-mutants.mjs (log file): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  scrubOwnOutput called twice prints a fatal trace once
+PASS  a Buffer write passes through byte-exact and unscrubbed
+PASS  every leaked line keeps its marker and tail after scrubbing (run.mjs)
+PASS  a golden recorded from home-path-bearing values holds no spelling of the home path
+PASS  a golden shows the placeholder where the home path was
+PASS  control (golden): with the scrubber stubbed out the same write leaks
+PASS  the mcp-conformance log is written through scrubHome (source check, not a run)
+scrub selftest ok
+PASS  the helpers satisfy every case
+PASS  a variant that calls the mutating tool again is caught (15 cases fail)
+PASS  a batch-only re-caller is caught by the batch cases alone
+PASS  a solo-only re-caller is caught by the solo cases alone
+PASS  a variant that ignores the op id gate_status names is caught
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  note grammar: a nested parenthesis is dropped whole
+PASS  note grammar: a semicolon and a sentence stop inside a parenthesis do not split the clause
+PASS  note grammar: a semicolon after the closing parenthesis still splits
+PASS  note grammar: an unclosed parenthesis is a loud error
+PASS  note grammar: a stray closing parenthesis is a loud error
+PASS  note grammar: parentheses closed in the wrong order are a loud error
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 655 pinned rows checked, 100 incomplete (0 in strict rounds)
+(node:31524) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  idle-notice-saying-a-worker-awaits-the-managers-reply-is-dropped-from-a-busy-managers-queue-once-the-manager-answers-and-the-worker-re-engages  with the manager asleep, two workers that reported progress each leave the whole awaiting-your-reply notice in its queue; the manager then answers one of them, and after that worker takes its turn and goes idle again the drain holds no awaiting-your-reply notice for it, only the later did-NOT-report one, while the worker that was never answered keeps its one notice unmodified  (13 checks, 83063ms)
+PASS  worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction  a worker whose turn ended on an in-progress card with no report is reminded to call worker_report once; the turn that reminder starts ends unreported too and draws no second reminder, read after a worker spawned later has drawn its own first reminder; a worker_message from its manager then re-opens the episode and the next turn end draws one more reminder  (4 checks, 407054ms)
+        > callSettled b1-idle-r6-merge.mjs:20<-runner.mjs:278 worker_merge_confirm: went pending (op c727c406-d4df-473b-8d65-2fc068756a85)
+PASS  idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-not-the-missing-report  a worker that never called worker_report, whose own branch sits in a running merge gate, draws the fyi notice naming that gate and saying no action is needed and not the did-NOT-report one, while a never-reported worker with no merge in flight draws the did-NOT-report notice  (17 checks, 79980ms)
+PASS  mcp-manager-events-search-is-scoped-to-its-own-project  events_search on the manager surface returns only the caller's project, has no projectId argument, and cannot be steered to another project's rows by kind, session or task filters  (14 checks, 17850ms)
+PASS  mcp-manager-requests-list-filters-hides-consumed-and-never-consumes  requests_list is scoped to the caller's project with no projectId argument, filters by state and type, hides consumed rows unless asked, narrows to the caller's own agent with mine, and reading never changes a request's state  (20 checks, 21274ms)
+PASS  mcp-manager-question-notice-advisory-and-bounded-pull  a notice that carries action or fulfillmentTarget is filed with a non-blocking advisory (other shapes get none), and question_pull returns an oldest-first prefix within its size budget with a remaining count, consuming only what it returned  (17 checks, 9478ms)
+PASS  mcp-tasks-held-flag-request-link-and-terminal-move-warning  held and heldBy project on tasks_list, heldRequestId accepts only a real request of the project and resolves live through answering, and moving a card to done names its still-pending requests without blocking  (19 checks, 15359ms)
+PASS  mcp-gate-status-redacts-another-projects-settled-op  gate_status answers a manager of another project for a settled op with its outcome only: steps, gateDetail, reason and validatedHead stay with the owning project, and an op that never existed reads the same to both  (12 checks, 36256ms)
+        > callSettled b1-mcp-r1-manager.mjs:233<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-mcp-r1-manager.mjs:235<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-mcp-r1-manager.mjs:241<-runner.mjs:278 worker_merge_confirm: answered
+PASS  mcp-merge-by-a-foreign-manager-is-refused-and-never-cached  another project's manager is refused worker_merge, worker_merge_confirm and a merge_batch naming a worker it does not own, nothing lands, and the owner's own confirm afterwards lands the worker fresh instead of replaying the refusal  (8 checks, 40113ms)
+PASS  mcp-companion-scope-denial-names-the-other-capability-granted-on-the-project  a companion's board_list on a project it holds only a different capability on is refused with a message naming the granted capability with its mode and the missing one, a project it holds nothing on gets the plain out-of-scope message, a grant with no project id counts for the companion's own project, and a granted project still reads  (6 checks, 3588ms)
+PASS  mcp-companion-task-surface-omits-tasks-create-and-tasks-update-and-keeps-every-other-tool  a companion's loom-tasks tool list lacks exactly tasks_create and tasks_update while a worker's and a manager's keep both and carry the companion's full list besides, and a worker's tasks_create still files a card on the board  (10 checks, 10438ms)
+PASS  mcp-companion-new-conversation-clears-a-session-scoped-authored-content-grant  a session-scoped authored-content grant lets the companion author a card title before /new, and after /new the same authored title is refused again, no card is made, and a fresh grant followed by a cold propose and confirm still files one  (12 checks, 16824ms)
+PASS  mcp-companion-grant-changes-bind-the-live-companion-and-a-downgrade-cools-its-trust-window  revoking the session-steer grant stops the very next steer from landing without a respawn (the tool is gone and nothing reaches the target), and downgrading then re-upgrading a decisions-relay grant makes the next decision propose again where the warm window had resolved it directly  (15 checks, 25966ms)
+PASS  mcp-companion-new-conversation-drops-every-outstanding-proposal  a board_create, a decision_resolve and a session_spawn proposal left unconfirmed are all dead once /new has run (each stale code commits nothing), and a fresh propose and confirm still works afterwards  (13 checks, 22217ms)
+PASS  mcp-companion-skill-store-rejects-a-near-duplicate-new-name-and-bad-names-and-spills-an-oversized-read  a companion's skill_author refuses a reworded near-duplicate under a new name with the exact similarity message and writes nothing, accepts a distinct skill, a same-name refine and two short skills that only share boilerplate, refuses every traversal or non-slug name on author, read and remove, spills an oversized skill_read to a file holding the whole text, and never touches the shared skill list  (62 checks, 3693ms)
+PASS  mcp-companion-board-create-accepts-a-title-quoted-from-the-last-five-owner-turns-and-no-older  a card title that is a verbatim piece of one of the owner's last five turns (the current one counting) is proposed even when the current turn does not hold it, the turn sixth from the end is out of the window and refused with the verbatim error, text the owner never said is refused, and a title typed in the current turn still proposes  (9 checks, 26306ms)
+PASS  mcp-companion-my-context-reports-its-bindings-voice-mode-and-last-delivery  a companion's my_context carries a companion block naming each bound channel with its effective voice-reply mode (off until the owner turns it on) and its last delivered reply with the stored send time, the last of two replies wins over the earlier one and over an owner line after them, and a manager's my_context has no companion block  (7 checks, 19337ms)
+PASS  mcp-companion-board-reach-authored-content-opt-in-lets-the-companion-write-its-own-card-text-on-that-project-only  without the per-project authoredContent flag a companion's non-verbatim card text is refused cold and warm, with it the text is proposed cold and filed on the owner's code, created directly once warm, a board_update carrying authored title and body applies warm and proposes cold, a closed-vocabulary update is unaffected, and one project's flag never opens another's  (25 checks, 47865ms)
+PASS  mcp-worker-list-dangling-placeholder-names-a-stopped-workers-unmerged-branch-for-its-own-managers-lineage-only  a stopped worker holding a commit on its task is listed as a dangling placeholder carrying its branch, task and worktree, a taskless stopped worker is listed only when it committed something, a live worker is never a placeholder, removing the worktree from disk drops the row on the next read, and a second manager of the same project on another agent sees none of them  (13 checks, 38671ms)
+        > callSettled b1-mcp-r6-companion.mjs:31<-b1-mcp-r6-companion.mjs:435 worker_merge_confirm: answered
+        > callSettled b1-mcp-r6-companion.mjs:31<-b1-mcp-r6-companion.mjs:439 worker_merge_confirm: answered
+        > callSettled b1-mcp-r6-companion.mjs:31<-b1-mcp-r6-companion.mjs:445 worker_merge_confirm: answered
+        > callSettled b1-mcp-r6-companion.mjs:31<-b1-mcp-r6-companion.mjs:445 worker_merge_confirm: answered
+PASS  mcp-merge-confirm-warns-about-a-missing-gate-unless-the-project-is-gateless-by-design  a landing on a gateless project reads the unverified warning naming the project, a project flagged noGateByDesign lands with no warning, and a configured gate lands with no warning whether or not the flag is set  (6 checks, 124667ms)
+        > callSettled b1-mcp-r6-companion.mjs:31<-b1-mcp-r6-companion.mjs:457 worker_merge_confirm: answered
+        > callSettled b1-mcp-r6-companion.mjs:31<-b1-mcp-r6-companion.mjs:459 worker_merge_confirm: answered
+        > callSettled b1-mcp-r6-companion.mjs:31<-b1-mcp-r6-companion.mjs:461 worker_merge_confirm: answered
+        > callSettled b1-mcp-r6-companion.mjs:31<-b1-mcp-r6-companion.mjs:465 worker_merge_confirm: answered
+        > callSettled b1-mcp-r6-companion.mjs:31<-b1-mcp-r6-companion.mjs:466 worker_merge_confirm: answered
+PASS  mcp-merge-confirm-warns-about-a-missing-gate-per-registry-entry-and-the-project-flag-silences-every-repo  a gateless registry entry warns naming its repo key, a flagged entry lands clean without silencing its sibling entry or the primary repo, and the project flag silences the primary repo and an unflagged entry alike  (4 checks, 131855ms)
+PASS  mcp-fields-projection-gate-history-keeps-exactly-the-asked-keys-pages-from-the-full-set-and-ignores-an-unknown-name-and-never-adds-an-id  gate_history returns the full rows by default, and with a fields list its rows carry exactly the named keys with the real values, the total and the next offset still counting the whole set, an unknown field name is silently dropped and the id is never added on its own  (16 checks, 48328ms)
+        > callSettled b1-mcp-r7-gates.mjs:65<-b1-mcp-r7-gates.mjs:68 worker_merge_confirm: answered
+        > callSettled b1-mcp-r7-gates.mjs:65<-b1-mcp-r7-gates.mjs:76 worker_merge_confirm: answered
+PASS  mcp-merge-gate-provenance-of-a-landed-card-names-the-gate-that-ran-or-the-skip-and-the-same-op-is-on-its-history-row  with the gate off and an interval of one, the first landing is skipped and its card's mergeGate says gateRan false with the interval reason and no op or head, its history row is skipped, and the second landing runs the gate so its card's mergeGate carries the merge's own op id and the 40-hex head the gate ran on, which are the same on its history row  (12 checks, 59444ms)
+PASS  worker-run-gate-result-detail-and-manager-surface  run_gate results carry timing, steps and the op id for pass and fail, a failing run records its exit status and output, the op shows in the manager's gate history, and run_gate is not on the manager surface  (8 checks, 50386ms)
+        > callSettled b1-merge.mjs:50<-b1-merge.mjs:54 worker_merge_confirm: answered
+        > callSettled b1-merge.mjs:50<-b1-merge.mjs:54 worker_merge_confirm: answered
+        > callSettled b1-merge.mjs:50<-b1-merge.mjs:54 worker_merge_confirm: answered
+        > callSettled b1-merge.mjs:50<-b1-merge.mjs:54 worker_merge_confirm: answered
+PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 109497ms)
+        > callSettled b1-merge.mjs:73<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-merge.mjs:83<-runner.mjs:278 worker_merge_confirm: answered
+PASS  merge-review-diff-green-cleanup-and-conflict-path  worker_merge reports the branch's files and diff, a green confirm removes the worktree and moves the card to done, and a conflicting branch is refused with the repo clean, nothing landed and the worktree kept  (12 checks, 58184ms)
+        > callSettled b1-merge.mjs:109<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-merge.mjs:111<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-merge.mjs:124<-runner.mjs:278 merge_batch: went pending (op 4a9724e4-5f38-4da3-9caf-a70260783717)
+PASS  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (9 checks, 134419ms)
+        > callSettled b1-merge.mjs:148<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-merge.mjs:156<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-merge.mjs:168<-runner.mjs:278 merge_batch: went pending (op 111e91d0-8584-491e-a022-ca0a7180402e)
+warning: in the working copy of 'moved.txt', LF will be replaced by CRLF the next time Git touches it
+        > callSettled b1-merge.mjs:177<-runner.mjs:278 merge_batch: went pending (op b4dbbd06-e58a-4af6-968f-cef452cd6cd7)
+PASS  batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves  merge_batch lands branches oldest author date first whatever order they are named in, a branch carrying only a main-forward merge lands without it, a branch carrying a merge of other content is dropped, and a batch whose main moved during the gate is forfeited and lands nothing  (11 checks, 236249ms)
+PASS  db-tasks-row-written-without-a-priority-reads-p2  a tasks row inserted without a priority column reads back as p2 through GET /api/tasks/:id, while a row inserted with p0 reads p0  (4 checks, 3643ms)
+        > callSettled b1-persistence-survivors.mjs:67<-runner.mjs:278 worker_merge_confirm: answered
+PASS  db-mainline-ledger-without-the-worker-tip-column-is-migrated-and-a-landing-succeeds  a ledger table from before both worker columns opens in place: the worker-tip column is added once, the old row keeps its commit ids, and a landing then records its own row with the worker tip filled  (7 checks, 35144ms)
+PASS  db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows  re-patching a project's repo path to the same path keeps its landed-commit ledger rows, rebinding it to a different repo deletes that repo's rows and leaves another repo key's rows and a sibling project's rows in place  (6 checks, 4114ms)
+        > callSettled b1-persistence-survivors.mjs:25<-b1-persistence-survivors.mjs:93 worker_merge_confirm: answered
+        > callSettled b1-persistence-survivors.mjs:25<-b1-persistence-survivors.mjs:102 worker_merge_confirm: answered
+        > callSettled b1-persistence-survivors.mjs:25<-b1-persistence-survivors.mjs:106 worker_merge_confirm: answered
+PASS  main-moved-outside-loom-two-ledger-hops-from-trust-files-no-alert  when the live tip is two landed-commit ledger hops above the trusted tip the next landing files no mainline_moved_outside_loom alert, and a further tip with no ledger row still files exactly one  (6 checks, 83040ms)
+PASS  merge-card-landed-by-hand-between-the-oldest-ledger-base-and-the-newest-reads-not-merged  with two ledger rows planted over a repo, a card landed by hand before the oldest row's base reads merged while one landed by hand after it and outside every row's range reads not merged, though both read merged before the rows exist  (4 checks, 54827ms)
+        > callSettled b1-pty-r3-merge.mjs:34<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-pty-r3-merge.mjs:44<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-pty-r3-merge.mjs:50<-runner.mjs:278 worker_merge_confirm: answered
+PASS  pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note  a merge whose gate fails with one FAIL line is refused with the bare reason build gate failed and a gateDetail naming the failed step, the failing test, a count of one, the stderr tail, exit code 1, no signal and no timeout, and the manager's one rejection note carries the step, the failing test, the output tail and the steps line without a multi-match caveat; a gate with no recognisable marker names no failing test and says why; a gate with two FAIL lines names the last one and says one of two matching lines  (13 checks, 79001ms)
+PASS  pty-merge-confirm-past-the-sync-budget-answers-pending-and-the-manager-is-later-told-once-by-a-note-of-the-right-kind  with the manager busy, a merge whose gate outlasts the synchronous wait answers pending with an op id and queues nothing yet, and when the gate then passes the manager's queue gets exactly one merge-done note, a warning, naming the worker, the task, the same op id and the landed subject, and the branch is on main, while a merge that settles in time queues no note  (9 checks, 76815ms)
+PASS  pty-merge-confirm-whose-gate-fails-late-queues-one-rich-rejection-note-and-a-done-card-leaves-only-the-generic-failed-note  with the manager busy, a merge whose gate outlasts the synchronous wait and then fails queues exactly one merge-rejected note, an agent message, with the same op id and no merge-failed echo, and keeps the worktree; when the card is moved to done while that gate runs, the rejection note is withheld and one merge-failed note, a warning with the failing test, is the only signal  (10 checks, 89451ms)
+        > callSettled b1-pty-r3-merge.mjs:106<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-pty-r3-merge.mjs:109<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-pty-r3-merge.mjs:113<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-pty-r3-merge.mjs:119<-runner.mjs:278 worker_merge_confirm: answered
+PASS  pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs  a merge whose gate fails notifies the manager once and reports notified true, a re-run of the same commit records its rejection but sends nothing more and reports notified false, a rejection for a new commit is a new note, and a rejection for a card already in the done lane is recorded but sent to nobody  (10 checks, 63970ms)
+PASS  pty-reading-a-report-drops-only-that-reports-queued-note-and-leaves-an-unread-earlier-one  with the manager busy, a worker's progress report and then its done report wait in the manager's queue beside an unrelated message, reading the latest report with worker_report_get drops only the done report's note, the unread progress note and the unrelated message stay, reading the progress report by its event id drops that note too, and reading again changes nothing  (11 checks, 28292ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+38/38 scenarios green, 455 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

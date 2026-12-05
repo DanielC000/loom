@@ -1,0 +1,22 @@
+--- M11 Secret Debug prints the value (contract test) | RAM before cargo test: 3824944 KB (needs >= 2621440)
+test secret::tests::debug_never_shows_the_value_even_nested_in_a_derived_debug ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-contract --lib`
+=> exit 101 RED (caught)
+--- M12 Secret Debug prints the value (store record tests) | RAM before cargo test: 3679140 KB (needs >= 2621440)
+test gateway_tokens::tests::a_formatted_record_never_contains_the_secret_bytes ... FAILED
+test connections::tests::a_formatted_row_request_or_patch_never_contains_the_secret_bytes ... FAILED
+test api_keys::tests::a_formatted_record_or_create_request_never_contains_the_secret_bytes ... FAILED
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 178 filtered out; finished in 0.15s
+error: test failed, to rerun pass `-p loom-store --lib`
+=> exit 101 RED (caught)
+--- M13 a present null codex provider field reads as absent | RAM before cargo test: 3459252 KB (needs >= 2621440)
+test profiles::tests::a_present_null_provider_field_is_malformed_not_absent ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 180 filtered out; finished in 0.06s
+error: test failed, to rerun pass `-p loom-store --lib`
+=> exit 101 RED (caught)
+--- M14 durable list loses its first kind | RAM before cargo test: 3427704 KB (needs >= 2621440)
+test cascade::tests::the_durable_kinds_equal_the_reference_list_in_order ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 180 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-store --lib`
+=> exit 101 RED (caught)

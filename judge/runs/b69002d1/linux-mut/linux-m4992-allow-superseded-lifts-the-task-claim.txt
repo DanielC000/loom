@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10962964KB min=2621440KB waited=0s at 2026-12-05T11:40:57.863Z
+OK   m4992-allow-superseded-lifts-the-task-claim  exit=1  killed (rule-3 confirmed) by db-task-claim-restore-and-resume-of-a-stopped-worker-are-refused-while-another-worker-holds-its-task-and-allowed-once-it-stops: x (restore) the archived worker is refused with 409 and the whole reason naming the holder -- expected [409,"cannot resume this worker: its task alrea  220s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

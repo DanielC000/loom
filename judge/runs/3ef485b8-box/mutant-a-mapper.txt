@@ -1,0 +1,11 @@
+MemAvailable=11388148
+--- diff
+114c114
+<         merged_stamp_source: r.get("merged_stamp_source")?,
+---
+>         merged_stamp_source: None,
+test tasks::tests::the_stamp_source_marker_reads_back_as_stored_and_null_when_unset ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 399 filtered out; finished in 0.26s
+error: test failed, to rerun pass `-p loom-store --lib`
+TEST-EXIT=101
+restored

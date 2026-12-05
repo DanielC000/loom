@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed  after a message to an idle worker whose engine holds back the confirmation of its prompt, worker_list, worker_status and the worker's own my_context read unconfirmedDeliveryMs as a number that grows between two reads while composerDirtyLen and composerDirtyLenBelieved read 0, and all three read null once the engine confirms the prompt, after reading null before the message  (10 checks, 24289ms)
+        x (3) worker_status reads the same outstanding signal with the composer clean -- [null,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:24336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed: kept <home>\AppData\Local\Temp\judge-failures\mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside--1795893008586.log
+
+EXIT=1

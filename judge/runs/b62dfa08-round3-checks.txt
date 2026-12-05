@@ -1,0 +1,199 @@
+# card b62dfa08 (P8-0 card 2), fix round 3: checks at committed tip db5d92daedcaaf009088adbaefafb0a035e9d539 (fix commits 8cc304a4c and db5d92dae), rustc and clippy 1.99.0
+Judgebox legs ran niced, `-j 4`, in `git archive` copies of committed shas under ~/loom-judge/b62r3 after the box's RAM floor (MemAvailable >= 6815744 kB, recorded per section; one start was refused at 6480840 kB and waited until 7728356 kB). Dirs deleted afterwards. Nothing was pushed or fetched. The box user and home are scrubbed to `~`.
+Seeds: each seed is applied to a fresh `cp -a` of the pristine archive. `exit=` is the exit code of the command named; a CONTROL row must NOT fail. "OLD" is the round-2 tip 5d9b33d07 (its xtask binary run on the same seeded tree), shown for the round-3 findings only. xtask-check rows use a prebuilt xtask binary of the tip named; every cargo-driven row (section D) builds on its OWN fresh CARGO_TARGET_DIR, so no row replays another's cache (the 0.06 to 0.14 s rows of round 2 were cache replays and are superseded by section D).
+NOTE on rows 1-2 of section B: the old walk reached a loop symlink as `is_dir()`, got ELOOP from the OS after 40 hops and silently treated it as a file, so on Linux the OLD run passes (exit 0) rather than overflowing the stack; the NEW walk refuses any symlink in a member (a Windows symlink loop was not run; named gap).
+NOTE on clippy configs: the whole-tree walk of round 2 is replaced by (a) every directory from each member up to the root (what clippy reads) and (b) every file under each member (inert for clippy but still refused, so round 2's nested rows stay RED). A stray config in a directory no member sits under or beneath is no longer found; clippy never reads one there.
+
+## A. standard checks at the tip (judgebox, fresh target dir)
+RAM MemAvailable 7725000 kB (floor 6815744)
+## standard checks at NEW=db5d92dae, fresh target dir
+cargo fmt --check                                   exit=0
+cargo clippy --workspace --all-targets -D warnings  exit=0
+cargo test --workspace: passed=115 failed=0
+cargo test --workspace                              exit=0
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.09s
+xtask ci: ok
+cargo xtask ci -j 4                                 exit=0
+
+## B. round-3 findings: live RED at the NEW tip, with the OLD (round-2) tip beside it. Every non-CONTROL NEW row must be exit=1
+## NEW=db5d92dae OLD=5d9b33d07 (MemAvailable 10294700 kB at the start of this run)
+C1 src/target/mod.rs with allow(unsafe_code)                   NEW exit=1  loom-contract: crates/loom-contract/src/target/mod.rs:1 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+                                                               OLD exit=0  xtask check: ok
+C1 src/target/mod.rs naming mint                               NEW exit=1  loom-contract: crates/loom-contract/src/target/mod.rs:1 names `mint` (outside a `<Witness>::mint` path); outside loom-authz no item, local or macro argument may be named `mint`; use `mint_*`
+                                                               OLD exit=0  xtask check: ok
+C1 src/xtask/fixtures/mod.rs with allow(unsafe_code)           NEW exit=1  loom-contract: crates/loom-contract/src/xtask/fixtures/mod.rs:1 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+                                                               OLD exit=0  xtask check: ok
+C1 symlink loop crates/loom-contract/src/loop -> ..            NEW exit=1  <home>/loom-judge/b62r3/work/crates/loom-contract/src/loop: a symlink inside a workspace member is refused; the scans never follow one
+                                                               OLD exit=0  xtask check: ok
+C1 symlinked file inside a member                              NEW exit=1  <home>/loom-judge/b62r3/work/crates/loom-contract/src/x.rs: a symlink inside a workspace member is refused; the scans never follow one
+                                                               OLD exit=1  loom-contract: crates/loom-contract/src/x.rs:1 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+CONTROL CARGO_TARGET_DIR=<root>/build-out holds a .rs: skipped   NEW exit=0 xtask check: ok
+CARGO_TARGET_DIR=<member>/build-out, inside the root: skipped  NEW exit=0 xtask check: ok
+C2 [lib] path = ../../docs/lib.rs (unsafe allowed there)       NEW exit=1  loom-contract: target <home>/loom-judge/b62r3/work/crates/loom-contract/../../docs/lib.rs resolves outside the member directory; the scans only read a crate's own files, so it is refus
+                                                               OLD exit=0  xtask check: ok
+C2 [[bin]] path outside the member                             NEW exit=1  loom-contract: target <home>/loom-judge/b62r3/work/crates/loom-contract/../../docs/b.rs resolves outside the member directory; the scans only read a crate's own files, so it is refused
+                                                               OLD exit=0  xtask check: ok
+C2 build = ../../docs/build.rs                                 NEW exit=1  loom-contract: target <home>/loom-judge/b62r3/work/crates/loom-contract/../../docs/build.rs resolves outside the member directory; the scans only read a crate's own files, so it is ref
+                                                               OLD exit=0  xtask check: ok
+C2 [[test]] path outside the member                            NEW exit=1  loom-contract: target <home>/loom-judge/b62r3/work/crates/loom-contract/../../docs/t/t.rs resolves outside the member directory; the scans only read a crate's own files, so it is refus
+                                                               OLD exit=0  xtask check: ok
+C2 [[example]] path outside the member                         NEW exit=1  loom-contract: target <home>/loom-judge/b62r3/work/crates/loom-contract/../../docs/e.rs resolves outside the member directory; the scans only read a crate's own files, so it is refused
+                                                               OLD exit=0  xtask check: ok
+C2 [[bench]] path outside the member                           NEW exit=1  loom-contract: target <home>/loom-judge/b62r3/work/crates/loom-contract/../../docs/bn.rs resolves outside the member directory; the scans only read a crate's own files, so it is refuse
+                                                               OLD exit=0  xtask check: ok
+C2 [lib] path through a symlink that leaves the member         NEW exit=1  <home>/loom-judge/b62r3/work/crates/loom-contract/src/via.rs: a symlink inside a workspace member is refused; the scans never follow one
+                                                               OLD exit=1  loom-contract: crates/loom-contract/src/via.rs:1 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+CONTROL C2 in-member paths (the clean tree)                    NEW exit=0  xtask check: ok
+M1 root .cargo/config.toml [env] CLIPPY_CONF_DIR=/             NEW exit=1  .cargo/config.toml uses `[env]`; no config may lower lints, replace the compiler or set [env]
+                                                               OLD exit=0  xtask check: ok
+CONTROL nested layout grp/target/loom-store, no seed           NEW exit=0  xtask check: ok
+M-a/C1 clippy.toml in grp/target (a dir named target above a member) NEW exit=1  grp/target/clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every member beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist
+                                                               OLD exit=0  xtask check: ok
+M1 grp/.cargo/config.toml (intermediate) [env]                 NEW exit=1  grp/.cargo/config.toml uses `[env]`; no config may lower lints, replace the compiler or set [env]
+                                                               OLD exit=0  xtask check: ok
+M1 grp/target/.cargo/config.toml (intermediate) -Aunsafe_code  NEW exit=1  grp/target/.cargo/config.toml uses `-Aunsafe_code`; no config may lower lints, replace the compiler or set [env]
+                                                               OLD exit=0  xtask check: ok
+M1 [env.CLIPPY_CONF_DIR] table form, intermediate              NEW exit=1  grp/.cargo/config.toml uses `[env]`; no config may lower lints, replace the compiler or set [env]
+                                                               OLD exit=0  xtask check: ok
+m-a crates/loom-contract/CLIPPY.TOML (NTFS-equivalent name)    NEW exit=1  crates/loom-contract/CLIPPY.TOML: a clippy config here replaces the workspace disallowed-methods list for every member beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist
+                                                               OLD exit=0  xtask check: ok
+m-a crates/loom-gateway/.Clippy.Toml                           NEW exit=1  crates/loom-gateway/.Clippy.Toml: a clippy config here replaces the workspace disallowed-methods list for every member beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist
+                                                               OLD exit=0  xtask check: ok
+m-b CONTROL tracing::instrument(fields(path = ..)) passes      NEW exit=0  xtask check: ok
+                                                               OLD exit=1  loom-contract: crates/loom-contract/src/lib.rs:8 uses `#[path = ..]`; the scans only read a crate's own files, so it is refused
+m-b CONTROL cfg_attr(unix, tracing::instrument(fields(path)))  NEW exit=0  xtask check: ok
+                                                               OLD exit=1  loom-contract: crates/loom-contract/src/lib.rs:8 uses `#[path = ..]`; the scans only read a crate's own files, so it is refused
+m-b #[path = ..] still refused                                 NEW exit=1  loom-contract: crates/loom-contract/src/lib.rs:8 uses `#[path = ..]`; the scans only read a crate's own files, so it is refused
+                                                               OLD exit=1  loom-contract: crates/loom-contract/src/lib.rs:8 uses `#[path = ..]`; the scans only read a crate's own files, so it is refused
+m-b nested cfg_attr(.., cfg_attr(.., path = ..)) refused       NEW exit=1  loom-contract: crates/loom-contract/src/lib.rs:8 uses `#[path = ..]`; the scans only read a crate's own files, so it is refused
+                                                               OLD exit=1  loom-contract: crates/loom-contract/src/lib.rs:8 uses `#[path = ..]`; the scans only read a crate's own files, so it is refused
+m-c loom-gateway: use loom_authz::Agent as Human; Human::mint() NEW exit=1  loom-gateway: crates/loom-gateway/src/lib.rs:52 writes `as Human`; outside loom-authz the witness names `Human`, `Elevated` and `Agent` may not be aliased or redefined
+                                                               OLD exit=0  xtask check: ok
+m-c loom-gateway: struct Agent;                                NEW exit=1  loom-gateway: crates/loom-gateway/src/lib.rs:52 writes `struct Agent`; outside loom-authz the witness names `Human`, `Elevated` and `Agent` may not be aliased or redefined
+                                                               OLD exit=0  xtask check: ok
+m-c loom-mcp: type Human = u8;                                 NEW exit=1  loom-mcp: crates/loom-mcp/src/lib.rs:11 writes `type Human`; outside loom-authz the witness names `Human`, `Elevated` and `Agent` may not be aliased or redefined
+                                                               OLD exit=0  xtask check: ok
+m-c CONTROL enum variants Human/Agent and AgentRow pass        NEW exit=0  xtask check: ok
+                                                               OLD exit=0  xtask check: ok
+baseline cargo xtask check (NEW tree, no seed)                 NEW exit=0  xtask check: ok
+
+## C. rounds 0-2 xtask check rows re-taken at the NEW tip (every non-CONTROL row must be exit=1)
+layer-up: loom-authz depends on loom-store                     NEW exit=1  loom-authz (L0) depends on loom-store (L1): only lower layers, or a listed same-layer edge
+same-layer: loom-contract depends on loom-authz                NEW exit=1  loom-contract (L0) depends on loom-authz (L0): only lower layers, or a listed same-layer edge
+unknown crate loom-surprise                                    NEW exit=1  loom-surprise: not in the layer table (xtask/src/layers.rs)
+tool dep: loom-store depends on xtask                          NEW exit=1  loom-store: depends on the tool crate xtask
+rmcp in loom-store                                             NEW exit=1  loom-store: declares rmcp, which only loom-mcp may
+windows-sys in loom-store                                      NEW exit=1  loom-store: declares windows-sys, which only loom-pty and loom-git may
+loom-mcp enables loom-authz/mint-human                         NEW exit=1  loom-mcp: enables loom-authz/mint-human, which only loom-gateway may
+loom-authz/testing as a release dependency                     NEW exit=1  loom-mcp: enables loom-authz/testing outside dev-dependencies
+loom-mcp default = [loom-authz/mint-human]                     NEW exit=1  loom-mcp: enables, from its own [features] `default`, loom-authz/mint-human, which only loom-gateway may
+loom-mcp x = [loom-authz?/mint-human]                          NEW exit=1  loom-mcp: enables, from its own [features] `x`, loom-authz/mint-human, which only loom-gateway may
+loom-mcp renamed dep: x = [auth/mint-human]                    NEW exit=1  loom-mcp: enables, from its own [features] `x`, loom-authz/mint-human, which only loom-gateway may
+#![allow(unsafe_code)] in loom-mcp                             NEW exit=1  loom-mcp: crates/loom-mcp/src/lib.rs:1 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+workspace unsafe_code = forbid                                 NEW exit=1  Cargo.toml: [workspace.lints.rust] must set unsafe_code = "deny"
+loom-mcp without [lints] workspace = true                      NEW exit=1  loom-mcp: Cargo.toml must have [lints] workspace = true
+loom-gateway without [lints]                                   NEW exit=1  loom-gateway: Cargo.toml must have [lints] workspace = true
+xtask without [lints]                                          NEW exit=1  xtask: Cargo.toml must have [lints] workspace = true
+cfg_attr(all(), deny(unused_unsafe), allow(unsafe_code))       NEW exit=1  loom-mcp: crates/loom-mcp/src/lib.rs:11 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+deny( in a comment does not hide cfg_attr allow                NEW exit=1  loom-mcp: crates/loom-mcp/src/lib.rs:12 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+xtask is under rule 5: allow(unsafe_code)                      NEW exit=1  xtask: xtask/src/main.rs:1 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+config: .cargo/config.toml rustflags -A unsafe_code            NEW exit=1  .cargo/config.toml uses `-A`; no config may lower lints, replace the compiler or set [env]
+config: .cargo/config.toml -Aunsafe_code                       NEW exit=1  .cargo/config.toml uses `-Aunsafe_code`; no config may lower lints, replace the compiler or set [env]
+config: rustflags = -Aunsafe-code                              NEW exit=1  .cargo/config.toml uses `-Aunsafe-code`; no config may lower lints, replace the compiler or set [env]
+config: rustflags = --force-warn unsafe-code                   NEW exit=1  .cargo/config.toml uses `unsafe-code`; no config may lower lints, replace the compiler or set [env]
+config: rustflags = --force-warn=unsafe-code                   NEW exit=1  .cargo/config.toml uses `unsafe-code`; no config may lower lints, replace the compiler or set [env]
+config: [build] rustc-wrapper                                  NEW exit=1  .cargo/config.toml uses `build.rustc-wrapper`; no config may lower lints, replace the compiler or set [env]
+config: [build] rustc-workspace-wrapper                        NEW exit=1  .cargo/config.toml uses `build.rustc-workspace-wrapper`; no config may lower lints, replace the compiler or set [env]
+config: [build] rustc                                          NEW exit=1  .cargo/config.toml uses `build.rustc`; no config may lower lints, replace the compiler or set [env]
+crate-local .cargo/config.toml --cap-lints allow               NEW exit=1  crates/loom-mcp/.cargo/config.toml uses `--cap-lints`; no config may lower lints, replace the compiler or set [env]
+crate-local [build] rustc-wrapper                              NEW exit=1  crates/loom-mcp/.cargo/config.toml uses `build.rustc-wrapper`; no config may lower lints, replace the compiler or set [env]
+crate-local clippy.toml in loom-contract                       NEW exit=1  crates/loom-contract/clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every member beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist
+crate-local .clippy.toml in loom-gateway                       NEW exit=1  crates/loom-gateway/.clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every member beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist
+crates/clippy.toml (empty list)                                NEW exit=1  crates/clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every member beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist
+nested crates/loom-contract/src/deep/er/.clippy.toml           NEW exit=1  crates/loom-contract/src/deep/er/.clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every member beneath it; only <root>/clippy.toml and xtask/clippy.toml 
+xtask/.clippy.toml                                             NEW exit=1  xtask/.clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every member beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist
+root .clippy.toml                                              NEW exit=1  .clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every member beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist
+crates/loom-store/tests/x/clippy.toml                          NEW exit=1  crates/loom-store/tests/x/clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every member beneath it; only <root>/clippy.toml and xtask/clippy.toml may exis
+loom-mcp calls Human::mint (source scan)                       NEW exit=1  loom-mcp: crates/loom-mcp/src/lib.rs:11 names `mint` (through a receiver that is not an owned witness); this crate may write only `Elevated::mint`, `Agent::mint`
+aliased receiver: use Human as H; H::mint()                    NEW exit=1  loom-mcp: crates/loom-mcp/src/lib.rs:11 names `mint` (through a receiver that is not an owned witness); this crate may write only `Elevated::mint`, `Agent::mint`
+<X as T>-style: <Human>::mint()                                NEW exit=1  loom-mcp: crates/loom-mcp/src/lib.rs:11 names `mint` (through a receiver that is not an owned witness); this crate may write only `Elevated::mint`, `Agent::mint`
+CONTROL loom-mcp minting Elevated (its own witness)            NEW exit=0  xtask check: ok
+CONTROL gateway enabling mint-human (owner; real tree)         NEW exit=0  xtask check: ok
+CONTROL loom-gateway: Human::mint (its own witness)            NEW exit=0  xtask check: ok
+loom-gateway: Agent::mint (not its witness)                    NEW exit=1  loom-gateway: crates/loom-gateway/src/lib.rs:52 names `mint` (through a receiver that is not an owned witness); this crate may write only `Human::mint`
+loom-gateway (owner of Human): call!(Human, mint)              NEW exit=1  loom-gateway: crates/loom-gateway/src/lib.rs:52 names `mint` (outside a `<Witness>::mint` path); this crate may write only `Human::mint`
+loom-contract: call!(Agent, mint)                              NEW exit=1  loom-contract: crates/loom-contract/src/lib.rs:8 names `mint` (outside a `<Witness>::mint` path); outside loom-authz no item, local or macro argument may be named `mint`; use `mint_*`
+loom-contract: r#mint local                                    NEW exit=1  loom-contract: crates/loom-contract/src/lib.rs:8 names `mint` (outside a `<Witness>::mint` path); outside loom-authz no item, local or macro argument may be named `mint`; use `mint_*`
+loom-store: local named mint                                   NEW exit=1  loom-store: crates/loom-store/src/lib.rs:36 names `mint` (outside a `<Witness>::mint` path); outside loom-authz no item, local or macro argument may be named `mint`; use `mint_*`
+M2 reviewer seed: '\'' then " then allow(unsafe_code)          NEW exit=1  loom-contract: crates/loom-contract/src/lib.rs:10 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+M2 b'\'' variant                                               NEW exit=1  loom-contract: crates/loom-contract/src/lib.rs:10 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+M2 '\u{27}' variant                                            NEW exit=1  loom-contract: crates/loom-contract/src/lib.rs:9 relaxes unsafe_code with `allow`; only loom-pty and loom-git may
+m2 member fakes [lints] workspace = true in a string           NEW exit=1  loom-contract: Cargo.toml must have [lints] workspace = true
+m2 root fakes [workspace.lints.rust] deny in a string          NEW exit=1  Cargo.toml: [workspace.lints.rust] must set unsafe_code = "deny"
+m3 loom-contract: #[path] into loom-mcp                        NEW exit=1  loom-contract: crates/loom-contract/src/lib.rs:8 uses `#[path = ..]`; the scans only read a crate's own files, so it is refused
+m3 loom-contract: include!                                     NEW exit=1  loom-contract: crates/loom-contract/src/lib.rs:8 uses `include`; the scans only read a crate's own files, so it is refused
+m3 loom-contract: cfg_attr path                                NEW exit=1  loom-contract: crates/loom-contract/src/lib.rs:8 uses `#[path = ..]`; the scans only read a crate's own files, so it is refused
+CONTROL windows-sys under cfg(windows) in loom-pty             NEW exit=0  xtask check: ok
+windows-sys under cfg(unix)                                    NEW exit=1  loom-pty: windows-sys (Normal) must sit under a target table that is true only on Windows, such as [target.'cfg(windows)'.dependencies]
+windows-sys under cfg(all())                                   NEW exit=1  loom-pty: windows-sys (Normal) must sit under a target table that is true only on Windows, such as [target.'cfg(windows)'.dependencies]
+windows-sys DEV dep under cfg(unix)                            NEW exit=1  loom-pty: windows-sys (Dev) must sit under a target table that is true only on Windows, such as [target.'cfg(windows)'.dependencies]
+windows-sys BUILD dep under cfg(unix)                          NEW exit=1  loom-pty: windows-sys (Build) must sit under a target table that is true only on Windows, such as [target.'cfg(windows)'.dependencies]
+windows-sys DEV dep with no target                             NEW exit=1  loom-pty: windows-sys (Dev) must sit under a target table that is true only on Windows, such as [target.'cfg(windows)'.dependencies]
+CONTROL loom-git -> loom-store is a listed edge                NEW exit=0  xtask check: ok
+CONTROL loom-keys -> loom-store is a listed edge               NEW exit=0  xtask check: ok
+(round 2's three nested rows below crates/loom-store/tests and src/deep are still found through the files-under-a-member scan; rows of round 0/1 that need a cargo build are in section D)
+
+## D. cargo-driven REDs at the NEW tip, each on its own fresh CARGO_TARGET_DIR
+CONTROL clippy, seeded async std::fs::read, no stray config    exit=101  error: use of a disallowed method `std::fs::read`  [target dir fresh: yes-built]
+HOLE clippy with crates/clippy.toml (passes clippy)            exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.29s  [target dir fresh: yes-built]
+  ...xtask check on the same seed: exit=1  crates/clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every member benea
+HOLE clippy with [env] CLIPPY_CONF_DIR=/ (passes clippy)       exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.28s  [target dir fresh: yes-built]
+  ...xtask check on the same seed: exit=1  .cargo/config.toml uses `[env]`; no config may lower lints, replace the compiler or set [env]
+M2 seed compiles (cargo check -p loom-contract)                exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.36s  [target dir fresh: yes-built]
+C1 seed src/target/mod.rs compiles (cargo check -p loom-contract) exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.47s  [target dir fresh: yes-built]
+C2 seed [lib] path = ../../docs/lib.rs compiles                exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.37s  [target dir fresh: yes-built]
+CONTROL cargo check --workspace (features unify: passes)       exit=0     Compiling thiserror v2.0.21  [target dir fresh: yes-built]
+cargo check -p loom-mcp alone (the isolated check)             exit=101  error[E0599]: no associated function or constant named `mint` found for struct `loom_authz::Human` in the current scope  [target dir fresh: yes-built]
+  ...xtask check source scan on k4: exit=1  loom-mcp: crates/loom-mcp/src/lib.rs:11 names `mint` (through a receiver that is not an owned witness); this c
+scan removed from xtask: ci isolated check still RED           exit=1  loom-gateway: does not compile on its own features  [target dir fresh: yes-built]
+MUTANT delete the cfg line (72) in loom-authz (xtask ci)       exit=1  loom-authz: `mint` exists without any mint feature (fixture mint-absent compiled)  [target dir fresh: yes-built]
+...and cargo test -p loom-authz stays GREEN (old gap)          exit=0  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s  [target dir fresh: yes-built]
+CONTROL no [lints]: unsafe {} compiles                         exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.37s  [target dir fresh: yes-built]
+clippy: 14 async fns calling banned paths (fresh target)       exit=101  distinct disallowed methods reported: 14
+    disallowed method `std::fs::copy`
+    disallowed method `std::fs::create_dir_all`
+    disallowed method `std::fs::File::open`
+    disallowed method `std::fs::metadata`
+    disallowed method `std::fs::OpenOptions::open`
+    disallowed method `std::fs::read`
+    disallowed method `std::fs::remove_file`
+    disallowed method `std::fs::rename`
+    disallowed method `std::net::TcpStream::connect`
+    disallowed method `std::process::Child::wait`
+    disallowed method `std::process::Command::output`
+    disallowed method `std::process::Command::spawn`
+    disallowed method `std::process::Command::status`
+    disallowed method `std::thread::sleep`
+xtask ci, real list + entry std::fs::read_to_strin (typo)      exit=1  clippy.toml is not clean; clippy exits 0 on these:  [target dir fresh: yes-built]
+clippy alone, same typo entry                                  exit=0  warning: `std::fs::read_to_strin` does not refer to a reachable function  [target dir fresh: yes-built]
+xtask ci, real list + entry std::fs::* (glob)                  exit=1  warning: `std::fs::*` does not refer to a reachable function  [target dir fresh: yes-built]
+clippy alone, same glob entry                                  exit=0  warning: `std::fs::*` does not refer to a reachable function  [target dir fresh: yes-built]
+loom-gateway secret.rs without its boot-time allow             exit=101  error: use of a disallowed method `std::fs::read_to_string`  [target dir fresh: yes-built]
+CONTROL real tree boot-time allows in loom-gateway             exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.97s  [target dir fresh: yes-built]
+cargo xtask ci -j 0 is refused                                 exit=1  usage: cargo xtask ci [-j N]  [target dir fresh: yes-built]
+
+## E. Windows host (owner's machine, rustc/cargo 1.99.0)
+RAM reading before the run: FreePhysicalMemory 3556260 KB (the Lead's 1048576 KB floor applies to `cargo xtask check` only); CARGO_BUILD_JOBS=2. Tip db5d92daedcaaf009088adbaefafb0a035e9d539.
+cargo fmt --all --check                                 exit=0
+cargo clippy -p xtask --all-targets -- -D warnings      exit=0
+cargo test -p xtask                                     exit=0  50 passed; 0 failed (the symlink tests are `cfg(unix)` and did not run here)
+cargo xtask check                                       exit=0  xtask check: ok
+Windows did NOT run: clippy or tests of the other crates, `cargo xtask ci`, and the seeded REDs (a named gap). The walker's symlink/junction refusal and the canonicalised-target check were exercised on Windows only by the clean-tree `xtask check` and the non-symlink unit tests.
+
+## F. not covered (the threat model, written into docs/rulebook.md above section 1, rules 5, 9 and 14, and crates/loom-authz/src/lib.rs)
+The scans catch accidental violations and every bypass shape found in review so far, each with a live RED above. Left to the mandatory Rust Port Reviewer, never silently omitted:
+- token-pasting and proc macros (`paste!`, a derive or attribute macro that emits `mint`, `unsafe` relaxations or `#[path]`);
+- `RUSTFLAGS` and `RUSTC_WRAPPER` (and `CLIPPY_CONF_DIR`) in the process environment, and cargo configs outside the workspace (`$CARGO_HOME`, parents of the root);
+- a `#[path]` produced by a macro;
+- a mint under another name reached through a type alias or re-export chain that the witness-name rule (`as <Witness>`, an item named like a witness) does not name.
+Also not covered: a Windows symlink or junction loop (the refusal is by `FileType::is_symlink`, run on Linux only); `build.target-dir` in a cargo config (the walk skips only the root's `target`, the tool fixtures and an in-root `$CARGO_TARGET_DIR` read from the process environment, never a directory a cargo config names).

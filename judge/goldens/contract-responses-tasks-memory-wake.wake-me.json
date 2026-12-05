@@ -1,0 +1,8 @@
+{
+  "isError": false,
+  "data": {
+    "wakeId": "<id:1>",
+    "wakeAt": "<ts>",
+    "now": "<ts>"
+  }
+}

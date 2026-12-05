@@ -1,0 +1,222 @@
+{
+  "/api/orchestration/status": [
+    200,
+    "object"
+  ],
+  "/api/version": [
+    200,
+    "object"
+  ],
+  "/api/deploy-status": [
+    200,
+    "object"
+  ],
+  "/api/web-bundle": [
+    200,
+    "object"
+  ],
+  "/api/update-status": [
+    200,
+    "object"
+  ],
+  "/api/usage/limits": [
+    200,
+    "object"
+  ],
+  "/api/usage/history": [
+    200,
+    "object"
+  ],
+  "/api/usage/sessions/history": [
+    200,
+    "object"
+  ],
+  "/api/python/provisioning": [
+    200,
+    "object"
+  ],
+  "/api/github-mcp/provisioning": [
+    200,
+    "object"
+  ],
+  "/api/worktrees/retained": [
+    200,
+    "object"
+  ],
+  "/api/worktrees/node-modules-reclaimable": [
+    200,
+    "object"
+  ],
+  "/api/worktrees/stale-leftovers": [
+    200,
+    "object"
+  ],
+  "/api/orchestration/events": [
+    200,
+    "array"
+  ],
+  "/api/gates/active": [
+    200,
+    "object"
+  ],
+  "/api/gates/history": [
+    200,
+    "object"
+  ],
+  "/api/audit/diff": [
+    400,
+    "object"
+  ],
+  "/api/schedules": [
+    200,
+    "array"
+  ],
+  "/api/schedules/history": [
+    200,
+    "object"
+  ],
+  "/api/preset-prompts": [
+    200,
+    "array"
+  ],
+  "/api/preset-prompt-suggestions": [
+    200,
+    "array"
+  ],
+  "/api/companion/bindings": [
+    200,
+    "array"
+  ],
+  "/api/companion/allowed-senders": [
+    400,
+    "object"
+  ],
+  "/api/companion/home": [
+    400,
+    "object"
+  ],
+  "/api/companion/status": [
+    200,
+    "array"
+  ],
+  "/api/companion/config": [
+    200,
+    "array"
+  ],
+  "/api/connections": [
+    200,
+    "array"
+  ],
+  "/api/hosts": [
+    200,
+    "array"
+  ],
+  "/api/capabilities": [
+    200,
+    "array"
+  ],
+  "/api/project-links": [
+    200,
+    "array"
+  ],
+  "/api/poll-jobs": [
+    200,
+    "array"
+  ],
+  "/api/event-triggers": [
+    200,
+    "array"
+  ],
+  "/api/webhook-endpoints": [
+    200,
+    "array"
+  ],
+  "/internal/merge-quarantine/list": [
+    401,
+    "object"
+  ],
+  "/api/projects": [
+    200,
+    "array"
+  ],
+  "/api/platform/home": [
+    200,
+    "object"
+  ],
+  "/api/setup/home": [
+    200,
+    "object"
+  ],
+  "/api/setup/templates": [
+    200,
+    "array"
+  ],
+  "/api/skills": [
+    200,
+    "array"
+  ],
+  "/api/profiles": [
+    200,
+    "array"
+  ],
+  "/api/agents": [
+    200,
+    "array"
+  ],
+  "/api/sessions": [
+    200,
+    "array"
+  ],
+  "/api/projects/archived": [
+    200,
+    "array"
+  ],
+  "/api/platform/config": [
+    200,
+    "object"
+  ],
+  "/api/platform/config/history": [
+    200,
+    "object"
+  ],
+  "/api/integrations": [
+    200,
+    "object"
+  ],
+  "/api/gateway-tokens": [
+    200,
+    "array"
+  ],
+  "/api/sessions/queues": [
+    200,
+    "object"
+  ],
+  "/api/sessions/wakes": [
+    200,
+    "object"
+  ],
+  "/api/questions": [
+    200,
+    "array"
+  ],
+  "/api/pending-bindings": [
+    200,
+    "array"
+  ],
+  "/api/harness/drain": [
+    200,
+    "object"
+  ],
+  "/api/archived-sessions": [
+    200,
+    "object"
+  ],
+  "/api/terminals": [
+    200,
+    "array"
+  ],
+  "/api/terminals/default-shell": [
+    200,
+    "object"
+  ]
+}

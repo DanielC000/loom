@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (17 checks, 2683ms)
+        x a dotted key is refused -> HTTP 400 -- got 200: {"id":"6dd4299a-ee15-4d59-86ea-d7839ce52378","name":"p-8596-mwkhayiq-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-DiA0tQ","vaultPath":"","config":{"sessionEnv":{"JUDGE_PROBE_KEEP":"••••••••••","a.b":"•"}},"createdAt":"2026-11-17T09:17:13.192Z","archivedAt":null,"reserved":false,"refere
+        x the reason names the key and the unset dot-path grammar
+        x a plain key beside a dotted one still fails the whole write -> HTTP 400 -- got 200: {"id":"6dd4299a-ee15-4d59-86ea-d7839ce52378","name":"p-8596-mwkhayiq-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-DiA0tQ","vaultPath":"","config":{"sessionEnv":{"JUDGE_PROBE_KEEP":"••••••••••","a.b":"•","JUDGE_PROBE_NEW":"•••••••••","bad.key":"•"}},"createdAt":"2026-11-17T09:17:13.192Z
+        x and it names the dotted key
+        x none of the refused writes changed what the engine sees -- expected ["kept-value",null,null] got ["kept-value","new-value",null]
+        x and the stored key set is still exactly the one plain key -- expected ["JUDGE_PROBE_KEEP"] got ["JUDGE_PROBE_KEEP","JUDGE_PROBE_NEW","a.b","bad.key"]
+
+0/1 scenarios green (stopped at first red: --bail), 17 checks, 0 skipped
+
+--- stderr ---
+(node:8596) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

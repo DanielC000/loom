@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  vault-routes-refuse-a-write-through-a-final-component-link-or-a-linked-parent-that-leaves-the-vault  the vault write route refuses with a traversal answer and writes nothing outside the vault when the file's own name is a dangling link, a link to an existing file outside, or when a parent directory is a link to an existing directory outside, the create route refuses the dangling one too, and an ordinary nested write, overwrite and create still land and round-trip  (11 checks, 1372ms)
+        x (C) a write under a parent that is a link to an outside directory is a traversal refusal -- expected [400,{"error":"path escapes the vault root"}] got [200,{"ok":true,"path":"linked-parent-c/escaped.md","committed":true}]
+        x (C) nothing landed in the real outside directory -- expected [] got ["escaped.md"]
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:1122) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

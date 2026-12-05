@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2967-no-layer-excludes-an-expired-pinned-note-from-the-kickoff",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-an-expired-pinned-note-is-left-out-of-a-worker-kickoff-digest-while-a-live-and-a-dated-future-one-ride",
+  "check": "(1) and not the expired pinned note -- ## Worktree- Edit only here (your cwd, on your assigned branch; never the main checkout): `<home>\\AppData\\Local\\Temp\\lj-dLRVsI\\h-worktrees\\2e828d1f-2226-4431-bed",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) and not the expired pinned note -- ## Worktree- Edit only here (your cwd, on your assigned branch; never the main checkout): `<home>\\AppData\\Local\\Temp\\lj-9t9bL7\\h-worktrees\\76073818-732a-44c9-a3e",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) and not the expired pinned note -- ## Worktree- Edit only here (your cwd, on your assigned branch; never the main checkout): `<home>\\AppData\\Local\\Temp\\lj-UKb3ZV\\h-worktrees\\573273a7-8ff5-45b2-b1c",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "115847ceb422c100f9616e9f6a5506e6352c24ad",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:06.710Z"
+ }
+]

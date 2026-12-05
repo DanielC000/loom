@@ -1,0 +1,25 @@
+chunk 13/32: 10 of 303 scenarios
+released-skills-views
+event-triggers-watermark-seed-allowlist-and-atomic-edits
+tasks-version-counter-is-content-only
+contract-manager-startup-text
+e2e-profile-grant-reach-and-role
+mcp-platform-surface
+orch-worker-self-check-gate
+rest-project-create-validation
+session-start-ready
+vault-write-tree-raw-and-guards
+
+PASS  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 1892ms)
+PASS  event-triggers-watermark-seed-allowlist-and-atomic-edits  an event trigger's watermark is seeded to the bus max on create and re-enable and not on a no-op enable, rate_limit_bailed is allowed while its siblings are not, rejected edits change nothing, and target normalisation follows the mode  (21 checks, 26672ms)
+PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 4732ms)
+PASS  contract-manager-startup-text  the startup prompt a manager's engine receives when its session starts is pinned in full  (1 checks, 9002ms)
+PASS  e2e-profile-grant-reach-and-role  widening a profile's grants or role files one profile_grant_reach event naming the added keys, the bound agents and the role change; a non-widening edit files none; role clears back to null  (23 checks, 62ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 4559ms)
+PASS  orch-worker-self-check-gate  run_gate runs the project's gate command in the worker's worktree and records it; without a gate command it says nothing ran; gate_status, gate_history, gate_queue and gate_cancel read it back  (19 checks, 41808ms)
+PASS  rest-project-create-validation  project create rejects missing name, non-git and missing repo  (4 checks, 31ms)
+PASS  session-start-ready  a session boots the external engine, captures its engine id via the hook and reaches ready  (5 checks, 4472ms)
+PASS  vault-write-tree-raw-and-guards  vault files are created, overwritten, read, served raw under a sandbox policy and deleted, each write commits to the vault's git, and escapes and gaps are refused  (26 checks, 366ms)
+
+10/10 scenarios green, 125 checks, 0 skipped
+CHUNK 13/32 EXIT=0

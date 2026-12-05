@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absent  an idle manager whose one live worker never reported and is parked by its own usage cap (planted in its row, no daemon-wide latch armed) is sent the idle message for a live worker that is not stranded: it neither calls the worker unreported nor says nobody else watches it nor says there are no live workers, while an idle manager whose one live worker never reported and is not capped is told it is ALSO idle and unreported  (8 checks, 151761ms)
+        x (setup) each manager was sent an idle message once its sleep ended -- expected [true,true] got [false,false]
+        x (control) the manager of the uncapped worker is told its 1 live worker is ALSO idle and unreported, so this daemon can carry that claim
+        x (a) the capped worker's manager is sent the idle message for a live worker that is not stranded
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:11300) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absent: kept <home>\AppData\Local\Temp\judge-failures\manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absen-1796097892032.log
+
+EXIT=1

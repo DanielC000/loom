@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-task-writes-spill-an-oversized-result-and-its-refusal-snapshots-keyed-by-the-card  tasks_create, a body write, an appendBody write and a truncation or conflict refusal of tasks_update each hand an oversized body back as a file holding the title, a blank line and the card's persisted body byte for byte (the refusals under current, with the card unchanged), a column-only move answers the trimmed acknowledgement with no body even on an oversized card, a small write stays inline, and the Lead's project_task_update does the same on its single path and its batch path  (1 checks, 5534ms)
+        x (A) the oversized create keeps id and title inline and replaces body with a pointer -- expected ["string","Big New Card",null,"string","number","string"] got ["string","Big New Card","yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-L0\nyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+        ! TypeError [ERR_INVALID_ARG_TYPE]: The "paths[0]" argument must be of type string. Received undefined |     at Object.resolve (node:path:1272:7) |     at inScratch (file://<home>/loom-0676103d-r3-private/judge/scenarios/b1-fsgit-r3-spill.mjs:14:43) |     at Object.run (file://<home>/loom-0676103d-r3-private/judge/scenarios/b1-fsgit-r3-spill.mjs:139:84)
+
+0/1 scenarios green (stopped at first red: --bail), 1 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:857) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

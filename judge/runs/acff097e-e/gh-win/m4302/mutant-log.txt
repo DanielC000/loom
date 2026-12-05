@@ -1,0 +1,20 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled merge-quarantine.mjs:394<-runner.mjs:280 merge_batch: went pending (op c48baf3c-b33d-49ca-9d75-30cea5dc457a) 13946ms
+        > merge-quarantine-batch-candidate-commit-raise: the batch merge_batch call went pending (op c48baf3c-b33d-49ca-9d75-30cea5dc457a): read from gate_status and the manager's settle note
+        > callSettled merge-quarantine.mjs:421<-runner.mjs:280 merge_batch: answered 1284ms
+        > callSettled merge-quarantine.mjs:423<-runner.mjs:280 merge_batch: answered 1239ms
+        > callSettled merge-quarantine.mjs:427<-runner.mjs:280 merge_batch: answered 12965ms
+FAIL  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (18 checks, 126651ms)
+        x the latch carries the op id of the batch that raised it (pinned to primary 16a82d114, record 6f5a5505) -- expected "c48baf3c-b33d-49ca-9d75-30cea5dc457a" got null
+        x the same batch asked again while its latch stands gets the raising op's own verdict: nothing landed, and it names the commit that could not be killed -- {"error":"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>\\AppData\\Local\\Temp\\ljr-gnvAY8', latch id 'c3c226e6cf7ebc62f8713390', branch 'loom/1e7fcf27f310', entered 2026-12-04T17:53:02.585Z): commit landing 93a7609 could not be confirmed dead after a kill — on Windows this commonly happens with an ordinary sh-based hook (husky/lefthook/pre-commit) whose MSYS child process can't be confirmed dead; before clearing, check that no git/sh/hook process is still running for this repo (Git-for-Windows' bun
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:5916) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-batch-candidate-commit-raise: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-batch-candidate-commit-raise-1796406799001.log
+
+EXIT=1

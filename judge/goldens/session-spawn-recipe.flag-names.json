@@ -1,0 +1,8 @@
+[
+  "--settings",
+  "--permission-mode",
+  "--append-system-prompt",
+  "-n",
+  "--strict-mcp-config",
+  "--mcp-config"
+]

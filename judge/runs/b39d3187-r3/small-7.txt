@@ -1,0 +1,27 @@
+RAM-GATE FreePhysicalMemory=2641280KB min=2621440KB waited=11s at 2026-12-01T23:30:22.148Z
+(node:25192) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+[shard 0] (node:15456) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 0] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1] (node:5812) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 1] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1] PASS  db-a-worker-stop-on-a-live-row-with-no-process-reports-not-stopped-and-releases-the-task  a worker row written live into the running daemon's DB with no process behind it holds its task (worker_spawn on it is refused), worker_stop answers stopped false with a reason instead of a false success, the row becomes exited, and the task spawns again  (5 checks, 8587ms)
+[shard 0] PASS  db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them  a ledger table from before the worker tip and worker branch columns opens in place: both columns are added once, the old row keeps its commit ids with both null, a further boot changes nothing, and a real landing afterwards writes the squash commit, the worker's head and its branch  (5 checks, 35463ms)
+[shard 1] PASS  merge-gate-skips-a-docs-only-diff-and-records-it-as-skipped  a branch whose whole diff is under docs/ lands without running the gate command, with gateRan false, no reused op id, a docs warning, a build_gate event marked skipped and not reused and a gate history row whose outcome is skipped, and the card moves to done  (7 checks, 33866ms)
+[shard 0] PASS  merge-staged-residue-of-a-dead-squash-refuses-the-next-merge-until-a-human-clears-it  a squash of one branch left staged in the canonical checkout makes the next confirm refuse with a deliberate not-the-branch's-fault wording, leaves the residue and main as they were and lands nothing under the second branch, and the same confirm merges once the residue is reset  (10 checks, 54902ms)
+[shard 1]         > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:87 merge_batch: answered 6798ms
+[shard 0] PASS  merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate  a worker whose worktree was detached and committed to before the confirm gets its passing gate refused as gateTipMoved with headOffBranch, naming the worktree's own head apart from the branch tip, with nothing landed, the detached commit kept and the worktree retained, and once the worktree is back on its branch a re-call gates again and lands  (6 checks, 36061ms)
+[shard 1]         > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:96 merge_batch: answered 6288ms
+[shard 1] PASS  merge-batch-retained-branch-without-its-branch-ref-or-the-project-gate-is-refused-naming-what-is-missing  a retained branch whose branch ref is gone, or whose project has no gate command any more, is refused as held, naming the cause and leaving main alone  (14 checks, 104412ms)
+[shard 1]         > callSettled b1-persistence-survivors.mjs:67<-runner.mjs:280 worker_merge_confirm: answered 5291ms
+[shard 1] PASS  db-mainline-ledger-without-the-worker-tip-column-is-migrated-and-a-landing-succeeds  a ledger table from before both worker columns opens in place: the worker-tip column is added once, the old row keeps its commit ids, and a landing then records its own row with the worker tip filled  (7 checks, 33620ms)
+[shard 1] PASS  session-spawn-disallowed-tools-run-role  a run started through a project key and an endpoint agent spawns with only the human-prompt tools disallowed, before --strict-mcp-config  (6 checks, 3398ms)
+[shard 1] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+[shard 0] PASS  worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction  a worker whose turn ended on an in-progress card with no report is reminded to call worker_report once; the turn that reminder starts ends unreported too and draws no second reminder, read after a worker spawned later has drawn its own first reminder; a worker_message from its manager then re-opens the episode and the next turn end draws one more reminder  (4 checks, 406904ms)
+[shard 0] PASS  db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows  re-patching a project's repo path to the same path keeps its landed-commit ledger rows, rebinding it to a different repo deletes that repo's rows and leaves another repo key's rows and a sibling project's rows in place  (6 checks, 3800ms)
+[shard 0] PASS  merge-quarantine-latch-survives-a-restart  a latch outlives a daemon restart with the same fields and is cleared only by a human  (7 checks, 71804ms)
+[shard 0] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+11/11 scenarios green, 77 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries (2 shards)
+EXIT=0

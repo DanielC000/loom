@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-legacy-project-memory-columns-migrate-in-place  a project memory table without version, request_ids, trigger_glob and expires_at opens in place: old notes read version 1 and no links, predicate or expiry, keep their text, pin and tags, gate edits by version, take the new fields, and an expired migrated note stops riding kickoffs but stays readable  (12 checks, 55858ms)
+        x an old note reads version 1 and no links, predicate or expiry, and keeps its text and tags -- expected [1,null,null,null,"this note predates the version column",["old"],false] got [0,null,null,null,"this note predates the version column",["old"],false]
+        x a note whose values sat in the dropped columns reads the defaults, not the stored values -- expected [1,null,null,null,true] got [0,null,null,null,true]
+        x the REST list shows the same defaults -- expected [1,null,null,null] got [0,null,null,null]
+        x and the stored note is unchanged -- expected ["this note predates the version column",1] got ["this note predates the version column",0]
+        x the migrated version 1 is accepted and the version becomes 2 -- expected [2,"the real next edit"] got [null,null]
+        x links and a predicate set on a migrated note persist -- expected [["req-after-migration"],"packages/daemon/src/memory/**",3] got [null,null,null]
+        x an expiry set on the migrated note persists -- expected ["2020-01-01T00:00:00.000Z","2020-01-01T00:00:00.000Z"] got [null,null]
+        x once expired it no longer rides a kickoff -- ## Worktree- Edit only here (your cwd, on your assigned branch; never the main checkout): `<home>\AppData\Local\Temp\lj-CqlYoN\h-worktrees\12a54c3f-fd44-456f-ae32-4dc4a93ea1ee\4ad5a38ef247`- P
+        x but it is still readable and marked expired -- expected ["this pinned note predates the trigger and expiry columns",true] got ["this pinned note predates the trigger and expiry columns",false]
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped
+
+--- stderr ---
+(node:16940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

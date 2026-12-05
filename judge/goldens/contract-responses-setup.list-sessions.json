@@ -1,0 +1,16 @@
+{
+  "isError": false,
+  "data": [
+    {
+      "id": "<id:1>",
+      "projectId": "<id:2>",
+      "projectName": "Platform",
+      "agentId": "<id:3>",
+      "agentName": "Platform",
+      "role": "setup",
+      "processState": "live",
+      "archivedAt": null,
+      "createdAt": "<ts>"
+    }
+  ]
+}

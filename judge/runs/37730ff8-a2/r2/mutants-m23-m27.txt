@@ -1,0 +1,52 @@
+RAM-GATE FreePhysicalMemory=2177944KB min=524288KB waited=1s at 2026-12-05T10:56:38.301Z
+# command: nice -n 10 env MUT=m2[3-7]* bash ../r-37730ff8-f3-judge2.sh mutants
+# cwd: <home>/loom-judge/r-37730ff8-f3
+# TMPDIR: <home>/loom-judge/r-37730ff8-f3-tmp
+# source sha: 1060d799c14a5c50ea5a80a85caff397e56de1d4 tree: a901675081557fe68d6aa74ae1e3fb0797760130
+# MemAvailable kB at start: 11329220
+=== m23-any-status-string-is-accepted-on-the-round-2-tree
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/gateway_token_routes.rs
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::a_member_of_the_wrong_type_is_read_as_the_reference_reads_it ... FAILED
+test gateway_token_routes::tests::a_token_is_minted_listed_without_its_secret_edited_rotated_and_deleted ... FAILED
+test result: FAILED. 196 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.30s
+MUTANT-EXIT=101 compile-errors=0
+=== m24-no-recheck-after-register-on-the-round-2-tree
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/token_sockets.rs
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::a_socket_whose_token_changed_after_the_wall_verified_it_is_closed_before_it_is_greeted ... FAILED
+test result: FAILED. 194 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.30s
+test token_sockets::tests::a_rotation_in_the_same_millisecond_as_the_verified_one_is_still_seen ... FAILED
+test token_sockets::tests::a_token_that_changed_before_the_registration_is_refused_with_the_reason_its_route_would_have_sent ... FAILED
+test token_sockets::tests::the_socket_is_registered_before_the_token_is_read_so_a_change_during_the_read_still_closes_it ... FAILED
+MUTANT-EXIT=101 compile-errors=0
+=== m25-sockets-registered-under-the-wrong-token-id-on-the-round-2-tree
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/token_sockets.rs
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::a_client_that_never_reads_cannot_keep_a_revoked_socket_open ... FAILED
+test gateway_token_routes::tests::an_edit_that_leaves_the_token_usable_closes_nothing ... FAILED
+test gateway_token_routes::tests::every_socket_of_a_token_is_closed_with_1008_and_its_reason_when_it_is_revoked_paused_rotated_or_deleted_and_no_other_socket_is ... FAILED
+test result: FAILED. 192 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.45s
+test token_sockets::tests::a_dropped_registration_leaves_the_registry ... FAILED
+test token_sockets::tests::close_all_tells_only_that_tokens_sockets_and_forgets_them ... FAILED
+test token_sockets::tests::the_socket_is_registered_before_the_token_is_read_so_a_change_during_the_read_still_closes_it ... FAILED
+MUTANT-EXIT=101 compile-errors=0
+=== m26-every-route-gets-the-verified-token-on-the-round-2-tree
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/remote_guard.rs
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test remote_guard::tests::only_a_websocket_route_hands_the_verified_token_id_and_generation_to_the_handler ... FAILED
+test result: FAILED. 197 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.31s
+MUTANT-EXIT=101 compile-errors=0
+=== m27-a-paused-token-is-refused-as-revoked-on-the-round-2-tree
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/token_sockets.rs
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::a_socket_whose_token_changed_after_the_wall_verified_it_is_closed_before_it_is_greeted ... FAILED
+test result: FAILED. 196 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.30s
+test token_sockets::tests::a_token_that_changed_before_the_registration_is_refused_with_the_reason_its_route_would_have_sent ... FAILED
+MUTANT-EXIT=101 compile-errors=0
+EXIT=0

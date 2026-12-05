@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m3366-a-stale-key-latch-of-a-path-that-does-not-resolve-is-migrated-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second",
+  "check": "(boot) two items are listed at E's key: D with its own branch and not a placeholder, and E as a placeholder for its torn latch -- expected [2,[\"9dc0d6c40448f7c728781941\",[\"9dc0d6c40448f7c728781941\"],\"d-branch\",false],[\"9dc0d6c40448f7c728781941\",[\"9dc0d6c40448f7c728781941\"],\"(unknown — corrupt boot-time latch)\",true]] got [1,[\"9d",
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "9ca49f8bc83bb8a00808bb88faffec3e4e5dc75b",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ }
+]

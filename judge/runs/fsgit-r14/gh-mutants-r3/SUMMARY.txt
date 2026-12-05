@@ -1,0 +1,16 @@
+sourceTree=0ce07967f4bd67258988b42a0f9a6837cdb96250
+snapshotTree=2fa305b3d8061840ef70ccd44e1e07a1444dcfa5
+jobsPlanned=6
+mode=mutants
+tag=map-r14-mut3-0de7fb23
+oses=linux,windows
+mutantsRun=m00-control-identity,m4248-pass-a-does-not-record-its-own-merge-done-in-the-boot-lookup,m4250-control-identity-fsgit-r14-reconcile-scenarios
+coverage=PARTIAL, the listed mutants only
+complete=yes
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=1	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0de7fb23bb8fe819a2f519c5fa47bb4200fc0d8c	run=47062116814.1
+linux-m4248-pass-a-does-not-record-its-own-merge-done-in-the-boot-lookup	EXIT=0	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0de7fb23bb8fe819a2f519c5fa47bb4200fc0d8c	run=47062116814.1
+linux-m4250-control-identity-fsgit-r14-reconcile-scenarios	EXIT=0	image=ubuntu24/20261122.23.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0de7fb23bb8fe819a2f519c5fa47bb4200fc0d8c	run=47062116814.1
+windows-m00-control-identity	EXIT=1	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0de7fb23bb8fe819a2f519c5fa47bb4200fc0d8c	run=47062116814.1
+windows-m4248-pass-a-does-not-record-its-own-merge-done-in-the-boot-lookup	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0de7fb23bb8fe819a2f519c5fa47bb4200fc0d8c	run=47062116814.1
+windows-m4250-control-identity-fsgit-r14-reconcile-scenarios	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0de7fb23bb8fe819a2f519c5fa47bb4200fc0d8c	run=47062116814.1

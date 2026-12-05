@@ -1,0 +1,14 @@
+# test: -p loom-store --lib project_guard::
+diff --git a/a/crates/loom-store/src/project_guard.rs b/b/crates/loom-store/src/project_guard.rs
+index 2d1ae42..a918bb8 100644
+--- a/a/crates/loom-store/src/project_guard.rs
++++ b/b/crates/loom-store/src/project_guard.rs
+@@ -64,7 +64,7 @@ fn check(conn: &Connection, id: &str, guard: &Guard) -> Result<Result<Project, R
+     if live > 0 {
+         return Ok(Err(Refusal::Live(live)));
+     }
+-    if guard.action != ProjectAction::Archive && guard.gate_busy {
++    if guard.gate_busy {
+         return Ok(Err(Refusal::GateBusy));
+     }
+     if let Confirm::Name(given) = &guard.confirm {

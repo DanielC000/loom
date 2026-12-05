@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-restart-sweep-of-a-surfaced-gate-op-cancels-the-fallback-wake-of-a-live-owner-and-keeps-the-one-of-a-dead-owner  the boot sweep of two surfaced pending gate ops, one owned by a manager that is back live and one by a stopped session, orphans both ops and cancels the wake set after the gate started only for the live owner, since a notice that reaches no live recipient leaves the fallback wake as the only way back  (3 checks, 12560ms)
+        x the live owner's fallback wake was cancelled by its notice and the dead owner's is still there -- expected [[],["judge-wake-dead"]] got [["judge-wake-live"],["judge-wake-dead"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:25758) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-restart-sweep-of-a-surfaced-gate-op-cancels-the-fallback-wake-of-a-live-owner-and-keeps-the-one-of-a-dead-owner: kept /tmp/judge-failures/db-a-restart-sweep-of-a-surfaced-gate-op-cancels-the-fallback-wake-of-a-live-own-1795891934265.log
+
+EXIT=1

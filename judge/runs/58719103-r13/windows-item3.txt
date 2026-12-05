@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=3820144KB min=2621440KB waited=0s at 2026-12-01T09:05:42Z
+(node:16804) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one  session_message, session_reap and session_stop on the Lead each act on the session an eight-character prefix names, refuse a prefix two sessions share with an error naming both in id order, refuse a prefix shorter than eight characters with the too-short error, and answer session not found for an unknown id  (8 checks, 32829ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

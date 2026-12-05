@@ -1,0 +1,275 @@
+=== CONTROL unmutated tests
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+EXIT=0 control
+=== MUTANT env-ban-eight-functions
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/lib.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/lib.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/lib.rs	2026-12-04 04:43:03.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/lib.rs	2026-12-04 04:45:33.915627472 +0100
+@@ -3,6 +3,7 @@
+ pub mod boot;
+ pub mod env;
+ mod gitignore;
+-mod knobs;
++mod knobs;
++mod seed;
+ 
+ pub use knobs::Knobs;
+Only in <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src: seed.rs
+--- run: cargo clippy -p loom --all-targets -- -D warnings
+error: use of a disallowed method `std::env::var`
+error: use of a disallowed method `std::env::var_os`
+error: use of a disallowed method `std::env::vars`
+error: use of a disallowed method `std::env::vars_os`
+error: use of a disallowed method `std::env::home_dir`
+error: use of a disallowed method `std::env::temp_dir`
+error: use of a disallowed method `std::env::set_var`
+error: use of a disallowed method `std::env::remove_var`
+error: could not compile `loom` (lib) due to 8 previous errors
+error: could not compile `loom` (lib test) due to 8 previous errors
+EXIT=101 mutant env-ban-eight-functions
+=== MUTANT settle-margin-dropped
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs	2026-12-04 04:43:03.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs	2026-12-04 04:45:41.397242106 +0100
+@@ -268,7 +268,7 @@
+         let mut knobs = Knobs::read(get);
+         knobs.upgrade_busy_wait_ms = knobs.upgrade_busy_wait_ms.min(UPGRADE_BUSY_WAIT_MAX_MS);
+         let codex_boot_ready_timeout_ms = falsy_or(get, "LOOM_CODEX_BOOT_READY_TIMEOUT_MS", CODEX_BOOT_READY_TIMEOUT_MS);
+-        let settle_default = knobs.ready_fallback_absolute_ceiling_ms.max(codex_boot_ready_timeout_ms) + SETTLE_TIMEOUT_MARGIN_MS;
++        let settle_default = knobs.ready_fallback_absolute_ceiling_ms.max(codex_boot_ready_timeout_ms) + 0.0;
+         Ok(Self {
+             port: port(get)?,
+             project_work_root: path(get, "LOOM_PROJECT_WORK_ROOT").unwrap_or_else(|| sibling_of(&home, "-projects")),
+--- run: cargo test -p loom --lib
+test env::tests::the_settle_timeout_defaults_to_the_longer_boot_wait_plus_ten_seconds ... FAILED
+thread 'env::tests::the_settle_timeout_defaults_to_the_longer_boot_wait_plus_ten_seconds' (2169117) panicked at crates/loom/src/env.rs:345:13:
+  left: 45000.0
+ right: 55000.0
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom --lib`
+EXIT=101 mutant settle-margin-dropped
+=== MUTANT packaged-zero-is-none
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs	2026-12-04 04:43:03.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs	2026-12-04 04:45:43.621503344 +0100
+@@ -180,7 +180,7 @@
+ fn tri_state(get: Get<'_>, name: &str) -> Option<bool> {
+     match get(name).as_deref() {
+         Some("1") => Some(true),
+-        Some("0") => Some(false),
++        Some("0") => None,
+         _ => None,
+     }
+ }
+--- run: cargo test -p loom --lib
+test env::tests::packaged_is_a_three_state ... FAILED
+thread 'env::tests::packaged_is_a_three_state' (2169333) panicked at crates/loom/src/env.rs:345:13:
+  left: None
+ right: Some(false)
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom --lib`
+EXIT=101 mutant packaged-zero-is-none
+=== MUTANT prompt-window-accepts-zero
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs	2026-12-04 04:43:03.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs	2026-12-04 04:45:45.791989809 +0100
+@@ -205,7 +205,7 @@
+ 
+ fn prompt_mismatch_resolve_window_ms(get: Get<'_>) -> f64 {
+     let n = number_of(get("LOOM_PROMPT_MISMATCH_RESOLVE_WINDOW_MS"));
+-    if n > 0.0 && n <= PROMPT_MISMATCH_WINDOW.1 {
++    if n >= 0.0 && n <= PROMPT_MISMATCH_WINDOW.1 {
+         n
+     } else {
+         PROMPT_MISMATCH_WINDOW.0
+--- run: cargo test -p loom --lib
+test env::tests::the_prompt_mismatch_window_is_a_positive_timer_length ... FAILED
+thread 'env::tests::the_prompt_mismatch_window_is_a_positive_timer_length' (2169562) panicked at crates/loom/src/env.rs:345:13:
+  left: 0.0
+ right: 600000.0
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom --lib`
+EXIT=101 mutant prompt-window-accepts-zero
+=== MUTANT positive-or-accepts-zero
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs	2026-12-04 04:43:03.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs	2026-12-04 04:45:47.968525267 +0100
+@@ -119,7 +119,7 @@
+ /// `Number(x)` kept only when it is finite and positive.
+ fn positive_or(get: Get<'_>, name: &str, default: f64) -> f64 {
+     let n = number_of(get(name));
+-    if n.is_finite() && n > 0.0 {
++    if n.is_finite() && n >= 0.0 {
+         n
+     } else {
+         default
+--- run: cargo test -p loom --lib
+test env::tests::finite_positive_reads_fall_back_on_zero_negative_and_infinity ... FAILED
+thread 'env::tests::finite_positive_reads_fall_back_on_zero_negative_and_infinity' (2169777) panicked at crates/loom/src/env.rs:345:13:
+  left: 0.0
+ right: 5000.0
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom --lib`
+EXIT=101 mutant positive-or-accepts-zero
+=== MUTANT knob-replaces-only-nan
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs	2026-12-04 04:43:03.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs	2026-12-04 04:45:50.148675534 +0100
+@@ -107,7 +107,7 @@
+ /// `Number(x) || default`, with an infinite `*_MS` value read as `MAX_TIMER_MS`.
+ pub(crate) fn falsy_or(get: Get<'_>, name: &str, default: f64) -> f64 {
+     let n = number_of(get(name));
+-    if n.is_nan() || n == 0.0 {
++    if n.is_nan() {
+         default
+     } else if n == f64::INFINITY && name.ends_with("_MS") {
+         MAX_TIMER_MS
+--- run: cargo test -p loom --lib
+test env::tests::a_numeric_knob_replaces_zero_blank_and_nan_and_keeps_a_real_value ... FAILED
+test env::tests::the_settle_timeout_defaults_to_the_longer_boot_wait_plus_ten_seconds ... FAILED
+thread 'env::tests::a_numeric_knob_replaces_zero_blank_and_nan_and_keeps_a_real_value' (2169995) panicked at crates/loom/src/env.rs:345:13:
+  left: 0.0
+ right: 4.0
+thread 'env::tests::the_settle_timeout_defaults_to_the_longer_boot_wait_plus_ten_seconds' (2170009) panicked at crates/loom/src/env.rs:345:13:
+  left: 0.0
+ right: 55000.0
+test result: FAILED. 20 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom --lib`
+EXIT=101 mutant knob-replaces-only-nan
+=== MUTANT infinite-ms-not-clamped
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs	2026-12-04 04:43:03.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs	2026-12-04 04:45:52.321504077 +0100
+@@ -109,7 +109,7 @@
+     let n = number_of(get(name));
+     if n.is_nan() || n == 0.0 {
+         default
+-    } else if n == f64::INFINITY && name.ends_with("_MS") {
++    } else if false {
+         MAX_TIMER_MS
+     } else {
+         n
+--- run: cargo test -p loom --lib
+test env::tests::an_infinite_ms_value_is_the_longest_timer_and_an_infinite_count_stays_infinite ... FAILED
+test env::tests::the_settle_timeout_defaults_to_the_longer_boot_wait_plus_ten_seconds ... FAILED
+thread 'env::tests::an_infinite_ms_value_is_the_longest_timer_and_an_infinite_count_stays_infinite' (2170221) panicked at crates/loom/src/env.rs:345:13:
+  left: inf
+ right: 2147483647.0
+thread 'env::tests::the_settle_timeout_defaults_to_the_longer_boot_wait_plus_ten_seconds' (2170232) panicked at crates/loom/src/env.rs:345:13:
+  left: inf
+ right: 2147483647.0
+test result: FAILED. 20 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom --lib`
+EXIT=101 mutant infinite-ms-not-clamped
+=== MUTANT non-unicode-loom-value-skipped
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/env.rs	2026-12-04 04:43:03.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/env.rs	2026-12-04 04:45:54.500237041 +0100
+@@ -249,7 +249,7 @@
+                 Some(value) => {
+                     map.insert(name, value.to_owned());
+                 }
+-                None if name.starts_with("LOOM_") => return Err(EnvError::NotUnicode(name)),
++                None if false => return Err(EnvError::NotUnicode(name)),
+                 None => {}
+             }
+         }
+--- run: cargo test -p loom --lib
+test env::tests::a_loom_value_that_is_not_unicode_is_an_error_and_other_names_are_skipped ... FAILED
+thread 'env::tests::a_loom_value_that_is_not_unicode_is_an_error_and_other_names_are_skipped' (2170440) panicked at crates/loom/src/env.rs:654:9:
+  left: Ok(Env { home: "/h", port: 4317, project_work_root: "/h-projects", dev: false, test: false, log_message_content: false, supervised: false, scheduler_enabled: false, suppress_first_run_launch: false, suppress_usage_poller: false, pass_anthropic_env: false, pty_use_conpty_dll: false, python_no_provision: false, github_mcp_no_provision: false, npm_pinned_no_provision: false, prior_crashlog: false, gate_timeout_extend_enabled: true, obsidian_autostart: false, packaged: None, version: None, supervisor_iteration: None, web_dist: None, repo_root: None, asset_skills: None, claude_bin: None, codescape_bin: None, github_mcp_bin: None, markitdown_bin: None, obsidian_preflight: None, npm_registry: "https://registry.npmjs.org", backup_interval_ms: None, memory_dedup_watch_interval_ms: None, vault_push_check_interval_ms: None, gate_timing_read_cap_bytes: 16777216.0, trust_lock_ms: 5000.0, transient_fs_retry_limit: 12.0, prompt_mismatch_resolve_window_ms: 600000.0, root_creation_capture_retry_attempts: 5.0, root_reap_enumeration_concurrency: 4.0, codex_boot_ready_timeout_ms: 45000.0, recycle_successor_settle_timeout_ms: 55000.0, layer: EnvLayer { idle_nudge_minutes: None, backup_interval_minutes: None, gate_retry: GateRetryOverride { enabled: None, settle_ms: None }, update_check_interval_ms: None, watchers: WatcherOverride { context_watch_ms: None, idle_watch_ms: None, rate_limit_watch_ms: None, usage_poll_ms: None, wake_ms: None, scheduler_ms: None, reconcile_ms: None, snapshot_ms: None, crash_recovery_watch_ms: None, poll_ms: None } }, knobs: Knobs { agent_coalesce_max_bytes: 20000.0, agent_coalesce_max_count: 5.0, auto_retire_idle_wait_ms: 25000.0, claude_boot_dialog_stuck_timeout_ms: 150000.0, first_turn_stale_ms: 30000.0, flush_confirm_max_polls: 50.0, flush_confirm_poll_ms: 100.0, gate_extend_idle_ms: 60000.0, gate_timeout_breaker_threshold: 3.0, give_up_confirm_settle_max_polls: 20.0, give_up_confirm_settle_poll_ms: 15.0, give_up_hold_ms: 20000.0, give_up_hold_scale_above_chars: 8000.0, give_up_hold_scale_bytes_per_ms: 1.0, give_up_hold_scale_max_extra_ms: 90000.0, give_up_recovery_alarm_threshold: 3.0, give_up_recovery_alarm_window_ms: 600000.0, give_up_remint_limit: 1.0, give_up_requeue_limit: 1.0, give_up_transcript_read_cap_bytes: 65536.0, graceful_gap_ms: 600.0, graceful_kill_ms: 6000.0, graceful_retry_ms: 2000.0, human_submit_confirm_hold_ms: 20000.0, kickoff_confirm_window_max_ms: 360000.0, kickoff_confirm_window_scale_bytes_per_ms: 0.1, mcp_dismiss_initial_delay_ms: 300.0, mcp_ready_timeout_ms: 9000.0, modal_dismiss_settle_ms: 1500.0, modal_hold_escalate_ms: 180000.0, mode_cycle_fallback_ms: 20000.0, mode_log_poll_ms: 500.0, mode_override_max_attempts: 3.0, posix_creation_time_match_tolerance_ms: 0.0, posix_root_creation_capture_slack_ms: 1000.0, pty_write_chunk_bytes: 1024.0, pty_write_chunk_delay_ms: 8.0, raw_owner_submit_ttl_ms: 30000.0, ready_fallback_absolute_ceiling_ms: 45000.0, ready_fallback_ms: 20000.0, reassert_settle_max_polls: 20.0, reassert_settle_poll_ms: 15.0, recycle_context_ratio: 0.0, recycle_successor_settle_flush_delay_ms: 3000.0, recycle_successor_settle_poll_ms: 250.0, recycle_successor_settle_slow_poll_ms: 15000.0, redirect_settle_ms: 1500.0, resume_gate_max_polls: 20.0, resume_gate_poll_ms: 150.0, resume_mode_max_polls: 15.0, resume_mode_max_presses: 4.0, resume_mode_poll_ms: 200.0, root_creation_capture_await_ms: 3000.0, root_creation_capture_slack_ms: 20.0, root_creation_match_tolerance_ms: 1.0, root_reap_creation_time_slack_ms: 5000.0, root_reap_enumeration_queue_timeout_ms: 30000.0, root_reap_kill_verify_delay_ms: 1000.0, session_log_rotate_bytes: 20971520.0, submit_enter_delay_ms: 150.0, submit_max_attempts: 4.0, submit_verify_timeout_ms: 900.0, upgrade_busy_wait_ms: 3000.0 }, inherited: [("LOOM_HOME", "/h"), ("LOOM_PORT", "f\xFFo")] })
+ right: Err(NotUnicode("LOOM_PORT"))
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom --lib`
+EXIT=101 mutant non-unicode-loom-value-skipped
+=== MUTANT parser-rejects-infinity
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom-contract/src/number.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom-contract/src/number.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom-contract/src/number.rs	2026-12-04 04:43:03.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom-contract/src/number.rs	2026-12-04 04:45:56.670267240 +0100
+@@ -46,7 +46,7 @@
+         return 0.0;
+     }
+     match t {
+-        "Infinity" | "+Infinity" => return f64::INFINITY,
++        
+         "-Infinity" => return f64::NEG_INFINITY,
+         _ => {}
+     }
+--- run: cargo test -p loom-contract --lib
+test number::tests::number_of_text_follows_javascript ... FAILED
+thread 'number::tests::number_of_text_follows_javascript' (2170898) panicked at crates/loom-contract/src/number.rs:88:9:
+  left: NaN
+ right: inf
+test result: FAILED. 27 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-contract --lib`
+EXIT=101 mutant parser-rejects-infinity
+=== MUTANT gitignore-after-the-key
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/boot.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/boot.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/boot.rs	2026-12-04 04:43:03.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/boot.rs	2026-12-04 04:46:02.564264134 +0100
+@@ -99,7 +99,6 @@
+     for dir in dirs(env) {
+         tokio::fs::create_dir_all(&dir).await.with_context(|| format!("creating {}", dir.display()))?;
+     }
+-    gitignore::ensure(&env.home).await.context("writing the home .gitignore")?;
+     trace.push(Step::EnsureDirs);
+ 
+     let store = Store::boot(&env.home).await.context("opening loom.db")?;
+@@ -112,7 +111,8 @@
+     trace.push(Step::BindListener);
+ 
+     let secret = LoopbackSecret::load_or_create(&env.home.join("gateway-loopback.key")).context("writing the loopback secret")?;
+-    trace.push(Step::WriteLoopbackSecret);
++    trace.push(Step::WriteLoopbackSecret);
++    gitignore::ensure(&env.home).await.context("late")?;
+ 
+     Ok(Prepared { store, listener, secret, config, trace })
+ }
+--- run: cargo test -p loom --test boot_order
+test the_home_gitignore_is_written_before_the_key_so_a_failure_to_write_it_leaves_no_key ... FAILED
+thread 'the_home_gitignore_is_written_before_the_key_so_a_failure_to_write_it_leaves_no_key' (2171237) panicked at crates/loom/tests/boot_order.rs:99:5:
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+error: test failed, to rerun pass `-p loom --test boot_order`
+EXIT=101 mutant gitignore-after-the-key
+=== MUTANT secret-before-bind
+--- diff
+diff -ru <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/boot.rs <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/boot.rs
+--- <home>/loom-judge/r-54c1676e-<rand>/crates/loom/src/boot.rs	2026-12-04 04:43:03.000000000 +0100
++++ <home>/loom-judge/r-54c1676e-<rand>-red/crates/loom/src/boot.rs	2026-12-04 04:46:05.380686014 +0100
+@@ -108,11 +108,12 @@
+     let config = resolve_config(None, None, &env.layer);
+     trace.push(Step::ResolveConfig);
+ 
++    let secret = LoopbackSecret::load_or_create(&env.home.join("gateway-loopback.key")).context("writing the loopback secret")?;
++    trace.push(Step::WriteLoopbackSecret);
++
+     let listener = TcpListener::bind(SocketAddr::from((Ipv4Addr::LOCALHOST, env.port))).await.context("binding the loopback port")?;
+     trace.push(Step::BindListener);
+ 
+-    let secret = LoopbackSecret::load_or_create(&env.home.join("gateway-loopback.key")).context("writing the loopback secret")?;
+-    trace.push(Step::WriteLoopbackSecret);
+ 
+     Ok(Prepared { store, listener, secret, config, trace })
+ }
+--- run: cargo test -p loom --test boot_order
+test the_ported_steps_run_in_the_documented_order ... FAILED
+thread 'the_ported_steps_run_in_the_documented_order' (2171576) panicked at crates/loom/tests/boot_order.rs:71:5:
+  left: [ReadEnv, EnsureDirs, OpenStore, ResolveConfig, WriteLoopbackSecret, BindListener]
+ right: [ReadEnv, EnsureDirs, OpenStore, ResolveConfig, BindListener, WriteLoopbackSecret]
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+error: test failed, to rerun pass `-p loom --test boot_order`
+EXIT=101 mutant secret-before-bind

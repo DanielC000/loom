@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2589-a-resume-leaves-the-session-archived",
+  "firstPass": "killed",
+  "scenario": "db-resume-lets-a-human-force-a-retired-recycle-successor-once-and-the-next-automatic-wake-refuses-it-again",
+  "check": "a human resume is refused while the predecessor is live, naming it -- expected [409,\"3ce7cf4a-65e7-441c-9a81-fcd83f9b2144\",\"exited\"] got [200,null,\"live\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a human resume is refused while the predecessor is live, naming it -- expected [409,\"26a2dec4-8187-46a4-a5b6-f3cb344061da\",\"exited\"] got [200,null,\"live\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a human resume is refused while the predecessor is live, naming it -- expected [409,\"8dac4a7f-a174-4b46-87ba-db20096516cf\",\"exited\"] got [200,null,\"live\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3d9df88bbb3ed838b24391866d65d6d146dec623",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T21:52:44.688Z"
+ }
+]

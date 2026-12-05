@@ -1,0 +1,11 @@
+--- a/judge/ci/job-steps.mjs
++++ b/judge/ci/job-steps.mjs
+@@ -20,7 +20,7 @@
+   const judge = (...a) => path.join(root, "judge", ...a);
+   const log = (suffix = "") => `${job.name}${suffix}.txt`;
+   if (job.kind === "cargo") {
+-    const selection = job.workspace ? ["--workspace"] : job.packages.flatMap((p) => ["-p", p]);
++    const selection = job.workspace ? ["--workspace"] : ["--workspace", ...job.packages.flatMap((p) => ["-p", p])];
+     return [{ log: log(), runS: CARGO_TEST_S, cmd: "cargo", args: ["test", "--locked", "--color", "never", ...selection, ...(job.testFilter ? ["--", ...job.testFilter] : [])], env: TEST_ENV }];
+   }
+   if (job.kind === "scenarios") {

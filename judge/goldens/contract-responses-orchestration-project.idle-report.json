@@ -1,0 +1,11 @@
+{
+  "isError": false,
+  "data": {
+    "recorded": true,
+    "state": "working",
+    "policy": "watching",
+    "snoozeUntil": null,
+    "unanswered": 0,
+    "snoozeClamped": false
+  }
+}

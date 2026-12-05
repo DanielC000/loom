@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-merge.mjs:149<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-merge.mjs:157<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-merge.mjs:169<-runner.mjs:278 merge_batch: went pending (op 31727ae0-c2cf-457b-9ab5-5ce69c2dc93f)
+        > callSettled b1-merge.mjs:178<-runner.mjs:278 merge_batch: went pending (op 6e9f1495-011d-4b42-989c-5ccb1fb4e4b6)
+FAIL  batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves  merge_batch lands branches oldest author date first whatever order they are named in, a branch carrying only a main-forward merge lands without it, a branch carrying a merge of other content is dropped, and a batch whose main moved during the gate is forfeited and lands nothing  (11 checks, 236992ms)
+        x the older work is on main first although it was named second -- expected [2,"feat(judge): landing older","feat(judge): landing newer"] got [2,"feat(judge): landing newer","feat(judge): landing older"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:43068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+warning: in the working copy of 'moved.txt', LF will be replaced by CRLF the next time Git touches it
+[diag] batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves: kept <home>\AppData\Local\Temp\judge-failures\batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-m-1796058720859.log
+
+EXIT=1

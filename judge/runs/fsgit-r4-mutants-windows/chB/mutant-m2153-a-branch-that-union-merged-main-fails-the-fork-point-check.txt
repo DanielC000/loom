@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-confirm-refuses-a-worker-cut-from-a-commit-the-checked-out-branch-never-incorporated  a worker cut from the mainline tip is refused with forkPointDiverged, naming both remedies, once the canonical checkout is on an unrelated branch that diverged earlier, with nothing landed and the checkout untouched, while an ordinary worker whose main advanced and was merged into it three times still lands  (12 checks, 75602ms)
+        x (B) after three union merges already in its history and a fourth made by the landing itself the worker lands: no fork-point false positive -- expected [true,null,true,true] got [false,true,false,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:30312) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

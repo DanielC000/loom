@@ -1,0 +1,1 @@
+ok: no new check label over 150 characters, no stale allowlist entry

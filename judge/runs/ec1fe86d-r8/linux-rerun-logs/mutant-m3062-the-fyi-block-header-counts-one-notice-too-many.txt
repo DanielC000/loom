@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn  the wake-parked idle notice of a worker whose turn ended is held on an idle manager and starts no turn, a slash command typed to the manager reaches it bare, and the next ordinary turn carries the notice in one block ahead of its own text  (11 checks, 36484ms)
+        x (rides) the ordinary turn starts with the block header counting one held notice -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational only, nothing below this block asks you to reply to them:
+- [loom:worker-idle] worker ff260316-408e-448f-a69d-4
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:19717) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn: kept /tmp/judge-failures/pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real--1795901762777.log
+
+EXIT=1

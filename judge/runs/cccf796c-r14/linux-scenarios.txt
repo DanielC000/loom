@@ -1,0 +1,237 @@
+PASS  real tree: round files load without error
+PASS  real tree: every round row is already in b1-tests.tsv
+PASS  real tree: round rows are numerous enough to be the real corpus
+PASS  a tampered round note is reported as drift on exactly that test
+PASS  the later round of the same family wins, with its own row content
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+PASS  control: matching prompts by pid alone gives B the earlier engine's three prompts too
+PASS  a reused pid counts only the prompts after its own boot
+PASS  the earlier session keeps its own three prompts
+PASS  a resume of one session, a second boot under another pid, counts both engines in order
+PASS  a session with no boot has no prompts
+PASS  control: events matched by pid alone hand B the earlier engine's sleep and result
+PASS  eventsOfBoot gives B only its own result, and no sleep
+PASS  eventsOfBoot of A stops at the boot that reused its pid
+PASS  eventsOfSession keeps log order and each session's own events only
+PASS  a resumed session's events from both engines come back in order
+PASS  a boot the log does not hold, or none, has no events
+PASS  isBootOf is false for a non-boot record naming the id
+engine-events selftest: all checks passed
+ok   every hostile key is removed
+ok   every benign key survives
+ok   the input env is not mutated
+ok   the TS strip-list parity keys are removed
+skip win32 case-insensitive key check (not win32)
+ok   the daemon child keeps a scenario's explicit GIT_DIR / GIT_CONFIG_COUNT
+ok   the daemon child drops the host's copies of every other hostile key, incl. GIT_CONFIG_GLOBAL
+ok   the daemon child keeps benign host env
+ok   the daemon child drops the host's NODE_ENV but keeps a scenario's explicit one
+ok   control: a hostile GIT_DIR really redirects an unscrubbed git call
+ok   scrubProcessGitEnv removes them from process.env
+ok   a git call after the scrub targets its own cwd repo
+ok   the global gitconfig is pinned to an empty judge-owned file
+ok   two notes of one tag joined in one turn count two, where counting turns would say one
+ok   each note runs from its own tag onwards
+ok   a note of a different tag between them is not counted, and rides inside the first note
+ok   notes spread over separate turns count the same as when coalesced
+ok   a turn without the tag counts nothing
+ok   an empty list counts nothing
+ok   a duplicated note in one turn is counted twice
+ok   a message duplicated into one turn counts two by occurrence, where counting turns says one
+ok   occurrences add up across turns and a text that is absent counts nothing
+ok   a line of 9000 characters arrives whole
+ok   a written 0x7f (read by the fake as BS) erases one character each
+ok   a written 0x08 (read by the fake as DEL) erases one character each
+ok   Ctrl-U kills the line
+ok   an erase never reaches into a previous prompt
+ok   (setup) a turn that ignores SIGINT
+ok   an ignored Ctrl-C clears what was typed before it, and the text after it submits
+ok   one Ctrl-C byte is one interrupt
+ok   two Ctrl-C bytes in one chunk are two interrupts, the text between them is cleared
+ok   two Ctrl-C bytes in one chunk interrupt twice
+all fake-claude stdin checks passed
+start-retries selftest: ok
+PASS  scrubbed: spelling #0 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #0
+PASS  scrubbed: spelling #1 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #1
+PASS  scrubbed: spelling #2 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #2
+PASS  scrubbed: spelling #3 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #3
+PASS  scrubbed: spelling #4 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #4
+PASS  scrubbed: spelling #5 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #5
+PASS  scrubbed: spelling #6 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #6
+PASS  scrubbed: spelling #7 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #7
+PASS  scrubbed: spelling #8 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #8
+PASS  scrubbed: spelling #9 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #9
+PASS  scrubbed: spelling #10 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #10
+PASS  scrubbed: spelling #11 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #11
+PASS  a POSIX home given as the home dir is scrubbed
+PASS  the placeholder replaces only the path
+PASS  text without the path is unchanged
+PASS  a longer user name sharing the prefix is not partly scrubbed
+PASS  a path at the end of a sentence still scrubs
+PASS  a differently cased spelling is scrubbed when case-insensitive
+PASS  a differently cased spelling is left alone when case-sensitive
+PASS  a regex metacharacter in the name is matched literally
+PASS  an empty home and user scrub nothing
+PASS  a short-name profile path is scrubbed (native)
+PASS  a short-name profile path is scrubbed (lower case, forward slash, ~12)
+PASS  a short-name profile path is scrubbed (escaped, MSYS, WSL, URL-encoded)
+PASS  a short name is left alone off Windows
+PASS  another profile's short name is left alone
+PASS  an 8.3-safe name gets no short form
+PASS  a short name followed by a name character is not scrubbed
+PASS  control: a per-chunk scrub leaks a path split across chunk boundaries
+PASS  a path split across chunk boundaries is scrubbed, because lines are re-assembled first
+PASS  run.mjs: ran to its normal end with real scrubbing
+PASS  run.mjs: no spelling of the home path survives
+PASS  run.mjs: a placeholder stands in for the path
+PASS  control (run.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-chunk.mjs: ran to its normal end with real scrubbing
+PASS  run-chunk.mjs: no spelling of the home path survives
+PASS  run-chunk.mjs: a placeholder stands in for the path
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  a synchronous throw: ran to its normal end with real scrubbing
+PASS  a synchronous throw: no spelling of the home path survives
+PASS  a synchronous throw: a placeholder stands in for the path
+PASS  control (a synchronous throw): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  an unhandled rejection: ran to its normal end with real scrubbing
+PASS  an unhandled rejection: no spelling of the home path survives
+PASS  an unhandled rejection: a placeholder stands in for the path
+PASS  control (an unhandled rejection): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (stdout): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (stdout): no spelling of the home path survives
+PASS  run-mutants.mjs (stdout): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (stdout)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (log file): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (log file): no spelling of the home path survives
+PASS  run-mutants.mjs (log file): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  scrubOwnOutput called twice prints a fatal trace once
+PASS  a Buffer write passes through byte-exact and unscrubbed
+PASS  every leaked line keeps its marker and tail after scrubbing (run.mjs)
+PASS  a golden recorded from home-path-bearing values holds no spelling of the home path
+PASS  a golden shows the placeholder where the home path was
+PASS  control (golden): with the scrubber stubbed out the same write leaks
+PASS  the mcp-conformance log is written through scrubHome (source check, not a run)
+scrub selftest ok
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 595 pinned rows checked, 100 incomplete (0 in strict rounds)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:8447) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  db-halted-recycle-a-wake-that-cannot-change-owner-halts-the-handoff-and-leaves-the-predecessor-live-with-its-wake  a manager recycle whose wake handoff aborts answers halted with the failed step, files one transfer-failed event under the successor naming the stranded wake, nudges the predecessor, keeps it live with the wake, and an ordinary recycle moves the wake and halts nothing  (12 checks, 14629ms)
+PASS  db-halted-recycle-a-halted-successor-cannot-recycle-itself-until-its-predecessor-resolves-the-handoff  a successor of a halted manager recycle that tries to recycle itself is refused and left live with no further successor, the predecessor gets one blocked event however often it tries, and once the fault is removed and the predecessor's reattempt resolves the handoff the same successor recycles  (13 checks, 10347ms)
+PASS  db-halted-recycle-a-dead-predecessor-is-settled-forward-from-the-successor-side-and-only-once-the-fault-is-gone  a halted manager's successor whose predecessor was hard-stopped is refused a self-recycle while the handoff still cannot complete, with a forward-settle failure event, and once the fault is removed its recycle settles the dead predecessor's handoff, files the resolved marker and carries the wake on to its own successor  (14 checks, 10249ms)
+PARTIAL  merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict  merge_batch files one batch_merge_dropped event per dropped candidate carrying the batch op id, its branch and its own reason, even when nothing landed, and flags a candidate that conflicts with a landed one  (1 checks, 1 SKIPPED, 7565ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result  a second merge_batch for the same candidate set, fired while the first batch's gate is held, attaches to the first: the gate runs once and both callers get the same op id and the same landed commits  (1 checks, 1 SKIPPED, 6591ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  db-halted-recycle-a-killed-and-archived-predecessor-that-stays-split-gets-an-orphaned-fleet-banner-and-one-blocked-event  a halted manager's successor whose predecessor was killed and archived while the wakes fault stays planted is refused with the whole forward-settle text, the predecessor is un-archived with the orphaned-fleet banner and gets exactly one dead-channel blocked event, every further attempt is refused the same way, files another forward-settle failure but no further blocked event, and once the fault is removed the recycle settles it  (16 checks, 10200ms)
+PASS  db-halted-recycle-a-live-channel-block-does-not-suppress-the-dead-channel-banner-after-the-predecessor-dies  a halted successor refused while its predecessor is live files one live-channel blocked event and no banner, and after the predecessor is killed the next refusal files its own dead-channel event and stamps the banner, a further dead attempt files no third event, and the two channels together are two events  (13 checks, 10151ms)
+PASS  db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean  a manager recycle whose wake move fails once is retried: it answers the successor with no halt, files a complete event without failed steps and no transfer-failed event, and the worker, wake and question all belong to the successor  (11 checks, 10500ms)
+PASS  db-recycle-a-wake-step-that-keeps-failing-halts-the-recycle-and-strands-only-the-wake  a manager recycle whose wake move keeps failing halts: the complete event names the wakes step with the true worker count, the transfer-failed event names only the wake as stranded, the worker and question moved, both managers get the failure nudge, and the predecessor stays live with the wake and a cleared settle marker while an ordinary recycle's predecessor holds its marker and is retired  (12 checks, 32160ms)
+PASS  db-halted-recycle-a-halted-successor-that-never-started-and-is-stopped-hands-the-fleet-back-to-the-live-predecessor  a halted manager recycle whose successor never sent SessionStart and is then stopped: the worker that did transfer is reclaimed onto the predecessor, which stays live, the successor is archived and unlinked, and the stranded wake stays put  (11 checks, 6626ms)
+PASS  db-halted-recycle-a-resolved-marker-for-an-unrelated-successor-does-not-stand-the-watch-down  a halted manager recycle whose predecessor already carries a resolved-handoff event naming some other successor still has its stopped successor's fleet reclaimed, so the watch matches the successor id and not the mere presence of a resolved marker  (11 checks, 6449ms)
+PASS  db-a-solo-merge-confirm-whose-manager-recycled-mid-gate-is-finished-under-the-successor  a solo worker_merge_confirm whose manager recycles while the gate runs still lands the branch, and the one merge_done event is attributed to the successor that now owns the worker, not to the retired manager  (5 checks, 35954ms)
+PASS  db-a-solo-merge-confirm-whose-worker-moved-to-an-unrelated-manager-mid-gate-keeps-the-confirming-manager  a solo worker_merge_confirm whose worker is reparented to an unrelated manager while the gate runs still lands the branch, and the merge_done event keeps the confirming manager and never adopts the unrelated one  (4 checks, 35943ms)
+PASS  db-a-gate-completion-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake  a worker recycled while its own gate runs hands both wakes to the successor, and the gate's completion notice lands on the successor once, never on the retired worker, and reaps only the wake set after the gate started  (9 checks, 55011ms)
+PASS  db-a-restart-sweep-of-a-surfaced-gate-op-cancels-the-fallback-wake-of-a-live-owner-and-keeps-the-one-of-a-dead-owner  the boot sweep of two surfaced pending gate ops, one owned by a manager that is back live and one by a stopped session, orphans both ops and cancels the wake set after the gate started only for the live owner, since a notice that reaches no live recipient leaves the fallback wake as the only way back  (3 checks, 12586ms)
+PASS  db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran  a worker's gate that settles while the worker is idle hands the completion notice over at once and cancels the wake the worker set after the gate started, while the wake set before it started stays pending  (7 checks, 37300ms)
+PASS  db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake  a worker's gate that settles while the worker is mid-turn holds the completion notice and still cancels the wake the worker set after the gate started, while the wake set before it started stays pending  (8 checks, 37087ms)
+PARTIAL  merge-batch-assembles-only-reviewed-unmoved-and-never-reviewed-branches  merge_batch does not assemble a branch that gained a commit after its review, reports it started:false with the re-review message and both tips, never confirms it on its own and keeps its branch, commit and card, while a reviewed unmoved branch and a never reviewed one land  (1 checks, 1 SKIPPED, 6593ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-retains-a-worktree-edited-during-the-gate-and-removes-a-clean-one  a merge_batch whose gate edits two candidates' worktrees without committing lands all three branches, keeps the two edited worktrees and their branches with the edited files listed on the landed rows, keeps the uncommitted files off main, and removes the clean third candidate's worktree and branch  (1 checks, 1 SKIPPED, 6578ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate  a merge_batch naming one branch whose work main already carries routes it to the per-branch fallback as started, adds no commit and runs no gate, files exactly one merge_done and moves the card to done, and naming it again changes nothing  (7 checks, 25342ms)
+PARTIAL  merge-batch-refuses-a-shallow-canonical-repo-before-assembly-and-lands-on-a-full-clone  merge_batch on a depth-limited clone refuses before the gate with canonicalRepoShallow, no fallback attempt and nothing landed, while the same two-branch batch on a full clone lands both  (7 checks, 1 SKIPPED, 46532ms)
+        ~ SKIPPED (BATCH-OK) the full-clone batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main  merge_batch lands a branch whose own merge commit only forwards main, with its own commits and no merge commit on main, and drops a branch whose merge brings a side branch main does not have, naming the merge sha and telling it to rebase onto main, while the good branch still lands  (1 checks, 1 SKIPPED, 6592ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip  merge_batch lands each of a branch's own commits with the worker's author and date, strips a worker's Claude-Session trailer from every landed commit and counts them per branch while keeping its own branch trailer on the tip, lands a tip whose message is a lone form-feed with its quoted stale branch trailer stripped, and leaves out a tip whose message is empty, naming the cleanup defect  (1 checks, 1 SKIPPED, 6603ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it  a merge_batch candidate whose branch gained a commit while the batch gate ran lands only its gated work, keeps its branch, worktree, card and late commit and is flagged branchAdvancedDuringGate, while an unmoved sibling is finalized; a later batch reports it held without assembling or confirming it, even after it moved again, and only a real worker_merge_confirm lands the late commits  (1 checks, 1 SKIPPED, 6575ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest  a merge_batch of one worker cut from the mainline and one cut from an unrelated branch the mainline never incorporated lands the first and drops the second naming the fork-point divergence, that recycling cannot clear it and that a fresh worker is the remedy, without aborting the batch or touching the checkout  (1 checks, 1 SKIPPED, 6600ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-retained-branch-lands-only-the-late-range-it-owes-and-releases-the-hold  a branch a batch retained after it reverted one of its own files during the gate is reviewed with that late range shown on its own, and its confirm lands exactly that range as one commit that touches only the reverted file, so main ends without the file and with the branch's other work, the branch is finalized and the commit carries the branch trailer  (1 checks, 1 SKIPPED, 6595ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-retained-branch-rewritten-is-refused-as-held-and-nothing-lands  a retained branch whose history was rewritten so the batch's assembled tip is no longer its ancestor is reviewed with no late range and a warning and its confirm is refused as HELD naming the rewrite, leaving main, the branch and the worktree as they were  (1 checks, 1 SKIPPED, 6596ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-retained-branch-moved-after-review-is-refused-by-the-reviewed-tip-rule  a retained branch that gains a commit after its review is refused by the reviewed-tip rule and nothing lands  (1 checks, 1 SKIPPED, 6593ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-keeps-reporting-a-retained-branch-held-after-its-branch-is-deleted-by-hand  a branch a batch retained is reported held, not started, with a reason naming worker_merge and that its commits were never gated, in a later batch, and still so once its branch ref was deleted by hand, with main unmoved  (1 checks, 1 SKIPPED, 6573ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-retained-branch-late-commit-main-changed-is-refused-by-name-and-one-main-already-made-lands-nothing  when main edited the file a retained branch's late commit deletes, the review shows no late range and names the commit that does not apply, and the confirm is refused by name with main and the branch unchanged; when main itself deleted that file the review lists the late commit as empty on main with no diff and the confirm lands nothing  (1 checks, 1 SKIPPED, 6588ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-retained-branch-late-revert-still-lands-after-the-worker-merged-main-into-it  a retained branch whose worker then merged an older main commit, or the current main that brought the reverted file back, and committed one more file still lands its late revert and the new file, with the older commit's file and the branch's other work kept  (1 checks, 1 SKIPPED, 6583ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-retained-branch-with-a-late-merge-carrying-its-own-content-or-from-a-branch-main-lacks-is-refused-by-name-and-nothing-lands  a retained branch whose worker merged main and added content inside that merge, or merged a side branch that is not on main, is reviewed with no late range and a warning naming the merge, and its confirm is refused with main unmoved and neither the merge's own file nor the file the side branch removed changing on main  (1 checks, 1 SKIPPED, 6589ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-retained-branch-reconfirmed-after-main-reverted-keeps-main-s-revert  a retained branch whose first confirm is rejected by a red gate keeps the union of main it made, and after main reverts its own change the review lists only the branch's late commit and the re-confirm lands it without bringing main's reverted change back  (1 checks, 1 SKIPPED, 6592ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-retained-branch-reconfirmed-after-main-moved-during-the-gate-keeps-main-s-revert  a retained branch whose first confirm is refused because main moved during its passing gate lands on the next confirm without bringing main's reverted change back  (1 checks, 1 SKIPPED, 6588ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-retained-branch-with-an-unusable-hold-record-is-refused-naming-what-is-missing  a retained branch whose retain event records an assembled tip that is not a commit, or records no tip at all, is refused as held, naming the cause and leaving main and the branch alone  (1 checks, 1 SKIPPED, 6584ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-retained-branch-without-its-branch-ref-or-the-project-gate-is-refused-naming-what-is-missing  a retained branch whose branch ref is gone, or whose project has no gate command any more, is refused as held, naming the cause and leaving main alone  (1 checks, 1 SKIPPED, 6590ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+36/36 scenarios green, 182 checks, 20 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

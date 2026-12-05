@@ -1,0 +1,58 @@
+chunk 2/12: 25 of 296 scenarios
+project-links-lifecycle
+project-git-log-routes
+board-columns-stale-save-protocol
+batch-merge-red-gate-conflict-drop-order-and-authorship
+platform-lead-recycle-guards-lineage-and-chain
+companion-write-routes-refuse-a-non-assistant-session
+session-spawn-disallowed-tools-platform-lead
+companion-provision-config-and-status
+contract-responses-platform
+contract-manager-continuation-text
+e2e-board-position-priority-writes
+e2e-fleet-status-push
+e2e-project-lifecycle-vault-move-and-repo-entries
+preset-suggestions-dedupe-adopt-dismiss
+mcp-platform-surface
+merge-quarantine-batch-raise
+internal-update-refused-for-a-from-source-daemon
+orch-manager-end-and-recycle
+persist-graceful-shutdown-exit
+platform-adopt-orphaned-workers-refusals
+rest-skills-seeded
+session-rate-limit-clear-and-modal-hold
+session-stop-escalates-and-reaps-descendants
+surfaces-reserved-home-and-elevated-rig-asymmetry
+mcp-mounts-follow-session-role
+
+PASS  project-links-lifecycle  a link joins two distinct existing projects once, is listed, and deleting it is idempotent  (11 checks, 1019ms)
+PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 63ms)
+PASS  board-columns-stale-save-protocol  a stale column editor gets a 409 naming added and removed keys with the current layout and moves nothing, a clean save re-homes removed columns' cards, and baseKeys is validated  (21 checks, 100ms)
+fatal: unknown rev --write-tree
+PARTIAL  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (1 checks, 1 SKIPPED, 4896ms)
+        ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  platform-lead-recycle-guards-lineage-and-chain  recycle_me refuses a blank continuation without tearing anything down, a second recycle of the same Lead, hands over a gen+1 successor that inherits the warm-up and the handoff, chains to gen+2, and a second Lead cannot be spawned beside the successor  (17 checks, 18524ms)
+PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 5094ms)
+PASS  session-spawn-disallowed-tools-platform-lead  the Platform Lead spawns with the task-tracking tools disallowed and nothing else, before --strict-mcp-config  (2 checks, 5455ms)
+PASS  companion-provision-config-and-status  provisioning makes a companion with an in-app route, config reads mask the token, edits validate and keep the stored token, status lists it, and deleting the config retires the session  (22 checks, 4410ms)
+PASS  contract-responses-platform  the platform lead's list, project, task, template, skill and config tools answer with their full pinned response shapes  (14 checks, 5750ms)
+PASS  contract-manager-continuation-text  the continuation a recycled manager's successor receives is pinned in full  (2 checks, 22606ms)
+PASS  e2e-board-position-priority-writes  POST /api/tasks/:id persists position and priority, refuses a non-finite position or unknown priority, and leaves neighbours alone  (11 checks, 40ms)
+PASS  e2e-fleet-status-push  /ws/fleet pushes a status frame on each pause/resume that equals GET /api/orchestration/status  (7 checks, 64ms)
+PASS  e2e-project-lifecycle-vault-move-and-repo-entries  moving the vault round-trips and reports agents whose startup prompt names the old path; a vault inside the repo and bad repo entries are refused with named causes  (15 checks, 145ms)
+PASS  preset-suggestions-dedupe-adopt-dismiss  a suggestion is deduped against presets and other suggestions, adopting mints a preset once, dismissing hides it, and stale ids conflict  (18 checks, 17ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 4585ms)
+PARTIAL  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed, keeps every worker, a second batch is refused, and after a clear the same batch is a real attempt that lands  (1 checks, 1 SKIPPED, 5870ms)
+        ~ SKIPPED the batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  internal-update-refused-for-a-from-source-daemon  POST /internal/update refuses with 409 on a daemon that is not a packaged install, and needs the loopback secret  (3 checks, 6ms)
+PASS  orch-manager-end-and-recycle  end_me refuses while the manager has live workers and stops it otherwise; recycle_me hands the seat to a successor and closes the old session  (6 checks, 52535ms)
+PASS  persist-graceful-shutdown-exit  POST /internal/shutdown stops the process cleanly with exit code 0  (4 checks, 1127ms)
+PASS  platform-adopt-orphaned-workers-refusals  session_adopt_orphaned_workers refuses an unknown session, the same session twice, a manager that is still live and a stopped manager with no live workers  (7 checks, 6300ms)
+PASS  rest-skills-seeded  bundled skills are seeded and readable by name  (7 checks, 41ms)
+PASS  session-rate-limit-clear-and-modal-hold  clearing a rate limit answers the session row, releasing a modal hold needs a held session, and both refuse an unknown session  (6 checks, 4534ms)
+PASS  session-stop-escalates-and-reaps-descendants  a graceful stop of an engine that ignores Ctrl-C escalates to a hard kill, and no process of the session survives  (7 checks, 11360ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 10091ms)
+PASS  mcp-mounts-follow-session-role  each session can reach exactly the MCP mounts its role was given, and no other router  (34 checks, 14713ms)
+
+25/25 scenarios green, 266 checks, 2 skipped
+CHUNK 2/12 EXIT=0

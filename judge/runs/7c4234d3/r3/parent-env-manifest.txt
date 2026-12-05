@@ -1,0 +1,33 @@
+# command: nice -n 10 cargo test -p loom --test env_manifest --locked --no-fail-fast
+# cwd: <home>/loom-judge/r-7c4234d3-p9q2
+# TMPDIR: <home>/loom-judge/r-7c4234d3-p9q2-tmp
+# source sha: b6fe080b3d25b8baa179d1982c864aef300e1901
+# MemAvailable kB at start: 9993492
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-b8da1f861349b3fb)
+
+running 5 tests
+test a_later_or_dropped_row_cites_its_scope_row_or_porting_step ... ok
+test the_scanner_finds_names_and_skips_prefix_fragments ... ok
+test every_row_has_a_known_status_and_a_reason_and_names_are_unique ... ok
+test the_read_rows_are_exactly_the_variables_env_consults ... ok
+test the_manifest_names_exactly_the_loom_variables_in_the_ts_reference ... FAILED
+
+failures:
+
+---- the_manifest_names_exactly_the_loom_variables_in_the_ts_reference stdout ----
+
+thread 'the_manifest_names_exactly_the_loom_variables_in_the_ts_reference' (1084203) panicked at crates/loom/tests/env_manifest.rs:108:5:
+in the TS but not the manifest: ["LOOM_ALLOW_REAL_HOME_IN_SESSION", "LOOM_ARG_SHARDS", "LOOM_DAEMON_HOME", "LOOM_HOST_RUN_ID", "LOOM_RUNDIR", "LOOM_SRC", "LOOM_TREE", "LOOM_WRAP"]; in the manifest but not the TS: []
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_manifest_names_exactly_the_loom_variables_in_the_ts_reference
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+error: test failed, to rerun pass `-p loom --test env_manifest`
+error: 1 target failed:
+    `-p loom --test env_manifest`
+EXIT=101

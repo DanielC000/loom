@@ -1,0 +1,20 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn  three wakes of an idle manager due together fire once each, each as a turn of its own carrying its own note in the whole wake text with a set time exactly the time the daemon recorded the wake at, without restarting the live manager, a cancelled wake and one due in an hour do not fire and the one-shot wakes have left the list, a wake due for a stopped manager resumes it and is delivered to the resumed engine once, and a wake due while its session sleeps in a turn has left the list and filed its fired event and a queued record but reaches the engine only after that turn  (16 checks, 118967ms)
+        x each of the three wakes reached the manager once, in a turn that holds no other wake -- expected [[1,1],[1,1],[1,1]] got [[12,12],[12,12],[12,12]]
+        x the three fired wakes filed three wake_fired events and the manager's live engine was not restarted -- expected [3,0] got [36,0]
+        x the three one-shot wakes and the cancelled one have left the list while the wake due in an hour is still pending and has not reached the manager -- expected [["bc0d3e54-77e9-446d-bf55-696324a89371"],0] got [["22ec48a1-f84b-40d9-ba00-e5382e0bca7c","52131f33-2f0d-4bc2-b002-418c857b660a","b53377e6-a582-457d-8b0c-2fd720bb0421","bc0d3e54-77e9-446d-bf55-696324a89371"],0]
+        x a wake that fired into a sleeping session is no longer listed and no byte of it has reached its engine's input -- expected [[],false] got [[{"id":"c3f3f110-561a-4c0d-8f26-1dc7a4a6a2a3","sessionId":"b6e1b445-73da-45fa-99eb-ffaf784c0604","wakeAt":"2026-11-30T15:18:13.977Z","note":"WAKEHELD-36737-MX3EWNCJ-9","createdAt":"2026-11-30T15:17:43.977Z","wakeAtLocal":"11/30/2026, 4:18:13 PM GMT+1"}],false]
+        x the held wake was recorded as one queued message of the agent kind for the sleeping session -- expected [1,"b6e1b445-73da-45fa-99eb-ffaf784c0604","agent"] got [12,"b6e1b445-73da-45fa-99eb-ffaf784c0604","agent"]
+        x the stopped manager was resumed by its wake, which reached the resumed engine once, filed one wake_fired event and left the list -- expected [2,1,1,[]] got [2,10,12,[{"id":"100809dc-e20b-4212-8ba1-7092f2c5e43c","sessionId":"91702a9f-dd85-4d2e-859c-e8d80da21f0c","wakeAt":"2026-11-30T15:18:13.984Z","note":"WAKEPARKED-36737-MX3EWNCJ-10","createdAt":"2026-11-30T15:17:43.984Z"}]]
+        x once its turn ends the held wake reached the engine once and was filed fired once -- expected [1,1] got [1,14]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:36737) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn: kept /tmp/judge-failures/pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cance-1796051964068.log
+
+EXIT=1

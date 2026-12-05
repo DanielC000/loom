@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4245-the-session-gets-a-symlink-to-the-store-copy-not-a-copy",
+  "firstPass": "killed",
+  "scenario": "skills-a-session-gets-its-own-copy-of-each-skill-so-removing-the-working-directory-copies-leaves-the-store-whole",
+  "check": "(copy) the placed skill is a real directory holding a real SKILL.md, not a symlink or junction -- expected [true,false,true] got [false,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(copy) the placed skill is a real directory holding a real SKILL.md, not a symlink or junction -- expected [true,false,true] got [false,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(copy) the placed skill is a real directory holding a real SKILL.md, not a symlink or junction -- expected [true,false,true] got [false,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bc41944950d877c047ee6a4f2e4f3b02902c229",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-03T05:46:27.236Z"
+ }
+]

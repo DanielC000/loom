@@ -1,0 +1,3 @@
+OK   m2586-a-human-override-also-skips-the-second-live-manager-refusal  exit=1  killed (rule-3 confirmed) by db-resume-lets-a-human-force-a-retired-recycle-successor-once-and-the-next-automatic-wake-refuses-it-again: x a human resume is refused while the predecessor is live, naming it -- expected [409,"18edeb52-6478-45fe-8653-e68a2cbff791","exited"] got [200,null,"  389s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

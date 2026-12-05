@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2433-dangling-lists-a-worker-whose-worktree-is-gone",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-list-dangling-placeholder-names-a-stopped-workers-unmerged-branch-for-its-own-managers-lineage-only",
+  "check": "(E) the placeholder of a worktree removed by hand is gone on the next read -- {\"workerSessionId\":\"2343a573-1fcc-444f-a3ff-daf336007252\",\"taskId\":\"f3ec8f67-6af3-40db-9fa6-baea8f922cf6\",\"processState\":\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(E) the placeholder of a worktree removed by hand is gone on the next read -- {\"workerSessionId\":\"d3dae69a-a07d-4a33-80a7-04bdcf776929\",\"taskId\":\"8dda0439-0995-4a79-834a-a8ad6f8d6782\",\"processState\":\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(E) the placeholder of a worktree removed by hand is gone on the next read -- {\"workerSessionId\":\"0bcfd12c-bc43-46a1-a43c-a7d6b40094d8\",\"taskId\":\"16fb33e2-cc3d-419f-b4e4-6a9617507771\",\"processState\":\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:20.100Z"
+ },
+ {
+  "id": "m2434-dangling-lists-a-taskless-worker-with-no-commit",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-list-dangling-placeholder-names-a-stopped-workers-unmerged-branch-for-its-own-managers-lineage-only",
+  "check": "(C) a taskless stopped worker with no commit of its own is not listed at all -- expected [] got [{\"workerSessionId\":\"bc9a40f5-c17d-4f38-b2d6-c39ee15d39bd\",\"taskId\":null,\"processState\":\"dangling\",\"busy",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(C) a taskless stopped worker with no commit of its own is not listed at all -- expected [] got [{\"workerSessionId\":\"a8c17f18-b825-4ffd-9fcd-b386c697e77b\",\"taskId\":null,\"processState\":\"dangling\",\"busy",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(C) a taskless stopped worker with no commit of its own is not listed at all -- expected [] got [{\"workerSessionId\":\"b6c665dc-532f-4c81-913f-c85ae61e1026\",\"taskId\":null,\"processState\":\"dangling\",\"busy",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:20.100Z"
+ },
+ {
+  "id": "m2435-dangling-shows-another-managers-workers",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-list-dangling-placeholder-names-a-stopped-workers-unmerged-branch-for-its-own-managers-lineage-only",
+  "check": "(H) a second manager of the project sees none of the first manager's placeholders -- expected [] got [{\"workerSessionId\":\"2d349b64-2909-464b-859b-af32ab55cb2e\",\"taskId\":null,\"processState\":\"dangling\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(H) a second manager of the project sees none of the first manager's placeholders -- expected [] got [{\"workerSessionId\":\"f337ca72-dfa4-42b1-a02f-f4fb95313c70\",\"taskId\":null,\"processState\":\"dangling\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(H) a second manager of the project sees none of the first manager's placeholders -- expected [] got [{\"workerSessionId\":\"85fdd960-bbb6-432e-90ad-c10ccda7fba3\",\"taskId\":null,\"processState\":\"dangling\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1a070c97865f3c42586b08555a6c13246a513eca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:20.100Z"
+ }
+]

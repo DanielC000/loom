@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-blank-handoff-refuses-a-recycle-before-anything-is-torn-down  a worker recycle with a blank or whitespace-only handoff summary and a manager recycle with a blank or whitespace-only continuation prompt are refused with the reason, leave the predecessor live with no successor and file no recycle_begin event  (4 checks, 28309ms)
+        x a blank continuation prompt is refused every time with its own reason -- expected ["continuationPrompt (or handoffSummary) is required","continuationPrompt must not be blank"] got ["continuationPrompt (or handoffSummary) is required",null]
+        x the worker and the manager are still live and neither has a successor -- expected ["live","live",false] got ["live","live",true]
+        x no recycle_begin event was filed for the refused calls -- expected 0 got 1
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:5800) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

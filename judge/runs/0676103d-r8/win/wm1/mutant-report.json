@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2979-a-moved-latch-no-longer-keeps-the-parent-key-it-was-filed-under",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own",
+  "check": "(boot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected [\"acdd23886eb9b60993edcc02\",\"d09980a4d13fbd37468d2684\"] got [\"d09980a4d13fbd37468d2684\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected [\"a67337899c82c36f65f2d97b\",\"d4e7ffe8157324f6e1fa00d0\"] got [\"a67337899c82c36f65f2d97b\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected [\"9a293a3082af87471ae5afca\",\"a926f64603c6e6a57a7dfe04\"] got [\"9a293a3082af87471ae5afca\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5cc8c6c41815c2f8b5b3483627534a20616d8fc4",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T11:18:21.897Z"
+ },
+ {
+  "id": "m3114-a-temp-latch-with-a-non-hex-suffix-is-read-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix",
+  "check": "(zzzz) a lone temp whose suffix is not hex is not armed: the repository is not listed -- expected undefined got {\"id\":\"f58bcc51a5211d27f422af4e\",\"ids\":[\"f58bcc51a5211d27f422af4e\"],\"repoPath\":\"<home>\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(zzzz) a lone temp whose suffix is not hex is not armed: the repository is not listed -- expected undefined got {\"id\":\"563b5d9977cc27384521a36d\",\"ids\":[\"563b5d9977cc27384521a36d\"],\"repoPath\":\"<home>\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(zzzz) a lone temp whose suffix is not hex is not armed: the repository is not listed -- expected undefined got {\"id\":\"04958c7d16a475e1f03a54e6\",\"ids\":[\"04958c7d16a475e1f03a54e6\"],\"repoPath\":\"<home>\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5cc8c6c41815c2f8b5b3483627534a20616d8fc4",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T11:18:21.897Z"
+ },
+ {
+  "id": "m3115-two-latches-of-one-repository-are-folded-keeping-only-the-older-tokens",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix",
+  "check": "(survivorLast) the final latch holds the union of both temp files' tokens -- expected [\"foreign-survivorLast\",\"shared-survivorLast\"] got [\"shared-survivorLast\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(survivorLast) the final latch holds the union of both temp files' tokens -- expected [\"foreign-survivorLast\",\"shared-survivorLast\"] got [\"shared-survivorLast\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(survivorLast) the final latch holds the union of both temp files' tokens -- expected [\"foreign-survivorLast\",\"shared-survivorLast\"] got [\"shared-survivorLast\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5cc8c6c41815c2f8b5b3483627534a20616d8fc4",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T11:18:21.897Z"
+ },
+ {
+  "id": "m2994-a-list-field-key-that-is-not-a-path-no-longer-counts-as-a-recorded-key",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-refuses-a-clear-by-id-of-a-multi-token-latch-whose-recorded-key-is-another-repository-whether-the-key-is-one-field-or-a-list",
+  "check": "(bogusList) the bare-id clear is refused with the whole text that names the recorded key paths and nothing was cleared -- expected [400,\"latch id '1ef0dc585abd61964d2d7ea7' is ambiguous: it is current",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(bogusList) the bare-id clear is refused with the whole text that names the recorded key paths and nothing was cleared -- expected [400,\"latch id 'c013efa7a28001bcc0d99bf8' is ambiguous: it is current",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(bogusList) the bare-id clear is refused with the whole text that names the recorded key paths and nothing was cleared -- expected [400,\"latch id 'e5dccaa1585f756fc7dab609' is ambiguous: it is current",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5cc8c6c41815c2f8b5b3483627534a20616d8fc4",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T11:18:21.897Z"
+ }
+]

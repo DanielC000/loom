@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2587-a-view-only-restore-keeps-the-archive-stamp",
+  "firstPass": "killed",
+  "scenario": "db-resume-refuses-a-retired-recycle-successor-to-an-event-trigger-wake-by-the-marker-alone-after-a-view-only-restore",
+  "check": "a view-only restore clears the archive stamp and leaves the successor dead and unresumed -- expected [200,\"b6ee40eb-1e55-488a-8d92-38578755ba18\",null,\"dead\",\"exited\"] got [200,\"b6ee40eb-1e55-488a-8d92",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a view-only restore clears the archive stamp and leaves the successor dead and unresumed -- expected [200,\"dafea95e-754d-4e5c-89d3-98db6fbcdcd5\",null,\"dead\",\"exited\"] got [200,\"dafea95e-754d-4e5c-89d3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a view-only restore clears the archive stamp and leaves the successor dead and unresumed -- expected [200,\"108267a8-3258-4c8b-a294-45baebf51422\",null,\"dead\",\"exited\"] got [200,\"108267a8-3258-4c8b-a294",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3d9df88bbb3ed838b24391866d65d6d146dec623",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T21:52:44.688Z"
+ }
+]

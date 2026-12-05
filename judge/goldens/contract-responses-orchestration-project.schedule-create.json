@@ -1,0 +1,17 @@
+{
+  "isError": false,
+  "data": {
+    "id": "<id:1>",
+    "name": "contract schedule",
+    "agentId": "<id:2>",
+    "cron": "0 9 * * 1",
+    "enabled": true,
+    "nextFireAt": "<ts>",
+    "lastFiredAt": null,
+    "createdAt": "<ts>",
+    "kind": "manager",
+    "prompt": "weekly",
+    "createdBy": "agent",
+    "now": "<ts>"
+  }
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2955-end-me-ignores-a-queued-inbound-message",
+  "firstPass": "killed",
+  "scenario": "mcp-end-me-refuses-while-an-inbound-message-is-queued-or-a-worker-is-live-and-records-each-outcome",
+  "check": "(1) end_me with a message queued is refused as queued-inbound with one pending -- expected [false,\"queued-inbound\",1] got [true,null,null]",
+  "error": "Error: timed out waiting for the queued message reaching the manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-mcp-r10-end-me.mjs:2",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) end_me with a message queued is refused as queued-inbound with one pending -- expected [false,\"queued-inbound\",1] got [true,null,null]",
+     "error": "Error: timed out waiting for the queued message reaching the manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-mcp-r10-end-me.mjs:2"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) end_me with a message queued is refused as queued-inbound with one pending -- expected [false,\"queued-inbound\",1] got [true,null,null]",
+     "error": "Error: timed out waiting for the queued message reaching the manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-mcp-r10-end-me.mjs:2"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "115847ceb422c100f9616e9f6a5506e6352c24ad",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:06.710Z"
+ }
+]

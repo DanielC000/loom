@@ -1,0 +1,46 @@
+chunk 18/20: 19 of 389 scenarios
+project-purge-archived-only-and-confirmed
+db-legacy-project-memory-store-created-at-boot
+mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup
+mcp-tasks-create-guards-titles-priority-and-columns
+platform-git-branch-name-shape-and-pathspec-refusals
+requests-typed-ask-and-pull-contract
+rest-project-write-and-read-responses-mask-session-env
+board-column-layout-contract
+contract-responses-platform
+contract-tools-list-manager-supervised
+e2e-fleet-status-push
+requests-permission-and-credential-answers
+mcp-platform-surface
+orch-schedule-tools
+worker-merge-subject-is-coerced
+platform-skill-tools
+rest-vault-write-read
+session-kickoff-delivered-after-ready
+tasks-authenticated-request
+
+(node:35845) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-purge-archived-only-and-confirmed  an archived project can be purged only with its exact name, after a preview, and an active or unknown one is refused  (10 checks, 999ms)
+PASS  db-legacy-project-memory-store-created-at-boot  a DB with no project memory table, search index or sync triggers gets them at boot: writes, keyed updates and forgets work and the search index follows each of them  (7 checks, 6579ms)
+PASS  mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup  skill_write and skill_edit on the Platform Lead and skill_write on the Setup Assistant refuse allowed-tools, hooks, inline shell and fenced shell content (and their spelling variants) naming the vector and writing nothing, while a clean skill is written and confirm is still required  (18 checks, 10096ms)
+PASS  mcp-tasks-create-guards-titles-priority-and-columns  tasks_create refuses an unknown column leaving no card, defaults to the default lane and to p2, stores titles and bodies byte for byte, and tasks_list filters by minPriority  (15 checks, 4735ms)
+PASS  platform-git-branch-name-shape-and-pathspec-refusals  git_checkout and git_create_branch refuse unsafe names, pathspec lookalikes never touch a dirty tracked file or detach HEAD, and the branch set never grows from a refusal  (24 checks, 5792ms)
+PASS  requests-typed-ask-and-pull-contract  an ask defaults to a decision, an input ask drops options, a permission ask stores its payload and needs an action, a pull reports lapsed expiries and fulfilment states, and a credential pull is an ack naming its env var  (29 checks, 5041ms)
+PASS  rest-project-write-and-read-responses-mask-session-env  create, rename, config PATCH, archive, restore, the archived list and the setup project-init (vault and git) answer with sessionEnv values as same-length filler, never touch the stored value, add no sessionEnv to a bare project and prune an empty one  (32 checks, 1345ms)
+PASS  board-column-layout-contract  PUT columns validates the layout, rejects a stale editor with 409 and the current layout, and applies a rename  (9 checks, 32ms)
+PASS  contract-responses-platform  the platform lead's list, project, task, template, skill and config tools answer with their full pinned response shapes  (14 checks, 5724ms)
+PASS  contract-tools-list-manager-supervised  a manager's loom-orchestration tools/list on a supervised daemon (LOOM_SUPERVISED=1), with daemon_restart, is pinned in full  (7 checks, 5941ms)
+PASS  e2e-fleet-status-push  /ws/fleet pushes a status frame on each pause/resume that equals GET /api/orchestration/status  (7 checks, 1192ms)
+PASS  requests-permission-and-credential-answers  a permission answer is validated and records scope and expiry, and a credential answer is acknowledged without ever echoing the secret  (15 checks, 4990ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 4599ms)
+PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 4968ms)
+PASS  worker-merge-subject-is-coerced  a card title that is not a conventional commit is coerced to chore: and the review says so  (3 checks, 24016ms)
+PASS  platform-skill-tools  skill_list, skill_write and skill_edit manage user skills behind the confirm gate and refuse bundled skills on a non-dev install  (22 checks, 5886ms)
+PASS  rest-vault-write-read  vault file write/read/list round trip within the project vault  (4 checks, 144ms)
+PASS  session-kickoff-delivered-after-ready  a worker's kickoff reaches the engine as its first prompt after the SessionStart hook, never on argv  (6 checks, 22391ms)
+PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 9011ms)
+
+19/19 scenarios green, 249 checks, 0 skipped
+CHUNK 18/20 EXIT=0
+SCRIPT_EXIT=0

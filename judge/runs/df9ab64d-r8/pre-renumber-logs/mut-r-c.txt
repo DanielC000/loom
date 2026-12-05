@@ -1,0 +1,5 @@
+BAD  m3023-released-readopt-leaves-the-copy-unclaimed  exit=0  SURVIVED  43s
+OK   m3024-released-readopt-never-copies-the-store-text  exit=1  killed (rule-3 confirmed) by rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape: x (7) the right fingerprint answers 200 and the disk now holds the store copy -- expected [200,{"ok":true},"---\nname: orchestrate\ndescription: The o  218s
+OK   m3025-released-readopt-unverifiable-is-a-500  exit=1  killed (rule-3 confirmed) by rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape: x (9) a repo whose git state cannot be read reads unknown and the readopt is a 409 that says so, the disk untouched -- expected ["unknown",409,{"error  130s
+
+2/3 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,11 @@
+## Where things live (this project's absolute paths)
+- **Repo root (your cwd):** `<repo>`
+- **Project work dir (shared with workers/gates — survives any one session):** `<home>-projects/<id:1>` (also `$LOOM_PROJECT_WORK_DIR`)
+
+Read project files by ABSOLUTE path from these roots — never Glob from your home directory for them (a broad Glob hits the search timeout). This project has no vault bound — there is no resume doc; keep any handoff/progress notes on the board task instead.
+
+## Orchestration config (this project's RESOLVED values — may differ from Loom's documented defaults)
+- **Max concurrent workers (per manager):** `3`
+- **Gate command timeout:** `600000` ms
+
+A snapshot taken at spawn: don't copy it into a resume doc or reason from Loom's documented defaults instead. For LIVE free-slot capacity read the `{cap, live, inFlight, free}` that `worker_spawn`'s success response and `worker_list` carry. **Max concurrent gates (daemon-global) is deliberately NOT printed** — the owner can change it live; read `gate_queue`'s `cap` instead.

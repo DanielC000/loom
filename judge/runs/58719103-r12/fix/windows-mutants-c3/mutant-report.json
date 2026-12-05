@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3421-memory-list-spills-a-small-store",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory",
+  "check": "(a) a small store answers one bare NDJSON line per note, no pointer -- expected [[\"small-1\",\"small-2\"],false] got [[null],true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) a small store answers one bare NDJSON line per note, no pointer -- expected [[\"small-1\",\"small-2\"],false] got [[null],true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) a small store answers one bare NDJSON line per note, no pointer -- expected [[\"small-1\",\"small-2\"],false] got [[null],true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "692919be9b88a23276a6ecbc4b9a01a7880910f2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:57.194Z"
+ },
+ {
+  "id": "m3422-memory-list-spills-into-a-shared-scratch",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory",
+  "check": "(a) the file lies under the calling session's own scratch directory -- <home>\\AppData\\Local\\Temp\\lj-Zbf4rC\\h\\tmp\\scratch\\shared-scratch\\memory-list-spills\\notes",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the file lies under the calling session's own scratch directory -- <home>\\AppData\\Local\\Temp\\lj-alijIw\\h\\tmp\\scratch\\shared-scratch\\memory-list-spills\\notes",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the file lies under the calling session's own scratch directory -- <home>\\AppData\\Local\\Temp\\lj-EWmFIt\\h\\tmp\\scratch\\shared-scratch\\memory-list-spills\\notes",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "692919be9b88a23276a6ecbc4b9a01a7880910f2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:57.194Z"
+ },
+ {
+  "id": "m3423-memory-list-spill-holds-a-prefix",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory",
+  "check": "(a) notesChars is the file's own length and the file holds one parseable line per note including the first big one -- expected [48010,22,22,true] got [48010,19,20,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) notesChars is the file's own length and the file holds one parseable line per note including the first big one -- expected [48010,22,22,true] got [48010,19,20,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) notesChars is the file's own length and the file holds one parseable line per note including the first big one -- expected [48010,22,22,true] got [48010,19,20,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "692919be9b88a23276a6ecbc4b9a01a7880910f2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:57.194Z"
+ },
+ {
+  "id": "m3424-memory-list-pointer-miscounts-rows",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory",
+  "check": "(a) an oversized store answers one pointer object carrying the file, its length, the row count and a note -- expected [\"string\",\"number\",22,\"string\",false] got [\"string\",\"number\",21,\"string\",false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) an oversized store answers one pointer object carrying the file, its length, the row count and a note -- expected [\"string\",\"number\",22,\"string\",false] got [\"string\",\"number\",21,\"string\",false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) an oversized store answers one pointer object carrying the file, its length, the row count and a note -- expected [\"string\",\"number\",22,\"string\",false] got [\"string\",\"number\",21,\"string\",false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "692919be9b88a23276a6ecbc4b9a01a7880910f2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:57.194Z"
+ }
+]

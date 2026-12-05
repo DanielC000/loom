@@ -1,0 +1,5 @@
+OK   m1696-a-recycle-re-stores-the-held-message-for-the-predecessor  exit=1  killed by db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor: x a stored message names the successor as recipient with the worker as sender and the report event's id -- expected [true,"9b689ed9-16a0-4a91-9435-2d1  68s
+OK   m1697-a-recycle-re-stores-the-held-message-from-the-system  exit=1  killed by db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor: x a stored message names the successor as recipient with the worker as sender and the report event's id -- expected [true,"6c2fed26-4e17-43da-98b4-2e2  46s
+OK   m1698-a-recycle-re-stores-the-held-report-without-its-event-id  exit=1  killed by db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor: x a stored message names the successor as recipient with the worker as sender and the report event's id -- expected [true,"ff222c67-9f08-4eb2-bff5-dd3  46s
+
+3/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

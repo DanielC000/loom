@@ -1,0 +1,39 @@
+chunk 6/20: 17 of 330 scenarios
+event-triggers-crud
+board-columns-stale-save-protocol
+mcp-tasks-relations-parents-blocks-related-and-discovered-from
+orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause
+gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check
+task-blockers-resolve-when-done
+contract-responses-setup
+contract-tools-list-manager-linked
+e2e-gates-history-rows-filter-and-paging
+requests-question-resolve-uses-the-owners-words
+merge-confirm-behind-main-needs-a-git-identity
+orch-deploy-runs-the-human-set-command
+worker-message-drain-sender-and-bounds
+rest-unknown-route-404
+session-rest-merge-lands-worker-branch
+ws-fleet-deltas
+mcp-agent-surfaces-omit-human-only-tools
+
+PASS  event-triggers-crud  an event trigger needs a known event kind, a mode and its matching target, can be edited and disabled, and is deleted idempotently  (19 checks, 5491ms)
+PASS  board-columns-stale-save-protocol  a stale column editor gets a 409 naming added and removed keys with the current layout and moves nothing, a clean save re-homes removed columns' cards, and baseKeys is validated  (21 checks, 89ms)
+PASS  mcp-tasks-relations-parents-blocks-related-and-discovered-from  tasks_update refuses a parent that is too deep, cyclic, self, in another project or that carries too tall a subtree, and rejects a whole patch with an unresolvable relation; blocks refuse 2- and 3-node cycles and self-blocks, resolve when the blocker is done and re-open when it moves back; related is symmetric and discoveredFrom lists its discoveries  (29 checks, 5041ms)
+PASS  orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause  two worker_spawn calls fired together get distinct sessions, worktrees and branches, and the kill switch latches the global pause until resume  (7 checks, 6155ms)
+PASS  gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check  with one gate slot a worker's run_gate waits behind the one already running, and a merge confirm that arrives after a queued self-check is admitted before it  (6 checks, 87707ms)
+PASS  task-blockers-resolve-when-done  a blocker is reported unresolved until its card reaches the terminal column, identically over REST and MCP  (7 checks, 4615ms)
+PASS  contract-responses-setup  the setup operator's list, create, template and skill tools answer with their full pinned response shapes  (8 checks, 5797ms)
+PASS  contract-tools-list-manager-linked  a manager of a project linked to another project also gets the peer tools; its loom-orchestration tools/list is pinned in full  (9 checks, 5031ms)
+PASS  e2e-gates-history-rows-filter-and-paging  gate history lists a green and a red worker gate newest first with outcome, session, task, branch, duration and gateRan, filters by project and pages with a true total  (11 checks, 41059ms)
+PASS  requests-question-resolve-uses-the-owners-words  question_resolve records the owner's own latest message as the answer, refuses without one, and never for an option that was not offered; clear-ssh-approval refuses a non-ssh request  (8 checks, 9327ms)
+PASS  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere is refused with git's own identity error while the canonical repo has no git identity, leaves main untouched, and merges once it has one  (6 checks, 25332ms)
+PASS  orch-deploy-runs-the-human-set-command  deploy exists only while a human has set orchestration.deployCommand, runs it, reports success or the failing exit code with its output tail, is rate limited per manager and settles in gate_status  (12 checks, 5627ms)
+PASS  worker-message-drain-sender-and-bounds  queued agent messages from one sender coalesce into one turn up to a count and a byte bound; a different sender's message always gets its own turn  (6 checks, 34215ms)
+PASS  rest-unknown-route-404  unknown route returns 404 JSON error  (2 checks, 8ms)
+PASS  session-rest-merge-lands-worker-branch  the human merge route lands a worker's commit on the project repo, and refuses a session that is not a worker or does not exist  (6 checks, 10614ms)
+PASS  ws-fleet-deltas  /ws/fleet says hello then pushes session upserts as sessions start  (3 checks, 450ms)
+PASS  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 14799ms)
+
+17/17 scenarios green, 169 checks, 0 skipped
+CHUNK 6/20 EXIT=0

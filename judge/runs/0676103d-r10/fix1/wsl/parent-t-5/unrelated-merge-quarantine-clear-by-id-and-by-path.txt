@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:2897) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-by-id-and-by-path: kept /tmp/judge-failures/merge-quarantine-clear-by-id-and-by-path-1795969804975.log
+FAIL  merge-quarantine-clear-by-id-and-by-path  a latch is cleared by its id or by its recorded repo path (never by a wrong one), each answer names what was lifted, and a later raise on the same repo latches and clears again  (8 checks, 146554ms)
+        x the first re-call of the confirm that raised it is handed that confirm's own verdict, once -- expected [false,true,"git merge --squash's process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it; canonical repo may need manual inspection: git merge --squash (canonical) exceeded 15000ms, killed, but did not die within 15000ms — giving up (hung git child?)"] got [true,null,null]
+        ! Error: timed out waiting for the quarantine latch |     at waitFor (file://<home>/0676103d-r10fix/t-5/judge/lib/client.mjs:30:9) |     at async raise (file://<home>/0676103d-r10fix/t-5/judge/scenarios/merge-quarantine.mjs:55:3) |     at async Object.run (file://<home>/0676103d-r10fix/t-5/judge/scenarios/merge-quarantine.mjs:145:5)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=1

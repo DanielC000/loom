@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-project-memory-version-gate-ignores-an-updated-at-collision  a stale writer is refused on the version alone even when the stored updated_at is rewritten to equal the time of the version it read, the newer text survives the attempt, and the holder of the current version still lands  (5 checks, 13067ms)
+        x the stale writer is refused although its stamp matches -- {"id":"a7e5f8e8-1e4f-43c5-8524-eacb64089f34","projectId":"d4a0c2b8-25c6-4869-8b82-5971dc183ab6","key":"race-note","title":"","text":"stale clobber","pinned":false,"tags":[],"createdAt":"2026-11-17T04:40:11.085Z","updatedAt":"2026-11-17T04:40:17.320Z","lastRetrievedAt":null,"retrievalCount":0,"versio
+        x the refusal shows writer two's text and nothing was stored from the stale attempt -- expected ["writer two","writer two"] got [null,"stale clobber"]
+        x the holder of version 2 lands and the version advances to 3 -- expected [3,"writer three"] got [4,"writer three"]
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped
+
+--- stderr ---
+(node:3200) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

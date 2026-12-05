@@ -1,0 +1,398 @@
+[
+ {
+  "id": "m3387-archived-list-rows-carry-last-activity-as-archived-at",
+  "firstPass": "killed",
+  "scenario": "rest-archived-session-keeps-its-archived-at-when-a-fork-of-it-moves-its-last-activity",
+  "check": "the archived list reports the same archive instant as before the fork, not the moved last activity -- expected \"2026-11-29T21:08:30.663Z\" got \"2026-11-29T21:08:30.940Z\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the archived list reports the same archive instant as before the fork, not the moved last activity -- expected \"2026-11-29T21:08:38.202Z\" got \"2026-11-29T21:08:38.473Z\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the archived list reports the same archive instant as before the fork, not the moved last activity -- expected \"2026-11-29T21:08:45.889Z\" got \"2026-11-29T21:08:46.156Z\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4088058911fd4891898d1d7d9d0c79ed6019dca9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3388-commit-trust-prompt-ignores-the-branch",
+  "firstPass": "killed",
+  "scenario": "rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts",
+  "check": "(S3) the commit lands and carries no freeze field when the watermark names another branch than the checked-out one -- expected [200,true,true,true,false] got [200,true,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S3) the commit lands and carries no freeze field when the watermark names another branch than the checked-out one -- expected [200,true,true,true,false] got [200,true,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S3) the commit lands and carries no freeze field when the watermark names another branch than the checked-out one -- expected [200,true,true,true,false] got [200,true,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4088058911fd4891898d1d7d9d0c79ed6019dca9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3389-commit-trust-prompt-without-a-watermark",
+  "firstPass": "killed",
+  "scenario": "rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts",
+  "check": "(S2) the commit lands (200, ok, its hash is the new tip) and carries no freeze field when there is no watermark -- expected [200,true,true,true,false] got [200,true,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S2) the commit lands (200, ok, its hash is the new tip) and carries no freeze field when there is no watermark -- expected [200,true,true,true,false] got [200,true,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S2) the commit lands (200, ok, its hash is the new tip) and carries no freeze field when there is no watermark -- expected [200,true,true,true,false] got [200,true,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4088058911fd4891898d1d7d9d0c79ed6019dca9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3390-commit-never-carries-the-freeze-flag",
+  "firstPass": "killed",
+  "scenario": "rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts",
+  "check": "(S1) the commit is a 200 with ok true, the new tip as its hash and the freeze flag true -- expected [200,true,true,true,true] got [200,true,true,true,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S1) the commit is a 200 with ok true, the new tip as its hash and the freeze flag true -- expected [200,true,true,true,true] got [200,true,true,true,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S1) the commit is a 200 with ok true, the new tip as its hash and the freeze flag true -- expected [200,true,true,true,true] got [200,true,true,true,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4088058911fd4891898d1d7d9d0c79ed6019dca9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3391-commit-route-writes-the-trust-record",
+  "firstPass": "killed",
+  "scenario": "rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts",
+  "check": "(S1) the route did not write a trust record: the watermark is still the stored one and no per-branch trust row exists -- expected [{\"branch\":\"master\",\"sha\":\"45c6a1d02c97a0812af2b6a7aa95cbb651ea5820\"},",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S1) the route did not write a trust record: the watermark is still the stored one and no per-branch trust row exists -- expected [{\"branch\":\"master\",\"sha\":\"142a2406ea234ba7889fe677c66c7bb088ac1451\"},",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S1) the route did not write a trust record: the watermark is still the stored one and no per-branch trust row exists -- expected [{\"branch\":\"master\",\"sha\":\"ecb83a907eca0967a6e55daef622a1313159e947\"},",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4088058911fd4891898d1d7d9d0c79ed6019dca9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3392-failed-commit-carries-the-freeze-flag",
+  "firstPass": "killed",
+  "scenario": "rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts",
+  "check": "(S4) a commit on a clean tree is refused with ok false and a message, no hash, and no freeze field although the watermark names the branch -- expected [200,false,\"string\",null,false] got [200,false,\"s",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S4) a commit on a clean tree is refused with ok false and a message, no hash, and no freeze field although the watermark names the branch -- expected [200,false,\"string\",null,false] got [200,false,\"s",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S4) a commit on a clean tree is refused with ok false and a message, no hash, and no freeze field although the watermark names the branch -- expected [200,false,\"string\",null,false] got [200,false,\"s",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4088058911fd4891898d1d7d9d0c79ed6019dca9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3393-recycle-route-skips-the-companion-gate",
+  "firstPass": "killed",
+  "scenario": "rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine",
+  "check": "(2) an unknown session id is a 404 with its message -- expected [404,{\"error\":\"session not found\"}] got [409,{\"error\":\"session not found\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) an unknown session id is a 404 with its message -- expected [404,{\"error\":\"session not found\"}] got [409,{\"error\":\"session not found\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) an unknown session id is a 404 with its message -- expected [404,{\"error\":\"session not found\"}] got [409,{\"error\":\"session not found\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4088058911fd4891898d1d7d9d0c79ed6019dca9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3394-recycle-of-a-healthy-companion-allowed",
+  "firstPass": "killed",
+  "scenario": "rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine",
+  "check": "(1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{\"error\":\"this companion's context is not exhausted — recycle is only available to re",
+  "error": "Error: timed out waiting for the companion inside its sleep turn and busy |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r11-co",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{\"error\":\"this companion's context is not exhausted — recycle is only available to re",
+     "error": "Error: timed out waiting for the companion inside its sleep turn and busy |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r11-co"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{\"error\":\"this companion's context is not exhausted — recycle is only available to re",
+     "error": "Error: timed out waiting for the companion inside its sleep turn and busy |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r11-co"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4088058911fd4891898d1d7d9d0c79ed6019dca9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3395-recycle-leaves-the-exhaustion-mark",
+  "firstPass": "killed",
+  "scenario": "rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine",
+  "check": "(1) the exhaustion mark is already cleared when the 200 returns, before the fresh engine has taken a turn (the spawn's own startup-prompt busy edge would clear it too), and the session is live -- expe",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the exhaustion mark is already cleared when the 200 returns, before the fresh engine has taken a turn (the spawn's own startup-prompt busy edge would clear it too), and the session is live -- expe",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the exhaustion mark is already cleared when the 200 returns, before the fresh engine has taken a turn (the spawn's own startup-prompt busy edge would clear it too), and the session is live -- expe",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4088058911fd4891898d1d7d9d0c79ed6019dca9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ }
+]

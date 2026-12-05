@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2688-platform-project-init-strips-an-unknown-key-instead-of-refusing",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Platform Lead: project_init with repos is refused naming it -- {\"id\":\"fb68b1fe-260c-42ef-a71d-408f88a27052\",\"name\":\"smuggled-353-mwvv6ghm-3\",\"repoPath\":\"/tmp/lj-5bBZ7C/h/workspaces/smuggled-353-mw",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Platform Lead: project_init with repos is refused naming it -- {\"id\":\"138a0bf7-e470-48e4-af91-3481de3fe8b6\",\"name\":\"smuggled-470-mwvv6oec-3\",\"repoPath\":\"/tmp/lj-VtsJsw/h/workspaces/smuggled-470-mw",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Platform Lead: project_init with repos is refused naming it -- {\"id\":\"f52a38ad-90bc-4a5e-a50c-845dd8234a90\",\"name\":\"smuggled-584-mwvv6wd2-3\",\"repoPath\":\"/tmp/lj-ma5y83/h/workspaces/smuggled-584-mw",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-25T07:08:09.058Z"
+ },
+ {
+  "id": "m2689-setup-project-create-strips-an-unknown-key-instead-of-refusing",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Setup Assistant: project_create with repos is refused naming it -- {\"id\":\"656ed641-e752-4e25-ab93-582114fdc254\",\"name\":\"smuggled-928-mwvv7k9q-6\",\"repoPath\":\"/tmp/ljr-obTzpw\",\"vaultPath\":\"\",\"config",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_create with repos is refused naming it -- {\"id\":\"425fa0f5-c3b4-4915-a7bc-33c74e18d83c\",\"name\":\"smuggled-1046-mwvv7s7d-6\",\"repoPath\":\"/tmp/ljr-vxzxJx\",\"vaultPath\":\"\",\"confi",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_create with repos is refused naming it -- {\"id\":\"346eb61a-0d73-4854-99af-3365a4f1e627\",\"name\":\"smuggled-1164-mwvv805j-6\",\"repoPath\":\"/tmp/ljr-FcSbJc\",\"vaultPath\":\"\",\"confi",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-25T07:08:09.058Z"
+ },
+ {
+  "id": "m2687-setup-project-init-strips-an-unknown-key-instead-of-refusing",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Setup Assistant: project_init with repos is refused naming it -- {\"id\":\"1477f5a9-e140-4467-9b3b-c9af4b585335\",\"name\":\"smuggled-1282-mwvv884c-7\",\"repoPath\":\"/tmp/lj-ISzQVI/h/workspaces/smuggled-128",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_init with repos is refused naming it -- {\"id\":\"5c2a9a59-6104-4b6d-9487-4a2618457e60\",\"name\":\"smuggled-1396-mwvv8fyk-7\",\"repoPath\":\"/tmp/lj-ohviuO/h/workspaces/smuggled-139",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_init with repos is refused naming it -- {\"id\":\"c8cff13d-4e56-4922-8f34-ee3e3ae664f3\",\"name\":\"smuggled-1510-mwvv8nvk-7\",\"repoPath\":\"/tmp/lj-FpQV6w/h/workspaces/smuggled-151",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-25T07:08:09.058Z"
+ }
+]

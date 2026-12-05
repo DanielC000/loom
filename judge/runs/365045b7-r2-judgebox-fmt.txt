@@ -1,0 +1,4 @@
+# card 365045b7 judgebox run, commit f34bc43b4aa4515b3566bd970f832d52030926a9
+# box MemAvailable:    9700460 kB
+## cargo fmt --all -- --check
+EXIT=0

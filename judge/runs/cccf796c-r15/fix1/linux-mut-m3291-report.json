@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3291-a-landing-writes-no-worker-tip",
+  "firstPass": "killed",
+  "scenario": "db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them",
+  "check": "the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",null,null],[\"e6337e62e7d4e8cc065",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",null,null],[\"d9b990f976efaa285d2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",null,null],[\"8a986179a6872f251ea",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ },
+ {
+  "id": "m3292-a-landing-writes-the-mainline-branch-as-the-worker-branch",
+  "firstPass": "killed",
+  "scenario": "db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them",
+  "check": "the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",null,null],[\"552b5aef16f5cfd2fee",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",null,null],[\"54877ba19d3ebd473f5",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",null,null],[\"a3569725fd38c18090d",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ }
+]

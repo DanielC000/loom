@@ -1,0 +1,13 @@
+# test: -p loom-store --lib project_guard::
+diff --git a/a/crates/loom-store/src/project_guard.rs b/b/crates/loom-store/src/project_guard.rs
+index 2d1ae42..a06df87 100644
+--- a/a/crates/loom-store/src/project_guard.rs
++++ b/b/crates/loom-store/src/project_guard.rs
+@@ -117,6 +117,7 @@ impl Store {
+     /// Checks again and, if nothing refuses, archives or deletes in the same call.
+     pub async fn project_act(&self, id: String, guard: Guard) -> Result<Acted, StoreError> {
+         self.call(move |conn| match check(conn, &id, &guard)? {
++            Err(_) if guard.action != ProjectAction::Archive => delete(conn, &id).map(Acted::Deleted),
+             Err(refusal) => Ok(Acted::Refused(refusal)),
+             Ok(_) if guard.action == ProjectAction::Archive => set_archived(conn, &id, true).map(|()| Acted::Archived),
+             Ok(_) => delete(conn, &id).map(Acted::Deleted),

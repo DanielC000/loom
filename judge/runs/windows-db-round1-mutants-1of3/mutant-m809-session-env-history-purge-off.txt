@@ -1,0 +1,20 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-legacy-config-history-masks-cleartext-secrets  config history rows written before masking existed have their sessionEnv values and alert-webhook url masked in place at boot, in the route and in the stored bytes, siblings and row counts untouched, and a second boot changes nothing  (42 checks, 4962ms)
+        x stored after first boot: a legacy first write has its value masked at the same length and no prior -- expected ["•••••••••••••••••••",null] got ["sk-old-secret-value",null]
+        x stored after first boot: a rotation masks both sides to their own lengths and keeps the neighbouring orchestration -- expected ["•••••••••••••••••••","•••••••••••••••••••••••••••",1,2] got ["sk-old-secret-value","sk-brand-new-rotated-secret",1,2]
+        x stored after first boot: the value of a deleted last key is masked and the emptied sessionEnv stays an object -- expected ["••••••••••••••••••••••••••••",{}] got ["sk-final-value-before-delete",{}]
+        x stored after first boot: the sibling sessionEnv in a webhook row is masked by its own migration -- expected ["••","•••"] got ["ab","abc"]
+        x stored after first boot: no cleartext secret value appears anywhere in the answer -- a cleartext value is still served
+        x stored after second boot: a legacy first write has its value masked at the same length and no prior -- expected ["•••••••••••••••••••",null] got ["sk-old-secret-value",null]
+        x stored after second boot: a rotation masks both sides to their own lengths and keeps the neighbouring orchestration -- expected ["•••••••••••••••••••","•••••••••••••••••••••••••••",1,2] got ["sk-old-secret-value","sk-brand-new-rotated-secret",1,2]
+        x stored after second boot: the value of a deleted last key is masked and the emptied sessionEnv stays an object -- expected ["••••••••••••••••••••••••••••",{}] got ["sk-final-value-before-delete",{}]
+        x stored after second boot: the sibling sessionEnv in a webhook row is masked by its own migration -- expected ["••","•••"] got ["ab","abc"]
+        x stored after second boot: no cleartext secret value appears anywhere in the answer -- a cleartext value is still served
+
+0/1 scenarios green (stopped at first red: --bail), 42 checks, 0 skipped
+
+--- stderr ---
+(node:7940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own  a latch of a plain subfolder filed under its parent repository's key stays armed at the parent's key after the subfolder gets its own repository and the daemon boots again, whether or not the latch records the parent's key itself, on the boot and on a later one, and a clear of the parent lifts it  (13 checks, 5043ms)
+        x (reboot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected ["3a740684694180dad2f2ce62","c1bb76981159fd98b8937019"] got ["c1bb76981159fd98b8937019"]
+        x (reboot, stamped) the latch is armed at the parent's key and at the subfolder's own key -- expected ["7c4af5db0d0835d4510dd321","bb79e54540700a51ede13b85"] got ["bb79e54540700a51ede13b85"]
+        x (plain) a clear of the other repository is answered as quarantined by the owner's latch and lifts nothing -- expected [true,false,true,[],"repoPath is quarantined by ANOTHER repo's own, separate quarantine (repoPath '/tmp/ljr-Oegz5m/teamA', latch id 'c1bb76981159fd98b8937019') that this clear never addressed — use POST /internal/merge-quarantine/clear-by-path with {\"repoPath\":\"/tmp/ljr-Oegz5m/teamA\"} or {\"id\" got [true,false,null,[],"no active or pending quarantine is stored under the exact repoPath '/tmp/ljr-Oegz5m' — see GET /internal/merge-quarantine/list (every /internal route needs the header `Authorization: Bearer <contents of <LOOM_HOME>/gateway-loopback.key>`) for the exact recorded repoPath/id to cl
+        x (stamped) a clear of the other repository is answered as quarantined by the owner's latch and lifts nothing -- expected [true,false,true,[],"repoPath is quarantined by ANOTHER repo's own, separate quarantine (repoPath '/tmp/ljr-LmXDEG/teamA', latch id 'bb79e54540700a51ede13b85') that this clear never addressed — use POST /internal/merge-quarantine/clear-by-path with {\"repoPath\":\"/tmp/ljr-LmXDEG/teamA\"} or {\"id\" got [true,false,null,[],"no active or pending quarantine is stored under the exact repoPath '/tmp/ljr-LmXDEG' — see GET /internal/merge-quarantine/list (every /internal route needs the header `Authorization: Bearer <contents of <LOOM_HOME>/gateway-loopback.key>`) for the exact recorded repoPath/id to cl
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:186570) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own: kept /tmp/judge-failures/merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that--1795870844450.log
+
+EXIT=1

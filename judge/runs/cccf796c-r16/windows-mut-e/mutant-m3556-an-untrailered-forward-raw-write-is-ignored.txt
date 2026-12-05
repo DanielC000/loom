@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-divert-a-raw-write-made-while-the-checkout-was-diverted-is-still-caught-once-the-branch-is-back  a bare update-ref of main made while another branch is checked out is seen as a divert by a boot that finds the checkout still off, leaving the watermark alone, and the boot after the checkout is switched back files the raw-write event from the old watermark to the written tip  (6 checks, 43613ms)
+        x with the branch back the next boot files the raw write, high, from the old watermark to the written tip, as a second event, and the watermark is still the old one -- expected [2,"high","boot","d8165bebdd57bb961488109291a7a6ad2e05c1e7","7ec21df89262155587394ca6ec397fcfe5e05791",["7ec21df89262155587394ca6ec397fcfe5e05791"],{"branch":"master","sha":"d8165bebdd57bb961488109291a7a6ad2e05c1e7"}] got [1,null,null,null,null,null,{"branch":"master","sha":"7ec21df89262155587394ca6ec397fcfe5e05791"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:29924) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-divert-a-raw-write-made-while-the-checkout-was-diverted-is-still-caught-once-the-branch-is-back: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-divert-a-raw-write-made-while-the-checkout-was-diverted-is-still-cau-1796047408674.log
+
+EXIT=1

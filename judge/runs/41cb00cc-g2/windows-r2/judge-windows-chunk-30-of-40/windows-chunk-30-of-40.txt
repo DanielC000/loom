@@ -1,0 +1,71 @@
+RAM-GATE FreePhysicalMemory=13721548KB min=2621440KB waited=3s at 2026-12-03T02:01:29.352Z
+chunk 30/40: 28 of 1118 scenarios
+audit-suggest-preset-and-end-me
+db-platform-home-marker-names-it-after-a-fresh-boot-survives-a-rename-and-a-lost-marker-is-stamped-back-by-name
+db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event
+db-profile-roles-and-the-seeded-setup-and-workspace-auditor-rigs
+db-a-report-held-for-a-stopped-manager-is-redriven-once-when-it-is-resumed
+db-setup-home-on-a-dev-install-seeds-the-setup-assistant-operator-and-the-auditor-beside-the-platform-home-and-a-reboot-adds-nothing
+setup-project-init-project-spawns-a-session-whose-settings-wire-the-decision-record-read-hook-only-while-the-seeded-store-exists
+skills-a-session-places-every-store-skill-keeps-the-repos-own-and-removes-a-deleted-skill-on-resume
+merge-quarantine-boot-migrates-a-latch-filed-under-a-stale-subfolder-key-so-a-clear-removes-it-for-good
+merge-quarantine-boot-attributes-a-torn-latch-at-the-key-of-a-repository-that-is-not-registered-to-the-missing-folder-inside-it-and-holds-no-unrelated-repository
+report-nudge-carried-to-a-recycled-managers-successor-is-dropped-when-the-successor-reads-the-report
+mcp-memory-an-expired-note-still-counts-as-a-near-duplicate-and-a-new-key-near-it-is-flagged
+mcp-agent-config-writes-are-additive-for-rotation-markers
+mcp-tasks-list-default-rows-are-bodyless-summaries-with-room-for-a-hundred-inline
+merge-review-diff-green-cleanup-and-conflict-path
+pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode
+pty-merge-confirm-past-the-sync-budget-answers-pending-and-the-manager-is-later-told-once-by-a-note-of-the-right-kind
+merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval
+rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one
+rest-proxy-failed-token-flood-is-throttled-and-never-locks-out-a-valid-token
+rest-usage-limited-worker-spawn-carries-the-reset-parks-the-manager-and-the-hold-clear-wakes-it
+hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript
+contract-responses-workspace-auditor
+e2e-gateway-token-gate-and-tiers
+merge-confirm-behind-main-needs-a-git-identity
+worker-message-drain-sender-and-bounds
+seq-session-lifecycle
+internal-routes-need-loopback-secret
+
+(node:9428) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 11913ms)
+PASS  db-platform-home-marker-names-it-after-a-fresh-boot-survives-a-rename-and-a-lost-marker-is-stamped-back-by-name  on a dev install the Loom Platform home's id marker names it after the first boot, a boot after the owner renames it mints no second home and keeps its agents, a home stored without its marker is found by its name and gets the marker back, and a later rename after that still mints no second home  (9 checks, 7537ms)
+PASS  db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event  a canonical checkout moved to another branch while the daemon is down gives one high boot event with the divert evidence and no watermark change, a nudge to the live manager that names both branches and the remedies, no second event at the next boot, and then a solo landing is refused with nothing moved while the stray branch's new tip files one more event  (13 checks, 70009ms)
+PASS  db-profile-roles-and-the-seeded-setup-and-workspace-auditor-rigs  the profile roles a human can save include setup and exclude auditor and unknown ones; a fresh home seeds the Setup Assistant (setup role, not browser capable) and the Workspace Auditor (workspace-auditor role, no skills, an icon) plus the Platform lead without the dev-only Platform audit, and resetting a tampered Setup Assistant restores its bundled description and icon  (11 checks, 3514ms)
+PASS  db-a-report-held-for-a-stopped-manager-is-redriven-once-when-it-is-resumed  a worker's done report held behind a busy manager stays undelivered while that manager is stopped, and when the manager is resumed with no daemon restart in between it is handed over exactly once and the stored message is marked delivered  (7 checks, 21883ms)
+PASS  db-setup-home-on-a-dev-install-seeds-the-setup-assistant-operator-and-the-auditor-beside-the-platform-home-and-a-reboot-adds-nothing  with the dev flag on, the Platform setup home and the Loom Platform home both exist, the setup home's operator is bound to the setup-role Setup Assistant profile and is no platform lead, its Workspace Auditor runs the workspace-auditor profile with its doctrine prompt and comes after the operator, the Loom Platform home holds exactly its two platform agents, and a reboot adds no project and no agent  (8 checks, 3521ms)
+PASS  setup-project-init-project-spawns-a-session-whose-settings-wire-the-decision-record-read-hook-only-while-the-seeded-store-exists  a plain session spawned in a git project and in a vault project created through the setup route has exactly one Read group under PostToolUse running decision-records.mjs with the home's dedupe directory, and the same project with its docs directory removed has none  (10 checks, 5043ms)
+PASS  skills-a-session-places-every-store-skill-keeps-the-repos-own-and-removes-a-deleted-skill-on-resume  a plain session places each store skill with a readable SKILL.md, leaves the repo's own skill alone, records exactly the placed names under its own id in the manifest, lists each placed skill once in the exclude file and never the repo's own, a second session adds no duplicate line, and after the skill is deleted a resume of the first session removes its copy and keeps the others and the repo's own  (11 checks, 10224ms)
+PASS  merge-quarantine-boot-migrates-a-latch-filed-under-a-stale-subfolder-key-so-a-clear-removes-it-for-good  a latch a daemon filed under the hash of a subfolder-bound project's own folder is read at boot with its own fields, re-filed under the hash of the repository's top level with the stale file removed, lifted by a clear by its new id, and not brought back by a later boot  (6 checks, 5424ms)
+PASS  merge-quarantine-boot-attributes-a-torn-latch-at-the-key-of-a-repository-that-is-not-registered-to-the-missing-folder-inside-it-and-holds-no-unrelated-repository  a torn latch file named at the key of a real repository Y that is not registered is attributed at boot to the registered folder X of Y that is missing, listed as a placeholder for X, and an unrelated registered repository Z is not held  (2 checks, 3956ms)
+PASS  report-nudge-carried-to-a-recycled-managers-successor-is-dropped-when-the-successor-reads-the-report  a done report held behind a sleeping manager that then recycles follows it to the successor, and the successor reading that report with worker_report_get drops the carried copy from its queue and marks its stored message handed off  (12 checks, 139156ms)
+PASS  mcp-memory-an-expired-note-still-counts-as-a-near-duplicate-and-a-new-key-near-it-is-flagged  memory_write of a new key whose text nearly repeats a note whose expiresAt is past answers a nearDuplicateStatus naming that expired note  (3 checks, 7856ms)
+PASS  mcp-agent-config-writes-are-additive-for-rotation-markers  a manager's and the Setup Assistant's config writes can add rotation markers and raise the live-commitments floor but cannot drop a marker, lower the floor, or clear or repoint the heading, and the stored array stays clamped at 200, while the human route may replace and clear them  (39 checks, 33387ms)
+PASS  mcp-tasks-list-default-rows-are-bodyless-summaries-with-room-for-a-hundred-inline  tasks_list with no arguments over 50 cards with 131-character titles answers bare newline-delimited rows with every card and no body, each row small enough that at least 100 of them fit inside the 48000-character inline budget  (5 checks, 10103ms)
+PASS  merge-review-diff-green-cleanup-and-conflict-path  worker_merge reports the branch's files and diff, a green confirm removes the worktree and moves the card to done, and a conflicting branch is refused with the repo clean, nothing landed and the worktree kept  (12 checks, 56460ms)
+[diag] pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode: kept <home>\AppData\Local\Temp\judge-failures\pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-ma-1796263716333.log
+FAIL  pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode  a resumed session of a project that disables the startup mode cycles boots in auto when its planted role is worker or assistant, agent deleted or not, and in acceptEdits for a manager  (19 checks, 35671ms)
+        ! Error: timed out waiting for a new engine boot of 05e37751-027f-40cd-8b42-5cccb21a2e41 |     at waitFor (file:///D:/a/loom/loom/judge/lib/client.mjs:32:9) |     at async Object.run (file:///D:/a/loom/loom/judge/scenarios/b1-pty-r13-resume-pin.mjs:46:20) |     at async runScenarios (file:///D:/a/loom/loom/judge/lib/runner.mjs:280:9)
+PASS  pty-merge-confirm-past-the-sync-budget-answers-pending-and-the-manager-is-later-told-once-by-a-note-of-the-right-kind  with the manager busy, a merge whose gate outlasts the synchronous wait answers pending with an op id and queues nothing yet, and when the gate then passes the manager's queue gets exactly one merge-done note, a warning, naming the worker, the task, the same op id and the landed subject, and the branch is on main, while a merge that settles in time queues no note  (9 checks, 74953ms)
+PASS  merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval  under a wide interval a red gate that was owed refuses the landing and stays owed, and once repaired the very next landing runs it although the interval alone would not  (8 checks, 37089ms)
+PASS  rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one  a project that already stores a dotted sessionEnv key (planted as an older release could have stored it) can rotate that key's value over the config PATCH and the engine sees the new value, while a new dotted key, alone or beside the rotation, is still refused naming it and nothing of that write is stored; a project that already stores a CLAUDE_CONFIG_DIR key gets no such rotation: rewriting its value is refused and the stored value stays  (12 checks, 12523ms)
+PASS  rest-proxy-failed-token-flood-is-throttled-and-never-locks-out-a-valid-token  behind the trusted-proxy listener a flood of wrong tokens answers 401 for exactly the shared failure budget and 429 after it (the failed-auth text, the token-required code and a Retry-After), a valid token is served throughout, and the failure path stays throttled  (7 checks, 3437ms)
+PASS  rest-usage-limited-worker-spawn-carries-the-reset-parks-the-manager-and-the-hold-clear-wakes-it  with the global usage latch holding a known reset, worker_spawn is refused with the reset deadline in its message and no worker, worktree or card move, one worker_spawn_usage_blocked event carries the deadline, the agent, parked true and the task, the manager is parked until that deadline with a later give-up deadline, and POST /api/usage/clear-hold clears the park and the latch and records rate_limit_recovered (manual_global_clear) and usage_latch_cleared (manual_clear_hold)  (10 checks, 6788ms)
+PASS  hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript  a second SessionStart hook with a different engine session id moves the session's tracked engine session id, files exactly one engine_session_rotated event naming the old and new ids under the session as its own manager with no card, a repeat of the same id files none, a further rotation files another naming the previous one, and after a rotation the daemon measures context from the new engine session's transcript rather than the abandoned one  (13 checks, 7990ms)
+PASS  contract-responses-workspace-auditor  the workspace auditor's session, skill and agent-prompt reads answer with their full pinned response shapes  (5 checks, 7220ms)
+PASS  e2e-gateway-token-gate-and-tiers  a remote request needs a valid gateway token (absent and wrong look identical), Tier-0 routes stay refused to a token holder, and the host must be the trusted one  (23 checks, 3750ms)
+        > callSettled merge-hardening.mjs:60<-runner.mjs:280 worker_merge_confirm: answered 3967ms
+PASS  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere is refused with git's own identity error while the canonical repo has no git identity, leaves main untouched, and merges once it has one  (6 checks, 33423ms)
+PASS  worker-message-drain-sender-and-bounds  queued agent messages from one sender coalesce into one turn up to a count and a byte bound; a different sender's message always gets its own turn  (10 checks, 39955ms)
+PASS  seq-session-lifecycle  seeded random session lifecycle sequences (seeds 20261111,20261115, 16-48 commands each, every command kind per seed): worker spawn (free, held, at the cap)/stop/recycle/resume and plain start/stop/resume/fork keep one live worker per task, the cap, and engine processes in step with the model  (52 checks, 202662ms)
+[sweep-prune] internal-routes-need-loopback-secret (reference target): 6 swept, 0 pruned
+PASS  internal-routes-need-loopback-secret  every /internal route except the hook relay refuses a caller without the loopback secret, reads included, and the secret opens the read-only quarantine list  (14 checks, 41ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 16 distinct pids judged, 0 reused
+
+27/28 scenarios green, 344 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 30/40 EXIT=1
+EXIT=1

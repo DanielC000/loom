@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m3887-a-reopened-session-log-is-truncated",
+  "firstPass": "killed",
+  "scenario": "session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume",
+  "check": "(resume) the first run's text is still the start of the log -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(resume) the first run's text is still the start of the log -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(resume) the first run's text is still the start of the log -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3888-a-session-log-is-never-rotated",
+  "firstPass": "killed",
+  "scenario": "session-log-is-rotated-to-one-prior-generation-when-it-is-over-the-size-limit-at-reopen",
+  "check": "(rotate 1) the first log is now <id>.log.1 byte for byte -- expected \"\\n--- session log reopened 2026-12-01T17:36:09.937Z (fresh spawn) ---\\nJudge fake Claude Code\\r\\r\\n? for shortcuts\\r\\r\\njudge-pid 19150\\r\\r\\n> \" got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(rotate 1) the first log is now <id>.log.1 byte for byte -- expected \"\\n--- session log reopened 2026-12-01T17:36:16.119Z (fresh spawn) ---\\nJudge fake Claude Code\\r\\r\\n? for shortcuts\\r\\r\\njudge-pid 19360\\r\\r\\n> \" got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(rotate 1) the first log is now <id>.log.1 byte for byte -- expected \"\\n--- session log reopened 2026-12-01T17:36:22.386Z (fresh spawn) ---\\nJudge fake Claude Code\\r\\r\\n? for shortcuts\\r\\r\\njudge-pid 19533\\r\\r\\n> \" got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3889-every-reopen-line-names-a-fresh-spawn",
+  "firstPass": "killed",
+  "scenario": "session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume",
+  "check": "(resume) a reopen line naming a resume follows it -- expected [\"resume\"] got [\"fresh spawn\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(resume) a reopen line naming a resume follows it -- expected [\"resume\"] got [\"fresh spawn\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(resume) a reopen line naming a resume follows it -- expected [\"resume\"] got [\"fresh spawn\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3891-the-periodic-tick-takes-no-snapshots",
+  "firstPass": "killed",
+  "scenario": "periodic-snapshot-copies-a-live-session-s-engine-transcript-to-the-archive-and-refreshes-it-when-the-transcript-grows",
+  "check": "(tick) the archive file appeared while the session was live",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(tick) the archive file appeared while the session was live",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(tick) the archive file appeared while the session was live",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3892-an-archived-transcript-is-never-refreshed",
+  "firstPass": "killed",
+  "scenario": "periodic-snapshot-copies-a-live-session-s-engine-transcript-to-the-archive-and-refreshes-it-when-the-transcript-grows",
+  "check": "(growth) the archive caught up with the longer transcript -- 494 vs 574",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(growth) the archive caught up with the longer transcript -- 494 vs 574",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(growth) the archive caught up with the longer transcript -- 494 vs 574",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3893-the-graceful-stop-takes-no-snapshots",
+  "firstPass": "killed",
+  "scenario": "graceful-stop-snapshots-a-live-session-s-engine-transcript-into-the-archive",
+  "check": "(stop) the transcript is archived byte for byte -- expected \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"e5abdf4f-fc95-4111-b757-5a516859629d\\\",\\\"timestamp\\\":\\\"2026-12-01T17:43:59.281Z\\\",\\\"sessionId\\\":\\\"d24c4475-262a-4d02-b194-a2e1d004e462\\\",\\\"cwd\\\":\\\"/tmp/ljr-BJZb",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(stop) the transcript is archived byte for byte -- expected \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"7aca28f1-e6b5-48cb-83e1-1deaece093f9\\\",\\\"timestamp\\\":\\\"2026-12-01T17:44:05.888Z\\\",\\\"sessionId\\\":\\\"bd8620da-a7a0-425c-b583-e8a03e2321f1\\\",\\\"cwd\\\":\\\"/tmp/ljr-ZQZL",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(stop) the transcript is archived byte for byte -- expected \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"c6105e79-28d9-4cdd-9a0f-2b09c30db8ad\\\",\\\"timestamp\\\":\\\"2026-12-01T17:44:12.715Z\\\",\\\"sessionId\\\":\\\"dd572187-4e3a-4b40-b6a8-c8ebcc19f5f7\\\",\\\"cwd\\\":\\\"/tmp/ljr-xD8K",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ }
+]

@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3191-a-removed-registry-key-event-names-an-empty-target-path",
+  "firstPass": "killed",
+  "scenario": "db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a-key-drops-its-baseline",
+  "check": "removing y drops its watermark and files one event with no target path -- expected [null,1,\"y\",null] got [null,1,\"y\",\"\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "removing y drops its watermark and files one event with no target path -- expected [null,1,\"y\",null] got [null,1,\"y\",\"\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "removing y drops its watermark and files one event with no target path -- expected [null,1,\"y\",null] got [null,1,\"y\",\"\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ },
+ {
+  "id": "m3286-a-rebind-never-resets-the-baseline",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-41a8tg/\",\"/tmp/ljr-amVuxX\"] got [{\"branch\":\"master\",\"sha\":",
+  "error": "Error: ENOENT: no such file or directory, realpath '<home>/cccf796c-r15fix/t-2/undefined' |     at Function.native (node:fs:2853:18) |     at normPath (fil<repo>/judge/lib/mainline.mjs:22:60) |     at",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-oBczOO/\",\"/tmp/ljr-C9CHac\"] got [{\"branch\":\"master\",\"sha\":",
+     "error": "Error: ENOENT: no such file or directory, realpath '<home>/cccf796c-r15fix/t-2/undefined' |     at Function.native (node:fs:2853:18) |     at normPath (fil<repo>/judge/lib/mainline.mjs:22:60) |     at"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-Bfgm2C/\",\"/tmp/ljr-ybnPKP\"] got [{\"branch\":\"master\",\"sha\":",
+     "error": "Error: ENOENT: no such file or directory, realpath '<home>/cccf796c-r15fix/t-2/undefined' |     at Function.native (node:fs:2853:18) |     at normPath (fil<repo>/judge/lib/mainline.mjs:22:60) |     at"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ },
+ {
+  "id": "m3287-a-rebind-deletes-another-key-for-the-boot-alert-marker",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low",
+  "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ }
+]

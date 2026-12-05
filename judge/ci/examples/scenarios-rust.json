@@ -1,0 +1,11 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "rust",
+  "scenarios": [
+    "rest-proxy-listener-opens-only-with-a-token-and-a-valid-config",
+    "e2e-gateway-per-token-rate-limit"
+  ],
+  "tag": "scenarios",
+  "retention_days": 7
+}

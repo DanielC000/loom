@@ -1,0 +1,38 @@
+[
+  {
+    "id": "m120",
+    "name": "foreign-context-skips-the-archived-projects",
+    "file": "crates/loom-gateway/src/project_write_routes.rs",
+    "old": "all.extend(state.store.projects_list_archived().await?);",
+    "new": "all.extend(Vec::<Project>::new());",
+    "crate": "loom-gateway",
+    "filter": "project_write_routes"
+  },
+  {
+    "id": "m121",
+    "name": "the-worktrees-dir-is-the-home-with-a-suffix-pushed-on",
+    "file": "crates/loom-gateway/src/project_dirs.rs",
+    "old": "worktrees: sibling_of(home, \"-worktrees\"),",
+    "new": "worktrees: { let mut w = home.as_os_str().to_owned(); w.push(\"-worktrees\"); PathBuf::from(w) },",
+    "crate": "loom-gateway",
+    "filter": "project_dirs"
+  },
+  {
+    "id": "m122",
+    "name": "the-path-segment-match-skips-overlapping-matches",
+    "file": "crates/loom-gateway/src/project_validate/prompt_lint.rs",
+    "old": "normalized.char_indices().filter(|(at, _)| normalized[*at..].starts_with(name)).any(|(at, _)| {",
+    "new": "normalized.match_indices(name).any(|(at, _)| {",
+    "crate": "loom-gateway",
+    "filter": "project_validate::prompt_lint"
+  },
+  {
+    "id": "m123",
+    "name": "an-empty-project-name-is-named-in-the-registry-nudge",
+    "file": "crates/loom-gateway/src/project_validate/repos.rs",
+    "old": "project_name.filter(|n| !n.is_empty()).map_or_else(",
+    "new": "project_name.map_or_else(",
+    "crate": "loom-gateway",
+    "filter": "project_validate::repos"
+  }
+]

@@ -1,0 +1,15 @@
+# test: -p loom-gateway --lib link_routes::
+diff --git a/a/crates/loom-gateway/src/link_routes.rs b/b/crates/loom-gateway/src/link_routes.rs
+index ebcdfdf..d7d26af 100644
+--- a/a/crates/loom-gateway/src/link_routes.rs
++++ b/b/crates/loom-gateway/src/link_routes.rs
+@@ -34,9 +34,6 @@ async fn link_refusal(state: &AppState, a: &str, b: &str) -> Result<Option<Strin
+     if a.is_empty() || b.is_empty() {
+         return Ok(Some("projectAId and projectBId are required".into()));
+     }
+-    if a == b {
+-        return Ok(Some("cannot link a project to itself".into()));
+-    }
+     for id in [a, b] {
+         match state.store.project_get(id.to_owned()).await {
+             Ok(Some(_)) => {}

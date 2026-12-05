@@ -1,0 +1,49 @@
+chunk 5/12: 22 of 266 scenarios
+gateway-tokens-lifecycle
+oauth-callback-refuses-bad-requests
+companion-lead-mode-flag-rules
+orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause
+merge-gate-interval-owed-state-last-failure-and-gate-next
+orch-worker-message-delivery-itself-arms-busy
+tasks-version-counter-is-content-only
+companion-prompt-skills-memory-reminders
+contract-responses-workspace-auditor
+contract-tools-list-manager
+requests-cancel-amend-and-dismiss
+mcp-tool-errors
+merge-quarantine-present-index-lock
+orch-escalation-and-refusals
+orch-merge-batch
+session-manager-and-worker-role-guards
+platform-schedules-and-requests
+rest-task-relations
+session-diff-of-worker-branch
+session-spawn-recipe
+setup-agents-profiles-and-reads
+hook-token-bound-to-session
+
+PASS  gateway-tokens-lifecycle  a gateway token is minted with its plaintext once, listed without a secret, paused, rotated and hard-deleted  (17 checks, 1527ms)
+PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 6ms)
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 11633ms)
+PASS  orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause  two worker_spawn calls fired together get distinct sessions, worktrees and branches, and the kill switch latches the global pause until resume  (7 checks, 8986ms)
+PASS  merge-gate-interval-owed-state-last-failure-and-gate-next  a red periodic gate refuses the landing without advancing the counter and leaves a gate owed and the failure on the status route, the owed gate runs on the next landing and clears both, and gate-next owes the next landing a gate under a wide interval  (14 checks, 85860ms)
+PASS  orch-worker-message-delivery-itself-arms-busy  a worker_message that starts a long turn makes the very next worker_message queue at position 1, with no separate REST turn in between  (2 checks, 24748ms)
+PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 5240ms)
+PASS  companion-prompt-skills-memory-reminders  a companion's prompt is editable with a length cap and the base brief shown, and its skills, memory and reminders list empty with 404 for a name that is not there  (16 checks, 5361ms)
+PASS  contract-responses-workspace-auditor  the workspace auditor's session, skill and agent-prompt reads answer with their full pinned response shapes  (5 checks, 6680ms)
+PASS  contract-tools-list-manager  a manager session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 6003ms)
+PASS  requests-cancel-amend-and-dismiss  a manager amends then cancels its own pending ask, the human dismisses another, and neither can clobber an answer  (16 checks, 6117ms)
+PASS  mcp-tool-errors  unknown tools and invalid arguments are reported as errors, not crashes  (4 checks, 5048ms)
+PASS  merge-quarantine-present-index-lock  a real .git/index.lock in the canonical repo refuses the confirm as a lock refusal, not a quarantine, raises no latch, and the same confirm lands once the lock is gone  (6 checks, 31820ms)
+PASS  orch-escalation-and-refusals  platform_escalate files a card on the Platform board and escalation_status tracks it; inbox_pull, resume_doc_check and recycle_reattempt answer or refuse as documented  (9 checks, 6050ms)
+PASS  orch-merge-batch  merge_batch lands several reviewed worker branches in one pass with one commit each, runs the gate once, and refuses an empty or single-branch batch  (12 checks, 75261ms)
+PASS  session-manager-and-worker-role-guards  a second live manager on one agent is a 409, and a worker cannot be ended by the human composer route  (5 checks, 12313ms)
+PASS  platform-schedules-and-requests  schedule_update validates and applies edits, and the Lead's question tools ask, amend, resolve with the owner's words, cancel and pull  (25 checks, 11662ms)
+PASS  rest-task-relations  task parent/blockedBy relations are validated and reported  (3 checks, 195ms)
+PASS  session-diff-of-worker-branch  a worker's diff shows its committed change as a patch, a session with no branch is 404, and an unknown session is 404  (7 checks, 6743ms)
+PASS  session-spawn-recipe  the engine is spawned interactively with the load-bearing flag set (never headless)  (9 checks, 5056ms)
+PASS  setup-agents-profiles-and-reads  agent_create, agent_update, profile_create, profile_update and profile_assign build rigs inside the least-privilege envelope; the list and get reads page and resolve prefixes  (53 checks, 6880ms)
+PASS  hook-token-bound-to-session  a hook credential drives only its own session, is not an MCP credential, and is never logged  (11 checks, 1225ms)
+
+22/22 scenarios green, 262 checks, 0 skipped
+CHUNK 5/12 EXIT=0

@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m4180-a-graceful-stop-writes-one-interrupt-at-first",
+  "firstPass": "killed",
+  "scenario": "session-graceful-stop-of-an-engine-ignoring-ctrl-c-sends-four-interrupts-then-escalates",
+  "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4181-a-graceful-stop-writes-three-interrupts-at-first",
+  "firstPass": "killed",
+  "scenario": "session-graceful-stop-of-an-engine-ignoring-ctrl-c-sends-four-interrupts-then-escalates",
+  "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 5",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 5",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 5",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4182-the-escalation-retry-writes-one-interrupt",
+  "firstPass": "killed",
+  "scenario": "session-graceful-stop-of-an-engine-ignoring-ctrl-c-sends-four-interrupts-then-escalates",
+  "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4183-the-escalation-retry-writes-no-interrupt-at-first",
+  "firstPass": "killed",
+  "scenario": "session-graceful-stop-of-an-engine-ignoring-ctrl-c-sends-four-interrupts-then-escalates",
+  "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4184-the-escalation-retry-writes-three-interrupts",
+  "firstPass": "killed",
+  "scenario": "session-graceful-stop-of-an-engine-ignoring-ctrl-c-sends-four-interrupts-then-escalates",
+  "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 5",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 5",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the engine saw exactly four Ctrl-C interrupts before it was killed -- expected 4 got 5",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ }
+]

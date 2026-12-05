@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index 339e3db78..7bf5b8cf2 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -97,7 +97,7 @@ pub async fn bind_remote(cfg: &RemoteAccessConfig, token_exists: bool, loopback_
+     let mut reasons = remote_listener_refusal_reasons(cfg, token_exists, https_active);
+     let port = resolve_remote_port(cfg, loopback_port);
+     match port {
+-        Some(port) if port == loopback_port => {
++        Some(port) if port == 0 && port == loopback_port => {
+             reasons.push(format!("remoteAccess.port ({port}) equals the loopback listener's port — the remote listener needs its own port"))
+         }
+         None => reasons.push("remoteAccess.port is not a valid port".to_owned()),

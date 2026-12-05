@@ -1,0 +1,4 @@
+OK   m1897-reviewing-a-branch-drops-its-report-notes  exit=1  killed (rule-3 confirmed) by pty-landing-a-worker-drops-every-queued-report-note-of-that-worker-and-no-others-and-a-review-drops-none: x the review dropped nothing: it is not a decision about the branch -- expected [1,1,1] got [0,0,1]  175s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0 secs=177 freeBefore=2763400

@@ -1,0 +1,99 @@
+PASS  real tree: round files load without error
+PASS  real tree: every round row is already in b1-tests.tsv
+PASS  real tree: round rows are numerous enough to be the real corpus
+PASS  a tampered round note is reported as drift on exactly that test
+PASS  the later round of the same family wins, with its own row content
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+ok   every hostile key is removed
+ok   every benign key survives
+ok   the input env is not mutated
+ok   the TS strip-list parity keys are removed
+skip win32 case-insensitive key check (not win32)
+ok   the daemon child keeps a scenario's explicit GIT_DIR / GIT_CONFIG_COUNT
+ok   the daemon child drops the host's copies of every other hostile key, incl. GIT_CONFIG_GLOBAL
+ok   the daemon child keeps benign host env
+ok   control: a hostile GIT_DIR really redirects an unscrubbed git call
+ok   scrubProcessGitEnv removes them from process.env
+ok   a git call after the scrub targets its own cwd repo
+ok   the global gitconfig is pinned to an empty judge-owned file
+ok   the first-notice rule is right on the normal order
+ok   the first-notice rule is wrong when a later turn's notice comes first
+ok   the gen=1 rule is wrong when the kickoff's notice is gen 2
+ok   the normal order gives the kickoff's length
+ok   a later turn's notice first still gives the kickoff's length
+ok   a kickoff notice at gen 2 is still picked
+ok   with two notices for the same reported length, gen 1 wins
+ok   a later turn's notice with none for the kickoff gives null, not the later length
+ok   no notice at all gives null
+ok   two notes of one tag joined in one turn count two, where counting turns would say one
+ok   each note runs from its own tag onwards
+ok   a note of a different tag between them is not counted, and rides inside the first note
+ok   notes spread over separate turns count the same as when coalesced
+ok   a turn without the tag counts nothing
+ok   an empty list counts nothing
+ok   a duplicated note in one turn is counted twice
+ok   a message duplicated into one turn counts two by occurrence, where counting turns says one
+ok   occurrences add up across turns and a text that is absent counts nothing
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 515 pinned rows checked, 100 incomplete (0 in strict rounds)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:484018) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own  a worker measured at 65% of its 1M window with the warn floor at its default 60% files one worker_context_high event with the percent and its manager is told the worker, its card prefix, the percent, that auto-compact is off and to recycle or nudge, while a worker at 50%, a worker of a project that set the warn ratio to 0 and a worker that stays over the floor through later ticks are told once at most, and the successor of a recycled worker draws its own notice without a second one for the retired worker  (13 checks, 92059ms)
+FAIL  pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager  a busy worker measured during its turn at 88% of its 1M window with the interrupt floor at its default 85% is interrupted once, one worker_context_interrupt event with the percent is filed, the worker is handed the commit-and-report text as a head-of-queue redirect, and its manager is told, while a worker measured at 88% that is idle gets no event until it goes busy with a fresh reading  (10 checks, 121639ms)
+        x the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag (a Windows pty folds that line break away), before the late-delivery stamp the daemon appends -- expected "[loom:worker-context-interrupt:redirect]Your context is at ~88%, near exhaustion (auto-compact is OFF). This interrupt may have landed mid-edit or mid-tool-call: first finish or safely abandon the current edit (reconcile your working tree if you were mid-edit; do not start anything new). Then commi got ""
+FAIL  pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued  a busy manager measured during its turn at 92% of its 1M window is interrupted once at the emergency floor (one context_emergency_interrupt event with the percent), and the emergency text is delivered first, as its own turn, ahead of the done reports of two workers that were queued before it, which then arrive one turn each in the order they were queued  (8 checks, 61845ms)
+        x the emergency text is the first turn after the sleep and both reports, the first worker's before the second's, arrive only after it -- [2,1,2]
+        x the emergency turn is the whole emergency text under its tag, before any late-delivery stamp -- expected "[loom:context-emergency:redirect]Your context is ~92% of your 1000k window — this is the EMERGENCY floor, not the routine recycle nudge. This interrupt may have landed mid-edit or mid-tool-call: first finish or safely abandon the single step that was in flight (reconcile your working tree if you we got "oom:context-emergency:redirect]Your context is ~92% of your 1000k window — this is the EMERGENCY floor, not the routine recycle nudge. This interrupt may have landed mid-edit or mid-tool-call: first finish or safely abandon the single step that was in flight (reconcile your working tree if you were
+PASS  pty-context-watcher-nudges-a-manager-over-its-own-projects-ratio-of-its-models-window-once-and-no-one-else  a manager whose measured context is over its project's recycle ratio of its model's own window (200k for an unknown model, 1M for an opus) is sent the wind-down nudge naming the rounded percent and the window, exactly once across later ticks, while a manager under the ratio at the same tokens on a 1M model, a manager at a low occupancy, a project that disabled the ratio, a plain session at a high occupancy and a manager under its own project's higher ratio at the same tokens as one over its lower ratio get none  (34 checks, 83133ms)
+PASS  pty-context-watcher-global-ratio-override-wins-over-every-projects-own-ratio-in-both-directions  with the daemon's global recycle ratio forced to 0.7, a manager at 60% in a project whose own ratio is 0.2 is not nudged, and a manager at 75% in a project whose own ratio is 0.88 is nudged  (9 checks, 21442ms)
+PASS  pty-resumed-manager-boots-in-the-mode-a-fresh-one-of-its-project-reaches-and-no-shift-tab-is-typed-into-either  a manager of a project with the default two startup mode cycles boots in auto, with the settings file saying the same, one with a single cycle boots in plan and one with none in acceptEdits, a stopped manager resumed with its engine session id boots again in the very mode its fresh engine did, and neither the fresh nor the resumed engine is sent a Shift+Tab before the first line typed into it reaches it  (15 checks, 37479ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+4/6 scenarios green, 89 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+EXIT=1

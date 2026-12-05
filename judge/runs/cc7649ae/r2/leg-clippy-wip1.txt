@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=2567596KB min=524288KB waited=1s at 2026-12-05T18:15:29.646Z
+# MemAvailable=11278840kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 4192d4c29b73de696049fc1e38e57b28bc339217
+# leg: clippy  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ nice -n 10 cargo clippy -j 4 --locked --workspace --all-targets -- -D warnings
+error: cannot update the lock file <home>/loom-judge/r-cc7649ae-r2/tree/Cargo.lock because --locked was passed to prevent this
+help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
+EXIT=101
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4999-crash-recovery-counts-a-claim-refusal-as-a-failure",
+  "firstPass": "killed",
+  "scenario": "db-task-claim-crash-recovery-skips-a-worker-whose-task-another-recovered-worker-holds-and-counts-it-neither-recovered-nor-failed",
+  "check": "the note counts one worker recovered of the three and one failed to resume -- expected [[\"1\",\"3\"],\"1\"] got [[\"1\",\"3\"],\"2\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the note counts one worker recovered of the three and one failed to resume -- expected [[\"1\",\"3\"],\"1\"] got [[\"1\",\"3\"],\"2\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the note counts one worker recovered of the three and one failed to resume -- expected [[\"1\",\"3\"],\"1\"] got [[\"1\",\"3\"],\"2\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5f324ca10f63c35943dbeeb2ecadb502657d8fb7",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T11:37:02.221Z"
+ }
+]

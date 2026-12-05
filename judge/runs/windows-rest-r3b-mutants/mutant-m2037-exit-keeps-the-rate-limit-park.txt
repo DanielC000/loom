@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-hold-clear-cascades-to-every-live-parked-session  POST /api/usage/clear-hold answers cleared with resumed equal to the number of live parked sessions, clears each one's park and give-up deadline, drops the latch and leaves an unparked live session alone  (7 checks, 24112ms)
+        x (E) the stopped parked manager reads exited with its park and deadline cleared on exit and its last error kept -- expected ["exited",null,null,true] got ["exited","2026-11-20T09:09:19.000Z","2026-11-20T09:39:19.000Z",true]
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:6540) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  merge-quarantine-boot-heals-a-torn-final-latch-named-at-its-own-repository-s-key-in-place-without-leaving-a-second-file  a torn final latch file named at the key of a registered repository that is present is rewritten in place at boot into a placeholder latch naming that repository, the repository is held, and after a restart there is still exactly one file for its key  (2 checks, 4952ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:22812) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

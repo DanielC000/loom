@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=3021012KB min=2621440KB waited=0s at 2026-12-01T15:46:28.243Z
+OK   m3891-the-periodic-tick-takes-no-snapshots  exit=1  killed (rule-3 confirmed) by periodic-snapshot-copies-a-live-session-s-engine-transcript-to-the-archive-and-refreshes-it-when-the-transcript-grows: x (tick) the archive file appeared while the session was live  287s
+OK   m3892-an-archived-transcript-is-never-refreshed  exit=1  killed (rule-3 confirmed) by periodic-snapshot-copies-a-live-session-s-engine-transcript-to-the-archive-and-refreshes-it-when-the-transcript-grows: x (growth) the archive caught up with the longer transcript -- 564 vs 644  142s
+OK   m3893-the-graceful-stop-takes-no-snapshots  exit=1  killed (rule-3 confirmed) by graceful-stop-snapshots-a-live-session-s-engine-transcript-into-the-archive: x (stop) the transcript is archived byte for byte -- expected "{\"type\":\"user\",\"uuid\":\"d41b6510-a72d-4196-b595-1e1598821b8b\",\"timestamp\":\"20  43s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

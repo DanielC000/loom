@@ -1,0 +1,6 @@
+mem=3556656
+OK   m3236-the-vault-project-readme-differs-from-the-git-project-readme  exit=1  killed (rule-3 confirmed) by setup-project-init-seeds-the-decision-record-store-of-a-git-and-a-vault-project-with-one-generic-readme: x (vault) the README is byte for byte the git project's README -- expected true got false  13s
+BAD  m3237-a-moved-stale-key-latch-keeps-its-own-old-file-name-among-the-files-it-needs-when-read  exit=0  SURVIVED  7s
+BAD  m3238-a-moved-stale-key-latch-is-written-with-the-old-file-names-among-the-files-it-needs  exit=0  SURVIVED  6s
+
+1/3 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

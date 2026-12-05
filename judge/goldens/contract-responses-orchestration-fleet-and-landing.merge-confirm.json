@@ -1,0 +1,12 @@
+{
+  "isError": false,
+  "data": {
+    "merged": true,
+    "opId": "<id:1>",
+    "commitSubject": "feat(judge): fleet card",
+    "gateRan": false,
+    "reusedOpId": "<id:2>",
+    "supersededBy": "genuinely-new",
+    "currentIdentity": "<sha>"
+  }
+}

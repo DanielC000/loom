@@ -1,0 +1,164 @@
+# card b62dfa08 (P8-0 card 2), fix round 2: checks at committed tip 8326478fbc1227b7a2d59e2c0ca78a27d2d2b46a, rustc and clippy 1.99.0
+Judgebox legs ran niced, `-j 4`, in `git archive` copies of committed shas under ~/loom-judge, after the box's RAM floor (MemAvailable >= 6815744 kB, recorded per section); the dirs were deleted afterwards. Nothing was pushed or fetched. (Cargo downloaded the `toml` crate family from crates.io to update Cargo.lock; no git fetch.)
+Seeds: each seed is applied to a fresh `cp -a` of the pristine archive, so one seed never leaks into the next. `exit=` is the exit code of the command named; a CONTROL row must NOT fail. The same seeds ran against the round-1 tip 4fa62c278 ("OLD") to show each passes there (exit 0) and fails at the new tip. The box user and home are scrubbed to `~`.
+Nothing in this log is a full Windows run: see the Windows section at the end for exactly what ran there.
+
+## A. standard checks at the tip (judgebox)
+RAM-OK MemAvailable 11381876 kB >= 6815744
+cargo fmt --check                                   exit=0
+cargo clippy --workspace --all-targets -D warnings  exit=0
+cargo test --workspace: passed=105 failed=0
+cargo test --workspace (see line above)             exit=0
+xtask ci: ok
+cargo xtask ci -j 4                                 exit=0
+
+## B. seeded live REDs at the NEW tip, xtask check rows (every non-CONTROL row must be exit=1)
+## NEW tip 8326478fb: MemAvailable 11365628 kB >= 6815744
+baseline cargo xtask check                                     exit=0  xtask check: ok 
+## M1: intermediate clippy.toml
+crates/clippy.toml (empty list)                                exit=1  xtask check: 1 violation(s) crates/clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every crate beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist 
+nested crates/loom-contract/src/deep/er/.clippy.toml           exit=1  xtask check: 1 violation(s) crates/loom-contract/src/deep/er/.clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every crate beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist 
+xtask/.clippy.toml                                             exit=1  xtask check: 1 violation(s) xtask/.clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every crate beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist 
+root .clippy.toml                                              exit=1  xtask check: 1 violation(s) .clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every crate beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist 
+crates/loom-store/tests/x/clippy.toml                          exit=1  xtask check: 1 violation(s) crates/loom-store/tests/x/clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every crate beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist 
+CONTROL clippy, seeded async std::fs::read, no stray config    exit=101  error: use of a disallowed method `std::fs::read`
+HOLE clippy with crates/clippy.toml (old gap: passes)          exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+xtask check on the same seed                                   exit=1  xtask check: 1 violation(s) crates/clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every crate beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist 
+## M2: lexer char literal
+reviewer seed: '\'' then " then allow(unsafe_code)             exit=1  xtask check: 1 violation(s) loom-contract: crates/loom-contract/src/lib.rs:9 relaxes unsafe_code with `allow`; only loom-pty and loom-git may 
+  ...and that seed compiles (cargo check -p loom-contract)     exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s
+b'\'' variant                                                  exit=1  xtask check: 1 violation(s) loom-contract: crates/loom-contract/src/lib.rs:9 relaxes unsafe_code with `allow`; only loom-pty and loom-git may 
+'\u{27}' variant (control: lexer must see the allow)           exit=1  xtask check: 1 violation(s) loom-contract: crates/loom-contract/src/lib.rs:9 relaxes unsafe_code with `allow`; only loom-pty and loom-git may 
+## M3: mint through a macro identifier, r#mint, locals
+loom-contract: call!(Agent, mint)                              exit=1  xtask check: 1 violation(s) loom-contract: crates/loom-contract/src/lib.rs:9 names `mint` (outside a `<Witness>::mint` path); outside loom-authz no item, local or macro argument may be named `mint`; use `mint_*` 
+loom-contract: r#mint local                                    exit=1  xtask check: 2 violation(s) loom-contract: crates/loom-contract/src/lib.rs:8 names `mint` (outside a `<Witness>::mint` path); outside loom-authz no item, local or macro argument may be named `mint`; use `mint_*` 
+loom-store: local named mint                                   exit=1  xtask check: 2 violation(s) loom-store: crates/loom-store/src/lib.rs:36 names `mint` (outside a `<Witness>::mint` path); outside loom-authz no item, local or macro argument may be named `mint`; use `mint_*` 
+loom-gateway (owner of Human): call!(Human, mint)              exit=1  xtask check: 1 violation(s) loom-gateway: crates/loom-gateway/src/lib.rs:53 names `mint` (outside a `<Witness>::mint` path); this crate may write only `Human::mint` 
+loom-gateway: Agent::mint (not its witness)                    exit=1  xtask check: 1 violation(s) loom-gateway: crates/loom-gateway/src/lib.rs:52 names `mint` (through a receiver that is not an owned witness); this crate may write only `Human::mint` 
+CONTROL loom-gateway: Human::mint (its own witness)            exit=0  xtask check: ok 
+## m1: rule 5 config scan
+rustflags = ["--force-warn", "unsafe-code"]                    exit=1  xtask check: 1 violation(s) the workspace root: .cargo/config.toml uses `unsafe-code`; no config may lower lints or replace the compiler 
+rustflags = ["--force-warn=unsafe-code"]                       exit=1  xtask check: 1 violation(s) the workspace root: .cargo/config.toml uses `unsafe-code`; no config may lower lints or replace the compiler 
+rustflags = ["-Aunsafe-code"]                                  exit=1  xtask check: 1 violation(s) the workspace root: .cargo/config.toml uses `-Aunsafe-code`; no config may lower lints or replace the compiler 
+[build] rustc-wrapper                                          exit=1  xtask check: 1 violation(s) the workspace root: .cargo/config.toml uses `build.rustc-wrapper`; no config may lower lints or replace the compiler 
+[build] rustc-workspace-wrapper                                exit=1  xtask check: 1 violation(s) the workspace root: .cargo/config.toml uses `build.rustc-workspace-wrapper`; no config may lower lints or replace the compiler 
+[build] rustc                                                  exit=1  xtask check: 1 violation(s) the workspace root: .cargo/config.toml uses `build.rustc`; no config may lower lints or replace the compiler 
+crate-local [build] rustc-wrapper                              exit=1  xtask check: 1 violation(s) loom-mcp: crates/loom-mcp/.cargo/config.toml uses `build.rustc-wrapper`; no config may lower lints or replace the compiler 
+## m2: manifests parsed as TOML
+member fakes [lints] workspace = true in a string              exit=1  xtask check: 1 violation(s) loom-contract: Cargo.toml must have [lints] workspace = true 
+root fakes [workspace.lints.rust] deny in a string             exit=1  xtask check: 1 violation(s) Cargo.toml: [workspace.lints.rust] must set unsafe_code = "deny" 
+## m3: #[path] and include!
+loom-contract: #[path] into loom-mcp                           exit=1  xtask check: 1 violation(s) loom-contract: crates/loom-contract/src/lib.rs:8 uses `#[path = ..]`; the scans only read a crate's own files, so it is refused 
+loom-contract: include!                                        exit=1  xtask check: 1 violation(s) loom-contract: crates/loom-contract/src/lib.rs:8 uses `include`; the scans only read a crate's own files, so it is refused 
+loom-contract: cfg_attr path                                   exit=1  xtask check: 1 violation(s) loom-contract: crates/loom-contract/src/lib.rs:8 uses `#[path = ..]`; the scans only read a crate's own files, so it is refused 
+## round-1 checks re-taken (xtask check)
+layer-up: loom-authz depends on loom-store                     exit=1  xtask check: 1 violation(s) loom-authz (L0) depends on loom-store (L1): only lower layers, or a listed same-layer edge 
+same-layer: loom-contract depends on loom-authz                exit=1  xtask check: 1 violation(s) loom-contract (L0) depends on loom-authz (L0): only lower layers, or a listed same-layer edge 
+unknown crate loom-surprise                                    exit=1  xtask check: 1 violation(s) loom-surprise: not in the layer table (xtask/src/layers.rs) 
+tool dep: loom-store depends on xtask                          exit=1  xtask check: 1 violation(s) loom-store: depends on the tool crate xtask 
+rmcp in loom-store                                             exit=1  xtask check: 1 violation(s) loom-store: declares rmcp, which only loom-mcp may 
+loom-mcp enables loom-authz/mint-human                         exit=1  xtask check: 1 violation(s) loom-mcp: enables loom-authz/mint-human, which only loom-gateway may 
+loom-authz/testing as a release dependency                     exit=1  xtask check: 1 violation(s) loom-mcp: enables loom-authz/testing outside dev-dependencies 
+loom-mcp default = [loom-authz/mint-human]                     exit=1  xtask check: 1 violation(s) loom-mcp: enables, from its own [features] `default`, loom-authz/mint-human, which only loom-gateway may 
+loom-mcp x = [loom-authz?/mint-human]                          exit=1  xtask check: 1 violation(s) loom-mcp: enables, from its own [features] `x`, loom-authz/mint-human, which only loom-gateway may 
+loom-mcp renamed dep: x = [auth/mint-human]                    exit=1  xtask check: 1 violation(s) loom-mcp: enables, from its own [features] `x`, loom-authz/mint-human, which only loom-gateway may 
+#![allow(unsafe_code)] in loom-mcp                             exit=1  xtask check: 1 violation(s) loom-mcp: crates/loom-mcp/src/lib.rs:1 relaxes unsafe_code with `allow`; only loom-pty and loom-git may 
+workspace unsafe_code = forbid                                 exit=1  xtask check: 1 violation(s) Cargo.toml: [workspace.lints.rust] must set unsafe_code = "deny" 
+loom-mcp without [lints] workspace = true                      exit=1  xtask check: 1 violation(s) loom-mcp: Cargo.toml must have [lints] workspace = true 
+xtask without [lints]                                          exit=1  xtask check: 1 violation(s) xtask: Cargo.toml must have [lints] workspace = true 
+cfg_attr(all(), deny(unused_unsafe), allow(unsafe_code))       exit=1  xtask check: 1 violation(s) loom-mcp: crates/loom-mcp/src/lib.rs:11 relaxes unsafe_code with `allow`; only loom-pty and loom-git may 
+deny( in a comment does not hide cfg_attr allow                exit=1  xtask check: 1 violation(s) loom-mcp: crates/loom-mcp/src/lib.rs:12 relaxes unsafe_code with `allow`; only loom-pty and loom-git may 
+xtask is under rule 5: allow(unsafe_code)                      exit=1  xtask check: 1 violation(s) xtask: xtask/src/main.rs:1 relaxes unsafe_code with `allow`; only loom-pty and loom-git may 
+.cargo/config.toml rustflags -A unsafe_code                    exit=1  xtask check: 2 violation(s) the workspace root: .cargo/config.toml uses `-A`; no config may lower lints or replace the compiler 
+crate-local .cargo/config.toml --cap-lints allow               exit=1  xtask check: 1 violation(s) loom-mcp: crates/loom-mcp/.cargo/config.toml uses `--cap-lints`; no config may lower lints or replace the compiler 
+crate-local clippy.toml in loom-contract                       exit=1  xtask check: 1 violation(s) crates/loom-contract/clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every crate beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist 
+crate-local .clippy.toml in loom-gateway                       exit=1  xtask check: 1 violation(s) crates/loom-gateway/.clippy.toml: a clippy config here replaces the workspace disallowed-methods list for every crate beneath it; only <root>/clippy.toml and xtask/clippy.toml may exist 
+loom-mcp calls Human::mint (source scan)                       exit=1  xtask check: 1 violation(s) loom-mcp: crates/loom-mcp/src/lib.rs:11 names `mint` (through a receiver that is not an owned witness); this crate may write only `Elevated::mint`, `Agent::mint` 
+aliased receiver H::mint()                                     exit=1  xtask check: 1 violation(s) loom-mcp: crates/loom-mcp/src/lib.rs:12 names `mint` (through a receiver that is not an owned witness); this crate may write only `Elevated::mint`, `Agent::mint` 
+
+## C. the same seeds at the OLD tip 4fa62c278, xtask check rows (the holes: these pass there)
+## OLD tip 4fa62c278 (xtask check rows only): MemAvailable 9613624 kB >= 6815744
+baseline cargo xtask check                                     exit=0  xtask check: ok 
+## M1: intermediate clippy.toml
+crates/clippy.toml (empty list)                                exit=0  xtask check: ok 
+nested crates/loom-contract/src/deep/er/.clippy.toml           exit=1  xtask check: 1 violation(s) crates/loom-contract/src/deep/er/.clippy.toml: a crate-local clippy config replaces the workspace disallowed-methods list; only the root and xtask/ may have one 
+xtask/.clippy.toml                                             exit=0  xtask check: ok 
+root .clippy.toml                                              exit=1  xtask check: 1 violation(s) the workspace root has a .clippy.toml next to clippy.toml; only clippy.toml may carry the list 
+crates/loom-store/tests/x/clippy.toml                          exit=1  xtask check: 1 violation(s) crates/loom-store/tests/x/clippy.toml: a crate-local clippy config replaces the workspace disallowed-methods list; only the root and xtask/ may have one 
+CONTROL clippy, seeded async std::fs::read, no stray config    exit=101  error: use of a disallowed method `std::fs::read`
+HOLE clippy with crates/clippy.toml (old gap: passes)          exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s
+xtask check on the same seed                                   exit=0  xtask check: ok 
+## M2: lexer char literal
+reviewer seed: '\'' then " then allow(unsafe_code)             exit=0  xtask check: ok 
+  ...and that seed compiles (cargo check -p loom-contract)     exit=0      Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+b'\'' variant                                                  exit=0  xtask check: ok 
+'\u{27}' variant (control: lexer must see the allow)           exit=1  xtask check: 1 violation(s) loom-contract: crates/loom-contract/src/lib.rs:9 relaxes unsafe_code with `allow`; only loom-pty and loom-git may 
+## M3: mint through a macro identifier, r#mint, locals
+loom-contract: call!(Agent, mint)                              exit=0  xtask check: ok 
+loom-contract: r#mint local                                    exit=0  xtask check: ok 
+loom-store: local named mint                                   exit=0  xtask check: ok 
+loom-gateway (owner of Human): call!(Human, mint)              exit=0  xtask check: ok 
+loom-gateway: Agent::mint (not its witness)                    exit=1  xtask check: 1 violation(s) loom-gateway: crates/loom-gateway/src/lib.rs:52 calls or imports a mint of `Agent`, which only loom-mcp may 
+CONTROL loom-gateway: Human::mint (its own witness)            exit=0  xtask check: ok 
+## m1: rule 5 config scan
+rustflags = ["--force-warn", "unsafe-code"]                    exit=0  warning: usage of an `unsafe` block    --> ~/loom-judge/tools/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/itoa-1.0.19/src/lib.rs:108:30 
+rustflags = ["--force-warn=unsafe-code"]                       exit=0  warning: usage of an `unsafe` block    --> ~/loom-judge/tools/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/itoa-1.0.19/src/lib.rs:108:30 
+rustflags = ["-Aunsafe-code"]                                  exit=1  xtask check: 1 violation(s) the workspace root: .cargo/config.toml lowers lints with `-Aunsafe-code`; no config may 
+[build] rustc-wrapper                                          exit=0  xtask check: ok 
+[build] rustc-workspace-wrapper                                exit=0  xtask check: ok 
+[build] rustc                                                  exit=0  xtask check: ok 
+crate-local [build] rustc-wrapper                              exit=0  xtask check: ok 
+## m2: manifests parsed as TOML
+member fakes [lints] workspace = true in a string              exit=0  xtask check: ok 
+root fakes [workspace.lints.rust] deny in a string             exit=0  xtask check: ok 
+## m3: #[path] and include!
+loom-contract: #[path] into loom-mcp                           exit=0  xtask check: ok 
+loom-contract: include!                                        exit=0  xtask check: ok 
+loom-contract: cfg_attr path                                   exit=0  xtask check: ok 
+## round-1 checks re-taken (xtask check)
+layer-up: loom-authz depends on loom-store                     exit=1  xtask check: 1 violation(s) loom-authz (L0) depends on loom-store (L1): only lower layers, or a listed same-layer edge 
+same-layer: loom-contract depends on loom-authz                exit=1  xtask check: 1 violation(s) loom-contract (L0) depends on loom-authz (L0): only lower layers, or a listed same-layer edge 
+unknown crate loom-surprise                                    exit=1  xtask check: 1 violation(s) loom-surprise: not in the layer table (xtask/src/layers.rs) 
+tool dep: loom-store depends on xtask                          exit=1  xtask check: 1 violation(s) loom-store: depends on the tool crate xtask 
+rmcp in loom-store                                             exit=1  xtask check: 1 violation(s) loom-store: declares rmcp, which only loom-mcp may 
+loom-mcp enables loom-authz/mint-human                         exit=1  xtask check: 1 violation(s) loom-mcp: enables loom-authz/mint-human, which only loom-gateway may 
+loom-authz/testing as a release dependency                     exit=1  xtask check: 1 violation(s) loom-mcp: enables loom-authz/testing outside dev-dependencies 
+loom-mcp default = [loom-authz/mint-human]                     exit=1  xtask check: 1 violation(s) loom-mcp: enables, from its own [features] `default`, loom-authz/mint-human, which only loom-gateway may 
+loom-mcp x = [loom-authz?/mint-human]                          exit=1  xtask check: 1 violation(s) loom-mcp: enables, from its own [features] `x`, loom-authz/mint-human, which only loom-gateway may 
+loom-mcp renamed dep: x = [auth/mint-human]                    exit=1  xtask check: 1 violation(s) loom-mcp: enables, from its own [features] `x`, loom-authz/mint-human, which only loom-gateway may 
+#![allow(unsafe_code)] in loom-mcp                             exit=1  xtask check: 1 violation(s) loom-mcp: crates/loom-mcp/src/lib.rs:1 relaxes unsafe_code with `allow`; only loom-pty and loom-git may 
+workspace unsafe_code = forbid                                 exit=1  xtask check: 1 violation(s) Cargo.toml: [workspace.lints.rust] must set unsafe_code = "deny" 
+loom-mcp without [lints] workspace = true                      exit=1  xtask check: 1 violation(s) loom-mcp: Cargo.toml must have [lints] workspace = true 
+xtask without [lints]                                          exit=1  xtask check: 1 violation(s) xtask: Cargo.toml must have [lints] workspace = true 
+cfg_attr(all(), deny(unused_unsafe), allow(unsafe_code))       exit=1  xtask check: 1 violation(s) loom-mcp: crates/loom-mcp/src/lib.rs:11 relaxes unsafe_code with `allow`; only loom-pty and loom-git may 
+deny( in a comment does not hide cfg_attr allow                exit=1  xtask check: 1 violation(s) loom-mcp: crates/loom-mcp/src/lib.rs:12 relaxes unsafe_code with `allow`; only loom-pty and loom-git may 
+xtask is under rule 5: allow(unsafe_code)                      exit=1  xtask check: 1 violation(s) xtask: xtask/src/main.rs:1 relaxes unsafe_code with `allow`; only loom-pty and loom-git may 
+.cargo/config.toml rustflags -A unsafe_code                    exit=1  xtask check: 2 violation(s) the workspace root: .cargo/config.toml lowers lints with `-A`; no config may 
+crate-local .cargo/config.toml --cap-lints allow               exit=1  xtask check: 1 violation(s) loom-mcp: crates/loom-mcp/.cargo/config.toml lowers lints with `--cap-lints`; no config may 
+crate-local clippy.toml in loom-contract                       exit=1  xtask check: 1 violation(s) crates/loom-contract/clippy.toml: a crate-local clippy config replaces the workspace disallowed-methods list; only the root and xtask/ may have one 
+crate-local .clippy.toml in loom-gateway                       exit=1  xtask check: 1 violation(s) crates/loom-gateway/.clippy.toml: a crate-local clippy config replaces the workspace disallowed-methods list; only the root and xtask/ may have one 
+loom-mcp calls Human::mint (source scan)                       exit=1  xtask check: 1 violation(s) loom-mcp: crates/loom-mcp/src/lib.rs:11 calls or imports a mint of `Human`, which only loom-gateway may 
+aliased receiver H::mint()                                     exit=1  xtask check: 1 violation(s) loom-mcp: crates/loom-mcp/src/lib.rs:12 calls or imports a mint of `H`, which only no crate (unrecognised receiver) may 
+
+## D. cargo-driven REDs at the NEW tip (fresh target / touched sources: a first attempt reused cached clippy and check results from a previous seed, because cp -a keeps mtimes, and was discarded)
+## NEW tip 8326478fb cargo-driven rows: MemAvailable 11423788 kB >= 6815744
+cargo check -p loom-mcp alone with the Human::mint seed        exit=101  error[E0599]: no associated function or constant named `mint` found for struct `loom_authz::Human` in the current scope
+MUTANT delete the cfg line in loom-authz (xtask ci)            exit=1  xtask check: ok xtask ci: cargo check -p loom-gateway alone: ok 
+clippy: 13 async fns calling the banned paths                  exit=101  distinct disallowed methods reported: 13
+xtask ci, real list + entry std::fs::read_to_strin (typo)     exit=1  clippy.toml is not clean; clippy exits 0 on these:
+clippy alone, same typo entry                                 exit=0  warning: `std::fs::read_to_strin` does not refer to a reachable function
+xtask ci, real list + entry std::fs::* (glob)                 exit=1  clippy.toml is not clean; clippy exits 0 on these:
+clippy alone, same glob entry                                 exit=0  warning: `std::fs::*` does not refer to a reachable function
+baseline cargo xtask ci -j 4, sources touched, no seed        exit=0  xtask ci: ok
+
+## E. Windows host (owner's machine, rustc/cargo 1.99.0)
+RAM reading before the run: FreePhysicalMemory 1695276 KB. Floor used 1048576 KB (the Lead authorised the lower floor for `cargo xtask check` only: it reads cargo metadata and scans source); `CARGO_BUILD_JOBS=2`. Nothing else compiled on this host in this round's final leg except the earlier `cargo check -p`-class builds of xtask itself (also `-j 2`).
+tip 8326478fbc1227b7a2d59e2c0ca78a27d2d2b46a
+cargo xtask check                                           exit=0  xtask check: ok
+An earlier run of this same command at the preceding tip FAILED on Windows with `xtask\src\authz.rs:49 names mint` (xtask's own `refuse` match binding was named `mint`, which the new fail-closed scan rightly refused; the Linux run had not yet reached that row). It was a real bug, not a path bug; fixed in 8326478fb by renaming the binding.
+Windows did NOT run: fmt, clippy, cargo test, `cargo xtask ci`, the seeded REDs. A named gap: the path-heavy xtask code (starts_with(tests), root.join("xtask"), the whole-tree clippy.toml walk) is exercised on Windows only by the clean-tree `xtask check`, not by a seeded RED.
+
+## F. not covered
+- The windows-sys target-table seeds from round 1 were not re-seeded live (no loom-pty/loom-git member exists to seed); the `layers::tests::windows_sys_*` unit tests in the 42-test xtask suite stand in.
+- `#[path]` hidden inside a macro-generated attribute, `RUSTC_WRAPPER`/`RUSTFLAGS` in the environment, and a mint reached through a type or re-export under another name in an owner crate are not detected by xtask (the last is why loom-authz's text and rule 9 say the scan reads text, not types).
+- node_modules, target and .git are not walked for clippy configs (no member sits under them).

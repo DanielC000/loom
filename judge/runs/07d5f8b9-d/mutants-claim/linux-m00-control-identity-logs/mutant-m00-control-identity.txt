@@ -1,0 +1,13 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  db-recycling-a-worker-moves-its-scheduled-wakes-to-the-successor  when a manager recycles a worker, the wakes the worker had scheduled move to the successor with their notes, none is left on the retired session, and the owner can resume the retired session by hand only once the successor has stopped: while the successor is live the resume is refused with a 409 naming it  (10 checks, 23621ms)
+PASS  seq-finding-resume-ignores-the-task-holder  resuming a stopped worker whose task already has another live worker is refused with a 409 naming that worker and leaves exactly one live worker on the task, as worker_spawn and worker_recycle do (findings F1, fixed upstream by 5c9b9182b, record 936dd348)  (4 checks, 41176ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1131560) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

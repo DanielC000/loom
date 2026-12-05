@@ -1,0 +1,45 @@
+chunk 13/20: 19 of 382 scenarios
+released-skills-views
+connections-ssh-repin-refusals-and-manual-edit-audit
+db-legacy-questions-columns-migrate-in-place
+mcp-operators-refuse-the-human-only-merge-gate-keys
+mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding
+orch-worker-set-mode-validation-and-audit
+worker-run-gate-pins-the-test-concurrency-env
+companion-tools-appear-with-their-grant
+contract-responses-auditor
+contract-tools-list-setup
+e2e-gateway-remote-vault-and-attachments
+requests-cancel-amend-and-dismiss
+main-moved-outside-loom-files-a-high-alert-at-the-next-landing
+orch-escalation-and-refusals
+worker-redirect-flushes-queue
+rest-version
+seq-gate-queue
+session-hook-token-required
+hook-token-bound-to-session
+
+(node:2152) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 1836ms)
+PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 81ms)
+PASS  db-legacy-questions-columns-migrate-in-place  a questions table without read_at, acknowledged_until, type, filed_by_session_id or fulfillment_target opens in place: old rows keep their answers, new columns read null or the decision default, and the human writes and pulls work on them  (22 checks, 17447ms)
+PASS  mcp-operators-refuse-the-human-only-merge-gate-keys  the Lead and the Setup Assistant refuse orchestration.mergeGate and keep a stored one through unset and replace, the Setup Assistant also refuses ungatedLandingCheckCommand, and the Lead may set but never clear that command  (26 checks, 11807ms)
+PASS  mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding  authenticated_request redacts the injected secret from the body, a header and a redirect location whatever encoding the upstream echoes it in (percent, html, json, base64 and an embedded basic header), for an api-key, a custom-header and a bearer connection, while unrelated text, a different case and near misses are left alone  (75 checks, 56380ms)
+PASS  orch-worker-set-mode-validation-and-audit  worker_set_mode refuses bypassPermissions, unknown modes, plan for a worker and a worker that is not the caller's, and every accepted call files a set_worker_mode event under the manager  (11 checks, 20051ms)
+PASS  worker-run-gate-pins-the-test-concurrency-env  the gate command a worker's run_gate runs sees exactly three test lanes in its environment  (3 checks, 27340ms)
+PASS  companion-tools-appear-with-their-grant  a companion's MCP surface is its base tools until a capability is granted, each capability adds exactly its own tools, read mode withholds the act tools, and revoking a grant removes them again  (17 checks, 6301ms)
+PASS  contract-responses-auditor  the auditor's session, request, repo and transcript reads answer with their full pinned response shapes  (7 checks, 12035ms)
+PASS  contract-tools-list-setup  a setup operator's loom-tasks and loom-setup tools/list are pinned in full  (7 checks, 4976ms)
+PASS  e2e-gateway-remote-vault-and-attachments  vault raw files and request attachments are refused without a gateway token and served with exact bytes and hardening headers with one; HEAD sizes without a body  (23 checks, 9423ms)
+PASS  requests-cancel-amend-and-dismiss  a manager amends then cancels its own pending ask, the human dismisses another, and neither can clobber an answer  (16 checks, 5974ms)
+PASS  main-moved-outside-loom-files-a-high-alert-at-the-next-landing  a commit made on main outside Loom after a landing leaves the next landing in place but files one high mainline_moved_outside_loom alert naming the branch  (7 checks, 53886ms)
+PASS  orch-escalation-and-refusals  platform_escalate files a card on the Platform board and escalation_status tracks it; inbox_pull, resume_doc_check and recycle_reattempt answer or refuse as documented  (9 checks, 6060ms)
+PASS  worker-redirect-flushes-queue  worker_redirect discards superseded queued direction and leaves exactly one authoritative entry  (3 checks, 31092ms)
+PASS  rest-version  GET /api/version reports a semver string  (3 checks, 10ms)
+PASS  seq-gate-queue  seeded gate-queue sequences (seeds 20261122,20261123, one fixed round plan per seed, every command kind per seed): the cap, arrival order, a strict cancel of a queued op, the retain-window replay, a merge reusing a worker's own green self-check, and a merge racing a run for the cap  (46 checks, 187620ms)
+PASS  session-hook-token-required  POST /internal/hook refuses a missing or wrong per-session token  (3 checks, 5018ms)
+PASS  hook-token-bound-to-session  a hook credential drives only its own session, is not an MCP credential, and is never logged  (11 checks, 1127ms)
+
+19/19 scenarios green, 312 checks, 0 skipped
+CHUNK 13/20 EXIT=0

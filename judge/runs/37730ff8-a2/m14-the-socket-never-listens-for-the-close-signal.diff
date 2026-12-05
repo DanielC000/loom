@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/fleet.rs b/crates/loom-gateway/src/fleet.rs
+index db73dd4ee..7a8380596 100644
+--- a/crates/loom-gateway/src/fleet.rs
++++ b/crates/loom-gateway/src/fleet.rs
+@@ -262,7 +262,7 @@ async fn pump(
+     loop {
+         tokio::select! {
+             biased;
+-            close = token_changed(closed.as_deref_mut()) => return close_revoked(socket, close).await,
++            close = token_changed(closed.as_deref_mut()), if false => return close_revoked(socket, close).await,
+             () = connection.slow.notified() => return close_slow(connection, socket).await,
+             frame = connection.frames.recv() => {
+                 let Some(frame) = frame else { return };

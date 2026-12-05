@@ -1,0 +1,10 @@
+BAD  m00-control-identity  exit=1  (control: must be green)  795s
+OK   m304-solo-landing-drops-landed-tip-trailer  exit=1  killed by contract-solo-landing-commit-message: x golden message -- contract-solo-landing-commit-message.message.txt  34s
+OK   m305-solo-landing-drops-pathset-trailer  exit=1  killed by contract-solo-landing-commit-message: x golden message -- contract-solo-landing-commit-message.message.txt  34s
+OK   m306-solo-landing-body-heading-changed  exit=1  killed by contract-solo-landing-commit-message: x golden message -- contract-solo-landing-commit-message.message.txt  56s
+OK   m307-batch-landing-drops-branch-trailer  exit=1  killed by contract-batch-landing-commit-messages: x both branches landed -- expected ["7deaef24-91bd-4620-83df-35c0b682d6ca","9d8a83ab-c26b-4708-9cf1-a5f2ac795ce5"] got []  74s
+OK   m308-worker-kickoff-text-reworded  exit=1  killed by contract-worker-kickoff-text: x golden kickoff -- contract-worker-kickoff-text.kickoff.txt  26s
+OK   m309-manager-startup-text-reworded  exit=1  killed by contract-manager-startup-text: x golden startup -- contract-manager-startup-text.startup.txt  19s
+OK   m310-manager-continuation-text-reworded  exit=1  killed by contract-manager-continuation-text: x golden continuation -- contract-manager-continuation-text.continuation.txt  29s
+
+7/7 mutants killed; control NOT green / not run

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3531-batch-settle-note-lists-candidates-reversed",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- [loom:merge-batch-failed] merge_batch [op dd94a3bc-66c9-410f-bd4a-f765b7181c05] landed nothing via the batch path (fast-forward merge's git process tree could not be confirmed dead after a kill — refu",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- [loom:merge-batch-failed] merge_batch [op 236bc822-ab40-4c5a-8c90-c6c47e573b2b] landed nothing via the batch path (fast-forward merge's git process tree could not be confirmed dead after a kill — refu",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- [loom:merge-batch-failed] merge_batch [op 6903678a-2ab1-4519-828d-718ec3c83848] landed nothing via the batch path (fast-forward merge's git process tree could not be confirmed dead after a kill — refu",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "db06d20dd476f856f832f15084c469314b620e06",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T16:49:05.358Z"
+ }
+]

@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=3823316KB min=524288KB waited=0s at 2026-12-03T02:30:08.415Z
+BASE_SHA=7312a5ec17e1ba7af51d1ba9d658aa42bb5a7c27
+MUTANT m12: AlertWebhook Debug unmasked
+FILE crates/loom-contract/src/config/types.rs
+- .field("url", &MASK)
++ .field("url", &self.url)
+RED LINES (5):
+test config::types::tests::debug_output_masks_session_env_values_and_the_webhook_url ... FAILED
+test error::tests::a_refusal_keeps_its_code_and_differs_from_a_fault_and_from_another_code ... ok
+thread 'config::types::tests::debug_output_masks_session_env_values_and_the_webhook_url' (1062189) panicked at crates/loom-contract/src/config/types.rs:380:9:
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-contract --lib`
+CARGO_EXIT=101
+MUTANT m12 KILLED
+EXIT=0

@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-second-recycle-me-of-the-same-manager-is-refused-and-spawns-nothing  recycle_me from a manager already recycled answers the already-recycled refusal, whole, creates no second successor, and leaves the first as the one session recycled from it  (4 checks, 7722ms)
+        x (4) the second recycle_me is refused with the already-recycled reason, whole -- expected "this manager has already been recycled — its successor is live" got undefined
+        x (4) no new session was created: the first successor is still the only one -- expected ["be02f29f-9b6f-447b-8d23-3e218c1bd3c5"] got ["f16f88c8-cca1-487c-8c25-59adcab1da75","be02f29f-9b6f-447b-8d23-3e218c1bd3c5"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:4981) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-second-recycle-me-of-the-same-manager-is-refused-and-spawns-nothing: kept /tmp/judge-failures/mcp-a-second-recycle-me-of-the-same-manager-is-refused-and-spawns-nothing-1796227510329.log
+
+EXIT=1

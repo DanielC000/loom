@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3301-a-rebind-event-is-always-high",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-d1yH1j/\",\"/tmp/ljr-7xZKJ1\"] got [null,1,\"high\",\"rebind\",tr",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-0yJnJ9/\",\"/tmp/ljr-Lz3MTj\"] got [null,1,\"high\",\"rebind\",tr",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-XetRtr/\",\"/tmp/ljr-CAhPjA\"] got [null,1,\"high\",\"rebind\",tr",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ },
+ {
+  "id": "m3302-the-stray-branch-nudge-is-enqueued-twice-on-the-first-landing",
+  "firstPass": "killed",
+  "scenario": "db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once",
+  "check": "one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [2,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [2,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [2,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ }
+]

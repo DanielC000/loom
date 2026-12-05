@@ -1,0 +1,5 @@
+OK   m1230-moved-tip-is-treated-as-unmoved  exit=1  killed by merge-solo-confirm-refuses-work-committed-after-the-review-until-it-is-re-reviewed: x the confirm is refused with the re-review message  36s
+OK   m1231-never-reviewed-is-refused  exit=1  killed by merge-solo-confirm-is-not-fooled-by-a-forged-tip-advance-ref-and-never-refuses-an-unreviewed-worker: x (never-reviewed) a solo confirm with no review on record lands as before -- expected [true,true] got [false,false]  56s
+OK   m1232-daemon-union-counts-as-moved  exit=1  killed by merge-solo-confirm-does-not-count-the-daemons-own-main-union-as-unreviewed-work: x a daemon-only advance is not refused: the confirm lands -- expected [true,true] got [false,false]  34s
+
+3/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

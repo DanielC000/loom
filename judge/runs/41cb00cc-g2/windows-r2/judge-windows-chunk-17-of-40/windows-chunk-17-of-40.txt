@@ -1,0 +1,72 @@
+RAM-GATE FreePhysicalMemory=13776796KB min=2621440KB waited=4s at 2026-12-03T02:19:52.185Z
+chunk 17/40: 28 of 1118 scenarios
+delivered-credentials-views
+db-legacy-card-policy-sticky-matches-and-waivers-carry-over
+db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts
+db-question-of-a-gone-session-reads-orphaned-and-goes-with-its-session
+db-schedule-update-recomputes-the-next-fire-from-now-only-on-a-cron-change
+db-a-a-fork-of-a-manager-in-a-barred-project-is-refused-before-a-row-is-made-and-a-non-manager-fork-is-not
+merge-solo-landing-commit-message-follows-the-two-project-switches
+merge-taskless-guard-judges-the-real-branch-and-its-own-changes
+merge-confirm-still-finishes-without-a-gate-when-main-changed-a-landed-path-or-a-late-commit-reverted-the-branch
+merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-contaminated-one-is-read-first
+manager-idle-message-says-its-workers-are-idle-and-unreported-only-for-a-stranded-one
+mcp-lead-cannot-clear-a-stored-gate-command-by-any-spelling
+mcp-a-second-recycle-me-of-the-same-manager-is-refused-and-spawns-nothing
+mcp-worker-spawn-resolves-an-agent-by-id-prefix-exact-id-or-name-and-refuses-an-ambiguous-prefix
+mcp-merge-confirm-warns-about-a-missing-gate-per-registry-entry-and-the-project-flag-silences-every-repo
+pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins
+pty-fired-schedule-appends-its-prompt-after-the-agents-own-prompt-for-a-manager-and-a-workspace-auditor
+pty-held-fyi-rides-the-drained-turn-of-a-busy-manager-first-with-the-queued-text-last
+cli-resolves-its-port-from-the-home-env-file-when-the-environment-names-none
+ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded
+rest-project-memory-list-is-project-scoped-pinned-first-and-carries-structured-backlinks
+rest-project-repos-registry-round-trips-and-refuses-bad-entries-on-create-update-and-init
+companion-capability-grants
+e2e-board-hierarchy-rollups
+mcp-conformance-suite
+merge-gate-runs-refuses-red-and-can-be-switched-off
+rest-task-relations
+setup-agents-profiles-and-reads
+
+(node:4372) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  delivered-credentials-views  delivered credentials list empty for a project, an unknown project is 404, and revoking validates the reason and the id  (4 checks, 2329ms)
+PASS  db-legacy-card-policy-sticky-matches-and-waivers-carry-over  card-policy matches and waivers recorded in the pre-project-scope tables are carried once into the project-scoped ones: a retitled card keeps its sticky policy and its waiver, a row with no card is not carried, a retitle after the upgrade records its own match, and a further boot keeps everything  (9 checks, 4606ms)
+        > callSettled b1-db-r15-ffunverified.mjs:20<-runner.mjs:280 merge_batch: answered 6839ms
+        > callSettled b1-db-r15-ffunverified.mjs:29<-runner.mjs:280 merge_batch: answered 6050ms
+PASS  db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts  a batch that landed while the stored watermark stayed at the pre-landing tip is read at the next boot as an explained move: no alert and the watermark catches up, and the same rewind with an untrailered raw write on top alerts with the raw-write evidence  (8 checks, 102944ms)
+PASS  db-question-of-a-gone-session-reads-orphaned-and-goes-with-its-session  a pending Request reads sessionOrphaned only when its asker is gone for good (resumability dead), not when it is merely stopped and resumable; deleting the asking session or its whole project removes the Request instead of failing on the foreign key  (8 checks, 18612ms)
+PASS  db-schedule-update-recomputes-the-next-fire-from-now-only-on-a-cron-change  a manager's schedule_update with a new cron sets the next fire to the next matching minute after the edit, not after the previously stored time (a schedule stored a long way out is pulled in), a second cron edit anchors to its own moment, and an edit of only enabled, prompt or name leaves the stored next fire alone  (7 checks, 7944ms)
+PASS  db-a-a-fork-of-a-manager-in-a-barred-project-is-refused-before-a-row-is-made-and-a-non-manager-fork-is-not  forking a live manager whose project is bound to the workspace home path is refused with a 409 and the bar's text, makes no row, files one manager_session_barred event with source fork and no live worker list, and once the project is unbarred the refusal is the second-live-manager one, while a plain session forked in a barred project is not refused  (6 checks, 11667ms)
+PASS  merge-solo-landing-commit-message-follows-the-two-project-switches  a solo landing writes the four reserved trailers and the worker commit log by default, either one can be switched off on its own through the project's orchestration config, and the task still reads as merged by content with its sha in every combination  (28 checks, 215352ms)
+        > callSettled b1-fsgit-r2-landing.mjs:77<-runner.mjs:280 worker_merge_confirm: answered 1728ms
+PASS  merge-taskless-guard-judges-the-real-branch-and-its-own-changes  the taskless path guard still refuses when a tag with the branch's exact name points at an innocuous commit, does not refuse a worker already landed, and does not count a guarded path that main gained after the worker was cut, with or without main merged into the branch  (12 checks, 119088ms)
+PASS  merge-confirm-still-finishes-without-a-gate-when-main-changed-a-landed-path-or-a-late-commit-reverted-the-branch  a branch landed by hand is still finished as already landed with no gate when main later changed a path the branch landed, and when a late commit reverted the branch's own file to its fork-point content  (3 checks, 86843ms)
+PASS  merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-contaminated-one-is-read-first  a latch that names another registered repository's key in its list field is read BEFORE that repository's own genuine latch: at boot each stays armed at its own key alone, neither carries the other's token, a clear of the genuine one frees only it and the other stays held  (7 checks, 3154ms)
+[diag] manager-idle-message-says-its-workers-are-idle-and-unreported-only-for-a-stranded-one: kept <home>\AppData\Local\Temp\judge-failures\manager-idle-message-says-its-workers-are-idle-and-unreported-only-for-a-strande-1796265023035.log
+FAIL  manager-idle-message-says-its-workers-are-idle-and-unreported-only-for-a-stranded-one  an idle manager whose one live worker is idle and unreported is told its live worker is ALSO idle and unreported and that nobody else watches it, while an idle manager whose one live worker reported progress is not told anything is unreported  (5 checks, 57452ms)
+        x (b) the manager whose worker reported is not told it is unreported, nor that it has no live workers, and is asked why it is idle -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unreported — nobody else watches this. Check on them first: worker_transcript / worker_status, then worker_message or worker_merge as appropriate. 2 other actionable task(s) pending: 7fdd7c25 feat(judge): open card (held:false, deferred:false); 3f9829d3 feat(judge): parked worker (held:false, deferred:false). Then call idle_report with your state: 'working' (back at it), 'waiting' (on a long worker or external thing — optionally pass minutes), or 'done' (the queue is genuinely drained). Need a human decision/credential/access? File a Request via question_ask instead. [loom:board-delta] not computed — no prior board read recorded for this session yet. These counts are already current — no need to re-pull the whole board, worker list, or Requests just to confirm them; only fetch details if you're about to act on a specific card.
+PASS  mcp-lead-cannot-clear-a-stored-gate-command-by-any-spelling  the Lead's project_configure refuses a blank, whitespace or non-string gateCommand and every unset or replace spelling that would drop a stored one, naming the key and the human Settings route, while changing it and unrelated unsets still work  (29 checks, 7732ms)
+PASS  mcp-a-second-recycle-me-of-the-same-manager-is-refused-and-spawns-nothing  recycle_me from a manager already recycled answers the already-recycled refusal, whole, creates no second successor, and leaves the first as the one session recycled from it  (4 checks, 7660ms)
+PASS  mcp-worker-spawn-resolves-an-agent-by-id-prefix-exact-id-or-name-and-refuses-an-ambiguous-prefix  worker_spawn takes an agent by an unambiguous 8-character id prefix, by exact id and by name, refuses an ambiguous prefix naming both candidates and spawns nothing, and answers an id-shaped miss with an id-based did-you-mean for a close typo and none for a far miss, never naming an agent  (11 checks, 12084ms)
+PASS  mcp-merge-confirm-warns-about-a-missing-gate-per-registry-entry-and-the-project-flag-silences-every-repo  a gateless registry entry warns naming its repo key, a flagged entry lands clean without silencing its sibling entry or the primary repo, and the project flag silences the primary repo and an unflagged entry alike  (4 checks, 122572ms)
+PASS  pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins  an engine started by a daemon whose own environment carries GIT_PAGER and PAGER set to less, a corporate NO_PROXY, an HTTP proxy, OpenAI keys, CLAUDECODE, a CLAUDE_CODE_ variable and a polluted LOOM_PROJECT_WORK_DIR gets GIT_PAGER, PAGER, GIT_TERMINAL_PROMPT, the UTF-8 Python variables and LOOM_WORKTREE set to its own working directory, the loopback hosts appended to NO_PROXY after the inherited ones, the proxy and OpenAI variables passed through unchanged, CLAUDECODE and the other CLAUDE_CODE_ variables dropped and the project's own work directory in place of the polluted one; a project sessionEnv then overrides PAGER, the terminal prompt, the Python variables and LOOM_WORKTREE but never GIT_PAGER, and its NO_PROXY replaces the inherited one before the loopback hosts are appended; a worker's LOOM_WORKTREE is its own worktree  (12 checks, 8338ms)
+PASS  pty-fired-schedule-appends-its-prompt-after-the-agents-own-prompt-for-a-manager-and-a-workspace-auditor  a fired manager schedule with a prompt starts a session whose first turn is the agent's own prompt and the where-things-live block followed by a delimited Scheduled task block, the same schedule without a prompt gives the same turn without that block, and a workspace auditor schedule gives the agent's own prompt alone or followed by the block  (15 checks, 46253ms)
+PASS  pty-held-fyi-rides-the-drained-turn-of-a-busy-manager-first-with-the-queued-text-last  a wake-parked idle notice held while the manager sleeps is carried, at the end of that turn, by the turn that drains the one line queued behind it, in one block ahead of that line  (9 checks, 48922ms)
+PASS  cli-resolves-its-port-from-the-home-env-file-when-the-environment-names-none  with LOOM_PORT absent from the environment, loom open --print-url builds its URL from the LOOM_PORT line of the data directory's .env file, and a LOOM_PORT in the environment wins over that file  (2 checks, 185ms)
+PASS  ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded  a send_media that runs after the last owner chat socket closed is reported sent and writes nothing to the chat history, a viewer attaching later is not replayed it, and the next send_media to that viewer is the only media frame it ever receives  (4 checks, 15621ms)
+PASS  rest-project-memory-list-is-project-scoped-pinned-first-and-carries-structured-backlinks  GET /api/projects/:id/memory lists only that project's notes with pinned, retrievalCount, updatedAt, title and text, pinned notes first, a 404 for an unknown project, and a backlinks object {keys, totalFound} per note: the bare keys of the notes that link it by [[key]] inside the same project only, empty and present for an unlinked note, the true total beside a list capped at the backlink cap, and never an agent-facing annotation key  (14 checks, 17016ms)
+PASS  rest-project-repos-registry-round-trips-and-refuses-bad-entries-on-create-update-and-init  the human project create and update routes store a repos registry with per-entry gate settings and answer it back, default it to empty, and refuse a non-repo or relative path, the reserved or malformed keys, duplicates, a case-only twin, a path that aliases the project's own repo, vault or another entry, and a bad per-entry gate setting, each with a 400 naming the rule and no project written  (22 checks, 4036ms)
+PASS  companion-capability-grants  grants are per capability and project, validate the capability, mode and project, warn when co-granted risky levers, update only what exists, and delete by capability  (17 checks, 8230ms)
+PASS  e2e-board-hierarchy-rollups  parent/child rollups on the board and single-task routes, reverse edges and derived resolved flags  (22 checks, 239ms)
+PASS  mcp-conformance-suite  the pinned MCP conformance suite's per-check results against each router mount match the recorded baseline  (9 checks, 26674ms)
+PASS  merge-gate-runs-refuses-red-and-can-be-switched-off  a confirmed merge runs the project's gate command and lands only on green; a red gate leaves main and the worktree untouched; with the human-only merge gate off the landing is recorded as ungated  (6 checks, 76037ms)
+PASS  rest-task-relations  task parent/blockedBy relations are validated and reported  (3 checks, 287ms)
+PASS  setup-agents-profiles-and-reads  agent_create, agent_update, profile_create, profile_update and profile_assign build rigs inside the least-privilege envelope; the list and get reads page and resolve prefixes  (53 checks, 9271ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+27/28 scenarios green, 333 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 17/40 EXIT=1
+EXIT=1

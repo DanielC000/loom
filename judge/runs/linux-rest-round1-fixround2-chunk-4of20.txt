@@ -1,0 +1,50 @@
+chunk 4/20: 20 of 389 scenarios
+capability-catalog-crud
+audit-suggest-preset-and-end-me
+db-legacy-human-hold-column-migrates-to-held-once
+mcp-manager-question-notice-advisory-and-bounded-pull
+batch-merge-red-gate-conflict-drop-order-and-authorship
+requests-amend-successor-lineage-and-empty-patch
+rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only
+rest-loopback-listener-refuses-cross-origin-and-rebound-requests
+companion-session-levers-and-transcripts
+contract-rest-project-reads
+contract-tools-list-run
+e2e-gateway-per-token-rate-limit
+preset-suggestions-dedupe-adopt-dismiss
+merge-quarantine-latch-survives-a-restart
+orch-companion-surface-and-skills
+session-manager-and-worker-role-guards
+rest-project-lifecycle
+session-diff-of-worker-branch
+ws-term-attach
+mcp-credentials-do-not-cross-sessions
+
+(node:9922) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 967ms)
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 7456ms)
+PASS  db-legacy-human-hold-column-migrates-to-held-once  a board with a humanHold or roleless blocked column is migrated at the first boot over it: its cards become held by a human in the ready lane, the column leaves the stored layout, an untouched board is not rewritten, and the one-shot marker stops a later boot from moving more  (8 checks, 3634ms)
+PASS  mcp-manager-question-notice-advisory-and-bounded-pull  a notice that carries action or fulfillmentTarget is filed with a non-blocking advisory (other shapes get none), and question_pull returns an oldest-first prefix within its size budget with a remaining count, consuming only what it returned  (17 checks, 5456ms)
+fatal: unknown rev --write-tree
+PARTIAL  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (1 checks, 1 SKIPPED, 4890ms)
+        ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  requests-amend-successor-lineage-and-empty-patch  a second session of the same agent can amend the ask the first filed, and an amend naming no field is refused  (4 checks, 9556ms)
+PASS  rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only  without LOOM_DEV the profile list holds the Workspace Auditor and the Platform-lead rigs and not the Platform-audit one  (3 checks, 7ms)
+PASS  rest-loopback-listener-refuses-cross-origin-and-rebound-requests  a present non-loopback or null Origin, a non-loopback Host and an absent-Origin Sec-Fetch-Site: cross-site /api request (any method, also through a percent-encoded path) are refused 403 before the handler runs, while loopback origins (also the dev proxy's), an absent Origin, other Sec-Fetch-Site values and a key-bearing client pass  (27 checks, 1257ms)
+PASS  companion-session-levers-and-transcripts  session_message, session_steer, session_stop, session_resume and transcript_read act on sessions of act- or read-granted projects only, frame what they send as the owner's, and session_spawn always confirms and only mints a manager or plain session  (28 checks, 29214ms)
+PASS  contract-rest-project-reads  one project's REST reads (board, tasks, a task, agents, memory, config history, merge gate, git log, an agent's sessions, a session transcript) answer with their full pinned shapes  (10 checks, 4608ms)
+PASS  contract-tools-list-run  a run session's loom-run mount is pinned in full  (9 checks, 492ms)
+PASS  e2e-gateway-per-token-rate-limit  a remote token past its per-minute cap gets 429 with a Retry-After in 1..60s while other tokens and the loopback surface are untouched  (7 checks, 62413ms)
+PASS  preset-suggestions-dedupe-adopt-dismiss  a suggestion is deduped against presets and other suggestions, adopting mints a preset once, dismissing hides it, and stale ids conflict  (18 checks, 26ms)
+PASS  merge-quarantine-latch-survives-a-restart  a latch outlives a daemon restart with the same fields and is cleared only by a human  (7 checks, 65609ms)
+PASS  orch-companion-surface-and-skills  an enabled companion's orchestration mount carries the companion tools and no manager tools, and its self-authored skills create, refine in place, list, read and remove  (13 checks, 5242ms)
+PASS  session-manager-and-worker-role-guards  a second live manager on one agent is a 409, and a worker cannot be ended by the human composer route  (5 checks, 9784ms)
+PASS  rest-project-lifecycle  project create/list/archive/restore/delete lifecycle  (7 checks, 60ms)
+PASS  session-diff-of-worker-branch  a worker's diff shows its committed change as a patch, a session with no branch is 404, and an unknown session is 404  (7 checks, 5019ms)
+PASS  ws-term-attach  /ws/term streams the engine's PTY bytes and control frames to an authenticated viewer  (3 checks, 4524ms)
+PASS  mcp-credentials-do-not-cross-sessions  a session credential opens only its own mount: not another project's manager, not its own manager's, not a worker's  (10 checks, 9824ms)
+
+20/20 scenarios green, 213 checks, 1 skipped
+CHUNK 4/20 EXIT=0
+SCRIPT_EXIT=0

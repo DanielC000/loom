@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2291-a-never-started-successor-made-ready-by-the-fallback-is-unlinked-when-it-dies",
+  "firstPass": "killed",
+  "scenario": "db-a-a-manager-recycle-successor-made-ready-by-the-readiness-fallback-stays-linked-when-it-dies",
+  "check": "the successor is still linked to its predecessor -- expected \"da73becf-18e6-4d87-a5ce-5768b5633b57\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor is still linked to its predecessor -- expected \"d9ac0295-337c-4df0-b42e-06bd50c7f822\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor is still linked to its predecessor -- expected \"60232d78-378d-47f4-880d-6e2e1df5e0ba\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f4799e3cfbf94a5da89bd5d8aa55ee15f0500bf2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ },
+ {
+  "id": "m2292-a-never-started-successor-with-a-worker-report-is-unlinked-when-it-dies",
+  "firstPass": "killed",
+  "scenario": "db-a-a-worker-recycle-successor-that-reported-before-it-died-stays-linked-and-no-recycle-failure-is-filed",
+  "check": "the successor is still linked to its predecessor -- expected \"97ce7d01-9465-45b5-9dd6-60ec422f6ab3\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor is still linked to its predecessor -- expected \"98b66d83-62af-4b73-be19-89c373dd1f1a\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor is still linked to its predecessor -- expected \"448503fb-335b-436d-bf09-44407a15fb22\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f4799e3cfbf94a5da89bd5d8aa55ee15f0500bf2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ },
+ {
+  "id": "m2293-the-recycle-failure-of-a-dead-manager-successor-is-filed-under-the-successor",
+  "firstPass": "killed",
+  "scenario": "db-a-a-manager-recycle-successor-that-dies-before-session-start-is-unlinked-and-reported-under-its-predecessor",
+  "check": "one recycle failure is filed under the predecessor manager and under no worker -- expected [1,null] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one recycle failure is filed under the predecessor manager and under no worker -- expected [1,null] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one recycle failure is filed under the predecessor manager and under no worker -- expected [1,null] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f4799e3cfbf94a5da89bd5d8aa55ee15f0500bf2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ },
+ {
+  "id": "m2294-a-dead-never-started-manager-successor-keeps-its-link",
+  "firstPass": "killed",
+  "scenario": "db-a-a-manager-recycle-successor-that-dies-before-session-start-is-unlinked-and-reported-under-its-predecessor",
+  "check": "the successor's own link to the predecessor is cut -- expected null got \"1dcb61b1-865b-47b2-a328-d3e0591cafdd\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor's own link to the predecessor is cut -- expected null got \"5d73b160-9fdc-4311-bc09-6d8e07c66557\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor's own link to the predecessor is cut -- expected null got \"fe4446bf-5af1-4edf-b3f4-4ff89e27f1a9\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f4799e3cfbf94a5da89bd5d8aa55ee15f0500bf2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ }
+]

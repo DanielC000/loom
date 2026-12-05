@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=2785544KB min=2621440KB waited=75s at 2026-12-05T12:24:06.949Z
+control-unmutated -> tools/scrub-selftest.mjs: exit 0, 0 FAIL line(s) green as expected
+control-unmutated -> tools/gated-run-selftest.mjs: exit 0, 0 FAIL line(s) green as expected
+control-unmutated -> ci/selftest.mjs: exit 0, 0 FAIL line(s) green as expected
+m5055-the-login-user-from-id-is-not-named -> tools/gated-run-selftest.mjs: exit 1, 4 FAIL line(s)
+    FAIL  remoteScrubEnv names the login user (id -un) as JUDGE_SCRUB_BARE_NAMES
+    FAIL  remoteScrubEnv: a user line of ssh -G that is no usable name is ignored, never fatal
+    FAIL  remoteScrubEnv accepts CRLF line endings and no trailing newline, and refuses a failed or timed-out probe
+    FAIL  gated-run --remote derives the box user over ssh and scrubs it, with the address and the home, from the child's output
+m5056-a-configured-user-name-is-not-replaced -> tools/scrub-selftest.mjs: exit 1, 6 FAIL line(s)
+    FAIL  scrub-log --remote: the login user (id -un over ssh) and ssh -G's user are replaced by <user> as whole words, a longer word is kept
+    FAIL  scrub-log: JUDGE_SCRUB_BARE_NAMES alone replaces that name, and nothing derived is added
+    FAIL  a configured user name is replaced by <user> as a whole word in any case; a longer word and a name glued to letters are kept
+    FAIL  a configured user name glued to digits (a collapsed ls -l column) is replaced
+m5056-a-configured-user-name-is-not-replaced -> tools/gated-run-selftest.mjs: exit 1, 2 FAIL line(s)
+    FAIL  gated-run replaces the box user's name in the child's output by <user>, whole words in any case, and exits 0
+    FAIL  gated-run --remote derives the box user over ssh and scrubs it, with the address and the home, from the child's output
+m5057-a-surviving-user-name-is-not-refused -> tools/scrub-selftest.mjs: exit 1, 7 FAIL line(s)
+    FAIL  a configured user name that survives scrubbing is refused: split across two lines, and left by a scrubber that missed it
+    FAIL  a configured user name in UTF-16LE bytes is decoded, replaced and kept
+    FAIL  the refusal marker names a category, never the name
+    FAIL  control (m4954 host pattern not used for refusing): the mutant differs from the real module
+EXIT=0

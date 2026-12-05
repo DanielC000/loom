@@ -1,0 +1,69 @@
+RAM-GATE MemAvailable=14777420KB min=2621440KB waited=0s at 2026-12-03T05:13:19.068Z
+chunk 24/40: 28 of 1118 scenarios
+session-adopt-orphaned-workers-refusals
+db-legacy-questions-table-created-at-boot
+db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once
+db-schedule-name-migrates-as-a-derived-default-and-managers-rename-without-blanking
+db-boot-fans-the-grants-of-a-profile-out-to-its-agents-once-keeping-only-what-each-project-reaches
+db-a-a-landed-worker-confirmed-again-files-no-second-merge-done
+merge-quarantine-boot-holds-every-registered-folder-that-claims-a-torn-latch-at-an-unregistered-repository-s-key-and-not-just-the-first
+vault-routes-refuse-an-operational-directory-and-its-ancestors-and-create-no-git
+merge-batch-retained-branch-moved-after-review-is-refused-by-the-reviewed-tip-rule
+merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision
+idle-watcher-says-nothing-of-a-worker-that-reported-done-or-blocked-once-its-card-left-the-active-lane
+mcp-tasks-deferral-fields-are-guarded
+mcp-deferral-behind-several-blockers-needs-all-of-them
+mcp-platform-escalate-follow-up-resolves-an-id-prefix-of-a-thread-with-many-rows-and-still-refuses-two-cards-sharing-one
+mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed
+pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-second-project-gets-another
+pty-assistant-session-boots-in-auto-whatever-the-projects-startup-cycles-while-a-manager-follows-them
+pty-worker-over-the-interrupt-floor-while-its-own-gate-runs-or-waits-is-left-alone-and-interrupted-once-the-gate-has-settled
+rest-no-gate-by-design-is-human-only
+rest-credential-ask-validates-its-env-var-name-and-provision-target
+rest-usage-limits-reports-whether-the-usage-hold-latch-is-armed
+rest-companion-status-flips-to-alerting-after-twenty-turns-without-a-reply-records-one-event-and-a-landed-reply-clears-it
+contract-internal-routes
+e2e-connections-edit-and-oauth-scopes
+mcp-memory-roundtrip
+orch-manager-end-and-recycle
+rest-schedules-crud
+tasks-memory-curation-and-wakes
+
+(node:3544) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  session-adopt-orphaned-workers-refusals  the human adopt route needs a newManagerId and refuses unknown sessions and the same session  (4 checks, 7124ms)
+PASS  db-legacy-questions-table-created-at-boot  a DB with no questions table gets one at boot with a working ask, answer and pull cycle  (5 checks, 5903ms)
+PASS  db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once  a first landing that lands on a stray branch while the repo's default is another is not refused, seeds the watermark from the stray branch, files one low first-sight-seeded-stray event and one nudge to the manager naming both branches and the remedy, and a second first-sight landing onto the same stray branch seeds again without a second event  (13 checks, 43693ms)
+PASS  db-schedule-name-migrates-as-a-derived-default-and-managers-rename-without-blanking  a schedules table that predates the name column opens in place: the old schedule reads a name derived from its cron without one being stored, its index stays and a further boot keeps it; a manager's schedule_create threads a name or derives one, and schedule_update renames, ignores a blank name and leaves the name alone when it is omitted  (10 checks, 6762ms)
+PASS  db-boot-fans-the-grants-of-a-profile-out-to-its-agents-once-keeping-only-what-each-project-reaches  a database that still holds credential grants on its profiles and none on its agents is migrated at boot so each agent holds its profile's connections and capabilities united with its own, minus connections scoped to another project and with a capability's cross-project binding stripped but its slug kept, the summary records the moved, dropped, stripped and dangling grants and the orphan profile, a null-role profile's fanned-out grants are recorded as exempt, and a second boot changes nothing  (23 checks, 2246ms)
+        > callSettled b1-db-r8-merge.mjs:26<-runner.mjs:280 worker_merge_confirm: answered 340ms
+PASS  db-a-a-landed-worker-confirmed-again-files-no-second-merge-done  a worker landed by worker_merge_confirm has exactly one merge_done event, and confirming it again, plainly after a daemon restart and then with forceRemoveWorktree, answers already merged and files no second one  (6 checks, 27132ms)
+PASS  merge-quarantine-boot-holds-every-registered-folder-that-claims-a-torn-latch-at-an-unregistered-repository-s-key-and-not-just-the-first  a torn final latch at the key of an unregistered repository Y is held for BOTH registered folders inside Y that are missing at the first boot, and for both after they are mounted as repositories of their own; an unrelated repository is never held  (8 checks, 2939ms)
+PASS  vault-routes-refuse-an-operational-directory-and-its-ancestors-and-create-no-git  a project whose vault is the daemon's own home, a directory holding a loom.db, a directory holding a worktrees folder or an ancestor of the home gets an operational-directory refusal on the vault write, create and delete routes, with no file written and no git repository created, while a sibling directory of the home and an ordinary vault still write and commit  (2 checks, 1183ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:81 merge_batch: answered 1064ms
+PASS  merge-batch-retained-branch-moved-after-review-is-refused-by-the-reviewed-tip-rule  a retained branch that gains a commit after its review is refused by the reviewed-tip rule and nothing lands  (6 checks, 43528ms)
+PASS  merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision  when F's own latch is read before the ghost claim, or the ghost is read after both, whichever of the three entered first, Y stays held alone at its own latch id and the key of F stays held at F's own latch id, with no entry carrying both  (18 checks, 1643ms)
+PASS  idle-watcher-says-nothing-of-a-worker-that-reported-done-or-blocked-once-its-card-left-the-active-lane  with a one-minute window and the default board, a worker that reported done and one that reported blocked have their cards moved out of the active lane and the periodic watcher tells their manager nothing about either, read after the same pass drew the watcher's parked copy for a worker on another project  (13 checks, 125990ms)
+PASS  mcp-tasks-deferral-fields-are-guarded  deferredUntilEvent accepts the two kinds, trims its key, refuses an unknown kind or blank key as a whole patch, clears on null and never touches the deferral; a placeholder deferredReason cannot replace a long one without allowTruncate, while flag flips, nulls, short and half-size rewrites still land  (25 checks, 6792ms)
+PASS  mcp-deferral-behind-several-blockers-needs-all-of-them  a card deferred behind a list of blockers stays deferred until every one has landed, a dangling or zero-commit-closed blocker marks it stuck even with a healthy sibling, two open blockers are not stuck, a one-element or duplicated list collapses to a single id, an empty list is refused, and an unrelated update keeps the list  (13 checks, 6991ms)
+PASS  mcp-platform-escalate-follow-up-resolves-an-id-prefix-of-a-thread-with-many-rows-and-still-refuses-two-cards-sharing-one  platform_escalate followUpOn takes the 8-character prefix of a card that already has several escalation rows without calling it ambiguous, appends onto that card, and still refuses a prefix shared by two different escalation cards naming both  (10 checks, 6058ms)
+PASS  mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed  after a message to an idle worker whose engine holds back the confirmation of its prompt, worker_list, worker_status and the worker's own my_context read unconfirmedDeliveryMs as a number that grows between two reads while composerDirtyLen and composerDirtyLenBelieved read 0, and all three read null once the engine confirms the prompt, after reading null before the message  (10 checks, 19497ms)
+PASS  pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-second-project-gets-another  a claude engine started for a project gets LOOM_PROJECT_WORK_DIR set to a directory named by that project's id beside the daemon's home, the directory exists on disk once the engine has booted (read after the boot record, so a directory made later than the boot but before the read is not told apart), and an engine of a second project is handed that project's own, different, existing directory  (2 checks, 2510ms)
+PASS  pty-assistant-session-boots-in-auto-whatever-the-projects-startup-cycles-while-a-manager-follows-them  in a project whose permission mode is acceptEdits with no startup mode cycles, an assistant session boots in auto in both its --permission-mode argument and its settings file, as a worker does, while a manager of the same project boots in acceptEdits  (4 checks, 2934ms)
+PASS  pty-worker-over-the-interrupt-floor-while-its-own-gate-runs-or-waits-is-left-alone-and-interrupted-once-the-gate-has-settled  two busy workers measured at 88% of their window during their turns, one whose own run_gate is running and one whose own run_gate waits behind it, draw no worker_context_interrupt event and no redirect while a witness worker at the same reading with no gate is interrupted, and once the gates have settled each of the two is interrupted once at the same reading  (13 checks, 97252ms)
+PASS  rest-no-gate-by-design-is-human-only  noGateByDesign round-trips on project create, PATCH and setup project-init, a non-boolean PATCH is a 400 that changes nothing, an unrelated PATCH leaves it, and neither operator surface's project_create, project_init or project_update accepts it (nothing created or renamed) or lists it in its schema, nor does a profile  (28 checks, 9537ms)
+PASS  rest-credential-ask-validates-its-env-var-name-and-provision-target  a manager's credential ask is refused with the reserved-names text when its env-var name is a load-bearing, injection, proxy, billing or registry name (case-insensitive, by exact name or prefix), and accepted for a name that merely contains one, for the documented exact-name carve-outs and trimmed; a provisioning target needs a non-blank name and host  (12 checks, 5742ms)
+PASS  rest-usage-limits-reports-whether-the-usage-hold-latch-is-armed  GET /api/usage/limits adds exactly one boolean key, usageHoldArmed, to the usage status: false with no latch file, true for a fresh hit or a known future reset, false for an old hit, a passed reset or an empty object, true for a corrupt or non-object latch file, with no timestamp or path in the body, and it follows the platform recencyWindowMs  (14 checks, 5207ms)
+PASS  rest-companion-status-flips-to-alerting-after-twenty-turns-without-a-reply-records-one-event-and-a-landed-reply-clears-it  a provisioned companion's status row carries its runtime counters beside the threshold of twenty and reads not alerting at a baseline, stays not alerting through nineteen further turns without a reply, reads alerting on the twentieth with the alert turn equal to its turn count and exactly one companion_zero_reply_detected event, stays alerting without a second event, and a landed chat_reply clears the flag and the alert turn; the single route mirrors its list row and answers 404 for an unknown session, and the config read carries none of the runtime keys  (15 checks, 16202ms)
+PASS  contract-internal-routes  the loopback internal routes answer with their full pinned status and body (update refusal, quarantine list/clear, shutdown without credentials, hook refusals)  (10 checks, 5066ms)
+PASS  e2e-connections-edit-and-oauth-scopes  a bearer edit moving the host persists without leaking the secret; an oauth2 google connection stores exactly the ticked scopes; an ssh edit of only the user keeps the pin while a host move needs a new one  (18 checks, 36ms)
+PASS  mcp-memory-roundtrip  project memory write/read is visible over REST and updates are version-gated  (5 checks, 6599ms)
+PASS  orch-manager-end-and-recycle  end_me refuses while the manager has live workers and stops it otherwise; recycle_me hands the seat to a successor and closes the old session  (6 checks, 53228ms)
+PASS  rest-schedules-crud  schedule create/list/delete and unknown-delete is idempotent  (9 checks, 47ms)
+PASS  tasks-memory-curation-and-wakes  memory_list shows every note with its live annotations, memory_history keeps the prior texts of an edit, memory_forget is idempotent and takes the history with it, and wake_cancel cancels one pending wake  (22 checks, 6695ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 324 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 24/40 EXIT=0
+EXIT=0

@@ -1,0 +1,7 @@
+before-b run 1 FreePhysicalMemory_KB=3124332 exit=1 secs=67 AssertionError [ERR_ASSERTION]: a running pid's command line carries its arguments
+before-b run 2 FreePhysicalMemory_KB=3912060 exit=1 secs=67 AssertionError [ERR_ASSERTION]: a running pid's command line carries its arguments
+before-b run 3 FreePhysicalMemory_KB=2711804 exit=1 secs=66 AssertionError [ERR_ASSERTION]: a running pid's command line carries its arguments
+before-b run 4 FreePhysicalMemory_KB=3665672 exit=0 secs=66 reap-engines-selftest OK
+before-b run 5 FreePhysicalMemory_KB=2914988 exit=0 secs=66 reap-engines-selftest OK
+before-b run 6 FreePhysicalMemory_KB=3222188 exit=0 secs=66 reap-engines-selftest OK
+before-b SUMMARY pass=3/6

@@ -1,0 +1,57 @@
+chunk 15/20: 25 of 500 scenarios
+mainline-watermark-reset-and-commondir-repin
+connections-api-key-limits-and-no-tool-surface
+db-legacy-sessions-columns-migrate-in-place
+db-scheduler-off-leaves-a-due-schedule-alone
+merge-solo-confirm-does-not-count-the-daemons-own-main-union-as-unreviewed-work
+mcp-manager-events-search-is-scoped-to-its-own-project
+mcp-schedule-tools-echo-the-local-fire-time-and-the-server-clock
+mcp-agent-config-writes-keep-a-human-set-permission-mode
+orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause
+gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check
+cli-resolves-its-port-from-the-home-env-file-when-the-environment-names-none
+ws-fleet-ignores-malformed-and-unknown-frames-and-keeps-serving
+rest-remote-ws-upgrade-takes-its-token-by-subprotocol-or-query-and-never-echoes-it
+companion-session-levers-and-transcripts
+contract-rest-project-reads
+contract-tools-list-run
+e2e-gateway-per-token-rate-limit
+preset-suggestions-dedupe-adopt-dismiss
+merge-quarantine-latch-survives-a-restart
+orch-companion-surface-and-skills
+session-manager-and-worker-role-guards
+rest-project-lifecycle
+session-diff-of-worker-branch
+ws-term-attach
+mcp-credentials-do-not-cross-sessions
+
+(node:17528) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  mainline-watermark-reset-and-commondir-repin  the watermark reset answers reset:true, repin refuses a toplevel that is not the live one by naming it, and accepts the live one  (10 checks, 1657ms)
+PASS  connections-api-key-limits-and-no-tool-surface  an API-key create refuses missing and over-long fields without writing a row, and no MCP surface exposes a connection tool  (13 checks, 10613ms)
+PASS  db-legacy-sessions-columns-migrate-in-place  a sessions table without context_exhausted_at, rate_limit_bailed_at, turn_seq, halted_recycle_pending_for and cut_base_sha opens in place: the new columns read null or 0 on the old rows, nothing else on them changes, a worker spawned afterwards records its cut base, and a further boot adds no column twice  (12 checks, 12190ms)
+PASS  db-scheduler-off-leaves-a-due-schedule-alone  with the scheduler off (the judge's default) the status reports it, and a schedule that falls due while the daemon is up is neither fired nor given a manager nor rescheduled over two tick intervals after it fell due (the enabled sibling scenario, same cadence, fires it)  (3 checks, 38688ms)
+PASS  merge-solo-confirm-does-not-count-the-daemons-own-main-union-as-unreviewed-work  when main moves after the review the confirm unions main into the worker's branch itself and still lands, keeping the commit main gained  (4 checks, 31346ms)
+PASS  mcp-manager-events-search-is-scoped-to-its-own-project  events_search on the manager surface returns only the caller's project, has no projectId argument, and cannot be steered to another project's rows by kind, session or task filters  (14 checks, 12939ms)
+PASS  mcp-schedule-tools-echo-the-local-fire-time-and-the-server-clock  a manager's schedule_create and schedule_update keep every stored field of the schedule as it is, and add the local rendering of the next fire time and the server's own now stamp (UTC and local), with no local last-fired time while the schedule has never fired  (9 checks, 6190ms)
+PASS  mcp-agent-config-writes-keep-a-human-set-permission-mode  once a human has set permission.mode to default or plan, an unrelated patch keeps it through every agent route, writing acceptEdits over it is refused naming the stored mode, and the Lead may not unset the key, its prefix or replace it away, while a sibling unset works; with acceptEdits or nothing stored those are allowed  (54 checks, 21089ms)
+PASS  orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause  two worker_spawn calls fired together get distinct sessions, worktrees and branches, and the kill switch latches the global pause until resume  (7 checks, 8702ms)
+PASS  gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check  with one gate slot a worker's run_gate waits behind the one already running, and a merge confirm that arrives after a queued self-check is admitted before it  (6 checks, 89843ms)
+PASS  cli-resolves-its-port-from-the-home-env-file-when-the-environment-names-none  with LOOM_PORT absent from the environment, loom open --print-url builds its URL from the LOOM_PORT line of the data directory's .env file, and a LOOM_PORT in the environment wins over that file  (2 checks, 197ms)
+PASS  ws-fleet-ignores-malformed-and-unknown-frames-and-keeps-serving  /ws/fleet greets with hello v1 and keeps the socket open and pushing after a bare null, number, string, array, an unknown type, and sub/unsub frames with wrong field types  (29 checks, 1780ms)
+PASS  rest-remote-ws-upgrade-takes-its-token-by-subprotocol-or-query-and-never-echoes-it  a remote WebSocket upgrade authenticates by the two-entry subprotocol offer in either order or by a ?token= query, a bearer entry without the generic marker or a wrong token or none is refused 401 with the token-required body, an accepted upgrade negotiates only the generic marker and never the token, and the 401 body is the same for a wrong token as for none and echoes nothing  (19 checks, 3312ms)
+PASS  companion-session-levers-and-transcripts  session_message, session_steer, session_stop, session_resume and transcript_read act on sessions of act- or read-granted projects only, frame what they send as the owner's, and session_spawn always confirms and only mints a manager or plain session  (28 checks, 34101ms)
+PASS  contract-rest-project-reads  one project's REST reads (board, tasks, a task, agents, memory, config history, merge gate, git log, an agent's sessions, a session transcript) answer with their full pinned shapes  (10 checks, 5132ms)
+PASS  contract-tools-list-run  a run session's loom-run mount is pinned in full  (9 checks, 857ms)
+PASS  e2e-gateway-per-token-rate-limit  a remote token past its per-minute cap gets 429 with a Retry-After in 1..60s while other tokens and the loopback surface are untouched  (7 checks, 63371ms)
+PASS  preset-suggestions-dedupe-adopt-dismiss  a suggestion is deduped against presets and other suggestions, adopting mints a preset once, dismissing hides it, and stale ids conflict  (18 checks, 35ms)
+PASS  merge-quarantine-latch-survives-a-restart  a latch outlives a daemon restart with the same fields and is cleared only by a human  (7 checks, 75285ms)
+PASS  orch-companion-surface-and-skills  an enabled companion's orchestration mount carries the companion tools and no manager tools, and its self-authored skills create, refine in place, list, read and remove  (13 checks, 6743ms)
+PASS  session-manager-and-worker-role-guards  a second live manager on one agent is a 409, and a worker cannot be ended by the human composer route  (5 checks, 12392ms)
+PASS  rest-project-lifecycle  project create/list/archive/restore/delete lifecycle  (7 checks, 178ms)
+PASS  session-diff-of-worker-branch  a worker's diff shows its committed change as a patch, a session with no branch is 404, and an unknown session is 404  (7 checks, 6739ms)
+PASS  ws-term-attach  /ws/term streams the engine's PTY bytes and control frames to an authenticated viewer  (3 checks, 5044ms)
+PASS  mcp-credentials-do-not-cross-sessions  a session credential opens only its own mount: not another project's manager, not its own manager's, not a worker's  (10 checks, 12647ms)
+
+25/25 scenarios green, 306 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 15/20 EXIT=0

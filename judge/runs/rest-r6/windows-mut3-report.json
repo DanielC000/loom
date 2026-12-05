@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2542-zero-reply-threshold-is-twenty-one",
+  "firstPass": "killed",
+  "scenario": "rest-companion-status-flips-to-alerting-after-twenty-turns-without-a-reply-records-one-event-and-a-landed-reply-clears-it",
+  "check": "(1) at the baseline it is not alerting, the threshold is twenty, nothing is owed and no alert turn is set -- expected [false,20,0,null,true,false] got [false,21,0,null,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) at the baseline it is not alerting, the threshold is twenty, nothing is owed and no alert turn is set -- expected [false,20,0,null,true,false] got [false,21,0,null,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) at the baseline it is not alerting, the threshold is twenty, nothing is owed and no alert turn is set -- expected [false,20,0,null,true,false] got [false,21,0,null,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ },
+ {
+  "id": "m2543-status-never-reads-alerting",
+  "firstPass": "killed",
+  "scenario": "rest-companion-status-flips-to-alerting-after-twenty-turns-without-a-reply-records-one-event-and-a-landed-reply-clears-it",
+  "check": "(3) the twentieth turn flips the same read to alerting with the alert turn equal to the turn count -- expected [true,20,true,20] got [false,20,true,20]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the twentieth turn flips the same read to alerting with the alert turn equal to the turn count -- expected [true,20,true,20] got [false,20,true,20]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the twentieth turn flips the same read to alerting with the alert turn equal to the turn count -- expected [true,20,true,20] got [false,20,true,20]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ },
+ {
+  "id": "m2544-zero-reply-alert-fires-on-every-turn-past-the-threshold",
+  "firstPass": "killed",
+  "scenario": "rest-companion-status-flips-to-alerting-after-twenty-turns-without-a-reply-records-one-event-and-a-landed-reply-clears-it",
+  "check": "(4) a further turn stays alerting with the same alert turn and no second event -- expected [true,21,21,1] got [true,22,21,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) a further turn stays alerting with the same alert turn and no second event -- expected [true,21,21,1] got [true,22,21,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) a further turn stays alerting with the same alert turn and no second event -- expected [true,21,21,1] got [true,22,21,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ }
+]

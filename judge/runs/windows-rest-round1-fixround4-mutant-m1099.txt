@@ -1,0 +1,3 @@
+OK   m1099-archived-list-invents-an-empty-session-env  exit=1  killed by rest-project-write-and-read-responses-mask-session-env: x the archived list shows it with no sessionEnv key invented and the sibling key verbatim -- expected [true,false] got [true,true]  8s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

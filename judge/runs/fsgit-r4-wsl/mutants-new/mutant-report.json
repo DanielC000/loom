@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m2149-a-monorepo-vault-write-commit-is-backed-off-without-the-collision-reason",
+  "firstPass": "killed",
+  "scenario": "vault-write-never-commits-into-a-code-repo-it-is-nested-in-and-still-commits-a-vault-only-project",
+  "check": "(1b) a monorepo project (code in pkg, vault in a sibling notes folder of the same repo): the write lands and the commit is refused as code-repo-collision -- expected [true,false,\"code-repo-collision\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1b) a monorepo project (code in pkg, vault in a sibling notes folder of the same repo): the write lands and the commit is refused as code-repo-collision -- expected [true,false,\"code-repo-collision\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1b) a monorepo project (code in pkg, vault in a sibling notes folder of the same repo): the write lands and the commit is refused as code-repo-collision -- expected [true,false,\"code-repo-collision\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T22:59:15.095Z"
+ },
+ {
+  "id": "m2150-a-vault-only-project-is-treated-as-colliding-with-its-own-repo",
+  "firstPass": "killed",
+  "scenario": "vault-write-never-commits-into-a-code-repo-it-is-nested-in-and-still-commits-a-vault-only-project",
+  "check": "(2) a vault-only project commits its own note, with no collision refusal -- expected [true,true,null,true] got [true,false,\"code-repo-collision\",false]",
+  "error": "Error: ENOENT: no such file or directory, open '/tmp/lj-TRLUjG/h/workspaces/vaultonly-9068-mwrummvz-3/.git/index.lock' |     at Object.writeFileSync (node:fs:2430:20) |     at Object.run (fil<repo>/ju",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) a vault-only project commits its own note, with no collision refusal -- expected [true,true,null,true] got [true,false,\"code-repo-collision\",false]",
+     "error": "Error: ENOENT: no such file or directory, open '/tmp/lj-PeKtGR/h/workspaces/vaultonly-9132-mwrumnvx-3/.git/index.lock' |     at Object.writeFileSync (node:fs:2430:20) |     at Object.run (fil<repo>/ju"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) a vault-only project commits its own note, with no collision refusal -- expected [true,true,null,true] got [true,false,\"code-repo-collision\",false]",
+     "error": "Error: ENOENT: no such file or directory, open '/tmp/lj-Vr0Gff/h/workspaces/vaultonly-9196-mwrumow0-3/.git/index.lock' |     at Object.writeFileSync (node:fs:2430:20) |     at Object.run (fil<repo>/ju"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T22:59:15.095Z"
+ },
+ {
+  "id": "m2151-the-stale-index-lock-event-is-filed-under-the-cleared-kind",
+  "firstPass": "killed",
+  "scenario": "vault-auto-committer-files-one-stale-lock-event-naming-the-project-when-an-old-index-lock-blocks-its-commit",
+  "check": "(S) the event names the project, the repository and the lock -- expected [\"vault_index_lock_stale\",\"bf9277cc-7836-449f-b422-f00e605bb8c9\",true,true] got [null,null,null,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) the event names the project, the repository and the lock -- expected [\"vault_index_lock_stale\",\"7b2630b6-d359-431f-8c64-2ca58b791bdc\",true,true] got [null,null,null,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) the event names the project, the repository and the lock -- expected [\"vault_index_lock_stale\",\"a18ff667-a372-44d8-a004-f1a592acc3fd\",true,true] got [null,null,null,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T22:59:15.095Z"
+ },
+ {
+  "id": "m2152-a-gate-identity-void-is-never-flagged",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-never-replays-a-failure-earned-while-the-branch-or-head-moved-or-a-refusal-for-a-canonical-index-lock",
+  "check": "(P1) the rejection is flagged gateIdentityVoid, so no gated identity is stamped on it -- expected [true,null] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(P1) the rejection is flagged gateIdentityVoid, so no gated identity is stamped on it -- expected [true,null] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(P1) the rejection is flagged gateIdentityVoid, so no gated identity is stamped on it -- expected [true,null] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T22:59:15.095Z"
+ },
+ {
+  "id": "m2153-a-branch-that-union-merged-main-fails-the-fork-point-check",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-refuses-a-worker-cut-from-a-commit-the-checked-out-branch-never-incorporated",
+  "check": "(B) after three union merges already in its history and a fourth made by the landing itself the worker lands: no fork-point false positive -- expected [true,null,true,true] got [false,true,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) after three union merges already in its history and a fourth made by the landing itself the worker lands: no fork-point false positive -- expected [true,null,true,true] got [false,true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) after three union merges already in its history and a fourth made by the landing itself the worker lands: no fork-point false positive -- expected [true,null,true,true] got [false,true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T22:59:15.095Z"
+ }
+]

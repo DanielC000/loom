@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2995-a-main-latch-read-at-boot-is-not-armed-at-the-key-its-own-scalar-field-recorded",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own",
+  "check": "(reboot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected [\"4df5b1a43b960adf85f9291f\",\"7755b58c04cfd92fc7261bba\"] got [\"4df5b1a43b960adf85f9291f\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(reboot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected [\"3d6fa3a4eae01c49aa42b91e\",\"c6aad7e394564b151e0cb1c2\"] got [\"c6aad7e394564b151e0cb1c2\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(reboot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected [\"3524ea63acad91d3e7fc0b1c\",\"4d992eb45ca86f0eab7bf743\"] got [\"3524ea63acad91d3e7fc0b1c\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5cc8c6c41815c2f8b5b3483627534a20616d8fc4",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T11:18:21.897Z"
+ }
+]

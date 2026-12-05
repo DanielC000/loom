@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  ws-fleet-refuses-a-connection-past-the-cap  the 65th simultaneous /ws/fleet connection is closed 1013 with 'too many fleet connections' and never receives hello, existing sockets keep working, and a freed slot admits a new one  (6 checks, 11072ms)
+        x the connection past the cap is closed 1013 with the reason -- expected {"code":1013,"reason":"too many fleet connections"} got null
+        x and was never greeted -- expected [] got [{"t":"hello","v":1}]
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped
+
+--- stderr ---
+(node:7572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

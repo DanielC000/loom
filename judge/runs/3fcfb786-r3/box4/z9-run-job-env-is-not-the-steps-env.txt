@@ -1,0 +1,226 @@
+RAM-GATE MemAvailable=11410948KB min=2621440KB waited=0s at 2026-12-05T19:43:22.425Z
+PASS request: a valid cargo request is accepted
+PASS request: a valid workspace cargo request is accepted
+PASS request: a valid scenarios request is accepted
+PASS request: cargo with neither packages nor workspace refused
+PASS request: cargo with both packages and workspace refused
+PASS request: workspace false refused
+PASS request: a crate name with a shell metacharacter refused
+PASS request: an uppercase crate name refused
+PASS request: a repeated crate refused
+PASS request: an empty package list refused
+PASS request: 17 packages refused
+PASS request: a test filter that is an option refused
+PASS request: a test filter with a space refused
+PASS request: an expectTests name with a slash refused
+PASS request: shards in cargo mode refused
+PASS request: mutants in cargo mode refused
+PASS request: scenarios in cargo mode refused
+PASS request: a cargo-only key in scenarios mode refused (packages)
+PASS request: a cargo-only key in scenarios mode refused (expectTests)
+PASS request: a cargo-only key in full mode refused
+PASS request: target in cargo mode refused
+PASS request: scenarios without a target refused
+PASS request: an unknown target refused
+PASS request: scenarios mode without ids refused
+PASS request: a scenario id that is an option refused
+PASS request: 49 scenario ids refused (48 fit a job's cap)
+PASS request: shards in scenarios mode refused
+PASS request: wholeControl in scenarios mode refused
+PASS request: an unknown mode names the modes
+PASS request: the existing full and mutants requests are still accepted
+PASS plan: cargo plans one job per os, named by os and mode only
+PASS plan: cargo jobs run on the pinned runners and carry a timeout
+PASS plan: a workspace job carries workspace and no packages
+PASS plan: scenarios plans one job per os, named by os and mode only
+PASS plan: scenarios jobs carry the target and the exact ids
+PASS plan: no job name carries a crate, a filter or a scenario id
+PASS plan: a single-os cargo request plans one job
+PASS steps: a cargo job is one step into <name>.txt
+PASS steps: cargo test always carries --locked
+PASS steps: the packages become -p flags in request order
+PASS steps: a package job has no --workspace
+PASS steps: a workspace job passes --workspace and no -p
+PASS steps: the test filter comes after a lone -- and every cargo flag before it
+PASS steps: a cargo job runs with LOOM_TEST_NO_SKIP=1
+PASS steps: no other job gets LOOM_TEST_NO_SKIP
+PASS steps: cargo test runs every test binary even after one fails (--no-fail-fast, before the --), so a red run still reports every crate
+PASS steps: no filter, no --
+PASS steps: cargo output is colourless and progress-free so no escape code hides a path from the scrubber
+PASS steps: the cargo test cap is under the job's timeout
+PASS steps: a target-rust scenarios job builds first, then judges
+PASS steps: a failed Rust build stops the job before the judge
+PASS steps: the judge gets the exact ids and one shard process
+PASS steps: a target-rust judge step sets JUDGE_TARGET=rust
+PASS steps: JUDGE_DAEMON_CMD is a JSON array naming the built binary
+PASS steps: the binary is loom.exe on win32 and loom elsewhere
+PASS steps: a target-ts scenarios job is one judge step with no Rust env and no cargo
+PASS steps: the box's target-less scenarios job is the same as target ts
+PASS cargo-log: a run with passing tests and no expectation is clean
+PASS cargo-log: totals are summed over every test result line
+PASS cargo-log: a log with no test result line is refused
+PASS cargo-log: 0 tests run is refused
+PASS cargo-log: an expected test that ran ok is accepted
+PASS cargo-log: an expected test that never ran is refused by name
+PASS cargo-log: an expected test that is ignored is refused and says ignored
+PASS cargo-log: a red run is not a problem: an expected test that FAILED is a verdict, not a refusal
+PASS cargo-log: the failed test names are listed in full
+PASS cargo-log: a log with CRLF line ends is read the same
+PASS cargo-log: a want that is only a prefix of a test name never ran
+PASS cargo-log: a want that is a suffix inside a name, not on a :: boundary, never ran
+PASS cargo-log: a different module's test never satisfies a want naming a module that has no such test
+PASS cargo-log: a leaf in two modules is refused as ambiguous, naming both tests
+PASS cargo-log: the exact full path of one of those tests is accepted
+PASS cargo-log: a module-qualified tail of the full path is accepted
+PASS cargo-log: an unambiguous leaf is accepted
+PASS cargo-log: a want whose path matches tests in two crate binaries is refused as ambiguous, naming both binaries
+PASS cargo-log: a Windows .exe binary header is read the same
+PASS cargo-log: the same path twice in ONE crate binary is not ambiguous
+PASS cargo-log: a FAILED should_panic test is listed by name in the failed tests
+PASS cargo-log: a should_panic test is found by an expected name
+PASS cargo-log: one test name printed by two test binaries is one test, not ambiguous
+PASS cargo-log: a test with ignored in its name that ran ok is not ignored
+PASS make-snapshot: a cargo and a scenarios request each make a snapshot
+PASS collect: a complete cargo run is collected
+PASS collect: SUMMARY names the cargo scope
+PASS collect: SUMMARY gives each cargo job's test counts
+PASS collect: SUMMARY gives each cargo job's recorded link capabilities
+PASS collect: every collected cargo path is far under the 200-character limit
+PASS collect: a cargo job that ran 0 tests is refused and writes nothing
+PASS collect: an expected test that never ran is refused
+PASS collect: an expected test that is ignored is refused and says so
+PASS collect: a red cargo job is collected, not refused, so a mutant's kill is citable
+PASS collect: SUMMARY gives the red job's EXIT and the full names of its failed tests
+PASS collect: a job the hard cap killed is collected for its log and flagged incomplete, never refused as a log with no test result
+PASS collect: a cargo log with no test result line is refused
+PASS collect: a complete Rust scenarios run is collected
+PASS collect: SUMMARY names the scenarios scope
+PASS collect: a Rust scenarios job without its cargo build log is refused
+PASS collect: a cargo build log with no EXIT= line is refused
+PASS collect --tree --request: a complete run is collected
+PASS collect --tree --request: SUMMARY names the scope, the plan and the tests, and says where the plan came from
+PASS collect --tree --request: the cargo checks run (0 tests refused)
+PASS collect --tree --request: the cargo checks run (a never-run expected test refused)
+PASS collect --tree --request: a planned job that is absent is refused
+PASS collect --tree --request: a request naming another source tree is refused
+PASS collect --tree --request: provenance of another source tree is still refused
+PASS collect: --request is a usage error with --snapshot
+PASS collect: --request with no file is a usage error
+PASS request: expectOses naming an os of the request is accepted
+PASS request: expectOses naming an os the request does not run refused
+PASS request: expectOses without expectTests refused
+PASS request: an empty or repeated expectOses refused
+PASS request: expectOses in scenarios mode refused
+PASS collect --tree --request: with --expect-os windows, a Linux log without the Windows-only test is collected
+PASS collect --tree --request: SUMMARY names expectOses and that it came from the flag
+PASS collect --tree --request: without --expect-os, the same Linux log is refused
+PASS collect --tree --request: --expect-os windows still refuses a Windows log that lacks the test
+PASS request: an expectTests name of more than 80 characters is accepted
+PASS request: a testFilter name of more than 80 characters is accepted
+PASS request: a 200-character name is accepted and a 201-character one refused
+PASS cargo-log: a name of more than 80 characters is found in a log
+PASS collect --tree --request: a request carrying expectOses is refused, the flag is the way
+PASS collect: --expect-os without --request is a usage error
+PASS collect --tree --request: --expect-os naming an OS the request does not run is refused
+PASS collect --tree --request: a request with no sourceTree is refused
+PASS collect --snapshot: a job that received a workspace job where the plan names two packages is refused and writes nothing
+PASS collect --tree --request: the same swap is refused
+PASS collect --tree --request: provenance with no recorded job is refused
+PASS collect --tree --request: a job that ran on another runner than planned is refused
+PASS job-json: key order does not matter, a value does
+PASS provenance: records the JOB json the runner received, canonical
+PASS collect --tree without --request on a cargo download whose provenance records no job: SUMMARY says the cargo checks were NOT run
+PASS collect --tree without --request: a cargo job's recorded job is enough to refuse a log of 0 tests
+PASS collect --tree without --request: a clean cargo download is collected and its cargo checks are said to have run
+PASS collect --tree without --request: a scenarios job's recorded job is enough to demand the daemon line
+PASS collect --tree without --request on a scenarios download whose provenance records no job: SUMMARY says the daemon checks were NOT run
+PASS collect: a cargo job with EXIT != 0 and 0 FAILED is flagged ABORTED in SUMMARY
+PASS collect: a red job with a FAILED test is not flagged ABORTED
+PASS collect: a scenarios log that never names its daemon is refused
+PASS collect: a target-rust job whose log shows the TS daemon (the env never reached it) is refused
+PASS collect: a target-rust job that names another binary is refused
+PASS collect: a Windows backslash loom.exe path is accepted
+PASS collect: a target-rust job whose daemon is a command ending in the built binary (two elements) is refused
+PASS collect: a target-ts job whose log shows the Rust daemon is refused
+PASS collect: a target-ts job whose second daemon element is the built binary is refused
+PASS collect: a target-ts job showing the TS daemon is collected
+PASS run.mjs: a judging run names the target, the number of daemon elements and the daemon, the line collect reads
+PASS run.mjs --list prints only id<TAB>title lines, never the judge line (run-chunk.mjs and the selftests read those lines as ids)
+PASS run.mjs: with neither variable set a judging run names target=unset and the two-element TS daemon
+FAIL run-job: a target-rust scenarios job's cargo build step gets cargo's env and no judge env fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+RAM-GATE MemAvailable=11306784KB min=1KB waited=0s at 2026-12-05T19:43:28.154Z
+stub=cargo JUDGE_TARGET=unset JUDGE_DAEMON_CMD=unset LOOM_TEST_NO_SKIP=unset CARGO_TERM_COLOR=unset
+EXIT=0
+
+FAIL run-job: a target-rust scenarios job's judge child receives JUDGE_TARGET=rust and JUDGE_DAEMON_CMD naming the built binary RAM-GATE MemAvailable=11302172KB min=1KB waited=0s at 2026-12-05T19:43:28.213Z
+stub=judge JUDGE_TARGET=unset JUDGE_DAEMON_CMD=unset LOOM_TEST_NO_SKIP=unset CARGO_TERM_COLOR=unset
+EXIT=0
+
+PASS run-job: a target-ts scenarios job's judge child receives no JUDGE_TARGET and no JUDGE_DAEMON_CMD
+FAIL run-job: a cargo job's child receives LOOM_TEST_NO_SKIP=1 RAM-GATE MemAvailable=11238284KB min=1KB waited=0s at 2026-12-05T19:43:29.137Z
+stub=cargo JUDGE_TARGET=unset JUDGE_DAEMON_CMD=unset LOOM_TEST_NO_SKIP=unset CARGO_TERM_COLOR=unset
+EXIT=0
+
+PASS timeouts: windows-cargo (cargo) steps need at most 5700 s, its job allows 7200 s with 600 s kept for setup and sealing
+PASS timeouts: linux-cargo (cargo) steps need at most 5700 s, its job allows 7200 s with 600 s kept for setup and sealing
+PASS timeouts: windows-scenarios (scenarios rust) steps need at most 7800 s, its job allows 10800 s with 600 s kept for setup and sealing
+PASS timeouts: linux-scenarios (scenarios rust) steps need at most 7800 s, its job allows 10800 s with 600 s kept for setup and sealing
+PASS timeouts: windows-scenarios (scenarios ts) steps need at most 3900 s, its job allows 10800 s with 600 s kept for setup and sealing
+PASS timeouts: linux-scenarios (scenarios ts) steps need at most 3900 s, its job allows 10800 s with 600 s kept for setup and sealing
+PASS timeouts: linux-chunk-0-of-2 (chunk) steps need at most 19200 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: linux-chunk-1-of-2 (chunk) steps need at most 17100 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: linux-m1 (mutant) steps need at most 17100 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: linux-only (only) steps need at most 17100 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: the 48 scenarios a request may name fit one minute each in the judge cap
+PASS links: a refused directory symlink is recorded as failed (EPERM) and the file symlink is unaffected
+PASS privacy: a cargo-shaped line under the runner's home keeps its path tail, loses the home and the user name
+PASS privacy: a bare user name that survives scrubbing refuses the leg (exit 211) and leaves it out of the log
+PASS hard cap: gated-run --run-s kills a hung command and still writes its log with RUN-TIMEOUT and EXIT=124
+PASS hard cap: (POSIX) only the direct child is signalled, a grandchild may outlive it: noted, not asserted
+PASS links: the probe answers ok or failed for each link kind
+PASS links: the probe leaves nothing behind
+PASS links: an unusable scratch base is reported unavailable, never thrown
+PASS links: provenance records the file symlink and junction outcome and the Rust toolchain versions
+PASS workflow: the job timeout comes from the matrix with the old 350 as the default
+PASS workflow: the Rust toolchain is pinned once and installed for cargo and Rust-scenarios jobs only
+PASS workflow: a cargo job skips the pnpm install and build, every other job runs them
+PASS workflow: a cargo job does not ask setup-node for a pnpm cache it never fills (run 47529483355: the post step failed both cargo jobs)
+modes-selftest: 3 FAILED
+selftests: modes-selftest.mjs exit 1
+PASS  a genuine kill (red 2/2 on the same label, green 2/2 unmutated) is confirmed
+PASS  a flaky kill (passes alone against the mutant) is NOT confirmed: order-dependent, never survived
+PASS  a kill that reproduces 1 of 2 is unconfirmed
+PASS  a label mismatch is unconfirmed
+PASS  the label ignores the ` -- ` detail, so a changed value does not mismatch
+PASS  a non-assertion red alone (boot failure) is unconfirmed
+PASS  an unmutated red is unmutated-red even when the mutated runs reproduce
+PASS  an unmutated red wins over order-dependent
+PASS  all four runs always happen, serially, and are recorded
+PASS  decide with missing runs is unconfirmed, not confirmed
+PASS  the long label is 202 characters
+PASS  classify keeps a 202-char label whole and cuts only its detail
+PASS  a 202-char label killed by the same check every run confirms
+PASS  decideFromRuns confirms a linux-wsl red with linux-wsl controls
+PASS  decideFromRuns confirms runs with no host field (win32)
+PASS  a win32 green never validates a linux-wsl red
+PASS  a win32 control that is red does not condemn a linux-wsl kill
+PASS  --confirm defaults on, =off turns it off, anything else is an error
+PASS  the corpus has an id that is a substring of another (so the substring filter can over-select)
+PASS  negative control: --filter over-selects on that id
+PASS  --scenario-id selects exactly that scenario
+PASS  --scenario-id with an unknown id exits 2
+PASS  --scenario-id and --filter together exit 2
+PASS  a trailing --scenario-id with no value exits 2 (never selects everything)
+PASS  run-independent: --scenario-groups with --scenario-id exits 2
+PASS  run-independent: --scenario-id with --scenarios exits 2, and a trailing --scenario-id exits 2
+PASS  run-mutants.mjs: the baseline copy is removed at start, before it is first copied
+PASS  run-mutants.mjs: negative control: the same scan fails once the start-up removal is gone
+PASS  run-independent.mjs: the baseline copy is removed at start, before it is first copied
+PASS  run-independent.mjs: negative control: the same scan fails once the start-up removal is gone
+PASS  git ignores the baseline copy path
+
+confirm selftest green
+selftests: confirm-selftest.mjs exit 0
+selftests: 1 FAILED
+EXIT=1

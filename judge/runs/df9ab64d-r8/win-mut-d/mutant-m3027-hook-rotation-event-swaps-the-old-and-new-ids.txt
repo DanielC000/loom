@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript  a second SessionStart hook with a different engine session id moves the session's tracked engine session id, files exactly one engine_session_rotated event naming the old and new ids under the session as its own manager with no card, a repeat of the same id files none, a further rotation files another naming the previous one, and after a rotation the daemon measures context from the new engine session's transcript rather than the abandoned one  (13 checks, 9877ms)
+        x (3) the tracked id moved and exactly one event names the old and the new id -- expected ["engine-b-6016-mwz684h2-5",1,{"previousEngineSessionId":"2f5de72f-70ab-4c71-afa6-64323aad31c5","newEngineSessionId":"engine-b-6016-mwz684h2-5","projectId":"fbe4d5ac-1247-483c-8368-5fa3db7a5d33"}] got ["engine-b-6016-mwz684h2-5",1,{"previousEngineSessionId":"engine-b-6016-mwz684h2-5","newEngineSessionId":"2f5de72f-70ab-4c71-afa6-64323aad31c5","projectId":"fbe4d5ac-1247-483c-8368-5fa3db7a5d33"}]
+        x (5) the repeat filed nothing: the two events are first-to-second and second-to-third, in that order -- expected [{"previousEngineSessionId":"2f5de72f-70ab-4c71-afa6-64323aad31c5","newEngineSessionId":"engine-b-6016-mwz684h2-5","projectId":"fbe4d5ac-1247-483c-8368-5fa3db7a5d33"},{"previousEngineSessionId":"engine-b-6016-mwz684h2-5","newEngineSessionId":"engine-c-6016-mwz684hg-7","projectId":"fbe4d5ac-1247-483c got [{"previousEngineSessionId":"engine-b-6016-mwz684h2-5","newEngineSessionId":"2f5de72f-70ab-4c71-afa6-64323aad31c5","projectId":"fbe4d5ac-1247-483c-8368-5fa3db7a5d33"},{"previousEngineSessionId":"engine-c-6016-mwz684hg-7","newEngineSessionId":"engine-b-6016-mwz684h2-5","projectId":"fbe4d5ac-1247-483c
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:6016) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript: kept <home>\AppData\Local\Temp\judge-failures\hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-a-1795795417788.log
+
+EXIT=1

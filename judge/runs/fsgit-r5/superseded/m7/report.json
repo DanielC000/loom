@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2166-a-batch-candidate-cut-from-another-lineage-is-not-set-aside-before-assembly",
+  "firstPass": "killed",
+  "scenario": "merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest",
+  "check": "(D) the stray is left to its own confirm with a reason naming the divergence, that recycling cannot clear it, and a fresh worker -- [{\"workerSessionId\":\"303e3870-6144-44f7-8398-443bcd091ce7\",\"reason\":",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(D) the stray is left to its own confirm with a reason naming the divergence, that recycling cannot clear it, and a fresh worker -- [{\"workerSessionId\":\"8ae7a87d-a1c2-479e-9d89-77ca8ec8cda6\",\"reason\":",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(D) the stray is left to its own confirm with a reason naming the divergence, that recycling cannot clear it, and a fresh worker -- [{\"workerSessionId\":\"495b4eb6-a748-435b-8789-340f33846562\",\"reason\":",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "13620a3c0692f3cb403329162a736c94a492c8c9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ }
+]

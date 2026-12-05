@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=3034468KB min=2621440KB waited=11s at 2026-12-05T13:19:39.691Z
+control-unmutated -> tools/scrub-selftest.mjs: exit 0, 0 FAIL line(s), green as expected
+control-unmutated -> ci/selftest.mjs: exit 0, 0 FAIL line(s), green as expected
+m5100-a-name-is-matched-as-a-raw-pattern: edit of lib/scrub.mjs
+  -const wholeName = (n) => `(?<![A-Za-z])${escapeRe(n)}(?![A-Za-z])`;
+  +const wholeName = (n) => `(?<![A-Za-z])${n}(?![A-Za-z])`;
+m5100-a-name-is-matched-as-a-raw-pattern -> tools/scrub-selftest.mjs: exit 1, 2 FAIL line(s), killed by an assertion
+    FAIL  a configured name with a regex metacharacter is matched literally: `a.b` scrubs `a.b` and keeps `axb`
+    FAIL  a configured name with an unbalanced parenthesis does not throw and is scrubbed: `j(k`
+m5101-only-a-dot-of-a-name-is-escaped: edit of lib/scrub.mjs
+  -const wholeName = (n) => `(?<![A-Za-z])${escapeRe(n)}(?![A-Za-z])`;
+  +const wholeName = (n) => `(?<![A-Za-z])${n.replaceAll(".", "[.]")}(?![A-Za-z])`;
+m5101-only-a-dot-of-a-name-is-escaped -> tools/scrub-selftest.mjs: exit 1, 1 FAIL line(s), killed by an assertion
+    FAIL  a configured name with an unbalanced parenthesis does not throw and is scrubbed: `j(k`
+m5102-the-tree-scan-reads-only-utf8: edit of ci/check-public.mjs
+  -    if (!viewsOf(fs.readFileSync(f)).some((v) => nameRe.test(v))) continue;
+  +    if (!nameRe.test(fs.readFileSync(f).toString("utf8").toLowerCase())) continue;
+m5102-the-tree-scan-reads-only-utf8 -> ci/selftest.mjs: exit 1, 1 FAIL line(s), killed by an assertion
+    FAIL check-public --tree: a UTF-16LE file naming the user is refused too, and a clean sibling is not 
+m5103-a-hex-only-name-is-accepted: edit of lib/scrub.mjs
+  -export const isBareName = (n) => typeof n === "string" && n.length >= 3 && n.length <= 64 && SAFE_NAME.test(n) && !/[\s,;]/.test(n) && !/^[a-f]+$/i.test(n);
+  +export const isBareName = (n) => typeof n === "string" && n.length >= 3 && n.length <= 64 && SAFE_NAME.test(n) && !/[\s,;]/.test(n);
+m5103-a-hex-only-name-is-accepted -> tools/scrub-selftest.mjs: exit 1, 1 FAIL line(s), killed by an assertion
+    FAIL  isBareName refuses a name made only of the letters a-f in any case (it would match inside a hex sha), through the exit-2 refusal, never echoed; extraBareNames drops it
+m5104-the-hex-only-refusal-is-case-sensitive: edit of lib/scrub.mjs
+  -export const isBareName = (n) => typeof n === "string" && n.length >= 3 && n.length <= 64 && SAFE_NAME.test(n) && !/[\s,;]/.test(n) && !/^[a-f]+$/i.test(n);
+  +export const isBareName = (n) => typeof n === "string" && n.length >= 3 && n.length <= 64 && SAFE_NAME.test(n) && !/[\s,;]/.test(n) && !/^[a-f]+$/.test(n);
+m5104-the-hex-only-refusal-is-case-sensitive -> tools/scrub-selftest.mjs: exit 1, 1 FAIL line(s), killed by an assertion
+    FAIL  isBareName refuses a name made only of the letters a-f in any case (it would match inside a hex sha), through the exit-2 refusal, never echoed; extraBareNames drops it
+EXIT=0

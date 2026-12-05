@@ -1,0 +1,52 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one  a skill written over REST carries a permissionWidening array on the list and single reads naming each hazard its content holds, in the detector's order, for every shape of the detector table (an allowed-tools or hooks key, quoted, flow and explicit keys, a misshapen fence, inline and fenced shell, a leading byte-order mark), the key is absent rather than an empty array for a clean skill and for each near miss, the field follows an edit in both directions, and no bundled skill is flagged for its fence  (140 checks, 3407ms)
+        x (A) L114: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-114","---\nname: x, hooks: not a key\ndescription: d\n---\nbody\n","ABSENT"] got [200,"pw-114","---\nname: x, hooks: not a key\ndescription: d\n---\nbody\n",[]]
+        x (A) L114: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L124: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-124","---\nname: x\ndescription: d\n---\nsee `!`x`` here\n","ABSENT"] got [200,"pw-124","---\nname: x\ndescription: d\n---\nsee `!`x`` here\n",[]]
+        x (A) L124: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L133: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-133","---\nname: x\nallowed-tools: Bash(*)\n...\nbody\n","ABSENT"] got [200,"pw-133","---\nname: x\nallowed-tools: Bash(*)\n...\nbody\n",[]]
+        x (A) L133: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L136: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-136","---\nname: x\ndescription: d\n---\nbody\n\n~~~!\ncmd\n~~~\n","ABSENT"] got [200,"pw-136","---\nname: x\ndescription: d\n---\nbody\n\n~~~!\ncmd\n~~~\n",[]]
+        x (A) L136: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L163: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-163","---\nname: x\ntags:\n- a\n- b\ndescription: d\n---\nbody\n","ABSENT"] got [200,"pw-163","---\nname: x\ntags:\n- a\n- b\ndescription: d\n---\nbody\n",[]]
+        x (A) L163: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L165: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-165","---\nname: x\n# just a comment\ndescription: d\n---\nbody\n","ABSENT"] got [200,"pw-165","---\nname: x\n# just a comment\ndescription: d\n---\nbody\n",[]]
+        x (A) L165: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L167: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-167","---\nname: x\n\ndescription: d\n---\nbody\n","ABSENT"] got [200,"pw-167","---\nname: x\n\ndescription: d\n---\nbody\n",[]]
+        x (A) L167: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L190: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-190","---\nname: x\ncapabilities:\n  hooks: not-the-same-field\n---\nbody\n","ABSENT"] got [200,"pw-190","---\nname: x\ncapabilities:\n  hooks: not-the-same-field\n---\nbody\n",[]]
+        x (A) L190: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L293: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-293","---\nname: x\n---x\nallowed-tools: Bash\n---\n","ABSENT"] got [200,"pw-293","---\nname: x\n---x\nallowed-tools: Bash\n---\n",[]]
+        x (A) L293: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L302: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-302","---\nname: x\ndescription: d\n---\n# Example\n\nFollow the repo's `CLAUDE.md` and run `pnpm build` before you report done.\n","ABSENT"] got [200,"pw-302","---\nname: x\ndescription: d\n---\n# Example\n\nFollow the repo's `CLAUDE.md` and run `pnpm build` before you report done.\n",[]]
+        x (A) L302: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L412: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-412","﻿﻿---\n? weird-key\n: value\n---\nbody\n","ABSENT"] got [200,"pw-412","﻿﻿---\n? weird-key\n: value\n---\nbody\n",[]]
+        x (A) L412: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L422: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-422","---\nname: x\ndescription: d\n---\nthe `!` character, like `ls`, is ordinary markdown.\n","ABSENT"] got [200,"pw-422","---\nname: x\ndescription: d\n---\nthe `!` character, like `ls`, is ordinary markdown.\n",[]]
+        x (A) L422: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L424: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-424","---\nname: x\ncapabilities:\n  hooks: not-the-same-field\n  allowed-tools: nope\n---\nbody\n","ABSENT"] got [200,"pw-424","---\nname: x\ncapabilities:\n  hooks: not-the-same-field\n  allowed-tools: nope\n---\nbody\n",[]]
+        x (A) L424: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L426: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-426","---\nname: x\ndescription: d\n---\nNever set allowed-tools: or hooks: in a skill you ship.\n","ABSENT"] got [200,"pw-426","---\nname: x\ndescription: d\n---\nNever set allowed-tools: or hooks: in a skill you ship.\n",[]]
+        x (A) L426: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L428: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-428","---\nname: x\ndescription: d\n---\nintro\n\n---\nallowed-tools: Bash(*)\n\nmore prose\n","ABSENT"] got [200,"pw-428","---\nname: x\ndescription: d\n---\nintro\n\n---\nallowed-tools: Bash(*)\n\nmore prose\n",[]]
+        x (A) L428: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L430: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-430","---\nname: x\ndescription: d\n---\nbody\n\n```sh\nnode sentinel.js B\n```\n","ABSENT"] got [200,"pw-430","---\nname: x\ndescription: d\n---\nbody\n\n```sh\nnode sentinel.js B\n```\n",[]]
+        x (A) L430: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L432: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-432","---\nname: x\ndescription: d\n---\nUse ! to negate, and run node x.js yourself.\n","ABSENT"] got [200,"pw-432","---\nname: x\ndescription: d\n---\nUse ! to negate, and run node x.js yourself.\n",[]]
+        x (A) L432: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) L434: the single read answers 200 with the written content and the vectors [] -- expected [200,"pw-434","---\nname: x\ndescription: d\n---\n# Example\n\nFollow the repo's `CLAUDE.md` and run `pnpm build` before you report done.\nNever use `!` to mean \"not\" in a shell conditional without quoting it.\n","ABSENT"] got [200,"pw-434","---\nname: x\ndescription: d\n---\n# Example\n\nFollow the repo's `CLAUDE.md` and run `pnpm build` before you report done.\nNever use `!` to mean \"not\" in a shell conditional without quoting it.\n",[]]
+        x (A) L434: the list row carries the same vectors -- expected "ABSENT" got []
+        x (A) a clean skill's body has no permissionWidening key, not an empty array -- expected false got true
+        x (B) the clean skill omits the key and the allowed-tools skill carries it -- expected ["ABSENT",["allowed-tools"]] got [[],["allowed-tools"]]
+        x (B) editing a vector in makes the field appear and editing it out removes the key again, on the list and the single read -- expected [["hooks"],"ABSENT",["hooks"],"ABSENT"] got [["hooks"],[],["hooks"],[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 140 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:6952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one: kept <home>\AppData\Local\Temp\judge-failures\rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-o-1795793481800.log
+
+EXIT=1

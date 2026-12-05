@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:67 merge_batch: went pending (op 5e035b73-c907-4c78-a052-c60002691f7d) 421ms
+        > callSettled b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:74 merge_batch: went pending (op d04326a5-028b-4047-978f-d18a3678f537) 370ms
+        > callSettled b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:79 merge_batch: went pending (op c5f75e61-521e-48ba-82da-5dc08470dd54) 368ms
+        > callSettled b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:82 merge_batch: went pending (op 95241e10-0f8a-4790-a5a3-894ae8e9b3f9) 353ms
+FAIL  db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched  a first-sight batch on a branch other than the resolvable default seeds the watermark from it with one low event and one nudge that a repeat does not renew, and a batch over an unreadable watermark row is refused with the row left byte for byte while the same batch lands once a valid row is back  (9 checks, 151574ms)
+        x a batch over an unreadable watermark row is refused with nothing landed, flagged as that, each candidate named, and the row left byte for byte -- expected [false,0,true,["5da57f1b-c63d-410e-9762-5b8e421d041d","7b283326-f2d0-4cc4-b4da-dd1bf7412aaf"],"not json at all"] got [false,0,false,["5da57f1b-c63d-410e-9762-5b8e421d041d","7b283326-f2d0-4cc4-b4da-dd1bf7412aaf"],"not json at all"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:29060) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corr-1796127317922.log
+
+EXIT=1

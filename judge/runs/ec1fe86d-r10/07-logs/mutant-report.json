@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3846-a-redirect-interrupts-a-worker-whose-stop-is-under-way",
+  "firstPass": "killed",
+  "scenario": "pty-redirect-to-a-worker-being-stopped-writes-no-escape-and-delivers-nothing-while-a-redirect-to-a-busy-worker-not-being-stopped-writes-one",
+  "check": "the stopping worker was sent no bare ESC byte and the control worker exactly one -- expected [0,1] got [1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the stopping worker was sent no bare ESC byte and the control worker exactly one -- expected [0,1] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the stopping worker was sent no bare ESC byte and the control worker exactly one -- expected [0,1] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "134530a01f17740f53ab71acfdb169537bdd0f87",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T13:58:33.376Z"
+ }
+]

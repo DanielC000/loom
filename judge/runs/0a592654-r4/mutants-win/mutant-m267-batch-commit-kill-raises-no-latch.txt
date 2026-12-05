@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (2 checks, 167715ms)
+        x the unconfirmed kill raised one latch -- expected 1 got 0
+        ! TypeError: Cannot read properties of undefined (reading 'repoPath') |     at Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/4ac2e551b438/judge/scenarios/merge-quarantine.mjs:395:92) |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/4ac2e551b438/judge/lib/runner.mjs:278:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:21416) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-batch-candidate-commit-raise: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-batch-candidate-commit-raise-1796003220057.log
+
+EXIT=1

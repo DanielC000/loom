@@ -1,0 +1,17 @@
+sourceTree=3466db79ffdaf227eadd1f582ffe066461f7772b
+snapshotTree=4d1b83879479894d59ed1e77c14f90a0cc8ec916
+jobsPlanned=7
+mode=mutants
+tag=07d5f8b9-win
+oses=windows
+mutantsRun=m00-control-identity,m2191-a-recycle-never-sweeps-the-sibling-sessions,m2192-a-landing-never-sweeps-the-sibling-sessions,m2193-the-sweep-keeps-the-siblings-and-retires-the-kept-session,m2194-the-sweep-marks-the-sibling-exited-without-stopping-its-engine,m4701-resume-ignores-the-task-claim-of-another-live-worker,m4702-resume-ignores-the-task-claim-of-another-live-worker-sequence
+coverage=PARTIAL, the listed mutants only
+complete=yes
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=577f5c6cc004175c97f441e1ec21f19a1cce2ff6	run=47397604091.1
+windows-m2191-a-recycle-never-sweeps-the-sibling-sessions	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=577f5c6cc004175c97f441e1ec21f19a1cce2ff6	run=47397604091.1
+windows-m2192-a-landing-never-sweeps-the-sibling-sessions	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=577f5c6cc004175c97f441e1ec21f19a1cce2ff6	run=47397604091.1
+windows-m2193-the-sweep-keeps-the-siblings-and-retires-the-kept-session	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=577f5c6cc004175c97f441e1ec21f19a1cce2ff6	run=47397604091.1
+windows-m2194-the-sweep-marks-the-sibling-exited-without-stopping-its-engine	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=577f5c6cc004175c97f441e1ec21f19a1cce2ff6	run=47397604091.1
+windows-m4701-resume-ignores-the-task-claim-of-another-live-worker	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=577f5c6cc004175c97f441e1ec21f19a1cce2ff6	run=47397604091.1
+windows-m4702-resume-ignores-the-task-claim-of-another-live-worker-sequence	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=577f5c6cc004175c97f441e1ec21f19a1cce2ff6	run=47397604091.1

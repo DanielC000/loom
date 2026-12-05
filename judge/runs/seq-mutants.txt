@@ -1,0 +1,53 @@
+# m500-m508 kill evidence, final tree (node judge/mutants/run-mutants.mjs --only <id> --log-dir)
+OK   m500-seq-blocks-cycle-allowed  exit=1  killed by seq-board-state-machine: x board seed 101: the live blockedBy set is the declared blockers plus the card a deferral waits on (held 21/22 steps) -- first violated at step 12 (b  28s
+OK   m501-seq-version-bumps-on-any-write  exit=1  killed by seq-board-state-machine: x board seed 101: the version never decreases and moves by exactly one when the title or body changed (held 5/6 steps) -- first violated at step 5 (mo  27s
+OK   m502-seq-agent-clears-owner-hold  exit=1  killed by seq-board-state-machine: x board seed 101: the card's lane, priority, hold, deferral and title match the model (held 37/38 steps) -- first violated at step 20 (unhold-denied:   28s
+OK   m503-seq-gate-cap-plus-one  exit=1  killed by seq-gate-queue: x gates seed 20261122: running ops never exceed the cap (held 5/6 steps) -- first violated at step 2 (fire: run_gate from worker 2 (red) on a new comm  196s
+OK   m505-seq-any-hostname-counts-as-loopback  exit=1  killed by mcp-conformance-suite: x golden loom-tasks -- mcp-conformance-suite.loom-tasks.json  34s
+OK   m506-seq-mcp-mount-issues-session-ids  exit=1  killed by mcp-protocol-edges: x a notification is accepted with 202 and no body -- expected [202,""] got [400,"{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32000,\"message\":\"Bad Req  7s
+
+6/6 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+OK   m504-seq-live-worker-claim-ignored  exit=1  killed by seq-session-lifecycle: x sessions seed 20261111: a spawn on a task whose live worker is not the cached spawn is refused naming that worker, and starts nothing (held 0/1 step  179s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+OK   m507-seq-gate-cancel-is-a-noop  exit=1  killed by seq-gate-queue: x gates seed 20261122: cancelling an op that is still queued answers cancelled for the queued phase (held 0/1 steps) -- first violated at step 3 (canc  205s
+OK   m508-seq-merge-never-reuses-the-self-check  exit=1  killed by seq-gate-queue: x gates seed 20261122: the merge of a branch whose head just passed its own run_gate reports the self-check it reused and ran no gate (held 0/1 steps)  204s
+
+2/2 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+
+# first failing assertions per mutant
+## mutant-m500-seq-blocks-cycle-allowed
+        x board seed 101: the live blockedBy set is the declared blockers plus the card a deferral waits on (held 21/22 steps) -- first violated at step 12 (blockers-cycle: t1 = [t2] (closes a cycle)): {"got":["f6cb30d8-7b04-4235-8cdc-3c7c4ff82b1b"],"want":[]} | trace: create: feat(judge): t1 blockedBy[] via rest ; create: feat(
+        x board seed 101: the stored dependency graph has no cycle (held 10/11 steps) -- first violated at step 12 (blockers-cycle: t1 = [t2] (closes a cycle)): [["d5aa6fb7-a8c7-4e9e-8498-27f3e6c2cf1d",["f6cb30d8-7b04-4235-8cdc-3c7c4ff82b1b"]],["f6cb30d8-7b04-4235-8cdc-3c7c4ff82b1b",["d5aa6fb7-a8c7-4e9e-8498-27f3e6c2cf1d"]]] | t
+## mutant-m501-seq-version-bumps-on-any-write
+        x board seed 101: the version never decreases and moves by exactly one when the title or body changed (held 5/6 steps) -- first violated at step 5 (move: t1 -> review via mcp): {"old":1,"now":2,"changed":false} | trace: create: feat(judge): t1 blockedBy[] via rest ; create: feat(judge): t2 blockedBy[] via rest ; title-co
+        x board seed 102: the version never decreases and moves by exactly one when the title or body changed (held 1/2 steps) -- first violated at step 3 (blockers: t2 = [t1]): {"old":1,"now":2,"changed":false} | trace: create: feat(judge): t1 blockedBy[] via rest ; create: feat(judge): t2 blockedBy[] via rest ; blockers: t2 = 
+## mutant-m502-seq-agent-clears-owner-hold
+        x board seed 101: the card's lane, priority, hold, deferral and title match the model (held 37/38 steps) -- first violated at step 20 (unhold-denied: t1 (held by the owner)): {"got":["review","p0",false,null,true,null,"feat(judge): t1-v2"],"want":["review","p0",true,"human",true,null,"feat(judge): t1-v2"]} | trace: hold-
+        x board seed 101: a refused write leaves the record untouched (held 4/5 steps) -- first violated at step 20 (unhold-denied: t1 (held by the owner)): record changed | trace: hold-agent: t1 ; defer: t1 with a reason ; defer-until: t2 until t1 ; blockers-cycle: t1 = [t2] (closes a cycle) ; release: t2 ; unhold-owner: t1 ; t
+## mutant-m503-seq-gate-cap-plus-one
+        x gates seed 20261122: running ops never exceed the cap (held 5/6 steps) -- first violated at step 2 (fire: run_gate from worker 2 (red) on a new commit): {"cap":1,"running":2} | trace: fire: run_gate from worker 2 (red) on a new commit ; cancel-queued: cancel the queued run op of worker 2 ; drain: wait for 2 ops to sett
+        x gates seed 20261122: an op beyond the cap waits in the queue (held 0/1 steps) -- first violated at step 2 (fire: run_gate from worker 2 (red) on a new commit): {"opId":"ce1f9f99-88ea-4b55-9316-7e50d6c78580","kind":"run","worker":{"i":2,"w":{"id":"df7c31f7-be3d-48d7-bdd2-7c0b920ea1a1","task":{"id":"1eb553cf-0946-4529-a9
+## mutant-m505-seq-any-hostname-counts-as-loopback
+        x golden loom-tasks -- mcp-conformance-suite.loom-tasks.json
+        x golden loom-orchestration -- mcp-conformance-suite.loom-orchestration.json
+## mutant-m506-seq-mcp-mount-issues-session-ids
+        x a notification is accepted with 202 and no body -- expected [202,""] got [400,"{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32000,\"message\":\"Bad Request: Server not initialized\"},\"id\":null}"]
+        x an unknown method is a JSON-RPC -32601 inside HTTP 200 -- expected [{"code":-32601,"message":"Method not found"}] got [{"code":-32000,"message":"Bad Request: Server not initialized"}]
+## mutant-m507-seq-gate-cancel-is-a-noop
+        x gates seed 20261122: cancelling an op that is still queued answers cancelled for the queued phase (held 0/1 steps) -- first violated at step 3 (cancel-queued: cancel the queued run op of worker 2): {"outcome":"not_found"} | trace: fire: run_gate from worker 2 (red) on a new commit ; cancel-queued: cancel the queued run
+        x gates seed 20261122: every op reads the outcome its command, its cancel answer and its branch colour predict (held 4/5 steps) -- first violated at step 13 (drain: wait for 2 ops to settle): {"kind":"run","got":"reject","want":"cancelled","red":true,"cancel":"not_found"} | trace: fire: run_gate from worker 2 (red) on a 
+## mutant-m508-seq-merge-never-reuses-the-self-check
+        x gates seed 20261122: the merge of a branch whose head just passed its own run_gate reports the self-check it reused and ran no gate (held 0/1 steps) -- first violated at step 9 (merge-reuse: confirm worker 0's merge after its own green run_gate): {"merged":true,"opId":"c7d60f84-af34-4f34-a91e-d82e2f5c8340","warning":"t
+        x gates seed 20261122: that merge adds exactly one gate_history row, a merge row that records no gate run, and lands one commit (held 0/1 steps) -- first violated at step 9 (merge-reuse: confirm worker 0's merge after its own green run_gate): {"rowsBefore":2,"mainBefore":1,"reuseRow":{"id":"a752c730-9410-442b-9e6b-192294
+
+# m505: the golden rows that flipped (golden -, mutant +)
+      ],
+      "dns-rebinding-protection/localhost-host-rebinding-rejected": [
+  -     "SUCCESS",
+  -     null
+  +     "FAILURE",
+--
+      ],
+      "dns-rebinding-protection/localhost-host-rebinding-rejected": [
+  -     "SUCCESS",

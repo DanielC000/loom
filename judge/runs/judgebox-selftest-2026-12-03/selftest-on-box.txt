@@ -1,0 +1,105 @@
+# judge/ci/selftest.mjs run ON the box under box-lane.sh (commit 1db5301af817fd95106bd3b1aa4132dbc4d541f8), from a git-archive copy in a r- folder that was deleted afterwards (the final ls shows the folder gone)
+LANE-HELD lane 0 after 0s
+RAM-OK MemAvailable 11194292 kB >= 6815744 kB
+RUN-START lane
+PASS request: a valid full request is accepted
+PASS request: unknown key refused
+PASS request: prototype key as an os refused (toString)
+PASS request: prototype key as an os refused (__proto__)
+PASS request: chunks without 0 refused
+PASS request: chunks without 0 accepted with skipPreflight
+PASS request: skipPreflight with chunks containing 0 refused
+PASS request: skipPreflight false refused
+PASS request: skipPreflight without chunks refused
+PASS request: shards in mutants mode refused
+PASS request: bad tag refused
+PASS request: repeated os refused
+PASS plan: an exact mutant id plans (control + 1)
+PASS plan: a bare prefix without * matches nothing
+PASS plan: prefix* expands to the whole family, not a substring match
+PASS plan: a mutants request with no mutant runnable on a requested OS refused
+PASS check-public: a clean directory passes
+PASS check-public: a UTF-8 hit refused
+PASS check-public: a UTF-16LE hit refused
+PASS check-public: an odd-offset UTF-16LE hit refused
+PASS check-public: a NUL-interleaved hit refused
+PASS check-public: a non .txt/.json file refused
+PASS check-public: a scrub refusal line refused
+PASS check-public: an empty directory refused
+PASS make-snapshot: builds the snapshot
+PASS make-snapshot: the commit is parentless
+PASS make-snapshot: differs from the tip by the request file only
+PASS make-snapshot: author and committer dates are +0000
+PASS make-snapshot: not signed
+PASS make-snapshot: an existing branch refused
+PASS make-snapshot: a request carrying sourceTip refused
+PASS make-snapshot: a tip that already holds the request file refused (no second file name may change)
+PASS make-snapshot: a refusal leaves no branch behind
+PASS collect: a complete run is collected
+PASS collect: same-named files of different jobs both survive
+PASS collect: SUMMARY says the run is complete
+PASS collect: SUMMARY says whether the preflight ran
+PASS collect: SUMMARY names what was run
+PASS collect: an existing destination is refused, not overwritten
+PASS collect: a missing planned job refused
+PASS collect: a refusal writes nothing
+PASS collect: an extra job refused
+PASS collect: a planned job without a log refused
+PASS collect: a wrong checked-out tree refused
+PASS collect: a wrong source tree refused
+PASS collect: a commit that is not a snapshot refused
+PASS collect: a snapshot carrying a change beyond the request file refused
+PASS collect: a log with no EXIT= line (RAM-GATE only) refused
+PASS collect: a missing chunk-0 preflight refused
+PASS collect: a chunk-0 preflight with no EXIT= line refused
+PASS collect: an interrupted job is collected but the run is flagged incomplete and exits non-zero
+PASS collect: a file outside every planned job's folder refused
+PASS collect: --tree with the right tree is collected and says completeness is unchecked
+PASS collect: --tree with a wrong tree refused
+PASS ssh-args: a plain full run is accepted with 8 shards
+PASS ssh-args: --scenarios is accepted
+PASS ssh-args: --only is accepted
+PASS ssh-args: --shards with --chunks is accepted
+PASS ssh-args: a short commit refused
+PASS ssh-args: an uppercase commit refused
+PASS ssh-args: a ref name instead of a sha refused
+PASS ssh-args: an option-shaped host refused
+PASS ssh-args: a missing --out refused
+PASS ssh-args: an unknown flag refused
+PASS ssh-args: a prototype key as a flag refused
+PASS ssh-args: a repeated flag refused
+PASS ssh-args: a flag without a value refused
+PASS ssh-args: --scenarios with a shell metacharacter refused
+PASS ssh-args: --only with a space refused
+PASS ssh-args: --mutants with a shell metacharacter refused
+PASS ssh-args: --max-wait takes a positive integer only
+PASS ssh-args: --scenarios and --only together refused
+PASS ssh-args: --scenarios and --mutants together refused
+PASS ssh-args: --chunks without --shards refused
+PASS ssh-args: --shards with --scenarios refused
+PASS ssh-args: an empty list item refused
+PASS ssh-args: --gc needs only a host
+PASS ssh-args: --gc with --commit refused
+PASS ssh-args: --gc without a host refused
+PASS shape: --chunks out of range refused
+PASS shape: duplicate chunks refused
+PASS shape: chunks 3,5 plan two jobs and need no preflight
+PASS shape: an unmatched mutant refused
+PASS shape: --scenarios plans one scenarios job
+PASS box-lane: runs the command 10 nicer than its caller and reports the lane
+PASS box-lane: the command's exit code is passed through
+PASS box-lane: a bad lane count refused
+PASS box-lane: a non-numeric RAM need refused
+PASS box-lane: a missing -- refused
+PASS box-lane: a second run waits for the busy lane, logs it, then runs
+PASS box-lane: with 2 lanes a second run takes the free lane without waiting
+PASS box-lane: an unmet RAM need waits and logs, and never runs the command
+PASS box-lane: a shared phase re-checks RAM then runs the command
+PASS box-lane: a shared phase with an unmet RAM need never runs
+PASS box-lane: a second build waits for the first, logs it, then runs
+PASS box-job: a run dir outside ~/loom-judge/r-<tree> refused before anything runs
+selftest: all passed
+EXIT=0
+bashrc.backup-2026-12-02
+locks
+tools

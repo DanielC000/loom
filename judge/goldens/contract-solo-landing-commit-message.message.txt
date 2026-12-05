@@ -1,0 +1,12 @@
+feat(judge): solo landing
+
+Worker commits:
+- feat(judge): first worker commit
+- fix(judge): second worker commit
+
+Loom-Worker-Branch: loom/<branch>
+Loom-Landed-Tip: <sha>
+Loom-Worker-Base: <sha>
+Loom-Worker-PathSet: d07640649b70532250dc77a214cdecc63997e3fc6a0739e067590699e482a4bb
+
+

@@ -1,0 +1,23 @@
+# UNDER LOAD (deliberate, 32 busy-loop node burners on 16 cpus, 4 parallel readers), 2026-12-01T01:53:01Z
+FreePhysicalMemory_KB=3291932
+attempt 1 timeout 5404ms
+attempt 2 ok 3025ms
+attempt 3 timeout 5217ms
+attempt 4 ok 4865ms
+attempt 5 ok 3711ms
+attempt 6 timeout 5233ms
+attempt 7 timeout 5408ms
+attempt 8 ok 4401ms
+attempt 9 ok 3139ms
+attempt 10 ok 4229ms
+attempt 11 timeout 5366ms
+attempt 12 timeout 5552ms
+attempt 13 ok 4069ms
+attempt 14 timeout 5257ms
+attempt 15 timeout 5498ms
+attempt 16 timeout 5249ms
+attempt 17 timeout 5335ms
+attempt 18 timeout 5525ms
+attempt 19 ok 4489ms
+attempt 20 ok 4152ms
+SUMMARY attempts=20 burners=32 parallel=4 timeoutMs=5000 tally={"timeout":11,"ok":9} min=3025 median=5233 max=5552

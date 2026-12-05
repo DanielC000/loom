@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-transcript-emits-the-exact-call-and-result-marker-lines  a tool call and its result render as the exact marker lines the web activity strip parses: an MCP call as [tool] {tag} mcp__router__tool(json args), an error result as -> tool result {tag} (error): text, an ok result as -> tool result {tag}: text, a non-MCP call keeping the marker, and every call tag paired with a result tag  (4 checks, 6591ms)
+        x the exact MCP call lines and the non-MCP call line are present -- expected [true,true,true] got [false,false,false]
+        x the exact result lines for the ok, the error and the non-MCP result are present -- expected [true,true,true] got [false,false,false]
+        x each call's tag pairs with exactly one result line carrying the same tag -- expected [1,1,1] got [3,3,3]
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:22952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

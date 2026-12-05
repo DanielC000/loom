@@ -1,0 +1,54 @@
+chunk 3/20: 23 of 445 scenarios
+setup-home-templates-and-init
+audit-requests-list
+db-legacy-usage-samples-task-id-column-and-index
+db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys
+db-recycling-a-worker-moves-its-scheduled-wakes-to-the-successor
+mcp-operators-refuse-the-human-only-merge-gate-keys
+mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding
+orch-worker-set-mode-validation-and-audit
+worker-run-gate-pins-the-test-concurrency-env
+cli-open-print-url-prints-the-credential-url-only-on-request
+ws-companion-survives-malformed-frames
+companion-bindings-senders-home-pairing
+contract-responses-tasks-memory-wake
+e2e-board-done-window
+e2e-profile-document-conversion-and-agent-connection-grant
+profiles-edit-reset-and-adopt-guards
+merge-quarantine-batch-present-index-lock
+orch-peer-message-tools
+persist-graceful-shutdown-exit
+rest-task-crud
+session-rate-limit-clear-and-modal-hold
+setup-project-configure-update-archive
+vault-write-tree-raw-and-guards
+
+(node:9842) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 1003ms)
+PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (14 checks, 13861ms)
+PASS  db-legacy-usage-samples-task-id-column-and-index  a usage-samples table without task_id opens in place: the old sample keeps its numbers with a null task, the task index exists once on the right table, and a further boot adds neither twice  (5 checks, 3126ms)
+PASS  db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys  permanently deleting a project that has landed commits succeeds and removes its ledger rows and every mainline app_meta key it owns (watermark, trust, branch-gone boundary), while a sibling project's rows and a project that never landed are untouched  (6 checks, 2394ms)
+PASS  db-recycling-a-worker-moves-its-scheduled-wakes-to-the-successor  when a manager recycles a worker, the wakes the worker had scheduled move to the successor with their notes, none is left on the retired session, and the owner can still resume the retired session by hand  (8 checks, 23604ms)
+PASS  mcp-operators-refuse-the-human-only-merge-gate-keys  the Lead and the Setup Assistant refuse orchestration.mergeGate and keep a stored one through unset and replace, the Setup Assistant also refuses ungatedLandingCheckCommand, and the Lead may set but never clear that command  (26 checks, 9989ms)
+PASS  mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding  authenticated_request redacts the injected secret from the body, a header and a redirect location whatever encoding the upstream echoes it in (percent, html, json, base64 and an embedded basic header), for an api-key, a custom-header and a bearer connection, while unrelated text, a different case and near misses are left alone  (75 checks, 50840ms)
+PASS  orch-worker-set-mode-validation-and-audit  worker_set_mode refuses bypassPermissions, unknown modes, plan for a worker and a worker that is not the caller's, and every accepted call files a set_worker_mode event under the manager  (11 checks, 17089ms)
+PASS  worker-run-gate-pins-the-test-concurrency-env  the gate command a worker's run_gate runs sees exactly three test lanes in its environment  (3 checks, 23137ms)
+PASS  cli-open-print-url-prints-the-credential-url-only-on-request  loom open --print-url prints exactly one line, the tokenized URL for the chosen host and port with the token URL-encoded, and warns on stderr that it is a live credential, refuses any host but 127.0.0.1 and localhost with exit 2, exits 1 with nothing on stdout when the credential is missing or unreadable, and loom status never prints the token  (39 checks, 1639ms)
+PASS  ws-companion-survives-malformed-frames  a /ws/companion socket that sends a bare null, number, string or array keeps its socket, and the next chat frame is still recorded in the companion's log, as is a later one  (7 checks, 985ms)
+PASS  companion-bindings-senders-home-pairing  a chat binding needs a companion, a channel, a numeric DM chat id and a scope, a route binds once, allowed senders and pairing codes validate, and a home needs a live binding  (33 checks, 4626ms)
+PASS  contract-responses-tasks-memory-wake  the project memory tools, the wake timers, the card's requests and the decision lookup answer with their full pinned response shapes  (13 checks, 4676ms)
+PASS  e2e-board-done-window  GET board?doneLimit=N windows only the done lane, reports the true doneTotal and effective doneLimit, and fails open on garbage  (11 checks, 117ms)
+PASS  e2e-profile-document-conversion-and-agent-connection-grant  documentConversion reads back on the profile after a PUT and clears again, and a connection grant is stored on the AGENT row while the bound profile gains nothing  (13 checks, 45ms)
+PASS  profiles-edit-reset-and-adopt-guards  a bundled profile edit is validated and marks it customized, reset restores it, and bundled-only operations refuse a user profile  (21 checks, 1065ms)
+PARTIAL  merge-quarantine-batch-present-index-lock  a real .git/index.lock in the canonical repo refuses a batch before anything is assembled, raises no latch, and the same batch lands both branches once the lock is gone  (1 checks, 1 SKIPPED, 4794ms)
+        ~ SKIPPED the batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  orch-peer-message-tools  peer tools appear only once the owner links two projects; a manager messages its linked peer, cannot reach an unlinked, unknown or own project, and reads delivery status only for its own messages  (12 checks, 13793ms)
+PASS  persist-graceful-shutdown-exit  POST /internal/shutdown stops the process cleanly with exit code 0  (4 checks, 1118ms)
+PASS  rest-task-crud  task create/get/move/validation/delete  (10 checks, 46ms)
+PASS  session-rate-limit-clear-and-modal-hold  clearing a rate limit answers the session row, releasing a modal hold needs a held session, and both refuse an unknown session  (6 checks, 4522ms)
+PASS  setup-project-configure-update-archive  project_configure merges and guards the agent config tier, project_update is atomic, and project_archive refuses the reserved home  (27 checks, 4787ms)
+PASS  vault-write-tree-raw-and-guards  vault files are created, overwritten, read, served raw under a sandbox policy and deleted, each write commits to the vault's git, and escapes and gaps are refused  (26 checks, 351ms)
+
+23/23 scenarios green, 391 checks, 1 skipped
+CHUNK 3/20 EXIT=0

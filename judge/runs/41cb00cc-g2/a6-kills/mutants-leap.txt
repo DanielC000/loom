@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=3130516KB min=524288KB waited=0s at 2026-12-04T12:10:31.201Z
+RAM-OK MemAvailable 10792648 kB >= 6815744 kB (0 admitted in the last 150s)
+RUN-START shared
+OK   m4185-a-displaced-message-is-never-frozen  exit=1  killed (rule-3 confirmed) by worker-message-leapfrog-cap-freezes-a-quiet-message-after-five-displacements: x the next manager message is queued behind the quiet line, which has used up its displacements -- expected ["m1","m2","m3","m4","m5","m6","quiet-h1",  181s
+OK   m4186-the-leapfrog-count-is-never-bumped  exit=1  killed (rule-3 confirmed) by worker-message-leapfrog-cap-freezes-a-quiet-message-after-five-displacements: x the next manager message is queued behind the quiet line, which has used up its displacements -- expected ["m1","m2","m3","m4","m5","m6","quiet-h1",  107s
+OK   m4187-a-message-is-frozen-after-three-displacements  exit=1  killed (rule-3 confirmed) by worker-message-leapfrog-cap-freezes-a-quiet-message-after-five-displacements: x five later manager messages each joined the manager's run in front of the quiet line -- expected ["m1","m2","m3","m4","m5","m6","quiet-h1"] got ["m1  107s
+OK   m4188-a-message-is-frozen-only-after-seven-displacements  exit=1  killed (rule-3 confirmed) by worker-message-leapfrog-cap-freezes-a-quiet-message-after-five-displacements: x the next manager message is queued behind the quiet line, which has used up its displacements -- expected ["m1","m2","m3","m4","m5","m6","quiet-h1",  107s
+OK   m4199-control-identity-a6-scenarios  exit=0  (control: must be green)  156s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+RUN-END shared exit=0
+EXIT=0

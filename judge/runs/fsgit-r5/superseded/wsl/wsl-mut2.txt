@@ -1,0 +1,12 @@
+SKIP m2159-a-held-branch-owes-no-range  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+SKIP m2160-a-rewritten-held-branch-is-landed-anyway  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+SKIP m2161-a-late-commit-main-already-made-is-not-flagged-empty  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+SKIP m2162-an-unappliable-late-commit-is-worded-as-a-merge-commit  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+SKIP m2163-the-late-range-replays-the-workers-own-merge-commits  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+SKIP m2164-a-held-branch-whose-ref-is-gone-is-released  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+OK   m2165-a-pass-gated-on-a-detached-worktree-is-landed-from-the-branch  exit=1  killed (rule-3 confirmed) by merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate: x (D) the gate ran once and its PASS was refused: nothing merged -- expected [1,false] got [1,true]  130s
+SKIP m2166-a-batch-candidate-cut-from-another-lineage-is-not-set-aside-before-assembly  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+OK   m2158-the-landed-sha-is-the-newest-trailer-commit  exit=1  killed (rule-3 confirmed) by merge-confirm-names-the-commit-that-introduced-the-content-when-a-later-main-commit-re-uses-the-branch-trailer: x (G) it finishes as already landed with no gate, and merge_done.landedSha is the commit that introduced the content -- expected [true,"already-landed  126s
+SKIP m2154-the-vault-root-comparison-reads-raw-strings  SKIPPED (platform): only killable on win32, this host is linux
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 1 skipped (platform), 7 skipped (requirement)

@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib vault_routes::
+diff --git a/a/crates/loom-gateway/src/vault_routes.rs b/b/crates/loom-gateway/src/vault_routes.rs
+index 0ac4292..468a67a 100644
+--- a/a/crates/loom-gateway/src/vault_routes.rs
++++ b/b/crates/loom-gateway/src/vault_routes.rs
+@@ -53,7 +53,7 @@ fn requested(query: Option<String>) -> Result<String, ApiError> {
+     let mut paths = url::form_urlencoded::parse(query.as_bytes()).filter(|(key, _)| key == "path").map(|(_, value)| value.into_owned());
+     let first = paths.next().unwrap_or_default();
+     match paths.next() {
+-        Some(_) => Err(ApiError::new(ErrorKind::Invalid, "path must be given once")),
++        Some(_) => Ok(first),
+         None => Ok(first),
+     }
+ }

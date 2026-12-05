@@ -1,0 +1,32 @@
+{
+  "isError": false,
+  "data": {
+    "id": "<id:1>",
+    "projectId": "<id:2>",
+    "title": "feat(judge): contract card",
+    "body": "Card body.\nSecond line.",
+    "columnKey": "backlog",
+    "position": "<epoch>",
+    "priority": "p2",
+    "held": false,
+    "deferred": false,
+    "deferredUntilTaskId": null,
+    "parentId": null,
+    "deferredStuck": false,
+    "deferredAt": null,
+    "deferredReason": null,
+    "deferredItems": [],
+    "deferredUntilEvent": null,
+    "heldBy": null,
+    "heldRequestId": null,
+    "repoKey": null,
+    "mergedSha": null,
+    "mergedRepoKey": null,
+    "mergedDate": null,
+    "mergedVerification": null,
+    "mergedStampSource": null,
+    "createdAt": "<ts>",
+    "updatedAt": "<ts>",
+    "version": 1
+  }
+}

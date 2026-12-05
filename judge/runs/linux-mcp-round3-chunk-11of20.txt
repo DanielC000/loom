@@ -1,0 +1,63 @@
+chunk 11/20: 25 of 500 scenarios
+audit-and-card-policy-reads
+companion-config-heartbeat-prompt-and-home
+db-legacy-projects-columns-migrate-in-place
+db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused
+merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse
+mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup
+mcp-tasks-create-guards-titles-priority-and-columns
+mcp-daemon-env-token-does-not-reach-a-spawned-engine
+batch-merge-red-gate-conflict-drop-order-and-authorship
+requests-amend-successor-lineage-and-empty-patch
+rest-a-profile-spawn-never-confers-the-workspace-auditor-role
+rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys
+rest-proxy-listener-opens-only-with-a-token-and-a-valid-config
+companion-tools-appear-with-their-grant
+contract-responses-auditor
+contract-tools-list-setup
+e2e-gateway-remote-vault-and-attachments
+requests-cancel-amend-and-dismiss
+main-moved-outside-loom-files-a-high-alert-at-the-next-landing
+orch-escalation-and-refusals
+worker-redirect-flushes-queue
+rest-version
+seq-gate-queue
+session-hook-token-required
+hook-token-bound-to-session
+
+(node:9787) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-and-card-policy-reads  audit timelines and card-policy views answer 404 for unknown ids and an empty shape for a card with no policy, and waivers validate their body  (13 checks, 882ms)
+PASS  companion-config-heartbeat-prompt-and-home  the masked config reports a raw null heartbeatPrompt beside the resolved default, round-trips a real override, and a non-companion session cannot be configured  (7 checks, 4624ms)
+PASS  db-legacy-projects-columns-migrate-in-place  a projects table without no_gate_by_design, deny_globs, repos, reference_repos and vault_only opens in place: defaults backfill, vault_only is derived once from equal repo and vault paths and then left alone, everything else survives  (9 checks, 3273ms)
+fatal: unknown rev --write-tree
+PARTIAL  db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused  a solo landing writes exactly one merge_landing_started with no branch field before its one merge_done; a landing the gate refuses writes none; a batch landing writes one per landed worker, marked as a batch, before that worker's own merge_done  (7 checks, 1 SKIPPED, 44116ms)
+        ~ SKIPPED the batch landing's markers -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse  when main already carries the branch's content at a path that is edited again in the canonical checkout, the confirm finishes without a gate as ALREADY_MERGED and keeps the newer edit, and with a late commit on a new path the real gate runs, the late content lands and the edit is still kept  (11 checks, 47734ms)
+PASS  mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup  skill_write and skill_edit on the Platform Lead and skill_write on the Setup Assistant refuse allowed-tools, hooks, inline shell and fenced shell content (and their spelling variants) naming the vector and writing nothing, while a clean skill is written and confirm is still required  (18 checks, 10092ms)
+PASS  mcp-tasks-create-guards-titles-priority-and-columns  tasks_create refuses an unknown column leaving no card, defaults to the default lane and to p2, stores titles and bodies byte for byte, and tasks_list filters by minPriority  (15 checks, 4651ms)
+PASS  mcp-daemon-env-token-does-not-reach-a-spawned-engine  a token variable inherited by the daemon's own environment is not passed on to a session's engine  (3 checks, 1318ms)
+fatal: unknown rev --write-tree
+PARTIAL  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (1 checks, 1 SKIPPED, 4816ms)
+        ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  requests-amend-successor-lineage-and-empty-patch  a second session of the same agent can amend the ask the first filed, and an amend naming no field is refused  (4 checks, 9505ms)
+PASS  rest-a-profile-spawn-never-confers-the-workspace-auditor-role  the seeded Workspace Auditor profile can be bound to an agent over REST, but the session a default spawn of that agent starts is a plain one: no role, none of the loom-user-audit surface, the same MCP mounts as an unprofiled agent, while a worker-role profile's session keeps its role  (12 checks, 642ms)
+PASS  rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys  a config PATCH of kanbanColumns that is empty, repeats a key, lacks or doubles the default-landing or terminal role, is roleless, or repeats another role is a 400 that leaves the stored board alone, while a minimal two-column board and an omitted layout are accepted  (34 checks, 4625ms)
+PASS  rest-proxy-listener-opens-only-with-a-token-and-a-valid-config  the trusted-proxy listener opens only when remote access is enabled with a proxy port and a trusted origin and a gateway token exists: with no token the daemon warns it is not opening it and stays loopback-only, and with no proxy port, remote access disabled or no usable origin nothing opens at all  (11 checks, 5125ms)
+PASS  companion-tools-appear-with-their-grant  a companion's MCP surface is its base tools until a capability is granted, each capability adds exactly its own tools, read mode withholds the act tools, and revoking a grant removes them again  (17 checks, 5142ms)
+PASS  contract-responses-auditor  the auditor's session, request, repo and transcript reads answer with their full pinned response shapes  (7 checks, 9771ms)
+PASS  contract-tools-list-setup  a setup operator's loom-tasks and loom-setup tools/list are pinned in full  (7 checks, 4552ms)
+PASS  e2e-gateway-remote-vault-and-attachments  vault raw files and request attachments are refused without a gateway token and served with exact bytes and hardening headers with one; HEAD sizes without a body  (23 checks, 6909ms)
+PASS  requests-cancel-amend-and-dismiss  a manager amends then cancels its own pending ask, the human dismisses another, and neither can clobber an answer  (16 checks, 4940ms)
+PASS  main-moved-outside-loom-files-a-high-alert-at-the-next-landing  a commit made on main outside Loom after a landing leaves the next landing in place but files one high mainline_moved_outside_loom alert naming the branch  (7 checks, 42957ms)
+PASS  orch-escalation-and-refusals  platform_escalate files a card on the Platform board and escalation_status tracks it; inbox_pull, resume_doc_check and recycle_reattempt answer or refuse as documented  (9 checks, 4875ms)
+PASS  worker-redirect-flushes-queue  worker_redirect discards superseded queued direction and leaves exactly one authoritative entry  (3 checks, 28623ms)
+PASS  rest-version  GET /api/version reports a semver string  (3 checks, 6ms)
+PARTIAL  seq-gate-queue  seeded gate-queue sequences (seeds 20261122,20261123, one fixed round plan per seed, every command kind per seed): the cap, arrival order, a strict cancel of a queued op, the retain-window replay, a merge reusing a worker's own green self-check, and a merge racing a run for the cap  (44 checks, 2 SKIPPED, 153408ms)
+        ~ SKIPPED gates seed 20261122: a merge after another landing is verified -- this host's git is older than 2.41 and has no --attr-source, which the daemon's verification of a union-merged branch needs (finding F7)
+        ~ SKIPPED gates seed 20261123: a merge after another landing is verified -- this host's git is older than 2.41 and has no --attr-source, which the daemon's verification of a union-merged branch needs (finding F7)
+PASS  session-hook-token-required  POST /internal/hook refuses a missing or wrong per-session token  (3 checks, 4526ms)
+PASS  hook-token-bound-to-session  a hook credential drives only its own session, is not an MCP credential, and is never logged  (11 checks, 507ms)
+
+25/25 scenarios green, 295 checks, 4 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 11/20 EXIT=0

@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=5300392KB min=2621440KB waited=0s at 2026-12-02T04:14:39.913Z
+OK   m3984-prune-never-reaches-the-retention  exit=1  killed (rule-3 confirmed) by rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention: x (4) after the first tick the wide read holds only the samples within the thirty-day retention -- expected [{"samples":4,"inputTokens":650,"outputTok  395s
+OK   m3996-sessions-without-a-row-vanish-from-by-session  exit=1  killed (rule-3 confirmed) by rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention: x (2b) bySession still reports a session whose row no longer exists, with a null role, ranked by cost -- expected [{"sessionId":"judge-sess-b","role":  192s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

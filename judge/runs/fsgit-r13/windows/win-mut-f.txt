@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=3914772KB min=2621440KB waited=1s at 2026-12-03T00:47:41.535Z
+OK   m4222-a-store-only-file-gets-a-base-snapshot  exit=1  killed (rule-3 confirmed) by skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited-binary-orphaned-or-line-ending-only-one: x (orphan) a store-only file stays, gets no base snapshot and the skill reads pristine -- expected ["Still here, orphaned.\n",false,false] got ["Still  34s
+OK   m4223-an-edited-reference-file-reads-as-an-edited-skill-md  exit=1  killed (rule-3 confirmed) by skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited-binary-orphaned-or-line-ending-only-one: x (SKILL.md flag) an edited reference file under a pristine SKILL.md reads customized for the skill and not for SKILL.md -- expected [true,false] got   29s
+OK   m4218-the-reset-leaves-the-base-of-a-reference-file-behind  exit=1  killed (rule-3 confirmed) by skill-reset-refreshes-the-base-of-every-file-and-adopt-is-allowed-when-only-a-reference-file-has-an-update: x (reset) the reference file and its base are both the shipped text -- expected ["SHIPPED reset content.\n","SHIPPED reset content.\n"] got ["SHIPPED   33s
+OK   m4219-the-adopt-guard-ignores-a-pending-reference-update  exit=1  killed (rule-3 confirmed) by skill-reset-refreshes-the-base-of-every-file-and-adopt-is-allowed-when-only-a-reference-file-has-an-update: x (adopt) POST /adopt is allowed -> HTTP 200 -- got 409: {"error":"no update available"}  18s
+OK   m4224-control-identity-fsgit-r13-reference-scenarios  exit=0  (control: must be green)  12s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

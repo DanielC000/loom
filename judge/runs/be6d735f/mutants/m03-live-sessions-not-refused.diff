@@ -1,0 +1,15 @@
+# test: -p loom-store --lib project_guard::
+diff --git a/a/crates/loom-store/src/project_guard.rs b/b/crates/loom-store/src/project_guard.rs
+index 2d1ae42..125ade4 100644
+--- a/a/crates/loom-store/src/project_guard.rs
++++ b/b/crates/loom-store/src/project_guard.rs
+@@ -61,9 +61,6 @@ fn check(conn: &Connection, id: &str, guard: &Guard) -> Result<Result<Project, R
+         return Ok(Err(Refusal::NotArchived));
+     }
+     let live = live_session_count(conn, id)?;
+-    if live > 0 {
+-        return Ok(Err(Refusal::Live(live)));
+-    }
+     if guard.action != ProjectAction::Archive && guard.gate_busy {
+         return Ok(Err(Refusal::GateBusy));
+     }

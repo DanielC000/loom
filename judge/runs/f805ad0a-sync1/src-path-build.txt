@@ -1,0 +1,8 @@
+extract path ends with: .../loom-judge/r-f805ad0a-src/src (a /src/ segment); commit d67a80243
+@loom/web:build: PASS loopback-token-link.mjs
+@loom/web:build: PASS query-abort-signal.mjs
+@loom/web:build: All 82 test file(s) passed
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+BUILD-EXIT=0
+0

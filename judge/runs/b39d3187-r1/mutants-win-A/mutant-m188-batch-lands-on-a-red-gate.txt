@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-merge.mjs:110<-runner.mjs:278 worker_merge_confirm: answered
+        > callSettled b1-merge.mjs:112<-runner.mjs:278 merge_batch: answered
+        > callSettled b1-merge.mjs:125<-runner.mjs:278 merge_batch: answered
+FAIL  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (9 checks, 126858ms)
+        x a red gate does not land the batch -- {"pending":false,"opId":"b87c7adf-299c-480d-b04f-f554132d1bfa","verdict":{"ok":true,"opId":"b87c7adf-299c-480d-b04f-f554132d1bfa","landed":[{"workerSessionId":"38cdfbf3-d4e0-41b6-b201-7b713555df60","taskId":"4d6a5d6e-b64d-48b1-ab11-277b674ad26a","branch":"loom/ea0d93ee9d5d","sha":"c010904ef94421304b25f88da9537c6ea1f24e58","strippedTrailerCount":0,"strippedReservedLineCount":0},{"workerSessionId":"
+        x main is untouched by the red gate -- expected "8a06109632019af4414a5304bbe578baa553ab63" got "5c2557f32d0ec8f6bd53e9b1c7f160a71b9eb732"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:15448) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] batch-merge-red-gate-conflict-drop-order-and-authorship: kept <home>\AppData\Local\Temp\judge-failures\batch-merge-red-gate-conflict-drop-order-and-authorship-1796057527548.log
+
+EXIT=1

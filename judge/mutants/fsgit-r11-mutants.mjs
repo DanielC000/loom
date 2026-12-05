@@ -1,0 +1,35 @@
+// Mutants for the fs-git B1 mapping round 11 (scenarios/b1-fsgit-r10-*.mjs and later): each is killed by the scenario(s) of its filter.
+const FOLD_ONLY = "merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second";
+
+const MARKER = "shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not";
+const SNAP = "resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it";
+const LOG = "session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume,session-log-is-rotated-to-one-prior-generation";
+const ROTATE = "session-log-is-rotated-to-one-prior-generation";
+const PERIODIC = "periodic-snapshot-copies-a-live-session-s-engine-transcript";
+const STOPSNAP = "graceful-stop-snapshots-a-live-session-s-engine-transcript-into-the-archive";
+
+export default [
+  { id: "m3876-a-stale-key-latch-of-a-path-that-does-not-resolve-is-migrated-over-a-degraded-key-s-file", file: "git/merge-quarantine.js", filter: FOLD_ONLY, edits: [
+    { find: "                if (resolvableNow) {\n                    // @decision 7673d096 — migrate a stale-key latch ONLY", replace: "                if (true) {\n                    // @decision 7673d096 — migrate a stale-key latch ONLY" },
+    { find: "        if (degradedOccupiedKeys.has(key))\n            continue; // handled in phase 1b below", replace: "        if (false)\n            continue; // handled in phase 1b below" },
+    { find: "        if (degradedOccupiedKeys.has(targetKey)) {", replace: "        if (false) {" },
+    { find: "    for (const [key] of migratedSourcesByKey) {\n        if (degradedOccupiedKeys.has(key))\n            continue;\n        const e = byRepoKey.get(key);", replace: "    for (const [key] of migratedSourcesByKey) {\n        if (false)\n            continue;\n        const e = byRepoKey.get(key);" },
+    { find: "        if (!entry.placeholder && !isRepoPathCurrentlyResolvable(entry.repoPath)) {\n            // eslint-disable-next-line no-console\n            console.warn(`[merge-quarantine] refusing to write ${targetBasename}", replace: "        if (false) {\n            // eslint-disable-next-line no-console\n            console.warn(`[merge-quarantine] refusing to write ${targetBasename}" },
+  ], what: "a latch filed under a stale name for a repository whose path does not resolve is migrated at boot as if it resolved, with every guard that keeps a degraded key's file from a write off" },
+  { id: "m3877-an-intentional-stop-is-recorded-as-a-signal-stop", file: "index.js", filter: MARKER, find: "kind: isSignal ? \"signal\" : \"intentional\", reason", replace: "kind: \"signal\", reason", what: "the shutdown marker of a stop through the shutdown route names the signal kind" },
+  { id: "m3878-the-boot-leaves-the-shutdown-marker-in-place", file: "shutdown-marker.js", filter: MARKER, find: "            fs.unlinkSync(LAST_SHUTDOWN_PATH);", replace: "            void 0;", what: "the boot reads the shutdown marker and never deletes it" },
+  { id: "m3879-the-boot-deletes-only-a-marker-that-names-a-known-kind", file: "shutdown-marker.js", filter: MARKER, find: "            fs.unlinkSync(LAST_SHUTDOWN_PATH);", replace: "            if (/\"reason\": \"(signal|intentional)\"/.test(raw)) fs.unlinkSync(LAST_SHUTDOWN_PATH);", what: "the boot deletes the shutdown marker only when it is formatted as the daemon writes a known kind" },
+  { id: "m3880-the-shutdown-marker-records-no-pid", file: "shutdown-marker.js", filter: MARKER, find: "            pid: process.pid,", replace: "            pid: 0,", what: "the shutdown marker carries pid 0" },
+  { id: "m3881-an-empty-resume-doc-is-snapshotted", file: "orchestration/resume-doc-snapshot.js", filter: SNAP, find: "    if (stat.size === 0)", replace: "    if (false)", what: "an empty resume doc is copied into an archive like any other" },
+  { id: "m3882-the-prune-counts-every-file-in-the-archive-folder", file: "orchestration/resume-doc-snapshot.js", filter: SNAP, find: "entries.filter((e) => e.startsWith(\"auto-\")).sort()", replace: "entries.sort()", what: "the prune of auto copies counts and deletes every file in the archive folder, rotation archives too" },
+  { id: "m3883-the-resume-doc-snapshot-keeps-nineteen", file: "orchestration/resume-doc-snapshot.js", filter: SNAP, find: "export const RESUME_DOC_SNAPSHOT_RETAIN = 20;", replace: "export const RESUME_DOC_SNAPSHOT_RETAIN = 19;", what: "only the nineteen newest auto copies of a resume doc stay" },
+  { id: "m3884-the-resume-doc-snapshot-keeps-twenty-one", file: "orchestration/resume-doc-snapshot.js", filter: SNAP, find: "export const RESUME_DOC_SNAPSHOT_RETAIN = 20;", replace: "export const RESUME_DOC_SNAPSHOT_RETAIN = 21;", what: "the twenty-one newest auto copies of a resume doc stay" },
+  { id: "m3885-the-resume-doc-snapshot-moves-the-doc", file: "orchestration/resume-doc-snapshot.js", filter: SNAP, find: "        fs.copyFileSync(docPath, archivePath);", replace: "        fs.renameSync(docPath, archivePath);", what: "the boot snapshot moves the resume doc into the archive instead of copying it" },
+  { id: "m3886-the-resume-doc-snapshot-ignores-the-configured-name", file: "orchestration/resume-doc-snapshot.js", filter: SNAP, find: "resolveConfig(project.config).orchestration.resumeDocFilename", replace: "undefined", what: "the boot snapshot resolves every project's doc under the default name" },
+  { id: "m3887-a-reopened-session-log-is-truncated", file: "pty/host.js", filter: LOG, find: "fs.createWriteStream(logPath, { flags: \"a\" })", replace: "fs.createWriteStream(logPath, { flags: \"w\" })", what: "a session log is truncated at every open" },
+  { id: "m3888-a-session-log-is-never-rotated", file: "pty/host.js", filter: ROTATE, find: "        if (size > SESSION_LOG_ROTATE_BYTES) {", replace: "        if (false) {", what: "a session log over the limit is not rotated at reopen" },
+  { id: "m3889-every-reopen-line-names-a-fresh-spawn", file: "pty/host.js", filter: LOG, find: "const spawnLogReason = opts.fork ? \"fork\" : opts.resumeId ? \"resume\" : \"fresh spawn\";", replace: "const spawnLogReason = \"fresh spawn\";", what: "the reopen line of a resumed session names a fresh spawn" },
+  { id: "m3891-the-periodic-tick-takes-no-snapshots", file: "index.js", filter: PERIODIC, find: "            sessions.snapshotAllLive();", replace: "            void 0;", what: "the periodic snapshot timer ticks and snapshots nothing" },
+  { id: "m3892-an-archived-transcript-is-never-refreshed", file: "sessions/transcript.js", filter: PERIODIC, find: "            if (d.mtimeMs >= s.mtimeMs)", replace: "            if (true)", what: "a transcript already archived is treated as current whatever the engine has appended since" },
+  { id: "m3893-the-graceful-stop-takes-no-snapshots", file: "index.js", filter: STOPSNAP, find: "const n = sessions.snapshotAllLive();", replace: "const n = 0;", what: "the graceful stop snapshots no live transcript" },
+];

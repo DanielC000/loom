@@ -1,0 +1,4 @@
+OK   m3042-a-message-from-the-manager-no-longer-ends-a-report-reminder-episode  exit=1  killed (rule-3 confirmed) by worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction: x (b) fresh manager direction re-opened the episode: the first worker is told a second time and the later worker is not -- expected [2,1] got [1,1]  2260s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0 secs=2262

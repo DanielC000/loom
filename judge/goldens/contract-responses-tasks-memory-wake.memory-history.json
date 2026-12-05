@@ -1,0 +1,16 @@
+{
+  "isError": false,
+  "data": {
+    "entries": [
+      {
+        "id": "<id:1>",
+        "projectId": "<id:2>",
+        "key": "contract-note",
+        "version": 2,
+        "oldText": "Body of the note.",
+        "newText": "Second body.",
+        "updatedAt": "<ts>"
+      }
+    ]
+  }
+}

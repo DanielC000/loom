@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=4022764KB min=2621440KB waited=0s at 2026-12-04T07:44:21.778Z
+# card ef086d57 round 2 windows host leg, commit 59340fc03115fceeaea1d83b7c7dfca4b26a7c55 tree af98205bdcff79f4c1f9ffa18bbfae6b3121a0ac
+error[E0004]: non-exhaustive patterns: `Verb::Any` not covered
+error: could not compile `loom-gateway` (lib) due to 1 previous error
+error[E0004]: non-exhaustive patterns: `tier::Verb::Any` not covered
+error: could not compile `loom-gateway` (lib test) due to 1 previous error
+WIN-DONE
+EXIT=0

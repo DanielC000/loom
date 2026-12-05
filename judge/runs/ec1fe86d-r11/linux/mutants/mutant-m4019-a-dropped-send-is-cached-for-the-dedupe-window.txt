@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-session-message-to-a-dead-session-routes-to-its-live-successor-and-a-retry-after-a-drop-is-not-a-replayed-non-delivery  session_message to an exited session with a live successor is routed there; a dropped send is not cached, so its retry after the predecessor stopped routes, and only then is a resend a duplicate  (5 checks, 53255ms)
+        x the same text again, now that the predecessor is gone, is routed to the successor and is not a replayed drop -- expected ["delivered-live","38665178-1d9c-4d5d-98bb-459e0c9478af",null] got ["dropped",null,true]
+        ! Error: timed out waiting for the retried message reaching the successor's engine |     at waitFor (file:<home>/ec1fe86d-r11/t-1796207429/judge/lib/client.mjs:32:9) |     at async Object.run (file:<home>/ec1fe86d-r11/t-1796207429/judge/scenarios/b1-pty-r13-superseded.mjs:107:5) |     at async runScenarios (file:<home>/ec1fe86d-r11/t-1796207429/judge/lib/runner.mjs:280:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:3682) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-session-message-to-a-dead-session-routes-to-its-live-successor-and-a-retry-after-a-drop-is-not-a-replayed-non-delivery: kept /tmp/judge-failures/pty-session-message-to-a-dead-session-routes-to-its-live-successor-and-a-retry-a-1796209473584.log
+
+EXIT=1

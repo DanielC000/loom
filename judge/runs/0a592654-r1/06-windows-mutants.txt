@@ -1,0 +1,7 @@
+OK   m232-clear-by-id-drops-the-id  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-id-and-by-path: x clearing an id nothing is latched under lifts nothing and echoes the id -- expected [200,{"ok":true,"wasQuarantined":false,"id":"0000000000000000000  556s
+OK   m235-cleanup-retry-failure-not-transient  exit=1  killed (rule-3 confirmed) by merge-quarantine-solo-transient: x the confirm was rejected as a transient squash failure -- expected ["c9868f60-564a-4397-94f4-cc8764dd3c0b","solo_merge_transient"] got ["c9868f60-56  459s
+OK   m236-leaked-lock-never-removed  exit=1  killed (rule-3 confirmed) by merge-quarantine-leaked-index-lock-removed-and-retried: x the confirm was rejected as an ordinary merge failure, not a transient one or a quarantine -- expected ["e8a7fa52-a609-46ee-aed1-a8883ee4aa66","merg  365s
+OK   m238-held-process-death-never-auto-clears  exit=1  killed (rule-3 confirmed) by merge-quarantine-auto-clears-when-the-held-process-dies: x the latch lifted itself once the held process was gone -- expected [true,0] got [false,1]  491s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

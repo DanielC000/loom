@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-tasks-get-spills-an-oversized-body-as-title-blank-line-body-keyed-by-the-card-and-leaves-a-small-read-inline  tasks_get on a card whose body is far past the inline budget keeps the card's other fields inline and answers bodyFile, bodyChars and a note instead of body, the file lies under the caller's own scratch directory and holds the title, a blank line and the body byte for byte, a repeat read reuses the same file, a second oversized card gets its own file and leaves the first untouched, a small card is read inline with no pointer fields, and the Lead's project_task_get does the same on both its single and its batch path  (14 checks, 12135ms)
+        x (E1) the Lead's single read spills the body -- expected [null,"string"] got ["yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-C0\nyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+        ! TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string or an instance of Buffer or URL. Received undefined |     at Object.readFileSync (node:fs:440:14) |     at read (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/79193176150c/judge/scenarios/b1-fsgit-r3-spill.mjs:15:24) |     at Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/79193176150c/judge/scenarios/b1-fsgit-r3-spill.mjs:66:108)
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:472) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

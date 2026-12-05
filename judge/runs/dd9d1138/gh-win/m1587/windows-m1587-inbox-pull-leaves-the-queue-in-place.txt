@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13722528KB min=2621440KB waited=3s at 2026-12-04T21:10:16.706Z
+OK   m1587-inbox-pull-leaves-the-queue-in-place  exit=1  killed (rule-3 confirmed) by mcp-inbox-pull-returns-and-clears-the-queued-messages-in-order-and-pulled-ones-never-reach-the-engine: x (H) a second pull finds the inbox empty -- expected {"messages":[]} got {"messages":["PULLED-ONE","PULLED-TWO","PULLED-THREE"]}  245s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

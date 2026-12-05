@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  vault-write-commits-when-the-vault-folder-is-spelled-another-way-and-still-backs-off-for-a-real-subfolder  a vault write commits its note when the vault folder, itself the root of its repository, is spelled with the extended-length prefix, in a different letter case, or through a junction, and writes without committing when the vault is a plain subfolder of a bigger repository  (5 checks, 3173ms)
+        x (extended-length) the note is written and committed, with no refusal reason -- expected [true,true,null,true] got [true,false,null,false]
+        x (lower-case) the note is written and committed, with no refusal reason -- expected [true,true,null,true] got [true,false,null,false]
+        x (junction) the note is written and committed, with no refusal reason -- expected [true,true,null,true] got [true,false,null,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:20340) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4234-the-rotation-removes-files-that-are-not-snapshots",
+  "firstPass": "killed",
+  "scenario": "db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled",
+  "check": "(rotation) a file that is not loom-*.db was left alone, whatever it looks like -- expected [\"do not delete\",\"manual\"] got [null,\"manual\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(rotation) a file that is not loom-*.db was left alone, whatever it looks like -- expected [\"do not delete\",\"manual\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(rotation) a file that is not loom-*.db was left alone, whatever it looks like -- expected [\"do not delete\",\"manual\"] got [null,\"manual\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bc41944950d877c047ee6a4f2e4f3b02902c229",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-03T05:48:39.534Z"
+ }
+]

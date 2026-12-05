@@ -1,0 +1,4 @@
+# DELIBERATE UNDER-LOAD run of the fixed selftest: 24 busy-loop node burners (killed by captured pid) on 16 cpus, 2026-12-01T02:41:04Z
+2540740
+AssertionError [ERR_ASSERTION]: (control) the engines with no followable daemon are running when first looked at, so the exit below is a real exit
+exit=1

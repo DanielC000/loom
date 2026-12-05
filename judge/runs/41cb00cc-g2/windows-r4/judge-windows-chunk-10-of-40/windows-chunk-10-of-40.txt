@@ -1,0 +1,67 @@
+RAM-GATE FreePhysicalMemory=13736204KB min=2621440KB waited=3s at 2026-12-03T04:56:23.597Z
+chunk 10/40: 28 of 1118 scenarios
+gateway-tokens-lifecycle
+db-legacy-project-memory-store-created-at-boot
+db-recycle-a-wake-step-that-keeps-failing-halts-the-recycle-and-strands-only-the-wake
+db-board-columns-carry-only-what-the-request-sends
+db-first-run-launch-is-suppressed-but-still-spends-the-install-s-one-attempt
+db-a-ending-a-worker-on-purpose-cancels-its-wakes-and-a-crash-does-not
+merge-confirm-refuses-a-shallow-canonical-repo-before-the-gate-and-lands-on-a-full-clone
+manager-checkout-refuses-a-trusted-branch-whose-tip-moved-by-any-route-and-names-the-mismatch-odd
+merge-confirm-never-caches-or-lands-a-verdict-the-worktrees-uncommitted-files-decided
+merge-quarantine-boot-keeps-a-missing-repository-listed-once-when-another-repository-is-moved-onto-the-file-its-latch-is-filed-in
+idle-notice-is-withheld-while-the-worker-is-parked-on-its-own-run-gate-and-returns-once-the-gate-has-settled
+mcp-tasks-held-flag-request-link-and-terminal-move-warning
+mcp-a-card-retitled-with-an-html-entity-while-its-gate-runs-is-refused-at-the-squash-and-leaves-main-clean
+mcp-lead-agent-update-is-a-patch-that-keeps-the-human-only-endpoint-flags-off-the-surface
+mcp-companion-new-conversation-drops-every-outstanding-proposal
+platform-git-branch-name-shape-and-pathspec-refusals
+pty-restart-resume-gives-a-bystander-manager-a-turn-only-when-the-restart-touched-it
+pty-resumed-manager-boots-in-the-mode-a-fresh-one-of-its-project-reaches-and-no-shift-tab-is-typed-into-either
+rest-session-input-and-stop-refuse-a-host-shell-and-a-token-cannot-delete-one
+ws-companion-new-and-reset-archive-the-conversation-across-channels-clear-the-engine-and-ack-after-a-cleared-frame-while-an-unknown-command-stays-a-turn
+rest-stop-route-retires-only-a-worker
+rest-card-policy-config-write-resolves-card-ids-and-refuses-unknown-ones
+companion-read-levers-are-scoped-to-granted-projects
+contract-tools-list-auditor
+requests-acknowledge-read-and-notices
+orch-deploy-runs-the-human-set-command
+rest-unknown-route-404
+session-input-busy-cycle
+
+(node:8100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  gateway-tokens-lifecycle  a gateway token is minted with its plaintext once, listed without a secret, paused, rotated and hard-deleted  (17 checks, 1908ms)
+PASS  db-legacy-project-memory-store-created-at-boot  a DB with no project memory table, search index or sync triggers gets them at boot: writes, keyed updates and forgets work and the search index follows each of them  (7 checks, 9618ms)
+PASS  db-recycle-a-wake-step-that-keeps-failing-halts-the-recycle-and-strands-only-the-wake  a manager recycle whose wake move keeps failing halts: the complete event names the wakes step with the true worker count, the transfer-failed event names only the wake as stranded, the worker and question moved, both managers get the failure nudge, and the predecessor stays live with the wake and a cleared settle marker while an ordinary recycle's predecessor holds its marker and is retired  (12 checks, 37968ms)
+PASS  db-board-columns-carry-only-what-the-request-sends  the atomic column-layout PUT stores accentColor, wipLimit and excludeFromIdleWatchdog only when the request carries them: omitting one drops it, a round-tripped one survives a label edit and a key rename (its card following), an explicit false stays false, and the request-only prevKey is never stored  (15 checks, 2723ms)
+PASS  db-first-run-launch-is-suppressed-but-still-spends-the-install-s-one-attempt  on a fresh install with the suppress flag on the first boot stamps the first-run marker and starts no operator session, and a later boot with the flag off reads the marker and still starts none  (3 checks, 9678ms)
+PASS  db-a-ending-a-worker-on-purpose-cancels-its-wakes-and-a-crash-does-not  a worker stopped by its manager, a worker reported done with no changes and every worker stopped by the emergency kill each lose their pending wakes and get one worker_retired event with the reason and the count cancelled, while a worker whose engine crashes keeps its wake, files no worker_retired event and is resumed when the wake falls due  (18 checks, 156337ms)
+PASS  merge-confirm-refuses-a-shallow-canonical-repo-before-the-gate-and-lands-on-a-full-clone  a confirm on a project whose repo is a depth-limited clone refuses before the gate with a shallow reason that names git fetch --unshallow and changes nothing, while the same confirm on a full clone lands  (8 checks, 59069ms)
+PASS  manager-checkout-refuses-a-trusted-branch-whose-tip-moved-by-any-route-and-names-the-mismatch-odd  (the odd-numbered routes of ten) after a trusted branch's tip is moved outside Loom by delete and recreate, branch -f onto a descendant or an unrelated commit, a forged porcelain-looking update-ref message, a commit made through a parked worktree or a commit carrying a forged Loom trailer, project_checkout_branch refuses the switch and files a HIGH alert whose evidence names untrusted-tip-mismatch, also when canonical was already checked out on the moved branch, while an untouched trusted branch switches  (16 checks, 161886ms)
+PASS  merge-confirm-never-caches-or-lands-a-verdict-the-worktrees-uncommitted-files-decided  a gate that leaves an uncommitted file in the worker's worktree is refused as gateWorktreeDirty during-gate whether it flipped the verdict to fail or to pass, the refusal is never cached and the re-call re-gates, a worktree already dirty before the gate is refused up front at confirm time with no gate run, and a clean pass merges and a clean fail is replayed  (11 checks, 161950ms)
+PASS  merge-quarantine-boot-keeps-a-missing-repository-listed-once-when-another-repository-is-moved-onto-the-file-its-latch-is-filed-in  a latch of a repository that does not exist, filed in the file another registered repository's stale-named latch is moved to, is listed once on the boot and on two later boots whichever file is read first, the other repository's latch is written to that file, a clear of the missing repository by its id lifts it and leaves the other one, and it is not brought back by a later boot  (18 checks, 10736ms)
+PASS  idle-notice-is-withheld-while-the-worker-is-parked-on-its-own-run-gate-and-returns-once-the-gate-has-settled  a worker whose turn ends while its own run_gate is in flight draws no idle notice whether it never reported or reported progress with no flag, whether its gate runs or waits behind another for the lane, while an unreported sibling and a progress-reported sibling with no gate each draw theirs in the same drain; once the gate settles, a turn ending inside the retention window draws the did-NOT-report notice  (24 checks, 159322ms)
+PASS  mcp-tasks-held-flag-request-link-and-terminal-move-warning  held and heldBy project on tasks_list, heldRequestId accepts only a real request of the project and resolves live through answering, and moving a card to done names its still-pending requests without blocking  (19 checks, 14398ms)
+PASS  mcp-a-card-retitled-with-an-html-entity-while-its-gate-runs-is-refused-at-the-squash-and-leaves-main-clean  a card whose title was clean when worker_merge_confirm began and gained an HTML entity over REST while the gate held is refused at the squash, leaving main, the branch, the card and the canonical working tree untouched  (9 checks, 31696ms)
+PASS  mcp-lead-agent-update-is-a-patch-that-keeps-the-human-only-endpoint-flags-off-the-surface  the Lead's agent_update applies only the keys it is given, clears the profile on null, refuses an unknown agent, a blank rename and an unknown profile (as the human route does too) without writing, and its input schema lacks endpoint and ioSchema so smuggling them rejects the whole call  (28 checks, 32505ms)
+PASS  mcp-companion-new-conversation-drops-every-outstanding-proposal  a board_create, a decision_resolve and a session_spawn proposal left unconfirmed are all dead once /new has run (each stale code commits nothing), and a fresh propose and confirm still works afterwards  (13 checks, 23215ms)
+PASS  platform-git-branch-name-shape-and-pathspec-refusals  git_checkout and git_create_branch refuse unsafe names, pathspec lookalikes never touch a dirty tracked file or detach HEAD, and the branch set never grows from a refusal  (24 checks, 8487ms)
+PASS  pty-restart-resume-gives-a-bystander-manager-a-turn-only-when-the-restart-touched-it  when another manager asked for the restart, a bystander manager with an empty board and no workers resumes with no turn, while a bystander whose live worker was resumed with it is told who restarted the daemon and that one of its workers was resumed, in manager wording that sends it back to its workers  (5 checks, 44188ms)
+PASS  pty-resumed-manager-boots-in-the-mode-a-fresh-one-of-its-project-reaches-and-no-shift-tab-is-typed-into-either  a manager of a project with the default two startup mode cycles boots in auto, with the settings file saying the same, one with a single cycle boots in plan and one with none in acceptEdits, a stopped manager resumed with its engine session id boots again in the very mode its fresh engine did, and neither the fresh nor the resumed engine is sent a Shift+Tab before the first line typed into it reaches it  (15 checks, 45134ms)
+PASS  rest-session-input-and-stop-refuse-a-host-shell-and-a-token-cannot-delete-one  POST /api/sessions/:id/input and /stop on a host shell's id answer 409 on the loopback surface and for a remote token and change nothing, a remote token's DELETE /api/terminals/:id is refused 403, and the loopback DELETE ends the shell  (16 checks, 4824ms)
+PASS  ws-companion-new-and-reset-archive-the-conversation-across-channels-clear-the-engine-and-ack-after-a-cleared-frame-while-an-unknown-command-stays-a-turn  '/new' and '/reset' on the owner's in-app chat send the engine '/clear' and never a turn, retain every earlier row of every channel in the closed conversation, open the next conversation holding only the ack, push a cleared frame before the ack frame, keep '/clear' out of history and frames, and an unrecognized slash word is still an ordinary turn  (16 checks, 15363ms)
+PASS  rest-stop-route-retires-only-a-worker  a hard stop of a live worker through POST /api/sessions/:id/stop files a worker_retired event with reason human_stop, while a hard stop of a manager or of a role-less session files none  (8 checks, 12606ms)
+PASS  rest-card-policy-config-write-resolves-card-ids-and-refuses-unknown-ones  a policy config write stores a card id prefix as the card's full id, refuses an id that matches no card on the project, collapses repeats, leaves a write that does not touch the list alone, keeps a deleted card's exact stored id but refuses a new unknown one, and a project create refuses a card id  (16 checks, 4593ms)
+PASS  companion-read-levers-are-scoped-to-granted-projects  sessions_status, decisions_list, decision_get, board_list, board_get and vault_lookup read only the granted projects, track what the owner was already told, and refuse an ungranted project, a notice and secret-shaped notes  (33 checks, 19962ms)
+PASS  contract-tools-list-auditor  an auditor's loom-tasks and loom-audit tools/list are pinned in full  (7 checks, 8200ms)
+PASS  requests-acknowledge-read-and-notices  a pending request can be snoozed and un-snoozed, marked read in a batch, and a notice is terminal until the human dismisses it  (19 checks, 8310ms)
+PASS  orch-deploy-runs-the-human-set-command  deploy exists only while a human has set orchestration.deployCommand, runs it, reports success or the failing exit code with its output tail, is rate limited per manager and settles in gate_status  (12 checks, 8863ms)
+PASS  rest-unknown-route-404  unknown route returns 404 JSON error  (2 checks, 34ms)
+PASS  session-input-busy-cycle  composer input reaches the engine and the hook-driven busy flag cycles true -> false  (4 checks, 8578ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 395 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 10/40 EXIT=0
+EXIT=0

@@ -1,0 +1,9 @@
+# MemAvailable in KiB (the second column is kB as /proc/meminfo prints it, KiB really) on judgebox, captured by hand (a separate ssh session) with a shell loop: date +%T and the MemAvailable line of /proc/meminfo, every ~10 s.
+# Timezone: the box's LOCAL time (CET). One run, two scenarios, before the build lock existed.
+23:23:54 MemAvailable:   11354464 kB
+23:24:05 MemAvailable:   10188024 kB
+23:24:15 MemAvailable:    9765760 kB
+23:24:25 MemAvailable:   10759748 kB
+23:24:36 MemAvailable:   11176208 kB
+23:24:46 MemAvailable:   11262752 kB
+23:24:56 MemAvailable:   11289880 kB

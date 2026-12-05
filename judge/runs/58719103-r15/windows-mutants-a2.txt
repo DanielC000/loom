@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=2677480KB min=2621440KB waited=32s at 2026-12-02T13:58:00.292Z
+OK   m4121-the-win32-comparison-key-keeps-the-case-of-a-path  exit=1  killed (rule-3 confirmed) by mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-root-on-windows: x (2) the upper-case spelling of the repository directory is refused with the same reason as its exact spelling, the path aside -- expected "attachmen  53s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

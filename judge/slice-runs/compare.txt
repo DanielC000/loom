@@ -1,0 +1,72 @@
+compared 36 responses (reference TS daemon vs candidate, same fixture DB, judge normaliser)
+EQUAL   GET /api/sessions
+EQUAL   board alpha
+EQUAL   board beta
+EQUAL   board unknown project
+EQUAL   initialize serverInfo
+EQUAL   MCP envelope (tools/call tasks_get)
+EQUAL   tools/list (tasks_get, tasks_list entries, without `execution`)
+EQUAL   tasks_get epic
+EQUAL   tasks_get held child
+EQUAL   tasks_get done card
+EQUAL   tasks_get blocked card
+EQUAL   tasks_get id prefix
+EQUAL   tasks_get taskId alias
+EQUAL   tasks_get unknown
+EQUAL   tasks_get other project's card
+EQUAL   tasks_get no id
+EQUAL   tasks_get grep and slice
+EQUAL   tasks_get fields
+EQUAL   tasks_get bodyGrep
+EQUAL   tasks_get bodySlice
+EQUAL   tasks_list default
+EQUAL   tasks_list includeBody
+EQUAL   tasks_list excludeDone false
+EQUAL   tasks_list columns
+EQUAL   tasks_list minPriority
+EQUAL   tasks_list idPrefix
+EQUAL   tasks_list titleContains
+EQUAL   tasks_list parentId
+EQUAL   tasks_list parentId no match
+EQUAL   tasks_list ready
+EQUAL   tasks_list limit
+EQUAL   tasks_list limit offset
+EQUAL   tasks_list offset past the end
+EQUAL   tasks_list countsOnly
+EQUAL   tasks_list fields
+EQUAL   tasks_list no match
+RAW-EQUAL   GET /api/sessions
+RAW-EQUAL   board alpha
+RAW-EQUAL   board beta
+RAW-EQUAL   board unknown project
+RAW-EQUAL   MCP envelope (tools/call tasks_get)
+RAW-EQUAL   tasks_get epic
+RAW-EQUAL   tasks_get held child
+RAW-EQUAL   tasks_get done card
+RAW-EQUAL   tasks_get blocked card
+RAW-EQUAL   tasks_get id prefix
+RAW-EQUAL   tasks_get taskId alias
+RAW-EQUAL   tasks_get unknown
+RAW-EQUAL   tasks_get other project's card
+RAW-EQUAL   tasks_get no id
+RAW-EQUAL   tasks_get grep and slice
+RAW-EQUAL   tasks_get fields
+RAW-EQUAL   tasks_get bodyGrep
+RAW-EQUAL   tasks_get bodySlice
+RAW-EQUAL   tasks_list default
+RAW-EQUAL   tasks_list includeBody
+RAW-EQUAL   tasks_list excludeDone false
+RAW-EQUAL   tasks_list columns
+RAW-EQUAL   tasks_list minPriority
+RAW-EQUAL   tasks_list idPrefix
+RAW-EQUAL   tasks_list titleContains
+RAW-EQUAL   tasks_list parentId
+RAW-EQUAL   tasks_list parentId no match
+RAW-EQUAL   tasks_list ready
+RAW-EQUAL   tasks_list limit
+RAW-EQUAL   tasks_list limit offset
+RAW-EQUAL   tasks_list offset past the end
+RAW-EQUAL   tasks_list countsOnly
+RAW-EQUAL   tasks_list fields
+RAW-EQUAL   tasks_list no match
+git-backed: OK; reference merged = {"sha":"3a23561","date":"2026-11-16T07:08:15+01:00","verification":"trailer-only"}; candidate: "not supported by this build yet: a card on a project bound to a repository path that exists (its merged ship state needs a git scan)"

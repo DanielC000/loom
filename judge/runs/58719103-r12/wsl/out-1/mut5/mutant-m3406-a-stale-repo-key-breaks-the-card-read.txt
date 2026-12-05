@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-card-whose-repo-key-was-removed-from-the-registry-still-reads-whole-and-does-not-break-the-board-list  after the registry entry a card names is removed by the human route, tasks_get still answers that card with its stored repoKey, no error and a null ship state, tasks_list still lists it beside a primary-repo card, and the primary-repo card reads normally with a null repoKey  (4 checks, 7680ms)
+        x (1) tasks_get on the stale card answers no error and its own id, title and repoKey as stored -- expected [null,"5c61b581-ee7b-4fd9-adb1-a1e00a57d16d","feat(judge): card targeting svc-a","svc-a"] got [null,null,null,null]
+        x (1) its ship state degrades to null -- expected null got undefined
+        ! SyntaxError: Unexpected token 'r', "repoKey "s"... is not valid JSON |     at JSON.parse (<anonymous>) |     at file://<home>/58719103-r12/t-1/judge/scenarios/b1-mcp-r12-stale-repo-key.mjs:22:71 |     at Array.map (<anonymous>)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:62376) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-card-whose-repo-key-was-removed-from-the-registry-still-reads-whole-and-does-not-break-the-board-list: kept /tmp/judge-failures/mcp-a-card-whose-repo-key-was-removed-from-the-registry-still-reads-whole-and-do-1795982835514.log
+
+EXIT=1

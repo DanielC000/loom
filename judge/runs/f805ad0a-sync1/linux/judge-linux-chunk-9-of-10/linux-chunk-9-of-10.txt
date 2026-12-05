@@ -1,0 +1,327 @@
+RAM-GATE MemAvailable=15076260KB min=2621440KB waited=0s at 2026-12-04T14:53:05.422Z
+chunk 9/10: 113 of 1133 scenarios
+capability-catalog-crud
+project-git-log-routes
+audit-requests-list
+board-explicit-columns-override-the-default
+db-legacy-credential-requests-backfill-deliveries
+db-legacy-event-log-indexes-return-at-boot
+db-legacy-tasks-oldest-shape-backfills-and-keeps-cas
+db-resume-a-wake-aimed-at-a-recycled-manager-is-redirected-to-its-newest-live-successor-and-never-resumes-the-stale-row
+db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean
+db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again
+db-mainline-boot-first-sight-on-a-stray-branch-with-a-resolvable-default-stays-unseeded-and-files-one-low-event-once
+db-recycle-resolved-an-unresolved-alert-naming-the-real-successor-is-resolved-by-a-clean-recycle
+db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner
+db-delivered-credentials-rotation-picks-one-effective-row-and-revokes-by-variable
+db-fresh-home-seeds-the-companion-profile-and-agent-once
+db-mainline-ledger-worker-branch-column-and-index-arrive-with-the-migration
+db-worker-dying-in-progress-is-recorded-and-the-manager-told-but-a-reported-or-stopped-worker-is-not
+db-setup-home-reseed-never-mints-a-name-or-slug-twin-and-never-brings-back-platform
+db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor
+db-a-worker-spawn-that-throws-leaves-an-exited-unarchived-row-and-frees-its-slot
+db-a-held-warning-message-keeps-its-kind-and-its-give-up-lineage-across-a-manager-recycle
+db-a-recycling-a-never-started-successor-keeps-its-own-link-and-a-dead-third-generation-unlinks-only-itself
+db-setup-home-seeds-one-reserved-platform-home-with-its-lead-operator-and-checklist-and-a-reboot-adds-nothing
+db-setup-home-lead-resume-and-recycle-are-refused-after-the-agent-leaves-the-platform-profile-and-a-second-live-lead-blocks-a-resume
+merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate
+merge-solo-landing-strip-is-surfaced-when-the-forgery-is-first-sole-all-or-the-title
+merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second
+graceful-stop-snapshots-every-live-session-with-a-transcript-and-skips-one-whose-transcript-is-gone
+skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one
+manager-checkout-refuses-a-remote-named-prefix-and-is-not-fooled-by-ambiguous-ref-names
+merge-gate-does-not-skip-a-docs-only-diff-in-a-repo-whose-tests-read-docs-or-that-is-not-js-ts
+vault-routes-refuse-an-operational-directory-and-its-ancestors-and-create-no-git
+mcp-tasks-get-keys-an-excerpt-spill-apart-from-the-full-read-and-from-another-excerpt
+merge-confirm-does-not-reuse-a-self-check-whose-head-was-off-the-branch
+merge-confirm-replays-a-clean-failure-and-re-gates-a-failure-earned-on-a-branch-that-moved-and-stayed
+merge-batch-retained-branch-moved-after-review-is-refused-by-the-reviewed-tip-rule
+merge-quarantine-boot-keeps-a-latch-of-a-repository-that-is-absent-untouched-and-still-listed-once-it-is-back
+merge-quarantine-boot-keeps-the-other-repository-a-moved-latch-was-armed-at-blocked-whether-its-key-is-in-the-scalar-or-the-list-field
+merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-an-unregistered-repository
+merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision
+merge-quarantine-boot-keeps-the-token-of-a-temp-latch-that-sits-beside-a-clean-final-latch-and-sweeps-one-the-final-already-covers
+platform-project-task-get-batch-spill-names-its-row-count
+role-less-session-busy-flag-and-last-activity-follow-its-turns
+idle-watcher-says-nothing-of-a-worker-that-reported-done-or-blocked-once-its-card-left-the-active-lane
+idle-notice-saying-a-worker-awaits-the-managers-reply-is-dropped-from-a-busy-managers-queue-once-the-manager-answers-and-the-worker-re-engages
+mcp-manager-assign-profile-refuses-elevated-and-human-only-profiles
+mcp-vault-path-never-aliases-or-contains-a-code-repo
+mcp-tasks-deferral-fields-are-guarded
+mcp-worker-list-dangling-placeholder-of-a-stopped-worker-follows-its-managers-recycle-to-the-successor-and-never-reaches-another-manager
+mcp-a-card-whose-repo-key-was-removed-from-the-registry-still-reads-whole-and-does-not-break-the-board-list
+mcp-worker-merge-with-fulldiff-inlines-the-patch-of-a-small-branch
+mcp-deferral-behind-several-blockers-needs-all-of-them
+mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home
+mcp-recycle-tools-take-each-others-hand-over-name-as-an-alias
+mcp-worker-capacity-reports-the-resolved-cap-on-spawn-and-on-every-list-row
+mcp-platform-escalate-follow-up-resolves-an-id-prefix-of-a-thread-with-many-rows-and-still-refuses-two-cards-sharing-one
+mcp-a-no-op-done-report-auto-retires-only-when-declared-and-never-for-a-worker-with-commits
+mcp-fields-projection-keeps-exactly-the-asked-keys-on-events-and-requests-and-ignores-an-unknown-name-and-never-adds-an-id
+mcp-companion-board-reach-authored-content-opt-in-lets-the-companion-write-its-own-card-text-on-that-project-only
+mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed
+orch-gate-history-fields-opid-scope-and-surface
+db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows
+pty-worker-session-names-stay-clean-across-a-recycle-and-only-a-real-collision-gets-a-suffix
+pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-second-project-gets-another
+pty-idle-manager-is-nudged-with-its-board-and-escalated-once-after-two-unanswered-nudges
+pty-manager-and-worker-turns-name-the-registered-repos-and-the-target-repos-gate
+pty-restart-resume-of-an-old-format-intent-brings-back-only-the-requester-and-its-workers
+pty-assistant-session-boots-in-auto-whatever-the-projects-startup-cycles-while-a-manager-follows-them
+pty-landing-a-worker-drops-every-queued-report-note-of-that-worker-and-no-others-and-a-review-drops-none
+pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own
+pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none
+pty-worker-over-the-interrupt-floor-while-its-own-gate-runs-or-waits-is-left-alone-and-interrupted-once-the-gate-has-settled
+requests-amend-lead-surface-and-foreign-refusal
+worker-run-gate-failure-nudge-reaches-the-worker
+rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only
+rest-no-gate-by-design-is-human-only
+rest-loopback-listener-refuses-cross-origin-and-rebound-requests
+rest-session-input-refuses-a-companion-session-and-delivers-to-a-manager
+rest-companion-status-of-a-disabled-companion-never-reads-alerting-or-home-refused-and-reads-both-again-when-re-enabled
+rest-credential-ask-validates-its-env-var-name-and-provision-target
+rest-remote-tier-wall-classifies-every-route
+rest-project-paths-expand-a-leading-tilde-against-the-daemons-home
+rest-busy-flag-rises-with-the-startup-turn-and-falls-on-its-stop
+rest-usage-limits-reports-whether-the-usage-hold-latch-is-armed
+rest-vault-only-pair-guard-runs-on-every-project-update-surface
+rest-companion-messages-review-returns-every-channel-in-order-and-only-its-own
+rest-orchestration-events-read-filters-by-kind-across-managers-and-rejects-an-unknown-kind
+rest-companion-status-flips-to-alerting-after-twenty-turns-without-a-reply-records-one-event-and-a-landed-reply-clears-it
+rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one
+tasks-title-type-guard-create-update-override
+companion-media-and-git-levers
+contract-internal-routes
+contract-rest-global-reads
+contract-tools-list-worker
+e2e-archive-search-filters-server-side
+e2e-connections-edit-and-oauth-scopes
+e2e-profile-grant-reach-and-role
+e2e-terminal-shell-echo
+skills-user-skill-lifecycle
+mcp-memory-roundtrip
+merge-quarantine-auto-clears-when-the-held-process-dies
+orch-events-search-and-idle-report
+orch-companion-memory
+orch-manager-end-and-recycle
+persist-crash-recovers-in-flight-worker
+platform-lead-own-lifecycle
+rest-agent-crud
+rest-schedules-crud
+session-rest-merge-lands-worker-branch
+session-start-ready
+ws-fleet-deltas
+tasks-memory-curation-and-wakes
+mcp-agent-surfaces-omit-human-only-tools
+
+(node:3872) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 905ms)
+PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 64ms)
+PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (15 checks, 15509ms)
+PASS  board-explicit-columns-override-the-default  a project's explicit column layout replaces the platform default and a fresh project still reads the default  (4 checks, 55ms)
+PASS  db-legacy-credential-requests-backfill-deliveries  answered and consumed credential Requests with no delivery rows are backfilled into deliveries once at boot (pending, provisioned and cancelled ones are not), keep their sealed bytes and answer time, a further boot adds none, and a table without undeliverable_notified_at or the provisioning columns opens in place  (15 checks, 8638ms)
+PASS  db-legacy-event-log-indexes-return-at-boot  an event log whose worker and kind indexes are missing gets them back at boot, exactly once, over the same rows  (3 checks, 7398ms)
+PASS  db-legacy-tasks-oldest-shape-backfills-and-keeps-cas  a tasks table with none of the migrated columns opens in place: version backfills to 1 and gates edits by compare-and-set, merge and deferral provenance read null and are never invented, a hold gains a human holder, and deferred defaults off and survives omitted patches  (19 checks, 6391ms)
+PASS  db-resume-a-wake-aimed-at-a-recycled-manager-is-redirected-to-its-newest-live-successor-and-never-resumes-the-stale-row  an event trigger aimed at a manager that was recycled is redirected to the live successor of the same agent, the redirect is filed under the successor, the trigger is re-pointed there and the recycled manager is not resumed  (5 checks, 60902ms)
+PASS  db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean  a manager recycle whose wake move fails once is retried: it answers the successor with no halt, files a complete event without failed steps and no transfer-failed event, and the worker, wake and question all belong to the successor  (11 checks, 10323ms)
+PASS  db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again  a move of main outside Loom is alerted on at the next boot and not again at the next two boots while the watermark stays put, and a later different move files a second alert naming the new tip  (9 checks, 6126ms)
+PASS  db-mainline-boot-first-sight-on-a-stray-branch-with-a-resolvable-default-stays-unseeded-and-files-one-low-event-once  a project whose repo is checked out on a branch other than its resolvable default has no watermark seeded at boot and gets one low first-sight-declined event naming both branches, and a second boot files nothing more  (5 checks, 2871ms)
+PASS  db-recycle-resolved-an-unresolved-alert-naming-the-real-successor-is-resolved-by-a-clean-recycle  the control of the decoy scenario: a manager whose log holds an unresolved alert naming its real successor, which then reaches ready, gets exactly one resolved event naming it  (5 checks, 9749ms)
+PASS  db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner  a crash while a recycle's successor never started, the predecessor's engine transcript having been removed, makes the next boot file one stranded event naming the successor, show the predecessor exited on the live list with the orphaned-fleet banner, clear the settle marker, leave the wake on the successor and the successor linked  (9 checks, 8372ms)
+PASS  db-delivered-credentials-rotation-picks-one-effective-row-and-revokes-by-variable  of several live deliveries for one variable the newest is effective and each older one names it as shadowedBy; revoking any one revokes every live sibling of that variable and nothing else, a second revoke of the same row is refused naming its state, and revoked rows report neither effective nor shadowed  (13 checks, 5423ms)
+PASS  db-fresh-home-seeds-the-companion-profile-and-agent-once  a fresh home carries one Companion profile (assistant role, restricted tools, a description and an icon) and one Companion agent in the Platform home bound to it with a light persona prompt and listed after the operator, with no session or companion config created; a further boot seeds neither again and keeps a customised profile and agent prompt  (11 checks, 1884ms)
+PASS  db-mainline-ledger-worker-branch-column-and-index-arrive-with-the-migration  a ledger table from before the worker-branch column opens in place: the column and its index (project, repo, worker branch, then worker tip, in that order) are added, the old row keeps its commit ids with the new columns null, and a further boot adds neither twice  (5 checks, 2815ms)
+PASS  db-worker-dying-in-progress-is-recorded-and-the-manager-told-but-a-reported-or-stopped-worker-is-not  a worker whose engine exits while its task is still in progress gets one worker_exited_without_report event under its manager, naming its task and branch, and its manager is sent an EXITED nudge that points at the transcript and the merge review and is not the idle copy, with the card left in progress, while a worker that reported done before it exited and a worker its manager stopped leave neither an event nor a nudge  (14 checks, 60787ms)
+PASS  db-setup-home-reseed-never-mints-a-name-or-slug-twin-and-never-brings-back-platform  after the owner deletes a seeded Workspace Auditor or Companion and an agent holding its bundled name, or its slug, exists in the setup home, the next boot seeds it again under a free numbered name and pins that agent, a further boot adds nothing and the other agent is untouched, with nothing in the way the bundled name comes back, the Platform agent's slug twins are refused while it exists, and a deleted Platform agent is never seeded again  (19 checks, 4673ms)
+PASS  db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor  a worker's done report held behind a busy manager that then recycles itself is re-stored as a queued message naming the successor with the worker still the sender, the old stored message is marked delivered as superseded, and the successor receives the report exactly once while the predecessor never does after its recycle  (7 checks, 40693ms)
+PARTIAL  db-a-worker-spawn-that-throws-leaves-an-exited-unarchived-row-and-frees-its-slot  with an engine that cannot be launched worker_spawn answers an error and leaves one exited, unarchived worker row that names the failure, holds no capacity slot and no per-task claim, keeps its worktree through a recycle, and the same task spawns again once the engine launches  (1 checks, 1 SKIPPED, 924ms)
+        ~ SKIPPED a synchronous engine-start failure -- on POSIX a missing engine binary fails in the forked child (node-pty unix/pty.cc execvp), so the spawn does not throw synchronously and reconcileFailedSpawn is not reached
+PASS  db-a-held-warning-message-keeps-its-kind-and-its-give-up-lineage-across-a-manager-recycle  a stored warning-kind message of a manager that recycles before it is delivered is stored again for the successor still of kind warning, with its root message id and its give-up chain depth carried as they were, and the old copy is marked delivered as superseded  (3 checks, 9651ms)
+PASS  db-a-recycling-a-never-started-successor-keeps-its-own-link-and-a-dead-third-generation-unlinks-only-itself  a worker recycled into a successor that never sent SessionStart, then recycled again, keeps its own link to the first worker and files no recycle failure; when the third generation dies before it started, only its own link is cut and one recycle failure is filed for it  (12 checks, 23990ms)
+PASS  db-setup-home-seeds-one-reserved-platform-home-with-its-lead-operator-and-checklist-and-a-reboot-adds-nothing  a fresh install without the dev flag has exactly one reserved project, the Platform home bound to the data directory, holding an operator agent named Platform bound to the platform-lead profile with the lead prompt, pinned as the lead by id, with the five-card getting-started checklist on the backlog column, and a reboot adds no project, no agent and no card  (12 checks, 1887ms)
+PASS  db-setup-home-lead-resume-and-recycle-are-refused-after-the-agent-leaves-the-platform-profile-and-a-second-live-lead-blocks-a-resume  a Lead whose agent is rebound off the platform profile cannot recycle itself and stays live without a successor, a stopped Lead row cannot be resumed while its agent is off the profile, and with the agent back a stopped Lead cannot be resumed while another Lead of the same agent is live  (9 checks, 10669ms)
+        > callSettled b1-fsgit-r1-refusals.mjs:171<-runner.mjs:280 merge_batch: answered 1060ms
+        > callSettled b1-fsgit-r1-refusals.mjs:179<-runner.mjs:280 merge_batch: answered 32ms
+PASS  merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate  a merge_batch naming one branch whose work main already carries routes it to the per-branch fallback as started, adds no commit and runs no gate, files exactly one merge_done and moves the card to done, and naming it again changes nothing  (7 checks, 25670ms)
+PASS  merge-solo-landing-strip-is-surfaced-when-the-forgery-is-first-sole-all-or-the-title  a reserved-looking subject is stripped and counted whether it is the branch's first commit, its only one, all of them, or the sibling of a plain subject that merely repeats the squash title, and the body never degrades to a bare title  (13 checks, 83362ms)
+PASS  merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second  the latch of a registered repository D that is missing, filed under a name that is not its key and recording the key of a registered repository E, is left byte for byte, E's torn latch at its own key is left as written and not healed, and E is still held with D's token through the list  (5 checks, 1898ms)
+PASS  graceful-stop-snapshots-every-live-session-with-a-transcript-and-skips-one-whose-transcript-is-gone  a graceful stop of the daemon archives the transcripts of two live sessions byte for byte, and a third live session whose transcript the judge deleted gets no archive and does not stop the other two  (3 checks, 14821ms)
+PASS  skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one  a boot removes the store directory and base snapshot of a retired bundled name that is pristine and not shipped, and keeps one that was edited, one with a user's name and one that is shipped again  (7 checks, 2683ms)
+PASS  manager-checkout-refuses-a-remote-named-prefix-and-is-not-fooled-by-ambiguous-ref-names  project_checkout_branch refuses to create a name starting with a configured remote (case-insensitively, and for a multi-segment remote name), and a same-named tag or a refs/remotes/<name>/HEAD ref beside branch feat neither makes a switch to feat fail nor lets FEAT be created  (19 checks, 27728ms)
+PASS  merge-gate-does-not-skip-a-docs-only-diff-in-a-repo-whose-tests-read-docs-or-that-is-not-js-ts  a docs-only branch still runs the gate when a test in the repo reads docs/ and when the repo's only source file is Python, so the skip is never certified for a project the scan cannot vouch for  (2 checks, 49332ms)
+PASS  vault-routes-refuse-an-operational-directory-and-its-ancestors-and-create-no-git  a project whose vault is the daemon's own home, a directory holding a loom.db, a directory holding a worktrees folder or an ancestor of the home gets an operational-directory refusal on the vault write, create and delete routes, with no file written and no git repository created, while a sibling directory of the home and an ordinary vault still write and commit  (2 checks, 1497ms)
+PASS  mcp-tasks-get-keys-an-excerpt-spill-apart-from-the-full-read-and-from-another-excerpt  an oversized body read in full, then through a bodyGrep whose matching lines are themselves past the budget, then through a second bodyGrep, lands in three different files, the full read's file is still the whole text afterwards, each excerpt's file holds only its own matching lines under the title, and a repeat full read reuses its first file  (12 checks, 6596ms)
+        > callSettled b1-fsgit-r4-gatetip.mjs:129<-runner.mjs:280 worker_merge_confirm: answered 1185ms
+PASS  merge-confirm-does-not-reuse-a-self-check-whose-head-was-off-the-branch  a worker's passing run_gate self-check is reused by the merge when its head was the branch tip, and is neither reported current nor reused when it ran detached, when the branch moved after it ran, or when the branch cannot be read, the merge re-gating each time  (11 checks, 96427ms)
+        > callSettled fsgit.mjs:66<-b1-fsgit-r5-detached.mjs:39 worker_merge_confirm: answered 21ms
+        > callSettled fsgit.mjs:66<-b1-fsgit-r5-detached.mjs:50 worker_merge_confirm: answered 920ms
+PASS  merge-confirm-replays-a-clean-failure-and-re-gates-a-failure-earned-on-a-branch-that-moved-and-stayed  a failing gate that touched nothing is replayed from the cache on a same-tip re-call with no void or unverified flag and no second run, while a failing gate that committed to the branch and left it there is re-gated on the re-call, which announces that it superseded the earlier verdict as an identity mismatch  (3 checks, 49467ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:81 merge_batch: answered 1292ms
+PASS  merge-batch-retained-branch-moved-after-review-is-refused-by-the-reviewed-tip-rule  a retained branch that gains a commit after its review is refused by the reviewed-tip rule and nothing lands  (6 checks, 43985ms)
+PASS  merge-quarantine-boot-keeps-a-latch-of-a-repository-that-is-absent-untouched-and-still-listed-once-it-is-back  a latch filed under the top-level hash of a repository that is missing when the daemon boots is listed with its own fields and its file is neither deleted nor rewritten, and after the repository is back and the daemon is booted again the same latch is still listed under its own branch and reason  (6 checks, 3014ms)
+PASS  merge-quarantine-boot-keeps-the-other-repository-a-moved-latch-was-armed-at-blocked-whether-its-key-is-in-the-scalar-or-the-list-field  a latch file filed under a name that is no key's hash, recording another repository's key in its scalar field alone or in its list field, is re-filed under its own repository's key at boot and stays armed at the other repository's key too, on that boot and on two later boots, so a clear of the other repository lifts it  (19 checks, 4263ms)
+PASS  merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-an-unregistered-repository  without the enclosing repository registered, two missing registered folders sharing its key and a stale-named latch of the repository itself keep every planted token on disk and at most one safety copy through 6 boots, with the planted files' layout and the listed repositories unchanged  (10 checks, 7067ms)
+PASS  merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision  when F's own latch is read before the ghost claim, or the ghost is read after both, whichever of the three entered first, Y stays held alone at its own latch id and the key of F stays held at F's own latch id, with no entry carrying both  (18 checks, 2203ms)
+PASS  merge-quarantine-boot-keeps-the-token-of-a-temp-latch-that-sits-beside-a-clean-final-latch-and-sweeps-one-the-final-already-covers  a leftover temp latch of a repository whose final latch already parses cleanly is swept at boot only when every token it holds is already in the final: a temp holding a token the final never received keeps that token (registered or not), a temp whose tokens the final already holds is removed and the final is left as written  (6 checks, 1966ms)
+PASS  platform-project-task-get-batch-spill-names-its-row-count  project_task_get over three cards whose rows together pass the inline budget answers a pointer with resultsFile, resultsChars and resultsCount 3, the file holding three rows  (3 checks, 5404ms)
+PASS  role-less-session-busy-flag-and-last-activity-follow-its-turns  a session with no role has its row's busy flag set while a turn runs and cleared when it ends, and its last activity moves forward across the turn  (5 checks, 11689ms)
+PASS  idle-watcher-says-nothing-of-a-worker-that-reported-done-or-blocked-once-its-card-left-the-active-lane  with a one-minute window and the default board, a worker that reported done and one that reported blocked have their cards moved out of the active lane and the periodic watcher tells their manager nothing about either, read after the same pass drew the watcher's parked copy for a worker on another project  (13 checks, 131371ms)
+PASS  idle-notice-saying-a-worker-awaits-the-managers-reply-is-dropped-from-a-busy-managers-queue-once-the-manager-answers-and-the-worker-re-engages  with the manager asleep, two workers that reported progress each leave the whole awaiting-your-reply notice in its queue; the manager then answers one of them, and after that worker takes its turn and goes idle again the drain holds no awaiting-your-reply notice for it, only the later did-NOT-report one, while the worker that was never answered keeps its one notice unmodified  (13 checks, 79007ms)
+PASS  mcp-manager-assign-profile-refuses-elevated-and-human-only-profiles  a manager's agent_assign_profile refuses profiles of an elevated role or carrying vaultWrite, documentConversion, a non-claude harness or allowDelta, leaving the agent as it was, while clean, browser-testing, explicit-claude and null assignments work  (18 checks, 5607ms)
+PASS  mcp-vault-path-never-aliases-or-contains-a-code-repo  REST project create and every surface that rebinds a vault path (a manager's, the Lead's, the Setup Assistant's and the REST patch) refuse a vault path equal to, inside or above the project's code repo and accept a distinct one, leaving the old path in place  (19 checks, 14313ms)
+PASS  mcp-tasks-deferral-fields-are-guarded  deferredUntilEvent accepts the two kinds, trims its key, refuses an unknown kind or blank key as a whole patch, clears on null and never touches the deferral; a placeholder deferredReason cannot replace a long one without allowTruncate, while flag flips, nulls, short and half-size rewrites still land  (25 checks, 6886ms)
+PASS  mcp-worker-list-dangling-placeholder-of-a-stopped-worker-follows-its-managers-recycle-to-the-successor-and-never-reaches-another-manager  a stopped worker's dangling placeholder is listed by its own manager, still listed by that manager's recycle successor, never by a second manager of the project, while the second manager lists the placeholder of its own stopped worker and the successor does not  (8 checks, 64651ms)
+PASS  mcp-a-card-whose-repo-key-was-removed-from-the-registry-still-reads-whole-and-does-not-break-the-board-list  after the registry entry a card names is removed by the human route, tasks_get still answers that card with its stored repoKey, no error and a null ship state, tasks_list still lists it beside a primary-repo card, and the primary-repo card reads normally with a null repoKey  (6 checks, 6752ms)
+PASS  mcp-worker-merge-with-fulldiff-inlines-the-patch-of-a-small-branch  worker_merge with fullDiff on a one-file branch returns the patch inline, whole, with the same stat row, and without fullDiff the same branch is a diffstat with no patch  (6 checks, 24706ms)
+PASS  mcp-deferral-behind-several-blockers-needs-all-of-them  a card deferred behind a list of blockers stays deferred until every one has landed, a dangling or zero-commit-closed blocker marks it stuck even with a healthy sibling, two open blockers are not stuck, a one-element or duplicated list collapses to a single id, an empty list is refused, and an unrelated update keeps the list  (13 checks, 7264ms)
+PASS  mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home  a project whose repo path is the operational home refuses a manager-role profile by the Lead's agent_update, profile_assign, a profile role flip and a template, while worker-role profiles and an ordinary project are unaffected and no manager session can start there  (20 checks, 10098ms)
+PASS  mcp-recycle-tools-take-each-others-hand-over-name-as-an-alias  worker_recycle takes continuationPrompt for handoffSummary and recycle_me takes handoffSummary for continuationPrompt, each hand-over text reaches the successor, the canonical name wins when both are given, and neither (or an empty string) is refused naming both without recycling  (20 checks, 130781ms)
+PASS  mcp-worker-capacity-reports-the-resolved-cap-on-spawn-and-on-every-list-row  with a project cap of two worker_spawn answers the resolved cap, live, inFlight and free, a third spawn is refused with the cap error and no capacity field but a queued marker, every worker_list row (the queue placeholder too) carries the same capacity, and a stopped worker frees a slot in the next list with no new spawn  (16 checks, 7122ms)
+PASS  mcp-platform-escalate-follow-up-resolves-an-id-prefix-of-a-thread-with-many-rows-and-still-refuses-two-cards-sharing-one  platform_escalate followUpOn takes the 8-character prefix of a card that already has several escalation rows without calling it ambiguous, appends onto that card, and still refuses a prefix shared by two different escalation cards naming both  (10 checks, 6646ms)
+PASS  mcp-a-no-op-done-report-auto-retires-only-when-declared-and-never-for-a-worker-with-commits  a worker that reports done with noChanges true and no commits is auto-retired with no forgot-to-commit warning, its slot freed and a stop event naming the declared no-op, while a 0-commit done without the flag (or with noChanges false) still warns and stays live, and a worker with a commit ignores the flag, stays live and gets no warning  (18 checks, 79247ms)
+PASS  mcp-fields-projection-keeps-exactly-the-asked-keys-on-events-and-requests-and-ignores-an-unknown-name-and-never-adds-an-id  events_search and requests_list return the full rows by default, and with a fields list their rows carry exactly the named keys (the totals and paging stay untouched), an unknown field name is silently dropped and the id key is never added on its own  (13 checks, 6784ms)
+PASS  mcp-companion-board-reach-authored-content-opt-in-lets-the-companion-write-its-own-card-text-on-that-project-only  without the per-project authoredContent flag a companion's non-verbatim card text is refused cold and warm, with it the text is proposed cold and filed on the owner's code, created directly once warm, a board_update carrying authored title and body applies warm and proposes cold, a closed-vocabulary update is unaffected, and one project's flag never opens another's  (25 checks, 43830ms)
+PASS  mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed  after a message to an idle worker whose engine holds back the confirmation of its prompt, worker_list, worker_status and the worker's own my_context read unconfirmedDeliveryMs as a number that grows between two reads while composerDirtyLen and composerDirtyLenBelieved read 0, and all three read null once the engine confirms the prompt, after reading null before the message  (10 checks, 19680ms)
+PASS  orch-gate-history-fields-opid-scope-and-surface  gate_history rows carry duration, cap, concurrency, the op id that gate_status resolves and gateRan, are scoped to the caller's own project, and the tool is absent from a worker's surface  (12 checks, 65022ms)
+PASS  db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows  re-patching a project's repo path to the same path keeps its landed-commit ledger rows, rebinding it to a different repo deletes that repo's rows and leaves another repo key's rows and a sibling project's rows in place  (6 checks, 2048ms)
+PASS  pty-worker-session-names-stay-clean-across-a-recycle-and-only-a-real-collision-gets-a-suffix  a lone worker's engine session name is loom-<project>-<agent>-<first three words of the card title> with no suffix, the recycled successor of that worker has exactly the same name, and of two live workers of one agent whose card titles slug alike the first keeps the clean name and the second gets it with a dash and four lowercase letters or digits  (6 checks, 7642ms)
+PASS  pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-second-project-gets-another  a claude engine started for a project gets LOOM_PROJECT_WORK_DIR set to a directory named by that project's id beside the daemon's home, the directory exists on disk once the engine has booted (read after the boot record, so a directory made later than the boot but before the read is not told apart), and an engine of a second project is handed that project's own, different, existing directory  (2 checks, 2599ms)
+PASS  pty-idle-manager-is-nudged-with-its-board-and-escalated-once-after-two-unanswered-nudges  an idle manager with one open card, one held card and no workers is nudged twice with a message that names the open card by id and title and states its held and deferred flags, leaves the held card out of the count, and carries the board-delta line; the third idle tick files one idle_escalated event instead of a nudge and the manager is then skipped as suppressed  (9 checks, 30950ms)
+PASS  pty-manager-and-worker-turns-name-the-registered-repos-and-the-target-repos-gate  in a project with a repo registry the manager's first turn lists primary and each registered repo with its gate or the note that it has none, and teaches routing by repoKey and one repo per task, while a worker's first turn names the repo its card targets, says the worktree was cut from it, names that repo's own gate command or says the merge is unverified (or deliberately gateless), lists the other repos as not its own, and keeps the one-task-one-repo rule; a worker on a primary card still gets the block without a redundant primary line, and a project without a registry gets none of it  (22 checks, 106295ms)
+PASS  pty-restart-resume-of-an-old-format-intent-brings-back-only-the-requester-and-its-workers  a restart intent written by an older daemon, with no captured fleet and only a flat list of the requester's worker ids, resumes the requester and those workers and nothing else: the requester gets the code-is-live turn, each of its workers the task turn, and a manager of another project is not resumed  (3 checks, 28739ms)
+PASS  pty-assistant-session-boots-in-auto-whatever-the-projects-startup-cycles-while-a-manager-follows-them  in a project whose permission mode is acceptEdits with no startup mode cycles, an assistant session boots in auto in both its --permission-mode argument and its settings file, as a worker does, while a manager of the same project boots in acceptEdits  (4 checks, 3116ms)
+PASS  pty-landing-a-worker-drops-every-queued-report-note-of-that-worker-and-no-others-and-a-review-drops-none  with the manager busy, the queued report notes of two workers survive the manager's review of the first worker's branch, then the landing of that branch drops both of its notes, the progress one and the done one, while the other worker's note stays queued  (6 checks, 26656ms)
+PASS  pty-worker-context-over-the-warn-floor-tells-its-manager-once-per-worker-session-and-a-recycled-successor-draws-its-own  a worker measured at 65% of its 1M window with the warn floor at its default 60% files one worker_context_high event with the percent and its manager is told the worker, its card prefix, the percent, that auto-compact is off and to recycle or nudge, while a worker at 50%, a worker of a project that set the warn ratio to 0 and a worker that stays over the floor through later ticks are told once at most, and the successor of a recycled worker draws its own notice without a second one for the retired worker  (15 checks, 111688ms)
+PASS  pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none  with a one-minute window a worker that stays in one turn draws the busy-long advisory in its manager's next turn naming the worker, its card and the minutes, and one worker_stuck event, once however many passes follow, while an idle sibling and a worker of a project whose window is 0 draw nothing  (18 checks, 190356ms)
+PASS  pty-worker-over-the-interrupt-floor-while-its-own-gate-runs-or-waits-is-left-alone-and-interrupted-once-the-gate-has-settled  two busy workers measured at 88% of their window during their turns, one whose own run_gate is running and one whose own run_gate waits behind it, draw no worker_context_interrupt event and no redirect while a witness worker at the same reading with no gate is interrupted, and once the gates have settled each of the two is interrupted once at the same reading  (13 checks, 97528ms)
+PASS  requests-amend-lead-surface-and-foreign-refusal  the Platform Lead amends its own ask and a project manager cannot amend the Lead's  (5 checks, 9787ms)
+PASS  worker-run-gate-failure-nudge-reaches-the-worker  a worker gate that outlasts the sync wait and then fails pushes exactly one failure nudge naming the op id into the worker's own session  (5 checks, 45141ms)
+PASS  rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only  without LOOM_DEV the profile list holds the Workspace Auditor and the Platform-lead rigs and not the Platform-audit one  (3 checks, 38ms)
+PASS  rest-no-gate-by-design-is-human-only  noGateByDesign round-trips on project create, PATCH and setup project-init, a non-boolean PATCH is a 400 that changes nothing, an unrelated PATCH leaves it, and neither operator surface's project_create, project_init or project_update accepts it (nothing created or renamed) or lists it in its schema, nor does a profile  (28 checks, 10045ms)
+PASS  rest-loopback-listener-refuses-cross-origin-and-rebound-requests  a present non-loopback or null Origin, a non-loopback Host and an absent-Origin Sec-Fetch-Site: cross-site /api request (any method, also through a percent-encoded path) are refused 403 before the handler runs, while loopback origins (also the dev proxy's), an absent Origin, other Sec-Fetch-Site values and a key-bearing client pass  (27 checks, 1085ms)
+PASS  rest-session-input-refuses-a-companion-session-and-delivers-to-a-manager  POST /api/sessions/:id/input at a companion session is a 403 with the owner-facing text and nothing reaches its engine, while the same route at a manager session is a 200 and its engine receives the text  (5 checks, 10199ms)
+PASS  rest-companion-status-of-a-disabled-companion-never-reads-alerting-or-home-refused-and-reads-both-again-when-re-enabled  a companion that reached alerting after twenty turns without a reply and whose telegram home binding was PLANTED flagged non-private reads alerting and homeRouteRefused true, the same companion switched off by PUT enabled false is still listed with its turn counters and reads both false, and switched back on reads both true again  (10 checks, 18044ms)
+PASS  rest-credential-ask-validates-its-env-var-name-and-provision-target  a manager's credential ask is refused with the reserved-names text when its env-var name is a load-bearing, injection, proxy, billing or registry name (case-insensitive, by exact name or prefix), and accepted for a name that merely contains one, for the documented exact-name carve-outs and trimmed; a provisioning target needs a non-blank name and host  (12 checks, 6710ms)
+[sweep-prune] rest-remote-tier-wall-classifies-every-route (reference target): 281 swept, 0 pruned
+PASS  rest-remote-tier-wall-classifies-every-route  through the trusted-proxy listener every route of the reference's route table is Tier 0 (403 forbidden even with a valid token, and with none) unless it is on the Tier-1 allowlist (401 without a token, past the wall with one), the webhook ingress is not reachable there, and an unmatched write or a spoofed X-Forwarded-For does not get past it  (18 checks, 2523ms)
+PASS  rest-project-paths-expand-a-leading-tilde-against-the-daemons-home  POST /api/projects and PATCH /api/projects/:id expand a leading ~ in repoPath, vaultPath and referenceRepos against the daemon's home and store the expanded absolute path, a bare ~ expands to the home then fails the git repository check naming the expanded path, a repo-only create leaves the vault path empty, a vault-only create pairs both paths, and a relocation keeps the vault-only fact  (10 checks, 168ms)
+PASS  rest-busy-flag-rises-with-the-startup-turn-and-falls-on-its-stop  a session whose start-up prompt holds a turn open reads busy true while the turn runs, still captures its engine session id, and reads busy false after the turn's Stop  (4 checks, 14978ms)
+PASS  rest-usage-limits-reports-whether-the-usage-hold-latch-is-armed  GET /api/usage/limits adds exactly one boolean key, usageHoldArmed, to the usage status: false with no latch file, true for a fresh hit or a known future reset, false for an old hit, a passed reset or an empty object, true for a corrupt or non-object latch file, with no timestamp or path in the body, and it follows the platform recencyWindowMs  (14 checks, 5751ms)
+PASS  rest-vault-only-pair-guard-runs-on-every-project-update-surface  a vaultPath-only move that would unpair a vault-only project is refused with the fact and path unchanged on the REST patch, the Platform Lead's, the Setup Assistant's and a manager's project_update, a repoPath-only rebind clears the fact on REST and on the Lead, a relocation of both paths keeps it on both, and a vaultPath-only move on a project that is not vault-only still succeeds  (8 checks, 20152ms)
+PASS  rest-companion-messages-review-returns-every-channel-in-order-and-only-its-own  the companion chat history route returns the companion's rows from every channel in time order with id, session, channel, chat, author, text, time and the voice flag, excludes another companion's rows, and answers 404 for an unknown session and 400 for a session that is not a companion  (6 checks, 6732ms)
+PASS  rest-orchestration-events-read-filters-by-kind-across-managers-and-rejects-an-unknown-kind  the events read with kinds returns only rows of those kinds across every manager, the managerId read keeps returning that manager's rows of every kind, no filter at all returns nothing, and one unknown kind in a list is a 400  (5 checks, 10315ms)
+PASS  rest-companion-status-flips-to-alerting-after-twenty-turns-without-a-reply-records-one-event-and-a-landed-reply-clears-it  a provisioned companion's status row carries its runtime counters beside the threshold of twenty and reads not alerting at a baseline, stays not alerting through nineteen further turns without a reply, reads alerting on the twentieth with the alert turn equal to its turn count and exactly one companion_zero_reply_detected event, stays alerting without a second event, and a landed chat_reply clears the flag and the alert turn; the single route mirrors its list row and answers 404 for an unknown session, and the config read carries none of the runtime keys  (15 checks, 17905ms)
+PASS  rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one  a skill written over REST carries a permissionWidening array on the list and single reads naming each hazard its content holds, in the detector's order, for every shape of the detector table (an allowed-tools or hooks key, quoted, flow and explicit keys, a misshapen fence, inline and fenced shell, a leading byte-order mark), the key is absent rather than an empty array for a clean skill and for each near miss, the field follows an edit in both directions, and no bundled skill is flagged for its fence  (140 checks, 1457ms)
+PASS  tasks-title-type-guard-create-update-override  a type-shaped title with an unrecognised type is refused on create and update unless allowNonConventionalType, while prose, valid types and field-only patches pass  (10 checks, 6712ms)
+PASS  companion-media-and-git-levers  send_media delivers only files inside the configured roots, git_commit commits the granted repo with the owner's own message, and git_push confirms first and publishes the branch to its remote  (24 checks, 26478ms)
+PASS  contract-internal-routes  the loopback internal routes answer with their full pinned status and body (update refusal, quarantine list/clear, shutdown without credentials, hook refusals)  (10 checks, 5415ms)
+PASS  contract-rest-global-reads  the workspace-wide REST reads (projects, profiles, skills, setup, platform, gates, events, schedules, version) answer with their full pinned shapes on a fresh daemon  (19 checks, 1105ms)
+[diag] contract-tools-list-worker: kept /tmp/judge-failures/contract-tools-list-worker-1796398268879.log
+FAIL  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 6952ms)
+        x golden orchestration -- contract-tools-list-worker.orchestration.json
+golden 159 lines, actual 269 lines; first difference at line 84
+      },
+      {
+  -     "name": "my_context",
+  -     "description": "Read YOUR OWN context occupancy (no args — server-derived from your session). Retur...
+  -     "inputSchema": {
+  -       "$schema": "http://json-schema.org/draft-07/schema#",
+  -       "type": "object",
+  -       "properties": {},
+  +     "name": "job_cancel",
+  +     "description": "Stop a job of yours that is still running or queued for a lane (kills only that run...
+  +     "inputSchema": {
+  +       "$schema": "http://json-schema.org/draft-07/schema#",
+  +       "type": "object",
+  +       "properties": {
+  +         "opId": {
+  +           "type": "string"
+  +         }
+  +       },
+  +       "required": [
+  +         "opId"
+  + ... 104 more actual line(s)
+          "additionalProperties": false
+        },
+PASS  e2e-archive-search-filters-server-side  GET /api/projects/:id/archive?q= filters by agent name and id case-insensitively, reports the filtered total, treats % and _ literally, and a blank q is no filter  (13 checks, 8846ms)
+PASS  e2e-connections-edit-and-oauth-scopes  a bearer edit moving the host persists without leaking the secret; an oauth2 google connection stores exactly the ticked scopes; an ssh edit of only the user keeps the pin while a host move needs a new one  (18 checks, 83ms)
+PASS  e2e-profile-grant-reach-and-role  widening a profile's grants or role files one profile_grant_reach event naming the added keys, the bound agents and the role change; a non-widening edit files none; role clears back to null  (23 checks, 109ms)
+PASS  e2e-terminal-shell-echo  a plain shell spawned over REST streams a typed command's real output to a loopback viewer, and is listed until deleted  (9 checks, 246ms)
+PASS  skills-user-skill-lifecycle  a user skill is created, read, edited and deleted, names are validated, and the bundled-only operations refuse it  (23 checks, 99ms)
+PASS  mcp-memory-roundtrip  project memory write/read is visible over REST and updates are version-gated  (5 checks, 6459ms)
+PASS  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (6 checks, 61140ms)
+PASS  orch-events-search-and-idle-report  events_search filters by kind and session, validates kinds, and idle_report records a snooze  (8 checks, 6751ms)
+PASS  orch-companion-memory  a companion's durable memory writes, overwrites, lists, reads and removes entries in a store no other companion shares  (9 checks, 2680ms)
+PASS  orch-manager-end-and-recycle  end_me refuses while the manager has live workers and stops it otherwise; recycle_me hands the seat to a successor and closes the old session  (6 checks, 53629ms)
+PASS  persist-crash-recovers-in-flight-worker  after a daemon crash the manager and its in-flight worker are resumed by boot reconcile and the worker is back in worker_list  (5 checks, 25827ms)
+PASS  platform-lead-own-lifecycle  idle_report snoozes, resume_doc_check contains its paths, recycle_me hands the seat to a successor and end_me stops the Lead  (14 checks, 17115ms)
+PASS  rest-agent-crud  agent create/rename/duplicate-name/delete  (9 checks, 91ms)
+PASS  rest-schedules-crud  schedule create/list/delete and unknown-delete is idempotent  (9 checks, 94ms)
+PASS  session-rest-merge-lands-worker-branch  the human merge route lands a worker's commit on the project repo, and refuses a session that is not a worker or does not exist  (6 checks, 12298ms)
+[diag] session-start-ready: kept /tmp/judge-failures/session-start-ready-1796398471042.log
+FAIL  session-start-ready  a session boots the external engine, captures its engine id via the hook and reaches ready  (5 checks, 6667ms)
+        x golden row-keys -- session-start-ready.row-keys.json
+golden 51 lines, actual 53 lines; first difference at line 19
+      "cwd",
+      "documentConversion",
+  -   "engineSessionId",
+  -   "forcedPlain",
+  -   "gen",
+  -   "id",
+  -   "lastActivity",
+  -   "lastError",
+  +   "drainBlock",
+  +   "engineSessionId",
+  +   "forcedPlain",
+  +   "gen",
+  +   "id",
+  +   "lastActivity",
+  +   "lastError",
+  +   "modalHold",
+      "model",
+      "noCommit",
+[diag] ws-fleet-deltas: kept /tmp/judge-failures/ws-fleet-deltas-1796398473550.log
+FAIL  ws-fleet-deltas  /ws/fleet says hello then pushes session upserts as sessions start  (3 checks, 2506ms)
+        x golden upsert-session-keys -- ws-fleet-deltas.upsert-session-keys.json
+golden 51 lines, actual 53 lines; first difference at line 19
+      "cwd",
+      "documentConversion",
+  -   "engineSessionId",
+  -   "forcedPlain",
+  -   "gen",
+  -   "id",
+  -   "lastActivity",
+  -   "lastError",
+  +   "drainBlock",
+  +   "engineSessionId",
+  +   "forcedPlain",
+  +   "gen",
+  +   "id",
+  +   "lastActivity",
+  +   "lastError",
+  +   "modalHold",
+      "model",
+      "noCommit",
+PASS  tasks-memory-curation-and-wakes  memory_list shows every note with its live annotations, memory_history keeps the prior texts of an edit, memory_forget is idempotent and takes the history with it, and wake_cancel cancels one pending wake  (22 checks, 6738ms)
+[diag] mcp-agent-surfaces-omit-human-only-tools: kept /tmp/judge-failures/mcp-agent-surfaces-omit-human-only-tools-1796398496835.log
+FAIL  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 14415ms)
+        x golden worker-tool-names -- mcp-agent-surfaces-omit-human-only-tools.worker-tool-names.json
+golden 31 lines, actual 36 lines; first difference at line 26
+        "gate_queue",
+        "gate_status",
+  -     "my_context",
+  +     "job_cancel",
+  +     "job_list",
+  +     "job_result",
+  +     "job_run",
+  +     "my_context",
+  +     "park_me",
+        "run_gate",
+        "worker_report"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+109/113 scenarios green, 1347 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 9/10 EXIT=1
+EXIT=1

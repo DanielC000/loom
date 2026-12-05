@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them  a ledger table from before the worker tip and worker branch columns opens in place: both columns are added once, the old row keeps its commit ids with both null, a further boot changes nothing, and a real landing afterwards writes the squash commit, the worker's head and its branch  (5 checks, 27194ms)
+        x the old row keeps its commit ids and reads null in both new columns -- expected [{"tip":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","worker_landed_tip":null,"worker_branch":null}] got [{"tip":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","worker_landed_tip":"legacy","worker_branch":null}]
+        x a further boot adds neither column twice and keeps the row -- expected [1,1,[{"tip":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","worker_landed_tip":null,"worker_branch":null}]] got [1,1,[{"tip":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","base":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","worker_landed_tip":"legacy","worker_branch":null}]]
+        x the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",null,null],["7276fb3184c90e059cae96accdc39a938d0b0aad","cddcd191dbb0fad495c67b1950093d1ba0a40f38","loom/50c37c474477"]] got [["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","legacy",null],["7276fb3184c90e059cae96accdc39a938d0b0aad","cddcd191dbb0fad495c67b1950093d1ba0a40f38","loom/50c37c474477"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:21370) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them: kept /tmp/judge-failures/db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-bo-1795965710488.log
+
+EXIT=1

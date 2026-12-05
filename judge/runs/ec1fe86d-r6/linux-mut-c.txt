@@ -1,0 +1,3 @@
+OK   m2870-recycle-drops-every-queued-entry-as-a-stale-context-nudge  exit=1  killed (rule-3 confirmed) by pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never: x the report reached the successor exactly once -- expected 1 got 0  390s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

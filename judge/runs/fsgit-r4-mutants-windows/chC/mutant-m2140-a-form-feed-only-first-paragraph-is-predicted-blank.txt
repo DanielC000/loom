@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-batch-strips-worker-session-trailers-keeps-authorship-and-leaves-out-an-empty-message-tip  merge_batch lands each of a branch's own commits with the worker's author and date, strips a worker's Claude-Session trailer from every landed commit and counts them per branch while keeping its own branch trailer on the tip, lands a tip whose message is a lone form-feed with its quoted stale branch trailer stripped, and leaves out a tip whose message is empty, naming the cleanup defect  (12 checks, 106921ms)
+        x the batch is ok and lands the three readable branches -- expected [true,true,true,true,false] got [true,true,true,false,false]
+        x (E4) the lone form-feed tip landed with its first paragraph still the form-feed -- expected "\f" got ""
+        x (E4) its quoted stale branch trailer was stripped and counted, and the landed trailer names this branch -- expected [true,true,false] got [false,false,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:21144) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

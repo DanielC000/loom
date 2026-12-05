@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3987-media-sent-to-nobody-is-replayed-on-attach",
+  "firstPass": "killed",
+  "scenario": "ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded",
+  "check": "(2) that viewer's only media frame is the second file, never the one sent while nobody was attached -- expected [{\"type\":\"media\",\"chatId\":\"a71d2f29-7fc9-41f1-a25f-1da3de58a23d\",\"data\":\"c2Vjb25kIGltYWdlIGJ5dGVz\",\"mimeType\":\"image/png\",\"fileName\":\"second.png\"}] got [{\"type\":\"media\",\"chatId\":\"a71d2f29-7fc",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) that viewer's only media frame is the second file, never the one sent while nobody was attached -- expected [{\"type\":\"media\",\"chatId\":\"321e9079-2c57-40bb-83f1-02f5aa05cd8c\",\"data\":\"c2Vjb25kIGltYWdlIGJ5dGVz\",\"mimeType\":\"image/png\",\"fileName\":\"second.png\"}] got [{\"type\":\"media\",\"chatId\":\"321e9079-2c5",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) that viewer's only media frame is the second file, never the one sent while nobody was attached -- expected [{\"type\":\"media\",\"chatId\":\"0e2ceb03-a42f-4c2b-9d1a-a4d5921cadcf\",\"data\":\"c2Vjb25kIGltYWdlIGJ5dGVz\",\"mimeType\":\"image/png\",\"fileName\":\"second.png\"}] got [{\"type\":\"media\",\"chatId\":\"0e2ceb03-a42",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e87cc4c701bebcb890c52dfd7b9e5b0498dbc076",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ },
+ {
+  "id": "m3988-media-with-no-viewer-is-a-failed-send",
+  "firstPass": "killed",
+  "scenario": "ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded",
+  "check": "(1) a send_media that ran with no viewer attached is reported sent -- expected [{\"status\":\"sent\"}] got [{\"error\":\"couldn't deliver the file (send-failed)\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a send_media that ran with no viewer attached is reported sent -- expected [{\"status\":\"sent\"}] got [{\"error\":\"couldn't deliver the file (send-failed)\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a send_media that ran with no viewer attached is reported sent -- expected [{\"status\":\"sent\"}] got [{\"error\":\"couldn't deliver the file (send-failed)\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e87cc4c701bebcb890c52dfd7b9e5b0498dbc076",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ },
+ {
+  "id": "m3989-media-with-no-viewer-is-recorded-to-history",
+  "firstPass": "killed",
+  "scenario": "ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded",
+  "check": "(3) neither media delivery is recorded: the chat history holds only the owner's three lines -- expected [[\"user\",\"FAKE:SLEEP 4000\"],[\"user\",\"FAKE:MCP loom-orchestration send_media {\\\"pathOrName\\\":\\\"first.png\\\"}\"],[\"user\",\"FAKE:MCP loom-orchestration send_media {\\\"pathOrName\\\":\\\"second.png\\\"}\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) neither media delivery is recorded: the chat history holds only the owner's three lines -- expected [[\"user\",\"FAKE:SLEEP 4000\"],[\"user\",\"FAKE:MCP loom-orchestration send_media {\\\"pathOrName\\\":\\\"first.png\\\"}\"],[\"user\",\"FAKE:MCP loom-orchestration send_media {\\\"pathOrName\\\":\\\"second.png\\\"}\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) neither media delivery is recorded: the chat history holds only the owner's three lines -- expected [[\"user\",\"FAKE:SLEEP 4000\"],[\"user\",\"FAKE:MCP loom-orchestration send_media {\\\"pathOrName\\\":\\\"first.png\\\"}\"],[\"user\",\"FAKE:MCP loom-orchestration send_media {\\\"pathOrName\\\":\\\"second.png\\\"}\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e87cc4c701bebcb890c52dfd7b9e5b0498dbc076",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ }
+]

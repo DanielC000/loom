@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2821-worker-interrupt-tag-and-text-share-a-line",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager",
+  "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag, before the late-delivery stamp the daemon appends -- expected \"[loom:worker-context-interrupt:re",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag, before the late-delivery stamp the daemon appends -- expected \"[loom:worker-context-interrupt:re",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag, before the late-delivery stamp the daemon appends -- expected \"[loom:worker-context-interrupt:re",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b2d6d8ee28275ae29f49dfd24246e9b082157be2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-26T00:52:21.116Z"
+ },
+ {
+  "id": "m2822-emergency-tag-and-text-lose-their-line-break",
+  "firstPass": "killed",
+  "scenario": "pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued",
+  "check": "the emergency turn is the whole emergency text under its tag, before any late-delivery stamp -- expected \"[loom:context-emergency:redirect]\\nYour context is ~92% of your 1000k window — this is the EME",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the emergency turn is the whole emergency text under its tag, before any late-delivery stamp -- expected \"[loom:context-emergency:redirect]\\nYour context is ~92% of your 1000k window — this is the EME",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the emergency turn is the whole emergency text under its tag, before any late-delivery stamp -- expected \"[loom:context-emergency:redirect]\\nYour context is ~92% of your 1000k window — this is the EME",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b2d6d8ee28275ae29f49dfd24246e9b082157be2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-26T00:52:21.116Z"
+ },
+ {
+  "id": "m2650-composer-clear-writes-a-control-byte-no-engine-erases-with",
+  "firstPass": "killed",
+  "scenario": "pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued",
+  "check": "no turn after the sleep carries a control byte or a possible-duplicate re-delivery (the fake's composer was already empty, so the engine applying the clear's backspaces leaves no residue) -- expected ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no turn after the sleep carries a control byte or a possible-duplicate re-delivery (the fake's composer was already empty, so the engine applying the clear's backspaces leaves no residue) -- expected ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no turn after the sleep carries a control byte or a possible-duplicate re-delivery (the fake's composer was already empty, so the engine applying the clear's backspaces leaves no residue) -- expected ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b2d6d8ee28275ae29f49dfd24246e9b082157be2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-26T00:52:21.116Z"
+ }
+]

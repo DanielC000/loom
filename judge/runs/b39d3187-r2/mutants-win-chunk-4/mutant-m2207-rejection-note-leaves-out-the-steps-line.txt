@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note  a merge whose gate fails with one FAIL line is refused with the bare reason build gate failed and a gateDetail naming the failed step, the failing test, a count of one, the stderr tail, exit code 1, no signal and no timeout, and the manager's one rejection note carries the step, the failing test, the output tail and the steps line without a multi-match caveat; a gate with no recognisable marker names no failing test and says why; a gate with two FAIL lines names the last one and says one of two matching lines  (13 checks, 79113ms)
+        x (A) the note carries the steps line and the untouched-canonical language, and no multi-match caveat -- [loom:merge-rejected] worker c11e5d9f-f6ab-448c-bb66-7e0b89f7ef93 (task 8ed14f26-5276-4a4b-8f52-4fa610ea11f2) [op 19a9d2b6-4cd4-49ae-8abc-b2f0be9ff148] — build gate failed (step: node -e "console.log('FAIL widget.spec.js');console.error('AssertionError: expected 2 to equal 3');process.exit(1)"; exit 1; cap=1 concurrentGates=1 concurrentGatesMax=1; failing: FAIL widget.spec.js); squash phase never reached, canonical repo untouched, worktree retained.
+--- gate output tail ---
+FAIL widget.spec.jsAssertionError: expected 2 to equal 3 [build: current (running code built 2026-12-01T15:07:23.973Z)]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:40608) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note: kept <home>\AppData\Local\Temp\judge-failures\pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-1796137720758.log
+
+EXIT=1

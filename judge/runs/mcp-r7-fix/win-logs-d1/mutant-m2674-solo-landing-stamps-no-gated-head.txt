@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-merge-gate-provenance-of-a-landed-card-names-the-gate-that-ran-or-the-skip-and-the-same-op-is-on-its-history-row  with the gate off and an interval of one, the first landing is skipped and its card's mergeGate says gateRan false with the interval reason and no op or head, its history row is skipped, and the second landing runs the gate so its card's mergeGate carries the merge's own op id and the 40-hex head the gate ran on, which are the same on its history row  (12 checks, 59094ms)
+        x (G) the gated head is a full 40-hex sha -- null
+        x (G) the passed history row carries the same op id and the same gated head -- expected ["pass",true,"b105c10e-fe73-4676-8fc2-f604d5e4f79d",null] got ["pass",true,"b105c10e-fe73-4676-8fc2-f604d5e4f79d","309ee349d2dbb91c2cc994fce4dbf2a5c5901706"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:25232) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

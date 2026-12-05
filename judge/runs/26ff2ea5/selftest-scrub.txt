@@ -1,0 +1,319 @@
+RAM-GATE FreePhysicalMemory=5384104KB min=2621440KB waited=1s at 2026-12-05T12:42:38.688Z
+PASS  scrubbed: spelling #0 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #0
+PASS  scrubbed: spelling #1 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #1
+PASS  scrubbed: spelling #2 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #2
+PASS  scrubbed: spelling #3 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #3
+PASS  scrubbed: spelling #4 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #4
+PASS  scrubbed: spelling #5 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #5
+PASS  scrubbed: spelling #6 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #6
+PASS  scrubbed: spelling #7 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #7
+PASS  scrubbed: spelling #8 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #8
+PASS  scrubbed: spelling #9 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #9
+PASS  scrubbed: spelling #10 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #10
+PASS  scrubbed: spelling #11 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #11
+PASS  a POSIX home given as the home dir is scrubbed
+PASS  the placeholder replaces only the path
+PASS  text without the path is unchanged
+PASS  a longer user name sharing the prefix is not partly scrubbed
+PASS  a path at the end of a sentence still scrubs
+PASS  a differently cased spelling is scrubbed when case-insensitive
+PASS  a differently cased Windows-style spelling is scrubbed even when case-sensitive
+PASS  a differently cased POSIX spelling follows the case switch
+PASS  a regex metacharacter in the name is matched literally
+PASS  an empty home and user scrub nothing
+PASS  a German wsl.exe .wslconfig warning is scrubbed as text
+PASS  the same warning as UTF-8 bytes is scrubbed
+PASS  the same warning as UTF-16LE bytes is scrubbed
+PASS  the same warning as BOM-prefixed UTF-16LE bytes is scrubbed
+PASS  control: UTF-16LE bytes read as UTF-8 hide the path from a plain scrub
+PASS  an all-Cyrillic UTF-16LE line (no NUL byte) followed by a path line scrubs the path
+PASS  control: the earlier classifier mangles that path line into text the leak check flags
+PASS  a U+010A (`0a 01`) UTF-16LE line followed by a path line ends scrubbed or refused, never leaked
+PASS  a mixed line (UTF-8 bytes then UTF-16LE, odd parity) is scrubbed
+PASS  a UTF-8 line with a stray NUL inside the home path is scrubbed
+PASS  a UTF-8 line with a stray NUL ahead of it is scrubbed
+PASS  a multi-line UTF-16LE log scrubs every line and keeps their order
+PASS  a UTF-16LE line then a UTF-8 line then a UTF-16LE line each scrub
+PASS  a BOM line with no NUL byte and a character holding `0a` (U+040A) stays one line, the next line scrubs
+PASS  an unterminated BOM line with no NUL byte decodes as UTF-16LE
+PASS  CRLF in UTF-8 and in UTF-16LE is kept
+PASS  an odd trailing byte after a UTF-16LE line, and after an unterminated one, is kept and nothing leaks
+PASS  an empty buffer scrubs to an empty string
+PASS  control (leak check): flags the plain path, the NUL-interleaved path, the byte-swapped path and a bare user name
+PASS  the leak check passes scrubbed text, a user name glued to letters and unrelated CJK
+PASS  the leak check refuses a user name glued to digits only (a collapsed ls -l column)
+PASS  text that still leaks is withheld and replaced by one SCRUB-REFUSED line naming nothing
+PASS  the public hosted-runner user: its home path is scrubbed, the repo file runner.mjs is not a leak, so a stack line naming it is kept
+PASS  control: a real user's bare name is still refused, and the hosted-runner home path alone is still a leak
+PASS  a short-name profile path is scrubbed (native)
+PASS  a short-name profile path is scrubbed (lower case, forward slash, ~12)
+PASS  a short-name profile path is scrubbed (escaped, MSYS, WSL, URL-encoded)
+PASS  a short-name profile path on a drive other than the profile's is scrubbed too (D:, /mnt/e, MSYS)
+PASS  a short name is left alone off Windows
+PASS  another profile's short name is left alone
+PASS  an 8.3-safe name gets no short form
+PASS  a short name followed by a name character is not scrubbed
+PASS  WSL: a /mnt/c/Users/<windows user> path in WSL-side output is scrubbed
+PASS  WSL: an upper-case C:\USERS\<WINDOWS USER> path is scrubbed with ci off
+PASS  WSL: the Linux user's /home path is still scrubbed, case-sensitively
+PASS  WSL: a /mnt/c/users/<windows user> path in any case is scrubbed
+PASS  WSL: an 8.3 short form of a long Windows user name is scrubbed
+PASS  WSL: the fixture phrase with the Linux user's bare name is NOT refused
+PASS  WSL: the Windows user's bare name IS refused
+PASS  WSL: a /mnt/c/Users line and an upper-case C:\USERS line pass the checked scrub, scrubbed
+PASS  control: a scrubber that only knows the Linux user leaves the Windows-side path in WSL output
+PASS  WSL: a Windows path whose user could not be derived is a name-free SCRUB-WARNING
+PASS  WSL identity: the user and profile come from cmd.exe output
+PASS  WSL identity: a profile folder that differs from the user name adds both, on its own drive
+PASS  WSL identity: unexpanded %VARS% and no output derive nothing, never a bogus name
+PASS  WSL identity: a WSLENV USERPROFILE (Windows or /mnt form) and JUDGE_SCRUB_EXTRA_USERS fill in when cmd.exe gave nothing
+PASS  WSL cmd.exe: a non-ASCII user name comes back from `/u` UTF-16LE output exactly
+PASS  WSL cmd.exe: the query names both %USERNAME% and %USERPROFILE%, so a profile folder that differs from the user is found
+PASS  WSL: resolveScrubOpts derives the Windows user through its `run` seam, and that user's non-ASCII paths are then scrubbed
+PASS  WSL: a Cyrillic Windows user is derived and scrubbed the same way
+PASS  WSL: OEM-encoded cmd.exe output (CP850 "José", CP866 Cyrillic) is rejected by the decoder, not decoded into a wrong name
+PASS  WSL: a rejected decode ends in the name-free SCRUB-WARNING, never a wrong name, and the non-ASCII path is not scrubbed
+PASS  WSL identity: a name holding U+FFFD or a control character is rejected, falling back to the next source
+PASS  decoder: UTF-16LE with a BOM is accepted, an odd-length or unterminated buffer is not
+PASS  WSL: the cmd.exe query runs `/u`
+SKIP  WSL live: resolveScrubOpts derivation (not WSL, or no interop)
+PASS  a path split across two lines (UTF-8, LF and CRLF) is refused
+PASS  a path split across two lines in UTF-16LE (NUL-stripped view) is refused
+PASS  control: the same split names without the user are not refused
+PASS  control (non-Latin user): the plain view finds the path, and a clean buffer is not flagged
+PASS  a non-Latin user's UTF-16LE path at an ODD byte offset is found (only the offset-1 views can)
+PASS  a non-Latin user's byte-swapped UTF-16 path is found (only the swapped views can)
+PASS  a non-Latin user's byte-swapped path at an odd offset is found (needs both)
+PASS  control: a per-chunk scrub leaks a path split across chunk boundaries
+PASS  a path split across chunk boundaries is scrubbed, because lines are re-assembled first
+PASS  run.mjs: ran to its normal end with real scrubbing
+PASS  run.mjs: no spelling of the home path survives
+PASS  run.mjs: a placeholder stands in for the path
+PASS  control (run.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-chunk.mjs: ran to its normal end with real scrubbing
+PASS  run-chunk.mjs: no spelling of the home path survives
+PASS  run-chunk.mjs: a placeholder stands in for the path
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  a synchronous throw: ran to its normal end with real scrubbing
+PASS  a synchronous throw: no spelling of the home path survives
+PASS  a synchronous throw: a placeholder stands in for the path
+PASS  control (a synchronous throw): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  an unhandled rejection: ran to its normal end with real scrubbing
+PASS  an unhandled rejection: no spelling of the home path survives
+PASS  an unhandled rejection: a placeholder stands in for the path
+PASS  control (an unhandled rejection): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (stdout): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (stdout): no spelling of the home path survives
+PASS  run-mutants.mjs (stdout): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (stdout)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (log file): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (log file): no spelling of the home path survives
+PASS  run-mutants.mjs (log file): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run.mjs: ssh's known-hosts warning is refused at the writer and does not survive
+PASS  control (run.mjs): with the scrubber stubbed out the warning does reach the output
+PASS  run-chunk.mjs: ssh's known-hosts warning is refused at the writer and does not survive
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the warning does reach the output
+PASS  run-mutants.mjs (log file): ssh's known-hosts warning is refused at the writer and does not survive
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the warning does reach the output
+PASS  scrubOwnOutput called twice prints a fatal trace once
+PASS  a Buffer write passes through byte-exact and unscrubbed
+PASS  every leaked line keeps its marker and tail after scrubbing (run.mjs)
+PASS  wsl.exe is asked for the user and home, stdin ignored and stderr dropped, bounded
+PASS  WSL user: UTF-8 output derives the home
+PASS  WSL user: UTF-16LE (BOM, CRLF) output derives the same home
+PASS  WSL user: a non-/home HOME is kept next to the /home/<user> form
+PASS  WSL user: a garbled name (U+FFFD or a control character) derives nothing: state failed
+PASS  WSL user: no wsl.exe (ENOENT) is absent, a non-zero exit or empty output is failed
+PASS  WSL user: JUDGE_SCRUB_EXTRA_HOMES adds absolute paths and drops the rest
+PASS  WSL user: derived homes and the explicit list merge without duplicates
+PASS  WSL home: every path spelling is scrubbed on the Windows side
+PASS  WSL home: a path is replaced, its tail kept; a longer user name sharing the prefix is left alone
+PASS  WSL home: a line reaching the checked scrub as UTF-8 and as UTF-16LE is scrubbed
+PASS  WSL home: a path broken across two lines is refused (the joined-lines view)
+PASS  WSL home: the bare name is NOT refused, in text, UTF-16LE or a longer word
+PASS  control: without the derived home the same Windows-side line leaks and is not refused
+PASS  WSL home: only a /home/ mention triggers the query, once, in any encoding
+PASS  WSL home: a failed derivation gives a name-free SCRUB-WARNING, an absent wsl.exe none
+PASS  WSL home: no warning without a /home/ mention, whatever wsl.exe would say
+PASS  WSL home: the derivation is memoized per process
+PASS  separator spelling (derived home): /home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): /home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): \home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): \home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): /home//fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): /home//fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): /home/./fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): /home/./fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): \/home\/fakewsl\/x is scrubbed, never refused
+PASS  separator spelling (derived home): \/home\/fakewsl\/x is flagged by the leak check
+PASS  separator spelling (derived home): \\home\\fakewsl\\x is scrubbed, never refused
+PASS  separator spelling (derived home): \\home\\fakewsl\\x is flagged by the leak check
+PASS  separator spelling (derived home): \home\.\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): \home\.\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): %2Fhome/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): %2Fhome/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): /home%2Ffakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): /home%2Ffakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): %2Fhome%5Cfakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): %2Fhome%5Cfakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): %2fhome%2ffakewsl%2fx is scrubbed, never refused
+PASS  separator spelling (derived home): %2fhome%2ffakewsl%2fx is flagged by the leak check
+PASS  separator spelling (derived home): \\wsl$\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): \\wsl$\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): //wsl.localhost/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): //wsl.localhost/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): //wsl$/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): //wsl$/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu/home\fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu/home\fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): the trigger sees every shape, so the query runs
+PASS  separator spelling (derived home): a longer user name, another user and the bare name are left alone
+PASS  separator spelling (WSL host): /home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): \home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): \home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): /home//fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home//fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): /home/./fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home/./fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): \/home\/fakewsl\/x is scrubbed, never refused
+PASS  separator spelling (WSL host): \/home\/fakewsl\/x is flagged by the leak check
+PASS  separator spelling (WSL host): \\home\\fakewsl\\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\home\\fakewsl\\x is flagged by the leak check
+PASS  separator spelling (WSL host): \home\.\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \home\.\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): %2Fhome/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): %2Fhome/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): /home%2Ffakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home%2Ffakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): %2Fhome%5Cfakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): %2Fhome%5Cfakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): %2fhome%2ffakewsl%2fx is scrubbed, never refused
+PASS  separator spelling (WSL host): %2fhome%2ffakewsl%2fx is flagged by the leak check
+PASS  separator spelling (WSL host): \\wsl$\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\wsl$\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): //wsl.localhost/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): //wsl.localhost/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): //wsl$/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): //wsl$/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu/home\fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu/home\fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): the trigger sees every shape, so the query runs
+PASS  separator spelling (WSL host): a longer user name, another user and the bare name are left alone
+PASS  separator spelling: a path split across two lines is still refused
+PASS  mixed-separator Windows paths never leak (scrubbed or refused)
+PASS  WSL host: UNC and mixed Windows-side paths for the Windows user never leak
+PASS  an explicit JUDGE_WSL_EXE that does not exist is an absent wsl.exe, which draws no warning
+PASS  the memoized derivation honours the env it is given, not process.env
+PASS  WSL home: scrub-log.mjs warns, name-free, when its query fails (a node stand-in that exits 1 as wsl.exe) and still scrubs an explicit home
+PASS  WSL distro probe: a listed distro counts, in UTF-16LE and UTF-8; the Docker Desktop helper distros do not
+PASS  WSL distro probe: the inbox stub (non-zero exit, or empty output), a missing exe and a timeout count none
+PASS  WSL live: wsl.exe derives a home that is then scrubbed
+PASS  a golden recorded from home-path-bearing values holds no spelling of the home path
+PASS  a golden shows the placeholder where the home path was
+PASS  control (golden): with the scrubber stubbed out the same write leaks
+PASS  the mcp-conformance log is written through scrubHome (source check, not a run)
+PASS  the label-length guard finds a literal label over the cap and its line, and passes one at the cap
+PASS  a NEW over-cap label is red, naming file, line and label
+PASS  an allowlisted over-cap label is green
+PASS  a STALE allowlist entry (label edited, or now within the cap) is red
+PASS  a multi-line over-cap template label measures and keys the same as CRLF and as LF
+PASS  scrubCheck keeps a 202-char label whole and cuts only the detail
+PASS  scrubCheck passes null through and keeps a detail-less label whole
+PASS  live line scrub: a clean line passes byte-identical
+PASS  live line scrub: a leaking line becomes the marker, keeping its terminator
+PASS  live line scrub: only the leaking line of a multi-line string is replaced
+PASS  live line scrub: a scrubbable path is scrubbed, not refused
+PASS  live line scrub: pipe
+PASS  control: the mutant differs from the real module
+PASS  mutant (leak check removed): every leaking-line case fails, so the selftest could fail
+PASS  mutant (leak check removed): the clean-line case still passes, so the leak cases are what discriminate
+PASS  scrubOwnOutput: the leaking line is replaced, the others kept, and the exit code is unchanged
+PASS  a refused check line keeps its indent and status token, so the mutant classifier still sees it
+PASS  a failed WSL home query warns exactly once on stderr across many lines
+PASS  an IPv4 address in extra hosts is scrubbed to a placeholder, bounded by digits and dots only
+PASS  an address glued to a word is also a leak when left unscrubbed
+PASS  an IPv6 address matches in the spelling it was given, bounded by hex digits and colons, and its other spelling is a recorded limitation
+PASS  a malformed JUDGE_SCRUB_EXTRA_HOSTS (space separated, semicolons, an invalid entry) is refused, naming a count and no value
+PASS  control: a well-formed, blank or unset JUDGE_SCRUB_EXTRA_HOSTS is not refused
+PASS  an all-numeric token that is no IP address (a top-level domain is never numeric) and a 0x-prefixed one are refused; real addresses and names are not
+PASS  a trailing-dot host is not an entry the list accepts (ssh -G's own trailing dot is dropped by remoteHosts instead)
+PASS  gated-run.mjs refuses a malformed JUDGE_SCRUB_EXTRA_HOSTS with exit 2, writing no log and not echoing the value
+PASS  scrub-log.mjs refuses a malformed JUDGE_SCRUB_EXTRA_HOSTS with exit 2, writing no log and not echoing the value
+PASS  the refusal marker names what survived by category, never the value
+PASS  a host name is matched case-insensitively, and not inside a longer name
+PASS  control: with no extra hosts the address is neither scrubbed nor refused
+PASS  an address left in text is a leak, in UTF-8, UTF-16LE and byte-swapped UTF-16
+PASS  scrubChecked scrubs an address and does not refuse it
+PASS  extraHosts keeps IPv4, IPv6 and names, lower-cased, and drops blanks and values with spaces
+PASS  an IPv6 address is scrubbed like an IPv4 one
+PASS  the known-hosts warning naming an RFC 5737 address is refused with no extra hosts configured
+PASS  the known-hosts warning naming another address is refused with no extra hosts configured
+PASS  the known-hosts warning naming a host name is refused with no extra hosts configured
+PASS  the known-hosts warning naming an IPv6 address is refused with no extra hosts configured
+PASS  a refused file is replaced by the marker and carries neither the address nor the warning
+PASS  a live line carrying the warning becomes the marker, its neighbours kept
+PASS  the warning in UTF-16LE bytes is refused too
+PASS  lines that merely contain 'added' or 'permanently' are not refused
+PASS  loopback, any-address, documentation and private-range literals are NOT refused (a bare-literal layer was rejected: committed fixtures hold them, and a refusal ends a whole gated-run leg)
+PASS  pin: a bare user name in an ls -l owner column is refused whole-word, glued to digits too, and a longer name is not
+PASS  scrubOwnOutput (run.mjs, run-chunk.mjs): an address is scrubbed from the env, the warning line is refused, the rest kept
+PASS  pipeScrubbed (the run-chunk stream): an address and a warning split across chunks are scrubbed and refused
+PASS  scrub-log: an address from the env is scrubbed and exits 0
+PASS  scrub-log: a file with the warning (no hosts configured) is replaced by the marker and exits 1
+PASS  scrub-log --remote: the address comes from `ssh -G` (a stub), not from the environment
+PASS  scrub-log --remote: an unconfigured alias (ssh echoes it back) adds nothing to scrub and does not fail
+PASS  scrub-log --remote: the login user (id -un over ssh) and ssh -G's user are replaced by <user> as whole words, a longer word is kept
+PASS  scrub-log --remote: ssh could not run the login probe: refused with exit 2, the file untouched
+PASS  scrub-log --remote: the probe answered a banner: refused with exit 2, the file untouched
+PASS  scrub-log: JUDGE_SCRUB_BARE_NAMES alone replaces that name, and nothing derived is added
+PASS  scrub-log: a malformed JUDGE_SCRUB_BARE_NAMES is refused with exit 2, the file untouched and the value not echoed
+PASS  scrub-log --remote: when `ssh -G` fails the run is refused with exit 2 and the file is untouched
+PASS  a configured user name is replaced by <user> as a whole word in any case; a longer word and a name glued to letters are kept
+PASS  a configured user name glued to digits (a collapsed ls -l column) is replaced
+PASS  a configured user name inside a home path is replaced by <home> first, and the replacement text is no leak
+PASS  a configured user name that survives scrubbing is refused: split across two lines, and left by a scrubber that missed it
+PASS  a configured user name in UTF-16LE bytes is decoded, replaced and kept
+PASS  the refusal marker names a category, never the name
+PASS  the Windows user words keep their refuse-only behaviour: the bare name is refused, not replaced
+PASS  no configured user name: nothing is replaced or refused
+PASS  extraBareNames: lower-cased, de-duplicated; an entry under three characters, with a space or a path character is dropped
+PASS  resolveScrubOpts reads JUDGE_SCRUB_BARE_NAMES by default and lets an explicit bareNames win
+PASS  mangledBareNames: a space or semicolon separated list, a path and a name under three characters are refused, never echoed; a good list and none pass
+PASS  control (m4953 host pattern not used for scrubbing): the mutant differs from the real module
+PASS  mutant m4953 (host pattern dropped from the scrub): the address survives scrubbing
+PASS  control (m4954 host pattern not used for refusing): the mutant differs from the real module
+PASS  mutant m4954 (host pattern dropped from the leak check): an address left in text is no longer a leak
+PASS  control (m4955 known-hosts warning not refused): the mutant differs from the real module
+PASS  mutant m4955 (warning shape dropped from the leak check): the warning is no longer refused
+PASS  control (m4956 extra hosts not read from the env): the mutant differs from the real module
+PASS  mutant m4956 (JUDGE_SCRUB_EXTRA_HOSTS ignored): the env address is no longer scrubbed
+PASS  control (m4957 host token boundary dropped): the mutant differs from the real module
+PASS  mutant m4957 (trailing boundary dropped): 192.0.2.70 is half-scrubbed
+PASS  control (m4968 malformed hosts not refused): the mutant differs from the real module
+PASS  mutant m4968 (malformed list not refused): a space separated list passes silently
+PASS  control (m5052 numeric non-IP token accepted): the mutant differs from the real module
+PASS  mutant m5052 (numeric rule dropped): 192.0.2.999 is accepted as a host
+PASS  control (m5054 0x token accepted): the mutant differs from the real module
+PASS  mutant m5054 (0x rule dropped): 0x7f000001 is accepted as a host
+PASS  control (m4969 old word boundaries for an IPv4 address): the mutant differs from the real module
+PASS  mutant m4969 (word boundaries again): an address glued to a word survives scrubbing and is no leak
+scrub selftest ok
+EXIT=0

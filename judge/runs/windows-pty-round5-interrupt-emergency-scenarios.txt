@@ -1,0 +1,9 @@
+(node:26392) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager  a busy worker measured during its turn at 88% of its 1M window with the interrupt floor at its default 85% is interrupted once, one worker_context_interrupt event with the percent is filed, the worker is handed the commit-and-report text as a head-of-queue redirect, and its manager is told, while a worker measured at 88% that is idle gets no event until it goes busy with a fresh reading  (10 checks, 97485ms)
+PASS  pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued  a busy manager measured during its turn at 92% of its 1M window is interrupted once at the emergency floor (one context_emergency_interrupt event with the percent), and the emergency text is delivered first, as its own turn, ahead of the done reports of two workers that were queued before it, which then arrive one turn each in the order they were queued  (8 checks, 48682ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck

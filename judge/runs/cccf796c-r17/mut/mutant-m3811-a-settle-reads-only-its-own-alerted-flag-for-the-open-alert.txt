@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-recycle-resolved-a-reattempt-after-the-halted-alert-files-one-resolved-from-its-own-settle-and-keeps-an-unrelated-question  a halted recycle whose successor stayed silent past the watch's timeout (one unresolved alert, the watch then asleep) and then reached ready is resolved by the predecessor's reattempt: the settle the reattempt starts files exactly one resolved event naming the successor and stops the predecessor, no fleet is reclaimed, and a pending question the predecessor filed after the alert stays pending and moves to the successor  (13 checks, 16666ms)
+        x exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{"successorId":"0f264897-0d0c-4606-852b-6e8158dc5621"}] got [0,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:27672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-recycle-resolved-a-reattempt-after-the-halted-alert-files-one-resolved-from-its-own-settle-and-keeps-an-unrelated-question: kept <home>\AppData\Local\Temp\judge-failures\db-recycle-resolved-a-reattempt-after-the-halted-alert-files-one-resolved-from-i-1796123855414.log
+
+EXIT=1

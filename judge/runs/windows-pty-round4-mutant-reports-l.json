@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2341-trigger-line-names-cards-watching-other-test-files",
+  "firstPass": "killed",
+  "scenario": "pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches",
+  "check": "the rejection note carries one trigger line naming the failing file and the watching card -- expected [1,true] got [2,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rejection note carries one trigger line naming the failing file and the watching card -- expected [1,true] got [2,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rejection note carries one trigger line naming the failing file and the watching card -- expected [1,true] got [2,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ },
+ {
+  "id": "m2342-trigger-line-says-logs-expire-by-elapsed-time",
+  "firstPass": "killed",
+  "scenario": "pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches",
+  "check": "the line is a pointer with the retention wording: a red naming a listed file is not itself a specimen, and the logs are bounded by size and count, never by elapsed time -- [loom:deferred-trigger] this",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the line is a pointer with the retention wording: a red naming a listed file is not itself a specimen, and the logs are bounded by size and count, never by elapsed time -- [loom:deferred-trigger] this",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the line is a pointer with the retention wording: a red naming a listed file is not itself a specimen, and the logs are bounded by size and count, never by elapsed time -- [loom:deferred-trigger] this",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ }
+]

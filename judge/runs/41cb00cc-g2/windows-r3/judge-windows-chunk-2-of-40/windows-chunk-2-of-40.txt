@@ -1,0 +1,68 @@
+RAM-GATE FreePhysicalMemory=13873312KB min=2621440KB waited=3s at 2026-12-03T03:55:03.230Z
+chunk 2/40: 28 of 1118 scenarios
+session-graceful-stop-of-an-engine-ignoring-ctrl-c-sends-four-interrupts-then-escalates
+companion-config-heartbeat-prompt-and-home
+db-halted-recycle-a-wake-that-cannot-change-owner-halts-the-handoff-and-leaves-the-predecessor-live-with-its-wake
+db-scheduler-a-due-schedule-whose-agent-already-has-a-live-manager-is-refused-and-keeps-its-cadence
+db-project-config-history-stores-secrets-masked-and-keeps-each-projects-ring-bounded
+db-a-manager-recycle-that-throws-leaves-the-old-manager-live-and-archives-the-dead-successor
+merge-canonical-staged-change-refuses-before-the-gate-and-unrelated-or-deleted-paths-do-not
+manager-checkout-refuses-a-branch-name-that-collides-by-case-or-directory
+merge-confirm-refuses-a-pass-when-a-commit-landed-on-the-branch-during-the-gate
+merge-quarantine-clear-of-a-missing-repository-s-torn-latch-lifts-it-and-its-file-for-good-by-path-or-by-id
+vault-write-refuses-a-sibling-directory-sharing-the-vault-name-prefix
+landing-a-worker-keeps-a-queued-message-it-sent-that-carries-no-report-id-and-drops-its-tagged-report-copy
+mcp-the-full-session-lists-read-an-unset-harness-as-null-and-a-set-one-as-stored-and-the-summary-omits-it
+mcp-session-boot-reflects-the-project-permission-mode-and-role-pins
+mcp-worker-message-and-redirect-warn-of-a-heavy-context-at-or-above-the-ratio-and-never-below-or-unmeasured-or-disabled
+db-tasks-row-written-without-a-priority-reads-p2
+pty-resume-sends-the-memory-digest-again-only-after-the-memory-changed
+pty-transcript-deny-is-added-to-the-assistant-auditor-and-workspace-auditor-whatever-the-projects-own-deny-says-and-never-twice
+setup-templates-agent-surface-refuses-a-field-carrying-profile-collision
+rest-companion-provision-refuses-a-home-it-cannot-bind-with-the-message-of-its-own-cause
+rest-pending-bindings-queue-lists-requested-bindings-until-the-requesting-agent-is-granted
+rest-companion-memory-review-lists-reads-and-deletes-only-its-own-entries
+session-spawn-disallowed-tools-platform-lead
+contract-tools-list-plain
+e2e-terminal-pinned-geometry
+merge-quarantine-corrupt-latch-still-refuses-after-a-restart
+platform-cross-project-reads
+session-fork-resumes-a-copy
+
+(node:2876) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  session-graceful-stop-of-an-engine-ignoring-ctrl-c-sends-four-interrupts-then-escalates  a graceful stop of an engine that ignores Ctrl-C writes exactly four interrupts (two, then two again after the retry) and the session is then no longer live  (3 checks, 13899ms)
+PASS  companion-config-heartbeat-prompt-and-home  the masked config reports a raw null heartbeatPrompt beside the resolved default, round-trips a real override, and a non-companion session cannot be configured  (7 checks, 8925ms)
+PASS  db-halted-recycle-a-wake-that-cannot-change-owner-halts-the-handoff-and-leaves-the-predecessor-live-with-its-wake  a manager recycle whose wake handoff aborts answers halted with the failed step, files one transfer-failed event under the successor naming the stranded wake, nudges the predecessor, keeps it live with the wake, and an ordinary recycle moves the wake and halts nothing  (12 checks, 17361ms)
+PASS  db-scheduler-a-due-schedule-whose-agent-already-has-a-live-manager-is-refused-and-keeps-its-cadence  a due manager schedule whose agent already has a live manager files one session-less failure event carrying the schedule, its cron, its kind and the refusal naming the live holder, starts no second session, leaves the live manager untouched, stays enabled and claims its slot, while a sibling schedule on a free agent due in the same pass fires and files no failure  (8 checks, 53646ms)
+PASS  db-project-config-history-stores-secrets-masked-and-keeps-each-projects-ring-bounded  a rotated sessionEnv value and a rotated alert-webhook url are stored masked on both the prior and the next side of the row (the secret never reaches the database file), and a project's history keeps its 200 newest entries while a quiet sibling project's two entries are untouched  (22 checks, 1298ms)
+PASS  db-a-manager-recycle-that-throws-leaves-the-old-manager-live-and-archives-the-dead-successor  a manager recycle whose successor cannot start answers an error, leaves the old manager live and untouched, leaves the dead successor exited, unlinked and archived, files one recycle_failed event under the old manager, and a second recycle once the engine launches succeeds  (7 checks, 6897ms)
+PASS  merge-canonical-staged-change-refuses-before-the-gate-and-unrelated-or-deleted-paths-do-not  any staged canonical change refuses the confirm before the gate runs and stays staged, while an unstaged edit on a path the branch does not change and an unstaged delete of a path it changes do not block the landing  (13 checks, 89809ms)
+PASS  manager-checkout-refuses-a-branch-name-that-collides-by-case-or-directory  project_checkout_branch refuses to create or switch to a name that differs from an existing branch only by case (packed or loose) and a new name whose directory spelling collides with an existing branch, naming the real branch, without moving HEAD or creating a ref, while the exact spelling and a non-colliding sibling still work  (26 checks, 41315ms)
+        > callSettled fsgit.mjs:66<-b1-fsgit-r4-gatetip.mjs:39 worker_merge_confirm: answered 6613ms
+PASS  merge-confirm-refuses-a-pass-when-a-commit-landed-on-the-branch-during-the-gate  a gate that passes while the worker's branch gains a commit is refused as gateTipMoved naming both tips and carrying the gate output, nothing lands, a sibling's confirm is admitted straight after, and a re-call re-gates the new tip and merges it, while a gate with no mid-gate commit merges  (9 checks, 92496ms)
+PASS  merge-quarantine-clear-of-a-missing-repository-s-torn-latch-lifts-it-and-its-file-for-good-by-path-or-by-id  a torn latch of a registered repository that is missing at boot is listed as a placeholder for it and is lifted by a clear by the repository's path or by the latch id, the torn file is swept, and a later boot lists nothing for it  (6 checks, 5098ms)
+PASS  vault-write-refuses-a-sibling-directory-sharing-the-vault-name-prefix  vault_write with a path that climbs to a sibling directory whose name starts with the vault's own is refused as a traversal while the vault does not exist yet, and writes nothing there  (9 checks, 7287ms)
+PASS  landing-a-worker-keeps-a-queued-message-it-sent-that-carries-no-report-id-and-drops-its-tagged-report-copy  a manager asleep holds a worker's report copy and, redriven from a DB an older release wrote, a queued message sent by that worker with no report id; landing the worker drops the tagged report copy and keeps the untagged one  (9 checks, 39204ms)
+PASS  mcp-the-full-session-lists-read-an-unset-harness-as-null-and-a-set-one-as-stored-and-the-summary-omits-it  list_all_sessions on the Lead and list_sessions on the auditor, with full:true, carry a harness key on every row, null for a session that never set one and the stored value for one set to codex, and list_all_sessions without full carries no harness key on either row  (5 checks, 21288ms)
+PASS  mcp-session-boot-reflects-the-project-permission-mode-and-role-pins  a plain session in a project whose human-set mode is plan or default (with no startup mode cycles) boots in that mode, a spawned worker is pinned out of it, and the Setup Assistant (which cannot leave plan mode) carries ExitPlanMode in its disallowed tools while the Lead does not  (13 checks, 16445ms)
+PASS  mcp-worker-message-and-redirect-warn-of-a-heavy-context-at-or-above-the-ratio-and-never-below-or-unmeasured-or-disabled  worker_message and worker_redirect answer a contextWarning naming the live percentage and advising a recycle exactly when the stored context is at or above the project's workerContextWarnRatio (60% exactly fires, 50% does not, an unmeasured worker does not, a ratio of 0 disables it), the warning rides a held message and a redirect that discards a queued one beside that redirect's own advisory, and an exhausted worker gets an exhaustion warning naming worker_recycle even with the ratio off  (19 checks, 44995ms)
+PASS  db-tasks-row-written-without-a-priority-reads-p2  a tasks row inserted without a priority column reads back as p2 through GET /api/tasks/:id, while a row inserted with p0 reads p0  (4 checks, 3185ms)
+PASS  pty-resume-sends-the-memory-digest-again-only-after-the-memory-changed  resuming a session whose project memory did not change sends no digest, however many times it is resumed against a budget that drops pinned notes, a memory write makes the next resume send one digest turn, and the resume after that sends none again  (11 checks, 46077ms)
+PASS  pty-transcript-deny-is-added-to-the-assistant-auditor-and-workspace-auditor-whatever-the-projects-own-deny-says-and-never-twice  an assistant, an auditor and a workspace auditor started in a project whose own deny list holds one custom entry carry both that entry and the blanket read deny of the engine transcript root, in a project that already holds the blanket rule they carry it exactly once, and a worker of the custom project carries its own entry and no blanket rule  (24 checks, 21514ms)
+PASS  setup-templates-agent-surface-refuses-a-field-carrying-profile-collision  through the setup assistant's tool a template apply is refused when a profile of a bundled name carries vaultWrite, and nothing is written  (4 checks, 9033ms)
+PASS  rest-companion-provision-refuses-a-home-it-cannot-bind-with-the-message-of-its-own-cause  POST /api/companion/provision refuses a home before any session exists: an in-app home, a numeric telegram home that is not the chat the call binds, an other-channel home, a malformed home, a non-numeric and a group-shaped telegram home each get their own 400 text and create no companion, while a provision with no home still creates one  (4 checks, 1829ms)
+PASS  rest-pending-bindings-queue-lists-requested-bindings-until-the-requesting-agent-is-granted  an answered provisioning credential ask with a binding is listed on GET /api/pending-bindings with resolved connection, profile, agent and project names, no secret and alreadyGranted false, and stays listed after the answer is consumed; its connection reads autoProvisioned true beside a hand-made one false; only the requesting agent's grant of the connection through POST /api/agents/:id applies the binding and leaves the queue, without granting the named profile, with a fresh-spawn note on a granting save only; an ask with no binding queues nothing; a dangling profile id is listed under its raw id  (15 checks, 6965ms)
+PASS  rest-companion-memory-review-lists-reads-and-deletes-only-its-own-entries  the companion memory routes list an entry as name, description and pinned, return its full text, delete it and answer the updated list, keep every companion's store isolated, and answer 404 for an unknown session or name and 400 for a session that is not a companion  (9 checks, 6889ms)
+PASS  session-spawn-disallowed-tools-platform-lead  the Platform Lead spawns with the task-tracking tools disallowed and nothing else, before --strict-mcp-config  (2 checks, 6145ms)
+PASS  contract-tools-list-plain  a plain session's loom-tasks tools/list is pinned in full  (4 checks, 7594ms)
+PASS  e2e-terminal-pinned-geometry  a viewer attached to a session is told the project's resolved pty grid, and a project override changes what the next attach is told  (4 checks, 12927ms)
+PASS  merge-quarantine-corrupt-latch-still-refuses-after-a-restart  a latch file truncated to zero bytes while the daemon is down still quarantines that repo at the next boot (fail closed), and a human clear lifts it  (4 checks, 65556ms)
+PASS  platform-cross-project-reads  list_all_schedules, events_search, agent_prompt_search, project_memory_search and gate_queue read across projects with their filters and refusals  (22 checks, 11582ms)
+PASS  session-fork-resumes-a-copy  fork starts a second session for the same agent that resumes the source's engine conversation  (5 checks, 7832ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 280 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 2/40 EXIT=0
+EXIT=0

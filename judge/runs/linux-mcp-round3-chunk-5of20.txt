@@ -1,0 +1,57 @@
+chunk 5/20: 25 of 500 scenarios
+gateway-tokens-lifecycle
+audit-suggest-preset-and-end-me
+db-legacy-human-hold-column-migrates-to-held-once
+db-deleting-an-agent-keeps-durable-audit-events-and-drops-bookkeeping
+db-recycling-a-worker-moves-its-scheduled-wakes-to-the-successor
+merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage
+mcp-lead-cannot-clear-a-stored-gate-command-by-any-spelling
+mcp-operators-cannot-widen-a-grant-carrying-agent-by-dropping-restricted-tools
+mcp-request-attachments-are-validated-on-ask-and-never-expose-their-paths-on-any-read-tool
+platform-git-branch-name-shape-and-pathspec-refusals
+requests-typed-ask-and-pull-contract
+rest-sessionenv-masked-echo-write-is-refused-and-the-secret-survives
+rest-credential-answer-provisions-a-connection-and-never-returns-the-secret
+session-spawn-disallowed-tools-platform-lead
+connections-ssh-create-edit-and-guards
+contract-tools-list-manager
+e2e-connections-api-key-header-and-host-rules
+e2e-terminal-follows-respawn
+mcp-tool-errors
+orch-gate-observability-and-intents
+orch-worker-recycle-and-revive
+platform-session-levers
+rest-preset-prompts-crud
+session-mcp-call-audit
+tasks-defer-items-handoff
+
+(node:14063) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  gateway-tokens-lifecycle  a gateway token is minted with its plaintext once, listed without a secret, paused, rotated and hard-deleted  (17 checks, 963ms)
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 7423ms)
+PASS  db-legacy-human-hold-column-migrates-to-held-once  a board with a humanHold or roleless blocked column is migrated at the first boot over it: its cards become held by a human in the ready lane, the column leaves the stored layout, an untouched board is not rewritten, and the one-shot marker stops a later boot from moving more  (8 checks, 3270ms)
+PASS  db-deleting-an-agent-keeps-durable-audit-events-and-drops-bookkeeping  deleting an agent removes its sessions' bookkeeping events but keeps the durable-audit ones, which stay findable by project through the project id stamped on them and invisible to another project; deleting a whole project wipes both  (8 checks, 20428ms)
+PASS  db-recycling-a-worker-moves-its-scheduled-wakes-to-the-successor  when a manager recycles a worker, the wakes the worker had scheduled move to the successor with their notes, none is left on the retired session, and the owner can still resume the retired session by hand  (8 checks, 23637ms)
+PASS  merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage  a confirm merges a two-commit branch in one squash commit on its first call despite a stale MERGE_HEAD or unmerged entries without one, finishes a branch whose work main already carries as ALREADY_MERGED without a new commit, and refuses a branch whose only commit is empty as STAGE_EMPTY_RETRY with the worktree kept, as a soft no-diff refusal when its worker never reported and as the orphaned-work hard error when it reported done  (23 checks, 119761ms)
+PASS  mcp-lead-cannot-clear-a-stored-gate-command-by-any-spelling  the Lead's project_configure refuses a blank, whitespace or non-string gateCommand and every unset or replace spelling that would drop a stored one, naming the key and the human Settings route, while changing it and unrelated unsets still work  (29 checks, 5822ms)
+PASS  mcp-operators-cannot-widen-a-grant-carrying-agent-by-dropping-restricted-tools  the Lead, the Setup Assistant and a manager each refuse to relax restrictedTools, rebind, clear or delete the profile of an agent that carries its own connection grant, with the end state unchanged, while grant-free agents, narrowing and unrelated patches still work and the human routes are exempt  (101 checks, 15051ms)
+PASS  mcp-request-attachments-are-validated-on-ask-and-never-expose-their-paths-on-any-read-tool  a manager's question_ask files a request with a valid image attachment and refuses a relative path and a path outside every allowed root with nothing filed, the Lead may attach to a notice, and question_pull, requests_list, task_request_get and the Auditor's requests_list carry the public attachment fields with no original path or stored name anywhere, while answering is unchanged  (22 checks, 13541ms)
+PASS  platform-git-branch-name-shape-and-pathspec-refusals  git_checkout and git_create_branch refuse unsafe names, pathspec lookalikes never touch a dirty tracked file or detach HEAD, and the branch set never grows from a refusal  (24 checks, 5742ms)
+PASS  requests-typed-ask-and-pull-contract  an ask defaults to a decision, an input ask drops options, a permission ask stores its payload and needs an action, a pull reports lapsed expiries and fulfilment states, and a credential pull is an ack naming its env var  (29 checks, 5000ms)
+PASS  rest-sessionenv-masked-echo-write-is-refused-and-the-secret-survives  a masked sessionEnv value fed back as a write (merge or replace) is refused naming the key and the stored secret is unchanged, a different-length mask too, while a real rotation, a brand-new all-filler key and a value merely containing filler are accepted  (18 checks, 1306ms)
+PASS  rest-credential-answer-provisions-a-connection-and-never-returns-the-secret  answering a provisioning credential ask creates its Connection first (a refused target or a same-named api-key or oauth connection leaves the request pending and the connections untouched), records the connection and a pending or none binding state, reads answered while pulling back honest acknowledgement texts and the non-secret provisioning fields, and the plaintext is in none of the responses  (35 checks, 5841ms)
+PASS  session-spawn-disallowed-tools-platform-lead  the Platform Lead spawns with the task-tracking tools disallowed and nothing else, before --strict-mcp-config  (2 checks, 5252ms)
+PASS  connections-ssh-create-edit-and-guards  an SSH connection needs a parseable key and a pinned fingerprint, edits are validated, and a re-pin refuses a stale or unreadable fingerprint  (32 checks, 65ms)
+PASS  contract-tools-list-manager  a manager session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 4939ms)
+PASS  e2e-connections-api-key-header-and-host-rules  apiKeyHeader is stored, validated and cleared on an api-key connection only; a URL-shaped host is refused naming the scheme; plain http is an explicit opt-in  (22 checks, 28ms)
+PASS  e2e-terminal-follows-respawn  a viewer attached before a stop/resume receives a reset control frame and the new pty's bytes on the SAME socket  (7 checks, 4805ms)
+PASS  mcp-tool-errors  unknown tools and invalid arguments are reported as errors, not crashes  (4 checks, 4581ms)
+PASS  orch-gate-observability-and-intents  gate_queue, gate_status, gate_history and gate_cancel report an empty gate, and a declared gate intent shows in the queue until it is withdrawn  (15 checks, 4955ms)
+PASS  orch-worker-recycle-and-revive  worker_recycle hands a worker's worktree to a fresh generation, and worker_revive forks a merged worker onto a follow-up card; bad targets are refused  (11 checks, 41549ms)
+PASS  platform-session-levers  the Lead spawns plain and manager sessions, reads their transcript, messages, stops and reaps them, and refuses the roles it may never mint  (27 checks, 6357ms)
+PASS  rest-preset-prompts-crud  preset prompt create/list/delete  (6 checks, 15ms)
+PASS  session-mcp-call-audit  every MCP tool call a session makes is recorded and readable over REST with its router, tool and outcome  (3 checks, 4581ms)
+PASS  tasks-defer-items-handoff  tasks_defer_item records a hand-off that the receiving card sees as incoming until it is acknowledged, declined or reopened  (12 checks, 4664ms)
+
+25/25 scenarios green, 478 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 5/20 EXIT=0

@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  companion-session-state-scope-and-order  sessions_status state live equals the default, exited and all stay inside the granted project, and an exited page is capped newest first with a true total  (15 checks, 31166ms)
+        x the default holds the granted live session and nothing of the ungranted project -- ["8df9c184-d504-483c-882a-bcc9db368f3a","ce661918-cac9-4b7d-ba13-b09d1a574a6f","3ca4807f-1a48-4bad-ac15-fa2ab1f09c5b"]
+        x exited holds every granted stopped session, no live one and nothing of the ungranted project -- ["1f9986ba-b595-4e6b-b7b3-bc598b887809","129dc219-c76c-4351-b93d-be9335fcb89d","7dec6c8d-b3be-471c-8678-7ec2f3c49971","5d2cecb1-a36b-4d9b-8205-6c73680a0d66"]
+        x all holds the granted live and stopped sessions and none of the ungranted project -- ["1f9986ba-b595-4e6b-b7b3-bc598b887809","129dc219-c76c-4351-b93d-be9335fcb89d","7dec6c8d-b3be-471c-8678-7ec2f3c49971","5d2cecb1-a36b-4d9b-8205-6c73680a0d66","8df9c184-d504-483c-882a-bcc9db368f3a","ce661918-cac9-4b7d-ba13-b09d1a574a6f","3ca4807f-1a48-4bad-ac15-fa2ab1f09c5b"]
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped
+
+--- stderr ---
+(node:14416) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

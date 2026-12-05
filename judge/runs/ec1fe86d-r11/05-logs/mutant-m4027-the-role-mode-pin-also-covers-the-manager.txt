@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode  a resumed session of a project that disables the startup mode cycles boots in auto when its planted role is worker or assistant, agent deleted or not, and in acceptEdits for a manager  (20 checks, 14164ms)
+        x manager resumed with its agent deleted boots in acceptEdits in the argument and in the settings file -- expected ["acceptEdits","acceptEdits"] got ["auto","auto"]
+        x manager resumed with its agent intact boots in acceptEdits in the argument and in the settings file -- expected ["acceptEdits","acceptEdits"] got ["auto","auto"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 20 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:19008) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode: kept <home>\AppData\Local\Temp\judge-failures\pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-ma-1796192783156.log
+
+EXIT=1

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3995-migrated-viewer-is-told-the-session-exited",
+  "firstPass": "killed",
+  "scenario": "ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit",
+  "check": "(6) viewer 0: once the successor is up the viewer is not told the session exited -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) viewer 0: once the successor is up the viewer is not told the session exited -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) viewer 0: once the successor is up the viewer is not told the session exited -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "003bc1159011d05b95323ba76d4b2d352ab4150d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ },
+ {
+  "id": "m3996-sessions-without-a-row-vanish-from-by-session",
+  "firstPass": "killed",
+  "scenario": "rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention",
+  "check": "(2b) bySession still reports a session whose row no longer exists, with a null role, ranked by cost -- expected [{\"sessionId\":\"judge-sess-b\",\"role\":null,\"samples\":2,\"inputTokens\":500,\"outputTokens\":50,\"costUsd\":2.5},{\"sessionId\":\"judge-sess-a\",\"role\":null,\"samples\":2,\"inputTokens\":150,\"outputTokens\":15",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2b) bySession still reports a session whose row no longer exists, with a null role, ranked by cost -- expected [{\"sessionId\":\"judge-sess-b\",\"role\":null,\"samples\":2,\"inputTokens\":500,\"outputTokens\":50,\"costUsd\":2.5},{\"sessionId\":\"judge-sess-a\",\"role\":null,\"samples\":2,\"inputTokens\":150,\"outputTokens\":15",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2b) bySession still reports a session whose row no longer exists, with a null role, ranked by cost -- expected [{\"sessionId\":\"judge-sess-b\",\"role\":null,\"samples\":2,\"inputTokens\":500,\"outputTokens\":50,\"costUsd\":2.5},{\"sessionId\":\"judge-sess-a\",\"role\":null,\"samples\":2,\"inputTokens\":150,\"outputTokens\":15",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "003bc1159011d05b95323ba76d4b2d352ab4150d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T01:31:47.671Z"
+ }
+]

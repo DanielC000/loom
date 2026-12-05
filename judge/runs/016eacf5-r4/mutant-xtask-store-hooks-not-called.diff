@@ -1,0 +1,12 @@
+diff --git a/xtask/src/authz.rs b/xtask/src/authz.rs
+index 8e3690d73..f4cf89e60 100644
+--- a/xtask/src/authz.rs
++++ b/xtask/src/authz.rs
+@@ -34,7 +34,6 @@ pub fn check(packages: &[Package]) -> Vec<String> {
+             }
+         }
+     }
+-    found.extend(store_test_hooks(packages));
+     found
+ }
+ 

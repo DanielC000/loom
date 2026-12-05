@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=2240692KB min=1KB waited=0s at 2026-12-05T11:51:32.890Z
+ok   a matching call is recorded as held
+ok   a call the rule does not match passes straight through while the held one waits
+ok   after the release file appears the held call runs the real git and exits 0
+ok   a once rule is consumed: the next matching call is not held
+ok   the shim is disarmed after its only rule was consumed
+
+all ok
+EXIT=0

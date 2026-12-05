@@ -1,0 +1,574 @@
+[
+ {
+  "id": "m2482-the-platform-home-seeds-on-a-non-dev-install",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-seeds-one-reserved-platform-home-with-its-lead-operator-and-checklist-and-a-reboot-adds-nothing",
+  "check": "exactly one reserved project exists and it is the Platform home -- expected [[\"Platform\",null]] got [[\"Loom Platform\",null],[\"Platform\",null]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one reserved project exists and it is the Platform home -- expected [[\"Platform\",null]] got [[\"Loom Platform\",null],[\"Platform\",null]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one reserved project exists and it is the Platform home -- expected [[\"Platform\",null]] got [[\"Loom Platform\",null],[\"Platform\",null]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2483-a-home-marker-is-never-looked-up-so-only-its-name-finds-it",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-id-marker-survives-a-rename-and-is-restored-when-lost-stale-or-pointing-at-an-ordinary-project",
+  "check": "a boot after the rename keeps the one renamed home and seeds the auditor into it -- expected [[\"f5262df3-9e38-4b78-a4ec-14429e9f0c6e\"],\"My Renamed Platform\",1] got [[\"f5262df3-9e38-4b78-a4ec-14429e9f0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a boot after the rename keeps the one renamed home and seeds the auditor into it -- expected [[\"4b49a4c7-cf34-4c35-87a3-86a5be9cd902\"],\"My Renamed Platform\",1] got [[\"4b49a4c7-cf34-4c35-87a3-86a5be9cd",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a boot after the rename keeps the one renamed home and seeds the auditor into it -- expected [[\"c4c3df15-af59-40af-b139-83bb1fb144ee\"],\"My Renamed Platform\",1] got [[\"c4c3df15-af59-40af-b139-83bb1fb14",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2484-the-setup-home-is-seeded-again-on-every-boot",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-seeds-one-reserved-platform-home-with-its-lead-operator-and-checklist-and-a-reboot-adds-nothing",
+  "check": "a reboot adds no project, no agent and no card -- expected {\"ids\":[\"ea211124-c171-44f3-ac0d-ccc02adc41e0\"],\"agents\":[\"3762d7b3-78bf-4977-b253-4b46b6cf35a0\",\"c2e3fa59-5fbb-4435-9a3d-7e77b96b1e9d\",\"c5c4",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a reboot adds no project, no agent and no card -- expected {\"ids\":[\"18a45ece-f67e-4404-b592-ce45a1268765\"],\"agents\":[\"55555693-c0bc-41fe-9bf0-dcb8da49d7b7\",\"b61932c9-f4d5-4439-9583-4169abcc355d\",\"b675",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a reboot adds no project, no agent and no card -- expected {\"ids\":[\"e094969b-8ba7-409d-b52a-0b5569498a1e\"],\"agents\":[\"52107838-1334-471f-b8e5-a6e2cbd6f436\",\"59d1a18e-d124-4a4b-8e5c-5fc6eef4c83c\",\"6092",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2465-a-home-found-by-name-gets-no-marker-back",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-id-marker-survives-a-rename-and-is-restored-when-lost-stale-or-pointing-at-an-ordinary-project",
+  "check": "a boot with no marker puts the marker back on the home and mints no second one -- expected [\"5ee90dbc-9d95-4f48-b296-6cb249714e2e\",[\"5ee90dbc-9d95-4f48-b296-6cb249714e2e\"]] got [null,[\"5ee90dbc-9d95-4",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a boot with no marker puts the marker back on the home and mints no second one -- expected [\"10e57411-e592-4475-a9f3-42208339604f\",[\"10e57411-e592-4475-a9f3-42208339604f\"]] got [null,[\"10e57411-e592-4",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a boot with no marker puts the marker back on the home and mints no second one -- expected [\"e1c9b17a-6957-4c86-a955-941a96af8b2d\",[\"e1c9b17a-6957-4c86-a955-941a96af8b2d\"]] got [null,[\"e1c9b17a-6957-4",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2466-the-name-lookup-skips-an-archived-home",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted",
+  "check": "the archived home is still the only reserved row and the marker is stamped onto it -- expected [[[\"6a2e923c-2f4c-47a3-b7f8-5b43c5ad727e\",\"Platform\",\"2020-01-01T00:00:00.000Z\"]],\"6a2e923c-2f4c-47a3-b7f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the archived home is still the only reserved row and the marker is stamped onto it -- expected [[[\"909e4d1f-7886-494a-8f15-06a37134e4a6\",\"Platform\",\"2020-01-01T00:00:00.000Z\"]],\"909e4d1f-7886-494a-8f1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the archived home is still the only reserved row and the marker is stamped onto it -- expected [[[\"1c9e1f9f-5088-40db-b962-f311ac45e3aa\",\"Platform\",\"2020-01-01T00:00:00.000Z\"]],\"1c9e1f9f-5088-40db-b96",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2467-a-marker-equal-to-the-other-homes-marker-is-trusted",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-a-marker-naming-the-other-reserved-home-is-repaired-and-the-auditor-never-lands-on-it",
+  "check": "(the platform marker still set) the setup marker is back on the setup home and there are still two reserved homes -- expected [\"83572f6c-c9d1-43c0-bcaf-be352cc0ea4d\",2,\"83572f6c-c9d1-43c0-bcaf-be352cc",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(the platform marker still set) the setup marker is back on the setup home and there are still two reserved homes -- expected [\"6c62d1b1-e846-430b-a4ba-e205343e5a03\",2,\"6c62d1b1-e846-430b-a4ba-e205343",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(the platform marker still set) the setup marker is back on the setup home and there are still two reserved homes -- expected [\"03ae5789-1ad6-4716-abb0-8ccb63be00be\",2,\"03ae5789-1ad6-4716-abb0-8ccb63b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2468-a-marker-naming-a-home-with-the-other-homes-name-is-trusted",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-a-marker-naming-the-other-reserved-home-is-repaired-and-the-auditor-never-lands-on-it",
+  "check": "(the platform marker lost) the setup marker is back on the setup home and there are still two reserved homes -- expected [\"dfb794cb-43ad-4e3b-95db-8ae0de9a7918\",2,\"dfb794cb-43ad-4e3b-95db-8ae0de9a7918",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(the platform marker lost) the setup marker is back on the setup home and there are still two reserved homes -- expected [\"380124f1-63a3-46b3-8e78-b60429b35535\",2,\"380124f1-63a3-46b3-8e78-b60429b35535",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(the platform marker lost) the setup marker is back on the setup home and there are still two reserved homes -- expected [\"5cd7486e-5e0a-4752-9d10-300e0c7d3c15\",2,\"5cd7486e-5e0a-4752-9d10-300e0c7d3c15",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2485-the-upgrade-rebinds-the-profile-but-leaves-the-prompt",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-rebinds-a-pristine-operator-once-and-the-lead-guard-accepts-only-that-agent-while-it-runs-the-lead-profile",
+  "check": "and replaces its prompt with the lead prompt -- Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator ide",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "and replaces its prompt with the lead prompt -- Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator ide",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "and replaces its prompt with the lead prompt -- Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator ide",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2486-the-upgrade-never-marks-itself-done",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-rebinds-a-pristine-operator-once-and-the-lead-guard-accepts-only-that-agent-while-it-runs-the-lead-profile",
+  "check": "it is pinned as the lead, the upgrade is marked done, and no upgrade card was filed -- expected [\"4dcf4d3c-50b8-4928-a420-b5b73ca86e7a\",true,0] got [\"4dcf4d3c-50b8-4928-a420-b5b73ca86e7a\",false,0]",
+  "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it is pinned as the lead, the upgrade is marked done, and no upgrade card was filed -- expected [\"a9a95929-9047-4e87-817a-201ba8ebbf4b\",true,0] got [\"a9a95929-9047-4e87-817a-201ba8ebbf4b\",false,0]",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it is pinned as the lead, the upgrade is marked done, and no upgrade card was filed -- expected [\"7617751d-3b6e-4eab-8a4a-e3e25fe78758\",true,0] got [\"7617751d-3b6e-4eab-8a4a-e3e25fe78758\",false,0]",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2469-a-dev-boot-upgrades-the-setup-assistant-operator",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-rebinds-a-pristine-operator-once-and-the-lead-guard-accepts-only-that-agent-while-it-runs-the-lead-profile",
+  "check": "(dev) the operator runs the Setup Assistant profile and neither the upgrade marker nor a lead pin exists -- expected [true,null,null] got [false,\"2026-11-23T23:38:34.573Z\",\"3cd970f7-06b7-424b-8220-107",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(dev) the operator runs the Setup Assistant profile and neither the upgrade marker nor a lead pin exists -- expected [true,null,null] got [false,\"2026-11-23T23:38:47.396Z\",\"713cdb98-df58-43e8-93b1-95b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(dev) the operator runs the Setup Assistant profile and neither the upgrade marker nor a lead pin exists -- expected [true,null,null] got [false,\"2026-11-23T23:38:59.738Z\",\"1336c797-4fff-4bd8-9713-9ea",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2470-the-upgrade-leaves-the-operator-on-the-setup-assistant-profile",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-rebinds-a-pristine-operator-once-and-the-lead-guard-accepts-only-that-agent-while-it-runs-the-lead-profile",
+  "check": "the non-dev boot rebinds the operator to the platform-lead profile -- expected \"c3b3f44a-84c7-4079-8c55-383864f27f70\" got \"3e20b290-dead-4df0-9b74-f14c867be981\"",
+  "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"} |     at Ctx.",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the non-dev boot rebinds the operator to the platform-lead profile -- expected \"47cf5531-5d94-463a-b39c-1bbdcf66627a\" got \"9bf42e21-57f3-421d-8211-5d3e8128cc6c\"",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"} |     at Ctx."
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the non-dev boot rebinds the operator to the platform-lead profile -- expected \"b76621f5-df39-4a38-932c-d988f54b4ced\" got \"0d155473-6f25-4a1e-8fec-1460a34826f2\"",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"} |     at Ctx."
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2471-the-upgrade-runs-again-on-every-boot",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-rebinds-a-pristine-operator-once-and-the-lead-guard-accepts-only-that-agent-while-it-runs-the-lead-profile",
+  "check": "a later boot does not upgrade it again: it is still the Setup Assistant profile with its old prompt -- expected [\"62f08ca1-429d-4d88-b14b-119fc2e07a3a\",\"Load your **/setup-assistant** doctrine skill f",
+  "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a later boot does not upgrade it again: it is still the Setup Assistant profile with its old prompt -- expected [\"9908ef6a-68f4-4d81-b8a6-0608d9becc32\",\"Load your **/setup-assistant** doctrine skill f",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a later boot does not upgrade it again: it is still the Setup Assistant profile with its old prompt -- expected [\"02ce3916-dfc3-46c9-a166-f92d973c5cb2\",\"Load your **/setup-assistant** doctrine skill f",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ },
+ {
+  "id": "m2472-an-edited-operator-is-upgraded-anyway",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-offers-a-card-once-for-an-edited-operator-and-never-rewrites-it",
+  "check": "the operator keeps its edited prompt and its Setup Assistant profile -- expected [\"Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curate",
+  "error": "TypeError: Cannot read properties of undefined (reading 'body') |     at own.own [as run] (fil<repo>/judge/scenarios/b1-db-r9-lead.mjs:65:92) |     at process.processTicksAndRejections (node:internal/",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the operator keeps its edited prompt and its Setup Assistant profile -- expected [\"Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curate",
+     "error": "TypeError: Cannot read properties of undefined (reading 'body') |     at own.own [as run] (fil<repo>/judge/scenarios/b1-db-r9-lead.mjs:65:92) |     at process.processTicksAndRejections (node:internal/"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the operator keeps its edited prompt and its Setup Assistant profile -- expected [\"Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curate",
+     "error": "TypeError: Cannot read properties of undefined (reading 'body') |     at own.own [as run] (fil<repo>/judge/scenarios/b1-db-r9-lead.mjs:65:92) |     at process.processTicksAndRejections (node:internal/"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f1533b0fb1e714a2043b5b9f0235ac987938d87d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T23:25:31.559Z"
+ }
+]

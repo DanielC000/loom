@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skill-reset-refreshes-the-base-of-every-file-and-adopt-is-allowed-when-only-a-reference-file-has-an-update  POST /api/skills/:name/reset rewrites an edited reference file to the shipped text and its base so the skill reads pristine after a boot too; adopt answers 200 for a skill whose only pending update is a reference file and 409 when none is pending  (9 checks, 2848ms)
+        x (reset) the reference file and its base are both the shipped text -- expected ["SHIPPED reset content.\n","SHIPPED reset content.\n"] got ["SHIPPED reset content.\n","OLD base content.\n"]
+        x (reset) the skill reads pristine with no update pending -- expected {"customized":false,"updateAvailable":false,"mdCustomized":false,"mdUpdateAvailable":false} got {"customized":true,"updateAvailable":true,"mdCustomized":false,"mdUpdateAvailable":false}
+        x (reset, next boot) a boot after the reset leaves the skill pristine -- expected {"customized":false,"updateAvailable":false,"mdCustomized":false,"mdUpdateAvailable":false} got {"customized":true,"updateAvailable":true,"mdCustomized":false,"mdUpdateAvailable":false}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:768751) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] skill-reset-refreshes-the-base-of-every-file-and-adopt-is-allowed-when-only-a-reference-file-has-an-update: kept /tmp/judge-failures/skill-reset-refreshes-the-base-of-every-file-and-adopt-is-allowed-when-only-a-re-1796261090725.log
+
+EXIT=1

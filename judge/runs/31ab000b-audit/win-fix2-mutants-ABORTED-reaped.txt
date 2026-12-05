@@ -1,0 +1,2 @@
+OK   m1224-trailers-written-although-switched-off  exit=1  killed (rule-3 confirmed) by merge-solo-landing-commit-message-follows-the-two-project-switches: x (2) trailers off: the reserved trailers are absent from the whole message -- expected false got true  1154s
+OK   m1225-log-body-written-although-switched-off  exit=1  killed (rule-3 confirmed) by merge-solo-landing-commit-message-follows-the-two-project-switches: x (3) body off: the worker commit log is absent -- expected false got true  686s

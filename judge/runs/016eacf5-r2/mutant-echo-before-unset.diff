@@ -1,0 +1,14 @@
+diff --git a/crates/loom-gateway/src/project_patch.rs b/crates/loom-gateway/src/project_patch.rs
+index 8e4f96d02..e20767897 100644
+--- a/crates/loom-gateway/src/project_patch.rs
++++ b/crates/loom-gateway/src/project_patch.rs
+@@ -71,6 +71,9 @@ pub fn plan(body: Option<&Value>, before: &Value, task_ids: &[String], env: &Env
+     } else {
+         merge_config_override(before, &written, MergeOptions::default())
+     };
++    if let Some(error) = loom_store::mask::masked_echo_error(&merged, before) {
++        return Err(error);
++    }
+     for path in &unset {
+         merged = unset_config_path(&merged, path);
+     }

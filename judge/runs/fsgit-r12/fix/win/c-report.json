@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m4060-a-resumed-session-s-own-output-is-not-logged",
+  "firstPass": "killed",
+  "scenario": "session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume",
+  "check": "(resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line \"\\n--- session log reopened 2026-12-02T09:21:17.595Z (resume) ---\\n\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line \"\\n--- session log reopened 2026-12-02T09:21:45.723Z (resume) ---\\n\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line \"\\n--- session log reopened 2026-12-02T09:22:13.952Z (resume) ---\\n\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "087f25d5748c66f1f9f5c6fbcd1a96917ce7fc79",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T06:26:10.194Z"
+ },
+ {
+  "id": "m4063-the-session-log-keeps-only-the-first-pty-chunk-after-a-resume",
+  "firstPass": "killed",
+  "scenario": "session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume",
+  "check": "(resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line \"\\n--- session log reopened 2026-12-02T09:23:10.030Z (resume) ---\\n\\u001b[?9001h\\u001b[?1004h\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line \"\\n--- session log reopened 2026-12-02T09:23:38.358Z (resume) ---\\n\\u001b[?9001h\\u001b[?1004h\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line \"\\n--- session log reopened 2026-12-02T09:24:06.473Z (resume) ---\\n\\u001b[?9001h\\u001b[?1004h\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "087f25d5748c66f1f9f5c6fbcd1a96917ce7fc79",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T06:26:10.194Z"
+ }
+]

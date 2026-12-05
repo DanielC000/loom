@@ -1,0 +1,33 @@
+chunk 33/40: 13 of 523 scenarios
+companion-session-state-an-archived-dead-session-leaves-the-exited-view
+db-schedule-name-migrates-as-a-derived-default-and-managers-rename-without-blanking
+manager-checkout-refuses-a-remote-named-prefix-and-is-not-fooled-by-ambiguous-ref-names
+mcp-tasks-deferral-fields-are-guarded
+merge-review-diff-green-cleanup-and-conflict-path
+rest-the-clone-guard-refuses-a-platform-or-auditor-rig-and-no-other-role
+rest-proxy-failed-token-flood-is-throttled-and-never-locks-out-a-valid-token
+contract-responses-setup
+e2e-gates-history-rows-filter-and-paging
+mcp-setup-surface
+worker-done-refused-while-direction-queued
+seq-board-state-machine
+tasks-ssh-exec-guards
+
+(node:55259) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  companion-session-state-an-archived-dead-session-leaves-the-exited-view  a stopped worker whose worktree is gone is found dead when a resume is tried, and then drops out of the exited view while a resumable stopped session stays and the all view still lists it as dead  (6 checks, 28000ms)
+PASS  db-schedule-name-migrates-as-a-derived-default-and-managers-rename-without-blanking  a schedules table that predates the name column opens in place: the old schedule reads a name derived from its cron without one being stored, its index stays and a further boot keeps it; a manager's schedule_create threads a name or derives one, and schedule_update renames, ignores a blank name and leaves the name alone when it is omitted  (10 checks, 8051ms)
+PASS  manager-checkout-refuses-a-remote-named-prefix-and-is-not-fooled-by-ambiguous-ref-names  project_checkout_branch refuses to create a name starting with a configured remote (case-insensitively, and for a multi-segment remote name), and a same-named tag or a refs/remotes/<name>/HEAD ref beside branch feat neither makes a switch to feat fail nor lets FEAT be created  (19 checks, 25943ms)
+PASS  mcp-tasks-deferral-fields-are-guarded  deferredUntilEvent accepts the two kinds, trims its key, refuses an unknown kind or blank key as a whole patch, clears on null and never touches the deferral; a placeholder deferredReason cannot replace a long one without allowTruncate, while flag flips, nulls, short and half-size rewrites still land  (25 checks, 4751ms)
+PASS  merge-review-diff-green-cleanup-and-conflict-path  worker_merge reports the branch's files and diff, a green confirm removes the worktree and moves the card to done, and a conflicting branch is refused with the repo clean, nothing landed and the worktree kept  (12 checks, 43008ms)
+PASS  rest-the-clone-guard-refuses-a-platform-or-auditor-rig-and-no-other-role  the Platform Lead's agent_clone refuses an agent whose rig has the platform role or the auditor role (the seeded Platform-audit rig) naming the role, and clones one whose rig has the workspace-auditor, setup, manager or worker role or none (the elevated-role rigs into the workspace home, where they may live), so the Workspace Auditor rig is not one of the elevated ones  (21 checks, 5763ms)
+PASS  rest-proxy-failed-token-flood-is-throttled-and-never-locks-out-a-valid-token  behind the trusted-proxy listener a flood of wrong tokens answers 401 for exactly the shared failure budget and 429 after it (the failed-auth text, the token-required code and a Retry-After), a valid token is served throughout, and the failure path stays throttled  (7 checks, 2190ms)
+PASS  contract-responses-setup  the setup operator's list, create, template and skill tools answer with their full pinned response shapes  (8 checks, 5558ms)
+PASS  e2e-gates-history-rows-filter-and-paging  gate history lists a green and a red worker gate newest first with outcome, session, task, branch, duration and gateRan, filters by project and pages with a true total  (11 checks, 41018ms)
+PASS  mcp-setup-surface  a setup session mounts loom-setup with its documented tool set  (4 checks, 4544ms)
+PASS  worker-done-refused-while-direction-queued  a worker cannot report done while manager direction is unconsumed; the queue is visible over REST and drains once the turn ends  (8 checks, 29054ms)
+PASS  seq-board-state-machine  seeded random board sequences (seeds 101,102,103,104, 40 commands each, every command kind per seed): every accepted and refused write matches the model, versions only move on title/body writes, and the dependency graph stays acyclic  (116 checks, 19634ms)
+PASS  tasks-ssh-exec-guards  ssh_exec appears only once an SSH connection is granted, refuses shell syntax, non-read verbs and an ungranted connection before anything is sent, holds a risky command for owner approval, and reports an unreachable host  (15 checks, 13396ms)
+
+13/13 scenarios green, 262 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 33/40 EXIT=0

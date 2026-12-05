@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-memory-expires-at-is-validated-patched-annotated-and-never-hides-the-note-from-reads  memory_write refuses an unparseable or over-long expiresAt storing nothing and accepts a good one, keeps it when omitted on a later write, clears it on an empty string, answers expiryStatus only for a set date with alreadyExpired only for a past one, and memory_read and memory_list return an expired note whole annotated expired true beside expired false for a live one  (16 checks, 9247ms)
+        x (1) an unparseable date is refused naming expiresAt -- {"id":"9cbd2612-6e03-40ae-b8fc-dfb7a5aef583","projectId":"19f9b510-7b92-42e4-94d8-f9b38918343d","key":"bad-date","title":"","text":"clean","pinned":false,"tags":[],"createdAt":"2026-11-28T05:41:01.614Z","updatedAt":"2026-11-28T05:41:01.614Z","lastRetrievedAt":null,"retrievalCount":0,"version":1,"req
+        x (1) and nothing was stored under its key -- stored
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:9320) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-memory-expires-at-is-validated-patched-annotated-and-never-hides-the-note-from-reads: kept <home>\AppData\Local\Temp\judge-failures\mcp-memory-expires-at-is-validated-patched-annotated-and-never-hides-the-note-fr-1795844461737.log
+
+EXIT=1

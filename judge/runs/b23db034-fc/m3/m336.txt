@@ -1,0 +1,7 @@
+RAM-GATE MemAvailable=11054940KB min=2621440KB waited=0s at 2026-12-04T19:20:29.502Z
+OK   m336-idle-report-same-keys-same-order-rewritten  exit=0  (no-op rewrite: must stay green)  6s
+
+no-op mutant(s) whose paired mutant did not run and get killed: m336-idle-report-same-keys-same-order-rewritten -> m335
+
+0/0 mutants killed (rule-3 confirmed); 1 no-op rewrite(s) 1 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

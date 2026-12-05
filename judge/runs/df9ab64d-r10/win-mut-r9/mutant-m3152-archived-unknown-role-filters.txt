@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id  the archived list holds only stopped sessions of every project newest-archived first with project and agent names, pages with limit and offset and a clamped zero limit, falls back on an unparsable limit, filters by role and ignores an unknown role, the per-project archive is scoped and the by-id read resolves an archived session and refuses a live or unknown one  (25 checks, 27918ms)
+        x (I) an unknown role is ignored rather than refused -- expected [200,["b5cdc12e-f4de-4f53-ab4a-b440fdf13642","97903d5f-a8f9-458e-b0eb-73127f50bbc4","3e38f868-27e3-4b82-b148-01d68ddb5c76","8bfd0893-64db-4117-b2ec-2247b2910d8f"],4] got [200,[],0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 25 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:41912) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id: kept <home>\AppData\Local\Temp\judge-failures\rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-l-1795909866636.log
+
+EXIT=1

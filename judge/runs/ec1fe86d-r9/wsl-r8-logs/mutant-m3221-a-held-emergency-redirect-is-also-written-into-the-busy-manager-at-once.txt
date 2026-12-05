@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-queued-hands-its-successor-neither-and-still-hands-it-the-queued-report  a busy manager measured at 92% mid-turn holds the ordinary context nudge, the emergency redirect and a worker report queued; after recycle_me its successor is never given the nudge or the redirect, is given the report once, and the retired manager's terminal never received either text  (8 checks, 49338ms)
+        x the retired manager's terminal never received either text or the report (its sleep command, in the same log, is the control) -- expected [true,false,false,false] got [true,false,true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:65172) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-queued-hands-its-successor-neither-and-still-hands-it-the-queued-report: kept /tmp/judge-failures/pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-qu-1796021536064.log
+
+EXIT=1

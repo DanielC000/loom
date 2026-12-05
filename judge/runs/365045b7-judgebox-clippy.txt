@@ -1,0 +1,14 @@
+# card 365045b7 judgebox run, commit 1480e112e5d98efcf428534ff58cabed9d3a8de3
+# box MemAvailable:   10557876 kB
+## cargo clippy --workspace --all-targets -j 4 -- -D warnings
+    Checking loom-contract v0.0.0 (~/loom-judge/r-365045b7-242f56cb/crates/loom-contract)
+    Checking loom-authz v0.0.0 (~/loom-judge/r-365045b7-242f56cb/crates/loom-authz)
+    Checking loom-pty v0.0.0 (~/loom-judge/r-365045b7-242f56cb/crates/loom-pty)
+    Checking xtask v0.0.0 (~/loom-judge/r-365045b7-242f56cb/xtask)
+    Checking loom-store v0.0.0 (~/loom-judge/r-365045b7-242f56cb/crates/loom-store)
+    Checking loom-keys v0.0.0 (~/loom-judge/r-365045b7-242f56cb/crates/loom-keys)
+    Checking loom-mcp v0.0.0 (~/loom-judge/r-365045b7-242f56cb/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (~/loom-judge/r-365045b7-242f56cb/crates/loom-gateway)
+    Checking loom v0.0.0 (~/loom-judge/r-365045b7-242f56cb/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.64s
+EXIT=0

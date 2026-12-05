@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3062-the-fyi-block-header-counts-one-notice-too-many",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn",
+  "check": "(rides) the ordinary turn starts with the block header counting one held notice -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational only, nothing below this blo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(rides) the ordinary turn starts with the block header counting one held notice -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational only, nothing below this blo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(rides) the ordinary turn starts with the block header counting one held notice -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational only, nothing below this blo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "65016a04c69d6fb08d5fe58fcc2042c0d8459915",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ },
+ {
+  "id": "m3063-the-fyi-block-follows-the-turns-own-text",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn",
+  "check": "(rides) the ordinary turn starts with the block header counting one held notice -- ORD-49040-mwzmh62a-3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(rides) the ordinary turn starts with the block header counting one held notice -- ORD-42408-mwzmi1li-3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(rides) the ordinary turn starts with the block header counting one held notice -- ORD-26152-mwzmix0j-3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "65016a04c69d6fb08d5fe58fcc2042c0d8459915",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ }
+]

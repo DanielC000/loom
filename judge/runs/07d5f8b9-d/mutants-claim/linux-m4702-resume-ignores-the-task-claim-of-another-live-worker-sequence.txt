@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10449180KB min=2621440KB waited=0s at 2026-12-04T18:19:13.144Z
+OK   m4702-resume-ignores-the-task-claim-of-another-live-worker-sequence  exit=1  killed (rule-3 confirmed) by seq-finding-resume-ignores-the-task-holder: x the stopped worker is refused while the task is held -> HTTP 409 -- got 200: {"id":"0ec831c7-f185-48d8-94ca-8794439b9af2","projectId":"b5615eb4-bd7f  207s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

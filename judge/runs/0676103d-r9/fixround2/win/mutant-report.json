@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2998-a-union-is-not-marked-unknown-when-the-standing-latch-holds-the-key-by-a-stale-claim",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in",
+  "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id '412ace88f2cabef59fc660af' is ambiguous: it is currently armed by '<h",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id '722ed8ba021e9477ec29b6af' is ambiguous: it is currently armed by '<h",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id '0f4f2fa500626ccd27fe3bc6' is ambiguous: it is currently armed by '<h",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e002bd758f442d409094d9b78c8805b5ab4c879a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T20:12:21.132Z"
+ },
+ {
+  "id": "m2999-a-union-is-not-marked-unknown-when-the-incoming-latch-claims-the-key-of-another-repository",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in",
+  "check": "(zyf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id 'deec0748f85f03365dc2dcd8' is ambiguous: it is currently armed by '<h",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(zyf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id '9731d83c9a340a0e7707b3ec' is ambiguous: it is currently armed by '<h",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(zyf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id 'c940f72728fe5fac8b181ffc' is ambiguous: it is currently armed by '<h",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e002bd758f442d409094d9b78c8805b5ab4c879a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T20:12:21.132Z"
+ },
+ {
+  "id": "m3133-a-union-of-two-latches-is-never-marked-of-unknown-provenance-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in",
+  "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id 'fd781ba007f3f5e7b0014647' is ambiguous: it is currently armed by '<h",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id '9cb380bb8a3721dccd72cea3' is ambiguous: it is currently armed by '<h",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text, without the ghost, in full -- expected [400,\"latch id '7a5591dd9836e06f37744fc4' is ambiguous: it is currently armed by '<h",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e002bd758f442d409094d9b78c8805b5ab4c879a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T20:12:21.132Z"
+ },
+ {
+  "id": "m3134-a-genuine-latch-no-longer-evicts-a-stale-claim-so-two-registered-repositories-are-unioned",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision",
+  "check": "(yfz-y) Y is held alone: one entry at its own path with its own latch id only -- expected [[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-QCNI6x\"],[[\"352a18324b935fd608bb8891\"]]] got [[\"<home>\\\\AppData\\\\Local\\\\T",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(yfz-y) Y is held alone: one entry at its own path with its own latch id only -- expected [[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-dM5fCB\"],[[\"ebe24ffc6d0d64bd6e2a8c63\"]]] got [[\"<home>\\\\AppData\\\\Local\\\\T",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(yfz-y) Y is held alone: one entry at its own path with its own latch id only -- expected [[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Q3yNtF\"],[[\"d98b6008634f00e697a46ace\"]]] got [[\"<home>\\\\AppData\\\\Local\\\\T",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e002bd758f442d409094d9b78c8805b5ab4c879a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T20:12:21.132Z"
+ }
+]

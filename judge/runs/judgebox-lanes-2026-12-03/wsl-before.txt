@@ -1,0 +1,6 @@
+BEFORE 2026-12-03T00:53:58Z
+  NAME              STATE           VERSION
+* Ubuntu-22.04      Stopped         2
+  docker-desktop    Stopped         2
+
+2430196

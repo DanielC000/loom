@@ -1,0 +1,6 @@
+# normal RAM-gated run; selftest=tools\reap-engines-selftest.mjs; started 2026-12-01T05:53:25.022Z; FreePhysicalMemory=2783440 KB
+burner pids: none
+--- selftest output ---
+reap-engines-selftest OK
+--- end ---
+exit=0 elapsed=86s burners left alive=0

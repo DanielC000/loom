@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine  the recycle route answers 404 for an unknown session and 400 for a plain one and 409 with the not-exhausted text for a healthy companion, each starting no engine, and for a companion the context watcher marked exhausted from its transcript answers 200 with the session, starts one fresh engine whose first prompt leads with the recycle preamble and clears the mark, after which a second recycle is the 409 again and the fresh engine is left running  (6 checks, 26375ms)
+        x (1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{"error":"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)"}] got [200,{"sessionId":"a0e96f06-1910-4493-96f7-4691f67289d3","session":{"id":"a0e96f06-1910-4493-96f7-4691f67289d3","projectId":"212d1d5e-1674-4885-8357-20ae28c3c46a","agentId":"6de2ee59-2c36-4cc1-b611-faba5c74580f","engineSessionId":null,"title":null,"reachedReadyAt":"2026-12-01T10:18:32.190Z","cwd":"/
+        ! Error: timed out waiting for the companion inside its sleep turn and busy |     at waitFor (file://<home>/df9ab64d-r12/t-2/judge/lib/client.mjs:30:9) |     at async S.own [as run] (file://<home>/df9ab64d-r12/t-2/judge/scenarios/b1-rest-r11-companion-recycle.mjs:37:5) |     at async runScenarios (file://<home>/df9ab64d-r12/t-2/judge/lib/runner.mjs:278:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:3283) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine: kept /tmp/judge-failures/rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-1796120333134.log
+
+EXIT=1

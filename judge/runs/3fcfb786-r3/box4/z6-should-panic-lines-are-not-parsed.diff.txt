@@ -1,0 +1,11 @@
+--- a/judge/ci/cargo-log.mjs
++++ b/judge/ci/cargo-log.mjs
+@@ -1,7 +1,7 @@
+ // What a collected `cargo test` log proves. A filter that matches nothing, or a `#[cfg(windows)]` test on another OS, makes cargo exit 0 with no test run, so collect reads the log, not the exit code.
+ 
+ const RESULT = /^test result: (?:ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored/;
+-const TEST_LINE = /^test (\S+)(?: - should panic)? \.\.\. (ok|FAILED|ignored)\b/;
++const TEST_LINE = /^test (\S+) \.\.\. (ok|FAILED|ignored)\b/;
+ const BINARY_LINE = /^\s*Running .*[\\/]deps[\\/]([^\\/\s)]+?)(?:-[0-9a-f]+)?(?:\.exe)?\)\s*$/;
+ const DOCTEST_LINE = /^\s*Doc-tests (\S+)/;
+ 

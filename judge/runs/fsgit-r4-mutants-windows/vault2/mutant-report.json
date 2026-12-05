@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2146-an-unreadable-repo-discovery-initialises-a-nested-repo",
+  "firstPass": "killed",
+  "scenario": "vault-write-never-initialises-a-repo-inside-a-repo-it-does-not-own",
+  "check": "(1) a vault made to look like a bare repository inside a real repository: the write lands, nothing is committed and no nested repository is created -- expected [true,false,true,false,1] got [true,true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a vault made to look like a bare repository inside a real repository: the write lands, nothing is committed and no nested repository is created -- expected [true,false,true,false,1] got [true,true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a vault made to look like a bare repository inside a real repository: the write lands, nothing is committed and no nested repository is created -- expected [true,false,true,false,1] got [true,true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2147-a-vault-inside-its-own-code-repo-is-accepted",
+  "firstPass": "killed",
+  "scenario": "vault-write-never-commits-into-a-code-repo-it-is-nested-in-and-still-commits-a-vault-only-project",
+  "check": "(1) a project whose vault is a folder of its own code repo is refused at creation, saying the vault auto-committer would commit into the code repo -- expected [400,true] got [201,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a project whose vault is a folder of its own code repo is refused at creation, saying the vault auto-committer would commit into the code repo -- expected [400,true] got [201,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a project whose vault is a folder of its own code repo is refused at creation, saying the vault auto-committer would commit into the code repo -- expected [400,true] got [201,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2149-a-monorepo-vault-write-commit-is-backed-off-without-the-collision-reason",
+  "firstPass": "killed",
+  "scenario": "vault-write-never-commits-into-a-code-repo-it-is-nested-in-and-still-commits-a-vault-only-project",
+  "check": "(1b) a monorepo project (code in pkg, vault in a sibling notes folder of the same repo): the write lands and the commit is refused as code-repo-collision -- expected [true,false,\"code-repo-collision\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1b) a monorepo project (code in pkg, vault in a sibling notes folder of the same repo): the write lands and the commit is refused as code-repo-collision -- expected [true,false,\"code-repo-collision\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1b) a monorepo project (code in pkg, vault in a sibling notes folder of the same repo): the write lands and the commit is refused as code-repo-collision -- expected [true,false,\"code-repo-collision\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ }
+]

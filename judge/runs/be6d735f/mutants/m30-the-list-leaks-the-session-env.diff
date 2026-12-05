@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib project_routes::
+diff --git a/a/crates/loom-gateway/src/project_routes.rs b/b/crates/loom-gateway/src/project_routes.rs
+index 81faea8..fa89473 100644
+--- a/a/crates/loom-gateway/src/project_routes.rs
++++ b/b/crates/loom-gateway/src/project_routes.rs
+@@ -28,7 +28,7 @@ fn failed<E: Classify + std::fmt::Display>(error: &E) -> ApiError {
+ }
+ 
+ fn project_json(project: &Project) -> Result<Value, ApiError> {
+-    project_response(project, None).map_err(|e| ApiError::new(ErrorKind::Fault, e.to_string()))
++    serde_json::to_value(project).map_err(|e| ApiError::new(ErrorKind::Fault, e.to_string()))
+ }
+ 
+ fn projects_json(projects: &[Project]) -> Reply {

@@ -1,0 +1,68 @@
+RAM-GATE FreePhysicalMemory=13690164KB min=2621440KB waited=3s at 2026-12-03T04:03:12.880Z
+chunk 34/40: 28 of 1118 scenarios
+mcp-tasks-list-offset-skips-exactly-that-many-rows
+db-platform-home-route-puts-a-platform-marker-holding-the-setup-homes-id-back-on-the-loom-platform-home
+db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent
+db-fork-of-a-session-whose-working-directory-is-gone-is-refused
+db-a-boot-that-demotes-a-retired-operator-profile-keeps-its-harness-and-binding
+db-setup-home-a-marker-naming-the-other-reserved-home-is-repaired-and-the-auditor-never-lands-on-it
+session-log-is-rotated-to-one-prior-generation-when-it-is-over-the-size-limit-at-reopen
+mcp-tasks-get-keys-an-excerpt-spill-apart-from-the-full-read-and-from-another-excerpt
+merge-quarantine-boot-keeps-a-latch-of-a-repository-that-is-absent-untouched-and-still-listed-once-it-is-back
+merge-quarantine-boot-keeps-the-token-of-a-temp-latch-that-sits-beside-a-clean-final-latch-and-sweeps-one-the-final-already-covers
+idle-notice-saying-a-worker-awaits-the-managers-reply-is-dropped-from-a-busy-managers-queue-once-the-manager-answers-and-the-worker-re-engages
+mcp-worker-list-dangling-placeholder-of-a-stopped-worker-follows-its-managers-recycle-to-the-successor-and-never-reaches-another-manager
+mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home
+mcp-a-no-op-done-report-auto-retires-only-when-declared-and-never-for-a-worker-with-commits
+orch-gate-history-fields-opid-scope-and-surface
+pty-idle-manager-is-nudged-with-its-board-and-escalated-once-after-two-unanswered-nudges
+pty-landing-a-worker-drops-every-queued-report-note-of-that-worker-and-no-others-and-a-review-drops-none
+requests-amend-lead-surface-and-foreign-refusal
+rest-loopback-listener-refuses-cross-origin-and-rebound-requests
+rest-remote-tier-wall-classifies-every-route
+rest-vault-only-pair-guard-runs-on-every-project-update-surface
+rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one
+contract-rest-global-reads
+e2e-profile-grant-reach-and-role
+merge-quarantine-auto-clears-when-the-held-process-dies
+persist-crash-recovers-in-flight-worker
+session-rest-merge-lands-worker-branch
+mcp-agent-surfaces-omit-human-only-tools
+
+(node:8724) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  mcp-tasks-list-offset-skips-exactly-that-many-rows  tasks_list offset 1 limit 2 over four cards returns exactly the second and third in board order with total 4 and nextOffset 3, and an offset alone skips only that many  (6 checks, 9773ms)
+PASS  db-platform-home-route-puts-a-platform-marker-holding-the-setup-homes-id-back-on-the-loom-platform-home  on a dev install whose platform marker is rewritten, with the daemon live, to the setup home's id (the setup marker still holding it), the platform home route still serves the Loom Platform home, stamps its own id back on the marker and neither home gains or loses an agent  (4 checks, 1329ms)
+PASS  db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent  at boot a bare rewind of main, a watermark naming no commit and a porcelain-looking move onto a loom branch's own commit each file one high alert naming their evidence and leave the watermark alone, while a forward commit, a porcelain reset and an amend file nothing and move the watermark  (13 checks, 11981ms)
+PASS  db-fork-of-a-session-whose-working-directory-is-gone-is-refused  forking a stopped session whose working directory no longer exists is refused with a conflict that names the missing worktree, creates no session and starts no engine, while forking one whose directory exists succeeds  (4 checks, 11946ms)
+PASS  db-a-boot-that-demotes-a-retired-operator-profile-keeps-its-harness-and-binding  a profile that still carries the retired operator role, has a codex harness and is bound to an agent is demoted to no role by the next boot with its harness, name, description and agent binding untouched  (7 checks, 3912ms)
+PASS  db-setup-home-a-marker-naming-the-other-reserved-home-is-repaired-and-the-auditor-never-lands-on-it  on a dev install a setup marker pointing at the Loom Platform home, with or without the platform marker, is put back on the real setup home at the next boot, no third home is minted, a deleted Workspace Auditor is seeded back into the setup home and never into the Loom Platform home  (6 checks, 3340ms)
+PASS  session-log-is-rotated-to-one-prior-generation-when-it-is-over-the-size-limit-at-reopen  with a one-byte rotation limit a resume moves the earlier log to <id>.log.1 untouched and starts a new log, and the next resume replaces that file with the log the stop left, keeping one generation  (9 checks, 6838ms)
+PASS  mcp-tasks-get-keys-an-excerpt-spill-apart-from-the-full-read-and-from-another-excerpt  an oversized body read in full, then through a bodyGrep whose matching lines are themselves past the budget, then through a second bodyGrep, lands in three different files, the full read's file is still the whole text afterwards, each excerpt's file holds only its own matching lines under the title, and a repeat full read reuses its first file  (12 checks, 7548ms)
+PASS  merge-quarantine-boot-keeps-a-latch-of-a-repository-that-is-absent-untouched-and-still-listed-once-it-is-back  a latch filed under the top-level hash of a repository that is missing when the daemon boots is listed with its own fields and its file is neither deleted nor rewritten, and after the repository is back and the daemon is booted again the same latch is still listed under its own branch and reason  (6 checks, 3439ms)
+PASS  merge-quarantine-boot-keeps-the-token-of-a-temp-latch-that-sits-beside-a-clean-final-latch-and-sweeps-one-the-final-already-covers  a leftover temp latch of a repository whose final latch already parses cleanly is swept at boot only when every token it holds is already in the final: a temp holding a token the final never received keeps that token (registered or not), a temp whose tokens the final already holds is removed and the final is left as written  (6 checks, 3264ms)
+PASS  idle-notice-saying-a-worker-awaits-the-managers-reply-is-dropped-from-a-busy-managers-queue-once-the-manager-answers-and-the-worker-re-engages  with the manager asleep, two workers that reported progress each leave the whole awaiting-your-reply notice in its queue; the manager then answers one of them, and after that worker takes its turn and goes idle again the drain holds no awaiting-your-reply notice for it, only the later did-NOT-report one, while the worker that was never answered keeps its one notice unmodified  (13 checks, 81040ms)
+PASS  mcp-worker-list-dangling-placeholder-of-a-stopped-worker-follows-its-managers-recycle-to-the-successor-and-never-reaches-another-manager  a stopped worker's dangling placeholder is listed by its own manager, still listed by that manager's recycle successor, never by a second manager of the project, while the second manager lists the placeholder of its own stopped worker and the successor does not  (8 checks, 69186ms)
+PASS  mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home  a project whose repo path is the operational home refuses a manager-role profile by the Lead's agent_update, profile_assign, a profile role flip and a template, while worker-role profiles and an ordinary project are unaffected and no manager session can start there  (20 checks, 11879ms)
+PASS  mcp-a-no-op-done-report-auto-retires-only-when-declared-and-never-for-a-worker-with-commits  a worker that reports done with noChanges true and no commits is auto-retired with no forgot-to-commit warning, its slot freed and a stop event naming the declared no-op, while a 0-commit done without the flag (or with noChanges false) still warns and stays live, and a worker with a commit ignores the flag, stays live and gets no warning  (18 checks, 82030ms)
+PASS  orch-gate-history-fields-opid-scope-and-surface  gate_history rows carry duration, cap, concurrency, the op id that gate_status resolves and gateRan, are scoped to the caller's own project, and the tool is absent from a worker's surface  (12 checks, 68872ms)
+PASS  pty-idle-manager-is-nudged-with-its-board-and-escalated-once-after-two-unanswered-nudges  an idle manager with one open card, one held card and no workers is nudged twice with a message that names the open card by id and title and states its held and deferred flags, leaves the held card out of the count, and carries the board-delta line; the third idle tick files one idle_escalated event instead of a nudge and the manager is then skipped as suppressed  (9 checks, 31200ms)
+PASS  pty-landing-a-worker-drops-every-queued-report-note-of-that-worker-and-no-others-and-a-review-drops-none  with the manager busy, the queued report notes of two workers survive the manager's review of the first worker's branch, then the landing of that branch drops both of its notes, the progress one and the done one, while the other worker's note stays queued  (6 checks, 29797ms)
+PASS  requests-amend-lead-surface-and-foreign-refusal  the Platform Lead amends its own ask and a project manager cannot amend the Lead's  (5 checks, 11072ms)
+PASS  rest-loopback-listener-refuses-cross-origin-and-rebound-requests  a present non-loopback or null Origin, a non-loopback Host and an absent-Origin Sec-Fetch-Site: cross-site /api request (any method, also through a percent-encoded path) are refused 403 before the handler runs, while loopback origins (also the dev proxy's), an absent Origin, other Sec-Fetch-Site values and a key-bearing client pass  (27 checks, 1219ms)
+[sweep-prune] rest-remote-tier-wall-classifies-every-route (reference target): 281 swept, 0 pruned
+PASS  rest-remote-tier-wall-classifies-every-route  through the trusted-proxy listener every route of the reference's route table is Tier 0 (403 forbidden even with a valid token, and with none) unless it is on the Tier-1 allowlist (401 without a token, past the wall with one), the webhook ingress is not reachable there, and an unmatched write or a spoofed X-Forwarded-For does not get past it  (18 checks, 2769ms)
+PASS  rest-vault-only-pair-guard-runs-on-every-project-update-surface  a vaultPath-only move that would unpair a vault-only project is refused with the fact and path unchanged on the REST patch, the Platform Lead's, the Setup Assistant's and a manager's project_update, a repoPath-only rebind clears the fact on REST and on the Lead, a relocation of both paths keeps it on both, and a vaultPath-only move on a project that is not vault-only still succeeds  (8 checks, 30608ms)
+PASS  rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one  a skill written over REST carries a permissionWidening array on the list and single reads naming each hazard its content holds, in the detector's order, for every shape of the detector table (an allowed-tools or hooks key, quoted, flow and explicit keys, a misshapen fence, inline and fenced shell, a leading byte-order mark), the key is absent rather than an empty array for a clean skill and for each near miss, the field follows an edit in both directions, and no bundled skill is flagged for its fence  (140 checks, 1898ms)
+PASS  contract-rest-global-reads  the workspace-wide REST reads (projects, profiles, skills, setup, platform, gates, events, schedules, version) answer with their full pinned shapes on a fresh daemon  (19 checks, 1539ms)
+PASS  e2e-profile-grant-reach-and-role  widening a profile's grants or role files one profile_grant_reach event naming the added keys, the bound agents and the role change; a non-widening edit files none; role clears back to null  (23 checks, 419ms)
+PASS  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (6 checks, 83770ms)
+PASS  persist-crash-recovers-in-flight-worker  after a daemon crash the manager and its in-flight worker are resumed by boot reconcile and the worker is back in worker_list  (5 checks, 27567ms)
+PASS  session-rest-merge-lands-worker-branch  the human merge route lands a worker's commit on the project repo, and refuses a session that is not a worker or does not exist  (6 checks, 15118ms)
+PASS  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 16408ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 425 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 34/40 EXIT=0
+EXIT=0

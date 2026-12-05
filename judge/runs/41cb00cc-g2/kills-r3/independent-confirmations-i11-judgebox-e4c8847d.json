@@ -1,0 +1,46 @@
+[
+ {
+  "kind": "mutated",
+  "mutant": "i11",
+  "scenario": "main-moved-outside-loom-files-a-high-alert-at-the-next-landing",
+  "run": 1,
+  "class": "assertion",
+  "check": "exactly one alert is filed -- expected 1 got 0",
+  "error": null,
+  "secs": 46,
+  "freeGb": 10.7
+ },
+ {
+  "kind": "mutated",
+  "mutant": "i11",
+  "scenario": "main-moved-outside-loom-files-a-high-alert-at-the-next-landing",
+  "run": 2,
+  "class": "assertion",
+  "check": "exactly one alert is filed -- expected 1 got 0",
+  "error": null,
+  "secs": 46,
+  "freeGb": 10.7
+ },
+ {
+  "kind": "unmutated",
+  "mutant": null,
+  "scenario": "main-moved-outside-loom-files-a-high-alert-at-the-next-landing",
+  "run": 1,
+  "class": "survived",
+  "check": null,
+  "error": null,
+  "secs": 46,
+  "freeGb": 10.7
+ },
+ {
+  "kind": "unmutated",
+  "mutant": null,
+  "scenario": "main-moved-outside-loom-files-a-high-alert-at-the-next-landing",
+  "run": 2,
+  "class": "survived",
+  "check": null,
+  "error": null,
+  "secs": 46,
+  "freeGb": 10.7
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2586-a-human-override-also-skips-the-second-live-manager-refusal",
+  "firstPass": "killed",
+  "scenario": "db-resume-lets-a-human-force-a-retired-recycle-successor-once-and-the-next-automatic-wake-refuses-it-again",
+  "check": "a human resume is refused while the predecessor is live, naming it -- expected [409,\"9a2732bf-1cc3-452e-a3b4-267896018122\",\"exited\"] got [200,null,\"live\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a human resume is refused while the predecessor is live, naming it -- expected [409,\"72e3633e-62a6-4c57-a2df-1621f063aa87\",\"exited\"] got [200,null,\"live\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a human resume is refused while the predecessor is live, naming it -- expected [409,\"3b2aa7ed-6836-45d7-8cce-e5c6f2f62d21\",\"exited\"] got [200,null,\"live\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "78a533a316e6a1a5e45262192734d325c9fff511",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ }
+]

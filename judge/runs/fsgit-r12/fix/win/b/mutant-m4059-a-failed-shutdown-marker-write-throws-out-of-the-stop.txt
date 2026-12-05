@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  graceful-stop-that-cannot-write-its-shutdown-marker-still-exits-cleanly-leaves-no-crash-log-and-archives-the-live-transcript  with a directory standing where last-shutdown.json would be written, a graceful stop still exits with code 0, writes no crash.log, archives a live session's transcript after the failed marker write, and the next boot comes up and leaves that directory alone  (5 checks, 8031ms)
+        x (stop) the teardown went on after the failed write: the live transcript is archived byte for byte -- expected "{\"type\":\"user\",\"uuid\":\"bfc72855-342e-4822-83d0-fd6b42c40c2e\",\"timestamp\":\"2026-12-02T09:20:21.316Z\",\"sessionId\":\"9c8752ae-262e-4d48-832e-291ed100c1c7\",\"cwd\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-7Ka5Ln\",\"message\":{\"role\":\"user\",\"content\":\"judge fake s got undefined
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:14256) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] graceful-stop-that-cannot-write-its-shutdown-marker-still-exits-cleanly-leaves-no-crash-log-and-archives-the-live-transcript: kept <home>\AppData\Local\Temp\judge-failures\graceful-stop-that-cannot-write-its-shutdown-marker-still-exits-cleanly-leaves-n-1796203227180.log
+
+EXIT=1

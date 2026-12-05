@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13518012KB min=2621440KB waited=57s at 2026-12-04T21:11:46.292Z
+OK   m4311-worker-park-me-and-job-tools-are-not-registered-inbox-pull  exit=1  killed (rule-3 confirmed) by mcp-inbox-pull-returns-and-clears-the-queued-messages-in-order-and-pulled-ones-never-reach-the-engine: x (T) the worker surface is exactly the twelve worker tools -- expected ["directive_status","gate_cancel","gate_queue","gate_status","job_cancel","job  249s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

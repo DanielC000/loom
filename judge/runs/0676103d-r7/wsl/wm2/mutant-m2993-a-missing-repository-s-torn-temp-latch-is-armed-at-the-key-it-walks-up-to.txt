@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-the-latch-of-a-plain-folder-untouched-when-a-missing-sibling-repository-of-the-same-enclosing-repository-has-a-torn-latch  a genuine latch of a plain folder T, filed at its enclosing repository's key, stays byte for byte as it was, listed with its own fields and tokens' owner, on the boot and on a later boot, when a registered repository X inside the same enclosing repository is missing and has a torn final latch or a torn temp latch of its own, which are left untouched on disk and listed separately as a placeholder for X  (14 checks, 3481ms)
+        x (boot, temp) X's torn file is left as written and X is listed as a placeholder at its own hash with the whole not-walked-up reason -- expected ["","62d8e8a4947046b4db3db615",["62d8e8a4947046b4db3db615"],"(unknown — corrupt boot-time latch)",true,true,"boot found a CORRUPT/unparsable torn-write quarantine latch (62d8e8a4947046b4db3db615.json.tmp-999-feedbead) matching this repo's hash, while /tmp/ljr-6RXzeU/nested did not currently resolve  got ["",null,null,null,null,null,null]
+        x (restart, temp) X's torn file is left as written and X is listed as a placeholder at its own hash with the whole not-walked-up reason -- expected ["","62d8e8a4947046b4db3db615",["62d8e8a4947046b4db3db615"],"(unknown — corrupt boot-time latch)",true,true,"boot found a CORRUPT/unparsable torn-write quarantine latch (62d8e8a4947046b4db3db615.json.tmp-999-feedbead) matching this repo's hash, while /tmp/ljr-6RXzeU/nested did not currently resolve  got ["",null,null,null,null,null,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:20386) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-keeps-the-latch-of-a-plain-folder-untouched-when-a-missing-sibling-repository-of-the-same-enclosing-repository-has-a-torn-latch: kept /tmp/judge-failures/merge-quarantine-boot-keeps-the-latch-of-a-plain-folder-untouched-when-a-missing-1795793953179.log
+
+EXIT=1

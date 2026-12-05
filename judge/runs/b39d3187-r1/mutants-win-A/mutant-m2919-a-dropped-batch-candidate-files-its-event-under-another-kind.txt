@@ -1,0 +1,20 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-db-r13-batch.mjs:30<-runner.mjs:278 merge_batch: went pending (op e5b1f5d9-e413-4660-a403-2decf9a7f5e5)
+        > callSettled b1-db-r13-batch.mjs:10<-b1-db-r13-batch.mjs:47 merge_batch: answered
+FAIL  merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict  merge_batch files one batch_merge_dropped event per dropped candidate carrying the batch op id, its branch and its own reason, even when nothing landed, and flags a candidate that conflicts with a landed one  (9 checks, 113024ms)
+        x (2) one drop event per candidate, both carrying the batch op id and the candidate's own branch -- expected [1,1,"e5b1f5d9-e413-4660-a403-2decf9a7f5e5","e5b1f5d9-e413-4660-a403-2decf9a7f5e5","loom/32e9041629e1","loom/10aae5331f38"] got [0,0,null,null,null,null]
+        x (2) the manager's settle note carries each candidate's event reason (clipped as the note clips it), and the two reasons differ -- expected [true,true,"string",true] got [true,true,"undefined",false]
+        x (2) the hand-resolved candidate's event names resolution content and the side-merge candidate's names unreachability -- [null,null]
+        x (2) neither event is flagged as a conflict -- expected [false,false] got [null,null]
+        x (3) the conflicting candidate's event is flagged conflict:true under the second batch's op id and names the cherry-pick conflict -- expected [1,true,true,true,true] got [0,null,false,true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:47520) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-fla-1796061883811.log
+
+EXIT=1

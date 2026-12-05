@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled merge-hardening.mjs:60<-runner.mjs:280 worker_merge_confirm: answered 4753ms
+FAIL  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere is refused with git's own identity error while the canonical repo has no git identity, leaves main untouched, and merges once it has one  (6 checks, 39848ms)
+        x the reason starts with the failing step and carries git's identity error -- git merge --squash failed
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:33264) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-confirm-behind-main-needs-a-git-identity: kept <home>\AppData\Local\Temp\judge-failures\merge-confirm-behind-main-needs-a-git-identity-1796144648930.log
+
+EXIT=1

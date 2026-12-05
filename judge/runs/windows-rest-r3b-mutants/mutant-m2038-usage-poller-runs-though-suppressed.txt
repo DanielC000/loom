@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-usage-limits-serves-an-unpolled-status-when-the-usage-poller-is-suppressed  a daemon started with LOOM_SUPPRESS_USAGE_POLLER=1 answers GET /api/usage/limits 200 with available false, the never-polled reason and no fetch time, so it never reads or serves the host's plan usage  (1 checks, 1824ms)
+        x the suppressed daemon answers 200 with exactly the never-polled status -- expected [200,false,"not polled yet",null] got [200,false,"no Claude credentials file (sign in with `claude`)","2026-11-20T07:39:22.602Z"]
+
+0/1 scenarios green (stopped at first red: --bail), 1 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:22852) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

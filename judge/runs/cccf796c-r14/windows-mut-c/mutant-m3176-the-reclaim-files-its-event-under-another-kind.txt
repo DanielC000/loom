@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  db-halted-recycle-a-halted-successor-cannot-recycle-itself-until-its-predecessor-resolves-the-handoff  a successor of a halted manager recycle that tries to recycle itself is refused and left live with no further successor, the predecessor gets one blocked event however often it tries, and once the fault is removed and the predecessor's reattempt resolves the handoff the same successor recycles  (13 checks, 17277ms)
+FAIL  db-halted-recycle-a-halted-successor-that-never-started-and-is-stopped-hands-the-fleet-back-to-the-live-predecessor  a halted manager recycle whose successor never sent SessionStart and is then stopped: the worker that did transfer is reclaimed onto the predecessor, which stays live, the successor is archived and unlinked, and the stranded wake stays put  (8 checks, 40345ms)
+        ! TypeError: Cannot read properties of undefined (reading 'detail') |     at stopAndReclaim (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/scenarios/b1-db-r14-halted.mjs:22:152) |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) |     at async Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/scenarios/b1-db-r14-halted.mjs:33:5)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green (stopped at first red: --bail), 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:8424) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-halted-recycle-a-halted-successor-that-never-started-and-is-stopped-hands-the-fleet-back-to-the-live-predecessor: kept <home>\AppData\Local\Temp\judge-failures\db-halted-recycle-a-halted-successor-that-never-started-and-is-stopped-hands-the-1795887427223.log
+
+EXIT=1

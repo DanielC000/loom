@@ -1,0 +1,44 @@
+== C1 on 7c45a38f2 (old lenient read) ==
+
+thread 'config_read::tests::a_valid_webhook_survives_an_unrelated_wrong_field' (50688) panicked at crates\loom-store\src\config_read.rs:281:9:
+assertion `left == right` failed
+  left: ["docLint", "orchestration.alertWebhook.events"]
+ right: ["docLint"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    config_read::tests::a_valid_webhook_survives_an_unrelated_wrong_field
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 116 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+== M1 mutant: project_config_replace runs f on a read made before the transaction ==
+test projects::tests::two_concurrent_merges_both_survive_and_a_split_read_loses_one ... FAILED
+thread 'projects::tests::two_concurrent_merges_both_survive_and_a_split_read_loses_one' (29320) panicked at crates\loom-store\src\projects.rs:364:9:
+  left: Object {"memory": Object {"topK": Number(1)}, "pty": Object {"cols": Number(90)}}
+ right: Object {"memory": Object {"topK": Number(1)}, "docLint": Bool(true), "pty": Object {"cols": Number(90)}}
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 124 filtered out; finished in 0.44s
+== M1 mutant: platform_config_replace, same split ==
+test platform_config::tests::two_concurrent_merges_both_survive_and_a_split_read_loses_one ... FAILED
+thread 'platform_config::tests::two_concurrent_merges_both_survive_and_a_split_read_loses_one' (52184) panicked at crates\loom-store\src\platform_config.rs:268:9:
+  left: Object {"schedulerEnabled": Bool(true), "b": Number(2)}
+ right: Object {"schedulerEnabled": Bool(true), "a": Number(1), "b": Number(2)}
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 125 filtered out; finished in 0.27s
+== 7f6c1cbb mutant: the closure sees the unstripped before ==
+test platform_config::tests::the_closure_sees_the_config_without_the_retired_key_and_the_faithful_raw ... FAILED
+thread 'platform_config::tests::the_closure_sees_the_config_without_the_retired_key_and_the_faithful_raw' (35816) panicked at crates\loom-store\src\platform_config.rs:224:13:
+  left: Object {"operatorEnabled": Bool(true), "schedulerEnabled": Bool(true)}
+ right: Object {"schedulerEnabled": Bool(true)}
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 125 filtered out; finished in 0.06s
+== backup mutant: partial file named loom-*.db ==
+test backup::tests::a_partial_file_never_counts_toward_keep ... FAILED
+thread 'backup::tests::a_partial_file_never_counts_toward_keep' (50692) panicked at crates\loom-store\src\backup.rs:290:9:
+  left: ["loom-b.db", "loom-partial-2026-12-04T10-20-30.123Z.db"]
+ right: ["loom-partial-2026-12-04T10-20-30.123Z.db", "loom-a.db", "loom-b.db"]
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 125 filtered out; finished in 0.00s
+== prefix mutant: MISSING_FIELD reworded ==
+test config_read::tests::serde_words_a_missing_field_with_the_prefix_the_read_keys_on ... FAILED
+test config_read::tests::a_struct_with_a_wrong_required_leaf_is_dropped_and_only_that_leaf_is_named ... FAILED
+test config_read::tests::a_wrong_required_leaf_of_tls_is_named_alone ... FAILED
+test result: FAILED. 8 passed; 3 failed; 0 ignored; 0 measured; 115 filtered out; finished in 0.00s

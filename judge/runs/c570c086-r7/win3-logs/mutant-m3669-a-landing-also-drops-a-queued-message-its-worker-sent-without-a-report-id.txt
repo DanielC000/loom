@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  landing-a-worker-keeps-a-queued-message-it-sent-that-carries-no-report-id-and-drops-its-tagged-report-copy  a manager asleep holds a worker's report copy and, redriven from a DB an older release wrote, a queued message sent by that worker with no report id; landing the worker drops the tagged report copy and keeps the untagged one  (9 checks, 41595ms)
+        x (a) the message the worker sent without a report id is still held, once -- expected 1 got 0
+        x (a) the queue holds the redriven message and the restart note, nothing else -- expected ["redriven","restart"] got ["restart"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:11304) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] landing-a-worker-keeps-a-queued-message-it-sent-that-carries-no-report-id-and-drops-its-tagged-report-copy: kept <home>\AppData\Local\Temp\judge-failures\landing-a-worker-keeps-a-queued-message-it-sent-that-carries-no-report-id-and-dr-1796099601197.log
+
+EXIT=1

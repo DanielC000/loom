@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/listener/tls.rs b/crates/loom-gateway/src/listener/tls.rs
+index 3828fc902..a537fee57 100644
+--- a/crates/loom-gateway/src/listener/tls.rs
++++ b/crates/loom-gateway/src/listener/tls.rs
+@@ -25,7 +25,7 @@ async fn read(path: &str) -> Option<Vec<u8>> {
+     match tokio::fs::read(path).await {
+         Ok(bytes) => Some(bytes),
+         Err(e) => {
+-            tracing::warn!("[gateway] failed to read remoteAccess.tls cert/key ({path}: {e}).");
++            tracing::warn!("[gateway] failed to read remoteAccess.tls cert/key ({e}).");
+             None
+         }
+     }

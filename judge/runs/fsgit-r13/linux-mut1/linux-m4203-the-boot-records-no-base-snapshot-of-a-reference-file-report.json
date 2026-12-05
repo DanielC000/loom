@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4203-the-boot-records-no-base-snapshot-of-a-reference-file",
+  "firstPass": "killed",
+  "scenario": "skill-boot-seeds-from-the-bundled-assets-by-default-and-from-LOOM_ASSET_SKILLS-when-set-with-the-base-snapshots-of-every-file",
+  "check": "(override) the base snapshot of SKILL.md and of the reference file were recorded -- expected [\"---\\nname: synth-new-skill\\ndescription: synth-new-skill desc\\n---\\n\\n# synth-new-skill\\n\\nSYNTHETIC.\\n\",\"SYNTHETIC doctrine.\\n\"] got [\"---\\nname: synth-new-skill\\ndescription: synth-new-sk",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(override) the base snapshot of SKILL.md and of the reference file were recorded -- expected [\"---\\nname: synth-new-skill\\ndescription: synth-new-skill desc\\n---\\n\\n# synth-new-skill\\n\\nSYNTHETIC.\\n\",\"SYNTHETIC doctrine.\\n\"] got [\"---\\nname: synth-new-skill\\ndescription: synth-new-sk",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(override) the base snapshot of SKILL.md and of the reference file were recorded -- expected [\"---\\nname: synth-new-skill\\ndescription: synth-new-skill desc\\n---\\n\\n# synth-new-skill\\n\\nSYNTHETIC.\\n\",\"SYNTHETIC doctrine.\\n\"] got [\"---\\nname: synth-new-skill\\ndescription: synth-new-sk",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-03T00:54:13.796Z"
+ }
+]

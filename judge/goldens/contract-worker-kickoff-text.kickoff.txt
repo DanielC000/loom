@@ -1,0 +1,7 @@
+## Worktree
+- Edit only here (your cwd, on your assigned branch; never the main checkout): `<home>-worktrees/<id:1>/<branch>`
+- Project work dir (shared, survives the session; `$LOOM_PROJECT_WORK_DIR`): `<home>-projects/<id:1>`
+A main-repo path named elsewhere in your context is reference only.
+
+KICKOFF-BODY first line.
+KICKOFF-BODY second line.

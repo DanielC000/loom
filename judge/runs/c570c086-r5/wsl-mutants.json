@@ -1,0 +1,586 @@
+[
+ {
+  "id": "m3030-reading-a-report-no-longer-drops-its-queued-copy",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one",
+  "check": "(a) its copy left the queue and the earlier report's copy, the direction and the control's copy stayed -- expected [0,1,1,1] got [1,1,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) its copy left the queue and the earlier report's copy, the direction and the control's copy stayed -- expected [0,1,1,1] got [1,1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) its copy left the queue and the earlier report's copy, the direction and the control's copy stayed -- expected [0,1,1,1] got [1,1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ },
+ {
+  "id": "m3031-reading-a-report-drops-every-report-copy-of-its-worker",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one",
+  "check": "(a) its copy left the queue and the earlier report's copy, the direction and the control's copy stayed -- expected [0,1,1,1] got [0,0,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) its copy left the queue and the earlier report's copy, the direction and the control's copy stayed -- expected [0,1,1,1] got [0,0,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) its copy left the queue and the earlier report's copy, the direction and the control's copy stayed -- expected [0,1,1,1] got [0,0,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ },
+ {
+  "id": "m3032-the-copy-a-read-drops-leaves-its-stored-message-unhandled",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one",
+  "check": "(a) the dropped copy's stored message is marked handed off once and the unread ones' are not -- expected [1,0,0] got [0,0,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the dropped copy's stored message is marked handed off once and the unread ones' are not -- expected [1,0,0] got [0,0,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the dropped copy's stored message is marked handed off once and the unread ones' are not -- expected [1,0,0] got [0,0,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ },
+ {
+  "id": "m3038-reading-a-report-empties-the-whole-queue",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one",
+  "check": "(a) its copy left the queue and the earlier report's copy, the direction and the control's copy stayed -- expected [0,1,1,1] got [0,0,0,0]",
+  "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) its copy left the queue and the earlier report's copy, the direction and the control's copy stayed -- expected [0,1,1,1] got [0,0,0,0]",
+     "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) its copy left the queue and the earlier report's copy, the direction and the control's copy stayed -- expected [0,1,1,1] got [0,0,0,0]",
+     "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ },
+ {
+  "id": "m3039-reading-an-earlier-report-by-id-drops-the-latest-ones-copy",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one",
+  "check": "(b) its copy left the queue as well, the direction and the control's copy stayed -- expected [0,1,1] got [1,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) its copy left the queue as well, the direction and the control's copy stayed -- expected [0,1,1] got [1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) its copy left the queue as well, the direction and the control's copy stayed -- expected [0,1,1] got [1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ },
+ {
+  "id": "m3033-a-report-copy-carried-to-a-recycled-managers-successor-loses-its-report-id",
+  "firstPass": "killed",
+  "scenario": "report-nudge-carried-to-a-recycled-managers-successor-is-dropped-when-the-successor-reads-the-report",
+  "check": "(carry) the carried message is the worker's report copy and names the report's own event -- expected [\"249a4ddf-22cc-4f2f-9815-5e4ea0ed99d6\",true,\"1b973056-b765-4f35-8270-4112cfe471c7\"] got [\"249a4ddf",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(carry) the carried message is the worker's report copy and names the report's own event -- expected [\"2d017034-4880-4507-9634-c3c0d6ce4d5a\",true,\"b0def050-019d-40ae-9efe-a1713d59a41a\"] got [\"2d017034",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(carry) the carried message is the worker's report copy and names the report's own event -- expected [\"c947bede-7162-4159-8a6e-7fda5086fcf5\",true,\"651707a7-37ce-4872-ae79-38332dbeb1ad\"] got [\"c947bede",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ },
+ {
+  "id": "m3034-landing-a-worker-no-longer-drops-its-queued-report-copies",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+  "check": "(a) both copies of the landed worker left the queue and the other worker's copy stayed -- expected [0,0,1] got [1,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) both copies of the landed worker left the queue and the other worker's copy stayed -- expected [0,0,1] got [1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) both copies of the landed worker left the queue and the other worker's copy stayed -- expected [0,0,1] got [1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ },
+ {
+  "id": "m3035-landing-a-worker-drops-every-workers-queued-report-copies",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+  "check": "(a) both copies of the landed worker left the queue and the other worker's copy stayed -- expected [0,0,1] got [0,0,0]",
+  "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) both copies of the landed worker left the queue and the other worker's copy stayed -- expected [0,0,1] got [0,0,0]",
+     "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) both copies of the landed worker left the queue and the other worker's copy stayed -- expected [0,0,1] got [0,0,0]",
+     "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ },
+ {
+  "id": "m3036-the-copies-a-landing-drops-leave-their-stored-messages-unhandled",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+  "check": "(a) the landed worker's stored messages are marked handed off once each and the other worker's is not -- expected [1,1,0] got [0,0,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the landed worker's stored messages are marked handed off once each and the other worker's is not -- expected [1,1,0] got [0,0,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the landed worker's stored messages are marked handed off once each and the other worker's is not -- expected [1,1,0] got [0,0,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ },
+ {
+  "id": "m3040-a-batch-landing-no-longer-drops-the-landed-workers-queued-report-copies",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ },
+ {
+  "id": "m3041-the-report-reminder-is-sent-again-without-an-episode-end",
+  "firstPass": "killed",
+  "scenario": "worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction",
+  "check": "(a) the later worker's first reminder came after the first worker's reminder turn ended, so the first worker's second timer had expired and drew nothing: it was told once -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the later worker's first reminder came after the first worker's reminder turn ended, so the first worker's second timer had expired and drew nothing: it was told once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the later worker's first reminder came after the first worker's reminder turn ended, so the first worker's second timer had expired and drew nothing: it was told once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ },
+ {
+  "id": "m3042-a-message-from-the-manager-no-longer-ends-a-report-reminder-episode",
+  "firstPass": "killed",
+  "scenario": "worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction",
+  "check": "(b) fresh manager direction re-opened the episode: the first worker is told a second time and the later worker is not -- expected [2,1] got [1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) fresh manager direction re-opened the episode: the first worker is told a second time and the later worker is not -- expected [2,1] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) fresh manager direction re-opened the episode: the first worker is told a second time and the later worker is not -- expected [2,1] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ },
+ {
+  "id": "m3043-a-worker-re-engaging-no-longer-drops-the-idle-notices-held-for-its-manager",
+  "firstPass": "killed",
+  "scenario": "idle-notice-saying-a-worker-awaits-the-managers-reply-is-dropped-from-a-busy-managers-queue-once-the-manager-answers-and-the-worker-re-engages",
+  "check": "(a) the answered worker has one notice left in the drain, and it is the did-NOT-report one of its later idle edge, not the awaiting-your-reply one it held -- expected [1,false,true] got [2,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the answered worker has one notice left in the drain, and it is the did-NOT-report one of its later idle edge, not the awaiting-your-reply one it held -- expected [1,false,true] got [2,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the answered worker has one notice left in the drain, and it is the did-NOT-report one of its later idle edge, not the awaiting-your-reply one it held -- expected [1,false,true] got [2,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ },
+ {
+  "id": "m3037-a-merge-review-drops-the-workers-queued-report-copies",
+  "firstPass": "killed",
+  "scenario": "worker-merge-review-alone-does-not-drop-the-report-copy-a-busy-manager-holds",
+  "check": "(a) the report copy is still queued after the review -- expected 1 got 0",
+  "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the report copy is still queued after the review -- expected 1 got 0",
+     "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the report copy is still queued after the review -- expected 1 got 0",
+     "error": "Error: timed out waiting for the held report reaching the woken manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async receivedThrough (fil<repo>/judge/scenarios/b1-idle-r5-purg"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e409b8da2239e5dbf8868dfaccae4a814e5c685",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T21:26:32.805Z"
+ }
+]

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13662116KB min=2621440KB waited=2s at 2026-12-03T05:48:58.359Z
+OK   m4234-the-rotation-removes-files-that-are-not-snapshots  exit=1  killed (rule-3 confirmed) by db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled: x (rotation) a file that is not loom-*.db was left alone, whatever it looks like -- expected ["do not delete","manual"] got [null,"manual"]  57s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

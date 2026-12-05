@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2903-a-failed-forward-settle-counts-as-clean",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-dead-predecessor-is-settled-forward-from-the-successor-side-and-only-once-the-fault-is-gone",
+  "check": "the self-recycle is refused: the predecessor is not live and the forward settle still fails on the wakes step -- expected [\"string\",true,true,true] got [\"undefined\",null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the self-recycle is refused: the predecessor is not live and the forward settle still fails on the wakes step -- expected [\"string\",true,true,true] got [\"undefined\",null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the self-recycle is refused: the predecessor is not live and the forward settle still fails on the wakes step -- expected [\"string\",true,true,true] got [\"undefined\",null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb6ed4bbea3157db53f6adb8816a01e12a284291",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T13:08:30.810Z"
+ },
+ {
+  "id": "m2904-a-failed-forward-settle-also-files-the-resolution",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-dead-predecessor-is-settled-forward-from-the-successor-side-and-only-once-the-fault-is-gone",
+  "check": "no resolved marker exists yet for the dead predecessor -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no resolved marker exists yet for the dead predecessor -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no resolved marker exists yet for the dead predecessor -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb6ed4bbea3157db53f6adb8816a01e12a284291",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T13:08:30.810Z"
+ },
+ {
+  "id": "m2905-the-forward-settle-moves-nothing",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-dead-predecessor-is-settled-forward-from-the-successor-side-and-only-once-the-fault-is-gone",
+  "check": "the self-recycle is refused: the predecessor is not live and the forward settle still fails on the wakes step -- expected [\"string\",true,true,true] got [\"undefined\",null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the self-recycle is refused: the predecessor is not live and the forward settle still fails on the wakes step -- expected [\"string\",true,true,true] got [\"undefined\",null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the self-recycle is refused: the predecessor is not live and the forward settle still fails on the wakes step -- expected [\"string\",true,true,true] got [\"undefined\",null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb6ed4bbea3157db53f6adb8816a01e12a284291",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T13:08:30.810Z"
+ },
+ {
+  "id": "m2906-a-blocked-self-recycle-files-no-event-at-all",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-halted-successor-cannot-recycle-itself-until-its-predecessor-resolves-the-handoff",
+  "check": "the first self-recycle attempt is refused with the unresolved-handoff text and files exactly one blocked event naming the successor and the live channel -- expected [[\"string\",true,true],1,\"2dc70a0b-a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first self-recycle attempt is refused with the unresolved-handoff text and files exactly one blocked event naming the successor and the live channel -- expected [[\"string\",true,true],1,\"a89e88b1-a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first self-recycle attempt is refused with the unresolved-handoff text and files exactly one blocked event naming the successor and the live channel -- expected [[\"string\",true,true],1,\"663a1c85-a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb6ed4bbea3157db53f6adb8816a01e12a284291",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T13:08:30.810Z"
+ }
+]

@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m4056-every-crash-recovery-is-worded-as-a-clean-stop",
+  "firstPass": "killed",
+  "scenario": "crash-recovery-says-daemon-restarted-and-never-crash-recovered-when-a-clean-stop-marker-is-present",
+  "check": "(kill, no marker) the manager was told of a crash and of no restart -- expected [1,0] got [0,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(kill, no marker) the manager was told of a crash and of no restart -- expected [1,0] got [0,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(kill, no marker) the manager was told of a crash and of no restart -- expected [1,0] got [0,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T09:28:41.477Z"
+ },
+ {
+  "id": "m4057-the-graceful-stop-snapshots-only-the-first-live-session",
+  "firstPass": "killed",
+  "scenario": "graceful-stop-snapshots-every-live-session-with-a-transcript-and-skips-one-whose-transcript-is-gone",
+  "check": "(stop) both transcripts that existed are archived byte for byte -- expected [\"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"e02ad95a-f046-49ad-b480-8425b9560130\\\",\\\"timestamp\\\":\\\"2026-12-02T09:43:40.766Z\\\",\\\"sessionId\\\":\\\"e1364550-4763-40d4-85a8-82972a27f025\\\",\\\"cwd\\\":\\\"/tmp/ljr-dXO",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(stop) both transcripts that existed are archived byte for byte -- expected [\"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"0b6cc61c-4bf3-4c26-a023-9f5dc6304038\\\",\\\"timestamp\\\":\\\"2026-12-02T09:43:56.558Z\\\",\\\"sessionId\\\":\\\"00308747-70dc-4fa1-a186-dafd3b4315ff\\\",\\\"cwd\\\":\\\"/tmp/ljr-zuI",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(stop) both transcripts that existed are archived byte for byte -- expected [\"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"3659417b-7b08-4d2a-9c17-d74e909dd491\\\",\\\"timestamp\\\":\\\"2026-12-02T09:44:11.968Z\\\",\\\"sessionId\\\":\\\"efff4465-5517-4075-bbcf-533c3f29bceb\\\",\\\"cwd\\\":\\\"/tmp/ljr-1lg",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T09:28:41.477Z"
+ },
+ {
+  "id": "m4058-a-live-session-with-no-transcript-gets-an-empty-archive",
+  "firstPass": "killed",
+  "scenario": "graceful-stop-snapshots-every-live-session-with-a-transcript-and-skips-one-whose-transcript-is-gone",
+  "check": "(stop) the session whose transcript was gone has no archive -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(stop) the session whose transcript was gone has no archive -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(stop) the session whose transcript was gone has no archive -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T09:28:41.477Z"
+ },
+ {
+  "id": "m4059-a-failed-shutdown-marker-write-throws-out-of-the-stop",
+  "firstPass": "killed",
+  "scenario": "graceful-stop-that-cannot-write-its-shutdown-marker-still-exits-cleanly-leaves-no-crash-log-and-archives-the-live-transcript",
+  "check": "(stop) the teardown went on after the failed write: the live transcript is archived byte for byte -- expected \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"a491746d-1cd1-41d2-aec2-74eb60ebd9d2\\\",\\\"timestamp\\\":\\\"2026-12-02T09:45:45.650Z\\\",\\\"sessionId\\\":\\\"80554bc3-e16c-4385-b1b2-5c786c1a65be\\\",\\\"cwd\\\":\\\"/tmp/ljr-ZmxN",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(stop) the teardown went on after the failed write: the live transcript is archived byte for byte -- expected \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"f1639802-1628-4e93-82c5-e67117be279a\\\",\\\"timestamp\\\":\\\"2026-12-02T09:45:52.473Z\\\",\\\"sessionId\\\":\\\"6478bf62-396b-45cc-abef-a37139947237\\\",\\\"cwd\\\":\\\"/tmp/ljr-rzaU",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(stop) the teardown went on after the failed write: the live transcript is archived byte for byte -- expected \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"8f57c0cc-e4e3-4e35-b993-0e1030020cd4\\\",\\\"timestamp\\\":\\\"2026-12-02T09:45:59.318Z\\\",\\\"sessionId\\\":\\\"d708655e-d481-4876-bdd1-9d636759b1a7\\\",\\\"cwd\\\":\\\"/tmp/ljr-5las",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T09:28:41.477Z"
+ },
+ {
+  "id": "m4060-a-resumed-session-s-own-output-is-not-logged",
+  "firstPass": "killed",
+  "scenario": "session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume",
+  "check": "(resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line \"\\n--- session log reopened 2026-12-02T09:46:24.068Z (resume) ---\\n\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line \"\\n--- session log reopened 2026-12-02T09:46:50.191Z (resume) ---\\n\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line \"\\n--- session log reopened 2026-12-02T09:47:16.379Z (resume) ---\\n\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T09:28:41.477Z"
+ },
+ {
+  "id": "m4063-the-session-log-keeps-only-the-first-pty-chunk-after-a-resume",
+  "firstPass": "killed",
+  "scenario": "session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume",
+  "check": "(resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line \"\\n--- session log reopened 2026-12-02T09:48:03.676Z (resume) ---\\nJudge fake Claude Code\\r\\r\\n? for shortcuts\\r\\r\\njudge-pid 4334\\r\\r\\n\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line \"\\n--- session log reopened 2026-12-02T09:48:29.902Z (resume) ---\\nJudge fake Claude Code\\r\\r\\n? for shortcuts\\r\\r\\njudge-pid 4444\\r\\r\\n\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(resume) the resumed engine's marker line is in the log after the reopen line -- text after the reopen line \"\\n--- session log reopened 2026-12-02T09:48:56.100Z (resume) ---\\nJudge fake Claude Code\\r\\r\\n? for shortcuts\\r\\r\\njudge-pid 4554\\r\\r\\n\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T09:28:41.477Z"
+ }
+]

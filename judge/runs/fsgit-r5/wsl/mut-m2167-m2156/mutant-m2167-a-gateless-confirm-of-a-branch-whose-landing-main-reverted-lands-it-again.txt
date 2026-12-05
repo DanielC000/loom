@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-confirm-on-a-project-without-a-gate-refuses-a-branch-whose-landing-main-reverted-and-brings-nothing-back  on a project with no gate command, a confirm of a branch landed by hand whose landing main then reverted is refused as landedContentDiverged: merged is false, the reverted file stays absent, main stays on the revert commit and the canonical index is clean  (4 checks, 24552ms)
+        x (N) the confirm is refused as landedContentDiverged, not merged -- expected [false,true] got [true,null]
+        x (N) the reverted file stays absent and main is still on the revert commit -- expected [false,"96855e6459e0eaf713549437ca74477b073e61f0"] got [true,"bf20935d7b26663307fa20b6be88f316c1eeb93c"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:274116) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

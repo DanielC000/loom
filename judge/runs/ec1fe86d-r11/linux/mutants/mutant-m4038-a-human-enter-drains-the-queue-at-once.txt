@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it  a message queued while a human has a draft in the terminal stays held through the human's Enter, an unconfirmed gap with reconcile ticks in it and the human's turn, and one queued behind a Ctrl-C or backspace clear is delivered  (12 checks, 109592ms)
+        x right after the Enter the message is still queued once and the engine has not been handed it -- expected [1,-1] got [0,14]
+        x the engine's own log orders it: it held the human's hook, then confirmed it, then ended the sleeping turn, and only then was the message on its stdin -- held 12, hook 23, sleep end 25, arrival 14
+        x (setup) a message that arrives after the Enter, while the engine has not confirmed, is not delivered -- expected false got true
+        x a message that arrived in the unconfirmed gap reached the engine's stdin only after the human's hook and the end of the human's turn -- held 11, hook 22, sleep end 24, arrival 13
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:24357) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it: kept /tmp/judge-failures/pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-huma-1796211496743.log
+
+EXIT=1

@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back  a gate that commits and resets back (branch-ref round trip) or detaches, commits and checks the branch out again (HEAD-only round trip) is refused as gateTipMoved movedAndBack with gated equal to live, while a no-op reset passes, a HEAD move that never returns is refused as head-off-branch and not as a round trip, and a failing gate that did the round trip is not stamped or cached  (13 checks, 157491ms)
+        x (H) the PASS is refused and nothing landed -- expected [false,false,false] got [true,true,false]
+        x (H) the refusal is flagged movedAndBack with gated equal to live equal to the gated commit -- expected [true,"5f74f3771429bbcb33c7da337cf56eae6820e9b1","5f74f3771429bbcb33c7da337cf56eae6820e9b1"] got [null,null,null]
+        x (H) the rejection event names movedAndBack -- expected true got false
+        x (H) never cached: the re-call re-gates for real and merges the gated commit alone -- expected [1,null,true,true,false] got [0,true,true,true,false]
+        x (J) the HEAD-only round trip is refused as movedAndBack and nothing landed -- expected [false,true,false,false] got [true,null,true,false]
+        x (L) a HEAD move that never returns is refused and nothing landed -- expected [false,true,false] got [true,false,true]
+        x (L) it is not labelled movedAndBack, it is head-off-branch and names the worktree HEAD it was left on -- expected [null,true,"b781ce497054a062c76089183c8ca9ad8e88165d",true] got [null,null,null,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:33028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

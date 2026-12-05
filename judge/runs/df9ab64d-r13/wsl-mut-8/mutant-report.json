@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3984-prune-never-reaches-the-retention",
+  "firstPass": "killed",
+  "scenario": "rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention",
+  "check": "(4) after the first tick the wide read holds only the samples within the thirty-day retention -- expected [{\"samples\":4,\"inputTokens\":650,\"outputTokens\":65,\"costUsd\":3.25},[{\"day\":\"2026-11-12\",\"samples\":1,\"inputTokens\":300,\"outputTokens\":30,\"costUsd\":1.5},{\"day\":\"2026-11-29\",\"samples\":1,\"inputTok",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) after the first tick the wide read holds only the samples within the thirty-day retention -- expected [{\"samples\":4,\"inputTokens\":650,\"outputTokens\":65,\"costUsd\":3.25},[{\"day\":\"2026-11-12\",\"samples\":1,\"inputTokens\":300,\"outputTokens\":30,\"costUsd\":1.5},{\"day\":\"2026-11-29\",\"samples\":1,\"inputTok",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) after the first tick the wide read holds only the samples within the thirty-day retention -- expected [{\"samples\":4,\"inputTokens\":650,\"outputTokens\":65,\"costUsd\":3.25},[{\"day\":\"2026-11-12\",\"samples\":1,\"inputTokens\":300,\"outputTokens\":30,\"costUsd\":1.5},{\"day\":\"2026-11-29\",\"samples\":1,\"inputTok",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:30:47.888Z"
+ },
+ {
+  "id": "m3996-sessions-without-a-row-vanish-from-by-session",
+  "firstPass": "killed",
+  "scenario": "rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention",
+  "check": "(2b) bySession still reports a session whose row no longer exists, with a null role, ranked by cost -- expected [{\"sessionId\":\"judge-sess-b\",\"role\":null,\"samples\":2,\"inputTokens\":500,\"outputTokens\":50,\"costUsd\":2.5},{\"sessionId\":\"judge-sess-a\",\"role\":null,\"samples\":2,\"inputTokens\":150,\"outputTokens\":15",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2b) bySession still reports a session whose row no longer exists, with a null role, ranked by cost -- expected [{\"sessionId\":\"judge-sess-b\",\"role\":null,\"samples\":2,\"inputTokens\":500,\"outputTokens\":50,\"costUsd\":2.5},{\"sessionId\":\"judge-sess-a\",\"role\":null,\"samples\":2,\"inputTokens\":150,\"outputTokens\":15",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2b) bySession still reports a session whose row no longer exists, with a null role, ranked by cost -- expected [{\"sessionId\":\"judge-sess-b\",\"role\":null,\"samples\":2,\"inputTokens\":500,\"outputTokens\":50,\"costUsd\":2.5},{\"sessionId\":\"judge-sess-a\",\"role\":null,\"samples\":2,\"inputTokens\":150,\"outputTokens\":15",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:30:47.888Z"
+ }
+]

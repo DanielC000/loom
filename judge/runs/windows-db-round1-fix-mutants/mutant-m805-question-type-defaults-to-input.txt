@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  db-legacy-questions-table-created-at-boot  a DB with no questions table gets one at boot with a working ask, answer and pull cycle  (5 checks, 9572ms)
+FAIL  db-legacy-questions-columns-migrate-in-place  a questions table without read_at, acknowledged_until, type, filed_by_session_id or fulfillment_target opens in place: old rows keep their answers, new columns read null or the decision default, and the human writes and pulls work on them  (22 checks, 17910ms)
+        x old rows backfill to the decision type with no task and no credential variable -- expected ["decision","decision",null,null] got ["input","input",null,null]
+        x a pull returns the answered legacy row, intact and typed decision -- {"questions":[{"questionId":"9aa746bb-3af0-41b0-86a3-bcef802578c5","title":"judge ask","type":"input","chosenOption":"yes","note":"go","attachments":[]}],"remaining":0}
+        x and pulls typed decision -- expected [["8bb39945-0939-4095-be7c-610b8abdb6bd","decision"]] got [["8bb39945-0939-4095-be7c-610b8abdb6bd","input"]]
+
+1/2 scenarios green (stopped at first red: --bail), 27 checks, 0 skipped
+
+--- stderr ---
+(node:17404) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

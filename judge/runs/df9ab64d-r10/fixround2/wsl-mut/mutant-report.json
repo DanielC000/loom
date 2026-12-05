@@ -1,0 +1,354 @@
+[
+ {
+  "id": "m3260-binding-post-skips-the-reconcile",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(7) the home that named the old chat is cleared, not left on a chat nothing routes to -- expected null got {\"channel\":\"telegram\",\"chatId\":\"777888999\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) the home that named the old chat is cleared, not left on a chat nothing routes to -- expected null got {\"channel\":\"telegram\",\"chatId\":\"777888999\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) the home that named the old chat is cleared, not left on a chat nothing routes to -- expected null got {\"channel\":\"telegram\",\"chatId\":\"777888999\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "160bdefc0c1ac93de2e673c3cf25a13a1c3f32f2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:30:21.500Z"
+ },
+ {
+  "id": "m3261-binding-delete-skips-the-reconcile",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(1) the home naming the revoked chat is cleared -- expected null got {\"channel\":\"telegram\",\"chatId\":\"444555666\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the home naming the revoked chat is cleared -- expected null got {\"channel\":\"telegram\",\"chatId\":\"444555666\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the home naming the revoked chat is cleared -- expected null got {\"channel\":\"telegram\",\"chatId\":\"444555666\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "160bdefc0c1ac93de2e673c3cf25a13a1c3f32f2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:30:21.500Z"
+ },
+ {
+  "id": "m3262-in-app-route-needs-a-binding-row",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(4) the in-app home survives a full unbind, since in-app has no unbound state -- expected {\"channel\":\"in-app\",\"chatId\":\"179193a9-540d-42b0-b9b7-208f5fd4ec16\"} got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) the in-app home survives a full unbind, since in-app has no unbound state -- expected {\"channel\":\"in-app\",\"chatId\":\"29239a51-5eed-41fd-88df-4450df122516\"} got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) the in-app home survives a full unbind, since in-app has no unbound state -- expected {\"channel\":\"in-app\",\"chatId\":\"5833957e-fc4a-40eb-85f9-f186fe57eae3\"} got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "160bdefc0c1ac93de2e673c3cf25a13a1c3f32f2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:30:21.500Z"
+ },
+ {
+  "id": "m3275-home-cleared-event-never-written",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "160bdefc0c1ac93de2e673c3cf25a13a1c3f32f2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:30:21.500Z"
+ },
+ {
+  "id": "m3276-home-cleared-event-filed-under-the-reminder-kind",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "160bdefc0c1ac93de2e673c3cf25a13a1c3f32f2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:30:21.500Z"
+ },
+ {
+  "id": "m3277-home-cleared-event-names-the-wrong-route",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got [{\"channel\":\"telegram\",\"chatId\":\"66457426-dedd-4b75-85b3-bd11d915bdd5\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got [{\"channel\":\"telegram\",\"chatId\":\"7043d249-60d7-41ac-8719-80157dd18b29\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) and exactly one home-cleared event names the cleared route -- expected [{\"channel\":\"telegram\",\"chatId\":\"777888999\"}] got [{\"channel\":\"telegram\",\"chatId\":\"ced4eb01-9d36-428a-ae40-1e97e9647dd6\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "160bdefc0c1ac93de2e673c3cf25a13a1c3f32f2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:30:21.500Z"
+ },
+ {
+  "id": "m3284-group-binding-exemption-dropped",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(11 setup) the group exemption lets the @handle be set as the home -- expected [200,{\"channel\":\"telegram\",\"chatId\":\"@ourgrouphandle\"},{\"channel\":\"telegram\",\"chatId\":\"@ourgrouphandle\"}] got [400,{\"erro",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(11 setup) the group exemption lets the @handle be set as the home -- expected [200,{\"channel\":\"telegram\",\"chatId\":\"@ourgrouphandle\"},{\"channel\":\"telegram\",\"chatId\":\"@ourgrouphandle\"}] got [400,{\"erro",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(11 setup) the group exemption lets the @handle be set as the home -- expected [200,{\"channel\":\"telegram\",\"chatId\":\"@ourgrouphandle\"},{\"channel\":\"telegram\",\"chatId\":\"@ourgrouphandle\"}] got [400,{\"erro",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "160bdefc0c1ac93de2e673c3cf25a13a1c3f32f2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:30:21.500Z"
+ },
+ {
+  "id": "m3285-handle-home-stays-live-after-unbind",
+  "firstPass": "killed",
+  "scenario": "rest-companion-bindings-unbind-and-rebind-clear-a-home-naming-the-revoked-chat-and-spare-an-in-app-home",
+  "check": "(11) the @handle home, now backed by no live binding, is cleared: the group exemption only applied while the group binding existed -- expected null got {\"channel\":\"telegram\",\"chatId\":\"@ourgrouphandle\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(11) the @handle home, now backed by no live binding, is cleared: the group exemption only applied while the group binding existed -- expected null got {\"channel\":\"telegram\",\"chatId\":\"@ourgrouphandle\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(11) the @handle home, now backed by no live binding, is cleared: the group exemption only applied while the group binding existed -- expected null got {\"channel\":\"telegram\",\"chatId\":\"@ourgrouphandle\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "160bdefc0c1ac93de2e673c3cf25a13a1c3f32f2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T01:30:21.500Z"
+ }
+]

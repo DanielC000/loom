@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11449988KB min=2621440KB waited=0s at 2026-12-04T17:42:37.155Z
+OK   m4305-gone-branch-ledger-gate-is-skipped  exit=1  killed (rule-3 confirmed) by merge-forged-worker-base-trailer-never-reaches-git-as-an-option: x (4) the control's trailers on a commit made after the genuine landing read as not merged: it is neither pre-ledger nor in a ledger row -- ["69ee2e9"  139s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

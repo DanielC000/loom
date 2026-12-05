@@ -1,0 +1,19 @@
+### node judge/tools/check-row-notes.mjs
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 671 pinned rows checked, 100 incomplete (0 in strict rounds)
+EXIT=0
+### node judge/traceability/map-b1.mjs --check
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 743, covered-by 82, candidate 0, not yet 763, dropped 35; reviewed 918, round rows 693
+EXIT=0
+### node judge/traceability/build-matrix.mjs --check
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 743, covered-by 82, candidate 0, not yet 763, dropped 35; reviewed 918, round rows 693
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 671 pinned rows checked, 100 incomplete (0 in strict rounds)
+EXIT=0
+### node judge/tools/check-label-length.mjs
+ok: no new check label over 150 characters, no stale allowlist entry
+EXIT=0
+### eol guard
+
+✅ ALL PASS — the guard fires on a simulated flip in a real fixture repo, and every tracked AND untracked text file i
+EXIT=0

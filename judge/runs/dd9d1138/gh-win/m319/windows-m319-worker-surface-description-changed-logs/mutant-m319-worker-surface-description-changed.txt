@@ -1,0 +1,21 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 11112ms)
+        x golden orchestration -- contract-tools-list-worker.orchestration.json
+golden 269 lines, actual 269 lines; first difference at line 208
+      {
+        "name": "run_gate",
+  -     "description": "Run this project's build/DoD gate (the SAME `gateCommand` the merge gate itself runs, in YO...
+  +     "description": "Reads nothing. Run this project's build/DoD gate (the SAME `gateCommand` the merge gate its...
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:5468) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-tools-list-worker: kept <home>\AppData\Local\Temp\judge-failures\contract-tools-list-worker-1796418620756.log
+
+EXIT=1

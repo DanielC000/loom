@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m3094-a-held-report-is-written-into-the-busy-terminal-at-once",
+  "firstPass": "killed",
+  "scenario": "mcp-a-done-report-to-a-live-busy-manager-is-queued-and-files-no-wake-trigger",
+  "check": "(2) the first bytes of the queued report reach the manager's terminal only after its sleeping turn has ended -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"prompt\",\"ho",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the first bytes of the queued report reach the manager's terminal only after its sleeping turn has ended -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"prompt\",\"ho",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the first bytes of the queued report reach the manager's terminal only after its sleeping turn has ended -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"prompt\",\"ho",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3095-a-held-gate-notice-is-written-into-the-busy-worker-at-once",
+  "firstPass": "killed",
+  "scenario": "db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake",
+  "check": "the notice's first bytes reach the worker's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"prompt\",\"hoo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the notice's first bytes reach the worker's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"prompt\",\"hoo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the notice's first bytes reach the worker's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"prompt\",\"hoo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3096-a-held-wake-is-written-into-the-busy-manager-at-once",
+  "firstPass": "killed",
+  "scenario": "db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end",
+  "check": "the wake's first bytes reach the manager's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"s",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the wake's first bytes reach the manager's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"s",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the wake's first bytes reach the manager's terminal only after its sleeping turn has ended, none having been written into the turn -- [\"boot\",\"hook-start\",\"hook\",\"stdin-raw\",\"stdin-raw\",\"stdin-raw\",\"s",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3205-a-recycled-managers-successor-lists-no-placeholder-of-its-predecessor",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-list-dangling-placeholder-of-a-stopped-worker-follows-its-managers-recycle-to-the-successor-and-never-reaches-another-manager",
+  "check": "(G) the successor lists the placeholder of a worker its predecessor stopped, with its own branch and task -- expected [\"loom/ea8de0c1d7bc\",\"e3e73d5c-1ec3-49a3-bc49-6c897c37e900\"] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) the successor lists the placeholder of a worker its predecessor stopped, with its own branch and task -- expected [\"loom/21b9ebf0412f\",\"ef120d1b-f5e2-40ee-a29e-94a765effcf6\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) the successor lists the placeholder of a worker its predecessor stopped, with its own branch and task -- expected [\"loom/bef59d505dd9\",\"85a682df-7318-4619-8489-7b91a6dae635\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ },
+ {
+  "id": "m3206-every-manager-lists-every-placeholder-of-the-project",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-list-dangling-placeholder-of-a-stopped-worker-follows-its-managers-recycle-to-the-successor-and-never-reaches-another-manager",
+  "check": "(control) before any recycle the first manager lists its own placeholder and not the second manager's -- expected [\"loom/a9668bf4e910\",null] got [\"loom/a9668bf4e910\",{\"workerSessionId\":\"6e05cb39-8a1d-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) before any recycle the first manager lists its own placeholder and not the second manager's -- expected [\"loom/b5c1934deb32\",null] got [\"loom/b5c1934deb32\",{\"workerSessionId\":\"f8966de6-71ae-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) before any recycle the first manager lists its own placeholder and not the second manager's -- expected [\"loom/ecc5e2bae1f7\",null] got [\"loom/ecc5e2bae1f7\",{\"workerSessionId\":\"066c7464-671e-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "25ff1ce163fc52712bb4b034493c1c76a62db981",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T16:24:04.224Z"
+ }
+]

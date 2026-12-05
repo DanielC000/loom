@@ -1,0 +1,205 @@
+RAM-GATE FreePhysicalMemory=2755692KB min=524288KB waited=1s at 2026-12-05T13:59:14.137Z
+# command: nice -n 10 cargo test -j 4 --locked <filter> per mutant
+# source sha: 83a79697decdf562fd385b55ff2c587849f38564
+TREE BEFORE 27ebf0b403fcdcd4 04f0052d2108c986
+CONTROL store exit=0 gateway exit=0
+m01 reserved-not-refused KILLED exit=101 file=crates/loom-store/src/project_guard.rs
+   test project_guard::tests::the_refusals_come_in_the_order_the_routes_answer_them ... FAILED
+   > thread 'project_guard::tests::the_refusals_come_in_the_order_the_routes_answer_them' (2071188) panicked at crates/loom-store/src/project_guard/tests.rs:39:5:
+   > assertion `left == right` failed: reserved beats every later refusal
+   >   left: Some(NotArchived)
+   >  right: Some(Reserved)
+m02 purge-of-an-unarchived-project KILLED exit=101 file=crates/loom-store/src/project_guard.rs
+   test project_guard::tests::delete_needs_no_archive_but_purge_does ... FAILED
+   test project_guard::tests::the_refusals_come_in_the_order_the_routes_answer_them ... FAILED
+   > thread 'project_guard::tests::delete_needs_no_archive_but_purge_does' (2071508) panicked at crates/loom-store/src/project_guard/tests.rs:76:5:
+   > assertion `left == right` failed
+   >   left: None
+   >  right: Some(NotArchived)
+m03 live-sessions-not-refused KILLED exit=101 file=crates/loom-store/src/project_guard.rs
+   test project_guard::tests::a_starting_session_counts_as_live_and_the_count_is_reported ... FAILED
+   test project_guard::tests::the_refusals_come_in_the_order_the_routes_answer_them ... FAILED
+   > thread 'project_guard::tests::a_starting_session_counts_as_live_and_the_count_is_reported' (2071823) panicked at crates/loom-store/src/project_guard/tests.rs:56:5:
+   > assertion `left == right` failed
+   >   left: None
+   >  right: Some(Live(1))
+m04 archive-checks-the-gate KILLED exit=101 file=crates/loom-store/src/project_guard.rs
+   test project_guard::tests::archive_ignores_the_gate_and_works_on_an_already_archived_project ... FAILED
+   > thread 'project_guard::tests::archive_ignores_the_gate_and_works_on_an_already_archived_project' (2072151) panicked at crates/loom-store/src/project_guard/tests.rs:65:5:
+   > assertion `left == right` failed
+   >   left: Some(GateBusy)
+   >  right: None
+m05 gate-ignored KILLED exit=101 file=crates/loom-store/src/project_guard.rs
+   test project_guard::tests::archive_ignores_the_gate_and_works_on_an_already_archived_project ... FAILED
+   test project_guard::tests::the_refusals_come_in_the_order_the_routes_answer_them ... FAILED
+   > thread 'project_guard::tests::archive_ignores_the_gate_and_works_on_an_already_archived_project' (2072473) panicked at crates/loom-store/src/project_guard/tests.rs:68:5:
+   > assertion `left == right` failed
+   >   left: None
+   >  right: Some(GateBusy)
+m06 confirm-name-ignored KILLED exit=101 file=crates/loom-store/src/project_guard.rs
+   test project_guard::tests::act_applies_nothing_when_the_second_check_refuses ... FAILED
+   test project_guard::tests::the_refusals_come_in_the_order_the_routes_answer_them ... FAILED
+   > thread 'project_guard::tests::act_applies_nothing_when_the_second_check_refuses' (2072790) panicked at crates/loom-store/src/project_guard/tests.rs:97:5:
+   > assertion `left == right` failed
+   >   left: Deleted(ProjectDeleted { session_ids: [], questions_changed: false })
+   >  right: Refused(NameMismatch)
+m07 act-deletes-without-the-second-check KILLED exit=101 file=crates/loom-store/src/project_guard.rs
+   test project_guard::tests::act_applies_nothing_when_the_second_check_refuses ... FAILED
+   > thread 'project_guard::tests::act_applies_nothing_when_the_second_check_refuses' (2073112) panicked at crates/loom-store/src/project_guard/tests.rs:97:5:
+   > assertion `left == right` failed
+   >   left: Deleted(ProjectDeleted { session_ids: [], questions_changed: false })
+   >  right: Refused(NameMismatch)
+m08 preview-counts-every-projects-tasks KILLED exit=101 file=crates/loom-store/src/project_guard.rs
+   test project_guard::tests::the_preview_names_fifteen_kinds_in_order_and_counts_only_this_project ... FAILED
+   > thread 'project_guard::tests::the_preview_names_fifteen_kinds_in_order_and_counts_only_this_project' (2073441) panicked at crates/loom-store/src/project_guard/tests.rs:178:5:
+   > assertion `left == right` failed: one of each, nothing of q's
+   >   left: [1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1]
+   >  right: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1]
+m09 any-id-is-a-project-segment KILLED exit=101 file=crates/loom-gateway/src/project_dirs.rs
+   test project_dirs::tests::a_non_uuid_id_touches_nothing_and_never_calls_the_remover ... FAILED
+   test project_dirs::tests::only_a_uuid_shaped_id_is_a_project_segment ... FAILED
+   > thread 'project_dirs::tests::a_non_uuid_id_touches_nothing_and_never_calls_the_remover' (2074169) panicked at crates/loom-gateway/src/project_dirs/tests.rs:76:9:
+   > assertion `left == right` failed: ".."
+   >   left: Removed
+   >  right: Refused
+m10 a-clean-failure-is-not-retried KILLED exit=101 file=crates/loom-gateway/src/project_dirs.rs
+   test project_dirs::tests::a_clean_failure_is_retried_up_to_three_attempts_and_then_reported ... FAILED
+   > thread 'project_dirs::tests::a_clean_failure_is_retried_up_to_three_attempts_and_then_reported' (2074493) panicked at crates/loom-gateway/src/project_dirs/tests.rs:100:5:
+   > assertion `left == right` failed
+   >   left: 1
+   >  right: 3
+m11 a-missing-directory-is-a-failure KILLED exit=101 file=crates/loom-gateway/src/project_dirs.rs
+   test project_dirs::tests::a_directory_that_is_already_gone_is_removed_as_far_as_the_caller_cares ... FAILED
+   > thread 'project_dirs::tests::a_directory_that_is_already_gone_is_removed_as_far_as_the_caller_cares' (2074820) panicked at crates/loom-gateway/src/project_dirs/tests.rs:53:5:
+   > assertion `left == right` failed
+   >   left: Failed("No such file or directory (os error 2)")
+   >  right: Removed
+m12 measuring-follows-links SURVIVED exit=0 file=crates/loom-gateway/src/project_dirs.rs
+m13 a-wedged-removal-is-retried KILLED exit=101 file=crates/loom-gateway/src/project_dirs.rs
+   test project_dirs::tests::a_removal_that_does_not_return_is_abandoned_once_and_never_retried ... FAILED
+   > thread 'project_dirs::tests::a_removal_that_does_not_return_is_abandoned_once_and_never_retried' (2075477) panicked at crates/loom-gateway/src/project_dirs/tests.rs:137:5:
+   > assertion `left == right` failed
+   >   left: Failed("timed out")
+   >  right: Wedged
+m14 the-vault-guard-never-canonicalises KILLED exit=101 file=crates/loom-gateway/src/vault_guard.rs
+   test vault_guard::tests::a_link_that_leaves_the_vault_is_refused_and_one_that_stays_is_served ... FAILED
+   test vault_guard::tests::a_vault_path_that_is_itself_a_link_serves_its_own_files_only ... FAILED
+   > thread 'vault_guard::tests::a_link_that_leaves_the_vault_is_refused_and_one_that_stays_is_served' (2075799) panicked at crates/loom-gateway/src/vault_guard/tests.rs:77:9:
+   > assertion `left == right` failed: a directory link out of the vault
+   >   left: Some("sibling")
+   >  right: None
+m15 containment-by-string-prefix KILLED exit=101 file=crates/loom-gateway/src/vault_guard.rs
+   test vault_guard::tests::a_path_that_leaves_the_vault_names_nothing ... FAILED
+   test vault_guard::tests::a_link_that_leaves_the_vault_is_refused_and_one_that_stays_is_served ... FAILED
+   test vault_guard::tests::a_sibling_directory_that_shares_the_vault_name_prefix_is_outside ... FAILED
+   > thread 'vault_guard::tests::a_path_that_leaves_the_vault_names_nothing' (2076121) panicked at crates/loom-gateway/src/vault_guard/tests.rs:45:9:
+   > assertion `left == right` failed: "../vault-x/secret.txt"
+   >   left: Some("sibling")
+   >  right: None
+m16 an-absolute-path-is-accepted KILLED exit=101 file=crates/loom-gateway/src/vault_guard.rs
+   test vault_guard::tests::a_path_that_leaves_the_vault_names_nothing ... FAILED
+   > thread 'vault_guard::tests::a_path_that_leaves_the_vault_names_nothing' (2076441) panicked at crates/loom-gateway/src/vault_guard/tests.rs:45:9:
+   > assertion `left == right` failed: "<home>/loom-judge/r-be6d735f-m14219300-tmp/loom-gw-vg-out-2076437-3/vault/note.md"
+   >   left: Some("hello\n")
+   >  right: None
+m17 the-vault-root-is-not-canonicalised KILLED exit=101 file=crates/loom-gateway/src/vault_guard.rs
+   test vault_guard::tests::a_vault_path_that_is_itself_a_link_serves_its_own_files_only ... FAILED
+   > thread 'vault_guard::tests::a_vault_path_that_is_itself_a_link_serves_its_own_files_only' (2076763) panicked at crates/loom-gateway/src/vault_guard/tests.rs:104:5:
+   > assertion `left == right` failed
+   >   left: None
+   >  right: Some("hello\n")
+m18 raw-without-the-sandbox-csp KILLED exit=101 file=crates/loom-gateway/src/vault_routes.rs
+   test vault_routes::tests::raw_serves_the_bytes_with_the_headers_that_keep_a_file_from_running_as_this_origin ... FAILED
+   > thread 'vault_routes::tests::raw_serves_the_bytes_with_the_headers_that_keep_a_file_from_running_as_this_origin' (2077111) panicked at crates/loom-gateway/src/vault_routes/tests.rs:140:9:
+   > assertion `left == right` failed: img.png
+   >   left: None
+   >  right: Some("sandbox; default-src 'none'")
+m19 raw-sandboxes-a-pdf-too KILLED exit=101 file=crates/loom-gateway/src/vault_routes.rs
+   test vault_routes::tests::raw_serves_the_bytes_with_the_headers_that_keep_a_file_from_running_as_this_origin ... FAILED
+   > thread 'vault_routes::tests::raw_serves_the_bytes_with_the_headers_that_keep_a_file_from_running_as_this_origin' (2077471) panicked at crates/loom-gateway/src/vault_routes/tests.rs:140:9:
+   > assertion `left == right` failed: doc.pdf
+   >   left: Some("sandbox; default-src 'none'")
+   >  right: None
+m20 raw-active-types-are-not-attachments KILLED exit=101 file=crates/loom-gateway/src/vault_routes.rs
+   test vault_routes::tests::raw_serves_the_bytes_with_the_headers_that_keep_a_file_from_running_as_this_origin ... FAILED
+   > thread 'vault_routes::tests::raw_serves_the_bytes_with_the_headers_that_keep_a_file_from_running_as_this_origin' (2077829) panicked at crates/loom-gateway/src/vault_routes/tests.rs:142:9:
+   > assertion `left == right` failed: pic.svg
+   >   left: None
+   >  right: Some("attachment")
+m21 head-opens-the-file KILLED exit=101 file=crates/loom-gateway/src/vault_routes.rs
+   test vault_routes::tests::head_does_not_open_the_file ... FAILED
+   > thread 'vault_routes::tests::head_does_not_open_the_file' (2078172) panicked at crates/loom-gateway/src/vault_routes/tests.rs:207:5:
+   > assertion `left == right` failed
+   >   left: (404, Some("26"))
+   >  right: (200, Some("6"))
+m22 raw-has-no-size-cap KILLED exit=101 file=crates/loom-gateway/src/vault_routes.rs
+   test vault_routes::tests::raw_needs_a_path_refuses_a_directory_and_refuses_a_file_over_the_cap ... FAILED
+   > thread 'vault_routes::tests::raw_needs_a_path_refuses_a_directory_and_refuses_a_file_over_the_cap' (2078542) panicked at crates/loom-gateway/src/vault_routes/tests.rs:221:9:
+   > assertion `left == right` failed: GET
+   >   left: 200
+   >  right: 413
+m23 raw-without-nosniff KILLED exit=101 file=crates/loom-gateway/src/vault_routes.rs
+   test vault_routes::tests::raw_serves_the_bytes_with_the_headers_that_keep_a_file_from_running_as_this_origin ... FAILED
+   > thread 'vault_routes::tests::raw_serves_the_bytes_with_the_headers_that_keep_a_file_from_running_as_this_origin' (2078916) panicked at crates/loom-gateway/src/vault_routes/tests.rs:139:9:
+   > assertion `left == right` failed: img.png
+   >   left: None
+   >  right: Some("nosniff")
+m24 a-repeated-path-takes-the-first KILLED exit=101 file=crates/loom-gateway/src/vault_routes.rs
+   test vault_routes::tests::a_repeated_path_is_refused_on_both_readers_after_the_project_checks ... FAILED
+   > thread 'vault_routes::tests::a_repeated_path_is_refused_on_both_readers_after_the_project_checks' (2079242) panicked at crates/loom-gateway/src/vault_routes/tests.rs:158:9:
+   > assertion `left == right` failed: file
+   >   left: (200, Object {"path": String("note.md"), "content": String("# hello\n")})
+   >  right: (400, Object {"error": String("path must be given once")})
+m25 a-failed-snapshot-does-not-stop-the-delete KILLED exit=101 file=crates/loom-gateway/src/project_routes.rs
+   test project_routes::tests::a_snapshot_that_cannot_be_taken_refuses_the_delete_and_deletes_nothing ... FAILED
+   > thread 'project_routes::tests::a_snapshot_that_cannot_be_taken_refuses_the_delete_and_deletes_nothing' (2079616) panicked at crates/loom-gateway/src/project_routes/tests.rs:36:46:
+m26 the-second-gate-check-is-skipped KILLED exit=101 file=crates/loom-gateway/src/project_routes.rs
+   test project_routes::tests::a_gate_that_starts_during_the_snapshot_refuses_with_a_409_and_keeps_the_snapshot ... FAILED
+   > thread 'project_routes::tests::a_gate_that_starts_during_the_snapshot_refuses_with_a_409_and_keeps_the_snapshot' (2079955) panicked at crates/loom-gateway/src/project_routes/tests.rs:215:5:
+   > assertion `left == right` failed: {"ok":true,"backup":"<home>/loom-judge/r-be6d735f-m14219300-tmp/loom-gw-unit-2079954-3/backups/pre-purge/loom-2026-12-05T14-00-27.568Z.db","deleted":{"project":"0f8fad5b-d9cb-469f-a165-70867728950e","agents":true,"sessions":0}}
+   >   left: 200
+   >  right: 409
+m27 archive-removes-the-work-directory KILLED exit=101 file=crates/loom-gateway/src/project_routes.rs
+   test project_routes::tests::archiving_keeps_every_row_and_the_work_directory_and_reports_its_size ... FAILED
+   > thread 'project_routes::tests::archiving_keeps_every_row_and_the_work_directory_and_reports_its_size' (2080339) panicked at crates/loom-gateway/src/project_routes/tests.rs:67:5:
+   > assertion `left == right` failed
+   >   left: (200, Object {"ok": Bool(true), "workDir": Object {"bytes": Number(0), "truncated": Bool(false)}})
+   >  right: (200, Object {"ok": Bool(true), "workDir": Object {"bytes": Number(5), "truncated": Bool(false)}})
+m28 a-purge-ignores-the-typed-name KILLED exit=101 file=crates/loom-gateway/src/project_routes.rs
+   test project_routes::tests::a_purge_needs_an_archived_idle_project_and_the_exact_name ... FAILED
+   > thread 'project_routes::tests::a_purge_needs_an_archived_idle_project_and_the_exact_name' (2080675) panicked at crates/loom-gateway/src/project_routes/tests.rs:36:46:
+m29 a-delete-leaves-the-directories KILLED exit=101 file=crates/loom-gateway/src/project_routes.rs
+   test project_routes::tests::a_permanent_delete_snapshots_first_then_removes_every_row_and_both_directories_of_that_project_only ... FAILED
+   test project_routes::tests::a_purge_removes_the_project_and_reports_what_the_preview_counted ... FAILED
+   > thread 'project_routes::tests::a_permanent_delete_snapshots_first_then_removes_every_row_and_both_directories_of_that_project_only' (2081032) panicked at crates/loom-gateway/src/project_routes/tests.rs:180:5:
+   > assertion failed: !r.state.projects.dirs.work.join(P).exists() &&
+   > thread 'project_routes::tests::a_purge_removes_the_project_and_reports_what_the_preview_counted' (2081046) panicked at crates/loom-gateway/src/project_routes/tests.rs:298:5:
+   > assertion failed: !r.state.projects.dirs.work.join(P).exists() &&
+m30 the-list-leaks-the-session-env KILLED exit=101 file=crates/loom-gateway/src/project_routes.rs
+   test project_routes::tests::the_lists_hold_live_and_archived_projects_apart_and_mask_the_delivered_secrets ... FAILED
+   > thread 'project_routes::tests::the_lists_hold_live_and_archived_projects_apart_and_mask_the_delivered_secrets' (2081427) panicked at crates/loom-gateway/src/project_routes/tests.rs:57:5:
+m31 an-existing-link-is-created-again KILLED exit=101 file=crates/loom-gateway/src/link_routes.rs
+   test link_routes::tests::many_requests_for_one_pair_make_exactly_one_link_and_the_rest_are_the_already_linked_400 ... FAILED
+   > thread 'link_routes::tests::many_requests_for_one_pair_make_exactly_one_link_and_the_rest_are_the_already_linked_400' (2081750) panicked at crates/loom-gateway/src/link_routes/tests.rs:102:5:
+   > assertion `left == right` failed: [(201, Object {"id": String("1981bd5b-db1a-42c6-b11d-55a0f2659bd5"), "projectAId": String("0f8fad5b-d9cb-469f-a165-70867728950e"), "projectBId": String("1f8fad5b-d9cb-469f-a165-70867728950e"), "createdAt": String("2026-12-05T14:00:41.405Z")}), (201, Object {}), (201, Object {}), (201, Object {}), (201, Object {}), (201, Object {}), (201, Object {}), (201, Object {})]
+   >   left: 8
+   >  right: 1
+m32 a-self-link-is-allowed KILLED exit=101 file=crates/loom-gateway/src/link_routes.rs
+   test link_routes::tests::an_invalid_pair_is_a_400_with_the_reason_in_the_order_the_checks_run ... FAILED
+   > thread 'link_routes::tests::an_invalid_pair_is_a_400_with_the_reason_in_the_order_the_checks_run' (2082079) panicked at crates/loom-gateway/src/link_routes/tests.rs:71:5:
+   > assertion `left == right` failed
+   >   left: (201, "")
+   >  right: (400, "cannot link a project to itself")
+TREE AFTER 04f0052d2108c986
+A  .cargo/config.toml
+A  .gitattributes
+A  .github/ISSUE_TEMPLATE/bug_report.md
+A  .github/ISSUE_TEMPLATE/config.yml
+A  .github/ISSUE_TEMPLATE/feature_request.md
+A  .github/PULL_REQUEST_TEMPLATE.md
+A  .github/workflows/ci.yml
+A  .github/workflows/judge-remote.yml
+A  .github/workflows/pages.yml
+A  .github/workflows/release.yml
+DONE
+EXIT=0

@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3156-setup-resume-guard-off",
+  "firstPass": "killed",
+  "scenario": "rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live",
+  "check": "(B) resuming the exited setup session beside a live sibling is a 409 with the resume singleton message -- expected [409,{\"error\":\"refusing to resume: a live setup session already exists for this agent",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) resuming the exited setup session beside a live sibling is a 409 with the resume singleton message -- expected [409,{\"error\":\"refusing to resume: a live setup session already exists for this agent",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) resuming the exited setup session beside a live sibling is a 409 with the resume singleton message -- expected [409,{\"error\":\"refusing to resume: a live setup session already exists for this agent",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0fb18afd60f0297f44c42ac5d6581eb0c0059b20",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3157-setup-resume-refusal-is-not-a-409",
+  "firstPass": "killed",
+  "scenario": "rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live",
+  "check": "(B) resuming the exited setup session beside a live sibling is a 409 with the resume singleton message -- expected [409,{\"error\":\"refusing to resume: a live setup session already exists for this agent",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) resuming the exited setup session beside a live sibling is a 409 with the resume singleton message -- expected [409,{\"error\":\"refusing to resume: a live setup session already exists for this agent",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) resuming the exited setup session beside a live sibling is a 409 with the resume singleton message -- expected [409,{\"error\":\"refusing to resume: a live setup session already exists for this agent",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0fb18afd60f0297f44c42ac5d6581eb0c0059b20",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3158-setup-fork-refusal-is-not-a-409",
+  "firstPass": "killed",
+  "scenario": "rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live",
+  "check": "(A) forking the live setup session itself is a 409 with the fork singleton message -- expected [409,{\"error\":\"refusing to fork: a live setup session already exists for this agent (the Setup operator i",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) forking the live setup session itself is a 409 with the fork singleton message -- expected [409,{\"error\":\"refusing to fork: a live setup session already exists for this agent (the Setup operator i",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) forking the live setup session itself is a 409 with the fork singleton message -- expected [409,{\"error\":\"refusing to fork: a live setup session already exists for this agent (the Setup operator i",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0fb18afd60f0297f44c42ac5d6581eb0c0059b20",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3159-platform-fork-guard-off",
+  "firstPass": "killed",
+  "scenario": "rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live",
+  "check": "(E) forking the live platform Lead on this non-dev install is a 409 with the platform fork message -- expected [409,{\"error\":\"refusing to fork: platform-role sessions are restricted to the one seeded ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(E) forking the live platform Lead on this non-dev install is a 409 with the platform fork message -- expected [409,{\"error\":\"refusing to fork: platform-role sessions are restricted to the one seeded ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(E) forking the live platform Lead on this non-dev install is a 409 with the platform fork message -- expected [409,{\"error\":\"refusing to fork: platform-role sessions are restricted to the one seeded ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0fb18afd60f0297f44c42ac5d6581eb0c0059b20",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ }
+]

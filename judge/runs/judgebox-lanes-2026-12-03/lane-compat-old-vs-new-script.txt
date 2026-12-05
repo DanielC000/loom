@@ -1,0 +1,15 @@
+uname Linux 6.14.0-37-generic; script versions: old=f6d08120 new=1732dc78
+--- phase 1: two OLD-script runs (2 lanes) then three NEW-script runs (6 lanes), all concurrent
+old1: LANE-HELD lane 0 after 0s 
+old2: LANE-HELD lane 1 after 0s 
+new1: LANE-HELD lane 5 after 0s 
+new2: LANE-HELD lane 4 after 0s 
+new3: LANE-HELD lane 3 after 0s 
+held lock files now: lane-0.lock lane-1.lock lane-3.lock lane-4.lock lane-5.lock 
+--- phase 2: two NEW-script runs capped at 2 lanes, then an OLD-script run (must wait, never share a lane)
+new4: LANE-HELD lane 1 after 0s new4-running 
+new5: LANE-HELD lane 0 after 0s new5-running 
+old3: LANE-WAIT all 2 lanes busy, waited 0s 
+new4: LANE-HELD lane 1 after 0s new4-running 
+new5: LANE-HELD lane 0 after 0s new5-running 
+old3: LANE-HELD lane 0 after 15s old3-running 

@@ -1,0 +1,8 @@
+RAM-OK FreePhysicalMemory=3026412
+OK   m3545-a-skipped-check-deletes-the-watermark  exit=1  killed (rule-3 confirmed) by db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it: x the skipped check leaves its watermark where it was and files nothing -- expected ["7d07a4f0869a60384f132671af058f264ac39140",0] got [null,0]  75s
+OK   m3546-a-declined-boot-first-sight-files-nothing  exit=1  killed (rule-3 confirmed) by db-mainline-boot-first-sight-on-a-stray-branch-with-a-resolvable-default-stays-unseeded-and-files-one-low-event-once: x the stray first sight stays unseeded and files ONE low event naming the stray branch as seen and the default as expected -- expected [null,1,"low",t  30s
+BAD  m3547-a-delivered-boot-alert-is-worded-as-a-landing-one  exit=1  UNMUTATED-RED (first pass killed by db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing: x the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected ["a2e9f985ff935e6d38dc934592f)  671s
+OK   m3308-a-failing-ancestry-read-deletes-the-watermark  exit=1  killed (rule-3 confirmed) by db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it: x a check whose ancestry read fails leaves its watermark, files nothing, and the pass still stores the trailing key -- expected ["88b6c64f3a80095a4f16  43s
+
+3/4 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 1 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

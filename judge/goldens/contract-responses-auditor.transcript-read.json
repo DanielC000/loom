@@ -1,0 +1,13 @@
+{
+  "isError": false,
+  "data": [
+    {
+      "role": "user",
+      "text": "judge fake session start"
+    },
+    {
+      "role": "assistant",
+      "text": "ready"
+    }
+  ]
+}

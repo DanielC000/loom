@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=3835592KB min=2621440KB waited=22s at 2026-12-02T09:59:03.081Z
+(node:298) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+b4
+PASS  manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absent  an idle manager whose one live worker never reported and is parked by its own usage cap (planted in its row, no daemon-wide latch armed) is sent the idle message for a live worker that is not stranded: it neither calls the worker unreported nor says nobody else watches it nor says there are no live workers, while an idle manager whose one live worker never reported and is not capped is told it is ALSO idle and unreported  (8 checks, 141977ms)
+PASS  idle-notice-for-a-worker-parked-on-a-background-task-turns-stale-after-twenty-minutes-and-not-before  a worker whose progress report flagged a background task 25 minutes ago draws the stale notice, queued for a busy manager, that names the age and says the flag may be dead, while one flagged 15 minutes ago draws the held no-reply-owed notice and none is queued  (15 checks, 89102ms)
+PASS  idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one  a worker that never reported, whose merge confirm has settled red, draws the did-NOT-report notice both at a turn end inside the retention window of that settled op and, after the op is gone, at a later turn end, never the merge-parked notice  (16 checks, 130630ms)
+PASS  landing-a-worker-keeps-a-queued-message-it-sent-that-carries-no-report-id-and-drops-its-tagged-report-copy  a manager asleep holds a worker's report copy and, redriven from a DB an older release wrote, a queued message sent by that worker with no report id; landing the worker drops the tagged report copy and keeps the untagged one  (9 checks, 31496ms)
+PASS  pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card  a worker with a card and a worker spawned without one, each started while the engine withholds SessionStart, go idle with no engine session and each draw exactly one broken-spawn note on the busy manager that names the worker, says it is not a benign idle park and that no engine session was ever established, reports engineSessionId=none, does not claim it will not resolve on its own, tells the manager not to message the worker before verifying and to check the status first and the transcript as the decisive check, and names the card only for the worker that has one  (5 checks, 32767ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+5/5 scenarios green, 53 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

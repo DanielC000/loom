@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-attributes-a-torn-latch-at-the-key-of-a-repository-that-is-not-registered-to-the-missing-folder-inside-it-and-holds-no-unrelated-repository  a torn latch file named at the key of a real repository Y that is not registered is attributed at boot to the registered folder X of Y that is missing, listed as a placeholder for X, and an unrelated registered repository Z is not held  (2 checks, 3624ms)
+        x (boot) the torn latch is attributed to X, listed as a placeholder for it, and Z is not held -- expected [true,true,null,1] got [true,true,{"id":"b51059a4c1ce29a862d2e3c3","ids":["b51059a4c1ce29a862d2e3c3"],"repoPath":"<home>\\AppData\\Local\\Temp\\ljr-l4EhXk","branch":"(unknown — boot could not resolve which repo/branch this protects)","reason":"boot found 1 CORRUPT/unparsable quarantine latch(es) matching NO regi
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:41812) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-attributes-a-torn-latch-at-the-key-of-a-repository-that-is-not-registered-to-the-missing-folder-inside-it-and-holds-no-unrelated-repository: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-attributes-a-torn-latch-at-the-key-of-a-repository-that-is-1795900773173.log
+
+EXIT=1

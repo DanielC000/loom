@@ -1,0 +1,21 @@
+{
+  "status": 200,
+  "body": {
+    "id": "<id:1>",
+    "name": "Bugfix",
+    "role": "worker",
+    "description": "Worker rig for bug work: reproduce, fix, and verify on a worktree branch, with a regression check, then report.",
+    "allowDelta": [],
+    "skills": null,
+    "model": null,
+    "icon": null,
+    "browserTesting": false,
+    "documentConversion": false,
+    "vaultWrite": false,
+    "restrictedTools": false,
+    "noCommit": false,
+    "bundled": true,
+    "customized": false,
+    "updateAvailable": false
+  }
+}

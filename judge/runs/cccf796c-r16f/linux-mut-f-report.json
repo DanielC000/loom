@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3554-the-divert-event-swaps-the-expected-and-observed-branch",
+  "firstPass": "killed",
+  "scenario": "db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event",
+  "check": "a checkout moved off the watermark's branch while down files ONE high boot event: divert evidence, both branches, stray tip as suspect, no manager -- expected [1,\"high\",\"boot\",[\"branch-diverted\"],\"master\",\"judge-stray-branch\",[\"ab6a129adacee1c18c5b1c1deda411c8a4920c43\"],\"ab6a129adacee1c18c5b1c1deda411c8a4920c43\",\"\"] got [1,\"high\",\"boot\",[\"branch-di",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a checkout moved off the watermark's branch while down files ONE high boot event: divert evidence, both branches, stray tip as suspect, no manager -- expected [1,\"high\",\"boot\",[\"branch-diverted\"],\"master\",\"judge-stray-branch\",[\"2b69c11bdd104d0cacfe55e59eb1cb09261c773f\"],\"2b69c11bdd104d0cacfe55e59eb1cb09261c773f\",\"\"] got [1,\"high\",\"boot\",[\"branch-di",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a checkout moved off the watermark's branch while down files ONE high boot event: divert evidence, both branches, stray tip as suspect, no manager -- expected [1,\"high\",\"boot\",[\"branch-diverted\"],\"master\",\"judge-stray-branch\",[\"ce13ff3891af5edd8659c4e521bedb6c6fd5299f\"],\"ce13ff3891af5edd8659c4e521bedb6c6fd5299f\",\"\"] got [1,\"high\",\"boot\",[\"branch-di",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T00:27:28.286Z"
+ },
+ {
+  "id": "m3555-a-landing-path-divert-sends-no-nudge",
+  "firstPass": "killed",
+  "scenario": "db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event",
+  "check": "the refused landing files ONE more event, from the landing path with no source, for the stray branch's new tip, and one more nudge reaches the manager -- expected [1,[\"branch-diverted\"],\"judge-stray-branch\",\"109f0dfc98f63151141adae8c611f305f48edfff\",1] got [1,[\"branch-diverted\"],\"judge-stray-branch\",\"109f0dfc98f63151141adae8c611f305f48edfff\",0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the refused landing files ONE more event, from the landing path with no source, for the stray branch's new tip, and one more nudge reaches the manager -- expected [1,[\"branch-diverted\"],\"judge-stray-branch\",\"6498283d77319ddc956356718af34f35effebd07\",1] got [1,[\"branch-diverted\"],\"judge-stray-branch\",\"6498283d77319ddc956356718af34f35effebd07\",0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the refused landing files ONE more event, from the landing path with no source, for the stray branch's new tip, and one more nudge reaches the manager -- expected [1,[\"branch-diverted\"],\"judge-stray-branch\",\"6d934f9e51ad011f2d42f05f6d7c9bcb088ad154\",1] got [1,[\"branch-diverted\"],\"judge-stray-branch\",\"6d934f9e51ad011f2d42f05f6d7c9bcb088ad154\",0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T00:27:28.286Z"
+ },
+ {
+  "id": "m3556-an-untrailered-forward-raw-write-is-ignored",
+  "firstPass": "killed",
+  "scenario": "db-mainline-divert-a-raw-write-made-while-the-checkout-was-diverted-is-still-caught-once-the-branch-is-back",
+  "check": "with the branch back the next boot files the raw write: high, old watermark to written tip, a second event, the watermark still the old one -- expected [2,\"high\",\"boot\",\"a683c71bfa850a2e34d0bc3e255d353a16d485a0\",\"37055c40d23a52d4b77477c3528b43ab5e32fa93\",[\"37055c40d23a52d4b77477c3528b43ab5e32fa93\"],{\"branch\":\"master\",\"sha\":\"a683c71bfa850a2e3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "with the branch back the next boot files the raw write: high, old watermark to written tip, a second event, the watermark still the old one -- expected [2,\"high\",\"boot\",\"49698a58def5e62759850f058b82fc6e8a6a4c26\",\"0875ea7994c29991f8b3fbb7ab97018ce12a5900\",[\"0875ea7994c29991f8b3fbb7ab97018ce12a5900\"],{\"branch\":\"master\",\"sha\":\"49698a58def5e6275",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "with the branch back the next boot files the raw write: high, old watermark to written tip, a second event, the watermark still the old one -- expected [2,\"high\",\"boot\",\"e1c8aa97b53e34de456601bb6058dc834ade7dfd\",\"4237b4903e7f938a7e7cdbe967d8429d354ddcf5\",[\"4237b4903e7f938a7e7cdbe967d8429d354ddcf5\"],{\"branch\":\"master\",\"sha\":\"e1c8aa97b53e34de4",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T00:27:28.286Z"
+ },
+ {
+  "id": "m3557-the-worker-branch-column-is-added-with-a-default",
+  "firstPass": "killed",
+  "scenario": "db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed",
+  "check": "every old row keeps its commit ids and worker tip and reads null in the new branch column, the row with a worker tip included -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"0000000000000000000000000000000000000000\",\"worker_landed_tip\":null,\"worker_branch\":null},{\"tip\":\"22222222222222222222222222222222222",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "every old row keeps its commit ids and worker tip and reads null in the new branch column, the row with a worker tip included -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"0000000000000000000000000000000000000000\",\"worker_landed_tip\":null,\"worker_branch\":null},{\"tip\":\"22222222222222222222222222222222222",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "every old row keeps its commit ids and worker tip and reads null in the new branch column, the row with a worker tip included -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"0000000000000000000000000000000000000000\",\"worker_landed_tip\":null,\"worker_branch\":null},{\"tip\":\"22222222222222222222222222222222222",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T00:27:28.286Z"
+ }
+]

@@ -1,0 +1,12 @@
+diff --git a/crates/loom-gateway/src/fleet.rs b/crates/loom-gateway/src/fleet.rs
+index 7a24c3a5a..7623ce02e 100644
+--- a/crates/loom-gateway/src/fleet.rs
++++ b/crates/loom-gateway/src/fleet.rs
+@@ -216,7 +216,6 @@ async fn serve_socket(state: AppState, verified: Option<VerifiedGatewayToken>, m
+         match state.token_sockets.admit(&state.store, &token.id, &token.generation).await {
+             Ok(admitted) => registration = Some(admitted),
+             Err(refused) => {
+-                hub.disconnect(connection.id);
+                 return close_revoked(&mut socket, refused.close_message()).await;
+             }
+         }

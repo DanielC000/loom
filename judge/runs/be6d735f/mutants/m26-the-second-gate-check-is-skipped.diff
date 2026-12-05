@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib project_routes::
+diff --git a/a/crates/loom-gateway/src/project_routes.rs b/b/crates/loom-gateway/src/project_routes.rs
+index 81faea8..c4d1226 100644
+--- a/a/crates/loom-gateway/src/project_routes.rs
++++ b/b/crates/loom-gateway/src/project_routes.rs
+@@ -113,7 +113,7 @@ async fn backed_up_delete(state: &AppState, id: &str, action: ProjectAction, con
+         return Err(ApiError::fault_shown("could not take the pre-delete database backup — nothing was deleted"));
+     };
+     let backup = backup.to_string_lossy().into_owned();
+-    let acted = state.store.project_act(id.to_owned(), guard(state, id, action, confirm)).await.map_err(|e| failed(&e))?;
++    let acted = state.store.project_act(id.to_owned(), Guard { gate_busy: false, ..guard(state, id, action, confirm) }).await.map_err(|e| failed(&e))?;
+     let deleted = match acted {
+         Acted::Refused(r) => {
+             let changed = refusal_error(action, &r).message().to_owned();

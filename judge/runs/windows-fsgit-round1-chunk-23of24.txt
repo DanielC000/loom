@@ -1,0 +1,39 @@
+chunk 23/24: 16 of 403 scenarios
+audit-requests-list
+db-legacy-event-log-indexes-return-at-boot
+merge-staged-residue-of-a-dead-squash-refuses-the-next-merge-until-a-human-clears-it
+mcp-lead-reserved-home-refuses-a-manager-profile-on-every-route
+mcp-daemon-env-token-does-not-reach-a-spawned-engine
+platform-git-branch-name-shape-and-pathspec-refusals
+session-spawn-disallowed-tools-per-role
+contract-batch-landing-commit-messages
+contract-tools-list-auditor
+e2e-profile-grant-reach-and-role
+mcp-protocol-edges
+merge-quarantine-corrupt-latch-still-refuses-after-a-restart
+worker-worktree-is-provisioned-per-worktree-without-secrets
+rest-unknown-route-404
+session-rest-merge-lands-worker-branch
+setup-templates-and-end-me
+
+(node:13072) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (14 checks, 18326ms)
+PASS  db-legacy-event-log-indexes-return-at-boot  an event log whose worker and kind indexes are missing gets them back at boot, exactly once, over the same rows  (3 checks, 13387ms)
+PASS  merge-staged-residue-of-a-dead-squash-refuses-the-next-merge-until-a-human-clears-it  a squash of one branch left staged in the canonical checkout makes the next confirm refuse with a deliberate not-the-branch's-fault wording, leaves the residue and main as they were and lands nothing under the second branch, and the same confirm merges once the residue is reset  (10 checks, 52920ms)
+PASS  mcp-lead-reserved-home-refuses-a-manager-profile-on-every-route  the Lead cannot put a manager-role agent in the reserved home by create, clone, agent_update, profile_assign, a profile role flip or a template, while worker-role and profile-less agents and ordinary projects still work, and a reserved project keeps its name  (29 checks, 7144ms)
+PASS  mcp-daemon-env-token-does-not-reach-a-spawned-engine  a token variable inherited by the daemon's own environment is not passed on to a session's engine  (3 checks, 2483ms)
+PASS  platform-git-branch-name-shape-and-pathspec-refusals  git_checkout and git_create_branch refuse unsafe names, pathspec lookalikes never touch a dirty tracked file or detach HEAD, and the branch set never grows from a refusal  (24 checks, 7585ms)
+PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list in a fixed order placed before --strict-mcp-config, and a resumed session keeps it  (15 checks, 29464ms)
+PASS  contract-batch-landing-commit-messages  a batch landing keeps each branch's own commits, and the full message of every landed commit (the tip with its reserved trailers) is pinned  (3 checks, 51700ms)
+PASS  contract-tools-list-auditor  an auditor's loom-tasks and loom-audit tools/list are pinned in full  (7 checks, 5092ms)
+PASS  e2e-profile-grant-reach-and-role  widening a profile's grants or role files one profile_grant_reach event naming the added keys, the bound agents and the role change; a non-widening edit files none; role clears back to null  (23 checks, 197ms)
+PASS  mcp-protocol-edges  an MCP mount negotiates the protocol version, answers unknown methods, malformed bodies, missing params, a missing Accept, batches, notifications, GET and DELETE as recorded (deviations from the spec, findings F2 to F5, are pinned here)  (18 checks, 5075ms)
+PASS  merge-quarantine-corrupt-latch-still-refuses-after-a-restart  a latch file truncated to zero bytes while the daemon is down still quarantines that repo at the next boot (fail closed), and a human clear lifts it  (4 checks, 65490ms)
+PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 17850ms)
+PASS  rest-unknown-route-404  unknown route returns 404 JSON error  (2 checks, 13ms)
+PASS  session-rest-merge-lands-worker-branch  the human merge route lands a worker's commit on the project repo, and refuses a session that is not a worker or does not exist  (6 checks, 16074ms)
+PASS  setup-templates-and-end-me  template_list and template_apply stand up a template in a user project once and refuse the reserved home; end_me stops the calling session  (12 checks, 11090ms)
+
+16/16 scenarios green, 189 checks, 0 skipped
+CHUNK 23/24 EXIT=0

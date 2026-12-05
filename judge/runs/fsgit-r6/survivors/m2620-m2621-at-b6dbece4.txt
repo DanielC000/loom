@@ -1,0 +1,10 @@
+mem=5377052
+BAD  m2621-a-latch-of-a-missing-repository-is-re-filed-under-a-degraded-key  exit=0  SURVIVED  5s
+BAD  m2620-a-vault-folder-spelled-as-a-network-or-device-form-is-committed  exit=0  SURVIVED  3s
+OK   m2611-a-stale-key-latch-is-not-re-filed-at-boot  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-migrates-a-latch-filed-under-a-stale-subfolder-key-so-a-clear-removes-it-for-good: x (boot) the latch directory holds the top-level file with the planted fields and no stale file -- expected [["db041412963bf656ade4ef9c.json"],"<home>  27s
+OK   m2612-two-latches-of-one-repository-keep-the-newer-raise  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-unites-latches-of-two-subfolder-projects-of-one-repository-keeping-the-earlier-raise: x (boot) one quarantine is listed with the earlier latch's identity and time -- expected [1,"older-branch","the older, longest-outstanding raise",1795  19s
+OK   m2613-a-latch-filed-under-a-direct-path-hash-is-matched-to-no-project  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-keeps-an-unreadable-latch-under-a-subfolder-hash-with-its-own-project-and-not-the-others: x (final) exactly one latch is listed and it is the subfolder project's, as a placeholder with a corrupt-latch reason -- expected [1,[["<home>\\AppDat  27s
+OK   m2610-a-stale-index-lock-is-alerted-again-on-every-retry  exit=1  killed (rule-3 confirmed) by vault-auto-committer-files-one-stale-lock-event-naming-the-project-when-an-old-index-lock-blocks-its-commit: x (S) exactly one stale-lock event for the project exists after a later retry too -- expected 1 got 2  161s
+
+4/6 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

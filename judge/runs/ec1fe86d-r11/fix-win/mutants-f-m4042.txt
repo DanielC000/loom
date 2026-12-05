@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=2739008KB min=2621440KB waited=86s at 2026-12-02T15:57:12.292Z
+OK   m4042-a-snoozed-manager-is-told-its-answered-question-eight-seconds-late  exit=1  killed (rule-3 confirmed) by pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager: x (control) the snoozed manager, judged by every tick since, is still told nothing -- expected 0 got 1  254s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

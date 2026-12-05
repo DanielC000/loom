@@ -1,0 +1,8 @@
+RAM-GATE MemAvailable=7463952KB min=2621440KB waited=0s at 2026-12-01T14:19:12.206Z
+OK   m3811-a-settle-reads-only-its-own-alerted-flag-for-the-open-alert  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-a-reattempt-after-the-halted-alert-files-one-resolved-from-its-own-settle-and-keeps-an-unrelated-question: x exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{"successorId":"7a5dcdb8-2cf0-48cf-8a4e-42f57ca35de8"}  66s
+OK   m3812-an-open-alert-for-any-successor-counts-as-this-ones  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-an-unresolved-alert-naming-an-unrelated-successor-is-not-resolved-by-a-clean-recycle: x no resolved event exists and the decoy alert is untouched -- expected [0,["8c47b64c-7f01-4256-8487-3d467885f393-decoy-successor"],"8c47b64c-7f01-425  51s
+OK   m3814-the-reattempt-leaves-the-predecessors-questions-on-it  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-a-reattempt-after-the-halted-alert-files-one-resolved-from-its-own-settle-and-keeps-an-unrelated-question: x the unrelated question stays pending and now belongs to the successor -- expected ["pending","1f5f0a10-7ad6-4986-aa9e-b0ebf1e7bec7"] got ["cancelled  40s
+OK   m3813-an-open-alert-needs-no-unresolved-kind  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-a-stranded-across-restart-record-naming-the-real-successor-is-not-an-open-alert: x no resolved event exists and the stranded record is untouched -- expected [0,1] got [1,1]  50s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

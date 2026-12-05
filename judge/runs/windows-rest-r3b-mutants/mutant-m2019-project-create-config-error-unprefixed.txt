@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-project-create-validates-config-and-normalises-what-it-stores  POST /api/projects and POST /api/setup/project-init validate a config field like a config PATCH: a dotted sessionEnv key, CLAUDE_CONFIG_DIR and an unknown top-level key are each a 400 with an invalid config: prefix naming the cause that creates nothing, a create without config stores an empty config, and a valid config is stored with obsidian.path tilde-expanded and an emptied codescape block pruned  (10 checks, 1649ms)
+        x (projects) each invalid config is a 400 with the prefix, names its cause and creates nothing -- expected [["dotted sessionEnv key",400,true,true,true],["CLAUDE_CONFIG_DIR sessionEnv key",400,true,true,true],["unknown config key",400,true,true,true]] got [["dotted sessionEnv key",400,false,true,true],["CLAUDE_CONFIG_DIR sessionEnv key",400,false,true,true],["unknown config key",400,false,true,true]]
+        x (init) each invalid config is a 400 with the prefix, names its cause and creates nothing -- expected [["dotted sessionEnv key",400,true,true,true],["CLAUDE_CONFIG_DIR sessionEnv key",400,true,true,true],["unknown config key",400,true,true,true]] got [["dotted sessionEnv key",400,false,true,true],["CLAUDE_CONFIG_DIR sessionEnv key",400,false,true,true],["unknown config key",400,false,true,true]]
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:4252) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,398 @@
+[
+ {
+  "id": "m3001-profile-boot-backfill-overwrites-a-stored-base",
+  "firstPass": "killed",
+  "scenario": "rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot",
+  "check": "(8) a second boot never overwrites a stored base -- expected [\"CUSTOM BASE\",[true,true,true]] got [\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused chang",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(8) a second boot never overwrites a stored base -- expected [\"CUSTOM BASE\",[true,true,true]] got [\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused chang",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(8) a second boot never overwrites a stored base -- expected [\"CUSTOM BASE\",[true,true,true]] got [\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused chang",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3002-widening-misses-allowed-tools",
+  "firstPass": "killed",
+  "scenario": "rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one",
+  "check": "(A) L72: the single read answers 200 with the written content and the vectors [\"allowed-tools\"] -- expected [200,\"pw-72\",\"---\\nname: x\\nallowed-tools: Bash(*)\\n---\\nbody\\n\",[\"allowed-tools\"]] got [200",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) L72: the single read answers 200 with the written content and the vectors [\"allowed-tools\"] -- expected [200,\"pw-72\",\"---\\nname: x\\nallowed-tools: Bash(*)\\n---\\nbody\\n\",[\"allowed-tools\"]] got [200",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) L72: the single read answers 200 with the written content and the vectors [\"allowed-tools\"] -- expected [200,\"pw-72\",\"---\\nname: x\\nallowed-tools: Bash(*)\\n---\\nbody\\n\",[\"allowed-tools\"]] got [200",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3003-widening-ignores-flow-mapping-keys",
+  "firstPass": "killed",
+  "scenario": "rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one",
+  "check": "(A) L108: the single read answers 200 with the written content and the vectors [\"allowed-tools\",\"frontmatter-unrecognized\"] -- expected [200,\"pw-108\",\"---\\n{allowed-tools: Bash(*), name: x}\\n---\\nbody",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) L108: the single read answers 200 with the written content and the vectors [\"allowed-tools\",\"frontmatter-unrecognized\"] -- expected [200,\"pw-108\",\"---\\n{allowed-tools: Bash(*), name: x}\\n---\\nbody",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) L108: the single read answers 200 with the written content and the vectors [\"allowed-tools\",\"frontmatter-unrecognized\"] -- expected [200,\"pw-108\",\"---\\n{allowed-tools: Bash(*), name: x}\\n---\\nbody",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3004-widening-inline-shell-ignores-the-backtick-lookbehind",
+  "firstPass": "killed",
+  "scenario": "rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one",
+  "check": "(A) L124: the single read answers 200 with the written content and the vectors [] -- expected [200,\"pw-124\",\"---\\nname: x\\ndescription: d\\n---\\nsee `!`x`` here\\n\",\"ABSENT\"] got [200,\"pw-124\",\"---\\nnam",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) L124: the single read answers 200 with the written content and the vectors [] -- expected [200,\"pw-124\",\"---\\nname: x\\ndescription: d\\n---\\nsee `!`x`` here\\n\",\"ABSENT\"] got [200,\"pw-124\",\"---\\nnam",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) L124: the single read answers 200 with the written content and the vectors [] -- expected [200,\"pw-124\",\"---\\nname: x\\ndescription: d\\n---\\nsee `!`x`` here\\n\",\"ABSENT\"] got [200,\"pw-124\",\"---\\nnam",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3005-widening-fenced-shell-needs-a-line-start",
+  "firstPass": "killed",
+  "scenario": "rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one",
+  "check": "(A) L117: the single read answers 200 with the written content and the vectors [\"shell-fenced\"] -- expected [200,\"pw-117\",\"---\\nname: x\\ndescription: d\\n---\\nbody\\n\\n    ```!\\n    cmd\\n    ```\\n\",[\"sh",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) L117: the single read answers 200 with the written content and the vectors [\"shell-fenced\"] -- expected [200,\"pw-117\",\"---\\nname: x\\ndescription: d\\n---\\nbody\\n\\n    ```!\\n    cmd\\n    ```\\n\",[\"sh",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) L117: the single read answers 200 with the written content and the vectors [\"shell-fenced\"] -- expected [200,\"pw-117\",\"---\\nname: x\\ndescription: d\\n---\\nbody\\n\\n    ```!\\n    cmd\\n    ```\\n\",[\"sh",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3006-widening-field-is-an-empty-array-when-clean",
+  "firstPass": "killed",
+  "scenario": "rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one",
+  "check": "(A) L114: the single read answers 200 with the written content and the vectors [] -- expected [200,\"pw-114\",\"---\\nname: x, hooks: not a key\\ndescription: d\\n---\\nbody\\n\",\"ABSENT\"] got [200,\"pw-114\",\"-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) L114: the single read answers 200 with the written content and the vectors [] -- expected [200,\"pw-114\",\"---\\nname: x, hooks: not a key\\ndescription: d\\n---\\nbody\\n\",\"ABSENT\"] got [200,\"pw-114\",\"-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) L114: the single read answers 200 with the written content and the vectors [] -- expected [200,\"pw-114\",\"---\\nname: x, hooks: not a key\\ndescription: d\\n---\\nbody\\n\",\"ABSENT\"] got [200,\"pw-114\",\"-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3007-widening-leading-byte-order-mark-is-never-split",
+  "firstPass": "killed",
+  "scenario": "rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one",
+  "check": "(A) L415: the single read answers 200 with the written content and the vectors [\"frontmatter-unrecognized\"] -- expected [200,\"pw-415\",\"﻿---\\n? weird-key\\n: value\\n---\\nbody\\n\",[\"frontmatter-unrecogniz",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) L415: the single read answers 200 with the written content and the vectors [\"frontmatter-unrecognized\"] -- expected [200,\"pw-415\",\"﻿---\\n? weird-key\\n: value\\n---\\nbody\\n\",[\"frontmatter-unrecogniz",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) L415: the single read answers 200 with the written content and the vectors [\"frontmatter-unrecognized\"] -- expected [200,\"pw-415\",\"﻿---\\n? weird-key\\n: value\\n---\\nbody\\n\",[\"frontmatter-unrecogniz",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3008-widening-single-read-omits-the-field",
+  "firstPass": "killed",
+  "scenario": "rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one",
+  "check": "(A) L72: the single read answers 200 with the written content and the vectors [\"allowed-tools\"] -- expected [200,\"pw-72\",\"---\\nname: x\\nallowed-tools: Bash(*)\\n---\\nbody\\n\",[\"allowed-tools\"]] got [200",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) L72: the single read answers 200 with the written content and the vectors [\"allowed-tools\"] -- expected [200,\"pw-72\",\"---\\nname: x\\nallowed-tools: Bash(*)\\n---\\nbody\\n\",[\"allowed-tools\"]] got [200",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) L72: the single read answers 200 with the written content and the vectors [\"allowed-tools\"] -- expected [200,\"pw-72\",\"---\\nname: x\\nallowed-tools: Bash(*)\\n---\\nbody\\n\",[\"allowed-tools\"]] got [200",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ },
+ {
+  "id": "m3009-widening-list-omits-the-field",
+  "firstPass": "killed",
+  "scenario": "rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one",
+  "check": "(A) L72: the list row carries the same vectors -- expected [\"allowed-tools\"] got \"ABSENT\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) L72: the list row carries the same vectors -- expected [\"allowed-tools\"] got \"ABSENT\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) L72: the list row carries the same vectors -- expected [\"allowed-tools\"] got \"ABSENT\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bfdf504d1e69e2f5bbea6cb7f723c1f1592f0fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T14:12:42.641Z"
+ }
+]

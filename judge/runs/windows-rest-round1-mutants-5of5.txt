@@ -1,0 +1,9 @@
+OK   m1031-task-position-never-validated  exit=1  killed by rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite: x position "abc" is a 400 -- expected 400 got 200  3s
+BAD  m1032-human-task-save-ignores-the-supplied-version  exit=0  SURVIVED  4s
+OK   m1033-task-delete-ignores-a-live-worker  exit=1  killed by rest-task-delete-refuses-a-card-with-a-live-worker: x a card with a live worker bound is refused -- expected [400,true] got [200,false]  10s
+OK   m1034-board-without-a-default-landing-column-accepted  exit=1  killed by rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys: x no default-landing column is refused 400 naming the layout -- 200 {"id":"65cbffe1-e627-4ba3-915b-e3474daeb6b2","name":"p-10388-mwkhsur0-1","repoPath  3s
+OK   m1035-board-without-a-terminal-column-accepted  exit=1  killed by rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys: x no terminal column is refused 400 naming the layout -- 200 {"id":"8779d11c-e8e4-4360-bd0b-1ba7f5ebb1ec","name":"p-22008-mwkhsyqr-1","repoPath":"<hom  4s
+OK   m1036-board-with-a-repeated-column-key-accepted  exit=1  killed by rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys: x a repeated key is refused 400 naming the layout -- 200 {"id":"ccd48c0e-c283-43f5-9bb4-964802c387f7","name":"p-7700-mwkht1yl-1","repoPath":"<home>\\A  3s
+OK   m1037-board-with-a-repeated-optional-role-accepted  exit=1  killed by rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys: x a repeated review role is refused 400 naming the layout -- 200 {"id":"a63d49b8-2fec-4b40-8db1-598306502f93","name":"p-4284-mwkht5di-1","repoPath":"<  3s
+
+6/7 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=4165940KB min=2621440KB waited=1s at 2026-12-01T15:24:20.556Z
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!
+OK   m3876-a-stale-key-latch-of-a-path-that-does-not-resolve-is-migrated-over-a-degraded-key-s-file  exit=1  killed (FIRST-PASS, unconfirmed) by merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second: x (boot) D's own file is byte for byte as planted -- expected "{\n  \"repoPath\": \"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-CiFBwh\",\n  \"branch\":  5s
+
+1/1 mutants killed FIRST-PASS ONLY (NOT confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!
+EXIT=0

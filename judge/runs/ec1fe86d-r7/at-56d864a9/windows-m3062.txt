@@ -1,0 +1,4 @@
+OK   m3062-the-fyi-block-header-counts-one-notice-too-many  exit=1  killed (rule-3 confirmed) by pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn: x (rides) the ordinary turn starts with the block header counting one held notice -- [loom:fyi, no action needed] 2 background notice(s) held until th  205s
+OK   m3063-the-fyi-block-follows-the-turns-own-text  exit=1  killed (rule-3 confirmed) by pty-held-fyi-wakes-no-turn-and-rides-the-next-ordinary-turn-first-with-the-real-text-last-but-never-a-slash-command-turn: x (rides) the ordinary turn starts with the block header counting one held notice -- ORD-40824-mwzd2dkd-3  123s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

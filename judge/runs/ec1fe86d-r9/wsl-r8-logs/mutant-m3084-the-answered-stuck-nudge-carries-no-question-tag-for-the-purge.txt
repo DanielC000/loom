@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-question-pull-drops-the-answered-stuck-re-nudge-still-queued-for-a-busy-manager-and-keeps-an-unrelated-queued-entry  a busy manager holding the watchdog's re-nudge of a stuck answered question and an unrelated human line loses the re-nudge when it pulls that question, keeps the human line byte for byte, and is never told to pull the question afterwards  (8 checks, 58004ms)
+        x only the human line is still queued, byte for byte: the re-nudge of the consumed question is gone -- expected ["UNRELATED-35635-MX2U9EF6-2"] got ["UNRELATED-35635-MX2U9EF6-2","[loom:answered-stuck] Your decision \"Stuck decision?\" was answered a while ago but you haven't pulled it — call question_pull to fetch it."]
+        x the manager was never told to pull the question after it had -- expected 0 got 1
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:35635) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-question-pull-drops-the-answered-stuck-re-nudge-still-queued-for-a-busy-manager-and-keeps-an-unrelated-queued-entry: kept /tmp/judge-failures/pty-question-pull-drops-the-answered-stuck-re-nudge-still-queued-for-a-busy-mana-1796017232833.log
+
+EXIT=1

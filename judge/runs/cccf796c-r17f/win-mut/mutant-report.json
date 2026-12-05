@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3813-an-open-alert-needs-no-unresolved-kind",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-a-stranded-across-restart-record-naming-the-real-successor-is-not-an-open-alert",
+  "check": "no resolved event exists and the stranded record is untouched -- expected [0,1] got [1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no resolved event exists and the stranded record is untouched -- expected [0,1] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no resolved event exists and the stranded record is untouched -- expected [0,1] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dabf9c9d5c473b58765135507673218538f62dba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3838-a-settle-files-resolved-without-an-open-alert-after-a-reclaim",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-a-clean-recycle-after-a-reclaimed-halted-episode-files-no-unresolved-and-no-resolved",
+  "check": "no unresolved or resolved event names the new successor and the earlier recovered record is still the only one -- expected [0,0,1,null] got [0,1,1,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no unresolved or resolved event names the new successor and the earlier recovered record is still the only one -- expected [0,0,1,null] got [0,1,1,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no unresolved or resolved event names the new successor and the earlier recovered record is still the only one -- expected [0,0,1,null] got [0,1,1,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dabf9c9d5c473b58765135507673218538f62dba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ }
+]

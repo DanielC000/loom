@@ -1,0 +1,8 @@
+free KB before: 3825908; tip 80ddd4ac
+OK   m234-batch-may-have-landed-wording  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch  546s
+OK   m3521-batch-quarantine-fallback-reason-is-generic  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch  327s
+OK   m3522-batch-not-started-candidate-reported-started  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch  328s
+OK   m3531-batch-settle-note-lists-candidates-reversed  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch  328s
+OK   m3534-batch-settle-note-swaps-the-candidates-reasons  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-candidate-commit-raise: x the candidates are listed in the order the batch was given them: the first, whose commit was killed, names that commit, and the second carries the a  498s
+
+5/5 mutants killed (rule-3 confirmed) [5 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

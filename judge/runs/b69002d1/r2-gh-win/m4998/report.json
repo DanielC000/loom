@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4998-boot-fleet-resume-files-a-claim-refusal-as-a-failure",
+  "firstPass": "killed",
+  "scenario": "db-task-claim-a-boot-fleet-resume-skips-a-worker-whose-task-another-resumed-worker-holds-without-filing-it-as-a-failure",
+  "check": "the one failure the boot filed names the third worker only, not the exited worker held back by the claim -- expected [\"5a313e33-30b3-48b3-8bd7-85332e9ec048\"] got [\"4cf80e14-c877-43a1-8ea5-3d9e08db13f1\",\"5a313e33-30b3-48b3-8bd7-85332e9ec048\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the one failure the boot filed names the third worker only, not the exited worker held back by the claim -- expected [\"e04e6375-f550-4d61-8ceb-8d1cb427ab0a\"] got [\"bfd45a58-c3fc-47d9-af0b-91b3a56780cb\",\"e04e6375-f550-4d61-8ceb-8d1cb427ab0a\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the one failure the boot filed names the third worker only, not the exited worker held back by the claim -- expected [\"b808dbd3-dd53-4f3c-a536-99c09107d336\"] got [\"4ef1f0d5-3806-4d43-b50c-e895e00f1993\",\"b808dbd3-dd53-4f3c-a536-99c09107d336\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "923222532bd8f445597acf4db80e0cce320498bb",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T13:01:01.394Z"
+ }
+]

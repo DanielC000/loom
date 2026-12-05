@@ -1,0 +1,165 @@
+RAM-GATE FreePhysicalMemory=2601324KB min=524288KB waited=1s at 2026-12-05T20:22:03.505Z
+# MemAvailable=11477744kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 2705740a2a5f7b48505032fb525a918396673c33
+# leg: mutantsscn  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 21fb05e74d378d36de7d23e9513af10e50075ab7
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 66efcb6986c10e2308d1c364c6b2c6d135ff0b165edf7ea19109543a1aa72067
+== control (unmutated): scenarios project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override  ran=9 failed=0
+== m5115 a-missing-name-is-not-refused-first  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  js_falsy(b.get("name")) || (repo_path.is_none() && vault_path.is_none())
++  (repo_path.is_none() && vault_path.is_none())
+m5115 SURVIVED ran=9
+== m5116 a-vault-only-create-asks-for-a-repo  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  p.is_dir(&v)
++  p.is_git_repo(&v)
+m5116 KILLED ran=9 failed=1
+FAIL  rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string  the project PATCH trims a name, unbinds a repo-bound project's vault with an empty vaultPat
+        x (setup) a project created with only a vault path is vault-only -- expected true got undefined
+        x (A2) unbinding the vault of a vault-only project is refused with its message -- expected [400,{"error":"cannot unbind the vault of a vault-only project (it has no separate repoPath) — archive it instead"}] got [404,{"error":"project not found"}]
+        x (A2) a PATCH that omits vaultPath leaves the vault-only project's vault untouched -- expected [200,null] got [404,null]
+== m5117 a-code-create-asks-only-for-a-directory  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  p.is_git_repo(&repo)
++  p.is_dir(&repo)
+m5117 KILLED ran=9 failed=1
+FAIL  rest-project-create-validation  project create rejects missing name, non-git and missing repo  (4 checks, 23ms)
+        x not a git repo -> HTTP 400 -- got 201: {"id":"87d239c4-6979-4130-b7d1-cdbc94786877","name":"n","repoPath":"<home>/loom-judge/r-cc7649ae-s1/t/lj-A7ZDik/u","vaultPath":"","config":{},"createdAt":"2026-12-05T20:25:29.321Z","archivedAt":null,"reserved":false,"referenceRepos":[],"noGateByDesign
+        x error text names the git requirement -- {"id":"87d239c4-6979-4130-b7d1-cdbc94786877","name":"n","repoPath":"<home>/loom-judge/r-cc7649ae-s1/t/lj-A7ZDik/u","vaultPath":"","config":{},"createdAt":"2026-12-05T20:25:29.321Z","archivedAt":null,"reserved":false,"referenceRepos":[],"noGateByDesig
+== m5118 a-vault-only-create-is-not-an-intentional-pairing  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  pairing_is_intentional: vault_only,
++  pairing_is_intentional: false,
+m5118 SURVIVED ran=9
+== m5119 create-pins-no-registry-entry  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  pinned.extend(paths_of(&checked.repos));
++  let _ = &checked.repos;
+m5119 KILLED ran=9 failed=1
+FAIL  db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin  creating a project pins the real top level of its primary repo and of each extra repo at bind time, without a pin for a repo t
+        x an extra repo is pinned too, under its own key -- expected ["bind","397f5eee-e543-4acc-871a-92b0100da0ef","extra"] got [null,null,null]
+        x the project's index names each repo key and its bound path -- expected ["extra","primary"] got ["primary"]
+== m5120 create-walks-no-primary-repo  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  let mut pinned = vec![final_repo.clone()];
++  let mut pinned: Vec<String> = Vec::new();
+m5120 KILLED ran=9 failed=1
+FAIL  db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin  creating a project pins the real top level of its primary repo and of each extra repo at bind time, without a pin for a repo t
+        x the primary repo is pinned at bind time, with its owner and where the pin came from -- expected ["bind","af848d9c-2a1f-4954-94ff-12a118e1470d","primary","string","string"] got [null,null,null,"undefined","undefined"]
+        x the project's index names each repo key and its bound path -- expected ["extra","primary"] got ["extra"]
+        x the other project is pinned on its own -- expected ["638e8879-e744-4bfb-b118-d41e3ae92ad6","primary"] got [null,null]
+        x the other project's pin survives -- expected ["638e8879-e744-4bfb-b118-d41e3ae92ad6",1] got [null,0]
+== m5121 create-answers-200  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  Ok((StatusCode::CREATED, Json(body)).into_response())
++  Ok((StatusCode::OK, Json(body)).into_response())
+m5121 KILLED ran=9 failed=8
+FAIL  project-rename-archive-restore  PATCH renames a project, archive hides it into the archived list, restore brings it back, and unknown ids are 404  (0 checks, 265ms)
+FAIL  db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys  permanently deleting a project that has landed commits succeeds and removes its ledger rows and every mainline app_meta key it own
+FAIL  db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin  creating a project pins the real top level of its primary repo and of each extra repo at bind time, without a pin for a repo t
+        x (A2) an eleven-hex key is created, 201 -- expected 201 got 200
+        x (A3) a thirteen-hex key is created, 201 -- expected 201 got 200
+        x (A4) a twelve-character non-hex key is created, 201 -- expected 201 got 200
+        x (A5 setup) the project to patch is created -- expected 201 got 200
+== m5122 a-pin-conflict-is-a-400  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  ApiError::new(ErrorKind::Conflict, text).into()
++  ApiError::new(ErrorKind::Invalid, text).into()
+m5122 SURVIVED ran=9
+== m5123 a-reserved-project-may-be-rebound  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  if p.reserved {
++  if false {
+m5123 SURVIVED ran=9
+== m5124 a-blank-name-or-repo-is-accepted  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  Some(Value::String(s)) if !non_blank || !js_trim(s).is_empty() => Ok(Some(s)),
++  Some(Value::String(s)) => Ok(Some(s)),
+m5124 KILLED ran=9 failed=2
+FAIL  project-rename-archive-restore  PATCH renames a project, archive hides it into the archived list, restore brings it back, and unknown ids are 404  (16 checks, 302ms)
+FAIL  rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string  the project PATCH trims a name, unbinds a repo-bound project's vault with an empty vaultPat
+        x an empty name is refused -> HTTP 400 -- got 200: {"id":"c55f94e6-43a1-4848-ab87-f01f77fb4855","name":"","repoPath":"<home>/loom-judge/r-cc7649ae-s1/t/ljr-lvX2Cr","vaultPath":"","config":{},"createdAt":"2026-12-05T20:30:07.246Z","archivedAt":null,"reserved":false,"referenceRepos":[],"noGate
+        x with the reason -- expected {"error":"name must be a non-empty string"} got {"id":"c55f94e6-43a1-4848-ab87-f01f77fb4855","name":"","repoPath":"<home>/loom-judge/r-cc7649ae-s1/t/ljr-lvX2Cr","vaultPath":"","config":{},"createdAt":"2026-12-05T20:30:07.246Z","archivedAt":null,"reserved":false,
+        x the refused rename changed nothing -- expected "renamed-by-judge" got ""
+        x (A) a blank name is refused with its message -- expected [400,{"error":"name must be a non-empty string"}] got [200,{"id":"f5b044fb-70d6-4c1e-b7ad-ad3ae6fc28e8","name":"","repoPath":"<home>/loom-judge/r-cc7649ae-s1/t/ljr-hEY59f","vaultPath":"<home>/loom-judge/r-cc7649ae-s1/t/ljv-vvoCG3","c
+== m5125 a-patched-name-is-not-trimmed  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  .map(|n| js_trim(n).to_owned())
++  .map(|n| n.to_owned())
+m5125 KILLED ran=9 failed=1
+FAIL  rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string  the project PATCH trims a name, unbinds a repo-bound project's vault with an empty vaultPat
+        x (A) a PATCH name is stored trimmed and leaves the vault and the repo as they were -- expected [200,"Renamed project","<home>/loom-judge/r-cc7649ae-s1/t/ljv-mr3Z6G","<home>/loom-judge/r-cc7649ae-s1/t/ljr-b32xmD"] got [200,"  Renamed project  ","<home>/loom-judge/r-cc7649ae-s1/t/ljv-mr3Z6G",
+        x (A2) and the project list reads the same, so the unbind was stored -- expected ["","<home>/loom-judge/r-cc7649ae-s1/t/ljr-b32xmD","Renamed project"] got ["","<home>/loom-judge/r-cc7649ae-s1/t/ljr-b32xmD","  Renamed project  "]
+== m5126 a-rebind-is-not-rechecked-against-the-registry  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  if (w.repo_path.is_some() || vault.is_some()) && !p.repos.is_empty() {
++  if false {
+m5126 SURVIVED ran=9
+== m5127 the-patch-triple-check-never-runs  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  if w.repo_path.is_some() || vault.is_some() || registry.value.is_some() {
++  if false {
+m5127 SURVIVED ran=9
+== m5128 the-patch-drops-the-registry  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-          repos: registry.value.clone(),
++          repos: None,
+m5128 KILLED ran=9 failed=1
+FAIL  rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one  a repos entry key of exactly twelve hex characters is a 400 with the task-worktree-key message on create and on a PATCH t
+        x (A5) the stored key is kept and now carries the new field -- expected [["deadbeef1234"],"npm test"] got [["deadbeef1234"],null]
+== m5129 the-patch-drops-the-vault  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-          vault_path: vault.clone(),
++          vault_path: None,
+m5129 KILLED ran=9 failed=1
+FAIL  rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string  the project PATCH trims a name, unbinds a repo-bound project's vault with an empty vaultPat
+        x (A2) an empty vaultPath unbinds the vault of a repo-bound project and keeps its repo -- expected [200,"","<home>/loom-judge/r-cc7649ae-s1/t/ljr-gsOrgK"] got [200,"<home>/loom-judge/r-cc7649ae-s1/t/ljv-EwXlBY","<home>/loom-judge/r-cc7649ae-s1/t/ljr-gsOrgK"]
+        x (A2) and the project list reads the same, so the unbind was stored -- expected ["","<home>/loom-judge/r-cc7649ae-s1/t/ljr-gsOrgK","Renamed project"] got ["<home>/loom-judge/r-cc7649ae-s1/t/ljv-EwXlBY","<home>/loom-judge/r-cc7649ae-s1/t/ljr-gsOrgK","Renamed project"]
+== m5130 the-patch-drops-the-repo  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-          repo_path: w.repo_path.clone(),
++          repo_path: None,
+m5130 KILLED ran=9 failed=1
+FAIL  db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows  re-patching a project's repo path to the same path keeps its landed-commit ledger rows, rebinding it to a different repo deletes that
+        x the primary repo's rows are gone, the extra repo's and the sibling project's stay -- expected [0,1,1] got [1,1,1]
+== m5131 the-patch-drops-noGateByDesign  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-          no_gate_by_design: no_gate,
++          no_gate_by_design: None,
+m5131 SURVIVED ran=9
+== m5132 the-patch-drops-denyGlobs  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-          deny_globs,
++          deny_globs: None,
+m5132 SURVIVED ran=9
+== m5133 the-patch-drops-referenceRepos  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-          reference_repos,
++          reference_repos: None,
+m5133 SURVIVED ran=9
+== m5134 a-rebind-is-not-walked  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  let mut pinned: Vec<String> = w.repo_path.iter().cloned().collect();
++  let mut pinned: Vec<String> = Vec::new();
+m5134 SURVIVED ran=9
+== m5135 the-stale-prompt-list-is-always-empty  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  body["staleStartupPrompts"] = Value::Array(stale);
++  body["staleStartupPrompts"] = Value::Array(Vec::new());
+m5135 SURVIVED ran=9
+== m5136 a-vault-only-patch-is-not-an-intentional-pairing  file=crates/loom-gateway/src/project_write_routes.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  (state.projects.probe.clone(), p.vault_only);
++  (state.projects.probe.clone(), false);
+m5136 SURVIVED ran=9
+== m5137 project-create-needs-no-human-secret  file=crates/loom-gateway/src/lib.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  Tier::Human, Verb::Post, "/api/projects", project_write_routes::create
++  Tier::Public, Verb::Post, "/api/projects", project_write_routes::create
+m5137 KILLED ran=9 failed=9
+FAIL  project-rename-archive-restore  PATCH renames a project, archive hides it into the archived list, restore brings it back, and unknown ids are 404  (0 checks, 210ms)
+FAIL  db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys  permanently deleting a project that has landed commits succeeds and removes its ledger rows and every mainline app_meta key it own
+FAIL  db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin  creating a project pins the real top level of its primary repo and of each extra repo at bind time, without a pin for a repo t
+        ! Error: daemon exited early ({"code":101,"sig":null}):  | thread 'main' (2760593) panicked at crates/loom-gateway/src/tier.rs:162:9: | /api/projects: a non-GET /api/ route must be Tier::Human (decision 9ccedbee) | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        ! Error: daemon exited early ({"code":101,"sig":null}):  | thread 'main' (2760615) panicked at crates/loom-gateway/src/tier.rs:162:9: | /api/projects: a non-GET /api/ route must be Tier::Human (decision 9ccedbee) | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        ! Error: daemon exited early ({"code":101,"sig":null}):  | thread 'main' (2760630) panicked at crates/loom-gateway/src/tier.rs:162:9: | /api/projects: a non-GET /api/ route must be Tier::Human (decision 9ccedbee) | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+        ! Error: daemon exited early ({"code":101,"sig":null}):  | thread 'main' (2760645) panicked at crates/loom-gateway/src/tier.rs:162:9: | /api/projects: a non-GET /api/ route must be Tier::Human (decision 9ccedbee) | note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+== m5138 project-patch-needs-no-human-secret  file=crates/loom-gateway/src/lib.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  Tier::Human, Verb::Patch, "/api/projects/{id}", project_write_routes::update
++  Tier::Public, Verb::Patch, "/api/projects/{id}", project_write_routes::update
+m5138 KILLED ran=9 failed=9
+FAIL  project-rename-archive-restore  PATCH renames a project, archive hides it into the archived list, restore brings it back, and unknown ids are 404  (0 checks, 211ms)
+FAIL  db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys  permanently deleting a project that has landed commits succeeds and removes its ledger rows and every mainline app_meta key it own
+FAIL  db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin  creating a project pins the real top level of its primary repo and of each extra repo at bind time, without a pin for a repo t
+        ! Error: daemon exited early ({"code":101,"sig":null}):  | thread 'main' (2762296) panicked at crates/loom-gateway/src/tier.rs:162:9: | /api/projects/{id}: a non-GET /api/ route must be Tier::Human (decision 9ccedbee) | note: run with `RUST_BACKTRACE=1` environment variable to display a back
+        ! Error: daemon exited early ({"code":101,"sig":null}):  | thread 'main' (2762318) panicked at crates/loom-gateway/src/tier.rs:162:9: | /api/projects/{id}: a non-GET /api/ route must be Tier::Human (decision 9ccedbee) | note: run with `RUST_BACKTRACE=1` environment variable to display a back
+        ! Error: daemon exited early ({"code":101,"sig":null}):  | thread 'main' (2762333) panicked at crates/loom-gateway/src/tier.rs:162:9: | /api/projects/{id}: a non-GET /api/ route must be Tier::Human (decision 9ccedbee) | note: run with `RUST_BACKTRACE=1` environment variable to display a back
+        ! Error: daemon exited early ({"code":101,"sig":null}):  | thread 'main' (2762348) panicked at crates/loom-gateway/src/tier.rs:162:9: | /api/projects/{id}: a non-GET /api/ route must be Tier::Human (decision 9ccedbee) | note: run with `RUST_BACKTRACE=1` environment variable to display a back
+== m5139 a-symlinked-dot-git-is-a-toplevel  file=crates/loom-gateway/src/project_validate/probe.rs  scenarios=project-rename-archive-restore,db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys,db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin,db-rebinding-a-repo-path-purges-only-that-repos-ledger-rows,rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one,rest-project-patch-edits-the-vault-path-and-refuses-a-vault-only-unbind-a-blank-name-and-a-non-string,rest-project-create-validation,rest-project-lifecycle,rest-project-config-override
+-  if meta.file_type().is_symlink() {
++  if false {
+m5139 SURVIVED ran=9
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 21fb05e74d378d36de7d23e9513af10e50075ab7
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 66efcb6986c10e2308d1c364c6b2c6d135ff0b165edf7ea19109543a1aa72067
+EXIT=0

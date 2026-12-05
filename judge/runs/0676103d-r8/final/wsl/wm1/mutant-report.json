@@ -1,0 +1,706 @@
+[
+ {
+  "id": "m2979-a-moved-latch-no-longer-keeps-the-parent-key-it-was-filed-under",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own",
+  "check": "(boot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected [\"940a8bf710d4ce38f754fc0e\",\"ca7d5ceb06a6fc5acf460b4d\"] got [\"940a8bf710d4ce38f754fc0e\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected [\"394ebc1dffa7f925901e7db0\",\"52b39939a35e8abe9da90cca\"] got [\"52b39939a35e8abe9da90cca\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected [\"2ab5754624565b8291af230e\",\"bc16dda9f77d509bf2bcfcb5\"] got [\"2ab5754624565b8291af230e\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3127-every-boot-copies-each-safety-copy-an-earlier-boot-left-to-a-new-name",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-an-unregistered-repository",
+  "check": "(bounded) there is never more than one safety copy after a boot -- expected [] got [2,4,8,16,32]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(bounded) there is never more than one safety copy after a boot -- expected [] got [2,4,8,16,32]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(bounded) there is never more than one safety copy after a boot -- expected [] got [2,4,8,16,32]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3116-a-safety-copy-of-a-latch-is-never-written-before-it-is-rewritten",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-an-unregistered-repository",
+  "check": "(layout) after every boot exactly one safety copy exists and the stale-named latch has been moved away -- expected [] got [[0,true],[0,true],[0,true],[0,true],[0,true],[0,true]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(layout) after every boot exactly one safety copy exists and the stale-named latch has been moved away -- expected [] got [[0,true],[0,true],[0,true],[0,true],[0,true],[0,true]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(layout) after every boot exactly one safety copy exists and the stale-named latch has been moved away -- expected [] got [[0,true],[0,true],[0,true],[0,true],[0,true],[0,true]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3117-a-safety-copy-left-by-an-earlier-boot-is-never-read-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-an-unregistered-repository",
+  "check": "(listed) the same repositories are listed after every boot: the missing folders, and the enclosing repository too when it is not registered -- expected [\"[\\\"/tmp/ljr-tG3WPm\\\",\\\"/tmp/ljr-tG3WPm/gone-su",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(listed) the same repositories are listed after every boot: the missing folders, and the enclosing repository too when it is not registered -- expected [\"[\\\"/tmp/ljr-SI6wc6\\\",\\\"/tmp/ljr-SI6wc6/gone-su",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(listed) the same repositories are listed after every boot: the missing folders, and the enclosing repository too when it is not registered -- expected [\"[\\\"/tmp/ljr-nNQXU2\\\",\\\"/tmp/ljr-nNQXU2/gone-su",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3118-a-written-latch-no-longer-records-the-list-of-other-keys-it-is-armed-at",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots",
+  "check": "(promoted) the promoted final of the single temp file still records the missing repository's key, not its own, in the scalar field and in the list field -- expected [\"/tmp/judge-r8-w1-oneTmp-h\",[\"/tmp",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(promoted) the promoted final of the single temp file still records the missing repository's key, not its own, in the scalar field and in the list field -- expected [\"/tmp/judge-r8-w1-oneTmp-h\",[\"/tmp",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(promoted) the promoted final of the single temp file still records the missing repository's key, not its own, in the scalar field and in the list field -- expected [\"/tmp/judge-r8-w1-oneTmp-h\",[\"/tmp",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3126-a-leftover-temp-latch-is-not-armed-at-the-other-keys-it-records",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots",
+  "check": "(boot, oneTmp) the latch is listed once, armed at its own key and at the key of each missing repository it records -- expected [1,[\"3bc643b8a5448e372e436b38\",\"58adaba60bb1eca7959ee69d\"]] got [1,[\"3bc6",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot, oneTmp) the latch is listed once, armed at its own key and at the key of each missing repository it records -- expected [1,[\"58adaba60bb1eca7959ee69d\",\"b834cfa2929584181fdd7eb2\"]] got [1,[\"b834",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot, oneTmp) the latch is listed once, armed at its own key and at the key of each missing repository it records -- expected [1,[\"46fb18e1c46550789d2cd763\",\"58adaba60bb1eca7959ee69d\"]] got [1,[\"46fb",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3122-a-stale-claim-on-another-registered-repository-s-key-is-no-longer-declined-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-genuine-one-is-read-first",
+  "check": "(boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [[\"/tmp/ljr-S9kguQ\",\"/tmp/ljr-bsSiGH\"],[\"5da9a64b18421e0318131e53\"],[\"e72887dd46a8237fe87b",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [[\"/tmp/ljr-N1CfZc\",\"/tmp/ljr-guUqpi\"],[\"1fc7a58451c36358f99c3753\"],[\"b39135013980e7bbfc58",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [[\"/tmp/ljr-kfQ0nN\",\"/tmp/ljr-pMq9Kr\"],[\"138d6e6f0159fa9a73bcc1f7\"],[\"ab7e6f01de962f24026a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3123-a-genuine-latch-no-longer-evicts-a-stale-claim-on-its-key-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-contaminated-latch-and-a-genuine-latch-of-two-registered-repositories-apart-when-the-contaminated-one-is-read-first",
+  "check": "(boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [[\"/tmp/ljr-1h0zg1\",\"/tmp/ljr-Dodlvq\"],[\"f958dc829071413263c638ee\"],[\"71549e3033d9ac51b0b6",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [[\"/tmp/ljr-NmKdKI\",\"/tmp/ljr-O5r8R5\"],[\"9f8d28ea350646b67819a103\"],[\"2ee35d5c2f6bf906d916",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) both repositories are listed once, F armed at its own key alone and Y at its own key alone -- expected [[\"/tmp/ljr-DfSd5u\",\"/tmp/ljr-OLyM0X\"],[\"cb3be413b4ea554ac0cef4a9\"],[\"3a5588d9147654f770f0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3124-two-genuine-claims-on-one-key-no-longer-union-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-the-latch-of-a-folder-that-lost-its-repository-into-its-enclosing-repository-latch-so-both-stay-held",
+  "check": "(boot) one entry is listed, for S or for R, armed at R's key and still at the old key S's latch was filed under -- expected [1,true,[\"890ca4d47359f8b85c9c6c6f\",\"d2afeec646e146cd405ff3e7\"]] got [2,true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) one entry is listed, for S or for R, armed at R's key and still at the old key S's latch was filed under -- expected [1,true,[\"21e15a6e51eeeac3b4d2b8a9\",\"430488e0a1a52e114847ee78\"]] got [2,true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) one entry is listed, for S or for R, armed at R's key and still at the old key S's latch was filed under -- expected [1,true,[\"635e1abd46e7b2298fe24c26\",\"ac450533ebacbeab807b6298\"]] got [2,true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3120-a-temp-latch-in-any-name-is-read-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched",
+  "check": "(lax) the record under `.tmp-foo` is not armed: its folder is not listed -- expected undefined got {\"id\":\"1b1cab3b5dfeed710f642eb1\",\"ids\":[\"1b1cab3b5dfeed710f642eb1\"],\"repoPath\":\"/tmp/ljr-suJ7fx/ghost",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(lax) the record under `.tmp-foo` is not armed: its folder is not listed -- expected undefined got {\"id\":\"26024392749f9f8d87b71666\",\"ids\":[\"26024392749f9f8d87b71666\"],\"repoPath\":\"/tmp/ljr-iwsDLx/ghost",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(lax) the record under `.tmp-foo` is not armed: its folder is not listed -- expected undefined got {\"id\":\"9fb39aee76bd354293bff1f8\",\"ids\":[\"9fb39aee76bd354293bff1f8\"],\"repoPath\":\"/tmp/ljr-w61sK0/ghost",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3121-a-safety-temp-latch-is-never-read-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched",
+  "check": "(safety) the record under `.tmp-safety-<pid>-<hex>` is armed: its folder is listed once -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(safety) the record under `.tmp-safety-<pid>-<hex>` is armed: its folder is listed once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(safety) the record under `.tmp-safety-<pid>-<hex>` is armed: its folder is listed once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3119-the-safety-copies-an-earlier-boot-left-are-deleted-before-they-are-read",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-an-unregistered-repository",
+  "check": "(boot 2) every planted token is still in some file -- expected [] got [\"X-tok\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 2) every planted token is still in some file -- expected [] got [\"X-tok\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 2) every planted token is still in some file -- expected [] got [\"X-tok\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m2995-a-main-latch-read-at-boot-is-not-armed-at-the-key-its-own-scalar-field-recorded",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own",
+  "check": "(reboot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected [\"3a740684694180dad2f2ce62\",\"c1bb76981159fd98b8937019\"] got [\"c1bb76981159fd98b8937019\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(reboot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected [\"6f706c797869258cb69dc26d\",\"7016fc5841f3db4a73f08ef3\"] got [\"6f706c797869258cb69dc26d\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(reboot, plain) the latch is armed at the parent's key and at the subfolder's own key -- expected [\"93856186dd586be487dfea94\",\"efa5b7084a63548ea2dd8f31\"] got [\"efa5b7084a63548ea2dd8f31\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3114-a-temp-latch-with-a-non-hex-suffix-is-read-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix",
+  "check": "(zzzz) a lone temp whose suffix is not hex is not armed: the repository is not listed -- expected undefined got {\"id\":\"d5751878a60cb7a791ed08ae\",\"ids\":[\"d5751878a60cb7a791ed08ae\"],\"repoPath\":\"/tmp/ljr",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(zzzz) a lone temp whose suffix is not hex is not armed: the repository is not listed -- expected undefined got {\"id\":\"86b47979189eef248f90f361\",\"ids\":[\"86b47979189eef248f90f361\"],\"repoPath\":\"/tmp/ljr",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(zzzz) a lone temp whose suffix is not hex is not armed: the repository is not listed -- expected undefined got {\"id\":\"3b9b30a2f3ca715e99218b62\",\"ids\":[\"3b9b30a2f3ca715e99218b62\"],\"repoPath\":\"/tmp/ljr",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m3115-two-latches-of-one-repository-are-folded-keeping-only-the-older-tokens",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix",
+  "check": "(survivorFirst) the final latch holds the union of both temp files' tokens -- expected [\"foreign-survivorFirst\",\"shared-survivorFirst\"] got [\"shared-survivorFirst\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(survivorFirst) the final latch holds the union of both temp files' tokens -- expected [\"foreign-survivorFirst\",\"shared-survivorFirst\"] got [\"shared-survivorFirst\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(survivorFirst) the final latch holds the union of both temp files' tokens -- expected [\"foreign-survivorFirst\",\"shared-survivorFirst\"] got [\"shared-survivorFirst\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ },
+ {
+  "id": "m2994-a-list-field-key-that-is-not-a-path-no-longer-counts-as-a-recorded-key",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-refuses-a-clear-by-id-of-a-multi-token-latch-whose-recorded-key-is-another-repository-whether-the-key-is-one-field-or-a-list",
+  "check": "(bogusList) the bare-id clear is refused with the whole text that names the recorded key paths and nothing was cleared -- expected [400,\"latch id 'ce11cbfe566a50b8818a58c6' is ambiguous: it is current",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(bogusList) the bare-id clear is refused with the whole text that names the recorded key paths and nothing was cleared -- expected [400,\"latch id 'e58c4f0d862ec760ec31da0a' is ambiguous: it is current",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(bogusList) the bare-id clear is refused with the whole text that names the recorded key paths and nothing was cleared -- expected [400,\"latch id '7ceb0b6a6afb8406c245787a' is ambiguous: it is current",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27101b66d22387a1f8745ba70b00b478922c34f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:53:57.333Z"
+ }
+]

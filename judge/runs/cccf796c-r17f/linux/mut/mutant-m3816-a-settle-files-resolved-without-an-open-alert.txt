@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-recycle-resolved-an-unresolved-alert-naming-an-unrelated-successor-is-not-resolved-by-a-clean-recycle  a manager whose log holds an unresolved alert naming a successor it never had, and which then recycles cleanly into a real successor that reaches ready, gets no resolved event; the control, the same alert naming the real successor, gets exactly one  (4 checks, 9768ms)
+        x no resolved event exists and the decoy alert is untouched -- expected [0,["afe3d19f-3df2-4ad3-afbc-e764c67bcc64-decoy-successor"],"afe3d19f-3df2-4ad3-afbc-e764c67bcc64"] got [1,["afe3d19f-3df2-4ad3-afbc-e764c67bcc64-decoy-successor"],"afe3d19f-3df2-4ad3-afbc-e764c67bcc64"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:7316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-recycle-resolved-an-unresolved-alert-naming-an-unrelated-successor-is-not-resolved-by-a-clean-recycle: kept /tmp/judge-failures/db-recycle-resolved-an-unresolved-alert-naming-an-unrelated-successor-is-not-res-1796135023813.log
+
+EXIT=1

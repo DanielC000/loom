@@ -1,0 +1,290 @@
+[
+ {
+  "id": "m3661-a-taskless-worker-with-no-engine-session-draws-its-broken-spawn-note-twice",
+  "firstPass": "killed",
+  "scenario": "pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card",
+  "check": "each worker drew exactly one broken-spawn note and no other nudge on the manager -- expected [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\"]] got [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\",\"[loom:worker-spawn-broken]\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "unmutated-red",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each worker drew exactly one broken-spawn note and no other nudge on the manager -- expected [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\"]] got [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\",\"[loom:worker-spawn-broken]\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each worker drew exactly one broken-spawn note and no other nudge on the manager -- expected [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\"]] got [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\",\"[loom:worker-spawn-broken]\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "timeout",
+     "check": null,
+     "error": "Error: timed out waiting for session 386407aa-daae-4fe1-9633-03975f619d01 idle after its kickoff | prompts=0 boots=1 busy=false status=undefined ready=2026-12-01T02:41:06.793Z | sinceBootMs=44605 firs"
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "timeout",
+     "check": null,
+     "error": "Error: timed out waiting for session b0bbb818-7da1-4589-b908-9b8e065a1849 idle after its kickoff | prompts=0 boots=1 busy=true status=undefined ready=2026-12-01T02:42:31.578Z | sinceBootMs=46137 first"
+    }
+   ]
+  },
+  "judgeSha": "d24f22036f1f4f750cac01d5844fbd8d62deffa5",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3662-a-taskless-worker-with-an-engine-session-and-no-first-turn-draws-its-broken-spawn-note-twice",
+  "firstPass": "crash-or-error-only",
+  "scenario": "pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card",
+  "check": null,
+  "error": "Error: timed out waiting for session 359d1234-983a-4759-a4c4-cecc08e92dcc idle after its kickoff | prompts=0 boots=1 busy=false status=undefined ready=2026-12-01T02:44:02.910Z | sinceBootMs=46722 firs",
+  "confirmation": null,
+  "judgeSha": "d24f22036f1f4f750cac01d5844fbd8d62deffa5",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3663-the-idle-classifier-no-longer-leaves-a-usage-capped-worker-out-of-the-managers-unreported-count",
+  "firstPass": "killed",
+  "scenario": "manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absent",
+  "check": "(setup) both managers are still asleep once their worker exists, so the idle message can only follow the worker -- expected [true,true] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "unconfirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the capped worker's manager is sent the idle message for a live worker that is not stranded -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unreported — nobody else watches this. Check on them first: worker_transcript / worker_status, then worker_message or wo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the capped worker's manager is sent the idle message for a live worker that is not stranded -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unreported — nobody else watches this. Check on them first: worker_transcript / worker_status, then worker_message or wo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d24f22036f1f4f750cac01d5844fbd8d62deffa5",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3664-a-background-park-never-goes-stale",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-parked-on-a-background-task-turns-stale-after-twenty-minutes-and-not-before",
+  "check": "(a) the manager's queue holds the 25-minute worker's stale notice, whole, and the 15-minute worker's none -- expected [1,true,0] got [0,false,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the manager's queue holds the 25-minute worker's stale notice, whole, and the 15-minute worker's none -- expected [1,true,0] got [0,false,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the manager's queue holds the 25-minute worker's stale notice, whole, and the 15-minute worker's none -- expected [1,true,0] got [0,false,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d24f22036f1f4f750cac01d5844fbd8d62deffa5",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3665-a-background-park-goes-stale-after-ten-minutes",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-parked-on-a-background-task-turns-stale-after-twenty-minutes-and-not-before",
+  "check": "(a) the manager's queue holds the 25-minute worker's stale notice, whole, and the 15-minute worker's none -- expected [1,true,0] got [1,true,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the manager's queue holds the 25-minute worker's stale notice, whole, and the 15-minute worker's none -- expected [1,true,0] got [1,true,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the manager's queue holds the 25-minute worker's stale notice, whole, and the 15-minute worker's none -- expected [1,true,0] got [1,true,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d24f22036f1f4f750cac01d5844fbd8d62deffa5",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3666-the-stale-background-notice-is-held-for-the-managers-next-turn-like-the-parked-ones",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-parked-on-a-background-task-turns-stale-after-twenty-minutes-and-not-before",
+  "check": "(a) the manager's queue holds the 25-minute worker's stale notice, whole, and the 15-minute worker's none -- expected [1,true,0] got [0,false,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the manager's queue holds the 25-minute worker's stale notice, whole, and the 15-minute worker's none -- expected [1,true,0] got [0,false,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the manager's queue holds the 25-minute worker's stale notice, whole, and the 15-minute worker's none -- expected [1,true,0] got [0,false,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d24f22036f1f4f750cac01d5844fbd8d62deffa5",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3667-a-settled-merge-op-still-parks-its-worker-while-it-is-retained",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one",
+  "check": "(f) one notice for the worker whose merge has just settled, the whole did-NOT-report copy and no merge-parked one -- expected [1,true] got [1,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(f) one notice for the worker whose merge has just settled, the whole did-NOT-report copy and no merge-parked one -- expected [1,true] got [1,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(f) one notice for the worker whose merge has just settled, the whole did-NOT-report copy and no merge-parked one -- expected [1,true] got [1,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d24f22036f1f4f750cac01d5844fbd8d62deffa5",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3668-a-settled-merge-op-is-never-evicted-from-the-workers-row",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "d24f22036f1f4f750cac01d5844fbd8d62deffa5",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ }
+]

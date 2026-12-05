@@ -1,0 +1,42 @@
+# card 37730ff8 slice compare, commit 14c3758c37c07b449d0d5dd54214ffe0bc0b4e2a tree c70374c73892b6e5fc9e4ea0e54b92d63a7adbb9
+## slice compare, the committed Rust binary
+RAW-EQUAL   GET list (fresh) -> 200
+RAW-EQUAL   HEAD list
+RAW-EQUAL   POST create, name 5 -> 400
+RAW-EQUAL   POST create, name null -> 400
+RAW-EQUAL   POST create, no secret -> 401
+RAW-EQUAL   POST create, wrong secret -> 401
+RAW-EQUAL   POST create -> 201
+RAW-EQUAL   POST create, unnamed -> 201
+RAW-EQUAL   GET list -> 200
+RAW-EQUAL   POST edit, pause and rename -> 200
+RAW-EQUAL   POST edit, unknown status -> 400
+RAW-EQUAL   POST edit, status null -> 400
+RAW-EQUAL   POST edit, status Active -> 400
+RAW-EQUAL   POST edit, name 5 -> 200
+RAW-EQUAL   POST edit, empty body -> 200
+RAW-EQUAL   POST edit, unknown id -> 404
+RAW-EQUAL   POST edit, unknown id and bad status -> 404
+RAW-EQUAL   POST edit, no secret -> 401
+RAW-EQUAL   POST rotate -> 200
+RAW-EQUAL   POST rotate, unknown id -> 404
+RAW-EQUAL   POST edit, active again -> 200
+RAW-EQUAL   POST edit, revoked -> 200
+RAW-EQUAL   GET list (after the edits) -> 200
+RAW-EQUAL   DELETE, no secret -> 401
+RAW-EQUAL   DELETE -> 200
+RAW-EQUAL   DELETE again -> 404
+RAW-EQUAL   DELETE unknown id -> 404
+RAW-EQUAL   GET list (after the delete) -> 200
+compared 28 rows (reference TS daemon vs candidate, same fixture DB): all equal
+SLICE-EXIT=0
+## slice compare, a binary built with mutant m06 (any status string is accepted)
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/gateway_token_routes.rs
+warning: `loom-gateway` (lib) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.96s
+RAW-DIFFER  POST edit, unknown status -> 400 (candidate row is named POST edit, unknown status -> 500)
+RAW-DIFFER  POST edit, status Active -> 400 (candidate row is named POST edit, status Active -> 500)
+compared 28 rows (reference TS daemon vs candidate, same fixture DB): a difference
+SLICE-MUTANT-EXIT=1
+done

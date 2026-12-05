@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=5060520KB min=2621440KB waited=0s at 2026-12-02T03:38:56.226Z
+OK   m3978-manager-usage-is-not-overhead  exit=1  killed (rule-3 confirmed) by rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed: x (3) the manager's usage is the whole orchestrationOverhead -- expected {"samples":1,"inputTokens":5000,"outputTokens":1000,"cacheCreationTokens":0,"  141s
+OK   m3979-review-worker-usage-is-not-attributed-to-the-reviewed-task  exit=1  killed (rule-3 confirmed) by rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed: x (2) byTask ranks the tasks by cost with each title and column, the review worker's usage summed into the task it reviewed -- expected [{"taskId":"84  84s
+OK   m3980-task-rows-carry-a-fixed-column  exit=1  killed (rule-3 confirmed) by rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed: x (2) byTask ranks the tasks by cost with each title and column, the review worker's usage summed into the task it reviewed -- expected [{"taskId":"bc  84s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

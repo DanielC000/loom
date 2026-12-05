@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2677-review-spawn-stamps-no-base",
+  "firstPass": "killed",
+  "scenario": "mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-changes-only-while-it-authored-nothing",
+  "check": "(1) a review of the task is taskless and stamps the reviewed tip as its base -- expected [null,\"63a78b82947f8efc2fefef91d8caa6af6a364e57\"] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a review of the task is taskless and stamps the reviewed tip as its base -- expected [null,\"526940a6b5b44272fe5959386654479b3de89b78\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a review of the task is taskless and stamps the reviewed tip as its base -- expected [null,\"3d49450a010ea229ee5d31b4c82a0b059e334356\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fdf72d0952064a2f1fa9a1f666e1a477997ef9ae",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ }
+]

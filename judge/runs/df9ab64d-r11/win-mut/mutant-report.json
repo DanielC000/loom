@@ -1,0 +1,850 @@
+[
+ {
+  "id": "m3387-archived-list-rows-carry-last-activity-as-archived-at",
+  "firstPass": "killed",
+  "scenario": "rest-archived-session-keeps-its-archived-at-when-a-fork-of-it-moves-its-last-activity",
+  "check": "the archived list reports the same archive instant as before the fork, not the moved last activity -- expected \"2026-11-29T18:05:27.461Z\" got \"2026-11-29T18:05:27.703Z\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the archived list reports the same archive instant as before the fork, not the moved last activity -- expected \"2026-11-29T18:05:35.254Z\" got \"2026-11-29T18:05:35.488Z\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the archived list reports the same archive instant as before the fork, not the moved last activity -- expected \"2026-11-29T18:05:42.985Z\" got \"2026-11-29T18:05:43.234Z\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3388-commit-trust-prompt-ignores-the-branch",
+  "firstPass": "killed",
+  "scenario": "rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts",
+  "check": "(S3) the commit lands and carries no freeze field when the watermark names another branch than the checked-out one -- expected [200,true,true,true,false] got [200,true,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S3) the commit lands and carries no freeze field when the watermark names another branch than the checked-out one -- expected [200,true,true,true,false] got [200,true,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S3) the commit lands and carries no freeze field when the watermark names another branch than the checked-out one -- expected [200,true,true,true,false] got [200,true,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3389-commit-trust-prompt-without-a-watermark",
+  "firstPass": "killed",
+  "scenario": "rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts",
+  "check": "(S2) the commit lands (200, ok, its hash is the new tip) and carries no freeze field when there is no watermark -- expected [200,true,true,true,false] got [200,true,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S2) the commit lands (200, ok, its hash is the new tip) and carries no freeze field when there is no watermark -- expected [200,true,true,true,false] got [200,true,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S2) the commit lands (200, ok, its hash is the new tip) and carries no freeze field when there is no watermark -- expected [200,true,true,true,false] got [200,true,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3390-commit-never-carries-the-freeze-flag",
+  "firstPass": "killed",
+  "scenario": "rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts",
+  "check": "(S1) the commit is a 200 with ok true, the new tip as its hash and the freeze flag true -- expected [200,true,true,true,true] got [200,true,true,true,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S1) the commit is a 200 with ok true, the new tip as its hash and the freeze flag true -- expected [200,true,true,true,true] got [200,true,true,true,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S1) the commit is a 200 with ok true, the new tip as its hash and the freeze flag true -- expected [200,true,true,true,true] got [200,true,true,true,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3391-commit-route-writes-the-trust-record",
+  "firstPass": "killed",
+  "scenario": "rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts",
+  "check": "(S1) the route did not write a trust record: the watermark is still the planted one and no per-branch trust row exists -- expected [{\"branch\":\"master\",\"sha\":\"98d7654367ad916e6ef8bbee62c466bae48bcf66\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S1) the route did not write a trust record: the watermark is still the planted one and no per-branch trust row exists -- expected [{\"branch\":\"master\",\"sha\":\"586a29d9060b3a6b4d713af26b8845937cfc7ea7\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S1) the route did not write a trust record: the watermark is still the planted one and no per-branch trust row exists -- expected [{\"branch\":\"master\",\"sha\":\"d5c288d619cc4cbd925207c8f33bf38f1d4124ae\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3392-failed-commit-carries-the-freeze-flag",
+  "firstPass": "killed",
+  "scenario": "rest-git-commit-prompts-a-trust-freeze-only-when-it-lands-on-the-branch-the-mainline-watermark-trusts",
+  "check": "(S4) a commit on a clean tree is refused with ok false and a message, no hash, and no freeze field although the watermark names the branch -- expected [200,false,\"string\",null,false] got [200,false,\"s",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S4) a commit on a clean tree is refused with ok false and a message, no hash, and no freeze field although the watermark names the branch -- expected [200,false,\"string\",null,false] got [200,false,\"s",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S4) a commit on a clean tree is refused with ok false and a message, no hash, and no freeze field although the watermark names the branch -- expected [200,false,\"string\",null,false] got [200,false,\"s",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3393-recycle-route-skips-the-companion-gate",
+  "firstPass": "killed",
+  "scenario": "rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine",
+  "check": "(2) an unknown session id is a 404 with its message -- expected [404,{\"error\":\"session not found\"}] got [409,{\"error\":\"session not found\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) an unknown session id is a 404 with its message -- expected [404,{\"error\":\"session not found\"}] got [409,{\"error\":\"session not found\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) an unknown session id is a 404 with its message -- expected [404,{\"error\":\"session not found\"}] got [409,{\"error\":\"session not found\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3394-recycle-of-a-healthy-companion-allowed",
+  "firstPass": "killed",
+  "scenario": "rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine",
+  "check": "(1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{\"error\":\"this companion's context is not exhausted — recycle is only available to re",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{\"error\":\"this companion's context is not exhausted — recycle is only available to re",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{\"error\":\"this companion's context is not exhausted — recycle is only available to re",
+     "error": "Error: timed out waiting for the fresh engine taking its first prompt |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-rest-r11-companion-"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3395-recycle-leaves-the-exhaustion-mark",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3396-respawn-viewer-not-told-to-reset",
+  "firstPass": "killed",
+  "scenario": "ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit",
+  "check": "(3) viewer 0 is told to reset -- no matching frame; got [{\"type\":\"sessionId\",\"id\":\"9fd10eed-d2e4-43d9-9ea2-533602db72c0\"},{\"type\":\"geometry\",\"cols\":70,\"rows\":20},{\"binary\":\"\\u001b[?9001h\\u001b[?1004h\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) viewer 0 is told to reset -- no matching frame; got [{\"type\":\"sessionId\",\"id\":\"62d4bc5f-4e5a-4c62-be28-c9d93af6d1ee\"},{\"type\":\"geometry\",\"cols\":70,\"rows\":20},{\"binary\":\"\\u001b[?9001h\\u001b[?1004h\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) viewer 0 is told to reset -- no matching frame; got [{\"type\":\"sessionId\",\"id\":\"1669d4fe-0091-4050-9935-9d77629dd3d0\"},{\"type\":\"geometry\",\"cols\":70,\"rows\":20},{\"binary\":\"\\u001b[?9001h\\u001b[?1004h\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3397-respawn-viewer-not-told-the-engine-id",
+  "firstPass": "killed",
+  "scenario": "ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit",
+  "check": "(3)(4)(4b) viewer 0: the control frames from the reset on are reset, then the engine id, then the pinned grid -- expected [{\"type\":\"reset\"},{\"type\":\"sessionId\",\"id\":\"8b1dc2eb-c109-42e7-8272-641ee82f8a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3)(4)(4b) viewer 0: the control frames from the reset on are reset, then the engine id, then the pinned grid -- expected [{\"type\":\"reset\"},{\"type\":\"sessionId\",\"id\":\"9569216c-748e-4edf-ae7c-83d8245e7f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3)(4)(4b) viewer 0: the control frames from the reset on are reset, then the engine id, then the pinned grid -- expected [{\"type\":\"reset\"},{\"type\":\"sessionId\",\"id\":\"a62874c9-5dc6-42d1-971d-c44cdf755c",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3398-respawn-viewer-not-told-the-grid",
+  "firstPass": "killed",
+  "scenario": "ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit",
+  "check": "(3)(4)(4b) viewer 0: the control frames from the reset on are reset, then the engine id, then the pinned grid -- expected [{\"type\":\"reset\"},{\"type\":\"sessionId\",\"id\":\"44704cc4-fcf3-4468-936f-f35d10765e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3)(4)(4b) viewer 0: the control frames from the reset on are reset, then the engine id, then the pinned grid -- expected [{\"type\":\"reset\"},{\"type\":\"sessionId\",\"id\":\"fdf254c4-9478-42fa-9754-60b9cdc096",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3)(4)(4b) viewer 0: the control frames from the reset on are reset, then the engine id, then the pinned grid -- expected [{\"type\":\"reset\"},{\"type\":\"sessionId\",\"id\":\"ed25efdd-a0df-436b-9dce-9db082b606",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3399-respawn-adopts-only-the-first-viewer",
+  "firstPass": "killed",
+  "scenario": "ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit",
+  "check": "(3) viewer 1 is told to reset -- no matching frame; got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) viewer 1 is told to reset -- no matching frame; got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) viewer 1 is told to reset -- no matching frame; got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3400-new-never-sends-the-engine-clear",
+  "firstPass": "killed",
+  "scenario": "ws-companion-new-and-reset-archive-the-conversation-across-channels-clear-the-engine-and-ack-after-a-cleared-frame-while-an-unknown-command-stays-a-turn",
+  "check": "(2) the engine was typed /clear exactly once and the command word itself never reached it -- expected [1,0] got [0,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the engine was typed /clear exactly once and the command word itself never reached it -- expected [1,0] got [0,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the engine was typed /clear exactly once and the command word itself never reached it -- expected [1,0] got [0,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3401-new-never-pushes-the-cleared-frame",
+  "firstPass": "killed",
+  "scenario": "ws-companion-new-and-reset-archive-the-conversation-across-channels-clear-the-engine-and-ack-after-a-cleared-frame-while-an-unknown-command-stays-a-turn",
+  "check": "(2) exactly two frames followed the command: a cleared frame for this chat, then the ack chat frame -- expected [[\"cleared\",\"chat\"],\"838ebfe3-5070-4036-bc6c-1e2e61acab1d\",\"838ebfe3-5070-4036-bc6c-1e2e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) exactly two frames followed the command: a cleared frame for this chat, then the ack chat frame -- expected [[\"cleared\",\"chat\"],\"e19a6506-e65a-4ae4-92ed-ab6cd9160490\",\"e19a6506-e65a-4ae4-92ed-ab6c",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) exactly two frames followed the command: a cleared frame for this chat, then the ack chat frame -- expected [[\"cleared\",\"chat\"],\"2a335b36-c9be-4405-a39e-d422fc1cc3c5\",\"2a335b36-c9be-4405-a39e-d422",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3402-new-deletes-the-archived-rows",
+  "firstPass": "killed",
+  "scenario": "ws-companion-new-and-reset-archive-the-conversation-across-channels-clear-the-engine-and-ack-after-a-cleared-frame-while-an-unknown-command-stays-a-turn",
+  "check": "(3) the current conversation holds only the ack, tagged 2 -- expected [[\"🆕 Started a fresh conversation.\"],[2],[\"companion\"]] got [[\"🆕 Started a fresh conversation.\"],[1],[\"companion\"]]",
+  "error": "TypeError: Cannot read properties of undefined (reading 'map') |     at texts (fil<repo>/judge/scenarios/b1-rest-r11-companion-new.mjs:20:34) |     at Object.run (fil<repo>/judge/scenarios/b1-rest-r11",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the current conversation holds only the ack, tagged 2 -- expected [[\"🆕 Started a fresh conversation.\"],[2],[\"companion\"]] got [[\"🆕 Started a fresh conversation.\"],[1],[\"companion\"]]",
+     "error": "TypeError: Cannot read properties of undefined (reading 'map') |     at texts (fil<repo>/judge/scenarios/b1-rest-r11-companion-new.mjs:20:34) |     at Object.run (fil<repo>/judge/scenarios/b1-rest-r11"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the current conversation holds only the ack, tagged 2 -- expected [[\"🆕 Started a fresh conversation.\"],[2],[\"companion\"]] got [[\"🆕 Started a fresh conversation.\"],[1],[\"companion\"]]",
+     "error": "TypeError: Cannot read properties of undefined (reading 'map') |     at texts (fil<repo>/judge/scenarios/b1-rest-r11-companion-new.mjs:20:34) |     at Object.run (fil<repo>/judge/scenarios/b1-rest-r11"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3403-media-frame-mime-type-fixed-to-png",
+  "firstPass": "killed",
+  "scenario": "ws-companion-send-media-pushes-one-media-frame-with-the-files-bytes-name-and-type-never-records-it-refuses-an-oversize-file",
+  "check": "(5) the same file by absolute path is reported sent and its frame carries the basename and a non-image type -- expected [{\"status\":\"sent\"},\"report.pdf\",\"application/pdf\",false,true] got [{\"status\":\"se",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) the same file by absolute path is reported sent and its frame carries the basename and a non-image type -- expected [{\"status\":\"sent\"},\"report.pdf\",\"application/pdf\",false,true] got [{\"status\":\"se",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) the same file by absolute path is reported sent and its frame carries the basename and a non-image type -- expected [{\"status\":\"sent\"},\"report.pdf\",\"application/pdf\",false,true] got [{\"status\":\"se",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3404-media-frame-name-upper-cased",
+  "firstPass": "killed",
+  "scenario": "ws-companion-send-media-pushes-one-media-frame-with-the-files-bytes-name-and-type-never-records-it-refuses-an-oversize-file",
+  "check": "(1) the viewer got exactly one media frame: this chat, the file's own name, image/png, and its exact bytes as base64 -- expected [{\"type\":\"media\",\"chatId\":\"abfe5b90-cf80-47d8-9a54-548af659737b\",\"data\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the viewer got exactly one media frame: this chat, the file's own name, image/png, and its exact bytes as base64 -- expected [{\"type\":\"media\",\"chatId\":\"81b06f2b-a100-4995-8e75-719c25218de8\",\"data\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the viewer got exactly one media frame: this chat, the file's own name, image/png, and its exact bytes as base64 -- expected [{\"type\":\"media\",\"chatId\":\"8f1b4fdb-d9f4-403e-be3f-3d5dc6d63961\",\"data\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3405-media-size-cap-off",
+  "firstPass": "killed",
+  "scenario": "ws-companion-send-media-pushes-one-media-frame-with-the-files-bytes-name-and-type-never-records-it-refuses-an-oversize-file",
+  "check": "(3) the over-cap file is refused with the send-failed reason -- expected {\"error\":\"couldn't deliver the file (send-failed)\"} got {\"status\":\"sent\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the over-cap file is refused with the send-failed reason -- expected {\"error\":\"couldn't deliver the file (send-failed)\"} got {\"status\":\"sent\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the over-cap file is refused with the send-failed reason -- expected {\"error\":\"couldn't deliver the file (send-failed)\"} got {\"status\":\"sent\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m3165-media-delivery-recorded-to-chat-history",
+  "firstPass": "killed",
+  "scenario": "ws-companion-send-media-pushes-one-media-frame-with-the-files-bytes-name-and-type-never-records-it-refuses-an-oversize-file",
+  "check": "(2) the deliveries wrote nothing to the chat history beyond the owner lines that asked for them: every new row is an owner line, none carries a file -- expected [[],true,false] got [[],false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the deliveries wrote nothing to the chat history beyond the owner lines that asked for them: every new row is an owner line, none carries a file -- expected [[],true,false] got [[],false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the deliveries wrote nothing to the chat history beyond the owner lines that asked for them: every new row is an owner line, none carries a file -- expected [[],true,false] got [[],false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "472d776f1e8ff33874e06c785d7a8a492d0a8d9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ }
+]

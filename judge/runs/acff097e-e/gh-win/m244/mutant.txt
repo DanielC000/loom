@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13513996KB min=2621440KB waited=4s at 2026-12-04T17:50:52.675Z
+OK   m244-batch-quarantined-outcome-is-cached  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x the same batch is a real attempt now and lands both branches -- expected [true,2,["e716f612-a0f6-4eea-a875-968f5e75ee34","8310fbba-7168-4f60-bca9-84  595s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

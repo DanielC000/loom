@@ -1,0 +1,8 @@
+after-a run 1 FreePhysicalMemory_KB=2687900 exit=0 secs=69 reap-engines-selftest OK
+after-a run 2 FreePhysicalMemory_KB=3186000 exit=0 secs=69 reap-engines-selftest OK
+after-a run 3 FreePhysicalMemory_KB=3016144 exit=0 secs=70 reap-engines-selftest OK
+waiting: FreePhysicalMemory_KB=2396880
+after-a run 4 FreePhysicalMemory_KB=3257424 exit=0 secs=69 reap-engines-selftest OK
+after-a run 5 FreePhysicalMemory_KB=2769468 exit=0 secs=69 reap-engines-selftest OK
+after-a run 6 FreePhysicalMemory_KB=3129120 exit=0 secs=70 reap-engines-selftest OK
+after-a SUMMARY pass=6/6

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m4121-the-win32-comparison-key-keeps-the-case-of-a-path",
+  "firstPass": "killed",
+  "scenario": "mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-root-on-windows",
+  "check": "(3) the upper-case spelling of the repository directory is refused whole in the same words, naming the path as given -- expected \"attachments[0]: attachment path is a root itself, not a file inside one: <home>\\\\APPDATA\\\\LOCAL\\\\TEMP\\\\LJR-JOCWDU\" got \"attachments[0]: attachment path is outside every allowed root: <home>\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the upper-case spelling of the repository directory is refused whole in the same words, naming the path as given -- expected \"attachments[0]: attachment path is a root itself, not a file inside one: <home>\\\\APPDATA\\\\LOCAL\\\\TEMP\\\\LJR-65ETAZ\" got \"attachments[0]: attachment path is outside every allowed root: <home>\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the upper-case spelling of the repository directory is refused whole in the same words, naming the path as given -- expected \"attachments[0]: attachment path is a root itself, not a file inside one: <home>\\\\APPDATA\\\\LOCAL\\\\TEMP\\\\LJR-DM5POP\" got \"attachments[0]: attachment path is outside every allowed root: <home>\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "79a7d5d848ebb6957300052400918f2dd52c6f3a",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4151-the-root-itself-refusal-counts-the-root-as-matched",
+  "firstPass": "killed",
+  "scenario": "mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-root-on-windows",
+  "check": "(2) naming the repository directory itself is refused whole as a root itself -- expected \"attachments[0]: attachment path is a root itself, not a file inside one: <home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-DJWEut\" got \"attachments[0]: attachment path is a directory, not a file: <home>\\\\Ap",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) naming the repository directory itself is refused whole as a root itself -- expected \"attachments[0]: attachment path is a root itself, not a file inside one: <home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-ymRH1o\" got \"attachments[0]: attachment path is a directory, not a file: <home>\\\\Ap",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) naming the repository directory itself is refused whole as a root itself -- expected \"attachments[0]: attachment path is a root itself, not a file inside one: <home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-986wrS\" got \"attachments[0]: attachment path is a directory, not a file: <home>\\\\Ap",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "79a7d5d848ebb6957300052400918f2dd52c6f3a",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ }
+]

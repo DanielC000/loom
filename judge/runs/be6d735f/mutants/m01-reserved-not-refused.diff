@@ -1,0 +1,15 @@
+# test: -p loom-store --lib project_guard::
+diff --git a/a/crates/loom-store/src/project_guard.rs b/b/crates/loom-store/src/project_guard.rs
+index 2d1ae42..66fdd2a 100644
+--- a/a/crates/loom-store/src/project_guard.rs
++++ b/b/crates/loom-store/src/project_guard.rs
+@@ -54,9 +54,6 @@ pub enum Acted {
+ 
+ fn check(conn: &Connection, id: &str, guard: &Guard) -> Result<Result<Project, Refusal>, StoreError> {
+     let Some(project) = get(conn, id)? else { return Ok(Err(Refusal::NotFound)) };
+-    if project.reserved {
+-        return Ok(Err(Refusal::Reserved));
+-    }
+     if guard.action == ProjectAction::Purge && project.archived_at.is_none() {
+         return Ok(Err(Refusal::NotArchived));
+     }

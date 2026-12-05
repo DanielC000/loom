@@ -1,0 +1,11 @@
+--- a/judge/ci/provenance.mjs
++++ b/judge/ci/provenance.mjs
+@@ -15,7 +15,7 @@
+ const e = process.env;
+ const request = (() => { try { return JSON.parse(fs.readFileSync(new URL("./run-request.json", import.meta.url), "utf8")); } catch { return {}; } })();
+ const lines = {
+-  job: name, jobJson: receivedJob(e.JOB), runId: e.GITHUB_RUN_ID, runAttempt: e.GITHUB_RUN_ATTEMPT, repo: e.GITHUB_REPOSITORY, workflowSha: e.GITHUB_WORKFLOW_SHA,
++  job: name, runId: e.GITHUB_RUN_ID, runAttempt: e.GITHUB_RUN_ATTEMPT, repo: e.GITHUB_REPOSITORY, workflowSha: e.GITHUB_WORKFLOW_SHA,
+   commit: run("git", ["rev-parse", "HEAD"]), tree: run("git", ["rev-parse", "HEAD^{tree}"]), sourceTip: request.sourceTip ?? e.JUDGE_SOURCE_TIP, sourceTree: request.sourceTree ?? e.JUDGE_SOURCE_TREE, autocrlf: run("git", ["config", "core.autocrlf"]),
+   imageOs: e.ImageOS, imageVersion: e.ImageVersion, runnerOs: e.RUNNER_OS, runnerArch: e.RUNNER_ARCH,
+   osRelease: `${os.type()} ${os.release()}`, cpus: os.cpus().length, totalMemKb: Math.round(os.totalmem() / 1024),

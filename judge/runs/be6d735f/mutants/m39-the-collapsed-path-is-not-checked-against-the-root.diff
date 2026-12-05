@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib vault_guard::
+diff --git a/a/crates/loom-gateway/src/vault_guard.rs b/b/crates/loom-gateway/src/vault_guard.rs
+index c9caa14..9dd72a4 100644
+--- a/a/crates/loom-gateway/src/vault_guard.rs
++++ b/b/crates/loom-gateway/src/vault_guard.rs
+@@ -42,7 +42,7 @@ pub(super) fn join_inside(root: &Path, rel: &str) -> Option<PathBuf> {
+             Component::RootDir | Component::Prefix(_) => return None,
+         }
+     }
+-    out.starts_with(root).then_some(out)
++    Some(out)
+ }
+ 
+ pub(crate) struct VaultFile {

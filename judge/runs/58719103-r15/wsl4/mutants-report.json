@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4151-the-root-itself-refusal-counts-the-root-as-matched",
+  "firstPass": "killed",
+  "scenario": "mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-root-on-windows",
+  "check": "(2) naming the repository directory itself is refused whole as a root itself -- expected \"attachments[0]: attachment path is a root itself, not a file inside one: /tmp/ljr-Ovku5p\" got \"attachments[0]: attachment path is a directory, not a file: /tmp/ljr-Ovku5p\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) naming the repository directory itself is refused whole as a root itself -- expected \"attachments[0]: attachment path is a root itself, not a file inside one: /tmp/ljr-LeoL7f\" got \"attachments[0]: attachment path is a directory, not a file: /tmp/ljr-LeoL7f\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) naming the repository directory itself is refused whole as a root itself -- expected \"attachments[0]: attachment path is a root itself, not a file inside one: /tmp/ljr-Ke7hGH\" got \"attachments[0]: attachment path is a directory, not a file: /tmp/ljr-Ke7hGH\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T18:13:19.519Z"
+ }
+]

@@ -1,0 +1,100 @@
+# Per call site, from the six measuring logs m0..m5 (tip 2a501a0d, old re-calling callSettled, Windows): site = file:line at that tip, tool, first answer, number of times seen
+# derived with: cat m?.txt | grep '> callSettled' (one line per call, first answer only)
+b1-db-r13-batch.mjs:9                        merge_batch            answered       x2
+b1-db-r13-batch.mjs:9                        merge_batch            went pending   x2
+b1-db-r15-ffunverified.mjs:19                merge_batch            answered       x1
+b1-db-r15-ffunverified.mjs:28                merge_batch            answered       x1
+b1-db-r2-landing.mjs:29                      worker_merge_confirm   answered       x1
+b1-db-r2-landing.mjs:39                      worker_merge_confirm   answered       x1
+b1-db-r2-landing.mjs:49                      worker_merge_confirm   answered       x1
+b1-db-r2-landing.mjs:61                      worker_merge_confirm   answered       x1
+b1-db-r2-landing.mjs:71                      merge_batch            answered       x1
+b1-db-r6-killedit.mjs:95                     worker_merge_confirm   answered       x1
+b1-db-r8-merge.mjs:25                        worker_merge_confirm   answered       x1
+b1-db-r8-merge.mjs:38                        merge_batch            answered       x1
+b1-fsgit-r1-refusals.mjs:146                 merge_batch            answered       x1
+b1-fsgit-r1-refusals.mjs:170                 merge_batch            answered       x1
+b1-fsgit-r1-refusals.mjs:178                 merge_batch            answered       x1
+b1-fsgit-r1-refusals.mjs:209                 merge_batch            answered       x1
+b1-fsgit-r1-refusals.mjs:222                 merge_batch            answered       x1
+b1-fsgit-r1-refusals.mjs:93                  merge_batch            answered       x1
+b1-fsgit-r2-landing.mjs:142                  worker_merge_confirm   answered       x1
+b1-fsgit-r2-landing.mjs:77                   worker_merge_confirm   answered       x1
+b1-fsgit-r4-batch.mjs:13                     merge_batch            went pending   x2
+b1-fsgit-r4-gatetip.mjs:129                  worker_merge_confirm   answered       x1
+b1-fsgit-r4-hold.mjs:11                      merge_batch            answered       x2
+b1-fsgit-r5-forkbatch.mjs:26                 merge_batch            answered       x1
+b1-fsgit-r5-latelanding.mjs:100              merge_batch            answered       x1
+b1-fsgit-r5-latelanding.mjs:29               merge_batch            answered       x16
+b1-fsgit-r5-latelanding.mjs:95               merge_batch            answered       x1
+b1-git-vault-spill-survivors.mjs:105         worker_merge_confirm   answered       x1
+b1-git-vault-spill-survivors.mjs:116         worker_merge_confirm   answered       x1
+b1-idle-r2-parks.mjs:128                     worker_merge_confirm   answered       x1
+b1-idle-r2-parks.mjs:91                      worker_merge_confirm   went pending   x1
+b1-idle-r5-purge.mjs:132                     worker_merge_confirm   answered       x1
+b1-idle-r5-purge.mjs:181                     merge_batch            answered       x1
+b1-idle-r6-merge.mjs:20                      worker_merge_confirm   went pending   x1
+b1-mcp-r1-manager.mjs:233                    worker_merge_confirm   answered       x1
+b1-mcp-r1-manager.mjs:235                    merge_batch            answered       x1
+b1-mcp-r1-manager.mjs:241                    worker_merge_confirm   answered       x1
+b1-mcp-r6-companion.mjs:31                   worker_merge_confirm   answered       x9
+b1-mcp-r7-gates.mjs:65                       worker_merge_confirm   answered       x2
+b1-merge.mjs:109                             worker_merge_confirm   answered       x1
+b1-merge.mjs:111                             merge_batch            answered       x1
+b1-merge.mjs:124                             merge_batch            went pending   x1
+b1-merge.mjs:148                             merge_batch            answered       x1
+b1-merge.mjs:156                             merge_batch            answered       x1
+b1-merge.mjs:168                             merge_batch            went pending   x1
+b1-merge.mjs:177                             merge_batch            went pending   x1
+b1-merge.mjs:50                              worker_merge_confirm   answered       x4
+b1-merge.mjs:73                              worker_merge_confirm   answered       x1
+b1-merge.mjs:83                              worker_merge_confirm   answered       x1
+b1-persistence-survivors.mjs:25              worker_merge_confirm   answered       x3
+b1-persistence-survivors.mjs:67              worker_merge_confirm   answered       x1
+b1-pty-r3-merge.mjs:106                      worker_merge_confirm   answered       x1
+b1-pty-r3-merge.mjs:109                      worker_merge_confirm   answered       x1
+b1-pty-r3-merge.mjs:113                      worker_merge_confirm   answered       x1
+b1-pty-r3-merge.mjs:119                      worker_merge_confirm   answered       x1
+b1-pty-r3-merge.mjs:34                       worker_merge_confirm   answered       x1
+b1-pty-r3-merge.mjs:44                       worker_merge_confirm   answered       x1
+b1-pty-r3-merge.mjs:50                       worker_merge_confirm   answered       x1
+b1-pty-r3-purge.mjs:63                       worker_merge_confirm   answered       x1
+b1-pty-r4-gate.mjs:21                        worker_merge_confirm   answered       x1
+b1-pty-r4-gate.mjs:25                        worker_merge_confirm   answered       x1
+b1-pty-r4-gate.mjs:40                        worker_merge_confirm   answered       x1
+b1-pty-r4-nudge.mjs:102                      worker_merge_confirm   answered       x1
+b1-pty-r4-nudge.mjs:81                       worker_merge_confirm   answered       x1
+b1-pty-r5-merge.mjs:25                       worker_merge_confirm   answered       x1
+b1-pty-r5-merge.mjs:31                       worker_merge_confirm   answered       x1
+b1-reach.mjs:105                             worker_merge_confirm   answered       x1
+b1-reach.mjs:113                             worker_merge_confirm   answered       x1
+b1-reach.mjs:133                             worker_merge_confirm   answered       x2
+b1-reach.mjs:269                             worker_merge_confirm   went pending   x1
+b1-reach.mjs:52                              worker_merge_confirm   answered       x4
+contract-landings.mjs:27                     worker_merge_confirm   answered       x1
+contract-landings.mjs:44                     merge_batch            answered       x1
+contract.mjs:19                              worker_merge_confirm   answered       x1
+fsgit.mjs:62                                 worker_merge_confirm   answered       x188
+merge-hardening.mjs:15                       worker_merge_confirm   answered       x2
+merge-hardening.mjs:54                       worker_merge_confirm   answered       x1
+merge-hardening.mjs:59                       worker_merge_confirm   answered       x1
+merge-quarantine.mjs:132                     merge_batch            answered       x1
+merge-quarantine.mjs:220                     worker_merge_confirm   answered       x1
+merge-quarantine.mjs:274                     merge_batch            answered       x1
+merge-quarantine.mjs:280                     merge_batch            answered       x1
+merge-quarantine.mjs:367                     merge_batch            answered       x1
+merge-quarantine.mjs:373                     merge_batch            answered       x1
+merge-quarantine.mjs:415                     merge_batch            answered       x1
+merge-quarantine.mjs:419                     merge_batch            answered       x1
+merge-quarantine.mjs:45                      worker_merge_confirm   answered       x12
+orch-admin-tools.mjs:174                     deploy                 answered       x1
+orch-admin-tools.mjs:180                     deploy                 answered       x1
+orch-admin-tools.mjs:185                     deploy                 answered       x3
+orch-admin-tools.mjs:186                     deploy                 answered       x1
+orch-worker-tools.mjs:256                    worker_merge_confirm   answered       x1
+orch-worker-tools.mjs:29                     worker_merge_confirm   answered       x3
+orch-worker-tools.mjs:60                     worker_merge_confirm   answered       x4
+orchestration.mjs:38                         worker_merge_confirm   answered       x1
+orchestration.mjs:86                         worker_merge_confirm   answered       x1
+seq-gates.mjs:146                            worker_merge_confirm   answered       x2
+seq-gates.mjs:163                            worker_merge_confirm   answered       x2

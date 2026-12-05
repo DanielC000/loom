@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-board-read-snapshot-is-recorded-by-a-manager-tasks-list-only  a manager's tasks_list records one board-read snapshot of the WHOLE non-terminal board under its session and project, whatever filter the call carried; a worker's call and a countsOnly call record nothing  (12 checks, 14023ms)
+        x the snapshot holds every non-terminal card the filter excluded and no terminal card -- expected [true,true,false] got [true,false,false]
+        x each snapshot card carries its column, priority and title -- expected ["columnKey","priority","title"] got undefined
+        x the card's column and title are the stored ones -- expected ["in_progress","doing card"] got [null,null]
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped
+
+--- stderr ---
+(node:15940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

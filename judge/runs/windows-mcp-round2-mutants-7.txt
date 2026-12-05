@@ -1,0 +1,4 @@
+OK   m765-minted-token-not-assigned-to-the-engine-env  exit=1  killed by mcp-session-env-cannot-override-the-minted-mcp-token: x the engine's token is a minted one, never the sessionEnv value -- "attacker-controlled-via-sessionenv"  3s
+BAD  m766-daemon-env-token-not-scrubbed  exit=0  SURVIVED  3s
+
+1/2 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

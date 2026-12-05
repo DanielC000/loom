@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2684-setup-project-update-strips-an-unknown-key-instead-of-refusing",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Setup Assistant: project_update with repos is refused naming it -- {\"id\":\"15b6a25f-4aac-424d-aa36-70523a216aa6\",\"name\":\"smuggled-name-355-mwvv38id-8\",\"repoPath\":\"/tmp/ljr-eatexe\",\"vaultPath\":\"\",\"r",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_update with repos is refused naming it -- {\"id\":\"515a536d-ce85-4e6a-a05b-5ec62ec668d8\",\"name\":\"smuggled-name-472-mwvv3gel-8\",\"repoPath\":\"/tmp/ljr-Rovkpk\",\"vaultPath\":\"\",\"r",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_update with repos is refused naming it -- {\"id\":\"3140cc12-6f9e-4fca-ba6a-c99f6e6f8530\",\"name\":\"smuggled-name-586-mwvv3oav-8\",\"repoPath\":\"/tmp/ljr-aTYCLC\",\"vaultPath\":\"\",\"r",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-25T07:08:09.058Z"
+ },
+ {
+  "id": "m2685-platform-project-update-strips-an-unknown-key-instead-of-refusing",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Platform Lead: project_update with repos is refused naming it -- {\"id\":\"3b0c49b4-aa6b-4e59-a33f-9726545a903b\",\"name\":\"smuggled-name-930-mwvv4c9k-4\",\"repoPath\":\"/tmp/ljr-BDothY\",\"vaultPath\":\"\",\"ref",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Platform Lead: project_update with repos is refused naming it -- {\"id\":\"1d3290a5-215e-4983-bded-542c8c43c7ba\",\"name\":\"smuggled-name-1044-mwvv4k9b-4\",\"repoPath\":\"/tmp/ljr-JalDj8\",\"vaultPath\":\"\",\"re",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Platform Lead: project_update with repos is refused naming it -- {\"id\":\"91b27380-9f4f-4c21-a8c6-0e5878a7b52d\",\"name\":\"smuggled-name-1158-mwvv4s1v-4\",\"repoPath\":\"/tmp/ljr-NE8mYl\",\"vaultPath\":\"\",\"re",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-25T07:08:09.058Z"
+ },
+ {
+  "id": "m2686-platform-project-create-strips-an-unknown-key-instead-of-refusing",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Platform Lead: project_create with repos is refused naming it -- {\"id\":\"9db15629-0269-403e-a778-43c9be899599\",\"name\":\"smuggled-1272-mwvv4zvo-2\",\"repoPath\":\"/tmp/ljr-WuaujX\",\"vaultPath\":\"\",\"config\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Platform Lead: project_create with repos is refused naming it -- {\"id\":\"890dd093-17e3-4c5b-949b-c1af86bc08bc\",\"name\":\"smuggled-1387-mwvv57nz-2\",\"repoPath\":\"/tmp/ljr-szsvQv\",\"vaultPath\":\"\",\"config\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Platform Lead: project_create with repos is refused naming it -- {\"id\":\"4f472a2a-4ff1-4164-839c-f6954e4bf7c1\",\"name\":\"smuggled-1502-mwvv5fgq-2\",\"repoPath\":\"/tmp/ljr-jDTgH7\",\"vaultPath\":\"\",\"config\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-25T07:08:09.058Z"
+ }
+]

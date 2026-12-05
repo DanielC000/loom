@@ -1,0 +1,70 @@
+=== mutant-m1832-typed-text-keeps-the-escape-character.txt
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-text-reaches-the-engine-without-escape-and-control-bytes  escape, other C0 and the C1 control characters are stripped from what the daemon types into an engine while tab survives, whether it comes from a human typing into the session, from a worker's report to its manager, or from an agent's startup prompt, so a paste terminator in the text arrives as plain text and ends nothing  (7 checks, 27390ms)
+        x a human's text arrives as one turn with the control characters gone and the tab kept -- expected "Ahuman[201~ESCAPEDBCDEFGH\tI" got "AhumanESCAPEDBCDEFGH\tI"
+        x the manager's report turn carries the needs text stripped, and the report's own tail follows it -- d35c35a5-1998-424e-b4a4-b55bd6ffb950 (task 3d2a6c9d-0568-40f5-b61a-63f3c154e0ea) — blocked: blocked on a decision | needs: AneedsESCAPEDBCDEFGH	I | ctx: unknown
+        x the kickoff turn is the startup prompt stripped the same way -- expected "Akickoff[201~ESCAPEDBCDEFGH\tI" got "AkickoffESCAPEDBCDEFGH\tI"
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:18888) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1
+=== mutant-m1833-write-chunk-splits-a-surrogate-pair.txt
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-long-text-with-astral-characters-reaches-the-engine-intact-across-write-chunks  text longer than one write chunk reaches the engine unchanged when an emoji, a surrogate pair, straddles a chunk boundary at the first, the eighth and the sixteenth boundary, when emoji are scattered across several boundaries, when the whole text is emoji, and when a joined emoji sequence is split between its code points, with no replacement character anywhere  (14 checks, 11866ms)
+        x at the first boundary: the turn is the text, with the same length and no replacement character -- 1525 vs 1525, U+FFFD at 1023
+        x at the eighth boundary: the turn is the text, with the same length and no replacement character -- 8493 vs 8493, U+FFFD at 8191
+        x at the sixteenth boundary: the turn is the text, with the same length and no replacement character -- 16685 vs 16685, U+FFFD at 16383
+        x scattered over three boundaries: the turn is the text, with the same length and no replacement character -- 3075 vs 3075, U+FFFD at 1023
+        x all emoji behind one filler character, so every chunk boundary falls inside a pair: the turn is the text, with the same length and no replacement character -- 2601 vs 2601, U+FFFD at 1023
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:19764) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1
+=== mutant-m1859-primary-repo-rebind-notifies-the-manager.txt
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-repo-registry-change-notes-the-live-manager-only-when-the-registry-really-changed  a live manager is told by one note, without the project name, which registry key was added, which was reconfigured (a gate command added, or only noGateByDesign flipped) and which was removed with a warning that a card still aiming at it is refused at write time, while a PATCH that leaves the registry as it was and a rebind of the primary repo path send nothing  (13 checks, 13817ms)
+        x the PATCH that changed nothing sent no note: the next note is the reconfiguration, naming the key as reconfigured and not as added or removed -- [loom:repo-registry-changed] This project's repo registry changed (its entries were updated). Cards are routed to a repo at CREATION time via `repoKey` (tasks_create/tasks_update); a card with no repoKey targets `primary`. A removed key can no longer be targeted — a card still carrying one will 400 at write time, so re-route or hold anything you were about to file at a removed key. A reconfigured key's new path/gate/gateless-declaration applies to any card routed there going forward.────────
+        x removing the entry sends a note naming the removed key and warning that a card still targeting it is refused with a 400 -- [loom:repo-registry-changed] This project's repo registry changed (reconfigured (path/gateCommand/noGateByDesign/ungatedLandingCheckCommand changed): `svc-a`). Cards are routed to a repo at CREATION time via `repoKey` (tasks_create/tasks_update); a card with no repoKey targets `primary`. A removed key can no longer be targeted — a card still carrying one will 400 at write time, so re-route or hold anything you were about to file at a removed key. A reconfigured key's new path/gate/gateless-declaration applies to any card routed there going forward.────────[loom:prompt-mismatch] Loom wrote 1054 chars for this turn (gen=4, written at 2026-11-20T05:37:36.715Z, msgId=c4afea04-c2ac-45f2-979e-61b1be4f874c), but the engine's own report of what it submitted is 1050 chars and does not match byte-for-byte (writtenHash=09bcd8dc reportedHash=300ea514, divergesAtChar=488 tailReportedLen=562 tailIntendedLen=566 lenDelta=-4). UNRECOGNIZED, NOT AN ESTABLISHED LOSS — Loom could not classify this divergence as any of its known-benign shapes (a stale wrapper, an ANSI-strip artifact, a recognized replay, or a composer fusion), and it also could not confirm the content was lost; this is a THIRD state, distinct from both. The submitted content does not match any of this session's own recent writes that Loom still has a record of. Every measured occurrence of this class of mismatch so far replayed the IMMEDIATELY PRECEDING submission — check the message sent just before this one for what may have been duplicated, even though this specific case could not be matched directly. No action is required of you for this on its own — Loom records it for its own tracking. If you independently notice content missing around this point, mention it in your next report up.
+        x no note is the empty-diff one saying its entries were updated -- ["[loom:repo-registry-changed] This project's repo registry changed (added: `svc-a`). Cards are routed to a repo at CREATI","[loom:repo-registry-changed] This project's repo registry changed (its entries were updated). Cards are routed to a repo","[loom:repo-registry-changed] This project's repo registry changed (reconfigured (path/gateCommand/noGateByDesign/ungated","[loom:repo-registry-changed] This project's repo registry changed (reconfigured (path/gateCommand/noGateByDesign/ungated"]
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:22448) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1
+=== mutant-m1875-restart-gives-a-quiet-bystander-manager-a-turn.txt
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-restart-resume-is-one-coherent-turn-per-nudged-session-and-silent-for-the-rest  a daemon restart that resumes a requester manager, its worker, a plain session and a bystander manager of another project with nothing to do gives the requester and the worker exactly one turn each, the daemon-restarted note carrying the file-read reset and the requester's code-is-live wording or the worker's continue wording and no bare-continue disclaimer, and gives the plain session and the bystander no turn  (7 checks, 41695ms)
+        x the plain session and the bystander manager were resumed and got no daemon-restarted turn -- expected [0,0] got [0,1]
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:21960) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1
+=== mutant-m1879-replayed-message-ignores-its-give-up-hold.txt
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-restart-resume-replays-queued-messages-in-order-skipping-a-malformed-one-and-keeps-a-held-one-held  the messages a restart intent carries as queued for a session are put back in its queue on resume: a malformed element is skipped without stopping the ones around it, the ordinary message is delivered promptly, and a message whose give-up hold deadline the intent carries is not delivered until that deadline has passed, after the ordinary one  (5 checks, 35504ms)
+        x the held message has not been delivered while its hold runs -- expected false got true
+        x the held message is delivered once its deadline has passed, not lost -- REPLAY-HELD message that was held at capture
+        x the held message came last -- expected "held" got "other"
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:15872) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

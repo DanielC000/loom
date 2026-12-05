@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10431896KB min=2621440KB waited=0s at 2026-12-04T18:09:34.757Z
+OK   m2192-a-landing-never-sweeps-the-sibling-sessions  exit=1  killed (rule-3 confirmed) by db-a-landing-retires-a-second-live-session-bound-to-the-same-worktree: x the sweep filed one worker_retired event naming the sibling with the reason sibling_sweep -- expected ["sibling_sweep"] got []  125s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

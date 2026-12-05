@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m1969-a-worker-whose-first-turn-ended-normally-reads-as-still-mid-first-turn",
+  "firstPass": "killed",
+  "scenario": "idle-notice-fires-at-the-end-of-a-workers-very-first-turn",
+  "check": "one notice for the worker that ended its first turn -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one notice for the worker that ended its first turn -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one notice for the worker that ended its first turn -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "541da0c75785ae39ae31d55a2a6826bc87f9d527",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-22T15:58:50.269Z"
+ },
+ {
+  "id": "m2330-the-did-not-report-notice-reports-a-turn-counter-ahead-of-the-workers-own",
+  "firstPass": "killed",
+  "scenario": "idle-notice-fires-at-the-end-of-a-workers-very-first-turn",
+  "check": "(first turn) the worker's own row counts the completed first turn, and the counter the notice carries is a point-in-time read no later than the row's (0 on Linux at the edge, 1 on Windows) -- 6 vs 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(first turn) the worker's own row counts the completed first turn, and the counter the notice carries is a point-in-time read no later than the row's (0 on Linux at the edge, 1 on Windows) -- 6 vs 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(first turn) the worker's own row counts the completed first turn, and the counter the notice carries is a point-in-time read no later than the row's (0 on Linux at the edge, 1 on Windows) -- 6 vs 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "541da0c75785ae39ae31d55a2a6826bc87f9d527",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-22T15:58:50.269Z"
+ }
+]

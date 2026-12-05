@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=5231944KB min=2621440KB waited=0s at 2026-12-02T03:53:18.298Z
+OK   m3993-term-stdin-refused-for-managers-and-written-for-companions  exit=1  killed (rule-3 confirmed) by ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-honoured-while-a-manager-session-is-written: x (1) the stdin frame itself never reached the companion's engine, and its socket is still open -- expected [0,null] got [1,null]  31s
+OK   m3994-term-repaint-dropped-for-a-companion  exit=1  killed (rule-3 confirmed) by ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-honoured-while-a-manager-session-is-written: x (1) the repaint sent behind the stdin frame reached the companion's engine as a form feed -- expected true got false  79s
+OK   m3995-migrated-viewer-is-told-the-session-exited  exit=1  killed (rule-3 confirmed) by ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit: x (6) viewer 0: once the successor is up the viewer is not told the session exited -- expected 0 got 1  41s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

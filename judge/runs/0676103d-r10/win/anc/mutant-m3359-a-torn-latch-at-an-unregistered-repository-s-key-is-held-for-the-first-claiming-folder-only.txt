@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-held-for-the-missing-folder-inside-it-through-two-more-boots-after-the-folder-became-a-repository  a torn final latch at the key of an unregistered repository Y is held for the registered folder inside Y that is missing at the first boot, and still after it is mounted as a repository of its own, for two more boots; an unrelated repository is never held and the torn file stays as written  (8 checks, 7649ms)
+PASS  merge-quarantine-boot-keeps-a-torn-temp-latch-at-an-unregistered-repository-s-key-held-for-the-missing-folder-inside-it-and-leaves-the-file-as-written  a torn temp latch at the key of an unregistered repository Y is held for the registered folder inside Y that is missing at the first boot, and still after it is mounted as a repository of its own; an unrelated repository is never held and the temp file stays as written  (8 checks, 7953ms)
+PASS  merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-held-for-a-folder-two-levels-below-it-once-it-is-a-repository-of-its-own  a torn final latch at the key of an unregistered repository Y is held for the registered folder two levels below Y that is missing at the first boot, and still after it is mounted as a repository of its own; an unrelated repository is never held  (8 checks, 7145ms)
+FAIL  merge-quarantine-boot-holds-every-registered-folder-that-claims-a-torn-latch-at-an-unregistered-repository-s-key-and-not-just-the-first  a torn final latch at the key of an unregistered repository Y is held for BOTH registered folders inside Y that are missing at the first boot, and for both after they are mounted as repositories of their own; an unrelated repository is never held  (8 checks, 7250ms)
+        x (boot 2, folders mounted) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed -- expected [2,[[true,true],[true,true]],null] got [1,[[true,true],[null,null]],null]
+        x (boot 3, folders mounted) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed -- expected [2,[[true,true],[true,true]],null] got [1,[[true,true],[null,null]],null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+3/4 scenarios green (stopped at first red: --bail), 32 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:50920) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-holds-every-registered-folder-that-claims-a-torn-latch-at-an-unregistered-repository-s-key-and-not-just-the-first: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-holds-every-registered-folder-that-claims-a-torn-latch-at--1795961198717.log
+
+EXIT=1

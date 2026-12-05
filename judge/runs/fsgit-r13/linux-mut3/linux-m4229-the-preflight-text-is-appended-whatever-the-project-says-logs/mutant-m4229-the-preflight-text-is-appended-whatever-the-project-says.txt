@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skills-the-obsidian-preflight-text-is-appended-to-pickup-and-session-end-copies-only-when-obsidian-autostart-is-on  a session in a project whose sessions run with LOOM_OBSIDIAN_AUTOSTART=1 gets loom-pickup and loom-session-end with the preflight text appended once; every other skill, a repository's own skill and a session with the variable off are byte for byte as stored  (8 checks, 3635ms)
+        x (off) loom-pickup and loom-session-end are byte for byte the stored text -- expected ["---\nname: loom-pickup\ndescription: Use when resuming work or getting up to speed on a Loom task — \"pickup\", \"continue\", \"what were we doing\", \"get back to\". Reads the project board, recent git history, CLAUDE.md, and (if relevant) your living resume doc to brief the current state and a c got ["---\nname: loom-pickup\ndescription: Use when resuming work or getting up to speed on a Loom task — \"pickup\", \"continue\", \"what were we doing\", \"get back to\". Reads the project board, recent git history, CLAUDE.md, and (if relevant) your living resume doc to brief the current state and a c
+        x (flip) the next session's copy is the stored text again -- expected "---\nname: loom-pickup\ndescription: Use when resuming work or getting up to speed on a Loom task — \"pickup\", \"continue\", \"what were we doing\", \"get back to\". Reads the project board, recent git history, CLAUDE.md, and (if relevant) your living resume doc to brief the current state and a co got "---\nname: loom-pickup\ndescription: Use when resuming work or getting up to speed on a Loom task — \"pickup\", \"continue\", \"what were we doing\", \"get back to\". Reads the project board, recent git history, CLAUDE.md, and (if relevant) your living resume doc to brief the current state and a co
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1180858) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] skills-the-obsidian-preflight-text-is-appended-to-pickup-and-session-end-copies-only-when-obsidian-autostart-is-on: kept /tmp/judge-failures/skills-the-obsidian-preflight-text-is-appended-to-pickup-and-session-end-copies--1796267771348.log
+
+EXIT=1

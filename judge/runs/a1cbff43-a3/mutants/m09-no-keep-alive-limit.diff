@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/listener/idle.rs b/crates/loom-gateway/src/listener/idle.rs
+index 5c178912d..51d142a8a 100644
+--- a/crates/loom-gateway/src/listener/idle.rs
++++ b/crates/loom-gateway/src/listener/idle.rs
+@@ -95,7 +95,7 @@ impl<T> IdleIo<T> {
+         if upgraded {
+             return Ok(());
+         }
+-        let mut deadline = self.last_io + if kept_alive { self.limits.keep_alive } else { self.limits.inactivity };
++        let mut deadline = self.last_io + self.limits.inactivity;
+         if let Some(body) = body_deadline {
+             deadline = deadline.min(body);
+         }

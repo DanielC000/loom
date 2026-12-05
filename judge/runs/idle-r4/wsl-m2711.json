@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2711-a-worker-that-reported-done-is-no-longer-read-as-parked-awaiting-a-reply",
+  "firstPass": "killed",
+  "scenario": "idle-watcher-tells-a-manager-its-worker-that-reported-done-or-blocked-on-a-board-with-no-review-or-parked-lane-is-parked-awaiting-a-reply",
+  "check": "(a) the done-reported worker drew the whole parked-after-done copy from the watcher -- [\"[loom:worker-idle] worker 8d8cbeff-9a5d-428f-ab02-a837fe01594e (task eb8c6ca9-3754-4ea4-a77f-6ac493951624) fini",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the done-reported worker drew the whole parked-after-done copy from the watcher -- [\"[loom:worker-idle] worker 4d60ed04-d98d-4ec2-82e4-630b72ce05a1 (task ce06a0fd-6244-4492-a6b8-ba7e6779566a) fini",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the done-reported worker drew the whole parked-after-done copy from the watcher -- [\"[loom:worker-idle] worker 32895b61-fddf-4081-9dec-ad25edb47735 (task 4b60ecee-4cdf-4d8b-8c32-f74c2507fb47) fini",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "217dcd4059e6a50545f0f37ab732bd869bbce407",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T13:39:31.026Z"
+ }
+]

@@ -1,0 +1,16 @@
+/* Hide the xterm scrollbar — the terminal is a fixed-grid TUI viewport, not a scroll
+   region. Wheel-scroll of the scrollback still works; this only removes the visible bar. */
+.xterm-viewport {
+  scrollbar-width: none; /* Firefox */
+  overscroll-behavior: contain; /* don't chain scroll to the page at top/bottom */
+}
+.xterm-viewport::-webkit-scrollbar {
+  display: none; /* WebKit / Chromium */
+}
+
+/* Scroll-hijack fix: the .xterm-viewport is a native scroll container, so merely HOVERING a
+   terminal would otherwise let the wheel scroll its scrollback instead of the page. The overflow
+   is gated on focus — scroll when "clicked in", hidden otherwise — but that toggle is NOT done
+   here: xterm.css ships `.xterm .xterm-viewport { overflow-y: scroll }` (specificity 0,2,0) which
+   would override any plain `.xterm-viewport` rule we wrote, so the gate is applied as an INLINE
+   style from Terminal.tsx's focus/blur handlers (inline beats every stylesheet rule). See there. */

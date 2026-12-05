@@ -1,0 +1,20 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-root-on-windows  question_ask accepts an image attachment under the project's repository named exactly as it is on disk, filing one request with the stored label and the PNG's dimensions, and on Windows refuses the repository directory itself, named in its exact spelling or in upper case, as a root itself, in those whole words; elsewhere the upper-case spelling is a different path and is not asserted  (4 checks, 9203ms)
+PASS  mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs  worker_merge on a one-file branch whose numstat or patch git call hangs answers an error after the daemon's git bound instead of hanging, and with only the name-status call hanging answers the review with its stat row and no file status  (7 checks, 88970ms)
+PASS  mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request  worker_merge on a twelve-file branch of 400 added lines each answers one row per file with its added and removed counts, the totals and the diffstat-only note and no patch, at under a tenth of the size of the full patch, and with fullDiff the same stat rows plus a patch too large to inline, written to a file that holds the whole diff  (8 checks, 27982ms)
+PASS  mcp-worker-merge-with-fulldiff-inlines-the-patch-of-a-small-branch  worker_merge with fullDiff on a one-file branch returns the patch inline, whole, with the same stat row, and without fullDiff the same branch is a diffstat with no patch  (6 checks, 27814ms)
+PASS  mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path  memory_read answers mentions for the cards that resolve to one task on the board, the @decision anchors and the real paths a note shares with another live note, in card, decision, path order, and an empty list for a card no other note cites, an unresolvable or ambiguous hex, a ratio like 3/3, a wikilinked id, an expired sharer or a hex run longer than eight  (58 checks, 8176ms)
+PASS  mcp-a-second-worker-recycle-of-the-same-worker-is-refused-and-spawns-nothing  worker_recycle on a worker already recycled answers the already-recycled refusal, whole, creates no second successor, and leaves the first as the one session recycled from it  (4 checks, 27481ms)
+PASS  mcp-a-second-recycle-me-of-the-same-manager-is-refused-and-spawns-nothing  recycle_me from a manager already recycled answers the already-recycled refusal, whole, creates no second successor, and leaves the first as the one session recycled from it  (4 checks, 8502ms)
+PASS  mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-declares-it-on-a-line-of-its-own  worker_merge on one worker whose card is rewritten case by case answers a RETRACTED-PREMISE warning naming the marker for each declared retraction under a fix( title and no warning for a mid-sentence mention, a quoted template, a checklist verdict, an empty body or a title that is not fix(, leaving the subject preview unchanged  (75 checks, 36606ms)
+PASS  mcp-worker-merge-gives-a-taskless-worker-no-retracted-premise-warning-and-composes-it-with-the-deny-glob-warning  worker_merge on a worker with no card answers no warning and no subject preview, and on a card with a standalone won't-do line whose branch adds a mockup answers the retracted-premise and the deny-glob warnings in one string, with the merge request event counting one denied add  (5 checks, 46138ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+9/9 scenarios green, 171 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:5764) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

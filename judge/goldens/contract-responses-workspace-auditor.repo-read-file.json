@@ -1,0 +1,13 @@
+{
+  "isError": false,
+  "data": {
+    "path": "README.md",
+    "totalLines": 2,
+    "offset": 0,
+    "lines": [
+      "# judge fixture",
+      ""
+    ],
+    "nextOffset": null
+  }
+}

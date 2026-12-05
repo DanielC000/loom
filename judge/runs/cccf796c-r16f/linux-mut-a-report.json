@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3643-every-boot-that-finds-main-moved-skips-its-check",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"7ba6ee657a72bf1f04be45375e172b0645329624\",\"dc2cc45ab8eea866c06244a99c91ebc8af54ac3d\"] got [0,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"0226b2c036fb8175b056380610ea0c993ea731bb\",\"c0e4e4e4be62b58aac94a5c3b6f2cd56477b81a8\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"990b7883ef5509fa5a99549bf94943dd9ca5f5f4\",\"6cff19fad3c8f868498ca73c319cac26db7407c4\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T00:27:28.286Z"
+ }
+]

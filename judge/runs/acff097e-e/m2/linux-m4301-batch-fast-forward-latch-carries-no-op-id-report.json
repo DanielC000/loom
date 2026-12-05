@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4301-batch-fast-forward-latch-carries-no-op-id",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the latch carries the op id of the batch that raised it (pinned to primary 16a82d114, record 6f5a5505) -- expected \"122be788-7d58-46d8-936d-986530fe392e\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the latch carries the op id of the batch that raised it (pinned to primary 16a82d114, record 6f5a5505) -- expected \"59815683-704b-4e21-b9d7-433611a13365\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the latch carries the op id of the batch that raised it (pinned to primary 16a82d114, record 6f5a5505) -- expected \"ee51865a-cafa-4e36-8afa-1ba68d63e5c3\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "db06d20dd476f856f832f15084c469314b620e06",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T16:53:21.344Z"
+ }
+]

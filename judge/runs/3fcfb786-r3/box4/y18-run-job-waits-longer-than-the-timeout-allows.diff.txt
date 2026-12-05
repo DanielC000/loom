@@ -1,0 +1,11 @@
+--- a/judge/ci/job-steps.mjs
++++ b/judge/ci/job-steps.mjs
+@@ -5,7 +5,7 @@
+ export const RUN_S = 16800;
+ const PREFLIGHT_S = 1800;
+ /** The longest gated-run waits for free RAM before a step; run-job.mjs passes it, and every step's cap plus this must fit its job's timeout (modes-selftest). */
+-export const WAIT_S = 300;
++export const WAIT_S = 3000;
+ export const CARGO_TEST_S = 5400;
+ export const CARGO_BUILD_S = 3600;
+ // a scenario takes about a minute, so the 48 a request may name (request.mjs MAX_SCENARIOS) fit this cap; the workflow gives a scenarios job 180 minutes: build 3600 + judge 3600 + two 300 s gate waits leave 50 minutes for setup

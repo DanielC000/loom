@@ -1,0 +1,3 @@
+OK   m1466-manifest-entries-are-neither-validated-nor-confined-to-the-skills-directory  exit=1  killed by skills-a-planted-manifest-cannot-delete-outside-the-skills-directory-or-turn-injection-off: x (A) the sibling directory survives -- expected "do-not-delete" got null  5s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

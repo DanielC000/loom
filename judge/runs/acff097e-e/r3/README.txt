@@ -1,0 +1,5 @@
+Linux evidence for r3 of card acff097e family E, on the shared box from a fresh git archive of commit 7f34779f5d0c554ca2680c73e274a99a46b0e5f8, through gated-run and ssh-run. Host free memory before launch: FreePhysicalMemory 2645032 KB at 20:26:16 local (foreground loop, bar 2621440 KB).
+scenarios-7f34779f5.txt: merge-quarantine-batch-raise and merge-quarantine-batch-candidate-commit-raise, 2/2 green, 42 checks, with the moved-head verdict pinned exactly.
+m00.txt: control green. m4308.txt: killed (rule-3 confirmed) by merge-quarantine-batch-raise, check "the same batch is a real attempt now and lands both branches".
+m4307.txt: SURVIVED. The identity test of the replay is unreachable through merge_batch because the reviewed-tip staleness refusal runs first; the mutant was removed from the mutant list and the gap is recorded in reference-sync.tsv row 18.
+scenarios.txt and scenarios-provenance.txt: an earlier run of the same scenarios at 2ba2217cf (a weaker moved-head assertion); the earlier run of m4307/m4308 was ABORTED (the host stopped it for low memory) and produced no logs.

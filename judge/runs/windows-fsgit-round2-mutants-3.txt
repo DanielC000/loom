@@ -1,0 +1,6 @@
+OK   m1404-taskless-refusal-loses-its-policy-tag  exit=1  killed by merge-taskless-guarded-paths-refuse-a-taskless-landing-only: x (B1) the reason carries the policy refusal tag -- expected "taskless-guarded-paths" got "taskless"  120s
+OK   m1406-ungated-landing-carries-no-warning  exit=1  killed by merge-confirm-retry-after-a-landing-is-already-merged-and-an-ungated-landing-warns: x (b) it carries a warning naming the gate and that the landing is unverified -- this worker recorded an UNMATCHED prompt mismatch at gen=1 — a possib  63s
+OK   m1407-gated-landing-carries-the-unverified-warning  exit=1  killed by merge-confirm-retry-after-a-landing-is-already-merged-and-an-ungated-landing-warns: x (c) the gated landing of (a) does not carry the unverified-landing warning -- unverified: no gateCommand is configured for this project — the merge   63s
+BAD  m1408-forced-retry-of-a-landed-worker-loses-its-kind  exit=0  SURVIVED  63s
+
+3/4 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

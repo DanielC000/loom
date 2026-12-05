@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m3410-an-unset-harness-reads-claude-on-the-full-row",
+  "firstPass": "killed",
+  "scenario": "mcp-the-full-session-lists-read-an-unset-harness-as-null-and-a-set-one-as-stored-and-the-summary-omits-it",
+  "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [\"codex\",\"claude\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [\"codex\",\"claude\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [\"codex\",\"claude\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3411-a-legacy-prefix-link-is-not-listed",
+  "firstPass": "killed",
+  "scenario": "mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card",
+  "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"ea14c13c-523b-44ad-b021-a928d5cfab45\",2,[\"4c8b660f-8ae5-48f1-ade8-25fbe31b558e\",\"72c3a703-7ec7-4331",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"69f35d01-88c0-494f-9823-491203ef3965\",2,[\"3410b98d-afab-4da0-ab42-4b84e3136485\",\"a24d7af6-0bb4-4814",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"97aaeb69-e254-47b6-abfa-66c0a50e1425\",2,[\"50b57293-9621-498a-af2c-7c92c17dd4c7\",\"c00e86d2-8edf-4f27",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3412-the-request-list-ignores-the-project",
+  "firstPass": "killed",
+  "scenario": "mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card",
+  "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"e962248b-8e46-4810-813b-df378fa59773\",2,[\"8930feae-d188-4a4f-a589-2d4e6d5bd64b\",\"dadc4a15-b113-470c",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"a9c30bcc-7925-4ae3-8f77-e1c9c813e791\",2,[\"461e656f-dc2e-4853-853a-49b03aea1bfd\",\"757b6707-ca26-46dc",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"cd5806bf-08e6-434b-87cf-a3de129dc736\",2,[\"108ccee9-7149-494a-9e7d-9de4b9365a9d\",\"a75f549c-4de5-4524",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3413-session-stop-acts-on-the-raw-prefix",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_stop: the prefix stops the session it names, answers its full id and the session leaves live -- expected [null,true,\"68e1089f-080b-4057-9ba3-c1e36aa1d565\",true] got [\"session not found\",null,n",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_stop: the prefix stops the session it names, answers its full id and the session leaves live -- expected [null,true,\"98e3b2de-3dc3-4b23-8c3d-36200f907ab1\",true] got [\"session not found\",null,n",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_stop: the prefix stops the session it names, answers its full id and the session leaves live -- expected [null,true,\"9405618a-a595-4a81-a272-2db0434c845d\",true] got [\"session not found\",null,n",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3414-session-reap-acts-on-the-raw-prefix",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_reap: the prefix reaps the worker it names exactly as the full id does -- expected [null,null,[\"enumerationAttempts\",\"killedPids\"]] got [\"session not found\",null,[\"error\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_reap: the prefix reaps the worker it names exactly as the full id does -- expected [null,null,[\"enumerationAttempts\",\"killedPids\"]] got [\"session not found\",null,[\"error\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_reap: the prefix reaps the worker it names exactly as the full id does -- expected [null,null,[\"enumerationAttempts\",\"killedPids\"]] got [\"session not found\",null,[\"error\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3415-session-message-acts-on-the-raw-prefix",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_message: the prefix reaches the session it names, answered delivered-live with no error -- expected [null,\"delivered-live\",1] got [\"session not found\",null,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_message: the prefix reaches the session it names, answered delivered-live with no error -- expected [null,\"delivered-live\",1] got [\"session not found\",null,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_message: the prefix reaches the session it names, answered delivered-live with no error -- expected [null,\"delivered-live\",1] got [\"session not found\",null,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ }
+]

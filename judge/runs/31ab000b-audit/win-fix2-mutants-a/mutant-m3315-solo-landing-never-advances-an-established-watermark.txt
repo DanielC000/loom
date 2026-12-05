@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-solo-landing-commit-message-follows-the-two-project-switches  a solo landing writes the four reserved trailers and the worker commit log by default, either one can be switched off on its own through the project's orchestration config, and the task still reads as merged by content with its sha in every combination  (28 checks, 228304ms)
+        x (1) both on: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,"5b5d197fe2daceac710206acd7af2834829cc715","master",true] got [true,"500e611ce788473f4880bc2697fdb1d8c3e5d34d","master",true]
+        x (2) trailers off: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,"3f2cee1fb7c325433426aa605ac2a21d8493cc78","master",true] got [true,"71365bb067a86024dc5efbf43c97e4013e3af6b9","master",true]
+        x (3) body off: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,"120cbd9c6ee9d121da81289bc3f33bfed14439d2","master",true] got [true,"ad4940c2065a92c09f179370a6a337ed4b4a3c8e","master",true]
+        x (4) both off: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,"ec721d94b0c66deef5c9316b4f7f8fcfe6d8fc15","master",true] got [true,"09589cc720e0e7d5ae335c635b458f0f4bc6e764","master",true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 28 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:3048) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-solo-landing-commit-message-follows-the-two-project-switches: kept <home>\AppData\Local\Temp\judge-failures\merge-solo-landing-commit-message-follows-the-two-project-switches-1795939011886.log
+
+EXIT=1

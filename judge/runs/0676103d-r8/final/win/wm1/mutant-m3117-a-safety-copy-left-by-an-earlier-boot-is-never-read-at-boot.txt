@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-an-unregistered-repository  without the enclosing repository registered, two missing registered folders sharing its key and a stale-named latch of the repository itself keep every planted token on disk and at most one safety copy through 6 boots, with the planted files' layout and the listed repositories unchanged  (10 checks, 11119ms)
+        x (listed) the same repositories are listed after every boot: the missing folders, and the enclosing repository too when it is not registered -- expected ["[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-JmXe8j\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-JmXe8j\\\\gone-subdir\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-JmXe8j\\\\gone-two\"]","[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-JmXe8j\ got ["[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-JmXe8j\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-JmXe8j\\\\gone-subdir\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-JmXe8j\\\\gone-two\"]","[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-JmXe8j\
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:8384) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-an-unregistered-repository: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boo-1795869850113.log
+
+EXIT=1

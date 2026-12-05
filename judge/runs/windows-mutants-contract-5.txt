@@ -1,0 +1,20 @@
+OK   m300-tool-input-schema-property-renamed  exit=1  killed by contract-tools-list-plain: x golden tasks -- contract-tools-list-plain.tasks.json  8s
+OK   m301-tool-description-changed  exit=1  killed by contract-tools-list-plain: x golden tasks -- contract-tools-list-plain.tasks.json  8s
+OK   m302-orchestration-input-schema-property-renamed  exit=1  killed by contract-tools-list-manager: x golden orchestration -- contract-tools-list-manager.orchestration.json  9s
+OK   m303-platform-tool-description-changed  exit=1  killed by contract-tools-list-platform: x golden platform -- contract-tools-list-platform.platform.json  9s
+OK   m304-solo-landing-drops-landed-tip-trailer  exit=1  killed by contract-solo-landing-commit-message: x golden message -- contract-solo-landing-commit-message.message.txt  39s
+OK   m305-solo-landing-drops-pathset-trailer  exit=1  killed by contract-solo-landing-commit-message: x golden message -- contract-solo-landing-commit-message.message.txt  36s
+OK   m306-solo-landing-body-heading-changed  exit=1  killed by contract-solo-landing-commit-message: x golden message -- contract-solo-landing-commit-message.message.txt  37s
+OK   m308-worker-kickoff-text-reworded  exit=1  killed by contract-worker-kickoff-text: x golden kickoff -- contract-worker-kickoff-text.kickoff.txt  28s
+OK   m309-manager-startup-text-reworded  exit=1  killed by contract-manager-startup-text: x golden startup -- contract-manager-startup-text.startup.txt  13s
+OK   m310-manager-continuation-text-reworded  exit=1  killed by contract-manager-continuation-text: x golden continuation -- contract-manager-continuation-text.continuation.txt  29s
+OK   m311-platform-handoff-text-reworded  exit=1  killed by contract-platform-handoff-text: x golden handoff -- contract-platform-handoff-text.handoff.txt  17s
+OK   m312-tool-response-error-text-changed  exit=1  killed by contract-responses-tasks-board: x golden get-unknown -- contract-responses-tasks-board.get-unknown.json  9s
+OK   m313-spawn-response-drops-capacity  exit=1  killed by contract-responses-orchestration-fleet-and-landing: x golden worker-spawn -- contract-responses-orchestration-fleet-and-landing.worker-spawn.json  38s
+OK   m314-board-read-drops-first-column  exit=1  killed by contract-rest-project-reads: x golden board -- contract-rest-project-reads.board.json  8s
+OK   m315-internal-update-refusal-reworded  exit=1  killed by contract-internal-routes: x golden update-from-source -- contract-internal-routes.update-from-source.json  8s
+OK   m316-batch-landing-trailer-order-swapped  exit=1  killed by contract-batch-landing-commit-messages: x golden messages -- contract-batch-landing-commit-messages.messages.txt  55s
+OK   m317-batch-landing-trailers-off-for-the-primary-repo  exit=1  killed by contract-batch-landing-commit-messages: x golden messages -- contract-batch-landing-commit-messages.messages.txt  56s
+OK   m318-solo-landing-trailers-off-for-the-primary-repo  exit=1  killed by contract-solo-landing-commit-message: x golden message -- contract-solo-landing-commit-message.message.txt  36s
+
+18/18 mutants killed; control NOT green / not run

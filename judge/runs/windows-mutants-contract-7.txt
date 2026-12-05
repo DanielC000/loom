@@ -1,0 +1,3 @@
+OK   m334-quarantine-clear-drops-a-field  exit=1  killed by contract-internal-routes: x golden quarantine-clear -- contract-internal-routes.quarantine-clear.json  8s
+
+1/1 mutants killed; control NOT green / not run

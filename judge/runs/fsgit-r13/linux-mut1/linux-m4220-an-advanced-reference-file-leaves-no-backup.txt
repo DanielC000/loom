@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10064120KB min=2621440KB waited=0s at 2026-12-03T01:25:19.798Z
+OK   m4220-an-advanced-reference-file-leaves-no-backup  exit=1  killed (rule-3 confirmed) by skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited-binary-orphaned-or-line-ending-only-one: x (pristine) the old text was kept as a one-time backup -- expected "OLD doctrine.\n" got undefined  16s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

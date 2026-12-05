@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2159-a-held-branch-owes-no-range",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retained-branch-lands-only-the-late-range-it-owes-and-releases-the-hold",
+  "check": "(review) the late range is shown on its own: both tips, one file extra-a.txt, one deletion and no insertion -- expected [\"10b0d1ae14f291efb249ab251989e14758f37fc0\",\"50f64104fcd5e3649c97681e730aa1d5356",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(review) the late range is shown on its own: both tips, one file extra-a.txt, one deletion and no insertion -- expected [\"eb110a1a0cc19be39e4d152141131f49a4e60654\",\"fdd6ff991cba46605dc70031cafe737beb0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(review) the late range is shown on its own: both tips, one file extra-a.txt, one deletion and no insertion -- expected [\"6999c86d3b0afd386fd66ae43ac4fd83c22d8d47\",\"50c6e42e947085aca37b8d27eff25518144",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "db3fe182065aa0d74cfd876a1e2c4d8bf20a69d0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ }
+]

@@ -1,0 +1,23 @@
+sourceTree=826ab5416509d81751450a24c63efbcf754bbd54
+snapshotTree=d8c49d7b785370d2e8ed54117e5ee082800bf125
+jobsPlanned=13
+mode=mutants
+tag=dd9d1138-win
+oses=windows
+mutantsRun=m00-control-identity,m1587-inbox-pull-leaves-the-queue-in-place,m1588-inbox-pull-reverses-the-queue,m302-orchestration-input-schema-property-renamed,m319-worker-surface-description-changed,m325-only-the-managers-tasks-list-differs,m364-manager-daemon-restart-description-changed,m366-linked-manager-peer-list-description-changed,m4310-worker-park-me-and-job-tools-are-not-registered,m4311-worker-park-me-and-job-tools-are-not-registered-inbox-pull,m4312-manager-park-unpark-resume-tools-are-not-registered,m4313-platform-host-list-tool-is-not-registered,m505-seq-any-hostname-counts-as-loopback
+coverage=PARTIAL, the listed mutants only
+complete=yes
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dc43b6113e09998b5609d4b1377a942ae70e5c7c	run=47425569551.1
+windows-m1587-inbox-pull-leaves-the-queue-in-place	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dc43b6113e09998b5609d4b1377a942ae70e5c7c	run=47425569551.1
+windows-m1588-inbox-pull-reverses-the-queue	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dc43b6113e09998b5609d4b1377a942ae70e5c7c	run=47425569551.1
+windows-m302-orchestration-input-schema-property-renamed	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dc43b6113e09998b5609d4b1377a942ae70e5c7c	run=47425569551.1
+windows-m319-worker-surface-description-changed	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dc43b6113e09998b5609d4b1377a942ae70e5c7c	run=47425569551.1
+windows-m325-only-the-managers-tasks-list-differs	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dc43b6113e09998b5609d4b1377a942ae70e5c7c	run=47425569551.1
+windows-m364-manager-daemon-restart-description-changed	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dc43b6113e09998b5609d4b1377a942ae70e5c7c	run=47425569551.1
+windows-m366-linked-manager-peer-list-description-changed	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dc43b6113e09998b5609d4b1377a942ae70e5c7c	run=47425569551.1
+windows-m4310-worker-park-me-and-job-tools-are-not-registered	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dc43b6113e09998b5609d4b1377a942ae70e5c7c	run=47425569551.1
+windows-m4311-worker-park-me-and-job-tools-are-not-registered-inbox-pull	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dc43b6113e09998b5609d4b1377a942ae70e5c7c	run=47425569551.1
+windows-m4312-manager-park-unpark-resume-tools-are-not-registered	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dc43b6113e09998b5609d4b1377a942ae70e5c7c	run=47425569551.1
+windows-m4313-platform-host-list-tool-is-not-registered	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dc43b6113e09998b5609d4b1377a942ae70e5c7c	run=47425569551.1
+windows-m505-seq-any-hostname-counts-as-loopback	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dc43b6113e09998b5609d4b1377a942ae70e5c7c	run=47425569551.1

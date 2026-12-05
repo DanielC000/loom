@@ -1,0 +1,17 @@
+{
+  "plain": [
+    "/mcp"
+  ],
+  "manager": [
+    "/mcp",
+    "/mcp-orch"
+  ],
+  "worker": [
+    "/mcp",
+    "/mcp-orch"
+  ],
+  "platform": [
+    "/mcp",
+    "/mcp-platform"
+  ]
+}

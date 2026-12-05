@@ -1,0 +1,5 @@
+OK   m733-redact-skips-the-all-schemes-decode  exit=1  killed by mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding: x a percent escape and an html entity mixed in one echo of m1/x&y9: the echo is redacted as the TS daemon does -- expected "[REDACTED]" got "m1%2Fx&am  51s
+OK   m738-redact-keeps-short-base64-cores  exit=1  killed by mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding: x a 2-character secret is redacted even inside words, with its base64 form too -- expected "key=[REDACTED] b64=[REDACTED] pct=[REDACTED] words: t[REDA  51s
+OK   m742-scoped-connection-grantable-to-any-project  exit=1  killed by mcp-scoped-connections-reach-only-their-own-project: x project B's agent cannot be granted A's scoped connection -- 200 {"id":"7bad675d-30d0-45e5-a0a9-eb14e84ad14b","projectId":"3163e9d8-dab0-41ca-bdba-b  12s
+
+3/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

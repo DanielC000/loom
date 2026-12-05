@@ -1,0 +1,477 @@
+RAM-GATE FreePhysicalMemory=2856576KB min=524288KB waited=1s at 2026-12-05T18:28:13.724Z
+# MemAvailable=10220384kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 000b221516454113087f79f89cb2216a2d8a51af
+# leg: slice  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ pnpm install --frozen-lockfile
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.2s using pnpm v10.6.4
++ pnpm build
+
+> loom@0.32.0 build <home>/loom-judge/r-cc7649ae-r192800/tree
+> turbo build stamp skills-sync
+
+• turbo 2.9.14
+
+   • Packages in scope: @loom/daemon, @loom/shared, @loom/web
+   • Running build, stamp, skills-sync in 3 packages
+   • Remote caching disabled
+
+@loom/web:clean: cache bypass, force executing 0b3a1e8e995ef5cc
+@loom/shared:build: cache miss, executing ffa143d5f4c5573b
+@loom/shared:build: 
+@loom/shared:build: > @loom/shared@0.0.0 build <home>/loom-judge/r-cc7649ae-r192800/tree/packages/shared
+@loom/shared:build: > node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json
+@loom/shared:build: 
+@loom/web:clean: 
+@loom/web:clean: > @loom/web@0.0.0 clean <home>/loom-judge/r-cc7649ae-r192800/tree/packages/web
+@loom/web:clean: > node -e "require('fs').rmSync('dist',{recursive:true,force:true})"
+@loom/web:clean: 
+@loom/shared:build: [prune-orphan-dist] <home>/loom-judge/r-cc7649ae-r192800/tree/packages/shared: 0 files pruned (no dist/)
+@loom/daemon:build: cache miss, executing 2c3d1e1b944a77a4
+@loom/web:build: cache miss, executing c89fce75586afcfe
+@loom/daemon:build: 
+@loom/daemon:build: > @loom/daemon@0.0.0 build <home>/loom-judge/r-cc7649ae-r192800/tree/packages/daemon
+@loom/daemon:build: > node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json && node ../../scripts/sync-claude-skills.mjs
+@loom/daemon:build: 
+@loom/web:build: 
+@loom/web:build: > @loom/web@0.0.0 build <home>/loom-judge/r-cc7649ae-r192800/tree/packages/web
+@loom/web:build: > node test/run-all.mjs && tsc -p tsconfig.json --noEmit && tsc -p tsconfig.e2e.json --noEmit && vite build
+@loom/web:build: 
+@loom/web:build: Running 82 test file(s) in <home>/loom-judge/r-cc7649ae-r192800/tree/packages/web/test
+@loom/daemon:build: [prune-orphan-dist] <home>/loom-judge/r-cc7649ae-r192800/tree/packages/daemon: 0 files pruned (no dist/)
+@loom/web:build: PASS attention-query-gates.mjs
+@loom/web:build: PASS archive-invalidate.mjs
+@loom/web:build: PASS atlas-project-overview.mjs
+@loom/web:build: PASS attention-dismiss.mjs
+@loom/web:build: PASS bottom-dock-clearance.mjs
+@loom/web:build: PASS capability-provisioning.mjs
+@loom/web:build: PASS column-desired.mjs
+@loom/web:build: PASS column-drift.mjs
+@loom/web:build: PASS column-sort.mjs
+@loom/web:build: PASS companion-manage-sections.mjs
+@loom/web:build: PASS companion-multi.mjs
+@loom/web:build: PASS companion-terminal-guard.mjs
+@loom/web:build: PASS companionChat.mjs
+@loom/web:build: PASS card-worker.mjs
+@loom/web:build: PASS credential-verify.mjs
+@loom/web:build: PASS deep-link-query.mjs
+@loom/web:build: PASS diff.mjs
+@loom/web:build: PASS attachment-text-cap.mjs
+@loom/web:build: PASS draft-submit.mjs
+@loom/web:build: PASS drainBlock.mjs
+@loom/web:build: PASS atlas-agents-bay.mjs
+@loom/web:build: PASS atlas-quick-start.mjs
+@loom/web:build: PASS atlas-board-rollup.mjs
+@loom/web:build: PASS credential-reattach-edge.mjs
+@loom/web:build: PASS endpoint-allowlist.mjs
+@loom/web:build: PASS eventLabels.mjs
+@loom/web:build: PASS fleet-archived-tier.mjs
+@loom/web:build: PASS fleetSocket.mjs
+@loom/web:build: PASS fleet.mjs
+@loom/web:build: PASS form-sync.mjs
+@loom/web:build: PASS image-paste.mjs
+@loom/web:build: PASS lane-overflow.mjs
+@loom/web:build: PASS lane-reorder.mjs
+@loom/web:build: PASS companion-manage.mjs
+@loom/web:build: PASS lineDiff.mjs
+@loom/web:build: PASS companion.mjs
+@loom/web:build: PASS mcp-activity.mjs
+@loom/web:build: PASS merge-gate.mjs
+@loom/web:build: PASS modalHold.mjs
+@loom/web:build: PASS needs-you-split.mjs
+@loom/web:build: PASS orchestration-page-removed.mjs
+@loom/web:build: PASS ms-units.mjs
+@loom/web:build: PASS palette-commands.mjs
+@loom/web:build: PASS pass-env.mjs
+@loom/web:build: PASS pending-bindings-grant-add-one.mjs
+@loom/web:build: PASS profile-grant-reach.mjs
+@loom/web:build: PASS project-order.mjs
+@loom/web:build: PASS gateway-credential.mjs
+@loom/web:build: PASS loopback-token-link.mjs
+@loom/web:build: PASS loopback-credential.mjs
+@loom/web:build: PASS questions.mjs
+@loom/web:build: PASS queue-drafts.mjs
+@loom/web:build: PASS questionsSync.mjs
+@loom/web:build: PASS mcp-call-record.mjs
+@loom/web:build: PASS released-skills.mjs
+@loom/web:build: PASS markdown-external-images.mjs
+@loom/web:build: PASS run-label-copy.mjs
+@loom/web:build: PASS orchEvents.mjs
+@loom/web:build: PASS platform-edition.mjs
+@loom/web:build: PASS socket-close-wiring.mjs
+@loom/web:build: PASS sessions-order.mjs
+@loom/web:build: PASS sessions.mjs
+@loom/web:build: PASS task-filter.mjs
+@loom/web:build: PASS taskless-guarded-paths.mjs
+@loom/web:build: PASS task-hierarchy.mjs
+@loom/web:build: PASS task-relations-edit.mjs
+@loom/web:build: PASS terminal-chrome.mjs
+@loom/web:build: PASS terminal-layout.mjs
+@loom/web:build: PASS theme-contrast.mjs
+@loom/web:build: PASS project-usage.mjs
+@loom/web:build: PASS transcript-tail.mjs
+@loom/web:build: PASS usage-consumption-wording.mjs
+@loom/web:build: PASS theme-pref.mjs
+@loom/web:build: PASS turn-cause.mjs
+@loom/web:build: PASS vault-asset.mjs
+@loom/web:build: PASS rate-limit-backoff.mjs
+@loom/web:build: PASS socket-reconnect.mjs
+@loom/web:build: PASS vite-proxy-target.mjs
+@loom/web:build: PASS uiPropForwarding.mjs
+@loom/web:build: PASS worker-lanes.mjs
+@loom/web:build: PASS workspace-sessions.mjs
+@loom/web:build: PASS query-abort-signal.mjs
+@loom/web:build: 
+@loom/web:build: All 82 test file(s) passed
+@loom/daemon:build: [sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+@loom/daemon:skills-sync: cache bypass, force executing 129c145edf3d2591
+@loom/daemon:stamp: cache bypass, force executing dc0f681711b6acae
+@loom/daemon:skills-sync: 
+@loom/daemon:skills-sync: > @loom/daemon@0.0.0 skills-sync <home>/loom-judge/r-cc7649ae-r192800/tree/packages/daemon
+@loom/daemon:skills-sync: > node ../../scripts/sync-claude-skills.mjs
+@loom/daemon:skills-sync: 
+@loom/daemon:stamp: 
+@loom/daemon:stamp: > @loom/daemon@0.0.0 stamp <home>/loom-judge/r-cc7649ae-r192800/tree/packages/daemon
+@loom/daemon:stamp: > node ../../scripts/write-build-info.mjs packages/daemon/dist
+@loom/daemon:stamp: 
+@loom/daemon:stamp: fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+@loom/daemon:stamp: Use '--' to separate paths from revisions, like this:
+@loom/daemon:stamp: 'git <command> [<revision>...] -- [<file>...]'
+@loom/daemon:skills-sync: [sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+@loom/web:build: vite v6.4.2 building for production...
+@loom/web:build: transforming...
+@loom/web:build: ✓ 561 modules transformed.
+@loom/web:build: rendering chunks...
+@loom/web:build: computing gzip size...
+@loom/web:build: dist/index.html                                                       1.58 kB │ gzip:   0.78 kB
+@loom/web:build: dist/.vite/manifest.json                                              2.12 kB │ gzip:   0.36 kB
+@loom/web:build: dist/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2     11.14 kB
+@loom/web:build: dist/assets/geist-mono-latin-ext-wght-normal-Bwz-egvJ.woff2          14.70 kB
+@loom/web:build: dist/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2              23.13 kB
+@loom/web:build: dist/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2         30.09 kB
+@loom/web:build: dist/assets/index-B66Gyq4n.css                                       92.08 kB │ gzip:  16.41 kB
+@loom/web:build: dist/assets/index-D08WHj-I.js                                     2,062.72 kB │ gzip: 575.82 kB
+@loom/web:build: 
+@loom/web:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@loom/web:build: - Using dynamic import() to code-split the application
+@loom/web:build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+@loom/web:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@loom/web:build: ✓ built in 5.06s
+@loom/web:stamp: cache bypass, force executing 4d063910cfca51c0
+@loom/web:stamp: 
+@loom/web:stamp: > @loom/web@0.0.0 stamp <home>/loom-judge/r-cc7649ae-r192800/tree/packages/web
+@loom/web:stamp: > node ../../scripts/write-build-info.mjs packages/web/dist
+@loom/web:stamp: 
+@loom/web:stamp: fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+@loom/web:stamp: Use '--' to separate paths from revisions, like this:
+@loom/web:stamp: 'git <command> [<revision>...] -- [<file>...]'
+
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    36.264s 
+
++ nice -n 10 cargo build -j 4 --locked -p loom
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling pin-project-lite v0.2.17
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling itoa v1.0.19
+   Compiling syn v3.0.10
+   Compiling bytes v1.12.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling futures-core v0.3.34
+   Compiling serde_core v1.0.229
+   Compiling memchr v2.8.3
+   Compiling crypto-common v0.1.7
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.2
+   Compiling errno v0.3.15
+   Compiling smallvec v1.16.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling http v1.5.0
+   Compiling utf_types v1.0.0
+   Compiling futures-sink v0.3.34
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling serde v1.0.229
+   Compiling utf8_iter v1.1.0
+   Compiling synstructure v0.14.0
+   Compiling futures-channel v0.3.34
+   Compiling once_cell v1.21.4
+   Compiling zmij v1.0.23
+   Compiling futures-io v0.3.34
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling equivalent v1.0.3
+   Compiling thiserror v2.0.21
+   Compiling serde_json v1.0.154
+   Compiling cpufeatures v0.2.17
+   Compiling getrandom v0.3.4
+   Compiling indexmap v2.14.2
+   Compiling http-body v1.1.0
+   Compiling getrandom v0.4.3
+   Compiling zerocopy v0.8.66
+   Compiling percent-encoding v2.3.2
+   Compiling subtle v2.6.1
+   Compiling rand_core v0.10.1
+   Compiling form_urlencoded v1.2.2
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling tokio-macros v2.7.2
+   Compiling futures-macro v0.3.34
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling serde_derive v1.0.229
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling futures-util v0.3.34
+   Compiling icu_provider v2.4.0
+   Compiling thiserror-impl v2.0.21
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tracing-core v0.1.36
+   Compiling hybrid-array v0.4.15
+   Compiling syn v2.0.119
+   Compiling zeroize v1.9.2
+   Compiling httparse v1.10.1
+   Compiling autocfg v1.5.1
+   Compiling idna_adapter v1.2.2
+   Compiling num-traits v0.2.19
+   Compiling ring v0.17.14
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling tower-service v0.3.3
+   Compiling cpufeatures v0.3.1
+   Compiling libsqlite3-sys v0.40.0
+   Compiling idna v1.1.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling rand_core v0.9.5
+   Compiling ppv-lite86 v0.2.21
+   Compiling http-body-util v0.1.5
+   Compiling inout v0.1.4
+   Compiling block-buffer v0.10.4
+   Compiling ref-cast v1.0.27
+   Compiling tracing-attributes v0.1.31
+   Compiling const-oid v0.10.3
+   Compiling log v0.4.35
+   Compiling digest v0.11.3
+   Compiling rand_chacha v0.9.0
+   Compiling digest v0.10.7
+   Compiling cipher v0.4.4
+   Compiling url v2.5.8
+   Compiling tracing v0.1.44
+   Compiling uuid v1.29.2
+   Compiling ref-cast-impl v1.0.27
+   Compiling universal-hash v0.5.1
+   Compiling serde_derive_internals v0.30.0
+   Compiling getrandom v0.2.17
+   Compiling opaque-debug v0.3.1
+   Compiling untrusted v0.9.0
+   Compiling unicode-general-category v1.1.0
+   Compiling schemars_derive v1.2.3
+   Compiling polyval v0.6.2
+   Compiling chrono v0.4.45
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/r-cc7649ae-r192800/tree/crates/loom-contract)
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling sha2 v0.11.1
+   Compiling chacha20 v0.10.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling futures-executor v0.3.34
+   Compiling hashlink v0.12.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling bitflags v2.13.2
+   Compiling rmcp v3.10.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling rustls v0.23.47
+   Compiling dyn-clone v1.0.20
+   Compiling httpdate v1.0.3
+   Compiling tower-layer v0.3.3
+   Compiling data-encoding v2.11.1
+   Compiling fallible-iterator v0.3.0
+   Compiling atomic-waker v1.1.2
+   Compiling sync_wrapper v1.0.2
+   Compiling base64 v0.23.1
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling schemars v1.2.3
+   Compiling futures v0.3.34
+   Compiling rustls-webpki v0.103.17
+   Compiling rand v0.10.4
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling rusqlite v0.43.0
+   Compiling async-trait v0.1.92
+   Compiling aead v0.5.2
+   Compiling ryu v1.0.23
+   Compiling regex-syntax v0.8.11
+   Compiling pastey v0.2.3
+   Compiling mime v0.3.18
+   Compiling loom-store v0.0.0 (<home>/loom-judge/r-cc7649ae-r192800/tree/crates/loom-store)
+   Compiling axum-core v0.5.6
+   Compiling regex-automata v0.4.18
+   Compiling serde_urlencoded v0.7.1
+   Compiling aes-gcm v0.10.3
+   Compiling tokio-tungstenite v0.29.0
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling matchit v0.8.4
+   Compiling base64 v0.22.1
+   Compiling lazy_static v1.5.1
+   Compiling anyhow v1.0.104
+   Compiling sharded-slab v0.1.7
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/r-cc7649ae-r192800/tree/crates/loom-keys)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/r-cc7649ae-r192800/tree/crates/loom-authz)
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/r-cc7649ae-r192800/tree/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-cc7649ae-r192800/tree/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/r-cc7649ae-r192800/tree/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 37.98s
+== slice compare
++ nice -n 10 node judge/runs/cc7649ae/slice-compare-projects.mjs --candidate <home>/loom-judge/r-cc7649ae-r192800/tree/target/debug/loom
+reference argv: ["node","index.js"]
+candidate argv: ["loom"]
+(node:2379714) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+RAW-EQUAL   POST code project -> 201
+RAW-EQUAL   POST vault-only project -> 201
+RAW-EQUAL   POST code project with a vault -> 201
+RAW-EQUAL   POST with every human field -> 201
+RAW-EQUAL   POST untrimmed name -> 201
+RAW-EQUAL   POST blank repoPath with a vault -> 201
+RAW-EQUAL   POST no name -> 400
+RAW-EQUAL   POST empty name -> 400
+RAW-EQUAL   POST name zero -> 400
+RAW-EQUAL   POST neither path -> 400
+RAW-EQUAL   POST null paths -> 400
+RAW-EQUAL   POST relative vault -> 400
+RAW-EQUAL   POST repo not a git repository -> 400
+RAW-EQUAL   POST repo does not exist -> 400
+RAW-EQUAL   POST vault-only dir missing -> 400
+RAW-EQUAL   POST referenceRepos not an array -> 400
+RAW-EQUAL   POST referenceRepos relative -> 400
+RAW-EQUAL   POST referenceRepos not a repo -> 400
+RAW-EQUAL   POST denyGlobs blank -> 400
+RAW-EQUAL   POST denyGlobs not an array -> 400
+RAW-EQUAL   POST repos not an array -> 400
+RAW-EQUAL   POST repos entry missing its key -> 400
+RAW-EQUAL   POST repos entry aliasing the primary -> 400
+RAW-EQUAL   POST repos duplicate key -> 400
+RAW-EQUAL   POST config a string -> 400
+RAW-EQUAL   POST config unknown key -> 400
+RAW-EQUAL   POST vault inside the repo -> 400
+RAW-EQUAL   POST vault is another project's repo -> 400
+RAW-EQUAL   POST repo is another project's vault -> 400
+RAW-EQUAL   POST no secret -> 401
+RAW-EQUAL   POST project, body [1] -> 400
+RAW-EQUAL   POST project, body "x" -> 400
+RAW-EQUAL   POST project, body null -> 400
+RAW-EQUAL   POST project, body an empty body -> 400
+RAW-EQUAL   POST project, body malformed JSON -> 400
+RAW-EQUAL   POST project, text/plain -> 400
+RAW-EQUAL   GET projects (after creates) -> 200
+RAW-EQUAL   POST second project on a pinned path -> 201
+RAW-EQUAL   POST project on a nested path -> 201
+RAW-EQUAL   POST on the pinned path after its toplevel moved -> 409
+RAW-EQUAL   PATCH unknown -> 404
+RAW-EQUAL   PATCH no secret -> 401
+RAW-EQUAL   PATCH name blank -> 400
+RAW-EQUAL   PATCH name number -> 400
+RAW-EQUAL   PATCH name null -> 400
+RAW-EQUAL   PATCH vaultPath number -> 400
+RAW-EQUAL   PATCH vaultPath null -> 400
+RAW-EQUAL   PATCH repoPath blank -> 400
+RAW-EQUAL   PATCH repoPath number -> 400
+RAW-EQUAL   PATCH noGateByDesign string -> 400
+RAW-EQUAL   PATCH noGateByDesign null -> 400
+RAW-EQUAL   PATCH referenceRepos string -> 400
+RAW-EQUAL   PATCH denyGlobs string -> 400
+RAW-EQUAL   PATCH denyGlobs blank entry -> 400
+RAW-EQUAL   PATCH repos number -> 400
+RAW-EQUAL   PATCH empty body -> 200
+RAW-EQUAL   PATCH rename -> 200
+RAW-EQUAL   PATCH rename the fixture project -> 200
+RAW-EQUAL   PATCH human fields -> 200
+RAW-EQUAL   PATCH human fields cleared -> 200
+RAW-EQUAL   PATCH referenceRepos not a repo -> 400
+RAW-EQUAL   PATCH vault set -> 400
+RAW-EQUAL   PATCH vault relative -> 400
+RAW-EQUAL   PATCH vault inside the repo -> 400
+RAW-EQUAL   PATCH vault another project's repo -> 400
+RAW-EQUAL   PATCH vault blank (unbind) -> 200
+RAW-EQUAL   PATCH vault-only unbind -> 400
+RAW-EQUAL   PATCH vault-only move the vault alone -> 400
+RAW-EQUAL   PATCH vault-only rebind to a non-repo -> 400
+RAW-EQUAL   PATCH vault-only rebind to a repo (unpairs) -> 200
+RAW-EQUAL   PATCH rebind to a non-repo -> 400
+RAW-EQUAL   PATCH rebind a reserved project -> 400
+RAW-EQUAL   PATCH rename a reserved project -> 200
+RAW-EQUAL   PATCH rebind with live fixture sessions -> 200
+RAW-EQUAL   PATCH rebind -> 200
+RAW-EQUAL   POST on the repo just left -> 201
+RAW-EQUAL   PATCH rebind onto a path another project holds (same toplevel: allowed) -> 200
+RAW-EQUAL   PATCH rebind onto the pinned path whose toplevel moved -> 409
+RAW-EQUAL   GET projects (after the refused rebind) -> 200
+RAW-EQUAL   PATCH repos set -> 200
+RAW-EQUAL   PATCH repos echoed (no-op) -> 200
+RAW-EQUAL   PATCH repos with a gate warning -> 200
+RAW-EQUAL   PATCH repos aliasing the primary -> 400
+RAW-EQUAL   PATCH rebind creating an alias with the registry -> 400
+RAW-EQUAL   PATCH vault inside a registered repo -> 400
+RAW-EQUAL   PATCH repos emptied -> 200
+RAW-EQUAL   GET projects (end) -> 200
+compared 87 rows (reference TS daemon vs candidate, same fixture DB, real git repositories): all equal
+SLICE-EXIT=0
+== slice control: one candidate row's body perturbed, must exit 1
+CONTROL-EXIT=1
+{"id":"<new3>","name":"code c","repoPath":"<root>/repos/c","vaultPath":"","config":{"docLint":true},"createdAt":"<now>","archivedAt":null,"reserved":false,"referenceRepos":["<root>/repos/ref1"],"noGateByDesign":true,"denyGlobs":["a/**","b"],"repos":[],"vaultOnly":false,"staleStartupPrompts":[]}
+
+### GET projects (end) -> 200
+[{"id":"<new4>","name":"  spaced  ","repoPath":"<root>/repos/d","vaultPath":"","config":{},"createdAt":"<now>","archivedAt":null,"reserved":false,"referenceRepos":[],"noGateByDesign":false,"denyGlobs":["mockups/**"],"repos":[],"vaultOnly":false},{"id":"f0c3f696-4a6c-4bd6-a748-bafd20d62855","name":"alpha renamed","repoPath":"<root>/repos/moved","vaultPath":"","config":{},"createdAt":"2026-11-16T06:07:30.744Z","archivedAt":null,"reserved":false,"referenceRepos":[],"noGateByDesign":false,"denyGlobs":["mockups/**"],"repos":[],"vaultOnly":false},{"id":"<new5>","name":"blank repo","repoPath":"<root>/notes/v3","vaultPath":"<root>/notes/v3","config":{},"createdAt":"<now>","archivedAt":null,"reserved":false,"referenceRepos":[],"noGateByDesign":false,"denyGlobs":["mockups/**"],"repos":[],"vaultOnly":true},{"id":"<new2>","name":"code b","repoPath":"<root>/repos/a","vaultPath":"<root>/notes/v2","config":{},"createdAt":"<now>","archivedAt":null,"reserved":false,"referenceRepos":[],"noGateByDesign":false,"denyGlobs":["mockups/**"],"repos":[],"vaultOnly":false},{"id":"<new3>","name":"code c","repoPath":"<root>/repos/c","vaultPath":"","config":{"docLint":true},"createdAt":"<now>","archivedAt":null,"reserved":false,"referenceRepos":["<root>/repos/ref1"],"noGateByDesign":true,"denyGlobs":["a/**","b"],"repos":[],"vaultOnly":false},{"id":"<new7>","name":"nested","repoPath":"<root>/repos/pinned","vaultPath":"","config":{},"createdAt":"<now>","archivedAt":null,"reserved":false,"referenceRepos":[],"noGateByDesign":false,"denyGlobs":["mockups/**"],"repos":[],"vaultOnly":false},{"id":"<new0>","name":"renamed a","repoPath":"<root>/repos/a","vaultPath":"","config":{},"createdAt":"<now>","archivedAt":null,"reserved":false,"referenceRepos":[],"noGateByDesign":false,"denyGlobs":[],"repos":[],"vaultOnly":false},{"id":"abff76d7-8028-4347-ae77-33def297bf53","name":"slice-beta","repoPath":"/nonexistent/loom-fixture\\ljr-txbJNW","vaultPath":"","config":{"kanbanColumns":[{"key":"inbox","label":"Inbox","role":"intake"},{"key":"backlog","label":"Backlog","role":"defaultLanding"},{"key":"todo","label":"To Do","role":"workReady","accentColor":"#3b82f6","wipLimit":5,"excludeFromIdleWatchdog":true},{"key":"in_progress","label":"In Progress","role":"active"},{"key":"waiting","label":"Waiting","role":"parked"},{"key":"qa","label":"QA"},{"key":"review","label":"Needs Review","role":"review"},{"key":"done","label":"Done","role":"terminal"}]},"createdAt":"2026-11-16T06:07:30.861Z","archivedAt":null,"reserved":false,"referenceRepos":[],"noGateByDesign":false,"denyGlobs":["mockups/**"],"repos":[],"vaultOnly":false},{"id":"<new8>","name":"takes the old path","repoPath":"<root>/repos/b","vaultPath":"","config":{},"createdAt":"<now>","archivedAt":null,"reserved":false,"referenceRepos":[],"noGateByDesign":false,"denyGlobs":["mockups/**"],"repos":[],"vaultOnly":false},{"id":"<new6>","name":"twin","repoPath":"<root>/repos/a","vaultPath":"","config":{},"createdAt":"<now>","archivedAt":null,"reserved":false,"referenceRepos":[],"noGateByDesign":false,"denyGlobs":["mockups/**"],"repos":[],"vaultOnly":false},{"id":"<new1>","name":"vault only","repoPath":"<root>/repos/e","vaultPath":"<root>/notes/v1","config":{},"createdAt":"<now>","archivedAt":null,"reserved":false,"referenceRepos":[],"noGateByDesign":false,"denyGlobs":["mockups/**"],"repos":[],"vaultOnly":false}]
+
+EXIT=0

@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  idle-notice-for-a-worker-parked-on-a-background-task-turns-stale-after-twenty-minutes-and-not-before  a worker whose progress report flagged a background task 25 minutes ago draws the stale notice, queued for a busy manager, that names the age and says the flag may be dead, while one flagged 15 minutes ago draws the held no-reply-owed notice and none is queued  (15 checks, 89270ms)
+        x (a) the manager's queue holds the 25-minute worker's stale notice, whole, and the 15-minute worker's none -- expected [1,true,0] got [1,true,1]
+        x (b) the 15-minute worker's manager was told of it once, with the whole no-reply-owed copy and not the stale one -- expected [1,true] got [1,false]
+        x (b) that copy reached the manager only with its next real turn, never queued behind its sleep
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:4847) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] idle-notice-for-a-worker-parked-on-a-background-task-turns-stale-after-twenty-minutes-and-not-before: kept /tmp/judge-failures/idle-notice-for-a-worker-parked-on-a-background-task-turns-stale-after-twenty-mi-1796107065910.log
+
+EXIT=1

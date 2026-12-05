@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3182-a-boot-alert-is-filed-again-at-every-boot",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "two further boots over the same move file nothing new -- expected 1 got 3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "two further boots over the same move file nothing new -- expected 1 got 3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "two further boots over the same move file nothing new -- expected 1 got 3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3183-the-boot-alert-dedupes-on-the-watermark-alone",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "a later, different move files again: two alerts, one per tip, both from the same watermark -- expected [[\"1ad635ff1093a4b7eddee7738bf4535873af7d87\",\"3be042398bd04cb906e0f3c41e84e113a2acde6c\"],[\"f74b9e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a later, different move files again: two alerts, one per tip, both from the same watermark -- expected [[\"2257a1c568a8a18572601ebf4d9ecd638255f578\",\"69a585489b4b6c130261c67c082a9f02c4ffa27e\"],[\"7d9089",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a later, different move files again: two alerts, one per tip, both from the same watermark -- expected [[\"1d8495daf275bb2c4a3f894e051e6c4eb6342f8a\",\"d8f656e3c1eba1fa385c933736b6a8d7affafff2\"],[\"2bf483",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ },
+ {
+  "id": "m3184-a-boot-alert-stores-the-watermark-too",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "a boot alert never stores the watermark: it is still where it was -- expected \"e7b2688c89a88ae3f98609fb062b860e0fe4afa1\" got \"2b8fd680c0db8cc800932522f91cf01800a26fc8\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a boot alert never stores the watermark: it is still where it was -- expected \"ea2c601379bd1803b916b0c92ab3331246731031\" got \"c45434b60bc2ff7f1dbc8613b547c298f5e50cd1\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a boot alert never stores the watermark: it is still where it was -- expected \"34933f3faeb45424181ebdcc19289c09597f5cd0\" got \"7e90094f8e6f25fd99b88cd448e72f15a9a98197\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ }
+]

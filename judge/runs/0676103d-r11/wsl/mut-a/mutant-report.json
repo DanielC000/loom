@@ -1,0 +1,486 @@
+[
+ {
+  "id": "m3876-a-stale-key-latch-of-a-path-that-does-not-resolve-is-migrated-over-a-degraded-key-s-file",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second",
+  "check": "(boot) D's own file is byte for byte as planted -- expected \"{\\n  \\\"repoPath\\\": \\\"/tmp/ljr-nSUkqq\\\",\\n  \\\"branch\\\": \\\"d-branch\\\",\\n  \\\"reason\\\": \\\"D's own prior raise, resolvedKey manufactured to collide with E\\\",\\n  \\\"enteredAt\\\": 1796146258031,\\n  \\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) D's own file is byte for byte as planted -- expected \"{\\n  \\\"repoPath\\\": \\\"/tmp/ljr-qMk3T0\\\",\\n  \\\"branch\\\": \\\"d-branch\\\",\\n  \\\"reason\\\": \\\"D's own prior raise, resolvedKey manufactured to collide with E\\\",\\n  \\\"enteredAt\\\": 1796146260645,\\n  \\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) D's own file is byte for byte as planted -- expected \"{\\n  \\\"repoPath\\\": \\\"/tmp/ljr-61EnAV\\\",\\n  \\\"branch\\\": \\\"d-branch\\\",\\n  \\\"reason\\\": \\\"D's own prior raise, resolvedKey manufactured to collide with E\\\",\\n  \\\"enteredAt\\\": 1796146263275,\\n  \\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3877-an-intentional-stop-is-recorded-as-a-signal-stop",
+  "firstPass": "killed",
+  "scenario": "shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not",
+  "check": "(stop) it names an intentional stop through the shutdown route, no signal, and the daemon's pid -- expected [\"intentional\",\"POST /internal/shutdown\",null,10251] got [\"signal\",\"POST /internal/shutdown\",null,10251]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(stop) it names an intentional stop through the shutdown route, no signal, and the daemon's pid -- expected [\"intentional\",\"POST /internal/shutdown\",null,10519] got [\"signal\",\"POST /internal/shutdown\",null,10519]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(stop) it names an intentional stop through the shutdown route, no signal, and the daemon's pid -- expected [\"intentional\",\"POST /internal/shutdown\",null,10814] got [\"signal\",\"POST /internal/shutdown\",null,10814]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3878-the-boot-leaves-the-shutdown-marker-in-place",
+  "firstPass": "killed",
+  "scenario": "shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not",
+  "check": "(boot) the next boot deleted the marker -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) the next boot deleted the marker -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) the next boot deleted the marker -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3879-the-boot-deletes-only-a-marker-that-names-a-known-kind",
+  "firstPass": "killed",
+  "scenario": "shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not",
+  "check": "(boot) the boot over a corrupt record deleted it -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) the boot over a corrupt record deleted it -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) the boot over a corrupt record deleted it -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3880-the-shutdown-marker-records-no-pid",
+  "firstPass": "killed",
+  "scenario": "shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not",
+  "check": "(stop) it names an intentional stop through the shutdown route, no signal, and the daemon's pid -- expected [\"intentional\",\"POST /internal/shutdown\",null,13689] got [\"intentional\",\"POST /internal/shutdown\",null,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(stop) it names an intentional stop through the shutdown route, no signal, and the daemon's pid -- expected [\"intentional\",\"POST /internal/shutdown\",null,14171] got [\"intentional\",\"POST /internal/shutdown\",null,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(stop) it names an intentional stop through the shutdown route, no signal, and the daemon's pid -- expected [\"intentional\",\"POST /internal/shutdown\",null,14460] got [\"intentional\",\"POST /internal/shutdown\",null,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3881-an-empty-resume-doc-is-snapshotted",
+  "firstPass": "killed",
+  "scenario": "resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone",
+  "check": "(skip) an empty doc left no archive folder -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(skip) an empty doc left no archive folder -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(skip) an empty doc left no archive folder -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3882-the-prune-counts-every-file-in-the-archive-folder",
+  "firstPass": "killed",
+  "scenario": "resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone",
+  "check": "(retain) the rotation archive in the same folder is untouched -- expected \"a rotation archive an agent wrote\\n\" got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(retain) the rotation archive in the same folder is untouched -- expected \"a rotation archive an agent wrote\\n\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(retain) the rotation archive in the same folder is untouched -- expected \"a rotation archive an agent wrote\\n\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3883-the-resume-doc-snapshot-keeps-nineteen",
+  "firstPass": "killed",
+  "scenario": "resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone",
+  "check": "(retain) twenty auto copies stay: the nineteen newest planted ones and the boot's own -- expected [20,[\"auto-2000-01-01T00-00-02.000Z.md\",\"auto-2000-01-01T00-00-03.000Z.md\",\"auto-2000-01-01T00-00-04.000Z.md\",\"auto-2000-01-01T00-00-05.000Z.md\",\"auto-2000-01-01T00-00-06.000Z.md\",\"auto-2000-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(retain) twenty auto copies stay: the nineteen newest planted ones and the boot's own -- expected [20,[\"auto-2000-01-01T00-00-02.000Z.md\",\"auto-2000-01-01T00-00-03.000Z.md\",\"auto-2000-01-01T00-00-04.000Z.md\",\"auto-2000-01-01T00-00-05.000Z.md\",\"auto-2000-01-01T00-00-06.000Z.md\",\"auto-2000-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(retain) twenty auto copies stay: the nineteen newest planted ones and the boot's own -- expected [20,[\"auto-2000-01-01T00-00-02.000Z.md\",\"auto-2000-01-01T00-00-03.000Z.md\",\"auto-2000-01-01T00-00-04.000Z.md\",\"auto-2000-01-01T00-00-05.000Z.md\",\"auto-2000-01-01T00-00-06.000Z.md\",\"auto-2000-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3884-the-resume-doc-snapshot-keeps-twenty-one",
+  "firstPass": "killed",
+  "scenario": "resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone",
+  "check": "(retain) twenty auto copies stay: the nineteen newest planted ones and the boot's own -- expected [20,[\"auto-2000-01-01T00-00-02.000Z.md\",\"auto-2000-01-01T00-00-03.000Z.md\",\"auto-2000-01-01T00-00-04.000Z.md\",\"auto-2000-01-01T00-00-05.000Z.md\",\"auto-2000-01-01T00-00-06.000Z.md\",\"auto-2000-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(retain) twenty auto copies stay: the nineteen newest planted ones and the boot's own -- expected [20,[\"auto-2000-01-01T00-00-02.000Z.md\",\"auto-2000-01-01T00-00-03.000Z.md\",\"auto-2000-01-01T00-00-04.000Z.md\",\"auto-2000-01-01T00-00-05.000Z.md\",\"auto-2000-01-01T00-00-06.000Z.md\",\"auto-2000-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(retain) twenty auto copies stay: the nineteen newest planted ones and the boot's own -- expected [20,[\"auto-2000-01-01T00-00-02.000Z.md\",\"auto-2000-01-01T00-00-03.000Z.md\",\"auto-2000-01-01T00-00-04.000Z.md\",\"auto-2000-01-01T00-00-05.000Z.md\",\"auto-2000-01-01T00-00-06.000Z.md\",\"auto-2000-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3885-the-resume-doc-snapshot-moves-the-doc",
+  "firstPass": "killed",
+  "scenario": "resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone",
+  "check": "(copy) the doc itself is as it was -- expected \"# Orchestrator Log\\nthe state a manager resumes from\\n\" got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(copy) the doc itself is as it was -- expected \"# Orchestrator Log\\nthe state a manager resumes from\\n\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(copy) the doc itself is as it was -- expected \"# Orchestrator Log\\nthe state a manager resumes from\\n\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ },
+ {
+  "id": "m3886-the-resume-doc-snapshot-ignores-the-configured-name",
+  "firstPass": "killed",
+  "scenario": "resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone",
+  "check": "(override) a project with a configured doc name has one copy of that doc under that name -- expected [1,\"# Custom Log\\nunder an override name\\n\"] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(override) a project with a configured doc name has one copy of that doc under that name -- expected [1,\"# Custom Log\\nunder an override name\\n\"] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(override) a project with a configured doc name has one copy of that doc under that name -- expected [1,\"# Custom Log\\nunder an override name\\n\"] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T16:59:12.920Z"
+ }
+]

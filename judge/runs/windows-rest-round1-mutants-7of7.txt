@@ -1,0 +1,11 @@
+OK   m1044-cli-print-url-omits-the-token  exit=1  killed by cli-open-print-url-prints-the-credential-url-only-on-request: x it prints the tokenized URL alone on stdout -- expected [0,"http://127.0.0.1:5000/?token=s3cr3t-TOKEN_0123456789abcdef"] got [0,"http://127.0.0.1:50  6s
+OK   m1045-cli-stop-presents-no-credential  exit=1  killed by cli-stop-presents-the-loopback-secret-and-falls-back-to-a-signal-when-refused: x the daemon was presented exactly the bearer secret -- expected "Bearer judge-cli-stop-secret-0123456789abcdef" got null  4s
+OK   m1046-cli-print-url-accepts-any-host  exit=1  killed by cli-open-print-url-prints-the-credential-url-only-on-request: x --host "::1" exits 2 with nothing on stdout -- 0 "http://::1:65098/?token=s3cr3t-TOKEN_0123456789abcdef\n"  6s
+OK   m1047-cli-port-range-unchecked  exit=1  killed by cli-parses-its-arguments-and-refuses-bad-ones: x loom start --port 70000 exits 2 with nothing on stdout and a message naming it -- 1 "" "loom: daemon entry not found at <home>\\.loom-worktrees\\c36  4s
+OK   m1048-cli-print-url-gives-no-credential-warning  exit=1  killed by cli-open-print-url-prints-the-credential-url-only-on-request: x stderr warns that it is a live credential  5s
+OK   m1049-cli-print-url-token-not-encoded  exit=1  killed by cli-open-print-url-prints-the-credential-url-only-on-request: x the token is URL-encoded -- expected "http://127.0.0.1:1234/?token=a%20b%26c%23d" got "http://127.0.0.1:1234/?token=a b&c#d"  6s
+OK   m1050-cli-print-url-unreadable-credential-reads-as-missing  exit=1  killed by cli-open-print-url-prints-the-credential-url-only-on-request: x an unreadable credential: exit 1, nothing on stdout, an honest read error rather than 'start the daemon' -- loom: no access credential found at <hom  6s
+OK   m1051-cli-stop-reports-a-forced-stop-as-graceful-never  exit=1  killed by cli-stop-presents-the-loopback-secret-and-falls-back-to-a-signal-when-refused: x the CLI exits 0 and reports a graceful stop -- 0 loom: daemon stopped (forced).  4s
+OK   m1052-cli-unknown-command-exits-1  exit=1  killed by cli-parses-its-arguments-and-refuses-bad-ones: x loom bogus exits 2 with nothing on stdout and a message naming it -- 1 "" "loom: unknown command 'bogus' (try 'loom --help')\n"  4s
+
+9/9 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

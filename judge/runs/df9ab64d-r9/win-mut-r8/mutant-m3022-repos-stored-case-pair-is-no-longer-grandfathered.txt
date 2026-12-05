@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-alias-and-a-registry-edit-beside-a-live-worktree-and-grandfathers-only-the-stored-legacy-keys  a repoPath or vaultPath rebind that omits repos is checked against the stored registry and refused with the conflict named, leaving both unchanged, while a distinct repo rebinds with the registry untouched; a forward-slash, case-flipped or trailing-separator spelling of the primary repo as an entry is an alias, two spellings of one directory are a duplicate and a distinct forward-slash repo is accepted and stored in its canonical form; a registry edit or removal is a 400 naming the live worktree session until it exits; a stored legacy stale-shaped key and a stored case-only-distinct pair survive a rebind and an echo, and a new key of either shape is still refused, whatever its position in the payload  (22 checks, 13442ms)
+        x (G1) a repoPath-only rebind succeeds beside the stored case-only-distinct pair, which survives -- expected [200,"<home>\\AppData\\Local\\Temp\\ljr-s5J1O2",[{"key":"Svc","path":"<home>\\AppData\\Local\\Temp\\ljr-Wtf8k2"},{"key":"svc","path":"<home>\\AppData\\Local\\Temp\\ljr-rjcZby"}]] got [400,"<home>\\AppData\\Local\\Temp\\ljr-MkdFIi",[{"key":"Svc","path":"<home>\\AppData\\Local\\Temp\\ljr-Wtf8k2"},{"key":"svc","path":"<home>\\AppData\\Local\\Temp\\ljr-rjcZby"}]]
+        x (G2) echoing the unchanged pair is a 200 and both keys are still stored -- expected [200,["Svc","svc"]] got [400,["Svc","svc"]]
+        x (G3) a NEW key that collides in case with the pair is a 400 naming the collision and the registry is unchanged -- expected [400,{"error":"repos entry key \"SVC\" differs only in case from entry key \"Svc\" — case-only-distinct keys are rejected (they would collide on a case-insensitive filesystem, e.g. the win32 worktree axis dir)"},[{"key":"Svc","path":"<home>\\AppData\\Local\\Temp\\ljr-Wtf8k2"},{"key":"svc", got [400,{"error":"repos entry key \"svc\" differs only in case from entry key \"Svc\" — case-only-distinct keys are rejected (they would collide on a case-insensitive filesystem, e.g. the win32 worktree axis dir)"},[{"key":"Svc","path":"<home>\\AppData\\Local\\Temp\\ljr-Wtf8k2"},{"key":"svc",
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 22 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:42248) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-alias-and-a-registry-edit-beside-a-live-worktree-and-grandfathers-only-the-stored-legacy-keys: kept <home>\AppData\Local\Temp\judge-failures\rest-repos-registry-refuses-a-rebind-onto-an-entry-path-a-differently-spelled-al-1795871442003.log
+
+EXIT=1

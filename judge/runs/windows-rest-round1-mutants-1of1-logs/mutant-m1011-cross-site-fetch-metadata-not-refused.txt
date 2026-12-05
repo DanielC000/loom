@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-loopback-listener-refuses-cross-origin-and-rebound-requests  a present non-loopback or null Origin, a non-loopback Host and an absent-Origin Sec-Fetch-Site: cross-site /api request (any method, also through a percent-encoded path) are refused 403 before the handler runs, while loopback origins (also the dev proxy's), an absent Origin, other Sec-Fetch-Site values and a key-bearing client pass  (26 checks, 1761ms)
+        x (h) a cross-site POST with no Origin is refused -- expected [403,{"error":"cross-origin request refused"}] got [200,{"ok":true,"pausedScopes":["csrf-scope-19472-mwkhc451-1"]}]
+        x (h) the side effect did not happen -- expected false got true
+        x (i) the side effect did not happen -- expected false got true
+        x (a) no Origin and Sec-Fetch-Site: cross-site on /api is refused -- expected [[403,{"error":"cross-origin request refused"}]] got [[200,{"version":"0.32.0"}]]
+        x (f2) a percent-encoded /api prefix is refused too -- expected [403,"cross-origin request refused"] got [200,null]
+        x (f3) a percent-encoded route tail is refused too -- expected [403,"cross-origin request refused"] got [200,null]
+
+0/1 scenarios green (stopped at first red: --bail), 26 checks, 0 skipped
+
+--- stderr ---
+(node:19472) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

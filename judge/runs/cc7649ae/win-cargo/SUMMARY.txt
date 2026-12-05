@@ -1,0 +1,17 @@
+sourceTree=43cb789ec3df56f1a757e671a9b840eae2e1bdd9
+snapshotTree=2ba5f42f0a432902c7b4d4ea2f25558e999576d0
+jobsPlanned=1
+mode=cargo
+tag=cc7649ae-win
+oses=windows
+packages=loom-gateway
+locked=true
+testFilter=none
+expectTests=project_validate::paths::tests::windows::a_segment_ending_in_a_dot_or_space_is_refused_and_the_key_folds_case,project_validate::vault_path::tests::a_drive_less_rooted_path_is_refused_on_windows_and_a_drive_or_unc_path_is_not
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=402 passed, 2 failed, 0 ignored	failedTests=fleet::tests::a_frame_over_the_payload_ceiling_ends_the_connection,token_sockets::tests::a_rotation_in_the_same_millisecond_as_the_verified_one_is_still_seen	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=ee51fd5dea5bc8ee926e11708366dc4144cc6082	run=47567641389.1

@@ -1,0 +1,16 @@
+# command: nice -n 10 cargo clippy -j 4 --workspace --all-targets -- -D warnings
+# cwd: <home>/loom-judge/r-37730ff8-a2
+# TMPDIR: <home>/loom-judge/r-37730ff8-a2-tmp
+# source sha: 1c4e77f8156ae01da409d558459de7b5c64f4c30
+# MemAvailable kB at start: 11345536
+    Checking loom-contract v0.0.0 (<home>/loom-judge/r-37730ff8-a2/crates/loom-contract)
+    Checking loom-authz v0.0.0 (<home>/loom-judge/r-37730ff8-a2/crates/loom-authz)
+    Checking loom-pty v0.0.0 (<home>/loom-judge/r-37730ff8-a2/crates/loom-pty)
+    Checking xtask v0.0.0 (<home>/loom-judge/r-37730ff8-a2/xtask)
+    Checking loom-store v0.0.0 (<home>/loom-judge/r-37730ff8-a2/crates/loom-store)
+    Checking loom-keys v0.0.0 (<home>/loom-judge/r-37730ff8-a2/crates/loom-keys)
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/r-37730ff8-a2/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-37730ff8-a2/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/r-37730ff8-a2/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.01s
+EXIT=0

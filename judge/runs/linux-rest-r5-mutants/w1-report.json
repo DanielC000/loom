@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2319-usage-text-backstop-gone",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- null vs 2026-11-23T20:21:33.335Z..2026-11-23T20:21:41.354Z",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- null vs 2026-11-23T20:22:16.718Z..2026-11-23T20:22:24.785Z",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- null vs 2026-11-23T20:23:00.144Z..2026-11-23T20:23:08.162Z",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ccbd5b54d4d28193e46719891e92b0b44a31f1f4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2320-billing-error-counts-as-a-usage-limit",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(1) neither parks the session, leaves an error on it, arms the latch or writes the latch file -- expected [[null,false,null],false,false] got [[\"2026-11-23T20:24:54.457Z\",false,\"usage limit — resumes ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) neither parks the session, leaves an error on it, arms the latch or writes the latch file -- expected [[null,false,null],false,false] got [[\"2026-11-23T20:25:29.824Z\",false,\"usage limit — resumes ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) neither parks the session, leaves an error on it, arms the latch or writes the latch file -- expected [[null,false,null],false,false] got [[\"2026-11-23T20:26:05.172Z\",false,\"usage limit — resumes ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ccbd5b54d4d28193e46719891e92b0b44a31f1f4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2321-default-park-window-shrinks",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- 2026-11-23T16:26:40.638Z vs 2026-11-23T20:26:40.637Z..2026-11-23",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- 2026-11-23T16:27:15.996Z vs 2026-11-23T20:27:15.994Z..2026-11-23",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- 2026-11-23T16:27:51.401Z vs 2026-11-23T20:27:51.400Z..2026-11-23",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ccbd5b54d4d28193e46719891e92b0b44a31f1f4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ }
+]

@@ -1,0 +1,7 @@
+RAM-GATE MemAvailable=7468692KB min=2621440KB waited=0s at 2026-12-01T14:22:43.236Z
+OK   m3815-an-open-alert-is-never-found  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-an-unresolved-alert-naming-the-real-successor-is-resolved-by-a-clean-recycle: x exactly one resolved event names the successor -- expected [1,{"successorId":"982fe79a-7fb9-4f2e-b125-7015b1a0db36"}] got [0,null]  50s
+OK   m3816-a-settle-files-resolved-without-an-open-alert  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-an-unresolved-alert-naming-an-unrelated-successor-is-not-resolved-by-a-clean-recycle: x no resolved event exists and the decoy alert is untouched -- expected [0,["afe3d19f-3df2-4ad3-afbc-e764c67bcc64-decoy-successor"],"afe3d19f-3df2-4ad  50s
+OK   m3838-a-settle-files-resolved-without-an-open-alert-after-a-reclaim  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-a-clean-recycle-after-a-reclaimed-halted-episode-files-no-unresolved-and-no-resolved: x no unresolved or resolved event names the new successor and the earlier recovered record is still the only one -- expected [0,0,1,null] got [0,1,1,n  55s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

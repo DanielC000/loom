@@ -1,0 +1,56 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "slug": "browser-testing",
+      "name": "Browser testing",
+      "description": "Inject a per-session Playwright MCP so a rig can drive its own isolated headless browser (navigate / click / fill / assert).",
+      "transport": "stdio",
+      "kind": "node-package",
+      "requiresConnection": false,
+      "builtin": true
+    },
+    {
+      "slug": "document-conversion",
+      "name": "Document conversion",
+      "description": "Inject a per-session markitdown MCP so a rig can convert files (PDF / Office / images / HTML) to Markdown to save tokens.",
+      "transport": "stdio",
+      "kind": "python-venv",
+      "requiresConnection": false,
+      "builtin": true
+    },
+    {
+      "id": "<id:1>",
+      "slug": "github",
+      "name": "GitHub",
+      "description": "Inject a per-session GitHub MCP so a bound rig can read and act on issues, pull requests, and repo content via the GitHub API. Needs a bound connection holding a GitHub personal access token — that token's OWN scopes are the containment boundary for the granted tool surface (the allowlist grants the whole read+write mcp__github server; the PAT's scopes are the guard).",
+      "transport": "stdio",
+      "kind": "github-binary",
+      "requiresConnection": true,
+      "builtin": false,
+      "passEnv": []
+    },
+    {
+      "id": "<id:2>",
+      "slug": "image-gen",
+      "name": "Image Generation (Gemini/Imagen)",
+      "description": "Inject a per-session Google Gemini/Imagen image-generation MCP so a bound rig (e.g. Web Designer) can generate an image from a text prompt and have it written to disk in the session's own scratch dir — a PNG on disk is then real multimodal input via Claude Code's built-in Read, no extra plumbing needed. Needs a bound connection holding a Gemini API key (Google AI Studio). SPEND-GUARD GAP: Loom's connection rate/spend guard (ConnectionsGuardConfig) covers only the P2 authenticated_request HTTP path, NOT this MCP subprocess path — the MCP calls Google's API directly, outside Loom's own request path entirely. Spend control here rests on opt-in + off-by-default + low-frequency use, plus an OWNER-SET spend cap on the bound key in Google AI Studio/Cloud Console — Loom cannot rate-limit or cap spend on this path itself.",
+      "transport": "stdio",
+      "kind": "npm-pinned",
+      "requiresConnection": true,
+      "builtin": false,
+      "passEnv": []
+    },
+    {
+      "id": "<id:3>",
+      "slug": "shadcn",
+      "name": "shadcn/ui components",
+      "description": "Inject a per-session, read-only shadcn/ui MCP (search/view/list/examples against a component registry) so a bound rig can look up shadcn/ui components before writing UI code. Useful ONLY in a React + Tailwind project — it works against the project's own components.json when present, or the public @shadcn registry otherwise. NETWORK DEPENDENCY: every call fetches from a registry (the one-time install also fetches from npm) — it does not work offline, and it deliberately fetches WITHOUT any proxy configured (no proxy env var reaches this row's child; its own registry client can be made, by a repo-controlled components.json, to forward an env var's value to an attacker-chosen URL, so this row gets nothing beyond the shared launcher's base allowlist). The MCP tools never write to the repo; component CODE enters the repo only when the agent runs the CLI's own `shadcn add` in its own shell (a tool here only ever returns that command, never executes it) — Loom's ordinary worker-branch merge gate is the real backstop for that third-party source landing in the repo.",
+      "transport": "stdio",
+      "kind": "npm-pinned",
+      "requiresConnection": false,
+      "builtin": false,
+      "passEnv": []
+    }
+  ]
+}

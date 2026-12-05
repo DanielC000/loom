@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-sonarqube-validate-checks-the-host-before-any-network-call-and-the-consumer-is-fail-closed  the SonarQube validation route refuses a missing host or token and a host carrying a scheme or path with a 400 before dialling anyone, and a Bearer connection reaches the upstream with its token only for the session that was granted it  (7 checks, 10084ms)
+        x (1) each malformed validation is a 400 with its own message -- expected [["no host",400,true],["a blank host",400,true],["no token",400,true],["a host carrying a scheme and path",400,true]] got [["no host",400,true],["a blank host",400,true],["no token",400,true],["a host carrying a scheme and path",400,false]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:986) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,18 @@
+tip 5b9b35560aeeddc3fdfd7c7d9fb15840de77a855 tree 5f106428617aa1b9da24cb5818402645b22deee3
+node v22.22.1 git git version 2.34.1 pnpm 10.6.4
+CR text files (before install): 7
+./spikes/pty-host/corpus/windows-plan.bin
+./spikes/pty-host/corpus/linux-acceptEdits.bin
+./spikes/pty-host/corpus/linux-auto.bin
+./spikes/pty-host/corpus/linux-plan.bin
+./spikes/pty-host/corpus/windows-acceptEdits.bin
+./spikes/pty-host/corpus/windows-auto.bin
+./install.ps1
+CR in judge/scenarios/b1-idle-r7-park.mjs: 0 LF: 92
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 3.3s using pnpm v10.6.4
+Cached:    0 cached, 7 total
+  Time:    36.208s 
+
+SETUP-DONE

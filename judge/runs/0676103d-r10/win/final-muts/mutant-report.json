@@ -1,0 +1,618 @@
+[
+ {
+  "id": "m2991-a-missing-repository-s-key-that-walks-up-is-indexed-beside-the-resolvable-ones",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-attributes-a-torn-latch-at-the-enclosing-repository-s-key-to-the-plain-folder-whichever-order-the-projects-were-registered-in",
+  "check": "(T then X) the torn latch is a placeholder of the plain folder at the enclosing key and the missing repository is not listed -- expected [2,\"3a2c792c85cb2b1ca303dd1b\",[\"3a2c792c85cb2b1ca303dd1b\"],\"(un",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(T then X) the torn latch is a placeholder of the plain folder at the enclosing key and the missing repository is not listed -- expected [2,\"6938bb21cb91154ff5c26271\",[\"6938bb21cb91154ff5c26271\"],\"(un",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(T then X) the torn latch is a placeholder of the plain folder at the enclosing key and the missing repository is not listed -- expected [2,\"0788ee3b9a8a427ae91bef5f\",[\"0788ee3b9a8a427ae91bef5f\"],\"(un",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3240-a-torn-latch-at-the-key-an-unresolvable-repository-walks-up-to-is-no-longer-attributed-to-it",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-attributes-a-torn-latch-at-the-key-of-a-repository-that-is-not-registered-to-the-missing-folder-inside-it-and-holds-no-unrelated-repository",
+  "check": "(boot) the torn latch is attributed to X, listed as a placeholder for it, and Z is not held -- expected [true,true,null,1] got [true,true,{\"id\":\"a54abcf4670ba87bee348157\",\"ids\":[\"a54abcf4670ba87bee348",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) the torn latch is attributed to X, listed as a placeholder for it, and Z is not held -- expected [true,true,null,1] got [true,true,{\"id\":\"5f0da7120f2d07cf8dd4095c\",\"ids\":[\"5f0da7120f2d07cf8dd40",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) the torn latch is attributed to X, listed as a placeholder for it, and Z is not held -- expected [true,true,null,1] got [true,true,{\"id\":\"8fdab297513c3d14f026d951\",\"ids\":[\"8fdab297513c3d14f026d",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3245-a-torn-latch-of-a-repository-mounted-again-is-deleted-after-it-is-consumed-in-place",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-converges-a-torn-latch-of-a-repository-once-it-is-mounted-again-and-leaves-the-genuine-latch-of-its-plain-folder-untouched",
+  "check": "(boot 2, X mounted) X's torn file is consumed in place: the same single file, now valid and naming X -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-erFVGT\\\\nested\",[\"de570d7d6eab8ce2e4373b44.json\"]] ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 2, X mounted) X's torn file is consumed in place: the same single file, now valid and naming X -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-4hLtFp\\\\nested\",[\"b3144a96a26b34b3f198c261.json\"]] ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 2, X mounted) X's torn file is consumed in place: the same single file, now valid and naming X -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-GssC2K\\\\nested\",[\"da6e8b1e91c088f9f732c398.json\"]] ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3246-the-decision-record-hook-gate-does-not-look-for-a-decisions-directory",
+  "firstPass": "killed",
+  "scenario": "setup-project-init-project-spawns-a-session-whose-settings-wire-the-decision-record-read-hook-only-while-the-seeded-store-exists",
+  "check": "(git) exactly one Read group under PostToolUse, holding one command hook -- expected [1,1,\"command\"] got [0,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(git) exactly one Read group under PostToolUse, holding one command hook -- expected [1,1,\"command\"] got [0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(git) exactly one Read group under PostToolUse, holding one command hook -- expected [1,1,\"command\"] got [0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3247-the-decision-record-hook-gate-checks-nothing-in-a-folder-with-no-git-directory",
+  "firstPass": "killed",
+  "scenario": "setup-project-init-project-spawns-a-session-whose-settings-wire-the-decision-record-read-hook-only-while-the-seeded-store-exists",
+  "check": "(vault) exactly one Read group under PostToolUse, holding one command hook -- expected [1,1,\"command\"] got [0,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(vault) exactly one Read group under PostToolUse, holding one command hook -- expected [1,1,\"command\"] got [0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(vault) exactly one Read group under PostToolUse, holding one command hook -- expected [1,1,\"command\"] got [0,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3248-the-decision-record-hook-runs-another-script",
+  "firstPass": "killed",
+  "scenario": "setup-project-init-project-spawns-a-session-whose-settings-wire-the-decision-record-read-hook-only-while-the-seeded-store-exists",
+  "check": "(git) the command is node, the decision-records.mjs script and the home's decision-records dedupe directory -- expected [\"decision-records.mjs\",\"<home>/appdata/local/temp/lj-g0xkje/h/tmp/decision-reco",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(git) the command is node, the decision-records.mjs script and the home's decision-records dedupe directory -- expected [\"decision-records.mjs\",\"<home>/appdata/local/temp/lj-hwtdah/h/tmp/decision-reco",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(git) the command is node, the decision-records.mjs script and the home's decision-records dedupe directory -- expected [\"decision-records.mjs\",\"<home>/appdata/local/temp/lj-bxyifp/h/tmp/decision-reco",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3346-a-missing-repository-s-torn-temp-latch-is-armed-at-the-key-it-walks-up-to-over-three-boots",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots",
+  "check": "(boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected [\"d4e146c967411cf027029ffb\",[\"d4e146c967411cf027029ffb\"],true,true,\"b789aa65fcf66e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected [\"1406738c3a7d6431143f194e\",[\"1406738c3a7d6431143f194e\"],true,true,\"3cfe39472d6c5a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected [\"c0792977a23d235f1d21a751\",[\"c0792977a23d235f1d21a751\"],true,true,\"cb0b7c33fbe243",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3347-a-missing-repository-s-torn-temp-latch-is-deleted-at-boot-after-it-is-held-aside",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots",
+  "check": "(boot 1) T's file is byte for byte as planted and X's torn temp file is still there -- expected [\"{\\n  \\\"repoPath\\\": \\\"<home>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ljr-S9bjGe\\\\\\\\teamA\\\",\\n  \\\"branch\\\": \\\"t-b",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 1) T's file is byte for byte as planted and X's torn temp file is still there -- expected [\"{\\n  \\\"repoPath\\\": \\\"<home>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ljr-dFI969\\\\\\\\teamA\\\",\\n  \\\"branch\\\": \\\"t-b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 1) T's file is byte for byte as planted and X's torn temp file is still there -- expected [\"{\\n  \\\"repoPath\\\": \\\"<home>\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\ljr-JVoKYI\\\\\\\\teamA\\\",\\n  \\\"branch\\\": \\\"t-b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3348-a-missing-repository-s-torn-temp-latch-is-armed-at-the-enclosing-key-and-every-latch-is-written-compact",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots",
+  "check": "(boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected [\"76da10e5c4ea28172458b7cd\",[\"76da10e5c4ea28172458b7cd\"],true,true,\"06945c39539f29",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected [\"6221c1ee8ca0a4041523e92a\",[\"6221c1ee8ca0a4041523e92a\"],true,true,\"d637a911abc22d",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected [\"7c742df170eee5fb174af502\",[\"7c742df170eee5fb174af502\"],true,true,\"e65a06e34cf547",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3349-a-missing-repository-s-torn-temp-latch-is-armed-over-the-plain-folder-s-genuine-latch-at-the-enclosing-key",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots",
+  "check": "(boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected [\"18dc620f06c2363d5bf9e9eb\",[\"18dc620f06c2363d5bf9e9eb\"],true,true,\"0f16f814dcb6ae",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected [\"640f6142ea31607874bdcebc\",[\"640f6142ea31607874bdcebc\"],true,true,\"f5304f3095ea3a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected [\"19119804128dd9c902895dcd\",[\"19119804128dd9c902895dcd\"],true,true,\"5c419c25dd2c16",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3350-a-union-of-two-latches-is-never-marked-of-unknown-provenance-when-a-third-repository-owns-the-key",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first",
+  "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '2f25447329b53e29c566bd20' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id 'c5d61f882006d59bdac9520c' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '1a37eac0908ea3ddd8cb71ce' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3351-a-union-is-not-marked-unknown-when-the-latch-standing-at-the-key-holds-it-by-a-secondary-claim",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first",
+  "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id 'c371950e474f102c9a8aed60' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id 'c153b43d43e6c86895d4c0fa' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id 'f7c2598f539fe324a918eacd' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3352-a-union-is-not-marked-unknown-when-the-incoming-latch-claims-the-key-of-a-third-repository",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-unresolvable-one-is-read-first",
+  "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '7c964b82ec0d1774896f9b3f' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id 'd0936341cd181b50859a8a7b' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,\"latch id '82f42de66ba87d23cc7b7fb4' is ambiguous: it is currently armed by '<home>\\\\AppData\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ },
+ {
+  "id": "m3249-the-decision-record-hook-is-wired-whatever-the-store",
+  "firstPass": "killed",
+  "scenario": "setup-project-init-project-spawns-a-session-whose-settings-wire-the-decision-record-read-hook-only-while-the-seeded-store-exists",
+  "check": "(control) the same kind of project with its docs directory removed has no Read group -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) the same kind of project with its docs directory removed has no Read group -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) the same kind of project with its docs directory removed has no Read group -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cc7f5a3a9c39f0e7ed6e43c05ef44c2987c2c1e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ }
+]

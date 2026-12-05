@@ -1,0 +1,73 @@
+RAM-GATE FreePhysicalMemory=13741672KB min=2621440KB waited=3s at 2026-12-03T02:28:47.966Z
+chunk 31/40: 28 of 1118 scenarios
+audit-file-finding-on-the-dev-platform-home
+db-platform-home-marker-naming-a-project-that-does-not-exist-is-replaced-by-the-platform-homes-own-id
+db-mainline-divert-a-raw-write-made-while-the-checkout-was-diverted-is-still-caught-once-the-branch-is-back
+db-seeded-image-gen-capability-has-its-pinned-recipe-and-single-tool-grant
+db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash
+db-setup-home-operator-rename-and-legacy-home-name-migrations-touch-only-their-own-row
+shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not
+worker-spawn-on-a-card-with-a-live-worker-is-replayed-for-the-same-manager-refused-for-another-and-new-once-the-worker-is-stopped
+merge-quarantine-boot-leaves-a-latch-of-a-repository-top-level-project-where-it-is
+merge-quarantine-boot-keeps-a-repository-held-and-its-corrupt-safety-copy-on-disk-when-the-latch-file-cannot-be-written
+report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker
+mcp-memory-an-expired-pinned-note-is-left-out-of-a-worker-kickoff-digest-while-a-live-and-a-dated-future-one-ride
+mcp-operators-cannot-widen-a-grant-carrying-agent-by-dropping-restricted-tools
+mcp-gate-history-default-page-is-25-rows-that-fit-inline-and-narrower-fields-fit-more-per-page
+batch-merge-red-gate-conflict-drop-order-and-authorship
+pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion
+pty-merge-confirm-whose-gate-fails-late-queues-one-rich-rejection-note-and-a-done-card-leaves-only-the-generic-failed-note
+merge-gate-skips-a-docs-only-landing-but-not-a-code-one
+rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite
+rest-proxy-listener-opens-only-with-a-token-and-a-valid-config
+rest-hold-clear-cascades-to-every-live-parked-session
+rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape
+contract-responses-orchestration-project
+e2e-gateway-token-lifecycle-closes-sockets
+merge-quarantine-raise-refuse-and-clear
+orchestration-pause-resume-kill
+seq-finding-resume-ignores-the-task-holder
+rest-write-tier-sweep
+
+(node:7452) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-file-finding-on-the-dev-platform-home  audit_file_finding files a severity-tagged card onto the reserved Platform board once per title, refuses nothing it should accept, and an end_me with no scan report files its own low-severity finding  (11 checks, 21113ms)
+PASS  db-platform-home-marker-naming-a-project-that-does-not-exist-is-replaced-by-the-platform-homes-own-id  on a dev install a platform marker pointing at a project that does not exist is put back on the Loom Platform home at the next boot, with no third home, no agent added to either home and the setup marker unchanged  (3 checks, 2291ms)
+PASS  db-mainline-divert-a-raw-write-made-while-the-checkout-was-diverted-is-still-caught-once-the-branch-is-back  a bare update-ref of main made while another branch is checked out is seen as a divert by a boot that finds the checkout still off, leaving the watermark alone, and the boot after the checkout is switched back files the raw-write event from the old watermark to the written tip  (6 checks, 32115ms)
+PASS  db-seeded-image-gen-capability-has-its-pinned-recipe-and-single-tool-grant  the image-gen capability seeded into a fresh home is a pinned npm package that needs a connection and a scratch dir, grants only the generate_image tool (not the server wildcard or generate_video), carries a description that names the spend-guard gap and the owner-set cap, and is not seeded twice by a further boot  (7 checks, 2069ms)
+PASS  db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash  a worker's done report to a manager that is mid-turn is answered queued and stored as a durable agent-kind queued message from the worker carrying the id of its worker_report event, and after the daemon is killed and restarted the manager receives that report once, and the queued message is marked delivered  (8 checks, 22645ms)
+PASS  db-setup-home-operator-rename-and-legacy-home-name-migrations-touch-only-their-own-row  on a dev install a stored operator agent still named Setup Assistant on the setup-role profile is renamed Platform at the next boot while an agent named My Helper in the same home and a Setup Assistant agent of an ordinary project stay as they were, and a setup home stored under the old name Getting Started with no id marker is renamed Platform in place on a non-dev install without a second home, while with the marker present a deliberate rename back to Getting Started is left alone on every boot  (10 checks, 6537ms)
+PARTIAL  shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not  a graceful stop through POST /internal/shutdown leaves last-shutdown.json with the intentional kind, that route as its detail, no signal and the daemon's pid; the next boot deletes it, and deletes a corrupt, an unknown-kind and a signal-kind one too; no marker is left after the restart boot that follows a hard kill; on a host with signals a SIGTERM leaves a signal-kind record  (14 checks, 1 SKIPPED, 7551ms)
+        ~ SKIPPED (signal) a SIGTERM leaves a signal-kind record naming the signal -- Windows has no signal delivery to a node child that runs its handlers
+PASS  worker-spawn-on-a-card-with-a-live-worker-is-replayed-for-the-same-manager-refused-for-another-and-new-once-the-worker-is-stopped  a second worker_spawn on a card that has a live worker answers that same worker with reused:true and creates no session while the first worker's uncommitted file stays in its worktree, another manager's spawn on the card is refused as the other manager's recent spawn with no new session, and once the first worker is stopped the same spawn answers a new worker session  (10 checks, 15616ms)
+PASS  merge-quarantine-boot-leaves-a-latch-of-a-repository-top-level-project-where-it-is  a latch filed under the hash of a top-level project's own repository is listed after boot under the same id with no second file filed, so the stale-key re-filing does not touch a latch whose key never changed  (2 checks, 2273ms)
+PASS  merge-quarantine-boot-keeps-a-repository-held-and-its-corrupt-safety-copy-on-disk-when-the-latch-file-cannot-be-written  a registered repository with a corrupt safety copy whose own latch file name is taken by a directory is held at boot although the latch cannot be written, the corrupt safety copy is left on disk and the directory is still a directory  (3 checks, 2300ms)
+PASS  report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker  a manager asleep holds a human message and the copies of one worker's progress and done reports and of another worker's done report; landing the first worker with worker_merge_confirm drops both of its copies and marks their stored messages handed off in the order they were queued, while the human message and the other worker's copy stay, as the only two left, and reach the manager when it wakes  (20 checks, 110812ms)
+PASS  mcp-memory-an-expired-pinned-note-is-left-out-of-a-worker-kickoff-digest-while-a-live-and-a-dated-future-one-ride  a worker spawned on a project holding a pinned note with a past expiresAt, one with a future expiresAt and one with none gets a first turn whose memory digest holds the future-dated and the undated notes and not the expired one  (6 checks, 28258ms)
+PASS  mcp-operators-cannot-widen-a-grant-carrying-agent-by-dropping-restricted-tools  the Lead, the Setup Assistant and a manager each refuse to relax restrictedTools, rebind, clear or delete the profile of an agent that carries its own connection grant, with the end state unchanged, while grant-free agents, narrowing and unrelated patches still work and the human routes are exempt  (101 checks, 15506ms)
+PASS  mcp-gate-history-default-page-is-25-rows-that-fit-inline-and-narrower-fields-fit-more-per-page  gate_history with no limit answers a page of 25 rows with the full total and a next offset, the page staying inside the inline budget, while limit 100 with fields outcome and durationMs still answers all 100 rows far smaller than whole rows  (10 checks, 8167ms)
+        > callSettled b1-merge.mjs:110<-runner.mjs:280 worker_merge_confirm: answered 3957ms
+        > callSettled b1-merge.mjs:112<-runner.mjs:280 merge_batch: answered 5977ms
+        > callSettled b1-merge.mjs:125<-runner.mjs:280 merge_batch: answered 7225ms
+PASS  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (9 checks, 117043ms)
+PASS  pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion  session_message to a session still live but already recycled answers dropped with replacedBy, files one audit event naming the successor, and delivers, redirects and boards nothing, from the Lead and from the companion; a dead successor's own address boards  (13 checks, 44038ms)
+PASS  pty-merge-confirm-whose-gate-fails-late-queues-one-rich-rejection-note-and-a-done-card-leaves-only-the-generic-failed-note  with the manager busy, a merge whose gate outlasts the synchronous wait and then fails queues exactly one merge-rejected note, an agent message, with the same op id and no merge-failed echo, and keeps the worktree; when the card is moved to done while that gate runs, the rejection note is withheld and one merge-failed note, a warning with the failing test, is the only signal  (10 checks, 86106ms)
+PASS  merge-gate-skips-a-docs-only-landing-but-not-a-code-one  under a red gate command a landing that changes only files under docs/ is let through without running the gate, while a landing that changes code is refused  (3 checks, 50762ms)
+PASS  rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite  a human title/body save holding a stale baseVersion is a 409 conflict carrying the current card and changing nothing, a current one, an omitted one and a field-only move with a bogus one are accepted, and a non-finite or non-numeric position is a 400 that writes nothing from the same patch  (51 checks, 7609ms)
+PASS  rest-proxy-listener-opens-only-with-a-token-and-a-valid-config  the trusted-proxy listener opens only when remote access is enabled with a proxy port and a trusted origin and a gateway token exists: with no token the daemon warns it is not opening it and stays loopback-only, and with no proxy port, remote access disabled or no usable origin nothing opens at all  (11 checks, 4920ms)
+PASS  rest-hold-clear-cascades-to-every-live-parked-session  POST /api/usage/clear-hold answers cleared with resumed equal to the number of live parked sessions, clears each one's park and give-up deadline, drops the latch and leaves an unparked live session alone  (7 checks, 20060ms)
+PASS  rest-released-skills-list-diff-and-readopt-a-hand-edited-doctrine-copy-and-refuse-a-stale-fingerprint-a-tracked-or-unverifiable-copy-and-a-junction-escape  a manager session claims a project's doctrine copy, a hand edit releases it at the next session and the list names it with its reason, a timestamp and an untracked state, the diff names the changed file and keeps every other file equal to the store, the file diff serves the disk and store text and refuses traversal, a readopt with a wrong, a missing or no fingerprint is refused with the disk untouched, the right fingerprint restores the store copy and unlists it and a second one is a 404, a later hand edit releases it again, a git-tracked edit reads tracked and is refused with a 409, a repo whose git state cannot be read reads unknown and is refused with a 409, and a .claude junction out of the working directory lists nothing, diffs as a 404 and is refused without touching the target  (23 checks, 35460ms)
+PASS  contract-responses-orchestration-project  the manager's agent, board column, schedule, request, escalation, event and gate-read tools answer with their full pinned response shapes  (15 checks, 6043ms)
+PASS  e2e-gateway-token-lifecycle-closes-sockets  revoke, pause, rotate and delete each close a token's live sockets with 1008 and a named reason; a name edit closes nothing; the dead credential is refused afterwards  (47 checks, 7647ms)
+        > callSettled merge-quarantine.mjs:132<-runner.mjs:280 merge_batch: answered 892ms
+PASS  merge-quarantine-raise-refuse-and-clear  an unconfirmed kill of the squash raises a quarantine: the confirm says so, the list route names it, every merge (solo code, solo docs-only, batch) is refused with the exact reason and never cached, a review still works, and a credentialed clear lets the very same confirms land  (26 checks, 113559ms)
+PASS  orchestration-pause-resume-kill  pause blocks worker spawns fleet-wide, resume reopens them, kill stops every live worker  (7 checks, 6943ms)
+PASS  seq-finding-resume-ignores-the-task-holder  KNOWN TS DEVIATION (findings F1): resuming a stopped worker whose task already has another live worker succeeds and leaves two live workers on the task, although worker_spawn and worker_recycle refuse that state  (3 checks, 43866ms)
+[sweep-prune] rest-write-tier-sweep (reference target): 155 swept, 0 pruned
+PASS  rest-write-tier-sweep  every REST write route in the reference inventory is default-denied without the loopback secret  (7 checks, 7221ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 443 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 31/40 EXIT=0
+EXIT=0

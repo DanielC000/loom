@@ -1,0 +1,25 @@
+{
+  "isError": false,
+  "data": {
+    "id": "<id:1>",
+    "title": "feat(judge): contract card",
+    "columnKey": "in_progress",
+    "priority": "p2",
+    "position": "<epoch>",
+    "held": false,
+    "deferred": false,
+    "heldBy": null,
+    "heldRequestId": null,
+    "repoKey": null,
+    "deferredUntilTaskId": null,
+    "deferredAt": null,
+    "deferredReason": null,
+    "deferredUntilEvent": null,
+    "updatedAt": "<ts>",
+    "version": 2,
+    "changed": [
+      "columnKey",
+      "body"
+    ]
+  }
+}

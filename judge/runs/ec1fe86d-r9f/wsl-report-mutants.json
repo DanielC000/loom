@@ -1,0 +1,1366 @@
+[
+ {
+  "id": "m3481-a-message-delivered-on-its-own-first-write-is-stamped-too",
+  "firstPass": "killed",
+  "scenario": "pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent",
+  "check": "the message delivered on its own first write was delivered once and carries no stamp -- expected [1,0] got [1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the message delivered on its own first write was delivered once and carries no stamp -- expected [1,0] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the message delivered on its own first write was delivered once and carries no stamp -- expected [1,0] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3482-a-message-held-behind-one-turn-is-stamped-as-if-it-had-waited-longer",
+  "firstPass": "killed",
+  "scenario": "pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent",
+  "check": "the message delivered on its own first write was delivered once and carries no stamp -- expected [1,0] got [1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the message delivered on its own first write was delivered once and carries no stamp -- expected [1,0] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the message delivered on its own first write was delivered once and carries no stamp -- expected [1,0] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3483-the-stamp-carries-the-delivery-time-in-place-of-the-time-sent",
+  "firstPass": "killed",
+  "scenario": "pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent",
+  "check": "the held message's stamp is a whole ISO time no earlier than the daemon's last event before the send and no later than its own -- 2026-11-30T14:45:07.122Z <= 2026-11-30T14:45:32.036Z <= 2026-11-30T14:",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the held message's stamp is a whole ISO time no earlier than the daemon's last event before the send and no later than its own -- 2026-11-30T14:46:36.663Z <= 2026-11-30T14:47:01.563Z <= 2026-11-30T14:",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the held message's stamp is a whole ISO time no earlier than the daemon's last event before the send and no later than its own -- 2026-11-30T14:48:06.439Z <= 2026-11-30T14:48:31.360Z <= 2026-11-30T14:",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3484-the-stamp-is-worded-differently",
+  "firstPass": "killed",
+  "scenario": "pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent",
+  "check": "the message held behind the sleeping turn and the human's turn was delivered once, as a turn after the human's, with exactly one stamp -- expected [1,1,1,true] got [1,0,1,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the message held behind the sleeping turn and the human's turn was delivered once, as a turn after the human's, with exactly one stamp -- expected [1,1,1,true] got [1,0,1,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the message held behind the sleeping turn and the human's turn was delivered once, as a turn after the human's, with exactly one stamp -- expected [1,1,1,true] got [1,0,1,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3485-an-interrupted-turn-no-longer-advances-the-generation-so-a-held-redirect-carries-no-stamp",
+  "firstPass": "killed",
+  "scenario": "pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent",
+  "check": "the redirect held for an interrupt was delivered once with exactly one stamp -- expected [1,1] got [1,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the redirect held for an interrupt was delivered once with exactly one stamp -- expected [1,1] got [1,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the redirect held for an interrupt was delivered once with exactly one stamp -- expected [1,1] got [1,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3486-a-peers-delivered-letter-never-shows-in-the-session-stamp",
+  "firstPass": "killed",
+  "scenario": "pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-one-sent-after-says-when-the-held-letter-drained",
+  "check": "the third letter's frame names B's own manager and carries two whole ISO times -- expected [\"[loom:from-manager · p-11009-mx3e6rww-2 · projectId:eb909d2b-e04c-4745-82e2-5fef4d824223 · sessionId:b505ca",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the third letter's frame names B's own manager and carries two whole ISO times -- expected [\"[loom:from-manager · p-11202-mx3e7qzf-2 · projectId:6c9b2005-5557-4250-87bf-73e944baf45f · sessionId:d97491",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the third letter's frame names B's own manager and carries two whole ISO times -- expected [\"[loom:from-manager · p-11395-mx3e8pst-2 · projectId:a15eb5e3-9abb-422f-9af1-b3965ab8061b · sessionId:2fa0f3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3487-the-session-stamp-reads-the-whole-projects-history",
+  "firstPass": "killed",
+  "scenario": "pty-peer-letter-of-a-recycled-managers-successor-says-none-for-its-session-and-the-predecessors-delivery-time-for-its-project",
+  "check": "the successor's letter names the successor, says none for its own session and carries an ISO time for its project -- expected [\"[loom:from-manager · p-13109-mx3ebo3p-2 · projectId:226033e5-5d29-4f10-a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor's letter names the successor, says none for its own session and carries an ISO time for its project -- expected [\"[loom:from-manager · p-13274-mx3ebzra-2 · projectId:dc9c4b23-7e58-4710-b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor's letter names the successor, says none for its own session and carries an ISO time for its project -- expected [\"[loom:from-manager · p-13439-mx3ecbdc-2 · projectId:6dd6ed7a-f6bd-4d55-a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3488-the-project-stamp-is-always-none",
+  "firstPass": "killed",
+  "scenario": "pty-peer-letter-of-a-recycled-managers-successor-says-none-for-its-session-and-the-predecessors-delivery-time-for-its-project",
+  "check": "the successor's letter names the successor, says none for its own session and carries an ISO time for its project -- expected [\"[loom:from-manager · p-14002-mx3eda8g-2 · projectId:c66e9ff2-7e88-4288-9",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor's letter names the successor, says none for its own session and carries an ISO time for its project -- expected [\"[loom:from-manager · p-14186-mx3edlsa-2 · projectId:fab77cf9-d403-49b6-9",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor's letter names the successor, says none for its own session and carries an ISO time for its project -- expected [\"[loom:from-manager · p-14365-mx3edxc8-2 · projectId:f766e322-b8a5-4a16-b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3489-a-letter-still-held-counts-as-delivered-in-the-project-stamp",
+  "firstPass": "killed",
+  "scenario": "pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-one-sent-after-says-when-the-held-letter-drained",
+  "check": "the crossing letter's frame says last-inbound none for B's session and none for B's project, whole, and carries its text -- expected [\"[loom:from-manager · p-14612-mx3ee9ct-2 · projectId:80ba8524-1754",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the crossing letter's frame says last-inbound none for B's session and none for B's project, whole, and carries its text -- expected [\"[loom:from-manager · p-15876-mx3ef892-2 · projectId:1fd84b35-19c0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the crossing letter's frame says last-inbound none for B's session and none for B's project, whole, and carries its text -- expected [\"[loom:from-manager · p-16198-mx3eg75n-2 · projectId:8d464680-9001",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3490-a-wake-of-ten-seconds-is-accepted",
+  "firstPass": "killed",
+  "scenario": "pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it",
+  "check": "a delay under thirty seconds is refused by its own message -- expected \"wake must be at least 30s out (use it to wait, not to poll)\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a delay under thirty seconds is refused by its own message -- expected \"wake must be at least 30s out (use it to wait, not to poll)\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a delay under thirty seconds is refused by its own message -- expected \"wake must be at least 30s out (use it to wait, not to poll)\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3491-an-eleventh-pending-wake-is-accepted",
+  "firstPass": "killed",
+  "scenario": "pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it",
+  "check": "the eleventh pending wake is refused by its own message -- expected \"too many pending wakes (max 10); cancel one first\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the eleventh pending wake is refused by its own message -- expected \"too many pending wakes (max 10); cancel one first\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the eleventh pending wake is refused by its own message -- expected \"too many pending wakes (max 10); cancel one first\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3492-another-session-can-cancel-a-wake",
+  "firstPass": "killed",
+  "scenario": "pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it",
+  "check": "another session cannot cancel one of these wakes -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "another session cannot cancel one of these wakes -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "another session cannot cancel one of these wakes -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3493-a-wake-fires-as-a-warning-that-coalesces-with-its-neighbours",
+  "firstPass": "killed",
+  "scenario": "pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn",
+  "check": "each of the three wakes reached the manager once, in a turn that holds no other wake -- expected [[1,1],[1,1],[1,1]] got [[1,1],[1,0],[1,0]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each of the three wakes reached the manager once, in a turn that holds no other wake -- expected [[1,1],[1,1],[1,1]] got [[1,1],[1,0],[1,0]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each of the three wakes reached the manager once, in a turn that holds no other wake -- expected [[1,1],[1,1],[1,1]] got [[1,1],[1,0],[1,0]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3494-a-fired-wake-is-not-deleted-before-it-fires",
+  "firstPass": "killed",
+  "scenario": "pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn",
+  "check": "each of the three wakes reached the manager once, in a turn that holds no other wake -- expected [[1,1],[1,1],[1,1]] got [[12,12],[12,12],[12,12]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each of the three wakes reached the manager once, in a turn that holds no other wake -- expected [[1,1],[1,1],[1,1]] got [[12,12],[12,12],[12,12]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each of the three wakes reached the manager once, in a turn that holds no other wake -- expected [[1,1],[1,1],[1,1]] got [[12,12],[12,12],[12,12]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3495-a-cancelled-wake-is-not-deleted",
+  "firstPass": "killed",
+  "scenario": "pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn",
+  "check": "the three fired wakes filed three wake_fired events and the manager's live engine was not restarted -- expected [3,0] got [4,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the three fired wakes filed three wake_fired events and the manager's live engine was not restarted -- expected [3,0] got [4,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the three fired wakes filed three wake_fired events and the manager's live engine was not restarted -- expected [3,0] got [4,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3496-the-wake-text-no-longer-names-the-scheduling-time",
+  "firstPass": "killed",
+  "scenario": "pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn",
+  "check": "each wake's turn is the whole wake text and nothing else -- expected [\"\",\"\",\"\"] got [null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each wake's turn is the whole wake text and nothing else -- expected [\"\",\"\",\"\"] got [null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each wake's turn is the whole wake text and nothing else -- expected [\"\",\"\",\"\"] got [null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3232-the-claude-engine-is-handed-a-work-directory-that-was-never-made",
+  "firstPass": "killed",
+  "scenario": "pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-second-project-gets-another",
+  "check": "both directories exist on disk and they are two different ones -- expected [true,true,true] got [false,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "both directories exist on disk and they are two different ones -- expected [true,true,true] got [false,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "both directories exist on disk and they are two different ones -- expected [true,true,true] got [false,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3233-the-claude-engine-is-handed-no-work-directory",
+  "firstPass": "killed",
+  "scenario": "pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-second-project-gets-another",
+  "check": "each engine's LOOM_PROJECT_WORK_DIR is its own project's directory beside the daemon's home -- expected [\"/tmp/lj-BSycZI/h-projects/efd23675-84ae-41a0-84c4-a04a57611030\",\"/tmp/lj-BSycZI/h-projects/c7b",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each engine's LOOM_PROJECT_WORK_DIR is its own project's directory beside the daemon's home -- expected [\"/tmp/lj-MkRXo1/h-projects/58be299d-4cde-4e94-a174-9303f890bfa1\",\"/tmp/lj-MkRXo1/h-projects/2fb",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each engine's LOOM_PROJECT_WORK_DIR is its own project's directory beside the daemon's home -- expected [\"/tmp/lj-uW7ZKG/h-projects/619e3342-9e93-47e2-8774-44abc39841ab\",\"/tmp/lj-uW7ZKG/h-projects/aa0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3234-a-wake-due-for-a-stopped-session-does-not-resume-it",
+  "firstPass": "killed",
+  "scenario": "pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn",
+  "check": "the stopped manager was resumed by its wake, which reached the resumed engine once, filed one wake_fired event and left the list -- expected [2,1,1,[]] got [1,0,1,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the stopped manager was resumed by its wake, which reached the resumed engine once, filed one wake_fired event and left the list -- expected [2,1,1,[]] got [1,0,1,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the stopped manager was resumed by its wake, which reached the resumed engine once, filed one wake_fired event and left the list -- expected [2,1,1,[]] got [1,0,1,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3591-a-wake-is-due-two-hundred-milliseconds-after-its-delay",
+  "firstPass": "killed",
+  "scenario": "pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it",
+  "check": "each fire time is exactly its delay after the time the daemon recorded the wake at and the call returned the listed fire time -- expected [[3600000,true],[3601000,true],[3602000,true],[3603000,true],[",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each fire time is exactly its delay after the time the daemon recorded the wake at and the call returned the listed fire time -- expected [[3600000,true],[3601000,true],[3602000,true],[3603000,true],[",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each fire time is exactly its delay after the time the daemon recorded the wake at and the call returned the listed fire time -- expected [[3600000,true],[3601000,true],[3602000,true],[3603000,true],[",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3592-a-wake-is-due-two-hundred-milliseconds-before-its-delay",
+  "firstPass": "killed",
+  "scenario": "pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it",
+  "check": "each fire time is exactly its delay after the time the daemon recorded the wake at and the call returned the listed fire time -- expected [[3600000,true],[3601000,true],[3602000,true],[3603000,true],[",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each fire time is exactly its delay after the time the daemon recorded the wake at and the call returned the listed fire time -- expected [[3600000,true],[3601000,true],[3602000,true],[3603000,true],[",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each fire time is exactly its delay after the time the daemon recorded the wake at and the call returned the listed fire time -- expected [[3600000,true],[3601000,true],[3602000,true],[3603000,true],[",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3593-a-wake-fires-two-hundred-milliseconds-after-its-delay",
+  "firstPass": "killed",
+  "scenario": "pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn",
+  "check": "each wake was due exactly thirty seconds after its recorded time and its turn names that recorded time as its set time -- expected [[30000,true,true],[30000,true,true],[30000,true,true]] got [[30200,t",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each wake was due exactly thirty seconds after its recorded time and its turn names that recorded time as its set time -- expected [[30000,true,true],[30000,true,true],[30000,true,true]] got [[30200,t",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each wake was due exactly thirty seconds after its recorded time and its turn names that recorded time as its set time -- expected [[30000,true,true],[30000,true,true],[30000,true,true]] got [[30200,t",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3594-a-wake-text-names-a-set-time-two-hundred-milliseconds-late",
+  "firstPass": "killed",
+  "scenario": "pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn",
+  "check": "each wake was due exactly thirty seconds after its recorded time and its turn names that recorded time as its set time -- expected [[30000,true,true],[30000,true,true],[30000,true,true]] got [[30000,t",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each wake was due exactly thirty seconds after its recorded time and its turn names that recorded time as its set time -- expected [[30000,true,true],[30000,true,true],[30000,true,true]] got [[30000,t",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each wake was due exactly thirty seconds after its recorded time and its turn names that recorded time as its set time -- expected [[30000,true,true],[30000,true,true],[30000,true,true]] got [[30000,t",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3595-a-held-message-is-stamped-two-hundred-milliseconds-late",
+  "firstPass": "killed",
+  "scenario": "pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent",
+  "check": "the held message's stamp is a whole ISO time no earlier than the daemon's last event before the send and no later than its own -- 2026-11-30T15:59:48.845Z <= 2026-11-30T15:59:49.058Z <= 2026-11-30T15:",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the held message's stamp is a whole ISO time no earlier than the daemon's last event before the send and no later than its own -- 2026-11-30T16:01:17.811Z <= 2026-11-30T16:01:18.025Z <= 2026-11-30T16:",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the held message's stamp is a whole ISO time no earlier than the daemon's last event before the send and no later than its own -- 2026-11-30T16:02:46.726Z <= 2026-11-30T16:02:46.940Z <= 2026-11-30T16:",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3596-a-held-message-is-stamped-two-hundred-milliseconds-early",
+  "firstPass": "killed",
+  "scenario": "pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent",
+  "check": "the held message's stamp is a whole ISO time no earlier than the daemon's last event before the send and no later than its own -- 2026-11-30T16:04:16.075Z <= 2026-11-30T16:04:15.889Z <= 2026-11-30T16:",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the held message's stamp is a whole ISO time no earlier than the daemon's last event before the send and no later than its own -- 2026-11-30T16:05:45.112Z <= 2026-11-30T16:05:44.924Z <= 2026-11-30T16:",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the held message's stamp is a whole ISO time no earlier than the daemon's last event before the send and no later than its own -- 2026-11-30T16:07:14.140Z <= 2026-11-30T16:07:13.954Z <= 2026-11-30T16:",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3597-a-held-redirect-is-stamped-two-hundred-milliseconds-late",
+  "firstPass": "killed",
+  "scenario": "pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent",
+  "check": "the redirect's stamp is a whole ISO time no earlier than the daemon's last event before the call and no later than its own -- 2026-11-30T16:08:43.573Z <= 2026-11-30T16:08:43.787Z <= 2026-11-30T16:08:4",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the redirect's stamp is a whole ISO time no earlier than the daemon's last event before the call and no later than its own -- 2026-11-30T16:10:12.711Z <= 2026-11-30T16:10:12.934Z <= 2026-11-30T16:10:1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the redirect's stamp is a whole ISO time no earlier than the daemon's last event before the call and no later than its own -- 2026-11-30T16:11:41.805Z <= 2026-11-30T16:11:42.028Z <= 2026-11-30T16:11:4",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3598-a-held-redirect-is-stamped-two-hundred-milliseconds-early",
+  "firstPass": "killed",
+  "scenario": "pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent",
+  "check": "the redirect's stamp is a whole ISO time no earlier than the daemon's last event before the call and no later than its own -- 2026-11-30T16:13:10.998Z <= 2026-11-30T16:13:10.817Z <= 2026-11-30T16:13:1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the redirect's stamp is a whole ISO time no earlier than the daemon's last event before the call and no later than its own -- 2026-11-30T16:14:39.918Z <= 2026-11-30T16:14:39.752Z <= 2026-11-30T16:14:3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the redirect's stamp is a whole ISO time no earlier than the daemon's last event before the call and no later than its own -- 2026-11-30T16:16:08.849Z <= 2026-11-30T16:16:08.678Z <= 2026-11-30T16:16:0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3599-a-held-peer-letter-reports-its-queueing-time-as-its-delivery",
+  "firstPass": "killed",
+  "scenario": "pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-one-sent-after-says-when-the-held-letter-drained",
+  "check": "the crossing letter's frame says last-inbound none for B's session and none for B's project, whole, and carries its text -- expected [\"[loom:from-manager · p-101854-mx3h0fxf-2 · projectId:8c652333-6ec",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the crossing letter's frame says last-inbound none for B's session and none for B's project, whole, and carries its text -- expected [\"[loom:from-manager · p-102645-mx3h1epp-2 · projectId:9de33d57-925",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the crossing letter's frame says last-inbound none for B's session and none for B's project, whole, and carries its text -- expected [\"[loom:from-manager · p-103315-mx3h2dl8-2 · projectId:4a9fb7d1-551",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3600-a-live-peer-letter-reports-a-delivery-time-two-hundred-milliseconds-late",
+  "firstPass": "killed",
+  "scenario": "pty-peer-letter-of-a-recycled-managers-successor-says-none-for-its-session-and-the-predecessors-delivery-time-for-its-project",
+  "check": "the project's time is the time of the event the predecessor's live delivery filed -- expected [1,\"2026-11-30T16:19:03.807Z\"] got [1,\"2026-11-30T16:19:04.007Z\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the project's time is the time of the event the predecessor's live delivery filed -- expected [1,\"2026-11-30T16:19:18.749Z\"] got [1,\"2026-11-30T16:19:18.949Z\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the project's time is the time of the event the predecessor's live delivery filed -- expected [1,\"2026-11-30T16:19:33.790Z\"] got [1,\"2026-11-30T16:19:33.990Z\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3601-a-drained-message-is-judged-one-generation-later-than-its-own-turn",
+  "firstPass": "killed",
+  "scenario": "pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent",
+  "check": "the message held behind only the sleeping turn was delivered once and carries no stamp -- expected [1,0] got [1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the message held behind only the sleeping turn was delivered once and carries no stamp -- expected [1,0] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the message held behind only the sleeping turn was delivered once and carries no stamp -- expected [1,0] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ },
+ {
+  "id": "m3602-a-drained-peer-letter-reports-its-queueing-time-once-it-has-drained",
+  "firstPass": "killed",
+  "scenario": "pty-peer-letter-sent-before-the-sender-has-had-one-delivered-says-none-twice-and-one-sent-after-says-when-the-held-letter-drained",
+  "check": "both times are the time of the held letter's delivery event, not of its queueing -- expected [\"2026-11-30T16:24:46.154Z\",\"2026-11-30T16:24:46.154Z\"] got [\"2026-11-30T16:24:16.207Z\",\"2026-11-30T16:24:1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "both times are the time of the held letter's delivery event, not of its queueing -- expected [\"2026-11-30T16:25:31.796Z\",\"2026-11-30T16:25:31.796Z\"] got [\"2026-11-30T16:25:01.838Z\",\"2026-11-30T16:25:0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "both times are the time of the held letter's delivery event, not of its queueing -- expected [\"2026-11-30T16:26:16.858Z\",\"2026-11-30T16:26:16.858Z\"] got [\"2026-11-30T16:25:46.892Z\",\"2026-11-30T16:25:4",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T14:16:51.093Z"
+ }
+]

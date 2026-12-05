@@ -1,0 +1,5 @@
+RAM gate passed: FreePhysicalMemory=2639348 KB, CPU=100% (quiet samples=0) at 2026-12-01T05:09:15Z
+BAD  m3663-the-idle-classifier-no-longer-leaves-a-usage-capped-worker-out-of-the-managers-unreported-count  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for session 52742286-c7cc-4967-a875-b83cd03d6011 calm |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-9  97s
+BAD  m3668-a-settled-merge-op-is-never-evicted-from-the-workers-row  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for session 56a7072a-92d3-4eda-a5b8-33a4eba11cdf idle after its kickoff | prompts=0 boots=1 busy=false status=undefined rea  84s
+
+0/2 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

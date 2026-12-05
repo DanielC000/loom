@@ -1,0 +1,12 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-gateway"],
+  "testFilter": ["vault_guard::", "vault_routes::"],
+  "expectTests": [
+    "vault_guard::tests::a_stream_suffix_names_nothing_even_when_the_file_it_hangs_on_exists",
+    "vault_routes::tests::a_stream_suffix_or_a_reserved_device_name_is_a_404_on_both_readers"
+  ],
+  "tag": "be6d-m33",
+  "retention_days": 7
+}

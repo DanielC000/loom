@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2304-the-merge-done-event-names-no-landed-commit",
+  "firstPass": "killed",
+  "scenario": "db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-again-adds-none",
+  "check": "each event names the commit the batch landed for that worker -- expected [\"0d8a6a916b4cce3324c3e2239f97383e2cd3ddd5\",\"dd545cdddd739e58e53b017cad051e9bcd6285b1\"] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each event names the commit the batch landed for that worker -- expected [\"0f3fca16398ff6bca2b393bedba6f0b4168e676a\",\"f728ab96714efafc67292525ede115b91293a78f\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each event names the commit the batch landed for that worker -- expected [\"60fc63984ec268039bde152611d51817198e469e\",\"2210e77841b7329377da36f2b542277d57b8ca0e\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d0af02f11a28094063b44281a54d51ed60d46542",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ }
+]

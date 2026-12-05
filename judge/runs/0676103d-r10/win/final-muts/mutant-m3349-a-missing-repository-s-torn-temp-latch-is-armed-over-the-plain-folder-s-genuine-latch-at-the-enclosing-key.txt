@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots  a torn temp latch of a registered repository X that stays missing, beside the genuine latch of a plain folder T of the enclosing repository, is left as written and the directory does not change over three boots, T's file staying byte for byte as planted  (4 checks, 6752ms)
+        x (boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected ["18dc620f06c2363d5bf9e9eb",["18dc620f06c2363d5bf9e9eb"],true,true,"0f16f814dcb6ae1f92129824",false,2] got [null,null,null,null,"0f16f814dcb6ae1f92129824",false,1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:38204) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missin-1795959836138.log
+
+EXIT=1

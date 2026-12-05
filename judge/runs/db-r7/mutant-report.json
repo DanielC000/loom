@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2084-a-worker-recycle-drops-the-cut-base",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base",
+  "check": "the successor carries the predecessor's cut base, in its stored row too -- expected [\"1558c68019ead1a4c6158ea801e26371f1464d25\"] got [null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor carries the predecessor's cut base, in its stored row too -- expected [\"55da2134fe3b9f7f9c3cddef82af81211744ea0a\"] got [null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor carries the predecessor's cut base, in its stored row too -- expected [\"e2201051288ba39cf6e8e0668623174953fd7a3d\"] got [null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43230b3584f88867cfc689edf339d57960b2df9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T07:09:27.866Z"
+ },
+ {
+  "id": "m2085-a-worker-recycle-invents-a-cut-base-for-a-legacy-worker",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base",
+  "check": "its successor's row exists and its cut base is null too, never a value made up -- expected [true,null] got [true,\"1111111111111111111111111111111111111111\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "its successor's row exists and its cut base is null too, never a value made up -- expected [true,null] got [true,\"1111111111111111111111111111111111111111\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "its successor's row exists and its cut base is null too, never a value made up -- expected [true,null] got [true,\"1111111111111111111111111111111111111111\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43230b3584f88867cfc689edf339d57960b2df9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T07:09:27.866Z"
+ },
+ {
+  "id": "m2101-a-resume-of-a-worker-without-a-project-lifts-the-retirement",
+  "firstPass": "killed",
+  "scenario": "db-a-resume-that-throws-does-not-lift-a-workers-retirement-and-a-resume-that-succeeds-does",
+  "check": "the resume that found no project filed no retirement lift and the worker stays archived -- expected [0,\"string\"] got [1,\"string\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the resume that found no project filed no retirement lift and the worker stays archived -- expected [0,\"string\"] got [1,\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the resume that found no project filed no retirement lift and the worker stays archived -- expected [0,\"string\"] got [1,\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43230b3584f88867cfc689edf339d57960b2df9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T07:09:27.866Z"
+ }
+]

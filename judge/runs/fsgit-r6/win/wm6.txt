@@ -1,0 +1,5 @@
+mem=4213952
+BAD  m2617-a-retain-event-with-no-tip-is-read-as-an-unreadable-commit  exit=1  UNMUTATED-RED (first pass killed by merge-batch-retained-branch-with-an-unusable-hold-record-is-refused-naming-what-is-missing: x (no-tip) the review presents no late range and warns that the retain event records no readable tip -- expected [null,true] got [null,false])  565s
+BAD  m2621-a-latch-of-a-missing-repository-is-re-filed-under-a-degraded-key  exit=0  SURVIVED  5s
+
+0/2 mutants killed (rule-3 confirmed) [0 confirmed, 0 unconfirmed, 0 order-dependent, 1 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

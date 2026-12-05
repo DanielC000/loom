@@ -1,0 +1,8 @@
+{
+  "mode": "full",
+  "oses": ["linux", "windows"],
+  "shards": 40,
+  "chunks": [0],
+  "tag": "calibration",
+  "retention_days": 7
+}

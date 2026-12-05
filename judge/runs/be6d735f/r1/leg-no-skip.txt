@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=2813904KB min=524288KB waited=1s at 2026-12-05T14:10:27.389Z
+# source: committed tip, tree 17f2addf899f
+== fmt
+fmt exit=0
+== clippy
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/r-be6d735f-p188088070/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-be6d735f-p188088070/crates/loom-gateway)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 22.10s
+clippy exit=0
+== test
+test vault_guard::tests::a_colon_is_an_ordinary_filename_character_here_and_names_no_stream ... ok
+test vault_routes::tests::a_colon_in_a_name_is_served_where_it_is_an_ordinary_character_and_a_stream_suffix_is_a_404 ... ok
+test result: ok. 278 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.36s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test exit=0
+== helper test, skip allowed and forbidden
+test fixture::a_skip_passes_by_default_and_fails_when_skips_are_forbidden ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 277 filtered out; finished in 0.00s
+== LOOM_TEST_NO_SKIP=1 on Linux (link skips must NOT fire here; the root-only one is not expected)
+test result: ok. 278 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.33s
+DONE
+EXIT=0

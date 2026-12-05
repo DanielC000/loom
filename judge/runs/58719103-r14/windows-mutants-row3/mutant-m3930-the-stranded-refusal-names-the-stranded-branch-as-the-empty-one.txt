@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-worker-that-committed-to-a-branch-of-its-own-is-warned-at-review-and-refused-at-confirm-while-a-normal-worker-lands  worker_merge names the branch the work is stranded on, its tip and its commit count in one warning and shows an empty diff, worker_merge_confirm refuses the empty merge with a reason naming that branch and a stranded merge_rejected event, leaving main, the assigned branch and the card untouched, and a worker on its assigned branch is reviewed without a warning and lands as one commit  (12 checks, 55253ms)
+        x (2) the confirm is refused with the reason naming the branch, its tip and the empty assigned branch, whole -- expected [false,"stranded work on 'self-made-branch' (tip cb9c1cb); assigned branch 'loom/06cbe797d5c7' is empty — re-point or cherry-pick before merging"] got [false,"stranded work on 'self-made-branch' (tip cb9c1cb); assigned branch 'self-made-branch' is empty — re-point or cherry-pick before merging"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:49488) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-worker-that-committed-to-a-branch-of-its-own-is-warned-at-review-and-refused-at-confirm-while-a-normal-worker-lands: kept <home>\AppData\Local\Temp\judge-failures\mcp-a-worker-that-committed-to-a-branch-of-its-own-is-warned-at-review-and-refus-1796165294520.log
+
+EXIT=1

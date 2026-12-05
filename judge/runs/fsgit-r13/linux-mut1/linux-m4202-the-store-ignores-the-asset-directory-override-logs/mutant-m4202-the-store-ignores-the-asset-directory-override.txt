@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skill-boot-seeds-from-the-bundled-assets-by-default-and-from-LOOM_ASSET_SKILLS-when-set-with-the-base-snapshots-of-every-file  with the override unset a boot seeds the worker skill from the repository's assets byte for byte; with it set a boot seeds only the judge's own skill, its reference file and both base snapshots, and a file added later backfills  (7 checks, 2815ms)
+        x (override) the base snapshot of SKILL.md and of the reference file were recorded -- expected ["---\nname: synth-new-skill\ndescription: synth-new-skill desc\n---\n\n# synth-new-skill\n\nSYNTHETIC.\n","SYNTHETIC doctrine.\n"] got [null,null]
+        x (override) a skill seeded this way reads pristine -- expected {"customized":false,"updateAvailable":false} got {}
+        x (backfill) a file the bundle added after the skill was seeded reached the store and recorded its base -- expected ["SECOND new file.\n","SECOND new file.\n"] got ["SECOND new file.\n",null]
+        x (backfill) the skill still reads pristine -- expected {"customized":false,"updateAvailable":false} got {}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:732936) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] skill-boot-seeds-from-the-bundled-assets-by-default-and-from-LOOM_ASSET_SKILLS-when-set-with-the-base-snapshots-of-every-file: kept /tmp/judge-failures/skill-boot-seeds-from-the-bundled-assets-by-default-and-from-LOOM_ASSET_SKILLS-w-1796260817964.log
+
+EXIT=1

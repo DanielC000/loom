@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/listener/idle.rs b/crates/loom-gateway/src/listener/idle.rs
+index b19ff8b74..0dfe9ddf8 100644
+--- a/crates/loom-gateway/src/listener/idle.rs
++++ b/crates/loom-gateway/src/listener/idle.rs
+@@ -104,7 +104,7 @@ impl<T> IdleIo<T> {
+ 
+     /// Called when the inner IO is pending: arms the deadline for the phase the connection is in and fails the IO once it has passed.
+     fn check(&mut self, cx: &mut Context<'_>) -> io::Result<()> {
+-        if self.closed.as_mut().poll(cx).is_ready() {
++        if false && self.closed.as_mut().poll(cx).is_ready() {
+             return Err(io::ErrorKind::ConnectionAborted.into());
+         }
+         let (kept_alive, body_deadline, upgraded) = {

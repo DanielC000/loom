@@ -1,0 +1,4 @@
+OK   m3028-retained-redirected-worktree-is-not-marked-as-refused  exit=1  killed (rule-3 confirmed) by rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-as-a-verification-refusal: x (d) it is named as a verification refusal with a dirty-tree reason and the refused probe -- expected [true,"dirty-tree","the worktree's own dirty-tr  165s
+BAD  m3029-retained-live-worker-is-not-protected-by-liveness  exit=0  SURVIVED  33s
+
+1/2 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

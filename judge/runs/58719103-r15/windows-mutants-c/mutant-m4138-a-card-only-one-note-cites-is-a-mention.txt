@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path  memory_read answers mentions for the cards that resolve to one task on the board, the @decision anchors and the real paths a note shares with another live note, in card, decision, path order, and an empty list for a card no other note cites, an unresolvable or ambiguous hex, a ratio like 3/3, a wikilinked id, an expired sharer or a hex run longer than eight  (58 checks, 9918ms)
+        x (2) a card that resolves to a real task but that no other note cites is not a mention: mentions, whole -- expected [[],false] got [[{"kind":"card","id":"25196d44"}],false]
+        x (6) a live note whose only sharer has expired is not connected: mentions, whole -- expected [[],false] got [[{"kind":"card","id":"300375b9"}],false]
+        x (7) an id inside a wikilink is masked out, so the bare citation elsewhere has no sharer: mentions, whole -- expected [[],false] got [[{"kind":"card","id":"9962fd7b"}],false]
+        x (9) with one of the twelve no longer shared the hub still fills its ten: mentions, whole -- expected [[{"kind":"card","id":"da34840d"},{"kind":"card","id":"32dc33ab"},{"kind":"card","id":"0adad060"},{"kind":"card","id":"f28790a3"},{"kind":"card","id":"4d4ff765"},{"kind":"card","id":"774c844e"},{"kind":"card","id":"cf31a565"},{"kind":"card","id":"137511c5"},{"kind":"card","id":"c3bda1c9"},{"kind":"c got [[{"kind":"card","id":"faf8fafa"},{"kind":"card","id":"da34840d"},{"kind":"card","id":"32dc33ab"},{"kind":"card","id":"0adad060"},{"kind":"card","id":"f28790a3"},{"kind":"card","id":"4d4ff765"},{"kind":"card","id":"774c844e"},{"kind":"card","id":"cf31a565"},{"kind":"card","id":"137511c5"},{"kind":"c
+        x (9) once only two satellites remain the hub lists exactly them and is not cut: mentions, whole -- expected [[{"kind":"card","id":"da34840d"},{"kind":"card","id":"32dc33ab"}],false] got [[{"kind":"card","id":"faf8fafa"},{"kind":"card","id":"da34840d"},{"kind":"card","id":"32dc33ab"},{"kind":"card","id":"0adad060"},{"kind":"card","id":"f28790a3"},{"kind":"card","id":"4d4ff765"},{"kind":"card","id":"774c844e"},{"kind":"card","id":"cf31a565"},{"kind":"card","id":"137511c5"},{"kind":"c
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 58 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:45812) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path: kept <home>\AppData\Local\Temp\judge-failures\mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-1796221320033.log
+
+EXIT=1

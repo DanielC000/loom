@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=1682068KB min=524288KB waited=1s at 2026-12-04T19:54:55.669Z
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-inbox-pull-returns-and-clears-the-queued-messages-in-order-and-pulled-ones-never-reach-the-engine: kept <home>/loom-judge/r-dab44f9d526802d6b8660f0eeb1ffa6ef1c96ecc-324215d3/t/judge-failures/mcp-inbox-pull-returns-and-clears-the-queued-messages-in-order-and-pulled-ones-n-1796414170680.log
+FAIL  mcp-inbox-pull-returns-and-clears-the-queued-messages-in-order-and-pulled-ones-never-reach-the-engine  inbox_pull on a manager that is mid-turn returns every queued message in arrival order and empties the queue, none of the pulled messages is ever delivered to the engine afterwards, a message that was not pulled still arrives, and a worker has no inbox_pull on its surface  (17 checks, 44107ms)
+        x (T) the worker surface is exactly the seven depth-1 tools -- expected ["directive_status","gate_cancel","gate_queue","gate_status","my_context","run_gate","worker_report"] got ["directive_status","gate_cancel","gate_queue","gate_status","job_cancel","job_list","job_result","job_run","my_context","park_me","run_gate","worker_report"]
+PASS  contract-tools-list-manager  a manager session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 6658ms)
+PASS  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 6821ms)
+PASS  contract-tools-list-manager-supervised  a manager's loom-orchestration tools/list on a supervised daemon (LOOM_SUPERVISED=1), with daemon_restart, is pinned in full  (7 checks, 5380ms)
+PASS  contract-tools-list-manager-linked  a manager of a project linked to another project also gets the peer tools; its loom-orchestration tools/list is pinned in full  (9 checks, 6690ms)
+PASS  mcp-conformance-suite  the pinned MCP conformance suite's per-check results against each router mount match the recorded baseline  (9 checks, 23243ms)
+PASS  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 10926ms)
+PASS  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 14264ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+7/8 scenarios green, 70 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+ M judge/goldens/contract-tools-list-manager-linked.orchestration.json
+ M judge/goldens/contract-tools-list-manager-supervised.orchestration.json
+ M judge/goldens/contract-tools-list-manager.orchestration.json
+ M judge/goldens/contract-tools-list-worker.orchestration.json
+ M judge/goldens/mcp-agent-surfaces-omit-human-only-tools.worker-tool-names.json
+ M judge/goldens/mcp-conformance-suite.loom-orchestration.json
+ M judge/goldens/mcp-conformance-suite.loom-platform.json
+ M judge/goldens/mcp-conformance-suite.loom-setup.json
+ M judge/goldens/mcp-conformance-suite.loom-tasks.json
+ M judge/goldens/mcp-manager-surface.manager-tool-names.json
+?? .job.rc
+?? out/
+?? t/
+EXIT=0

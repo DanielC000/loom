@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not  a no-op repo path rebind or a rename keeps the watermark and files nothing, a rebind to another repo deletes the watermark and files one low rebind event naming both paths, the next boot re-seeds the new repo's tip without an alert, and a stale watermark read against the new repo is a loud alert  (14 checks, 7688ms)
+        x a no-op rebind and a rename keep the watermark and file nothing, and the path is stored as it was spelled -- expected ["d5e8f86e919764b21f41e41ec716806d5144ecf1",[],"<home>\\AppData\\Local\\Temp\\ljr-jE8OpR/"] got [null,[{"id":"e51bbf87-ad43-48ed-bd6d-1d77aef045bb","ts":"2026-11-29T14:35:50.220Z","managerSessionId":"","workerSessionId":null,"taskId":null,"kind":"mainline_moved_outside_loom","detail":{"projectId":"0ada7138-6421-45bc-a985-ae7debb9c2ee","repoKey":"zz-tail","source":"rebind","severity":"low","res
+        x the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,"low","rebind",true,"primary","<home>\\AppData\\Local\\Temp\\ljr-jE8OpR/","<home>\\AppData\\Local\\Temp\\ljr-pWlRnh"] got [null,2,"low","rebind",true,"zz-tail","<home>\\AppData\\Local\\Temp\\ljr-imlAqA","<home>\\AppData\\Local\\Temp\\ljr-imlAqA"]
+        x the event's two paths are the two repos the judge made -- expected ["<home>\\appdata\\local\\temp\\ljr-je8opr","<home>\\appdata\\local\\temp\\ljr-pwlrnh"] got ["<home>\\appdata\\local\\temp\\ljr-imlaqa","<home>\\appdata\\local\\temp\\ljr-imlaqa"]
+        x the next boot's first sight stores the new repo's tip and files no further alert -- expected ["9a02703c43ceaf44ef90177d5df808a223a1d436",1] got ["9a02703c43ceaf44ef90177d5df808a223a1d436",2]
+        x control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,"high",true] got [3,"high",true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:28884) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-even-1795962954045.log
+
+EXIT=1

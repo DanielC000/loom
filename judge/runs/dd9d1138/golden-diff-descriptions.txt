@@ -1,0 +1,66 @@
+RAM-GATE FreePhysicalMemory=2619508KB min=524288KB waited=1s at 2026-12-04T19:57:49.067Z
+== manager
+-    "description": "A BOUNDED, newest-first page of orchestration_events for YOUR OWN pro
++    "description": "A BOUNDED, newest-first page of orchestration_events for YOUR OWN pro
+-    "description": "Withdraw/cancel ONE of your OWN project's gate ops, by the `opId` a `
++    "description": "Withdraw/cancel ONE of your OWN project's gate ops, by the `opId` a `
+-    "description": "Read-only, PAGINATED history of settled daemon-executed gate runs (me
++    "description": "Read-only, PAGINATED history of settled daemon-executed gate runs (me
+-    "description": "Reviewed-tip rule (see `worker_merge_confirm`): a candidate whose bra
++    "description": "Reviewed-tip rule (see `worker_merge_confirm`): a candidate whose bra
+-    "description": "STEP 2: after reviewing, confirm the merge. HELD BRANCH: a branch a m
++    "description": "STEP 2: after reviewing, confirm the merge. HELD BRANCH: a branch a m
++    "description": "PARK one of your workers to free host RAM while keeping its conversat
+-    "description": "Recycle a worker whose context has grown too large: closes it and spa
++    "description": "Recycle a worker whose context has grown too large: closes it and spa
++    "description": "Bring back a worker YOU STOPPED (or parked, or that exited unmerged) 
++    "description": "RESUME one of your PARKED workers now, as the SAME engine session (co
+85	6	judge/goldens/contract-tools-list-manager.orchestration.json
+== worker
++    "description": "Stop a job of yours that is still running or queued for a lane (kills
++    "description": "List the named jobs your project's operators defined for you to run o
++    "description": "Fetch the result of a job you started with `job_run` (same shape). Wa
++    "description": "Run one of the named jobs from `job_list` on its remote host, against
++    "description": "Park YOURSELF between rounds to free host RAM while keeping your conv
+110	0	judge/goldens/contract-tools-list-worker.orchestration.json
+== manager-supervised
+-    "description": "A BOUNDED, newest-first page of orchestration_events for YOUR OWN pro
++    "description": "A BOUNDED, newest-first page of orchestration_events for YOUR OWN pro
+-    "description": "Withdraw/cancel ONE of your OWN project's gate ops, by the `opId` a `
++    "description": "Withdraw/cancel ONE of your OWN project's gate ops, by the `opId` a `
+-    "description": "Read-only, PAGINATED history of settled daemon-executed gate runs (me
++    "description": "Read-only, PAGINATED history of settled daemon-executed gate runs (me
+-    "description": "Reviewed-tip rule (see `worker_merge_confirm`): a candidate whose bra
++    "description": "Reviewed-tip rule (see `worker_merge_confirm`): a candidate whose bra
+-    "description": "STEP 2: after reviewing, confirm the merge. HELD BRANCH: a branch a m
++    "description": "STEP 2: after reviewing, confirm the merge. HELD BRANCH: a branch a m
++    "description": "PARK one of your workers to free host RAM while keeping its conversat
+-    "description": "Recycle a worker whose context has grown too large: closes it and spa
++    "description": "Recycle a worker whose context has grown too large: closes it and spa
++    "description": "Bring back a worker YOU STOPPED (or parked, or that exited unmerged) 
++    "description": "RESUME one of your PARKED workers now, as the SAME engine session (co
+85	6	judge/goldens/contract-tools-list-manager-supervised.orchestration.json
+== manager-linked
+-    "description": "A BOUNDED, newest-first page of orchestration_events for YOUR OWN pro
++    "description": "A BOUNDED, newest-first page of orchestration_events for YOUR OWN pro
+-    "description": "Withdraw/cancel ONE of your OWN project's gate ops, by the `opId` a `
++    "description": "Withdraw/cancel ONE of your OWN project's gate ops, by the `opId` a `
+-    "description": "Read-only, PAGINATED history of settled daemon-executed gate runs (me
++    "description": "Read-only, PAGINATED history of settled daemon-executed gate runs (me
+-    "description": "Reviewed-tip rule (see `worker_merge_confirm`): a candidate whose bra
++    "description": "Reviewed-tip rule (see `worker_merge_confirm`): a candidate whose bra
+-    "description": "STEP 2: after reviewing, confirm the merge. HELD BRANCH: a branch a m
++    "description": "STEP 2: after reviewing, confirm the merge. HELD BRANCH: a branch a m
++    "description": "PARK one of your workers to free host RAM while keeping its conversat
+-    "description": "Recycle a worker whose context has grown too large: closes it and spa
++    "description": "Recycle a worker whose context has grown too large: closes it and spa
++    "description": "Bring back a worker YOU STOPPED (or parked, or that exited unmerged) 
++    "description": "RESUME one of your PARKED workers now, as the SAME engine session (co
+85	6	judge/goldens/contract-tools-list-manager-linked.orchestration.json
++host_gate, host_job_run, human_draft_discarded,
++A batch that itself latched the canonical repo into quarantine is also never cached for replay after a human clears it, but while that same latch still stands a re-fire of the same set returns that b
++    "description": "PARK one of your workers to free host RAM while keeping its conversation: its process is stopped gracefully but the session is NOT retired — same context, task, worktree and bra
++for a PARKED worker (see `worker_park`): `worker_unpark` it first (or `worker_stop` it), then recycle. REFUSED
++    "description": "Bring back a worker YOU STOPPED (or parked, or that exited unmerged) as the SAME engine session — `--resume`, so its conversation context is kept — with the same task, worktre
++    "description": "RESUME one of your PARKED workers now, as the SAME engine session (context kept; same task, worktree and branch), instead of waiting for its timed wake. Its pending park wake is c
+EXIT=0

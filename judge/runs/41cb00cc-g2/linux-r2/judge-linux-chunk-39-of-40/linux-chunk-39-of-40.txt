@@ -1,0 +1,73 @@
+RAM-GATE MemAvailable=14971480KB min=2621440KB waited=0s at 2026-12-03T02:45:48.392Z
+chunk 39/40: 27 of 1118 scenarios
+board-explicit-columns-override-the-default
+db-resume-a-wake-aimed-at-a-recycled-manager-is-redirected-to-its-newest-live-successor-and-never-resumes-the-stale-row
+db-recycle-resolved-an-unresolved-alert-naming-the-real-successor-is-resolved-by-a-clean-recycle
+db-mainline-ledger-worker-branch-column-and-index-arrive-with-the-migration
+db-a-worker-spawn-that-throws-leaves-an-exited-unarchived-row-and-frees-its-slot
+db-setup-home-lead-resume-and-recycle-are-refused-after-the-agent-leaves-the-platform-profile-and-a-second-live-lead-blocks-a-resume
+graceful-stop-snapshots-every-live-session-with-a-transcript-and-skips-one-whose-transcript-is-gone
+merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main
+merge-batch-retained-branch-without-its-branch-ref-or-the-project-gate-is-refused-naming-what-is-missing
+git-human-rest-writes-run-every-git-call-with-prompts-off
+manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absent
+mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline
+mcp-lead-project-task-tools-resolve-a-project-id-prefix
+mcp-worker-list-reads-no-completed-turn-as-decidable-and-keeps-an-unmeasured-context-null-on-every-row-shape
+event-triggers-watermark-seed-allowlist-and-atomic-edits
+pty-kickoff-memory-drop-line-names-each-dropped-note-with-its-title-and-warns-about-a-cited-one
+pty-answering-a-request-tells-the-manager-which-deferred-cards-wait-on-exactly-that-request
+platform-cross-project-task-unknown-column-unknown-project-and-prefix
+ws-fleet-refuses-a-connection-past-the-cap
+ws-term-closes-a-viewer-that-stops-reading-and-leaves-the-session-and-other-viewers-alone
+rest-manager-agent-update-applies-the-rename-checks-to-the-whole-patch
+setup-templates-bind-bundled-profiles-and-gate-collisions
+contract-manager-startup-text
+e2e-settings-project-config-merge-unset-mask
+merge-quarantine-batch-raise
+platform-git-checkout-refuses-unsafe-names
+queue-agent-entries-are-read-only
+
+(node:3807) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  board-explicit-columns-override-the-default  a project's explicit column layout replaces the platform default and a fresh project still reads the default  (4 checks, 956ms)
+PASS  db-resume-a-wake-aimed-at-a-recycled-manager-is-redirected-to-its-newest-live-successor-and-never-resumes-the-stale-row  an event trigger aimed at a manager that was recycled is redirected to the live successor of the same agent, the redirect is filed under the successor, the trigger is re-pointed there and the recycled manager is not resumed  (5 checks, 60992ms)
+PASS  db-recycle-resolved-an-unresolved-alert-naming-the-real-successor-is-resolved-by-a-clean-recycle  the control of the decoy scenario: a manager whose log holds an unresolved alert naming its real successor, which then reaches ready, gets exactly one resolved event naming it  (5 checks, 9728ms)
+PASS  db-mainline-ledger-worker-branch-column-and-index-arrive-with-the-migration  a ledger table from before the worker-branch column opens in place: the column and its index (project, repo, worker branch, then worker tip, in that order) are added, the old row keeps its commit ids with the new columns null, and a further boot adds neither twice  (5 checks, 2842ms)
+PARTIAL  db-a-worker-spawn-that-throws-leaves-an-exited-unarchived-row-and-frees-its-slot  with an engine that cannot be launched worker_spawn answers an error and leaves one exited, unarchived worker row that names the failure, holds no capacity slot and no per-task claim, keeps its worktree through a recycle, and the same task spawns again once the engine launches  (1 checks, 1 SKIPPED, 926ms)
+        ~ SKIPPED a synchronous engine-start failure -- on POSIX a missing engine binary fails in the forked child (node-pty unix/pty.cc execvp), so the spawn does not throw synchronously and reconcileFailedSpawn is not reached
+PASS  db-setup-home-lead-resume-and-recycle-are-refused-after-the-agent-leaves-the-platform-profile-and-a-second-live-lead-blocks-a-resume  a Lead whose agent is rebound off the platform profile cannot recycle itself and stays live without a successor, a stopped Lead row cannot be resumed while its agent is off the profile, and with the agent back a stopped Lead cannot be resumed while another Lead of the same agent is live  (9 checks, 10700ms)
+PASS  graceful-stop-snapshots-every-live-session-with-a-transcript-and-skips-one-whose-transcript-is-gone  a graceful stop of the daemon archives the transcripts of two live sessions byte for byte, and a third live session whose transcript the judge deleted gets no archive and does not stop the other two  (3 checks, 14840ms)
+        > callSettled b1-fsgit-r4-batch.mjs:13<-b1-fsgit-r4-batch.mjs:48 merge_batch: answered 6605ms
+PASS  merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main  merge_batch lands a branch whose own merge commit only forwards main, with its own commits and no merge commit on main, and drops a branch whose merge brings a side branch main does not have, naming the merge sha and telling it to rebase onto main, while the good branch still lands  (10 checks, 102048ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:87 merge_batch: answered 1178ms
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:96 merge_batch: answered 1177ms
+PASS  merge-batch-retained-branch-without-its-branch-ref-or-the-project-gate-is-refused-naming-what-is-missing  a retained branch whose branch ref is gone, or whose project has no gate command any more, is refused as held, naming the cause and leaving main alone  (14 checks, 84819ms)
+PASS  git-human-rest-writes-run-every-git-call-with-prompts-off  a human REST branch create, checkout and commit run each of their git calls under GIT_TERMINAL_PROMPT=0, with at least one call of each kind seen  (5 checks, 2000ms)
+PASS  manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absent  an idle manager whose one live worker never reported and is parked by its own usage cap (planted in its row, no daemon-wide latch armed) is sent the idle message for a live worker that is not stranded: it neither calls the worker unreported nor says nobody else watches it nor says there are no live workers, while an idle manager whose one live worker never reported and is not capped is told it is ALSO idle and unreported  (8 checks, 141148ms)
+PASS  mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline  the workspace auditor's agent_prompt_read of an agent whose startup prompt is past the inline budget answers a pointer to a file in its own scratch directory holding the prompt exactly, and skill_read does the same for an oversized skill, while a small prompt and a small skill stay inline with no file and an unknown agent or skill still answers its plain error  (16 checks, 6641ms)
+PASS  mcp-lead-project-task-tools-resolve-a-project-id-prefix  the Lead's project_task_create, project_task_get and project_task_update accept a unique 8-character project id prefix as well as the full id, and an unknown or non-matching id is 'project not found' without creating or changing anything  (10 checks, 6756ms)
+PASS  mcp-worker-list-reads-no-completed-turn-as-decidable-and-keeps-an-unmeasured-context-null-on-every-row-shape  worker_list and worker_status read neverCompletedTurn true while a worker's first turn runs and false once it ends, contextTelemetry true on a claude worker and null (never false) on the cap-queued placeholder, ctxInputTokens and ctxPct null and never 0 on a worker with no measurement, and the healthy worker carries null in the modal-hold and unconfirmed-delivery fields  (19 checks, 24582ms)
+PASS  event-triggers-watermark-seed-allowlist-and-atomic-edits  an event trigger's watermark is seeded to the bus max on create and re-enable and not on a no-op enable, rate_limit_bailed is allowed while its siblings are not, rejected edits change nothing, and target normalisation follows the mode  (21 checks, 23727ms)
+PASS  pty-kickoff-memory-drop-line-names-each-dropped-note-with-its-title-and-warns-about-a-cited-one  when the budget drops pinned notes the digest says so on one line that lists every dropped note as key, a dash and its title (a note without a title as the bare key, a title over the cut-off cut with an ellipsis), marks one that never reached a kickoff, and adds a warning naming the notes the kickoff cited by key that were dropped  (9 checks, 13935ms)
+PASS  pty-answering-a-request-tells-the-manager-which-deferred-cards-wait-on-exactly-that-request  when a human answers a request, the manager's answer note carries one deferred-trigger line for each card whose deferredUntilEvent is request-answered with that request's id, two lines for two such cards, none naming a card bound to another request or to the same key under another event kind, and no deferred-trigger line at all when no card is bound to the answered request  (17 checks, 11974ms)
+PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 5709ms)
+PASS  ws-fleet-refuses-a-connection-past-the-cap  the 65th simultaneous /ws/fleet connection is closed 1013 with 'too many fleet connections' and never receives hello, existing sockets keep working, and a freed slot admits a new one  (6 checks, 4418ms)
+PASS  ws-term-closes-a-viewer-that-stops-reading-and-leaves-the-session-and-other-viewers-alone  a /ws/term viewer whose client stops reading while the engine writes far more than the daemon will buffer is closed 1013, a healthy viewer on the same session under the same output is not closed and receives all of it, the engine is neither restarted nor disturbed, and later output still reaches the remaining viewer  (10 checks, 9101ms)
+PASS  rest-manager-agent-update-applies-the-rename-checks-to-the-whole-patch  a manager's agent_update refuses an empty name, a duplicate name and a duplicate slug with an agent_update-prefixed error and writes nothing of the patch, and a clean rename lands trimmed  (7 checks, 5423ms)
+PASS  setup-templates-bind-bundled-profiles-and-gate-collisions  applied template agents are bound to the existing bundled profiles with their roles, a human apply is allowed a field-carrying profile collision but never an elevated role, and a refused apply writes nothing  (13 checks, 1044ms)
+PASS  contract-manager-startup-text  the startup prompt a manager's engine receives when its session starts is pinned in full  (1 checks, 10815ms)
+PASS  e2e-settings-project-config-merge-unset-mask  project config PATCH: deep merge by default, unset/replace grammar, blank clears, sessionEnv masked on read with untouched secrets kept, collisions refused  (40 checks, 131ms)
+        [SCRUB-REFUSED line]
+        > merge-quarantine-batch-raise: the batch merge_batch call went pending (op de54b333-693a-4510-a458-485a5f0f8386): read from gate_status and the manager's settle note
+        [SCRUB-REFUSED line]
+        [SCRUB-REFUSED line]
+PASS  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed, keeps every worker, a second batch is refused, and after a clear the same batch is a real attempt that lands  (16 checks, 78182ms)
+PASS  platform-git-checkout-refuses-unsafe-names  the Platform Lead's git_checkout refuses option-like, reflog and ref-path branch names itself and leaves HEAD where it was  (5 checks, 5424ms)
+PASS  queue-agent-entries-are-read-only  a manager's queued direction cannot be edited, reordered or deleted by the human  (5 checks, 24544ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+27/27 scenarios green, 284 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 39/40 EXIT=0
+EXIT=0

@@ -1,0 +1,2 @@
+corpus/*.bin -text
+corpus/*.prompt.txt -text

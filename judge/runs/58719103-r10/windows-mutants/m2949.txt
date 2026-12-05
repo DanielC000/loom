@@ -1,0 +1,3 @@
+OK   m2949-memory-accepts-an-over-long-expires-at  exit=1  killed (rule-3 confirmed) by mcp-memory-expires-at-is-validated-patched-annotated-and-never-hides-the-note-from-reads: x (2) an over-long value is refused on its length before it is parsed -- {"error":"expiresAt must be a valid ISO date or datetime (e.g. \"2026-12-01\"  52s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

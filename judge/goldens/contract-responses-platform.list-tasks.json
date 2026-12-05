@@ -1,0 +1,23 @@
+{
+  "isError": false,
+  "data": [
+    {
+      "id": "<id:1>",
+      "title": "feat(judge): platform card",
+      "columnKey": "backlog",
+      "position": "<epoch>",
+      "priority": "p2",
+      "updatedAt": "<ts>",
+      "merged": null,
+      "repoKey": null,
+      "deferred": false,
+      "deferredUntilTaskId": null,
+      "deferredStuck": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "held": false,
+      "heldBy": null,
+      "parentId": null
+    }
+  ]
+}

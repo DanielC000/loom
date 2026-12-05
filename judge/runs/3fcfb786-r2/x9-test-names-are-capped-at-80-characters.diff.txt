@@ -1,0 +1,11 @@
+--- a/judge/ci/request.mjs
++++ b/judge/ci/request.mjs
+@@ -18,7 +18,7 @@
+ const CARGO_TIMEOUT_MINUTES = 120;
+ const SCENARIOS_TIMEOUT_MINUTES = 180;
+ const CRATE = /^[a-z][a-z0-9_-]{0,40}$/;
+-const TEST_NAME = /^[\w:]{1,200}$/;
++const TEST_NAME = /^[\w:]{1,80}$/;
+ const SCENARIO_ID = /^\w[\w.-]{0,119}$/;
+ const distinctStrings = (v, re, max) => Array.isArray(v) && v.length >= 1 && v.length <= max && new Set(v).size === v.length && v.every((s) => typeof s === "string" && re.test(s));
+ const MAX_JOBS = 256;

@@ -1,0 +1,11 @@
+--- a/judge/ci/collect.mjs
++++ b/judge/ci/collect.mjs
+@@ -90,7 +90,7 @@
+   let tests = "";
+   if (job?.kind === "cargo" && text !== null) {
+     // a job the hard cap killed is already flagged incomplete below and collected for its log; its missing test result line is not a second problem
+-    if (!incomplete.includes(p.job)) for (const m of cargoLogProblems(text, request.expectTests)) problems.push(`job ${p.job}: ${m}`);
++    for (const m of cargoLogProblems(text, request.expectTests)) problems.push(`job ${p.job}: ${m}`);
+     const totals = cargoTotals(text);
+     if (totals) tests = `\ttests=${totals.passed} passed, ${totals.failed} failed, ${totals.ignored} ignored${totals.failed ? `\tfailedTests=${cargoFailedTests(text).join(",")}` : ""}\tfileSymlink=${p.fileSymlink ?? "unrecorded"}\tjunction=${p.junction ?? "unrecorded"}`;
+   }

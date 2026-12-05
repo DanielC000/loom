@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-legacy-card-policy-sticky-matches-and-waivers-carry-over  card-policy matches and waivers recorded in the pre-project-scope tables are carried once into the project-scoped ones: a retitled card keeps its sticky policy and its waiver, a row with no card is not carried, a retitle after the upgrade records its own match, and a further boot keeps everything  (9 checks, 5115ms)
+        x a legacy waiver carries over and the requirement reads waived -- expected [["p1","approved-request","waived"]] got [["p1","approved-request","unmet"]]
+        x the project-scoped rows are exactly the carried ones, under the card's own project, and the row with no card was dropped -- expected [[["59cc13a0-d583-4de4-b46c-b939fe08a89b","f6c193c6-0bd8-42e4-a5b7-6e77346060ef","p1"],["74f4ef9b-b5cd-4d05-981c-5bbf148dc7cc","f6c193c6-0bd8-42e4-a5b7-6e77346060ef","p1"]],[["59cc13a0-d583-4de4-b46c-b939fe08a89b","f6c193c6-0bd8-42e4-a5b7-6e77346060ef","p1","approved-request","owner approved long ag got [[["59cc13a0-d583-4de4-b46c-b939fe08a89b","f6c193c6-0bd8-42e4-a5b7-6e77346060ef","p1"],["74f4ef9b-b5cd-4d05-981c-5bbf148dc7cc","f6c193c6-0bd8-42e4-a5b7-6e77346060ef","p1"]],[]]
+        x a further boot keeps the carried rows and the new one -- expected [[["p1","approved-request","unmet"]],[["p1","approved-request","waived"]],[["p2","approved-request","unmet"]]] got [[["p1","approved-request","unmet"]],[["p1","approved-request","unmet"]],[["p2","approved-request","unmet"]]]
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped
+
+--- stderr ---
+(node:25404) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

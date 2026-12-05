@@ -1,0 +1,234 @@
+[
+ {
+  "id": "m3916-the-lead-list-all-tasks-never-records-a-board-read",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-list-all-tasks-records-a-per-project-board-read-its-idle-nudge-digests",
+  "check": "(3) after an unfiltered read and a new card, the nudge names that card as the one created -- [loom:board-delta] not computed — no prior board read recorded for this session yet.",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) after an unfiltered read and a new card, the nudge names that card as the one created -- [loom:board-delta] not computed — no prior board read recorded for this session yet.",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) after an unfiltered read and a new card, the nudge names that card as the one created -- [loom:board-delta] not computed — no prior board read recorded for this session yet.",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "884589cf1699b44d2b965af3e8b608d5be276e4e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ },
+ {
+  "id": "m3917-a-counts-only-list-all-tasks-records-no-board-read",
+  "firstPass": "crash-or-error-only",
+  "scenario": "mcp-the-lead-list-all-tasks-records-a-per-project-board-read-its-idle-nudge-digests",
+  "check": null,
+  "error": "Error: daemon exited early ({\"code\":1,\"sig\":null}): fil<repo>/packages/daemon/.judge-mutant-m3917-a-counts-only-list-all-tasks-records-no-board-read/mcp/platform.js:3212\r |                 (countsOnly",
+  "confirmation": null,
+  "judgeSha": "884589cf1699b44d2b965af3e8b608d5be276e4e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ },
+ {
+  "id": "m3918-a-list-all-tasks-narrowed-to-one-project-records-every-project",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-list-all-tasks-records-a-per-project-board-read-its-idle-nudge-digests",
+  "check": "(2) after a read narrowed to another project the home board's delta is still not computed -- expected \"[loom:board-delta] not computed — no prior board read recorded for this session yet.\" got \"[loom:board-delta] 0 changes since your last board read (2026-12-01T21:10:13.798Z) — nothing new to",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) after a read narrowed to another project the home board's delta is still not computed -- expected \"[loom:board-delta] not computed — no prior board read recorded for this session yet.\" got \"[loom:board-delta] 0 changes since your last board read (2026-12-01T21:10:51.541Z) — nothing new to",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) after a read narrowed to another project the home board's delta is still not computed -- expected \"[loom:board-delta] not computed — no prior board read recorded for this session yet.\" got \"[loom:board-delta] 0 changes since your last board read (2026-12-01T21:11:29.217Z) — nothing new to",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "884589cf1699b44d2b965af3e8b608d5be276e4e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ },
+ {
+  "id": "m3919-a-list-all-tasks-never-records-the-reserved-home-project",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-list-all-tasks-records-a-per-project-board-read-its-idle-nudge-digests",
+  "check": "(3) after an unfiltered read and a new card, the nudge names that card as the one created -- [loom:board-delta] not computed — no prior board read recorded for this session yet.",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) after an unfiltered read and a new card, the nudge names that card as the one created -- [loom:board-delta] not computed — no prior board read recorded for this session yet.",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) after an unfiltered read and a new card, the nudge names that card as the one created -- [loom:board-delta] not computed — no prior board read recorded for this session yet.",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "884589cf1699b44d2b965af3e8b608d5be276e4e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ },
+ {
+  "id": "m3920-a-list-all-tasks-stamps-its-anchor-with-a-fixed-time",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-list-all-tasks-records-a-per-project-board-read-its-idle-nudge-digests",
+  "check": "(3) the anchor's time is the time of that read -- [loom:board-delta] since your last board read (2000-01-01T00:00:00.000Z): 1 created (5099600d).",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the anchor's time is the time of that read -- [loom:board-delta] since your last board read (2000-01-01T00:00:00.000Z): 1 created (390fbb9d).",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the anchor's time is the time of that read -- [loom:board-delta] since your last board read (2000-01-01T00:00:00.000Z): 1 created (a1f3a17c).",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "884589cf1699b44d2b965af3e8b608d5be276e4e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ },
+ {
+  "id": "m3921-the-lead-nudge-drops-the-board-delta-line",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-list-all-tasks-records-a-per-project-board-read-its-idle-nudge-digests",
+  "check": "(1) a Lead that never read is told the delta was not computed, not a measured zero -- expected \"[loom:board-delta] not computed — no prior board read recorded for this session yet.\" got \"\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a Lead that never read is told the delta was not computed, not a measured zero -- expected \"[loom:board-delta] not computed — no prior board read recorded for this session yet.\" got \"\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a Lead that never read is told the delta was not computed, not a measured zero -- expected \"[loom:board-delta] not computed — no prior board read recorded for this session yet.\" got \"\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "884589cf1699b44d2b965af3e8b608d5be276e4e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ }
+]

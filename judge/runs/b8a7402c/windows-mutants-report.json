@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m2821-worker-interrupt-tag-and-text-share-a-line",
+  "firstPass": "killed",
+  "scenario": "pty-worker-context-over-the-interrupt-floor-interrupts-a-busy-worker-once-with-a-reading-from-its-own-turn-and-tells-its-manager",
+  "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag, before the late-delivery stamp the daemon appends -- expected \"[loom:worker-context-interrupt:re",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag, before the late-delivery stamp the daemon appends -- expected \"[loom:worker-context-interrupt:re",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker is handed the commit-and-report text under the interrupt tag, on its own line after the tag, before the late-delivery stamp the daemon appends -- expected \"[loom:worker-context-interrupt:re",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a98fad41f140ec28acfbdb83742ce31e95c59a18",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T19:53:19.958Z"
+ },
+ {
+  "id": "m2822-emergency-tag-and-text-lose-their-line-break",
+  "firstPass": "killed",
+  "scenario": "pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued",
+  "check": "the emergency turn is the whole emergency text under its tag, before any late-delivery stamp -- expected \"[loom:context-emergency:redirect]\\nYour context is ~92% of your 1000k window — this is the EME",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the emergency turn is the whole emergency text under its tag, before any late-delivery stamp -- expected \"[loom:context-emergency:redirect]\\nYour context is ~92% of your 1000k window — this is the EME",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the emergency turn is the whole emergency text under its tag, before any late-delivery stamp -- expected \"[loom:context-emergency:redirect]\\nYour context is ~92% of your 1000k window — this is the EME",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a98fad41f140ec28acfbdb83742ce31e95c59a18",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T19:53:19.958Z"
+ },
+ {
+  "id": "m2650-composer-clear-writes-a-control-byte-no-engine-erases-with",
+  "firstPass": "killed",
+  "scenario": "pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued",
+  "check": "(witness) erase bytes reached the engine's stdin after the sleep began (the daemon's composer clear, prefixing a queued write), so the control-byte check below ran after a clear -- 0 erase bytes",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(witness) erase bytes reached the engine's stdin after the sleep began (the daemon's composer clear, prefixing a queued write), so the control-byte check below ran after a clear -- 0 erase bytes",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(witness) erase bytes reached the engine's stdin after the sleep began (the daemon's composer clear, prefixing a queued write), so the control-byte check below ran after a clear -- 0 erase bytes",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a98fad41f140ec28acfbdb83742ce31e95c59a18",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T19:53:19.958Z"
+ },
+ {
+  "id": "m2651-fake-engine-does-not-erase-on-backspace",
+  "firstPass": "killed",
+  "scenario": "pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued",
+  "check": "no turn after the sleep carries a control byte or a possible-duplicate re-delivery (the fake's composer was already empty, so the engine applying the clear's backspaces leaves no residue) -- expected ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no turn after the sleep carries a control byte or a possible-duplicate re-delivery (the fake's composer was already empty, so the engine applying the clear's backspaces leaves no residue) -- expected ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no turn after the sleep carries a control byte or a possible-duplicate re-delivery (the fake's composer was already empty, so the engine applying the clear's backspaces leaves no residue) -- expected ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a98fad41f140ec28acfbdb83742ce31e95c59a18",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T19:53:19.958Z"
+ },
+ {
+  "id": "m2823-fake-engine-drops-the-line-feeds-of-a-multi-line-prompt-in-the-drain-scenario",
+  "firstPass": "killed",
+  "scenario": "worker-message-drain-sender-and-bounds",
+  "check": "no [loom:prompt-mismatch] notice is among the turns drained, once the session is idle with an empty queue -- expected [] got [\"[loom:prompt-mismatch] Loom wrote 158 chars for this turn (g\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no [loom:prompt-mismatch] notice is among the turns drained, once the session is idle with an empty queue -- expected [] got [\"[loom:prompt-mismatch] Loom wrote 158 chars for this turn (g\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no [loom:prompt-mismatch] notice is among the turns drained, once the session is idle with an empty queue -- expected [] got [\"[loom:prompt-mismatch] Loom wrote 158 chars for this turn (g\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a98fad41f140ec28acfbdb83742ce31e95c59a18",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T19:53:19.958Z"
+ },
+ {
+  "id": "m2824-fake-engine-drops-the-line-feeds-of-a-multi-line-prompt-in-the-merge-warning-scenario",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-confirm-warns-about-a-missing-gate-unless-the-project-is-gateless-by-design",
+  "check": "(1) a gateless project lands and warns, naming the project, with nothing else in the warning -- expected [true,\"unverified: no gateCommand is configured for this project — the merge was NOT checked by",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a gateless project lands and warns, naming the project, with nothing else in the warning -- expected [true,\"unverified: no gateCommand is configured for this project — the merge was NOT checked by",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a gateless project lands and warns, naming the project, with nothing else in the warning -- expected [true,\"unverified: no gateCommand is configured for this project — the merge was NOT checked by",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a98fad41f140ec28acfbdb83742ce31e95c59a18",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T19:53:19.958Z"
+ }
+]

@@ -1,0 +1,16 @@
+MemAvailable=11210292
+--- diff
+111d110
+<     ("merged_stamp_source", "TEXT"),
+test error::tests::each_kind_maps_to_its_status ... ok
+test error::tests::each_refusal_code_has_its_own_status_and_an_unknown_one_is_a_conflict ... ok
+test result: ok. 182 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.25s
+test a_board_row_of_the_upgraded_fixture_carries_the_stamp_source_right_after_the_verification ... FAILED
+test an_mcp_session_reads_only_its_own_projects_cards ... FAILED
+test a_tool_call_answers_plain_json_and_a_success_carries_no_is_error_key ... FAILED
+test a_project_id_the_caller_supplies_is_ignored_in_favour_of_the_sessions_own_project ... FAILED
+test the_public_reads_answer_from_the_fixture ... FAILED
+test result: FAILED. 7 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+error: test failed, to rerun pass `-p loom-gateway --test gateway`
+TEST-EXIT=101
+restored

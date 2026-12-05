@@ -1,0 +1,15 @@
+OK   m731-redact-drops-whole-base64-forms  exit=1  killed by mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding: x the redaction marker replaces the whole echo (not a fragment of it) -- expected "pre [REDACTED] post" got "pre [REDACTED]Q== post"  46s
+OK   m732-redact-drops-embedded-base64-cores  exit=1  killed by mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding: x X-API-Key: no encoding of the secret leaks in the body, a header or the location (leaks: basic_embedded)  46s
+BAD  m733-redact-skips-the-all-schemes-decode  exit=0  SURVIVED  46s
+OK   m734-redact-skips-the-percent-only-view  exit=1  killed by mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding: x a percent-only echo around a literal &amp; of a&amp;b/c: the echo is redacted as the TS daemon does -- expected "[REDACTED]" got "a&amp;b%2Fc"  46s
+OK   m735-redact-skips-the-html-only-view  exit=1  killed by mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding: x an html-only echo around a literal %41 of a%41"b9x: the echo is redacted as the TS daemon does -- expected "[REDACTED]" got "a%41&quot;b9x"  46s
+OK   m736-redact-skips-the-json-only-view  exit=1  killed by mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding: x a stray %4A before a json-slash echo of 4Ab/cd9: the echo is redacted as the TS daemon does -- expected "x%[REDACTED]y" got "x%4Ab\\/cd9y"  46s
+OK   m737-redact-never-reads-a-plus-as-a-space  exit=1  killed by mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding: x X-API-Key: no encoding of the secret leaks in the body, a header or the location (leaks: form_plus)  46s
+BAD  m738-redact-keeps-short-base64-cores  exit=0  SURVIVED  46s
+OK   m739-response-header-not-redacted  exit=1  killed by mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding: x X-API-Key: no encoding of the secret leaks in the body, a header or the location (leaks: pct_upper,pct_lower,pct_strict,form_plus,html_named,html_ap  46s
+OK   m740-redirect-location-not-redacted  exit=1  killed by mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding: x X-API-Key: no encoding of the secret leaks in the body, a header or the location (leaks: pct_upper,pct_lower,pct_strict,form_plus,html_named,html_ap  46s
+OK   m741-response-body-not-redacted  exit=1  killed by mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding: x X-API-Key: no encoding of the secret leaks in the body, a header or the location (leaks: pct_upper,pct_lower,pct_strict,form_plus,html_named,html_ap  46s
+BAD  m742-scoped-connection-usable-by-any-project  exit=0  SURVIVED  12s
+OK   m743-connection-name-never-resolves  exit=1  killed by mcp-scoped-connections-reach-only-their-own-project: x and by name  12s
+
+10/13 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

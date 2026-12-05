@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=3281292KB min=524288KB waited=0s at 2026-12-03T02:29:58.874Z
+BASE_SHA=7312a5ec17e1ba7af51d1ba9d658aa42bb5a7c27
+MUTANT m6: null read as absent
+FILE crates/loom-contract/src/maybe.rs
+- None => Maybe::Null,
++ None => Maybe::Absent,
+RED LINES (5):
+test error::tests::a_refusal_keeps_its_code_and_differs_from_a_fault_and_from_another_code ... ok
+test maybe::tests::the_three_states_read_apart ... FAILED
+thread 'maybe::tests::the_three_states_read_apart' (1059029) panicked at crates/loom-contract/src/maybe.rs:65:9:
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-contract --lib`
+CARGO_EXIT=101
+MUTANT m6 KILLED
+EXIT=0

@@ -1,0 +1,1278 @@
+[
+ {
+  "id": "m4016-a-live-session-with-a-recycle-successor-is-delivered-into",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"6184b3cf-96aa-4daa-8b8c-53d052fd2c4e\"} got {\"deliveryStatus\":\"delivered-live\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"706899c6-640e-47e0-88d3-d96072b969c4\"} got {\"deliveryStatus\":\"delivered-live\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"4eac26c7-0424-4492-91ad-5893dee8cc30\"} got {\"deliveryStatus\":\"delivered-live\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4017-a-live-session-with-a-recycle-successor-is-silently-redirected",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"89080126-aaa1-4019-9bef-4722ed4bf805\"} got {\"deliveryStatus\":\"delivered-live\",\"routedTo\":\"89080126-aaa1-4019-9bef-4722ed4bf805\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"e2af1efe-79ca-4299-92d9-e47b7d32a46c\"} got {\"deliveryStatus\":\"delivered-live\",\"routedTo\":\"e2af1efe-79ca-4299-92d9-e47b7d32a46c\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"1ea403e4-1d8c-4d2b-a4ff-a89662842816\"} got {\"deliveryStatus\":\"delivered-live\",\"routedTo\":\"1ea403e4-1d8c-4d2b-a4ff-a89662842816\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4018-the-drop-audit-event-does-not-name-the-successor",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "one session_message event was filed on the predecessor, by the Lead's session, naming the successor -- expected [[\"87797bb0-3204-4f85-be3b-813b410ba1e2\"],[\"d77d9669-eb14-4106-874f-be2ca197653b\"]] got [[null],[\"d77d9669-eb14-4106-874f-be2ca197653b\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one session_message event was filed on the predecessor, by the Lead's session, naming the successor -- expected [[\"496e2627-37e5-4981-be05-b5e83bbd5075\"],[\"6508fcc3-9e9d-4f12-ae04-da4150f4b210\"]] got [[null],[\"6508fcc3-9e9d-4f12-ae04-da4150f4b210\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one session_message event was filed on the predecessor, by the Lead's session, naming the successor -- expected [[\"dd9ea21a-6f00-49e0-b531-d1f0e34e59d6\"],[\"0cb7f77d-1668-47d7-b35a-fb36088b078f\"]] got [[null],[\"0cb7f77d-1668-47d7-b35a-fb36088b078f\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4019-a-dropped-send-is-cached-for-the-dedupe-window",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-dead-session-routes-to-its-live-successor-and-a-retry-after-a-drop-is-not-a-replayed-non-delivery",
+  "check": "the same text again, now that the predecessor is gone, is routed to the successor and is not a replayed drop -- expected [\"delivered-live\",\"38665178-1d9c-4d5d-98bb-459e0c9478af\",null] got [\"dropped\",null,true]",
+  "error": "Error: timed out waiting for the retried message reaching the successor's engine |     at waitFor (file:<home>/ec1fe86d-r11/t-1796207429/judge/lib/client.mjs:32:9) |     at async Object.run (file:<hom",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the same text again, now that the predecessor is gone, is routed to the successor and is not a replayed drop -- expected [\"delivered-live\",\"c3f5df84-d1b4-48c5-af4b-526614ce9fd1\",null] got [\"dropped\",null,true]",
+     "error": "Error: timed out waiting for the retried message reaching the successor's engine |     at waitFor (file:<home>/ec1fe86d-r11/t-1796207429/judge/lib/client.mjs:32:9) |     at async Object.run (file:<hom"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the same text again, now that the predecessor is gone, is routed to the successor and is not a replayed drop -- expected [\"delivered-live\",\"6cef1bee-3ca6-4bfc-ad3a-7ed6790b0f55\",null] got [\"dropped\",null,true]",
+     "error": "Error: timed out waiting for the retried message reaching the successor's engine |     at waitFor (file:<home>/ec1fe86d-r11/t-1796207429/judge/lib/client.mjs:32:9) |     at async Object.run (file:<hom"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4020-a-dropped-result-omits-the-successor-id",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"6fba5cd1-294b-47a5-961a-b2c64a560222\"} got {\"deliveryStatus\":\"dropped\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"2438a8e5-0efa-457a-8aa2-58a6992aeaf0\"} got {\"deliveryStatus\":\"dropped\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"81eb903d-c5a3-43c5-87f9-6c057c547e0f\"} got {\"deliveryStatus\":\"dropped\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4021-a-dead-session-with-a-live-successor-is-boarded-not-routed",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-dead-session-routes-to-its-live-successor-and-a-retry-after-a-drop-is-not-a-replayed-non-delivery",
+  "check": "a message to an exited session with a live successor is delivered-live, routed to that successor, with no replacedBy -- expected [\"delivered-live\",\"ec071eda-a559-4828-9a69-3bc1ed5bf297\",null] got [\"boarded\",null,null]",
+  "error": "Error: timed out waiting for the routed message reaching the successor's engine |     at waitFor (file:<home>/ec1fe86d-r11/t-1796207429/judge/lib/client.mjs:32:9) |     at async Object.run (file:<home",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a message to an exited session with a live successor is delivered-live, routed to that successor, with no replacedBy -- expected [\"delivered-live\",\"bed69b5f-c5c0-44ef-8224-243deac90275\",null] got [\"boarded\",null,null]",
+     "error": "Error: timed out waiting for the routed message reaching the successor's engine |     at waitFor (file:<home>/ec1fe86d-r11/t-1796207429/judge/lib/client.mjs:32:9) |     at async Object.run (file:<home"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a message to an exited session with a live successor is delivered-live, routed to that successor, with no replacedBy -- expected [\"delivered-live\",\"98103ffc-a7a2-485b-9fbc-bbf4e79d6b5d\",null] got [\"boarded\",null,null]",
+     "error": "Error: timed out waiting for the routed message reaching the successor's engine |     at waitFor (file:<home>/ec1fe86d-r11/t-1796207429/judge/lib/client.mjs:32:9) |     at async Object.run (file:<home"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4022-a-repeated-send-is-not-flagged-as-a-duplicate",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-dead-session-routes-to-its-live-successor-and-a-retry-after-a-drop-is-not-a-replayed-non-delivery",
+  "check": "a third identical send is the cached delivery: duplicate, same routing, and the successor still holds the text once -- expected [true,\"658230f7-4fd3-44ec-a02e-8caf1b232796\",1] got [null,\"658230f7-4fd3-44ec-a02e-8caf1b232796\",1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a third identical send is the cached delivery: duplicate, same routing, and the successor still holds the text once -- expected [true,\"869b590b-9603-47ea-a190-8ba9afd43160\",1] got [null,\"869b590b-9603-47ea-a190-8ba9afd43160\",1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a third identical send is the cached delivery: duplicate, same routing, and the successor still holds the text once -- expected [true,\"af149095-6b64-40bc-ba70-32c7556e6740\",1] got [null,\"af149095-6b64-40bc-ba70-32c7556e6740\",1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4023-the-companions-drop-files-no-audit-event",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "one audit event on the predecessor, filed by the companion's session, naming the successor -- expected [[\"4954f285-70da-4797-98cf-795e74a109da\"],[\"d6fd1c9a-2e2b-4fb4-8999-7cf9f2d1d451\"]] got [[],[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one audit event on the predecessor, filed by the companion's session, naming the successor -- expected [[\"97249f7f-1da0-434e-b7da-45d9d3d195b8\"],[\"b4fbfe75-e383-4d6e-83d4-73af11b75ba2\"]] got [[],[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one audit event on the predecessor, filed by the companion's session, naming the successor -- expected [[\"8298cc90-3a12-4e7d-afe7-02bcc3a239e6\"],[\"4542d68b-69d5-4222-bcd1-8465d581ecdb\"]] got [[],[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4024-the-companions-own-superseded-check-is-off-for-a-message",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "the companion's message to a live-but-recycled session is dropped, names the successor and carries nothing but a note -- expected [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"eb024aa8-0f53-41ad-a212-238288895558\"},\"string\"] got [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"eb024aa8-0f53-41ad-a212-238288895558\"},\"undefined\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the companion's message to a live-but-recycled session is dropped, names the successor and carries nothing but a note -- expected [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"cbb61c5b-9bc8-4814-bb35-91df1d5e600c\"},\"string\"] got [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"cbb61c5b-9bc8-4814-bb35-91df1d5e600c\"},\"undefined\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the companion's message to a live-but-recycled session is dropped, names the successor and carries nothing but a note -- expected [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"f38d8f2c-2d47-4117-97a3-9d214c4c55fc\"},\"string\"] got [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"f38d8f2c-2d47-4117-97a3-9d214c4c55fc\"},\"undefined\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4025-a-resume-with-no-agent-row-drops-the-role-mode-pin",
+  "firstPass": "killed",
+  "scenario": "pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode",
+  "check": "worker resumed with its agent deleted boots in auto in the argument and in the settings file -- expected [\"auto\",\"auto\"] got [\"acceptEdits\",\"acceptEdits\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "worker resumed with its agent deleted boots in auto in the argument and in the settings file -- expected [\"auto\",\"auto\"] got [\"acceptEdits\",\"acceptEdits\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "worker resumed with its agent deleted boots in auto in the argument and in the settings file -- expected [\"auto\",\"auto\"] got [\"acceptEdits\",\"acceptEdits\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4026-the-role-mode-pin-leaves-out-the-assistant",
+  "firstPass": "killed",
+  "scenario": "pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode",
+  "check": "assistant resumed with its agent deleted boots in auto in the argument and in the settings file -- expected [\"auto\",\"auto\"] got [\"acceptEdits\",\"acceptEdits\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "assistant resumed with its agent deleted boots in auto in the argument and in the settings file -- expected [\"auto\",\"auto\"] got [\"acceptEdits\",\"acceptEdits\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "assistant resumed with its agent deleted boots in auto in the argument and in the settings file -- expected [\"auto\",\"auto\"] got [\"acceptEdits\",\"acceptEdits\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4027-the-role-mode-pin-also-covers-the-manager",
+  "firstPass": "killed",
+  "scenario": "pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode",
+  "check": "manager resumed with its agent deleted boots in acceptEdits in the argument and in the settings file -- expected [\"acceptEdits\",\"acceptEdits\"] got [\"auto\",\"auto\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "manager resumed with its agent deleted boots in acceptEdits in the argument and in the settings file -- expected [\"acceptEdits\",\"acceptEdits\"] got [\"auto\",\"auto\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "manager resumed with its agent deleted boots in acceptEdits in the argument and in the settings file -- expected [\"acceptEdits\",\"acceptEdits\"] got [\"auto\",\"auto\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4028-a-resume-with-no-agent-row-pins-every-role",
+  "firstPass": "killed",
+  "scenario": "pty-resume-of-a-worker-or-assistant-whose-agent-is-gone-boots-in-auto-while-a-manager-with-no-agent-follows-the-projects-mode",
+  "check": "manager resumed with its agent deleted boots in acceptEdits in the argument and in the settings file -- expected [\"acceptEdits\",\"acceptEdits\"] got [\"auto\",\"auto\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "manager resumed with its agent deleted boots in acceptEdits in the argument and in the settings file -- expected [\"acceptEdits\",\"acceptEdits\"] got [\"auto\",\"auto\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "manager resumed with its agent deleted boots in acceptEdits in the argument and in the settings file -- expected [\"acceptEdits\",\"acceptEdits\"] got [\"auto\",\"auto\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4029-a-human-line-typed-during-a-turn-does-not-latch-that-turn",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended",
+  "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 19, sleep ends 17,25",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 19, sleep ends 17,25",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 20, sleep ends 18,26",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4030-a-human-line-typed-into-the-terminal-arms-no-hold",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended",
+  "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 19, sleep ends 17,25",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 19, sleep ends 17,25",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 19, sleep ends 17,25",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4031-a-stop-clears-the-hold-even-when-it-was-armed-during-a-turn",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended",
+  "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 19, sleep ends 17,25",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 19, sleep ends 17,25",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 20, sleep ends 18,26",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4032-the-queue-drain-ignores-the-human-submit-hold",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-behind-a-turn-and-a-human-line-typed-during-it-is-delivered-only-after-the-humans-own-turn-has-ended",
+  "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 19, sleep ends 17,25",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 20, sleep ends 18,26",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's message reached the engine's stdin only after the human's own sleep had ended, not after the first turn's Stop -- arrival 19, sleep ends 17,25",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4033-an-escalation-whose-fix-is-not-merged-is-named",
+  "firstPass": "killed",
+  "scenario": "pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones",
+  "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 365fbfff.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: d8f94427, 365fbfff.\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: af201e78.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: 5e8b77a1, af201e78.\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 6e8c7cf0.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: 056acc66, 6e8c7cf0.\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4034-an-escalation-in-the-terminal-column-is-named",
+  "firstPass": "killed",
+  "scenario": "pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones",
+  "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 30154b76.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: 1b675739, 30154b76.\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: f07f9c0c.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: 357f76cd, f07f9c0c.\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: d0893845.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: 40b445fd, d0893845.\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4035-a-single-linked-fix-is-worded-as-plural-cards",
+  "firstPass": "killed",
+  "scenario": "pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones",
+  "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 01d39520.\" got \"[loom:linked-fixes] 1 Platform cards have linked fix merged: 01d39520.\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: fe25625f.\" got \"[loom:linked-fixes] 1 Platform cards have linked fix merged: fe25625f.\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 7dc1adfa.\" got \"[loom:linked-fixes] 1 Platform cards have linked fix merged: 7dc1adfa.\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4036-the-linked-fixes-line-names-a-six-character-id",
+  "firstPass": "killed",
+  "scenario": "pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones",
+  "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 166e7b6e.\" got \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 166e7b.\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: b375c134.\" got \"[loom:linked-fixes] 1 Platform card has a linked fix merged: b375c1.\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: f33b853d.\" got \"[loom:linked-fixes] 1 Platform card has a linked fix merged: f33b85.\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4037-the-lead-never-refreshes-its-linked-fixes",
+  "firstPass": "killed",
+  "scenario": "pty-lead-idle-nudge-names-the-escalation-cards-whose-linked-fix-landed-and-leaves-out-unlanded-terminal-and-unlinked-ones",
+  "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 52c64e93.\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 4a48fc43.\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming exactly the open escalation whose fix landed, by its 8-character id, in singular wording -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: e15aec85.\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4038-a-human-enter-drains-the-queue-at-once",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it",
+  "check": "right after the Enter the message is still queued once and the engine has not been handed it -- expected [1,-1] got [0,14]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "right after the Enter the message is still queued once and the engine has not been handed it -- expected [1,-1] got [0,14]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "right after the Enter the message is still queued once and the engine has not been handed it -- expected [1,-1] got [0,14]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4039-the-human-submit-hold-never-expires",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-behind-a-human-turn-whose-hook-never-confirms-is-delivered-once-the-hold-bound-expires",
+  "check": "the message reached the engine's stdin after it withheld the human's hook and before it sent that hook -- held 12, arrival 15, hook 13",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the message reached the engine's stdin after it withheld the human's hook and before it sent that hook -- held 11, arrival 14, hook 12",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the message reached the engine's stdin after it withheld the human's hook and before it sent that hook -- held 11, arrival 14, hook 12",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4040-a-ctrl-c-clear-arms-a-hold-and-drains-nothing",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it",
+  "check": "the message queued behind a Ctrl-C-cleared draft was delivered once, after the engine had seen the Ctrl-C byte, though the hold bound is five minutes -- expected [1,true] got [0,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the message queued behind a Ctrl-C-cleared draft was delivered once, after the engine had seen the Ctrl-C byte, though the hold bound is five minutes -- expected [1,true] got [0,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the message queued behind a Ctrl-C-cleared draft was delivered once, after the engine had seen the Ctrl-C byte, though the hold bound is five minutes -- expected [1,true] got [0,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4041-a-message-arriving-in-the-unconfirmed-gap-is-submitted-at-once",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it",
+  "check": "(setup) a message that arrives after the Enter, while the engine has not confirmed, is not delivered -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) a message that arrives after the Enter, while the engine has not confirmed, is not delivered -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) a message that arrives after the Enter, while the engine has not confirmed, is not delivered -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4043-the-human-submit-hold-bound-never-holds",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-behind-a-human-turn-whose-hook-never-confirms-is-delivered-once-the-hold-bound-expires",
+  "check": "the message sent behind the unconfirmed Enter is not delivered at once, with the hold bound at 4 s -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the message sent behind the unconfirmed Enter is not delivered at once, with the hold bound at 4 s -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the message sent behind the unconfirmed Enter is not delivered at once, with the hold bound at 4 s -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4045-the-companions-dropped-answer-also-claims-routing-to-the-successor",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "the companion's message to a live-but-recycled session is dropped, names the successor and carries nothing but a note -- expected [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"8a0fed31-0164-4fbc-88bf-270da0365fc7\"},\"string\"] got [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"8a0fed31-0164-4fbc-88bf-270da0365fc7\",\"routedTo\":\"8a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the companion's message to a live-but-recycled session is dropped, names the successor and carries nothing but a note -- expected [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"059ea169-68ae-419a-b51f-a5d5038fcecd\"},\"string\"] got [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"059ea169-68ae-419a-b51f-a5d5038fcecd\",\"routedTo\":\"05",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the companion's message to a live-but-recycled session is dropped, names the successor and carries nothing but a note -- expected [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"83bb9516-09e7-46e8-99dd-504e633fce33\"},\"string\"] got [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"83bb9516-09e7-46e8-99dd-504e633fce33\",\"routedTo\":\"83",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ },
+ {
+  "id": "m4042-a-snoozed-manager-is-told-its-answered-question-eight-seconds-late",
+  "firstPass": "killed",
+  "scenario": "pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager",
+  "check": "(control) the snoozed manager, judged by every tick since, is still told nothing -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) the snoozed manager, judged by every tick since, is still told nothing -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) the snoozed manager, judged by every tick since, is still told nothing -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T10:31:03.334Z"
+ }
+]

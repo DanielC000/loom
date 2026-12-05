@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2163-the-late-range-replays-the-workers-own-merge-commits",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retained-branch-late-revert-still-lands-after-the-worker-merged-main-into-it",
+  "check": "(older) the review's late-range subjects are the landing's: the revert and the new file's commit -- expected [\"feat(judge): late-revert\",\"feat(judge): late-z\"] got [\"feat(judge): late-revert\",\"feat(ju",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(older) the review's late-range subjects are the landing's: the revert and the new file's commit -- expected [\"feat(judge): late-revert\",\"feat(judge): late-z\"] got [\"feat(judge): late-revert\",\"feat(ju",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(older) the review's late-range subjects are the landing's: the revert and the new file's commit -- expected [\"feat(judge): late-revert\",\"feat(judge): late-z\"] got [\"feat(judge): late-revert\",\"feat(ju",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "db3fe182065aa0d74cfd876a1e2c4d8bf20a69d0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ }
+]

@@ -1,0 +1,54 @@
+ok   template: a whole-segment interpolation is one parameter segment
+ok   template: an interpolation glued to a literal segment still matches (`board${q}`)
+ok   template: a whole-segment interpolation is never a literal segment of another route
+ok   template: a query string is cut
+ok   template: a bare prefix resolves to the routes under it, flagged as only a prefix
+ok   prefix: a prefix composed with its suffix (`${b}/log`) reaches only that route, not its siblings
+ok   prefix: `b + "/log"` composes too
+ok   prefix: a bare prefix with no suffix in reach is an error, never every route under it
+ok   concat: a literal followed by + ends in a hole (`"/api/projects/" + id`)
+ok   template: a scenario's template route reaches its owning row
+ok   helper: a route reached only through an imported lib function is found
+ok   helper: an imported function the scenario does not name is not followed
+ok   helper: a fixture row is reached through the imported function and carries its mounts
+ok   class: a method the scenario calls is reached and its sibling is not
+ok   class: an uncalled class method is not reached (naming the class reaches its constructor only)
+ok   class: a method reached through this.<method> inside a reached method is reached
+ok   tool: a call that passes on a function parameter delegates the name and is not an unreadable call
+ok   tuples: the strings of the enclosing literal array of tuples are literals the scenario reaches (its mount)
+ok   tuples: a scenario with no enclosing tuple array gets none
+ok   miss: a route in no table and no inventory fails the scenario
+ok   miss: an inventory route no table row owns fails the scenario
+ok   miss: a tool whose router has no table row fails the scenario
+ok   miss: a tool name the scanner cannot read, with no literal in reach, fails
+ok   miss: a scenario that reaches nothing fails, not a default step
+ok   highest: the latest owner among the routes decides
+ok   highest: a fixture outranks lower routes, and P8-10 outranks P8-9 numerically
+ok   highest: a dropped route is flagged, not assigned
+ok   mounts: a tool on two routers takes the mounted router's owner
+ok   mounts: a tool on two routers with different owners and no mount fails
+ok   shutdown: c.daemon.restart reaches /internal/shutdown
+ok   fake-mcp: a FAKE:MCP line is a call to that tool
+ok   fake-mcp: a tool the inventory does not list is an error
+ok   array: a tool in an array the scenario walks is called
+ok   array: a tool in an array nothing walks is not called
+ok   mount: a mount name asserted with no tool call is not a mount
+ok   mount: a mount name beside a tool call is a mount
+ok   body key: a port-later key sent in an object literal is owned by its row
+ok   body key: a property read of the key is not a send
+ok   sweep: a pruned port-later route is skipped and the rest are the sweep's routes
+ok   sweep: a selected port-later route with no prune row is an error
+ok   sweep: a port-later route the assertion admits absent needs no prune row and is not a route of the sweep
+ok   sweep: a prune row for a route an absent route already satisfies is an error
+ok   sweep: without the absent-ok rule that same route is an error (a GET is not satisfied by absence)
+ok   sweep: a prune row that selects nothing is an error
+ok   target: the reference sweeps every selected route and prunes none
+ok   target: the Rust target prunes exactly the section 7 rows of the sweep
+ok   target: the checked sweep passes on both targets
+ok   target: a prune row that selects no route fails the checked sweep on Rust
+ok   doc: counts that match the classification raise no problem for those steps
+ok   doc: a stale count is named
+ok   doc: a step the document never counts is named
+ok   explain: an unknown scenario id exits non-zero and names the id
+
+all checks passed

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m3356-a-boot-writes-a-latch-at-a-key-another-missing-repository-s-latch-records-in-both-places-that-refuse-it",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "392608413e43610b5345d1be281c6a3004e02387",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ }
+]

@@ -1,0 +1,60 @@
+<home>/loom-judge/tools/node/bin/node
+<home>/loom-judge/tools/node/bin/pnpm
+v22.23.5
+=== prep
+INSTALL-EXIT=0
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.1s using pnpm v10.6.4
+BUILD-EXIT=0
+Cached:    0 cached, 7 total
+  Time:    29.096s 
+
+=== cargo build
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+=== slice-compare
+reference: tools/list names = tasks_list,tasks_get,task_requests_list,task_request_get,tasks_create,tasks_update,tasks_defer_item,tasks_defer_item_ack,memory_write,memory_forget,memory_list,memory_read,memory_history,decisions_for,wake_me,wake_cancel,wake_list
+candidate: tools/list names = tasks_list,tasks_get
+compared 36 responses (reference TS daemon vs candidate, same fixture DB, judge normaliser)
+EQUAL   GET /api/sessions
+EQUAL   board alpha
+EQUAL   board beta
+EQUAL   board unknown project
+EQUAL   initialize serverInfo
+EQUAL   MCP envelope (tools/call tasks_get)
+EQUAL   tools/list (tasks_get, tasks_list entries, without `execution`)
+EQUAL   tasks_get epic
+EQUAL   tasks_get held child
+EQUAL   tasks_get done card
+EQUAL   tasks_get blocked card
+EQUAL   tasks_get id prefix
+EQUAL   tasks_get taskId alias
+EQUAL   tasks_get unknown
+EQUAL   tasks_get other project's card
+EQUAL   tasks_get no id
+EQUAL   tasks_get grep and slice
+EQUAL   tasks_get fields
+EQUAL   tasks_get bodyGrep
+EQUAL   tasks_get bodySlice
+EQUAL   tasks_list default
+EQUAL   tasks_list includeBody
+EQUAL   tasks_list excludeDone false
+EQUAL   tasks_list columns
+EQUAL   tasks_list minPriority
+EQUAL   tasks_list idPrefix
+EQUAL   tasks_list titleContains
+EQUAL   tasks_list parentId
+EQUAL   tasks_list parentId no match
+EQUAL   tasks_list ready
+EQUAL   tasks_list limit
+EQUAL   tasks_list limit offset
+EQUAL   tasks_list offset past the end
+EQUAL   tasks_list countsOnly
+EQUAL   tasks_list fields
+EQUAL   tasks_list no match
+reference: 34 raw bodies scanned for non-JS number tokens, 0 with some
+candidate: 34 raw bodies scanned for non-JS number tokens, 0 with some
+raw text compared for 34 responses (keys NOT sorted): 34 equal, 0 differ
+git-backed project: reference merged = {"sha":"113bd4f","date":"2026-12-04T04:18:33+01:00","verification":"trailer-only"}, rows with merged in list = 1; candidate tasks_get isError = true, tasks_list isError = true, text = "not supported by this build yet: a card on a project bound to a repository path that exists (its merged ship state needs a git scan)"
+GIT-BACKED OK (the reference computes merged; the candidate refuses instead of answering null)
+SLICE-EXIT=0

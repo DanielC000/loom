@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m4038-a-human-enter-drains-the-queue-at-once",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it",
+  "check": "right after the Enter the message is still queued once and the engine has not been handed it -- expected [1,-1] got [0,12]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "right after the Enter the message is still queued once and the engine has not been handed it -- expected [1,-1] got [0,12]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "right after the Enter the message is still queued once and the engine has not been handed it -- expected [1,-1] got [0,12]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d73af90cddc136c6be4b3871e064f41a0b2520cb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4039-the-human-submit-hold-never-expires",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-behind-a-human-turn-whose-hook-never-confirms-is-delivered-once-the-hold-bound-expires",
+  "check": "the message reached the engine's stdin after it withheld the human's hook and before it sent that hook -- held 10, arrival 12, hook 11",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the message reached the engine's stdin after it withheld the human's hook and before it sent that hook -- held 10, arrival 12, hook 11",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the message reached the engine's stdin after it withheld the human's hook and before it sent that hook -- held 10, arrival 12, hook 11",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d73af90cddc136c6be4b3871e064f41a0b2520cb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4040-a-ctrl-c-clear-arms-a-hold-and-drains-nothing",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it",
+  "check": "the message queued behind a Ctrl-C-cleared draft was delivered once, after the engine had seen the Ctrl-C byte, though the hold bound is five minutes -- expected [1,true] got [0,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the message queued behind a Ctrl-C-cleared draft was delivered once, after the engine had seen the Ctrl-C byte, though the hold bound is five minutes -- expected [1,true] got [0,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the message queued behind a Ctrl-C-cleared draft was delivered once, after the engine had seen the Ctrl-C byte, though the hold bound is five minutes -- expected [1,true] got [0,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d73af90cddc136c6be4b3871e064f41a0b2520cb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4041-a-message-arriving-in-the-unconfirmed-gap-is-submitted-at-once",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it",
+  "check": "(setup) a message that arrives after the Enter, while the engine has not confirmed, is not delivered -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) a message that arrives after the Enter, while the engine has not confirmed, is not delivered -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) a message that arrives after the Enter, while the engine has not confirmed, is not delivered -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d73af90cddc136c6be4b3871e064f41a0b2520cb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ }
+]

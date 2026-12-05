@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:1326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-leaked-index-lock-removed-and-retried: kept /tmp/judge-failures/merge-quarantine-leaked-index-lock-removed-and-retried-1795969597283.log
+FAIL  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (7 checks, 58675ms)
+        x the verdict is the plain squash-commit failure -- expected [false,true,null,null,"squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received"] got [true,null,null,null,null]
+        x it says the squash never committed and the canonical repo is untouched -- expected "squash commit failed: git commit (canonical, squash-merge) exceeded 15000ms (git child killed): Abort signal received; squash was attempted but never committed — canonical repo untouched, worktree retained. Re-task a rebase." got undefined
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4304-quarantine-raiser-verdict-is-served-to-any-batch",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "a batch of a different candidate set is refused with the standing reason -- expected {\"error\":\"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>/loom-judge/r-abcfcf9909c1269c225c1482ef6eb2efba08e3a2-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a batch of a different candidate set is refused with the standing reason -- expected {\"error\":\"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>/loom-judge/r-abcfcf9909c1269c225c1482ef6eb2efba08e3a2-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a batch of a different candidate set is refused with the standing reason -- expected {\"error\":\"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>/loom-judge/r-abcfcf9909c1269c225c1482ef6eb2efba08e3a2-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "db06d20dd476f856f832f15084c469314b620e06",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T16:53:21.344Z"
+ }
+]

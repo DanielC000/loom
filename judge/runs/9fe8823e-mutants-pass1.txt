@@ -1,0 +1,39 @@
+NOTE (read first): pass 1 of the mutant run. M1 to M4 and M6 are real results. The lines for M7, M8 and M10 below say "RED (caught)" WRONGLY: the script printed that for exit -1 when its RAM gate (raw FreePhysicalMemory >= 2621440 KB) was closed, and the cargo test was NOT RUN for them; M9 never applied (rustfmt had put the string on its own line). Pass 2 (judge/runs/9fe8823e-mutants-pass2.txt) runs M7 to M10 properly. M5 (add_connection as read-then-write) was dropped from the list: the method is atomic by being ONE closure, so only the split-across-two-calls test (the_split_closure_add_loses_updates) can show that shape RED.
+
+--- M1 cascade drops wakes | RAM before cargo test: 3018732 KB (needs >= 2621440)
+test cascade::tests::every_table_that_references_a_session_by_foreign_key_is_deleted_or_nulled_never_left_to_a_reason ... FAILED
+test cascade::tests::every_session_keyed_column_in_the_schema_is_handled_or_named_with_a_reason ... FAILED
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 173 filtered out; finished in 0.30s
+error: test failed, to rerun pass `-p loom-store --lib`
+=> exit 101 RED (caught)
+--- M2 agent delete drops the durable-kind exception | RAM before cargo test: 2824796 KB (needs >= 2621440)
+test agents::tests::deleting_an_agent_removes_its_subtree_and_keeps_durable_audit_events_and_other_agents ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 176 filtered out; finished in 0.08s
+error: test failed, to rerun pass `-p loom-store --lib`
+=> exit 101 RED (caught)
+--- M3 agent delete without a transaction | RAM before cargo test: 2891300 KB (needs >= 2621440)
+test agents::tests::a_failed_agent_delete_rolls_everything_back ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 176 filtered out; finished in 0.06s
+error: test failed, to rerun pass `-p loom-store --lib`
+=> exit 101 RED (caught)
+--- M4 project link create is a plain insert | RAM before cargo test: 2752624 KB (needs >= 2621440)
+test project_links::tests::a_link_is_stored_once_smaller_id_first_whichever_side_declared_it ... FAILED
+test project_links::tests::racing_declarations_of_one_pair_have_exactly_one_winner_and_no_error ... FAILED
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 173 filtered out; finished in 0.41s
+error: test failed, to rerun pass `-p loom-store --lib`
+=> exit 101 RED (caught)
+--- M6 skills that do not parse read as deliver-all | RAM before cargo test: 2826608 KB (needs >= 2621440)
+test profiles::tests::unreadable_stored_json_fails_closed_and_never_fails_the_read ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 176 filtered out; finished in 0.06s
+error: test failed, to rerun pass `-p loom-store --lib`
+=> exit 101 RED (caught)
+--- M7 agent insert keeps control bytes | RAM before cargo test: 2541924 KB (needs >= 2621440)
+
+=> exit -1 RED (caught)
+--- M8 api key create skips the allowlist check | RAM before cargo test: 2515408 KB (needs >= 2621440)
+
+=> exit -1 RED (caught)
+M9 durable list loses one kind: PATTERN NOT FOUND (mutant not applied)
+--- M10 rotate answers Some for an unknown id | RAM before cargo test: 2516108 KB (needs >= 2621440)
+
+=> exit -1 RED (caught)

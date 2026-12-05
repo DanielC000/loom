@@ -1,0 +1,9 @@
+OK   m1806-spawn-env-forwards-claudecode  exit=1  killed by pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins: x CLAUDECODE and CLAUDE_CODE_ENTRYPOINT are dropped while the two alter
+OK   m1812-settings-file-claims-co-authorship  exit=1  killed by pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones: x plain: the fixed keys are present with their values -- expected [t
+OK   m1826-worker-deny-forgets-the-home-project  exit=1  killed by pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role: x the worker's deny names both transcript rules of the home
+OK   m1827-worker-deny-drops-the-encoded-repository-rule  exit=1  killed by pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role: x the worker's deny names both transcript rules of
+OK   m1828-baseline-union-adds-the-baseline-twice  exit=1  killed by pty-allowlist-keeps-the-task-board-baseline-for-a-custom-allow-and-a-fork: x the default project's plain session has the fixed defa
+OK   m1829-decision-records-hook-wired-without-a-store  exit=1  killed by pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones: x a repository with no decision-record store has no Read gr
+OK   m1830-decision-records-hook-never-wired  exit=1  killed by pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones: x a repository with a docs/decisions directory has the Read group bes
+OK   m1831-comment-anchor-hook-ignores-the-document-lint-switch  exit=1  killed by pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones: x with the document lint off no Write and Edit gro
+8/8 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

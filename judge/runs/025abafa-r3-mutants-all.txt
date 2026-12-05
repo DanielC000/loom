@@ -1,0 +1,47 @@
+# card 025abafa round 2 judgebox run, commit afe1eb6128c7ab7171ffa1fcff064b52989c56bf
+# box MemAvailable: 10838940 kB
+## node judge/tools/config-validator-mutate.mjs all
+RED       list-harness-dropped  <- config::lead_guard::tests::every_human_only_key_is_refused_on_unset_ancestor_unset_and_replace_only_while_stored, the_elevated_lead_may_set_the_host_keys_and_is_refused_the_governors_and_the_harness, the_key_lists_equal_the_ts_exports_in_order
+RED       list-nested-entry-dropped  <- the_elevated_lead_may_set_the_host_keys_and_is_refused_the_governors_and_the_harness, the_key_lists_equal_the_ts_exports_in_order
+RED       list-non-clearable-entry-dropped  <- the_key_lists_equal_the_ts_exports_in_order
+RED       agent-accepts-gateCommand  <- an_agent_write_path_refuses_every_human_only_key_as_unrecognized, every_validator_answers_exactly_as_ts_did
+RED       agent-accepts-sessionEnv  <- an_agent_write_path_refuses_every_human_only_key_as_unrecognized, the_key_lists_equal_the_ts_exports_in_order, every_validator_answers_exactly_as_ts_did
+RED       agent-accepts-harness  <- an_agent_write_path_refuses_every_human_only_key_as_unrecognized, the_platform_blob_has_no_agent_variant, the_key_lists_equal_the_ts_exports_in_order (+1)
+RED       agent-accepts-startupModeCycles  <- an_agent_write_path_refuses_every_human_only_key_as_unrecognized, every_validator_answers_exactly_as_ts_did
+RED       agent-mode-allowlist-widened  <- config::lead_guard::tests::a_human_set_permission_mode_cannot_be_touched_in_either_direction, config::lead_guard::tests::a_written_permission_mode_outside_the_allowlist_is_refused, an_agent_may_only_write_the_accept_edits_permission_mode (+1)
+RED       agent-mode-precheck-removed  <- an_agent_may_only_write_the_accept_edits_permission_mode, every_validator_answers_exactly_as_ts_did
+RED       lead-nested-write-refusal-removed  <- config::lead_guard::tests::every_human_only_key_is_refused_on_a_write, the_elevated_lead_may_set_the_host_keys_and_is_refused_the_governors_and_the_harness
+RED       lead-top-level-write-refusal-removed  <- config::lead_guard::tests::every_human_only_key_is_refused_on_a_write, the_elevated_lead_may_set_the_host_keys_and_is_refused_the_governors_and_the_harness
+RED       lead-unset-refusal-removed  <- config::lead_guard::tests::every_human_only_key_is_refused_on_unset_ancestor_unset_and_replace_only_while_stored
+RED       lead-replace-refusal-removed  <- config::lead_guard::tests::every_human_only_key_is_refused_on_unset_ancestor_unset_and_replace_only_while_stored
+RED       lead-gate-blank-allowed  <- config::lead_guard::tests::gate_commands_may_be_changed_but_never_blanked_or_dropped
+RED       lead-permission-existing-mode-unguarded  <- config::lead_guard::tests::a_human_set_permission_mode_cannot_be_touched_in_either_direction
+RED       schema-unknown-key-accepted  <- config::schema::tests::a_proto_key_is_skipped_by_a_strict_object_and_keys_follow_js_order, an_agent_write_path_refuses_every_human_only_key_as_unrecognized, the_platform_blob_has_no_agent_variant (+1)
+RED       schema-proto-key-unrecognized  <- config::schema::tests::a_proto_key_is_skipped_by_a_strict_object_and_keys_follow_js_order, every_validator_answers_exactly_as_ts_did
+RED       schema-url-not-trimmed  <- config::schema::tests::url_is_trimmed_before_parsing_and_stored_trimmed, every_validator_answers_exactly_as_ts_did
+RED       schema-array-refinement-skipped-after-any-issue  <- config::schema::tests::a_non_integer_item_aborts_the_array_refinement, config::schema::tests::a_plain_item_check_issue_does_not_skip_the_array_refinement
+RED       schema-array-refinement-always-runs  <- config::schema::tests::a_non_integer_item_aborts_the_array_refinement, config::schema::tests::an_array_extra_check_waits_for_clean_items, config::schema::tests::array_length_issues_follow_the_items_and_survive_an_aborting_item (+1)
+RED       schema-integer-keys-not-first  <- config::schema::tests::a_proto_key_is_skipped_by_a_strict_object_and_keys_follow_js_order
+RED       patch-rotation-guard-removed  <- config::patch::tests::the_rotation_guard_only_lets_markers_grow_and_the_floor_rise, config::patch::tests::the_union_of_markers_is_capped
+RED       patch-deny-guard-removed  <- config::patch::tests::the_deny_guard_only_adds
+RED       patch-unset-prune-removed  <- config::patch::tests::an_absent_path_changes_nothing_and_prunes_nothing, config::patch::tests::unset_removes_the_leaf_and_prunes_only_emptied_parents
+RED       patch-collision-missed  <- config::patch::tests::collisions_name_every_unset_path_the_patch_also_writes
+RED       session-env-dotted-key-allowed  <- the_session_env_rules_hold_on_the_human_path, every_validator_answers_exactly_as_ts_did
+RED       session-env-claude-config-dir-allowed  <- the_session_env_rules_hold_on_the_human_path, every_validator_answers_exactly_as_ts_did
+RED       host-claude-config-dir-case-sensitive-on-windows  <- config::host::tests::claude_config_dir_key_case_follows_the_platform, the_session_env_rules_hold_on_the_human_path
+RED       host-join-trailing-separator-dropped  <- config::host::tests::tilde_join_matches_node_path_join
+RED       policy-unknown-key-json-quoted  <- every_validator_answers_exactly_as_ts_did
+RED       policy-scope-whitespace-is-rust-whitespace  <- every_validator_answers_exactly_as_ts_did
+RED       host-loopback-allowed  <- config::host::tests::forbidden_allowed_hosts_cover_every_loopback_spelling, every_validator_answers_exactly_as_ts_did
+RED       mask-session-env-removed  <- mask::tests::masking_is_total_over_any_session_env_shape, mask::tests::session_env_values_are_masked_to_their_own_length_and_the_rest_is_untouched
+RED       history-session-env-object-only  <- config_history::tests::a_string_or_array_session_env_is_archived_masked
+RED       purge-session-env-object-only  <- migrate::tests::a_legacy_string_or_array_session_env_in_history_is_masked_too
+RED       schema-non-integer-not-aborting  <- config::schema::tests::a_non_integer_item_aborts_the_array_refinement
+RED       mask-session-env-string-not-masked  <- config_history::tests::a_string_or_array_session_env_is_archived_masked, mask::tests::masking_is_total_over_any_session_env_shape, migrate::tests::a_legacy_string_or_array_session_env_in_history_is_masked_too
+RED       mask-session-env-array-not-masked  <- config_history::tests::a_string_or_array_session_env_is_archived_masked, mask::tests::masking_is_total_over_any_session_env_shape, migrate::tests::a_legacy_string_or_array_session_env_in_history_is_masked_too
+RED       echo-webhook-port-ignored  <- mask::tests::a_masked_webhook_echo_is_matched_by_shape_and_never_for_an_unchanged_value
+RED       mask-webhook-removed  <- mask::tests::the_webhook_url_keeps_only_its_scheme
+RED       echo-session-env-accepted  <- mask::tests::a_masked_session_env_echo_is_all_filler_of_the_stored_length
+RED       echo-webhook-accepted  <- mask::tests::a_masked_webhook_echo_is_matched_by_shape_and_never_for_an_unchanged_value
+RED       echo-webhook-matched-by-exact-text  <- mask::tests::a_masked_webhook_echo_is_matched_by_shape_and_never_for_an_unchanged_value
+EXIT=0

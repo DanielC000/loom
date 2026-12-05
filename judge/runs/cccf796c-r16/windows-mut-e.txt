@@ -1,0 +1,8 @@
+RAM-OK FreePhysicalMemory=4077008
+OK   m3555-a-landing-path-divert-sends-no-nudge  exit=1  killed (rule-3 confirmed) by db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event: x the refused landing files ONE more event, from the landing path with no source, for the stray branch's new tip, and one more nudge reaches the manag  356s
+OK   m3556-an-untrailered-forward-raw-write-is-ignored  exit=1  killed (rule-3 confirmed) by db-mainline-divert-a-raw-write-made-while-the-checkout-was-diverted-is-still-caught-once-the-branch-is-back: x with the branch back the next boot files the raw write, high, from the old watermark to the written tip, as a second event, and the watermark is sti  207s
+OK   m3557-the-worker-branch-column-is-added-with-a-default  exit=1  killed (rule-3 confirmed) by db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed: x every old row keeps its commit ids and worker tip and reads null in the new branch column, the row with a worker tip included -- expected [{"tip":"1  185s
+OK   m3558-a-landing-writes-no-worker-branch  exit=1  killed (rule-3 confirmed) by db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed: x it wrote a row with the squash commit, the worker's head and its branch beside the untouched old rows -- expected [{"tip":"1111111111111111111111111  111s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

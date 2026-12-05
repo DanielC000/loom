@@ -1,0 +1,6 @@
+OK   m2327-owner-message-latest-wins  exit=1  killed (rule-3 confirmed) by rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition: x (S5) three owner messages surface the first one with a count of three -- expected ["the REAL request",3] got ["thanks",3]  87s
+OK   m2328-idle-report-surfaces-the-episode-every-park  exit=1  killed (rule-3 confirmed) by rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition: x (S3) a second park with no new owner message surfaces nothing -- expected true got false  52s
+OK   m2329-working-report-surfaces-the-episode  exit=1  killed (rule-3 confirmed) by rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition: x (S6) working neither surfaces the episode -- expected true got false  52s
+OK   m2350-tasks-create-leaves-the-episode-open  exit=1  killed (rule-3 confirmed) by rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition: x (M1) and closes the episode before any park -- expected true got false  51s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

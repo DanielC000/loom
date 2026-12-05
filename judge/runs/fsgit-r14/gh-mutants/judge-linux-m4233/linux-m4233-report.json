@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4233-the-rotation-keeps-the-newest-by-name-not-by-modified-time",
+  "firstPass": "killed",
+  "scenario": "db-backup-b-the-periodic-snapshot-keeps-only-the-newest-by-modified-time-and-never-touches-another-file-and-is-off-when-disabled",
+  "check": "(rotation) three snapshots are left and none of the planted ones, whatever their names sort as, so the pruning went by modified time -- expected {\"left\":3,\"plantedLeft\":[],\"shapes\":true} got {\"left\":3,\"plantedLeft\":[\"loom-2099-01-01T00-00-00.000Z.db\"],\"shapes\":true}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(rotation) three snapshots are left and none of the planted ones, whatever their names sort as, so the pruning went by modified time -- expected {\"left\":3,\"plantedLeft\":[],\"shapes\":true} got {\"left\":3,\"plantedLeft\":[\"loom-2099-01-01T00-00-00.000Z.db\"],\"shapes\":true}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(rotation) three snapshots are left and none of the planted ones, whatever their names sort as, so the pruning went by modified time -- expected {\"left\":3,\"plantedLeft\":[],\"shapes\":true} got {\"left\":3,\"plantedLeft\":[\"loom-2099-01-01T00-00-00.000Z.db\"],\"shapes\":true}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bc41944950d877c047ee6a4f2e4f3b02902c229",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-03T05:44:54.535Z"
+ }
+]

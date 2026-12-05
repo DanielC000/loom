@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2907-the-forward-settle-moves-the-wake-onto-the-dead-predecessor-itself",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-dead-predecessor-is-settled-forward-from-the-successor-side-and-only-once-the-fault-is-gone",
+  "check": "the wake travelled predecessor to successor to the new successor, and no handoff failure is filed under the new successor -- expected [[\"ec57f416-5cab-4806-a3f6-8f4982bbf8b1\"],0,0,0] got [[],0,1,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the wake travelled predecessor to successor to the new successor, and no handoff failure is filed under the new successor -- expected [[\"520498d8-a64e-48ed-b06a-e5a722568704\"],0,0,0] got [[],0,1,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the wake travelled predecessor to successor to the new successor, and no handoff failure is filed under the new successor -- expected [[\"2e7f8251-a225-4b24-8517-be12a449112a\"],0,0,0] got [[],0,1,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ },
+ {
+  "id": "m2908-the-forward-settle-refusal-rewords-its-banner-sentence",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-dead-predecessor-is-settled-forward-from-the-successor-side-and-only-once-the-fault-is-gone",
+  "check": "the self-recycle is refused with the whole forward-settle text: the predecessor is not live and the forward settle still fails on the wakes step -- expected \"cannot recycle: your own immediate predece",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the self-recycle is refused with the whole forward-settle text: the predecessor is not live and the forward settle still fails on the wakes step -- expected \"cannot recycle: your own immediate predece",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the self-recycle is refused with the whole forward-settle text: the predecessor is not live and the forward settle still fails on the wakes step -- expected \"cannot recycle: your own immediate predece",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ },
+ {
+  "id": "m2909-the-blocked-dedupe-ignores-the-channel",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-live-channel-block-does-not-suppress-the-dead-channel-banner-after-the-predecessor-dies",
+  "check": "the attempt after the predecessor died is refused with the whole forward-settle text -- expected \"cannot recycle: your own immediate predecessor 0eb294eb is NOT live, and its ownership-transfer handof",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the attempt after the predecessor died is refused with the whole forward-settle text -- expected \"cannot recycle: your own immediate predecessor 71d2f628 is NOT live, and its ownership-transfer handof",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the attempt after the predecessor died is refused with the whole forward-settle text -- expected \"cannot recycle: your own immediate predecessor 4c41a534 is NOT live, and its ownership-transfer handof",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ },
+ {
+  "id": "m2910-a-repeat-dead-attempt-forgets-the-banner-is-present",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-killed-and-archived-predecessor-that-stays-split-gets-an-orphaned-fleet-banner-and-one-blocked-event",
+  "check": "the second attempt is refused with the same whole text -- expected \"cannot recycle: your own immediate predecessor 9b4ea51c is NOT live, and its ownership-transfer handoff to you is STILL unresolved a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the second attempt is refused with the same whole text -- expected \"cannot recycle: your own immediate predecessor 8f6ffa0d is NOT live, and its ownership-transfer handoff to you is STILL unresolved a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the second attempt is refused with the same whole text -- expected \"cannot recycle: your own immediate predecessor d54cc455 is NOT live, and its ownership-transfer handoff to you is STILL unresolved a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2918079d079c8203706b5a42ebf64c2ae5ce06ed",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:59:37.126Z"
+ }
+]

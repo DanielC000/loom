@@ -1,0 +1,6 @@
+# judgebox run, commit 2885fa8970b5a615d2c29a42f6ab8f27c2ca1e40 tree cb1417608249b02899128d751f75750caeda2ca9 (card 4af8b757, mutants m1, m7, m8)
+commit 2885fa8970b5a615d2c29a42f6ab8f27c2ca1e40
+MUTANT m1-cas-guard-dropped: KILLED by the_sampler_write_needs_a_busy_row_and_an_unchanged_stamp_and_an_unmeasured_row_matches_none, racing_samplers_holding_one_stamp_have_exactly_one_winner, test result: FAILED. 45 passed; 2 failed; 0 ignored; 0 measured; 251 filtered out; finished in 2.15s
+MUTANT m7-recover-reads-after-flip: KILLED by boot_recovery_returns_the_rows_as_they_were_and_leaves_no_session_live, the_real_recovery_reports_exactly_what_it_flips, test result: FAILED. 45 passed; 2 failed; 0 ignored; 0 measured; 251 filtered out; finished in 2.11s
+MUTANT m8-reparent-keeps-source: KILLED by a_reparent_moves_the_episode_overwrites_the_target_and_clears_the_source, a_message_landing_on_the_source_before_or_after_a_reparent_is_never_lost, a_reparent_racing_new_messages_on_the_source_loses_none, test result: FAILED. 44 passed; 3 failed; 0 ignored; 0 measured; 251 filtered out; finished in 2.31s
+MUTANTS DONE

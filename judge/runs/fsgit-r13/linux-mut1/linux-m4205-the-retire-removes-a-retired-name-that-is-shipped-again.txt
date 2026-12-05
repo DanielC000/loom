@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=8404652KB min=2621440KB waited=0s at 2026-12-03T01:21:08.099Z
+OK   m4205-the-retire-removes-a-retired-name-that-is-shipped-again  exit=1  killed (rule-3 confirmed) by skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one: x (boot) the skills left are the edited retired one, the user's one and the shipped one -- expected ["doc-hygiene","my-custom-notes","task-start"] got  18s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

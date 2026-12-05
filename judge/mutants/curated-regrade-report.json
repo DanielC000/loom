@@ -1,0 +1,2522 @@
+[
+ {
+  "id": "m659-skill-guard-misses-hooks",
+  "firstPass": "killed",
+  "scenario": "mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup",
+  "check": "the Lead's skill_write [hooks] is refused naming the vector -- {\"ok\":true,\"name\":\"hazard-hooks\",\"bundled\":false,\"skill\":{\"name\":\"hazard-hooks\",\"description\":\"d\",\"bundled\":false,\"provenance\":\"agent\"}}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's skill_write [hooks] is refused naming the vector -- {\"ok\":true,\"name\":\"hazard-hooks\",\"bundled\":false,\"skill\":{\"name\":\"hazard-hooks\",\"description\":\"d\",\"bundled\":false,\"provenance\":\"agent\"}}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's skill_write [hooks] is refused naming the vector -- {\"ok\":true,\"name\":\"hazard-hooks\",\"bundled\":false,\"skill\":{\"name\":\"hazard-hooks\",\"description\":\"d\",\"bundled\":false,\"provenance\":\"agent\"}}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m814-old-schedules-are-authored-by-a-human",
+  "firstPass": "killed",
+  "scenario": "db-legacy-schedules-created-by-reads-null-not-human",
+  "check": "its author reads null, never an invented human or agent -- expected null got \"human\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "its author reads null, never an invented human or agent -- expected null got \"human\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "its author reads null, never an invented human or agent -- expected null got \"human\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1048-cli-print-url-gives-no-credential-warning",
+  "firstPass": "killed",
+  "scenario": "cli-open-print-url-prints-the-credential-url-only-on-request",
+  "check": "stderr warns that it is a live credential",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "stderr warns that it is a live credential",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "stderr warns that it is a live credential",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1608-home-path-no-longer-bars-a-manager",
+  "firstPass": "killed",
+  "scenario": "db-manager-session-is-refused-in-a-reserved-project-or-one-in-the-home-path-and-other-roles-are-not",
+  "check": "(ordinary project, repo exactly the workspace home) an explicit manager spawn: refused as a 500 naming the manager bar, with no session row and no engine -- expected [500,true,[],0,0] got [200,false,[",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(ordinary project, repo exactly the workspace home) an explicit manager spawn: refused as a 500 naming the manager bar, with no session row and no engine -- expected [500,true,[],0,0] got [200,false,[",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(ordinary project, repo exactly the workspace home) an explicit manager spawn: refused as a 500 naming the manager bar, with no session row and no engine -- expected [500,true,[],0,0] got [200,false,[",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1613-name-migration-pins-the-last-match",
+  "firstPass": "killed",
+  "scenario": "db-seeded-home-agents-are-found-by-an-id-marker-so-a-rename-never-seeds-a-second-copy",
+  "check": "a pre-marker install with two same-named agents pins the first, seeds no third and records that the name migration ran -- expected [5,[\"676e5ca6-682c-4d91-b1dd-6926fa4801aa\",\"9816b6bd-ac62-402a-9558-8",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a pre-marker install with two same-named agents pins the first, seeds no third and records that the name migration ran -- expected [5,[\"be0675aa-fb7b-4f64-a6d0-bbf99915f3f8\",\"1ca1b692-d065-4448-ac59-6",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a pre-marker install with two same-named agents pins the first, seeds no third and records that the name migration ran -- expected [5,[\"28967ba6-cf98-47f2-831a-37e663658514\",\"d91a2854-87ea-4fde-852c-8",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1134-env-var-prefix-deny-list-skipped",
+  "firstPass": "killed",
+  "scenario": "rest-credential-ask-validates-its-env-var-name-and-provision-target",
+  "check": "all 77 reserved or malformed env-var names are refused at ask time -- expected [] got [\"GIT_TERMINAL_PROMPT\",\"LOOM_WORKTREE\",\"PYTHONIOENCODING\",\"LD_PRELOAD\",\"DYLD_INSERT_LIBRARIES\",\"ANTHROPIC_API_KEY\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "all 77 reserved or malformed env-var names are refused at ask time -- expected [] got [\"GIT_TERMINAL_PROMPT\",\"LOOM_WORKTREE\",\"PYTHONIOENCODING\",\"LD_PRELOAD\",\"DYLD_INSERT_LIBRARIES\",\"ANTHROPIC_API_KEY\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "all 77 reserved or malformed env-var names are refused at ask time -- expected [] got [\"GIT_TERMINAL_PROMPT\",\"LOOM_WORKTREE\",\"PYTHONIOENCODING\",\"LD_PRELOAD\",\"DYLD_INSERT_LIBRARIES\",\"ANTHROPIC_API_KEY\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m84-companion-tier-x-skips-confirm",
+  "firstPass": "killed",
+  "scenario": "companion-board-writes-confirm-and-authored-content",
+  "check": "a relocation only proposes, even with the window warm -- expected \"proposed\" got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a relocation only proposes, even with the window warm -- expected \"proposed\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a relocation only proposes, even with the window warm -- expected \"proposed\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m179-kill-switch-does-not-latch-the-pause",
+  "firstPass": "killed",
+  "scenario": "orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause",
+  "check": "the kill latched the global pause -- expected [\"global\"] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the kill latched the global pause -- expected [\"global\"] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the kill latched the global pause -- expected [\"global\"] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m332-capability-registry-label-changed",
+  "firstPass": "killed",
+  "scenario": "contract-rest-global-reads",
+  "check": "golden capabilities -- contract-rest-global-reads.capabilities.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden capabilities -- contract-rest-global-reads.capabilities.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden capabilities -- contract-rest-global-reads.capabilities.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m654-assign-profile-allows-document-conversion",
+  "firstPass": "killed",
+  "scenario": "mcp-manager-assign-profile-refuses-elevated-and-human-only-profiles",
+  "check": "a profile with documentConversion is refused -- {\"id\":\"d914344d-b203-4b17-af10-21246a8ecbea\",\"projectId\":\"35d4e69c-72f4-4651-83a1-ae211b8b84a8\",\"name\":\"assign-target\",\"startupPrompt\":\"\",\"position\":1,\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a profile with documentConversion is refused -- {\"id\":\"75108e10-2b3c-45da-b8e4-1856893f9683\",\"projectId\":\"0db0bd25-9b59-40fe-8c98-98375e29f74b\",\"name\":\"assign-target\",\"startupPrompt\":\"\",\"position\":1,\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a profile with documentConversion is refused -- {\"id\":\"bb4401fe-e9fc-4c9c-a325-5c3095e2df29\",\"projectId\":\"98f9d3d4-2430-4ffb-ae3c-1ba05d6524be\",\"name\":\"assign-target\",\"startupPrompt\":\"\",\"position\":1,\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m735-redact-skips-the-html-only-view",
+  "firstPass": "killed",
+  "scenario": "mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding",
+  "check": "an html-only echo around a literal %41 of a%41\"b9x: the echo is redacted as the TS daemon does -- expected \"[REDACTED]\" got \"a%41&quot;b9x\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "an html-only echo around a literal %41 of a%41\"b9x: the echo is redacted as the TS daemon does -- expected \"[REDACTED]\" got \"a%41&quot;b9x\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "an html-only echo around a literal %41 of a%41\"b9x: the echo is redacted as the TS daemon does -- expected \"[REDACTED]\" got \"a%41&quot;b9x\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m762-boot-mode-ignores-the-stored-mode",
+  "firstPass": "killed",
+  "scenario": "mcp-session-boot-reflects-the-project-permission-mode-and-role-pins",
+  "check": "a plain session in a plan project boots in plan mode -- expected \"plan\" got \"acceptEdits\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a plain session in a plan project boots in plan mode -- expected \"plan\" got \"acceptEdits\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a plain session in a plan project boots in plan mode -- expected \"plan\" got \"acceptEdits\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1213-residue-clear-ignores-a-stale-merge-head",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage",
+  "check": "(a) the first confirm merges the two-commit branch -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the first confirm merges the two-commit branch -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the first confirm merges the two-commit branch -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1996-human-stop-files-no-retirement",
+  "firstPass": "killed",
+  "scenario": "rest-stop-route-retires-only-a-worker",
+  "check": "one worker_retired event names the worker, with the reason human_stop -- expected [1,\"human_stop\"] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one worker_retired event names the worker, with the reason human_stop -- expected [1,\"human_stop\"] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one worker_retired event names the worker, with the reason human_stop -- expected [1,\"human_stop\"] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m203-amend-accepts-an-empty-patch",
+  "firstPass": "killed",
+  "scenario": "requests-amend-successor-lineage-and-empty-patch",
+  "check": "an amend with no field is refused -- {\"amended\":true,\"questionId\":\"0e996bd7-f46f-4c0a-96ac-73fa73796d52\",\"title\":\"reach ask\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "an amend with no field is refused -- {\"amended\":true,\"questionId\":\"0a3b9443-3d3d-419c-80a4-baa57546cf1c\",\"title\":\"reach ask\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "an amend with no field is refused -- {\"amended\":true,\"questionId\":\"ebba60c5-3553-43a8-8874-c104ecc26f68\",\"title\":\"reach ask\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m615-template-allows-manager-in-reserved-home",
+  "firstPass": "killed",
+  "scenario": "mcp-lead-reserved-home-refuses-a-manager-profile-on-every-route",
+  "check": "a template whose roster has a manager is refused on the reserved home -- {\"agents\":[{\"id\":\"996defc0-b8cb-40e1-a9c6-72b2cb4fab06\",\"projectId\":\"1c82131e-f7cd-4d69-a72c-9f1a43c61f74\",\"name\":\"Orchestrator",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a template whose roster has a manager is refused on the reserved home -- {\"agents\":[{\"id\":\"883120c3-ec82-4a63-8da7-54714f43c2e1\",\"projectId\":\"83462390-a2b4-46d4-a547-f8fb7a04d362\",\"name\":\"Orchestrator",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a template whose roster has a manager is refused on the reserved home -- {\"agents\":[{\"id\":\"5fe5f9fe-4d14-4fe7-9982-c1f0eef84408\",\"projectId\":\"613dc796-29f2-4ae4-99f2-0c4e18246857\",\"name\":\"Orchestrator",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m671-parent-depth-cap-off",
+  "firstPass": "killed",
+  "scenario": "mcp-tasks-relations-parents-blocks-related-and-discovered-from",
+  "check": "a third level below the top card is refused as too deep -- {\"id\":\"bdb8b978-7c68-43e3-a7aa-e89953535bb0\",\"title\":\"feat(judge): great-grandchild\",\"columnKey\":\"backlog\",\"priority\":\"p2\",\"position\":1795165",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a third level below the top card is refused as too deep -- {\"id\":\"074a1666-75ce-4258-b0ec-5e37b081d537\",\"title\":\"feat(judge): great-grandchild\",\"columnKey\":\"backlog\",\"priority\":\"p2\",\"position\":1795165",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a third level below the top card is refused as too deep -- {\"id\":\"98a33235-1cfe-4677-baeb-e4abb9eb6409\",\"title\":\"feat(judge): great-grandchild\",\"columnKey\":\"backlog\",\"priority\":\"p2\",\"position\":1795165",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1074-merge-gate-never-cadence-gates-the-next-landing",
+  "firstPass": "killed",
+  "scenario": "rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change",
+  "check": "moves the cadence to never, with no landing gated, and clears the owed flag -- expected [\"never\",null,false,false] got [\"never\",null,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "moves the cadence to never, with no landing gated, and clears the owed flag -- expected [\"never\",null,false,false] got [\"never\",null,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "moves the cadence to never, with no landing gated, and clears the owed flag -- expected [\"never\",null,false,false] got [\"never\",null,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1454-vault-size-limit-skips-everything",
+  "firstPass": "killed",
+  "scenario": "vault-commit-leaves-an-oversized-file-out-of-history-until-it-shrinks",
+  "check": "(1) the write beside an oversized file commits -- expected [200,true,true] got [200,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the write beside an oversized file commits -- expected [200,true,true] got [200,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the write beside an oversized file commits -- expected [200,true,true] got [200,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1832-typed-text-keeps-the-escape-character",
+  "firstPass": "killed",
+  "scenario": "pty-text-reaches-the-engine-without-escape-and-control-bytes",
+  "check": "a human's text arrives as one turn with the control characters gone and the tab kept -- expected \"Ahuman[201~ESCAPEDBCDEFGH\\tI\" got \"AhumanESCAPEDBCDEFGH\\tI\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a human's text arrives as one turn with the control characters gone and the tab kept -- expected \"Ahuman[201~ESCAPEDBCDEFGH\\tI\" got \"AhumanESCAPEDBCDEFGH\\tI\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a human's text arrives as one turn with the control characters gone and the tab kept -- expected \"Ahuman[201~ESCAPEDBCDEFGH\\tI\" got \"AhumanESCAPEDBCDEFGH\\tI\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m661-skill-guard-misses-fenced-shell",
+  "firstPass": "killed",
+  "scenario": "mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup",
+  "check": "the Lead's skill_write [shell-fenced] is refused naming the vector -- {\"ok\":true,\"name\":\"hazard-shellfenced\",\"bundled\":false,\"skill\":{\"name\":\"hazard-shellfenced\",\"description\":\"d\",\"bundled\":false,\"pro",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's skill_write [shell-fenced] is refused naming the vector -- {\"ok\":true,\"name\":\"hazard-shellfenced\",\"bundled\":false,\"skill\":{\"name\":\"hazard-shellfenced\",\"description\":\"d\",\"bundled\":false,\"pro",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's skill_write [shell-fenced] is refused naming the vector -- {\"ok\":true,\"name\":\"hazard-shellfenced\",\"bundled\":false,\"skill\":{\"name\":\"hazard-shellfenced\",\"description\":\"d\",\"bundled\":false,\"pro",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m812-old-connections-allow-plain-http",
+  "firstPass": "killed",
+  "scenario": "db-legacy-connections-columns-migrate-in-place",
+  "check": "a non-oauth, non-ssh row carries no oauth, ssh or header keys -- id,name,host,authScheme,projectId,createdAt,allowPlainHttp,autoProvisioned",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a non-oauth, non-ssh row carries no oauth, ssh or header keys -- id,name,host,authScheme,projectId,createdAt,allowPlainHttp,autoProvisioned",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a non-oauth, non-ssh row carries no oauth, ssh or header keys -- id,name,host,authScheme,projectId,createdAt,allowPlainHttp,autoProvisioned",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1096-cli-stable-channel-installs-a-stable-dist-tag",
+  "firstPass": "killed",
+  "scenario": "cli-parses-its-arguments-and-refuses-bad-ones",
+  "check": "negative control: a valid `loom update` (the case that would install) is caught by the install seam and fails with its install refusal -- 1 [[\"loomctl@stable\"]] loom: npm install failed (exit 97). The",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "negative control: a valid `loom update` (the case that would install) is caught by the install seam and fails with its install refusal -- 1 [[\"loomctl@stable\"]] loom: npm install failed (exit 97). The",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "negative control: a valid `loom update` (the case that would install) is caught by the install seam and fails with its install refusal -- 1 [[\"loomctl@stable\"]] loom: npm install failed (exit 97). The",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1111-capability-bindings-escape-the-scope-sweep",
+  "firstPass": "killed",
+  "scenario": "rest-agent-credential-grants-are-validated-at-write-time",
+  "check": "(2b-2) the same refusal through a capability's connectionId -- expected [400,\"cannot grant connection '0dec4909-a128-4aed-8b8d-14d46f820702': it is scoped to a different project than this agent — an a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2b-2) the same refusal through a capability's connectionId -- expected [400,\"cannot grant connection '6b9d8792-d6a7-45e7-8962-54b88ebc00d6': it is scoped to a different project than this agent — an a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2b-2) the same refusal through a capability's connectionId -- expected [400,\"cannot grant connection 'daa73568-1c42-48b8-b360-0492c9a26e24': it is scoped to a different project than this agent — an a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1138-env-var-denylist-is-case-sensitive",
+  "firstPass": "killed",
+  "scenario": "rest-credential-ask-validates-its-env-var-name-and-provision-target",
+  "check": "all 77 reserved or malformed env-var names are refused at ask time -- expected [] got [\"anthropic_custom_header\",\"http_proxy\",\"node_extra_ca_certs\",\"npm_config_https_proxy\",\"pip_cert\",\"temp\",\"codex_ac",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "all 77 reserved or malformed env-var names are refused at ask time -- expected [] got [\"anthropic_custom_header\",\"http_proxy\",\"node_extra_ca_certs\",\"npm_config_https_proxy\",\"pip_cert\",\"temp\",\"codex_ac",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "all 77 reserved or malformed env-var names are refused at ask time -- expected [] got [\"anthropic_custom_header\",\"http_proxy\",\"node_extra_ca_certs\",\"npm_config_https_proxy\",\"pip_cert\",\"temp\",\"codex_ac",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1857-registry-change-of-an-existing-key-is-not-reported",
+  "firstPass": "killed",
+  "scenario": "pty-repo-registry-change-notes-the-live-manager-only-when-the-registry-really-changed",
+  "check": "the PATCH that changed nothing sent no note: the next note is the reconfiguration, naming the key as reconfigured and not as added or removed -- [loom:repo-registry-changed] This project's repo regist",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the PATCH that changed nothing sent no note: the next note is the reconfiguration, naming the key as reconfigured and not as added or removed -- [loom:repo-registry-changed] This project's repo regist",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the PATCH that changed nothing sent no note: the next note is the reconfiguration, naming the key as reconfigured and not as added or removed -- [loom:repo-registry-changed] This project's repo regist",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m75-ssh-shell-syntax-allowed",
+  "firstPass": "killed",
+  "scenario": "tasks-ssh-exec-guards",
+  "check": "shell syntax is refused -- expected {\"ok\":false,\"error\":\"command refused (shell-metacharacters)\",\"reason\":\"shell-metacharacters\"} got {\"ok\":false,\"error\":\"command refused (not-read-only-verb)\",\"reason",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "shell syntax is refused -- expected {\"ok\":false,\"error\":\"command refused (shell-metacharacters)\",\"reason\":\"shell-metacharacters\"} got {\"ok\":false,\"error\":\"command refused (not-read-only-verb)\",\"reason",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "shell syntax is refused -- expected {\"ok\":false,\"error\":\"command refused (shell-metacharacters)\",\"reason\":\"shell-metacharacters\"} got {\"ok\":false,\"error\":\"command refused (not-read-only-verb)\",\"reason",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m99-ungated-landing-check-skipped",
+  "firstPass": "killed",
+  "scenario": "merge-gate-interval-and-ungated-landing-check",
+  "check": "a red safety-net check refuses the ungated landing -- expected [false,true,false] got [true,null,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a red safety-net check refuses the ungated landing -- expected [false,true,false] got [true,null,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a red safety-net check refuses the ungated landing -- expected [false,true,false] got [true,null,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m110-sessions-status-skips-archive",
+  "firstPass": "killed",
+  "scenario": "companion-read-levers-are-scoped-to-granted-projects",
+  "check": "a stopped session is listed under exited, flagged archived and resumable -- expected [\"exited\",true,\"resumable\"] got [null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a stopped session is listed under exited, flagged archived and resumable -- expected [\"exited\",true,\"resumable\"] got [null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a stopped session is listed under exited, flagged archived and resumable -- expected [\"exited\",true,\"resumable\"] got [null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m416-profile-grant-reach-event-misnamed",
+  "firstPass": "killed",
+  "scenario": "e2e-profile-grant-reach-and-role",
+  "check": "exactly one event, with source rest, the added key and the agent count -- expected [1,[\"browserTesting\"],1,\"rest\"] got [0,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one event, with source rest, the added key and the agent count -- expected [1,[\"browserTesting\"],1,\"rest\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one event, with source rest, the added key and the agent count -- expected [1,[\"browserTesting\"],1,\"rest\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1361-image-gen-grant-takes-the-server-wildcard",
+  "firstPass": "killed",
+  "scenario": "db-seeded-image-gen-capability-has-its-pinned-recipe-and-single-tool-grant",
+  "check": "it grants exactly the one image tool, not the server wildcard and not video -- expected [[\"mcp__image-gen__generate_image\"],false,false] got [[\"mcp__image-gen\"],true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it grants exactly the one image tool, not the server wildcard and not video -- expected [[\"mcp__image-gen__generate_image\"],false,false] got [[\"mcp__image-gen\"],true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it grants exactly the one image tool, not the server wildcard and not video -- expected [[\"mcp__image-gen__generate_image\"],false,false] got [[\"mcp__image-gen\"],true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1829-decision-records-hook-wired-without-a-store",
+  "firstPass": "killed",
+  "scenario": "pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones",
+  "check": "a repository with no decision-record store has no Read group under PostToolUse -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a repository with no decision-record store has no Read group under PostToolUse -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a repository with no decision-record store has no Read group under PostToolUse -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m234-batch-may-have-landed-wording",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the batch's own verdict lands nothing, is flagged quarantined and says main may already be at the target -- expected [false,[],true,\"fast-forward merge's git process tree could not be confirmed dead a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch's own verdict lands nothing, is flagged quarantined and says main may already be at the target -- expected [false,[],true,\"fast-forward merge's git process tree could not be confirmed dead a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch's own verdict lands nothing, is flagged quarantined and says main may already be at the target -- expected [false,[],true,\"fast-forward merge's git process tree could not be confirmed dead a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1512-first-text-alias-site-ignores-message",
+  "firstPass": "killed",
+  "scenario": "mcp-tool-argument-aliases-resolve-with-the-canonical-name-winning",
+  "check": "worker_message with the message alias delivers -- {\"error\":\"text (or message) is required\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "worker_message with the message alias delivers -- {\"error\":\"text (or message) is required\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "worker_message with the message alias delivers -- {\"error\":\"text (or message) is required\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1388-rest-config-patch-is-recorded-as-rest",
+  "firstPass": "killed",
+  "scenario": "db-project-config-history-names-the-writer-and-only-real-changes",
+  "check": "(human) one entry names docLint, its prior has no docLint, its next has it, and the actor is human -- expected [1,[\"docLint\"],null,true,\"human\"] got [1,[\"docLint\"],null,true,\"rest\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(human) one entry names docLint, its prior has no docLint, its next has it, and the actor is human -- expected [1,[\"docLint\"],null,true,\"human\"] got [1,[\"docLint\"],null,true,\"rest\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(human) one entry names docLint, its prior has no docLint, its next has it, and the actor is human -- expected [1,[\"docLint\"],null,true,\"human\"] got [1,[\"docLint\"],null,true,\"rest\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1620-skip-never-reports-a-different-prompt",
+  "firstPass": "killed",
+  "scenario": "db-template-apply-adds-only-the-agents-and-starter-cards-a-project-lacks",
+  "check": "a skip's prompt differs only for the edited agent -- expected [[\"Code Reviewer\",false],[\"Dev\",true],[\"Orchestrator\",false]] got [[\"Code Reviewer\",false],[\"Dev\",false],[\"Orchestrator\",false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a skip's prompt differs only for the edited agent -- expected [[\"Code Reviewer\",false],[\"Dev\",true],[\"Orchestrator\",false]] got [[\"Code Reviewer\",false],[\"Dev\",false],[\"Orchestrator\",false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a skip's prompt differs only for the edited agent -- expected [[\"Code Reviewer\",false],[\"Dev\",true],[\"Orchestrator\",false]] got [[\"Code Reviewer\",false],[\"Dev\",false],[\"Orchestrator\",false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1443-vault-allows-a-trailing-dot-or-space",
+  "firstPass": "killed",
+  "scenario": "vault-routes-refuse-git-and-obsidian-segment-aliases-and-write-nothing",
+  "check": "every refused path is a 400 path-escapes-the-vault-root on all three routes and leaves the vault's files exactly as they were -- expected [] got [\"PUT .git./hooks/pre-commit (trailing-dot alias): 200 ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "every refused path is a 400 path-escapes-the-vault-root on all three routes and leaves the vault's files exactly as they were -- expected [] got [\"PUT .git./hooks/pre-commit (trailing-dot alias): 200 ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "every refused path is a 400 path-escapes-the-vault-root on all three routes and leaves the vault's files exactly as they were -- expected [] got [\"PUT .git./hooks/pre-commit (trailing-dot alias): 200 ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m446-board-open-blocker-count-zero",
+  "firstPass": "killed",
+  "scenario": "e2e-board-hierarchy-rollups",
+  "check": "k1 reports one open blocker with its title -- expected [1,{\"id\":\"d04e8c90-60b6-4557-be6b-5f72eba1a336\",\"title\":\"blocker\"}] got [0,{\"id\":\"d04e8c90-60b6-4557-be6b-5f72eba1a336\",\"title\":\"blocker\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "k1 reports one open blocker with its title -- expected [1,{\"id\":\"a84cec1e-85f0-4843-9977-2fda0e190acb\",\"title\":\"blocker\"}] got [0,{\"id\":\"a84cec1e-85f0-4843-9977-2fda0e190acb\",\"title\":\"blocker\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "k1 reports one open blocker with its title -- expected [1,{\"id\":\"28e098d5-08c9-401c-8f86-5da5698599bd\",\"title\":\"blocker\"}] got [0,{\"id\":\"28e098d5-08c9-401c-8f86-5da5698599bd\",\"title\":\"blocker\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1555-memory-control-byte-class-includes-tab-and-newline",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-write-refuses-control-bytes-in-every-free-text-field-and-keeps-tabs-and-newlines",
+  "check": "(6) tab, newline and carriage return are ordinary text and the note is written -- expected [\"\",\"line one\\nline two\\ttabbed\\rcr\"] got [\"project memory \\\"text\\\" contains a rejected C0 control byte at ch",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) tab, newline and carriage return are ordinary text and the note is written -- expected [\"\",\"line one\\nline two\\ttabbed\\rcr\"] got [\"project memory \\\"text\\\" contains a rejected C0 control byte at ch",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) tab, newline and carriage return are ordinary text and the note is written -- expected [\"\",\"line one\\nline two\\ttabbed\\rcr\"] got [\"project memory \\\"text\\\" contains a rejected C0 control byte at ch",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1062-cli-stop-does-not-collapse-doubled-separators",
+  "firstPass": "killed",
+  "scenario": "cli-stop-identifies-a-daemon-launched-through-a-cmd-shim",
+  "check": "loom stop identifies the shim-launched stand-in and does not refuse it as unverified -- loom: the daemon rejected our stop credential (401) — falling back to a signal. On Windows this means a HARD kil",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "loom stop identifies the shim-launched stand-in and does not refuse it as unverified -- loom: the daemon rejected our stop credential (401) — falling back to a signal. On Windows this means a HARD kil",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "loom stop identifies the shim-launched stand-in and does not refuse it as unverified -- loom: the daemon rejected our stop credential (401) — falling back to a signal. On Windows this means a HARD kil",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1112-reserved-slug-accepted",
+  "firstPass": "killed",
+  "scenario": "rest-agent-credential-grants-are-validated-at-write-time",
+  "check": "(0/2c) the reserved built-in slug browser-testing is refused 400 with the reserved-slug text -- expected [400,{\"error\":\"capabilities may not name a reserved builtin slug (browser-testing, document-con",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(0/2c) the reserved built-in slug browser-testing is refused 400 with the reserved-slug text -- expected [400,{\"error\":\"capabilities may not name a reserved builtin slug (browser-testing, document-con",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(0/2c) the reserved built-in slug browser-testing is refused 400 with the reserved-slug text -- expected [400,{\"error\":\"capabilities may not name a reserved builtin slug (browser-testing, document-con",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1842-board-delta-never-reports-a-created-card",
+  "firstPass": "killed",
+  "scenario": "pty-idle-nudge-digests-the-board-since-the-managers-own-last-read",
+  "check": "the manager that read is told one card was created since its read, naming it -- [loom:idle] You've been idle ~0 min with no live workers and 2 actionable task(s): 89c2c2a5 feat(judge): first card of t",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager that read is told one card was created since its read, naming it -- [loom:idle] You've been idle ~0 min with no live workers and 2 actionable task(s): 63b03762 feat(judge): first card of t",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager that read is told one card was created since its read, naming it -- [loom:idle] You've been idle ~0 min with no live workers and 2 actionable task(s): 2261d421 feat(judge): first card of t",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m92-drain-merges-across-senders",
+  "firstPass": "killed",
+  "scenario": "worker-message-drain-sender-and-bounds",
+  "check": "the human's message is never fused into the manager's turns -- [\"[loom:from-manager]m1────────[loom:from-manager]m2────────[loom:from-manager]m3────────[loom:from-manager]m4────────[loom:from-manager]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the human's message is never fused into the manager's turns -- [\"[loom:from-manager]m1────────[loom:from-manager]m2────────[loom:from-manager]m3────────[loom:from-manager]m4────────[loom:from-manager]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the human's message is never fused into the manager's turns -- [\"[loom:from-manager]m1────────[loom:from-manager]m2────────[loom:from-manager]m3────────[loom:from-manager]m4────────[loom:from-manager]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m662-skill-guard-misses-flow-mapping-keys",
+  "firstPass": "killed",
+  "scenario": "mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup",
+  "check": "the Lead's skill_write [allowed-tools in a flow-mapping frontmatter] is refused naming allowed-tools -- {\"error\":\"skill_write/skill_edit refused: this content carries frontmatter syntax this detector ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's skill_write [allowed-tools in a flow-mapping frontmatter] is refused naming allowed-tools -- {\"error\":\"skill_write/skill_edit refused: this content carries frontmatter syntax this detector ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's skill_write [allowed-tools in a flow-mapping frontmatter] is refused naming allowed-tools -- {\"error\":\"skill_write/skill_edit refused: this content carries frontmatter syntax this detector ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m676-vault-path-alias-allowed",
+  "firstPass": "killed",
+  "scenario": "mcp-vault-path-never-aliases-or-contains-a-code-repo",
+  "check": "create with vaultPath equal to repoPath is refused as an alias -- 201 {\"id\":\"1bc8d928-cf62-4847-8b73-401310e83f17\",\"name\":\"vp-20500-mwosu0i9-1\",\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-NXyPtZ\",\"v",
+  "error": "Error: agent create failed 404: {\"error\":\"project not found\"} |     at Ctx.agent (fil<repo>/judge/lib/runner.mjs:91:33) |     at process.processTicksAndRejections (node:internal/process/task_queues:10",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "create with vaultPath equal to repoPath is refused as an alias -- 201 {\"id\":\"8bedac76-a23c-419f-b757-70a444310c85\",\"name\":\"vp-23956-mwosu9kv-1\",\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-an1F0k\",\"v",
+     "error": "Error: agent create failed 404: {\"error\":\"project not found\"} |     at Ctx.agent (fil<repo>/judge/lib/runner.mjs:91:33) |     at process.processTicksAndRejections (node:internal/process/task_queues:10"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "create with vaultPath equal to repoPath is refused as an alias -- 201 {\"id\":\"1a4b3c7a-192b-40a6-b81f-3bc4374e8e20\",\"name\":\"vp-19512-mwosuiph-1\",\"repoPath\":\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-MQ70ui\",\"v",
+     "error": "Error: agent create failed 404: {\"error\":\"project not found\"} |     at Ctx.agent (fil<repo>/judge/lib/runner.mjs:91:33) |     at process.processTicksAndRejections (node:internal/process/task_queues:10"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1647-card-create-keeps-control-bytes-in-the-title",
+  "firstPass": "killed",
+  "scenario": "db-control-bytes-in-card-and-agent-text-are-stripped-at-the-write-and-the-title-guards-see-the-stripped-title",
+  "check": "a card created over REST has ESC stripped from its title and C1 from its body -- expected [\"BadTitle\",\"Bad  Body\"] got [\"Bad\\u001bTitle\",\"Bad  Body\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a card created over REST has ESC stripped from its title and C1 from its body -- expected [\"BadTitle\",\"Bad  Body\"] got [\"Bad\\u001bTitle\",\"Bad  Body\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a card created over REST has ESC stripped from its title and C1 from its body -- expected [\"BadTitle\",\"Bad  Body\"] got [\"Bad\\u001bTitle\",\"Bad  Body\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1135-env-var-prefix-match-is-a-substring-match",
+  "firstPass": "killed",
+  "scenario": "rest-credential-ask-validates-its-env-var-name-and-provision-target",
+  "check": "all 17 names that merely contain a reserved word, or are a documented exact-name carve-out, are accepted -- expected [] got [\"MY_ANTHROPIC_PARTNER_TOKEN: {\\\"error\\\":\\\"envVar \\\\\\\"MY_ANTHROPIC_PARTNER_T",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "all 17 names that merely contain a reserved word, or are a documented exact-name carve-out, are accepted -- expected [] got [\"MY_ANTHROPIC_PARTNER_TOKEN: {\\\"error\\\":\\\"envVar \\\\\\\"MY_ANTHROPIC_PARTNER_T",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "all 17 names that merely contain a reserved word, or are a documented exact-name carve-out, are accepted -- expected [] got [\"MY_ANTHROPIC_PARTNER_TOKEN: {\\\"error\\\":\\\"envVar \\\\\\\"MY_ANTHROPIC_PARTNER_T",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m44-capability-reserved-slug-allowed",
+  "firstPass": "killed",
+  "scenario": "capability-catalog-crud",
+  "check": "a builtin slug is reserved -- expected {\"error\":\"slug 'playwright' is reserved for a builtin capability\"} got {\"id\":\"7fc3c9a0-82ce-44f1-aca2-f4f9d0b3600b\",\"slug\":\"playwright\",\"name\":\"Judge cap\",\"descr",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a builtin slug is reserved -- expected {\"error\":\"slug 'playwright' is reserved for a builtin capability\"} got {\"id\":\"987fe36d-b8e2-4766-a025-3258b5b15ef0\",\"slug\":\"playwright\",\"name\":\"Judge cap\",\"descr",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a builtin slug is reserved -- expected {\"error\":\"slug 'playwright' is reserved for a builtin capability\"} got {\"id\":\"4ed1dba0-a02c-40e3-8602-3aeb839e7e8a\",\"slug\":\"playwright\",\"name\":\"Judge cap\",\"descr",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m452-connection-plain-http-opt-in-not-reported",
+  "firstPass": "killed",
+  "scenario": "e2e-connections-api-key-header-and-host-rules",
+  "check": "the opt-in is stored -- expected true got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the opt-in is stored -- expected true got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the opt-in is stored -- expected true got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m454-profile-codex-with-restricted-tools-accepted",
+  "firstPass": "killed",
+  "scenario": "e2e-profile-harness-persistence",
+  "check": "restrictedTools on a codex profile -> HTTP 400 -- got 200: {\"id\":\"7e39ead1-4369-4657-a5e2-0adc5aff7b9d\",\"name\":\"prof-23960-mwosyv41-1\",\"role\":null,\"description\":\"partial\",\"allowDelta\":[],\"skills\":null",
+  "error": "TypeError: Cannot read properties of undefined (reading 'startsWith') |     at Object.run (fil<repo>/judge/scenarios/e2e-profiles.mjs:62:61) |     at process.processTicksAndRejections (node:internal/p",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "restrictedTools on a codex profile -> HTTP 400 -- got 200: {\"id\":\"cf88953f-8436-4bbd-8cb5-3e6e4722b4af\",\"name\":\"prof-18856-mwosywnz-1\",\"role\":null,\"description\":\"partial\",\"allowDelta\":[],\"skills\":null",
+     "error": "TypeError: Cannot read properties of undefined (reading 'startsWith') |     at Object.run (fil<repo>/judge/scenarios/e2e-profiles.mjs:62:61) |     at process.processTicksAndRejections (node:internal/p"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "restrictedTools on a codex profile -> HTTP 400 -- got 200: {\"id\":\"8764754f-e53a-46f2-8064-684b31ab7736\",\"name\":\"prof-11520-mwosyyfd-1\",\"role\":null,\"description\":\"partial\",\"allowDelta\":[],\"skills\":null",
+     "error": "TypeError: Cannot read properties of undefined (reading 'startsWith') |     at Object.run (fil<repo>/judge/scenarios/e2e-profiles.mjs:62:61) |     at process.processTicksAndRejections (node:internal/p"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m763-worker-not-pinned-out-of-the-stored-mode",
+  "firstPass": "killed",
+  "scenario": "mcp-session-boot-reflects-the-project-permission-mode-and-role-pins",
+  "check": "a worker spawned by a manager in the same plan project is pinned to the unattended auto mode instead -- expected \"auto\" got \"plan\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a worker spawned by a manager in the same plan project is pinned to the unattended auto mode instead -- expected \"auto\" got \"plan\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a worker spawned by a manager in the same plan project is pinned to the unattended auto mode instead -- expected \"auto\" got \"plan\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1670-the-new-conversation-marker-is-not-recorded",
+  "firstPass": "killed",
+  "scenario": "db-companion-command-acks-are-not-history-except-the-new-conversation-marker",
+  "check": "the /new marker is stored as a companion row -- []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the /new marker is stored as a companion row -- []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the /new marker is stored as a companion row -- []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m233-refusal-wording-drops-the-no-mutation-promise",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-raise-refuse-and-clear",
+  "check": "the manager is told the squash's reason, then the standing refusal -- [loom:merge-rejected] worker ab0bc9ff-874e-4807-8cfe-81dc7ca1294f (task 01b91166-7a75-419d-9b6f-9e1420f8330e) [op 4e70f147-a3fe-4c",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager is told the squash's reason, then the standing refusal -- [loom:merge-rejected] worker e2e7d888-a7e6-43b0-8b36-5f6a4e799254 (task 6728e931-32ef-4ff1-b0ca-de59468661be) [op a838cbba-e0e7-4d",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager is told the squash's reason, then the standing refusal -- [loom:merge-rejected] worker 75f69ed4-1e62-41a0-a4c1-ca44f7055102 (task 17206115-fcdc-4fc6-88ec-286837180538) [op 3df7efa5-e215-4a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1513-idle-report-ignores-the-status-alias",
+  "firstPass": "killed",
+  "scenario": "mcp-tool-argument-aliases-resolve-with-the-canonical-name-winning",
+  "check": "idle_report with the status alias records -- {\"error\":\"state (or status) is required\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "idle_report with the status alias records -- {\"error\":\"state (or status) is required\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "idle_report with the status alias records -- {\"error\":\"state (or status) is required\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1382-event-trigger-list-hides-the-disabled",
+  "firstPass": "killed",
+  "scenario": "db-event-triggers-keep-their-scope-and-target-and-list-edit-and-delete-them",
+  "check": "the list holds the enabled and the disabled triggers alike -- expected [true,true,true] got [true,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the list holds the enabled and the disabled triggers alike -- expected [true,true,true] got [true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the list holds the enabled and the disabled triggers alike -- expected [true,true,true] got [true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1631-agent-name-scope-forgets-the-existing-agents",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-reseed-never-mints-a-name-or-slug-twin-and-never-brings-back-platform",
+  "check": "a slug twin of Platform (Platform!) is refused while the Platform agent exists -> HTTP 400 -- got 201: {\"id\":\"d74e2789-c22d-47b0-82f5-acce843a77d0\",\"projectId\":\"6ed09cc7-0e6a-4a45-a725-fec4a87312ea\",\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a slug twin of Platform (Platform!) is refused while the Platform agent exists -> HTTP 400 -- got 201: {\"id\":\"966af069-a5df-4886-be54-232a66ed6e14\",\"projectId\":\"f4d750d4-673a-43c1-beca-9a9e6d32975a\",\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a slug twin of Platform (Platform!) is refused while the Platform agent exists -> HTTP 400 -- got 201: {\"id\":\"24de76d6-5f43-4452-b909-adea8c02693a\",\"projectId\":\"0c6e4aff-aa3c-417e-8f68-bc54efdf57cb\",\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1448-operational-check-ignores-the-home-and-its-ancestors",
+  "firstPass": "killed",
+  "scenario": "vault-routes-refuse-an-operational-directory-and-its-ancestors-and-create-no-git",
+  "check": "every operational vault is refused alike on all three routes with nothing written and no repository created -- expected [] got [\"an ancestor of the home: PUT answered 200 {\\\"ok\\\":true,\\\"path\\\":\\\"notes",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "every operational vault is refused alike on all three routes with nothing written and no repository created -- expected [] got [\"an ancestor of the home: PUT answered 200 {\\\"ok\\\":true,\\\"path\\\":\\\"notes",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "every operational vault is refused alike on all three routes with nothing written and no repository created -- expected [] got [\"an ancestor of the home: PUT answered 200 {\\\"ok\\\":true,\\\"path\\\":\\\"notes",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m445-board-child-done-never-counted",
+  "firstPass": "killed",
+  "scenario": "e2e-board-hierarchy-rollups",
+  "check": "epic rollup counts 2 children, 1 done -- expected [2,1] got [2,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "epic rollup counts 2 children, 1 done -- expected [2,1] got [2,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "epic rollup counts 2 children, 1 done -- expected [2,1] got [2,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m788-wake-echo-drops-the-local-wake-time",
+  "firstPass": "killed",
+  "scenario": "mcp-wake-me-echoes-the-server-clock",
+  "check": "it adds a non-empty local rendering of the wake time -- {\"wakeId\":\"9f4f600c-9621-4682-82b5-f704e98ff4e1\",\"wakeAt\":\"2026-11-20T10:20:06.520Z\",\"now\":\"2026-11-20T10:18:06.521Z\",\"nowLocal\":\"20.11.2026, 11",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it adds a non-empty local rendering of the wake time -- {\"wakeId\":\"611bed42-0b4e-4a97-b037-71d03ab4099f\",\"wakeAt\":\"2026-11-20T10:20:13.516Z\",\"now\":\"2026-11-20T10:18:13.517Z\",\"nowLocal\":\"20.11.2026, 11",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it adds a non-empty local rendering of the wake time -- {\"wakeId\":\"e7549b5d-1ab8-4c8d-ba15-f11f8fe0159a\",\"wakeAt\":\"2026-11-20T10:20:20.478Z\",\"now\":\"2026-11-20T10:18:20.479Z\",\"nowLocal\":\"20.11.2026, 11",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ },
+ {
+  "id": "m1607-reserved-flag-alone-no-longer-bars-a-manager",
+  "firstPass": "killed",
+  "scenario": "db-manager-session-is-refused-in-a-reserved-project-or-one-in-the-home-path-and-other-roles-are-not",
+  "check": "(reserved, drifted repo) an explicit manager spawn: refused as a 500 naming the manager bar and \"reserved/system project\", with no session row and no engine -- expected [500,true,[true],0,0] got [200,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(reserved, drifted repo) an explicit manager spawn: refused as a 500 naming the manager bar and \"reserved/system project\", with no session row and no engine -- expected [500,true,[true],0,0] got [200,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(reserved, drifted repo) an explicit manager spawn: refused as a 500 naming the manager bar and \"reserved/system project\", with no session row and no engine -- expected [500,true,[true],0,0] got [200,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9d195ffc73ec3846154c1920996a42561e77284f",
+  "judgeDirty": false
+ }
+]

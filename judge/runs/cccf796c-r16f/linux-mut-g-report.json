@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3558-a-landing-writes-no-worker-branch",
+  "firstPass": "killed",
+  "scenario": "db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed",
+  "check": "it wrote a row with the squash commit, the worker's head and its branch beside the untouched old rows -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"0000000000000000000000000000000000000000\",\"worker_landed_tip\":null,\"worker_branch\":null},{\"tip\":\"22222222222222222222222222222222222",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it wrote a row with the squash commit, the worker's head and its branch beside the untouched old rows -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"0000000000000000000000000000000000000000\",\"worker_landed_tip\":null,\"worker_branch\":null},{\"tip\":\"22222222222222222222222222222222222",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it wrote a row with the squash commit, the worker's head and its branch beside the untouched old rows -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"0000000000000000000000000000000000000000\",\"worker_landed_tip\":null,\"worker_branch\":null},{\"tip\":\"22222222222222222222222222222222222",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T00:27:28.286Z"
+ },
+ {
+  "id": "m3559-a-clean-boot-over-a-stored-watermark-does-not-store",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing",
+  "check": "a human commit made while down files nothing at boot and the watermark moves to it -- expected [0,\"929ccdf1c5c4b116d96118329c2020d442af8297\"] got [0,\"6df5827485d0dd676df169fdd565529e6e831567\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a human commit made while down files nothing at boot and the watermark moves to it -- expected [0,\"150ad749c84edf5e7793f9dfebc7535613ac480e\"] got [0,\"e6003c23c9fe534f66d49e239c541aaab2726a56\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a human commit made while down files nothing at boot and the watermark moves to it -- expected [0,\"79ca145d003e151eafc3e145be0c5927e2b92911\"] got [0,\"2b0ebc82699098efd6ee7743d69a75318c17f0d0\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T00:27:28.286Z"
+ }
+]

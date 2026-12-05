@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=2967652KB min=524288KB waited=0s at 2026-12-04T12:25:56.859Z
+# mutants, group hook, tree of commit 701d4e994ea26a393d04b8c37301f933cec142e1 (each line: one seeded source edit in the box copy, cargo test -p loom-gateway --lib <filter>, edit restored; rc=101 with failing=[...] is RED)
+MUTANT handler-hands-off-inline rc=101 did-not-compile=0 failing=[hook::tests::the_handler_answers_without_handing_anything_to_the_consumer_and_the_drain_hands_off_in_arrival_order,hook::tests::the_hook_route_needs_no_loopback_secret_and_takes_a_valid_hook_without_one,hook::tests::a_peer_that_is_not_loopback_is_refused_before_the_token_is_read_and_queues_nothing,hook::tests::a_real_hook_is_queued_whatever_its_text_spells_and_only_a_poisoned_key_is_refused,]
+MUTANT loopback-refusal-removed rc=101 did-not-compile=0 failing=[hook::tests::a_peer_that_is_not_loopback_is_refused_before_the_token_is_read_and_queues_nothing,]
+MUTANT unknown-peer-allowed rc=101 did-not-compile=0 failing=[hook::tests::a_peer_that_is_not_loopback_is_refused_before_the_token_is_read_and_queues_nothing,]
+MUTANT unhealthy-never-signalled rc=101 did-not-compile=0 failing=[hook::tests::a_session_that_floods_never_delays_the_refusal_of_anyone_but_itself,]
+MUTANT token-check-skipped rc=101 did-not-compile=0 failing=[hook::tests::a_missing_wrong_or_malformed_token_is_refused_and_queues_nothing,hook::tests::a_real_hook_is_queued_whatever_its_text_spells_and_only_a_poisoned_key_is_refused,hook::tests::the_body_is_read_the_way_fastify_reads_it,]
+MUTANT panic-not-caught rc=101 did-not-compile=0 failing=[hook::tests::a_consumer_that_panics_loses_that_hook_and_the_queue_keeps_draining,]
+MUTANT panics-not-counted rc=101 did-not-compile=0 failing=[hook::tests::a_consumer_that_panics_loses_that_hook_and_the_queue_keeps_draining,]
+MUTANT token-compared-with-an-equality-operator rc=101 did-not-compile=0 failing=[hook::tests::the_token_comparison_goes_through_ct_eq_and_never_through_an_equality_operator,]
+MUTANT empty-tokens-match rc=101 did-not-compile=0 failing=[hook::tests::tokens_match_only_an_equal_non_empty_pair,]
+MUTANT rejection-log-ungated rc=101 did-not-compile=0 failing=[hook::tests::the_rejection_log_passes_once_a_minute,]
+MUTANTS-DONE
+EXIT=0

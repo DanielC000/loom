@@ -1,0 +1,104 @@
+[shard 0]         b1-db-r2-landing.mjs:30<-runner.mjs:280 worker_merge_confirm: answered 6091ms
+[shard 0]         b1-db-r2-landing.mjs:40<-runner.mjs:280 worker_merge_confirm: answered 5528ms
+[shard 1]         b1-fsgit-r1-refusals.mjs:147<-runner.mjs:280 merge_batch: answered 9565ms
+[shard 1]         b1-git-vault-spill-survivors.mjs:105<-runner.mjs:280 worker_merge_confirm: answered 4218ms
+[shard 0]         b1-fsgit-r4-batch.mjs:13<-b1-fsgit-r4-batch.mjs:96 merge_batch: went pending (op 9dad894f-164d-4dd2-b91b-435f1a5cc191) 12804ms
+[shard 0]         b1-fsgit-r5-forkbatch.mjs:26<-runner.mjs:280 merge_batch: answered 9189ms
+[shard 0]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:135 merge_batch: went pending (op 32217f79-de7b-48a1-87ff-572ab07f982f) 12606ms
+[shard 0]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:135 merge_batch: answered 9648ms
+[shard 0]         b1-idle-r6-merge.mjs:21<-runner.mjs:280 worker_merge_confirm: went pending (op 9073c6db-6650-460f-8574-d5845ffc3de0) 12115ms
+[shard 0]         b1-pty-r3-merge.mjs:111<-runner.mjs:280 worker_merge_confirm: answered 3937ms
+[shard 0]         b1-pty-r3-merge.mjs:115<-runner.mjs:280 worker_merge_confirm: answered 3436ms
+[shard 0]         b1-pty-r3-merge.mjs:121<-runner.mjs:280 worker_merge_confirm: answered 3860ms
+[shard 0]         merge-hardening.mjs:16<-merge-hardening.mjs:23 worker_merge_confirm: answered 4057ms
+[shard 0]         merge-hardening.mjs:16<-merge-hardening.mjs:29 worker_merge_confirm: answered 4630ms
+[shard 0]         seq-gates.mjs:164<-seq-gates.mjs:71 worker_merge_confirm: answered 9672ms
+[shard 0]         seq-gates.mjs:164<-seq-gates.mjs:71 worker_merge_confirm: answered 9507ms
+[shard 1]         b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:34 merge_batch: answered 10998ms
+[shard 0]         b1-db-r13-batch.mjs:30<-runner.mjs:280 merge_batch: went pending (op cc905bda-ba6e-425a-8b7a-bf7926c76edf) 12568ms
+[shard 0]         b1-db-r13-batch.mjs:47<-runner.mjs:280 merge_batch: went pending (op 094c9f69-b029-4ca7-85e6-020ab914f233) 12963ms
+[shard 1]         b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:44 merge_batch: went pending (op e55bd238-59d9-420b-aa64-649aacab9a7a) 12841ms
+[shard 1]         b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:52 merge_batch: answered 8242ms
+[shard 0]         b1-db-r2-landing.mjs:62<-runner.mjs:280 worker_merge_confirm: answered 3597ms
+[shard 1]         b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:56 merge_batch: answered 8376ms
+[shard 0]         b1-db-r2-landing.mjs:72<-runner.mjs:280 merge_batch: answered 8150ms
+[shard 1]         b1-fsgit-r1-refusals.mjs:171<-runner.mjs:280 merge_batch: answered 4856ms
+[shard 1]         b1-fsgit-r1-refusals.mjs:179<-runner.mjs:280 merge_batch: answered 159ms
+[shard 1]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:46 merge_batch: answered 6341ms
+[shard 1]         b1-git-vault-spill-survivors.mjs:116<-runner.mjs:280 worker_merge_confirm: answered 4913ms
+[shard 0]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:150 merge_batch: answered 6587ms
+[shard 1]         b1-mcp-r1-manager.mjs:234<-runner.mjs:280 worker_merge_confirm: answered 12ms
+[shard 1]         b1-mcp-r1-manager.mjs:236<-runner.mjs:280 merge_batch: answered 14ms
+[shard 0]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:165 merge_batch: answered 6872ms
+[shard 1]         merge-quarantine.mjs:274<-runner.mjs:280 merge_batch: answered 1058ms
+[shard 1]         merge-quarantine.mjs:280<-runner.mjs:280 merge_batch: answered 7484ms
+[shard 0]         b1-merge.mjs:110<-runner.mjs:280 worker_merge_confirm: answered 5606ms
+[shard 0]         b1-merge.mjs:112<-runner.mjs:280 merge_batch: answered 8869ms
+[shard 0]         b1-merge.mjs:125<-runner.mjs:280 merge_batch: answered 11663ms
+[shard 0]         merge-hardening.mjs:60<-runner.mjs:280 worker_merge_confirm: answered 4073ms
+[shard 1]         b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:67 merge_batch: answered 10541ms
+[shard 0]         b1-db-r13-batch.mjs:10<-b1-db-r13-batch.mjs:64 merge_batch: went pending (op 9f8ccc76-39e8-4e77-913f-859912871a0d) 12644ms
+[shard 0]         b1-db-r13-batch.mjs:10<-b1-db-r13-batch.mjs:70 merge_batch: answered 4195ms
+[shard 1]         b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:74 merge_batch: answered 8771ms
+[shard 0]         b1-db-r6-killedit.mjs:95<-runner.mjs:280 worker_merge_confirm: answered 6530ms
+[shard 1]         b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:79 merge_batch: answered 823ms
+[shard 1]         b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:82 merge_batch: answered 9366ms
+[shard 0]         b1-fsgit-r2-landing.mjs:77<-runner.mjs:280 worker_merge_confirm: answered 2380ms
+[shard 0]         fsgit.mjs:66<-b1-fsgit-r4-gatetip.mjs:39 worker_merge_confirm: answered 7905ms
+[shard 0]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:23 merge_batch: answered 8344ms
+[shard 1]         fsgit.mjs:66<-b1-fsgit-r4-verdicts.mjs:109 worker_merge_confirm: answered 131ms
+[shard 1]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:66 merge_batch: answered 8033ms
+[shard 1]         b1-idle-r2-parks.mjs:92<-runner.mjs:280 worker_merge_confirm: went pending (op 2197feb3-4742-40f3-b55f-2775854005d4) 12143ms
+[shard 0]         b1-merge.mjs:149<-runner.mjs:280 merge_batch: answered 9248ms
+[shard 0]         b1-merge.mjs:157<-runner.mjs:280 merge_batch: answered 9025ms
+[shard 0]         b1-merge.mjs:169<-runner.mjs:280 merge_batch: answered 12177ms
+[shard 0]         b1-merge.mjs:178<-runner.mjs:280 merge_batch: went pending (op 4c9ef22d-b0c2-4b57-9de6-c6853fc2b3a2) 12455ms
+[shard 1]         orch-worker-tools.mjs:173<-runner.mjs:280 merge_batch: answered 9184ms
+[shard 0]         b1-reach.mjs:270<-runner.mjs:280 worker_merge_confirm: went pending (op 0688e7cb-79d6-45ff-a7b9-7488d8a3668e) 12114ms
+[shard 0]         merge-quarantine.mjs:132<-runner.mjs:280 merge_batch: answered 1823ms
+[shard 0]         fsgit.mjs:66<-b1-fsgit-r4-gatetip.mjs:60 worker_merge_confirm: answered 5184ms
+[shard 1]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:92 merge_batch: answered 6207ms
+[shard 1]         b1-fsgit-r5-latelanding.mjs:96<-runner.mjs:280 merge_batch: answered 203ms
+[shard 1]         b1-fsgit-r5-latelanding.mjs:101<-runner.mjs:280 merge_batch: answered 255ms
+[shard 0]         fsgit.mjs:66<-b1-fsgit-r4-gatetip.mjs:84 worker_merge_confirm: answered 2806ms
+[shard 0]         fsgit.mjs:66<-b1-fsgit-r4-gatetip.mjs:86 worker_merge_confirm: answered 77ms
+[shard 0]         contract-landings.mjs:28<-runner.mjs:280 worker_merge_confirm: answered 5150ms
+[shard 0]         b1-db-r15-ffunverified.mjs:20<-runner.mjs:280 merge_batch: answered 6731ms
+[shard 0]         b1-db-r15-ffunverified.mjs:29<-runner.mjs:280 merge_batch: answered 6979ms
+[shard 1]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:67 merge_batch: answered 6340ms
+[shard 1]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:76 merge_batch: answered 6196ms
+[shard 0]         fsgit.mjs:66<-b1-fsgit-r4-verdicts.mjs:121 worker_merge_confirm: answered 5245ms
+[shard 0]         b1-db-r8-merge.mjs:26<-runner.mjs:280 worker_merge_confirm: answered 1532ms
+[shard 0]         b1-fsgit-r4-batch.mjs:13<-b1-fsgit-r4-batch.mjs:48 merge_batch: went pending (op 4c9066a7-b64f-4df5-be50-2f5d3afb0666) 12926ms
+[shard 1]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:81 merge_batch: answered 6367ms
+[shard 0]         b1-fsgit-r4-hold.mjs:12<-b1-fsgit-r4-hold.mjs:25 merge_batch: answered 5910ms
+[shard 0]         b1-fsgit-r4-hold.mjs:12<-b1-fsgit-r4-hold.mjs:40 merge_batch: answered 7213ms
+[shard 1]         orch-worker-tools.mjs:257<-runner.mjs:280 worker_merge_confirm: answered 3706ms
+[shard 0]         contract.mjs:19<-contract-responses-orchestration.mjs:56 worker_merge_confirm: answered 4590ms
+[shard 0]         b1-fsgit-r1-refusals.mjs:210<-runner.mjs:280 merge_batch: answered 24ms
+[shard 0]         b1-fsgit-r1-refusals.mjs:223<-runner.mjs:280 merge_batch: answered 6664ms
+[shard 0]         fsgit.mjs:66<-b1-fsgit-r5-detached.mjs:39 worker_merge_confirm: answered 82ms
+[shard 0]         fsgit.mjs:66<-b1-fsgit-r5-detached.mjs:50 worker_merge_confirm: answered 3341ms
+[shard 1]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:49 merge_batch: answered 6390ms
+[shard 1]         b1-persistence-survivors.mjs:25<-b1-persistence-survivors.mjs:93 worker_merge_confirm: answered 4030ms
+[shard 1]         b1-persistence-survivors.mjs:25<-b1-persistence-survivors.mjs:102 worker_merge_confirm: answered 3761ms
+[shard 1]         b1-persistence-survivors.mjs:25<-b1-persistence-survivors.mjs:106 worker_merge_confirm: answered 3876ms
+[shard 1]         b1-idle-r2-parks.mjs:129<-runner.mjs:280 worker_merge_confirm: answered 9302ms
+[shard 1]         merge-quarantine.mjs:389<-runner.mjs:280 merge_batch: went pending (op 73a28627-a36a-437f-b748-a386423783f7) 13550ms
+[shard 1]         merge-quarantine.mjs:415<-runner.mjs:280 merge_batch: answered 1179ms
+[shard 1]         merge-quarantine.mjs:419<-runner.mjs:280 merge_batch: answered 10180ms
+[shard 0]         b1-fsgit-r1-refusals.mjs:94<-runner.mjs:280 merge_batch: answered 7412ms
+[shard 1]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:108 merge_batch: answered 6506ms
+[shard 1]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:122 merge_batch: answered 6170ms
+[shard 0]         b1-fsgit-r4-gatetip.mjs:129<-runner.mjs:280 worker_merge_confirm: answered 3024ms
+[shard 1]         orchestration.mjs:87<-runner.mjs:280 worker_merge_confirm: answered 3475ms
+[shard 0]         contract-landings.mjs:45<-runner.mjs:280 merge_batch: answered 6944ms
+[shard 1]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:87 merge_batch: answered 6798ms
+[shard 1]         b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:96 merge_batch: answered 6288ms
+[shard 1]         b1-persistence-survivors.mjs:67<-runner.mjs:280 worker_merge_confirm: answered 5291ms
+[shard 0]         b1-db-r8-merge.mjs:39<-runner.mjs:280 merge_batch: answered 6955ms
+[shard 0]         b1-fsgit-r2-landing.mjs:142<-runner.mjs:280 worker_merge_confirm: answered 1492ms
+[shard 1]         b1-idle-r5-purge.mjs:182<-runner.mjs:280 merge_batch: answered 6868ms
+[shard 1]         merge-quarantine.mjs:342<-runner.mjs:280 merge_batch: went pending (op 7d27f762-992d-425d-bec7-1f8fe54e4fda) 13803ms
+[shard 1]         merge-quarantine.mjs:367<-runner.mjs:280 merge_batch: answered 1092ms
+[shard 1]         merge-quarantine.mjs:373<-runner.mjs:280 merge_batch: answered 10297ms

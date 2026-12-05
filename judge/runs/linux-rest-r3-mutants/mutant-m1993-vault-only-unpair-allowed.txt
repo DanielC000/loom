@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  rest-vault-only-fact-is-stamped-at-creation-and-kept-through-a-git-init-or-a-nested-vault  a project created from a vault folder alone is stamped vaultOnly: it stays vault-only after the folder is git-initialised and when the folder is nested in a notes repository, so unbinding its vault path is refused 400 naming the vault-only project and changing nothing, while a repoPath-only rebind to a real repository answers 200 and clears the fact, a relocation of both paths together keeps it, and the Platform Lead's project_update clears it the same way  (9 checks, 5865ms)
+FAIL  rest-vault-only-pair-guard-runs-on-every-project-update-surface  a vaultPath-only move that would unpair a vault-only project is refused with the fact and path unchanged on the REST patch, the Platform Lead's, the Setup Assistant's and a manager's project_update, a repoPath-only rebind clears the fact on REST and on the Lead, a relocation of both paths keeps it on both, and a vaultPath-only move on a project that is not vault-only still succeeds  (8 checks, 17790ms)
+        x a vaultPath-only unpair is refused on REST, the Lead and the Setup Assistant, leaving the vault path and the fact alone -- expected [["(A1) REST",true,true,true],["(A2) lead",true,true,true],["(A4) setup",true,true,true]] got [["(A1) REST",false,false,true],["(A2) lead",false,false,true],["(A4) setup",false,false,true]]
+        x (A3) the manager's vaultPath-only unpair is refused naming the vault-only project, leaving the vault path and the fact alone -- expected [false,true,true,true] got [false,false,false,true]
+
+1/2 scenarios green (stopped at first red: --bail), 17 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:11177) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

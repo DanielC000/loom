@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=3717136KB min=2621440KB waited=1s at 2026-12-05T15:12:54.061Z
+linux-cargo: 3 passed, 0 failed, 0 ignored; failedTests=none; expectTests=an_ipv6_bind_host_is_dual_stack_so_an_ipv4_client_reaches_it,a_header_block_that_is_not_finished_in_10_seconds_is_cut; no problems
+windows-cargo: 3 passed, 0 failed, 0 ignored; failedTests=none; expectTests=an_ipv6_bind_host_is_dual_stack_so_an_ipv4_client_reaches_it,a_header_block_that_is_not_finished_in_10_seconds_is_cut; no problems
+all clean
+EXIT=0

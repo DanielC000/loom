@@ -1,0 +1,5 @@
+tree=t-1 tip 600a25c4 tree-sha b5f146666ddb762ab883be97eef875326baadd11; git version 2.34.1 node=v22.22.1; mutant m236-leaked-lock
+OK   m236-leaked-lock-never-removed  exit=1  killed (rule-3 confirmed) by merge-quarantine-leaked-index-lock-removed-and-retried: x the confirm was rejected as an ordinary merge failure, not a transient one or a quarantine -- expected ["93e02129-4a50-4b31-8790-500223c22159","merg  291s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

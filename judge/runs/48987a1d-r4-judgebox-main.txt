@@ -1,0 +1,179 @@
+RAM-GATE FreePhysicalMemory=2713860KB min=524288KB waited=0s at 2026-12-04T12:50:12.404Z
+RAM-GATE box MemAvailable=11312160kB min=6815744kB
+# card 48987a1d fix round 3, judgebox, fresh git archive of commit 59388956f2c91bc86ccbc802e1d6c2809b151335
+MemAvailable:   11329456 kB
+## cargo fmt --all -- --check
+FMT-EXIT=0
+## cargo clippy --workspace --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 21.44s
+CLIPPY-EXIT=0
+## cargo test --workspace
+     Running unittests src/lib.rs (target/debug/deps/loom-2661c5f1e8a102c4)
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (target/debug/deps/loom-3d7635b7c1600957)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/boot_order.rs (target/debug/deps/boot_order-3461719395773de2)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-c9df45a30027f520)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+     Running tests/gitignore.rs (target/debug/deps/gitignore-582dc90f113a7414)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/loom_authz-185255d569f3ed7d)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-e69728ea6484cc4b)
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-5dd6bc2579e91bce)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-1758eb6626dc60e9)
+test result: ok. 99 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.20s
+     Running tests/gateway.rs (target/debug/deps/gateway-2add353775c7d6cc)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+     Running unittests src/lib.rs (target/debug/deps/loom_keys-d2f3eac10ac8808b)
+test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/lib.rs (target/debug/deps/loom_mcp-3519da1548a138c6)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/loom_pty-be8033e7b87d2071)
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/containment.rs (target/debug/deps/containment-7d523ac202b3ee9f)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.27s
+     Running tests/windows_console_helper.rs (target/debug/deps/windows_console_helper-82d7a1ab2bd68309)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/windows_containment.rs (target/debug/deps/windows_containment-80e68578d1a36128)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/loom_store-1fb18c855382eecc)
+test result: ok. 347 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.96s
+     Running tests/two_process.rs (target/debug/deps/two_process-06dfe3d36a238fce)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+     Running unittests src/main.rs (target/debug/deps/xtask-2f33d1e4877bd5dc)
+test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+   Doc-tests loom
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_authz
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+   Doc-tests loom_contract
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_gateway
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_keys
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_mcp
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_pty
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_store
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+TEST-EXIT=0
+## cargo xtask ci (the lockfile is checked with --locked by xtask itself)
+xtask check: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+xtask ci: ok
+XTASK-EXIT=0
+## pnpm install --frozen-lockfile
+
+Done in 1.1s using pnpm v10.6.4
+INSTALL-EXIT=0
+## pnpm build (the reference daemon)
+@loom/web:stamp: fatal: not a git repository (or any of the parent directories): .git
+
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    28.388s 
+
+BUILD-EXIT=0
+## cargo build -p loom
+   Compiling loom v0.0.0 (<home>/loom-judge/r-48987a1d-r4f/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.10s
+## hook-compare: reference TS daemon against the Rust binary
+EQUAL   POST hook, invalid JSON
+        reference: 400 | application/json; charset=utf-8 | close | "{\"statusCode\":400,\"code\":\"FST_ERR_CTP_INVALID_JSON_BODY\",\"error\":\"Bad Request\",\"message\":\"Body is not valid JSON but content-type is set to 'application/json'\"}"
+EQUAL   POST hook, empty JSON body
+        reference: 400 | application/json; charset=utf-8 | close | "{\"statusCode\":400,\"code\":\"FST_ERR_CTP_EMPTY_JSON_BODY\",\"error\":\"Bad Request\",\"message\":\"Body cannot be empty when content-type is set to 'application/json'\"}"
+EQUAL   POST hook, __proto__ key
+        reference: 400 | application/json; charset=utf-8 | close | "{\"statusCode\":400,\"code\":\"FST_ERR_CTP_INVALID_JSON_BODY\",\"error\":\"Bad Request\",\"message\":\"Body is not valid JSON but content-type is set to 'application/json'\"}"
+EQUAL   POST hook, nested __proto__ key
+        reference: 400 | application/json; charset=utf-8 | close | "{\"statusCode\":400,\"code\":\"FST_ERR_CTP_INVALID_JSON_BODY\",\"error\":\"Bad Request\",\"message\":\"Body is not valid JSON but content-type is set to 'application/json'\"}"
+EQUAL   POST hook, constructor.prototype key
+        reference: 400 | application/json; charset=utf-8 | close | "{\"statusCode\":400,\"code\":\"FST_ERR_CTP_INVALID_JSON_BODY\",\"error\":\"Bad Request\",\"message\":\"Body is not valid JSON but content-type is set to 'application/json'\"}"
+EQUAL   POST hook, \u-escaped __proto__ key
+        reference: 400 | application/json; charset=utf-8 | close | "{\"statusCode\":400,\"code\":\"FST_ERR_CTP_INVALID_JSON_BODY\",\"error\":\"Bad Request\",\"message\":\"Body is not valid JSON but content-type is set to 'application/json'\"}"
+EQUAL   POST hook, __proto__ as a value
+        reference: 403 | text/plain; charset=utf-8 | - | "forbidden"
+EQUAL   POST hook, __proto__ as a tool pattern
+        reference: 403 | text/plain; charset=utf-8 | - | "forbidden"
+EQUAL   POST hook, constructor without prototype
+        reference: 403 | text/plain; charset=utf-8 | - | "forbidden"
+EQUAL   POST hook, lone high surrogate escape
+        reference: 403 | text/plain; charset=utf-8 | - | "forbidden"
+EQUAL   POST hook, lone low surrogate escape
+        reference: 403 | text/plain; charset=utf-8 | - | "forbidden"
+EQUAL   POST hook, escaped backslash before u
+        reference: 403 | text/plain; charset=utf-8 | - | "forbidden"
+EQUAL   POST hook, leading byte order mark
+        reference: 403 | text/plain; charset=utf-8 | - | "forbidden"
+EQUAL   POST hook, invalid UTF-8
+        reference: 400 | application/json; charset=utf-8 | close | "{\"statusCode\":400,\"code\":\"FST_ERR_CTP_INVALID_CONTENT_LENGTH\",\"error\":\"Bad Request\",\"message\":\"Request body size did not match Content-Length\"}"
+EQUAL   POST hook, malformed number past a double (empty fraction)
+        reference: 400 | application/json; charset=utf-8 | close | "{\"statusCode\":400,\"code\":\"FST_ERR_CTP_INVALID_JSON_BODY\",\"error\":\"Bad Request\",\"message\":\"Body is not valid JSON but content-type is set to 'application/json'\"}"
+EQUAL   POST hook, malformed number past a double (leading zero)
+        reference: 400 | application/json; charset=utf-8 | close | "{\"statusCode\":400,\"code\":\"FST_ERR_CTP_INVALID_JSON_BODY\",\"error\":\"Bad Request\",\"message\":\"Body is not valid JSON but content-type is set to 'application/json'\"}"
+EQUAL   POST hook, malformed number past a double (no integer part)
+        reference: 400 | application/json; charset=utf-8 | close | "{\"statusCode\":400,\"code\":\"FST_ERR_CTP_INVALID_JSON_BODY\",\"error\":\"Bad Request\",\"message\":\"Body is not valid JSON but content-type is set to 'application/json'\"}"
+EQUAL   POST hook, lone surrogate escape in a key
+        reference: 403 | text/plain; charset=utf-8 | - | "forbidden"
+EQUAL   POST hook, number past a double
+        reference: 403 | text/plain; charset=utf-8 | - | "forbidden"
+KNOWN   POST hook, nesting 200 deep
+        reference: 403 | text/plain; charset=utf-8 | - | "forbidden"
+        candidate: 400 | application/json; charset=utf-8 | close | "{\"statusCode\":400,\"code\":\"FST_ERR_CTP_INVALID_JSON_BODY\",\"error\":\"Bad Request\",\"message\":\"Body is not valid JSON but content-type is set to 'application/json'\"}"
+EQUAL   POST hook, text/plain
+        reference: 200 | application/json; charset=utf-8 | - | "{\"ok\":true}"
+EQUAL   POST hook, no content type, a body
+        reference: 415 | application/json; charset=utf-8 | - | "{\"statusCode\":415,\"code\":\"FST_ERR_CTP_INVALID_MEDIA_TYPE\",\"error\":\"Unsupported Media Type\",\"message\":\"Unsupported Media Type\"}"
+EQUAL   POST hook, no content type, no body
+        reference: 200 | application/json; charset=utf-8 | - | "{\"ok\":true}"
+EQUAL   POST hook, application/xml
+        reference: 415 | application/json; charset=utf-8 | - | "{\"statusCode\":415,\"code\":\"FST_ERR_CTP_INVALID_MEDIA_TYPE\",\"error\":\"Unsupported Media Type\",\"message\":\"Unsupported Media Type\"}"
+EQUAL   POST hook, invalid content type
+        reference: 415 | application/json; charset=utf-8 | - | "{\"statusCode\":415,\"code\":\"FST_ERR_CTP_INVALID_MEDIA_TYPE\",\"error\":\"Unsupported Media Type\",\"message\":\"Unsupported Media Type\"}"
+EQUAL   POST hook, null
+        reference: 200 | application/json; charset=utf-8 | - | "{\"ok\":true}"
+EQUAL   POST hook, empty object
+        reference: 200 | application/json; charset=utf-8 | - | "{\"ok\":true}"
+EQUAL   POST hook, session only
+        reference: 200 | application/json; charset=utf-8 | - | "{\"ok\":true}"
+EQUAL   POST hook, unknown session
+        reference: 403 | text/plain; charset=utf-8 | - | "forbidden"
+EQUAL   POST hook, unknown session, charset parameter
+        reference: 403 | text/plain; charset=utf-8 | - | "forbidden"
+EQUAL   POST hook, just under the limit
+        reference: 403 | text/plain; charset=utf-8 | - | "forbidden"
+EQUAL   POST hook, over the limit
+        reference: 413 | application/json; charset=utf-8 | close | "{\"statusCode\":413,\"code\":\"FST_ERR_CTP_BODY_TOO_LARGE\",\"error\":\"Payload Too Large\",\"message\":\"Request body is too large\"}"
+EQUAL   GET hook
+        reference: 404 | application/json; charset=utf-8 | - | "{\"error\":\"not found\"}"
+EQUAL   GET fleet, no upgrade
+        reference: 404 | - | - | ""
+EQUAL   HEAD fleet, no upgrade
+        reference: 500 | application/json; charset=utf-8 | close | ""
+EQUAL   upgrade, no key
+        reference: HTTP/1.1 400 Bad Request | text/html | close | - | "Missing or invalid Sec-WebSocket-Key header"
+EQUAL   upgrade, malformed key
+        reference: HTTP/1.1 400 Bad Request | text/html | close | - | "Missing or invalid Sec-WebSocket-Key header"
+EQUAL   upgrade, no version
+        reference: HTTP/1.1 400 Bad Request | text/html | close | 13, 8 | "Missing or invalid Sec-WebSocket-Version header"
+EQUAL   upgrade, unsupported version
+        reference: HTTP/1.1 400 Bad Request | text/html | close | 13, 8 | "Missing or invalid Sec-WebSocket-Version header"
+EQUAL   upgrade header without a connection upgrade
+        reference: HTTP/1.1 404 Not Found | - | close | - | ""
+EQUAL   connection upgrade without the websocket upgrade header
+        reference: HTTP/1.1 404 Not Found | - | - | - | ""
+EQUAL   connection upgrade with another upgrade header
+        reference: HTTP/1.1 400 Bad Request | text/html | close | - | "Invalid Upgrade header"
+KNOWN   upgrade, version 8
+        reference: HTTP/1.1 101 Switching Protocols | - | - | - | "�\u0013{\"t\":\"hello\",\"v\":1}"
+        candidate: HTTP/1.1 404 Not Found | - | - | - | ""
+hook-compare: 41 of 43 cases agree, 2 known deviations, 0 unexpected
+HOOK-COMPARE-EXIT=0
+EXIT=0

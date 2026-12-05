@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m2673-solo-landing-stamps-no-gate-op-id",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-gate-provenance-of-a-landed-card-names-the-gate-that-ran-or-the-skip-and-the-same-op-is-on-its-history-row",
+  "check": "(G) the op id is the merge's own -- expected \"df30faf0-fe96-4e81-b620-29bc7f4887b8\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) the op id is the merge's own -- expected \"ee934fea-19df-4dcd-9719-214ee672874e\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) the op id is the merge's own -- expected \"5a150e1e-93d4-442c-9c24-7cc2622c2f4f\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m1370-solo-landing-writes-no-started-marker",
+  "firstPass": "killed",
+  "scenario": "db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused",
+  "check": "exactly one merge_landing_started was written -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one merge_landing_started was written -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one merge_landing_started was written -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2166-a-batch-candidate-cut-from-another-lineage-is-not-set-aside-before-assembly",
+  "firstPass": "killed",
+  "scenario": "merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest",
+  "check": "(D) the stray is left to its own confirm with a reason naming the divergence, that recycling cannot clear it, and a fresh worker -- [{\"workerSessionId\":\"42483cc8-a48a-4ee3-a495-f36dd9e73c83\",\"reason\":\"loom/36985a70ddce: this worker's branch was cut from 1e8b5751, which is not an ancestor of the current batch lineage (782f8de2) — t",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(D) the stray is left to its own confirm with a reason naming the divergence, that recycling cannot clear it, and a fresh worker -- [{\"workerSessionId\":\"a45a4285-8ae4-4c46-8971-00040a41097d\",\"reason\":\"loom/afaaee062db5: this worker's branch was cut from 9ec36e2c, which is not an ancestor of the current batch lineage (e7f48c4d) — t",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(D) the stray is left to its own confirm with a reason naming the divergence, that recycling cannot clear it, and a fresh worker -- [{\"workerSessionId\":\"c3a64039-50e2-4825-a0d8-0866ee468d1c\",\"reason\":\"loom/d7bea577c64b: this worker's branch was cut from 6f39f01f, which is not an ancestor of the current batch lineage (8c204e35) — t",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m3040-a-batch-landing-no-longer-drops-the-landed-workers-queued-report-copies",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker",
+  "check": "(a) both landed workers' copies left the queue and the third worker's copy stayed -- expected [0,0,1] got [1,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) both landed workers' copies left the queue and the third worker's copy stayed -- expected [0,0,1] got [1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) both landed workers' copies left the queue and the third worker's copy stayed -- expected [0,0,1] got [1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ },
+ {
+  "id": "m2207-rejection-note-leaves-out-the-steps-line",
+  "firstPass": "killed",
+  "scenario": "pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note",
+  "check": "(A) the note carries the steps line and the untouched-canonical language, and no multi-match caveat -- [loom:merge-rejected] worker c11e5d9f-f6ab-448c-bb66-7e0b89f7ef93 (task 8ed14f26-5276-4a4b-8f52-4fa610ea11f2) [op 19a9d2b6-4cd4-49ae-8abc-b2f0be9ff148] — build gate failed (step: node -e \"console.log(",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the note carries the steps line and the untouched-canonical language, and no multi-match caveat -- [loom:merge-rejected] worker 34f200ff-fd2d-498a-82a5-6a8d5f24f3cb (task e3966278-709f-4639-b62e-11a4bb28c087) [op a181dfc7-e06e-4149-ada7-3313e257a9f6] — build gate failed (step: node -e \"console.log(",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the note carries the steps line and the untouched-canonical language, and no multi-match caveat -- [loom:merge-rejected] worker f7d47c13-2e47-4981-be2a-95a6afa87c90 (task b3bab198-4694-48ce-a4c7-0e5c05041a18) [op 94260c3f-4a52-4aeb-b112-aba75ea0dec7] — build gate failed (step: node -e \"console.log(",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "da2f80f5efee9b7843c200feb36eebc52d8f438e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T09:20:55.014Z"
+ }
+]

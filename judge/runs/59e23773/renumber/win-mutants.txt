@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=3516364KB min=2621440KB waited=0s at 2026-12-05T05:05:48.340Z
+OK   m4051-the-periodic-tick-recopies-an-archive-that-is-current  exit=1  killed (rule-3 confirmed) by periodic-snapshot-tick-leaves-an-archive-that-is-already-current-alone: x (no-op) the same tick left the current archive as it was -- expected "a sentinel the tick must not overwrite\n" got "{\"type\":\"user\",\"uuid\":\"6  87s
+OK   m4950-control-identity-sweep-fix-scenarios  exit=0  (control: must be green)  23s
+OK   m4951-mainline-trust-read-leaves-tier-1  exit=1  killed (rule-3 confirmed) by rest-remote-tier-wall-classifies-every-route: x every one of the 76 Tier-1 routes answers a caller with no token 401 with the token-required body -- expected [] got ["GET /api/projects/:id/mainlin  22s
+OK   m4952-a-tick-that-fires-every-hundred-milliseconds  exit=0  (no-op rewrite: must stay green)  12s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 1 no-op rewrite(s) 1 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

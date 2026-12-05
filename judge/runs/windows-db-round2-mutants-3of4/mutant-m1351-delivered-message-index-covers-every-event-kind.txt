@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-delivered-message-index-is-recreated-at-boot-once  the partial index over delivered message ids exists on a fresh DB, comes back at the next boot after it was dropped, and a further boot does not duplicate it  (3 checks, 4544ms)
+        x a fresh DB already has it, on the events table, over the message id and only for delivered rows -- expected [["orchestration_events",true,true]] got [["orchestration_events",true,false]]
+        x a DB that predates it gets it back at boot -- expected [["orchestration_events",true,true]] got [["orchestration_events",true,false]]
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped
+
+--- stderr ---
+(node:16512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

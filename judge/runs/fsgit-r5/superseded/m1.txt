@@ -1,0 +1,4 @@
+OK   m2155-a-dirty-worktree-is-finished-as-already-landed  exit=1  killed (rule-3 confirmed) by merge-confirm-never-finishes-an-already-landed-branch-whose-worktree-holds-an-uncommitted-file: x (C) a dirty worktree is not finished as already landed: refused, nothing filed -- expected [null,false,0] got ["already-landed",true,1]  159s
+OK   m2154-the-vault-root-comparison-reads-raw-strings  exit=1  killed (rule-3 confirmed) by vault-write-commits-when-the-vault-folder-is-spelled-another-way-and-still-backs-off-for-a-real-subfolder: x (extended-length) the note is written and committed, with no refusal reason -- expected [true,true,null,true] got [true,false,null,false]  19s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,3 @@
+OK   m2284-a-recycled-session-with-a-successor-is-reconciled-as-a-dead-successor  exit=1  killed (rule-3 confirmed) by db-a-a-manager-recycled-twice-before-its-successor-started-keeps-the-link-of-the-middle-manager: x the middle manager is still recycled from the first and the last from the middle -- expected ["1869cbff-e79a-4cc0-aa8d-9440c96a15c8","171c9cbd-34e6-  55s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,9 @@
+RAM-GATE MemAvailable=7455868KB min=2621440KB waited=0s at 2026-12-02T16:01:18.081Z
+OK   m4145-mentions-are-not-capped  exit=1  killed (rule-3 confirmed) by mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path: x (9) a note citing twelve shared cards lists the first ten, in text order, and says it was cut: mentions, whole -- expected [[{"kind":"card","id":"bc  43s
+OK   m4146-a-hex-run-longer-than-eight-yields-a-card-candidate  exit=1  killed (rule-3 confirmed) by mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path: x (8) an eight-hex prefix inside a longer hex run is not a card mention: mentions, whole -- expected [[],false] got [[{"kind":"card","id":"bfc4b7cd"}]  26s
+OK   m4147-a-card-id-keeps-its-case  exit=1  killed (rule-3 confirmed) by mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path: x (8) an uppercase id is the same card, listed lowercase: mentions, whole -- expected [[{"kind":"card","id":"7c4f5c67"}],false] got [[],false]  26s
+OK   m4148-a-worker-can-be-recycled-twice  exit=1  killed (rule-3 confirmed) by mcp-a-second-worker-recycle-of-the-same-worker-is-refused-and-spawns-nothing: x (2) the second recycle is refused with the already-recycled reason, whole -- expected "this worker has already been recycled — its successor is live  130s
+OK   m4149-a-manager-can-be-recycled-twice  exit=1  killed (rule-3 confirmed) by mcp-a-second-recycle-me-of-the-same-manager-is-refused-and-spawns-nothing: x (4) the second recycle_me is refused with the already-recycled reason, whole -- expected "this manager has already been recycled — its successor is   42s
+
+5/5 mutants killed (rule-3 confirmed) [5 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

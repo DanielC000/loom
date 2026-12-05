@@ -1,0 +1,5 @@
+tree=t-1 tip 600a25c4 tree-sha b5f146666ddb762ab883be97eef875326baadd11; git version 2.34.1 node=v22.22.1; mutant m238-held-process-death
+OK   m238-held-process-death-never-auto-clears  exit=1  killed (rule-3 confirmed) by merge-quarantine-auto-clears-when-the-held-process-dies: x the latch lifted itself once the held process was gone -- expected [true,0] got [false,1]  420s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

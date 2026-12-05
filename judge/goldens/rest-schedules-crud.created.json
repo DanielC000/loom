@@ -1,0 +1,9 @@
+{
+  "name": "judge-nightly",
+  "cron": "0 3 * * *",
+  "enabled": true,
+  "kind": "manager",
+  "prompt": "nightly",
+  "lastFiredAt": null,
+  "createdBy": "human"
+}

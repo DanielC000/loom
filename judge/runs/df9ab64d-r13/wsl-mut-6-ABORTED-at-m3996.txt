@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=5269308KB min=2621440KB waited=0s at 2026-12-02T03:55:56.337Z
+OK   m3983-day-buckets-descending  exit=1  killed (rule-3 confirmed) by rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention: x (2) byDay is one bucket per day, ascending, the two samples of one day summed -- expected [{"day":"2026-11-12","samples":1,"inputTokens":300,"output  320s
+OK   m3986-default-window-is-sixty-days  exit=1  killed (rule-3 confirmed) by rest-usage-history-buckets-by-day-keeps-a-thirty-day-window-and-the-tick-prunes-past-the-configured-retention: x (1) the default window holds the four samples of the last thirty days, summed -- expected {"samples":4,"inputTokens":650,"outputTokens":65,"costUsd"  192s
+RUN-TIMEOUT after 590000ms
+EXIT=124

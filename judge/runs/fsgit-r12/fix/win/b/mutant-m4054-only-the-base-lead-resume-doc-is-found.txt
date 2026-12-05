@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  resume-doc-boot-snapshot-also-copies-every-platform-lead-resume-doc-in-the-project-vault-and-nothing-that-only-resembles-one  at boot a vault holding PLATFORM-LEAD-RESUME.md and a per-lineage PLATFORM-LEAD-RESUME-<id>.md gets each copied byte for byte under its own <stem>.archive; a name that only contains the pattern gets none; a configured doc name equal to a Lead doc is copied once  (7 checks, 3903ms)
+        x (lineage) the lineage Lead doc has one copy of it under its own archive folder -- expected [1,"a lineage Lead doc\n"] got [0,null]
+        x (resembling) the look-alike names got no archive folder -- expected ["PLATFORM-LEAD-RESUME-lin1.archive","PLATFORM-LEAD-RESUME.archive"] got ["PLATFORM-LEAD-RESUME.archive"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:30656) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] resume-doc-boot-snapshot-also-copies-every-platform-lead-resume-doc-in-the-project-vault-and-nothing-that-only-resembles-one: kept <home>\AppData\Local\Temp\judge-failures\resume-doc-boot-snapshot-also-copies-every-platform-lead-resume-doc-in-the-proje-1796202644107.log
+
+EXIT=1

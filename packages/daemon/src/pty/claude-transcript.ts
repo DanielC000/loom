@@ -1,0 +1,452 @@
+import fs from "node:fs";
+import path from "node:path";
+import { lineTimestamp, type TranscriptTurn, type TranscriptParseOpts } from "./adapter.js";
+import { claudeUserSettingsDir } from "./claude-config.js";
+import { claudeAbsoluteRules } from "./permission-rules.js";
+
+/**
+ * @decision 2b099e48 — this file OWNS every `~/.claude/projects/...` literal path and Claude Code
+ * transcript wire-format assumption; never duplicate them in `sessions/transcript.ts` or elsewhere.
+ * `TranscriptTurn` itself lives in `pty/adapter.ts` (the harness-agnostic contract), re-exported here.
+ */
+export type { TranscriptTurn };
+
+/**
+ * Claude encodes a project's transcript dir by replacing EVERY non-alphanumeric char in the cwd
+ * with '-' (verified against real `~/.claude/projects` dirs: `C:\…` → `C--…`, `tmp.x` → `tmp-x`,
+ * `immo_trend` → `immo-trend`). The old version only replaced `:\/` — so any cwd with a `.` or `_`
+ * (e.g. a worktree under `~/.loom`, or an underscored repo) computed the WRONG dir and transcript
+ * reads silently returned nothing. `resolveTranscriptFile` adds a scan fallback so a future
+ * encoding change can't re-break this (the engine session id is globally unique).
+ */
+export function encodeProjectDir(cwd: string): string {
+  return path.resolve(cwd).replace(/[^a-zA-Z0-9]/g, "-");
+}
+
+/** Absolute path to a session's engine transcript JSONL on disk (the COMPUTED/expected path).
+ * @decision a92a0913 — the base is `claudeConfigHome()` (claude-config.ts), never a raw `os.homedir()`
+ * call here — it honours CLAUDE_CONFIG_DIR exactly like the engine itself does; read fresh per call. */
+export function engineTranscriptPath(cwd: string, engineSessionId: string): string {
+  return path.join(claudeProjectsRoot(), encodeProjectDir(cwd), `${engineSessionId}.jsonl`);
+}
+
+/**
+ * Card ac90ca8e — the CLI's own gitignore-style `permissions.deny` rule (`Read(<glob>)`, `~/` expands
+ * to the engine's homedir) that covers the WHOLE transcript root every engine session's `.jsonl` lives
+ * under — i.e. every project dir this file's own `encodeProjectDir` can produce, not one session's
+ * single file. `pty/host.ts`'s `withTranscriptRootDenyForSpawn` (the single `createPty` spawn
+ * chokepoint, since card 3388be4d) unions this into a spawn's `permission.deny` for `assistant`,
+ * `auditor` and `workspace-auditor` roles (card 44fa586a), closing the native Read/Glob bypass of
+ * `transcript_read`'s owner-turn + DM-scope + project-scope gate (that tool reads exactly this root —
+ * see engineTranscriptPath above — so a companion refused there could otherwise read the identical
+ * bytes off disk with no such checks). Lives HERE (the adapter module), not at the host.ts call site,
+ * per this file's own header: every `~/.claude/projects/...` literal is owned by the harness adapter alone.
+ */
+// Kept EXACTLY as-is (byte-identical argv when CLAUDE_CONFIG_DIR is unset) — callers use
+// transcriptRootReadDenyRules() below instead of this bare constant directly.
+export const TRANSCRIPT_ROOT_READ_DENY_RULE = "Read(~/.claude/projects/**)";
+
+/**
+ * The transcript-root deny rule(s) for the CURRENT process env. Always includes
+ * {@link TRANSCRIPT_ROOT_READ_DENY_RULE} unconditionally (byte-identical to before this function
+ * existed when CLAUDE_CONFIG_DIR is unset) — PLUS, only when CLAUDE_CONFIG_DIR is set, an ADDITIONAL
+ * absolute-path rule pointed at the real relocated root (`claudeAbsoluteRules`, `pty/permission-rules.ts`:
+ * the documented `//` form, plus on win32 only the plain `C:/…` sibling).
+ *
+ * @decision a92a0913 — all applicable rules apply once CLAUDE_CONFIG_DIR is set, never a replace:
+ * neither absolute-path FORM is proven to be the one the real `Read()` parser honours — see this
+ * file's own decision record (round 3) for the win32 sibling's rationale. Read fresh per call.
+ */
+export function transcriptRootReadDenyRules(): string[] {
+  const rules = [TRANSCRIPT_ROOT_READ_DENY_RULE];
+  if (process.env.CLAUDE_CONFIG_DIR) {
+    rules.push(...claudeAbsoluteRules("Read", claudeProjectsRoot(), "/**"));
+  }
+  return rules;
+}
+
+/**
+ * @decision d78f8217 — worker-role per-other-project transcript deny (31613c1e's approved option (d)):
+ * a DENY-LIST over a DB-derived set, so it FAILS OPEN on anything unenumerated — best-effort, NEVER a
+ * structural guarantee. Carry that limit verbatim wherever cited (31613c1e's LEAD RULING).
+ *
+ * @decision a92a0913 — the two home-relative rules are kept EXACTLY as-is (byte-identical when
+ * CLAUDE_CONFIG_DIR is unset); when it IS set, two additional absolute-path siblings are appended, plus
+ * (win32 only) two more plain-slashed siblings — same reasoning as {@link transcriptRootReadDenyRules}.
+ */
+export function otherProjectTranscriptDenyRules(otherProjectId: string, otherProjectRepoPath: string): string[] {
+  const rules = [
+    `Read(~/.claude/projects/*-${otherProjectId}-*/**)`,
+    `Read(~/.claude/projects/${encodeProjectDir(otherProjectRepoPath)}/**)`,
+  ];
+  if (process.env.CLAUDE_CONFIG_DIR) {
+    const root = claudeProjectsRoot();
+    rules.push(
+      ...claudeAbsoluteRules("Read", root, `/*-${otherProjectId}-*/**`),
+      ...claudeAbsoluteRules("Read", root, `/${encodeProjectDir(otherProjectRepoPath)}/**`),
+    );
+  }
+  return rules;
+}
+
+/**
+ * Locate a session's transcript file robustly: the computed path first (fast, correct for the
+ * common case), else scan `~/.claude/projects/*` for `<engineSessionId>.jsonl` — the id is a
+ * globally-unique UUID, so a match is unambiguous regardless of how Claude encoded the dir. Returns
+ * null if not found.
+ *
+ * @decision f432cbb8 — MUST stay synchronous (the hottest caller runs inside the M2 busy-gate drain
+ * window's "no `await`" invariant); resolvedPathCache below bounds the cost instead. Do not cache the
+ * readdir scan itself — a TTL'd listing misses a file rotation writes into an already-scanned dir.
+ */
+export const RESOLVED_PATH_CACHE_MAX = 500; // mirrors walkState's MAX_TRACKED_WALKS bound in sessions/transcript.ts — never grows unbounded
+const resolvedPathCache = new Map<string, string>(); // engineSessionId -> last-resolved fallback-scan hit
+
+function rememberResolvedPath(engineSessionId: string, filePath: string): void {
+  resolvedPathCache.delete(engineSessionId); // re-insert at the end (Map iteration order) as most-recent
+  resolvedPathCache.set(engineSessionId, filePath);
+  if (resolvedPathCache.size > RESOLVED_PATH_CACHE_MAX) {
+    const oldest = resolvedPathCache.keys().next().value;
+    if (oldest !== undefined) resolvedPathCache.delete(oldest);
+  }
+}
+
+/**
+ * The real on-disk root every engine session's transcript lives under — the one place this literal is
+ * constructed (see this file's own header doc on why every `~/.claude/projects/...` path lives HERE). A
+ * FUNCTION, read fresh per call (never a module-level const captured once at import).
+ *
+ * @decision a92a0913 — NOT simply `path.join(claudeConfigHome(), "projects")`: unlike `claudeJsonPath`,
+ * the UNSET fallback nests one level deeper, under `.claude/` — never drop that nesting to "simplify".
+ */
+function claudeProjectsRoot(): string {
+  return path.join(claudeUserSettingsDir(), "projects");
+}
+
+export function resolveTranscriptFile(cwd: string, engineSessionId: string): string | null {
+  const direct = engineTranscriptPath(cwd, engineSessionId);
+  if (fs.existsSync(direct)) return direct;
+
+  const cachedHit = resolvedPathCache.get(engineSessionId);
+  if (cachedHit !== undefined) {
+    if (fs.existsSync(cachedHit)) {
+      // Card 422a8c66: a hit must refresh recency (delete + re-set, same as a fresh insert below) or
+      // this degenerates into insertion-order FIFO — an id resolved on every call would still get
+      // evicted on schedule just because something else was inserted after it, never because it went
+      // cold. Mirrors card 5b7884c4's identical fix to codex-transcript.ts's resolvedPathCache.
+      rememberResolvedPath(engineSessionId, cachedHit);
+      return cachedHit;
+    }
+    resolvedPathCache.delete(engineSessionId); // stale — the file moved/vanished since caching; rescan for real
+  }
+
+  let found: string | null = null;
+  try {
+    // @decision 7d70b27b — correct-by-design: real engine session ids are Claude-CLI-minted UUIDs, so
+    // cross-session collision here is implausible; a hermetic test must mint UUID-shaped ids too.
+    const projectsRoot = claudeProjectsRoot();
+    for (const dir of fs.readdirSync(projectsRoot)) {
+      const f = path.join(projectsRoot, dir, `${engineSessionId}.jsonl`);
+      if (fs.existsSync(f)) { found = f; break; }
+    }
+  } catch { /* projects dir missing — nothing to find */ }
+  if (found !== null) rememberResolvedPath(engineSessionId, found);
+  return found;
+}
+
+/**
+ * Build the FULL set of engine session ids that currently have an on-disk transcript ANYWHERE under
+ * `~/.claude/projects`, in ONE pass — for a bulk "is X still resumable" sweep across MANY sessions (card
+ * 9775559c's boot scratch-dir GC, `sessions/scratch-gc.ts`) where paying {@link resolveTranscriptFile}'s
+ * own per-session fallback-scan cost (see its doc comment) for every candidate would multiply that cost by
+ * however many candidates there are. This instead reads the root's own dir listing once, then one more
+ * `readdirSync` per project dir (measured sub-second at this repo's own dev-box scale, ~1,256 dirs) — a
+ * fundamentally cheaper shape for "check membership for N ids" than "resolve 1 id" repeated N times.
+ * `root` defaults to the real {@link claudeProjectsRoot} (read fresh — a default parameter is
+ * re-evaluated on every call, unlike a module-level const); a test passes a fixture dir instead. Returns
+ * an empty set (never throws) if the root doesn't exist.
+ */
+export function listAllTranscriptIds(root: string = claudeProjectsRoot()): Set<string> {
+  const ids = new Set<string>();
+  let projectDirs: string[];
+  try { projectDirs = fs.readdirSync(root); } catch { return ids; }
+  for (const dir of projectDirs) {
+    let files: string[];
+    try { files = fs.readdirSync(path.join(root, dir)); } catch { continue; }
+    for (const f of files) {
+      if (f.endsWith(".jsonl")) ids.add(f.slice(0, -".jsonl".length));
+    }
+  }
+  return ids;
+}
+
+/** Whether a session is still resumable (its engine transcript file still exists). */
+export function engineTranscriptExists(cwd: string, engineSessionId: string): boolean {
+  return resolveTranscriptFile(cwd, engineSessionId) !== null;
+}
+
+/**
+ * Per-tool-result body cap (chars) retained in a rendered turn. Tool results were previously collapsed
+ * to a bare "-> tool result" placeholder, so an auditor reading a transcript could only see the agent's
+ * paraphrase — never the actual error string / structured return (delivered flags, error codes, exit
+ * statuses) needed to VERIFY a claim. We now keep the body, truncated to this cap: 2 KB comfortably fits
+ * the small structured returns that matter for verification while bounding a giant file-read/log dump.
+ */
+export const TOOL_RESULT_BODY_CAP = 2048;
+
+/**
+ * @decision sha:0045c9df — repairs a CONFIRMED engine-side JSONL comment-marker corruption at READ
+ * time (can't fix at the source). Do not weaken the leading `\ `/`\*` position check — it's what
+ * keeps the repair from false-positiving on real content, e.g. a mid-line backslash in a Windows path.
+ */
+const LINE_DECORATION_RE = /^[ \t]*(?:\d+[:\t-])?[ \t]*/;
+function repairMangledCommentMarkers(text: string): string {
+  return text
+    .split("\n")
+    .map((line) => {
+      const prefixLen = LINE_DECORATION_RE.exec(line)![0].length;
+      const rest = line.slice(prefixLen);
+      if (rest.startsWith("\\ ")) return line.slice(0, prefixLen) + "//" + rest.slice(1);
+      if (rest.startsWith("\\*")) return line.slice(0, prefixLen) + "/" + rest.slice(1);
+      return line;
+    })
+    .join("\n");
+}
+
+/** Pull the human-readable body out of a tool_result content block (string or array-of-blocks form). */
+function toolResultBody(c: Record<string, unknown>): string {
+  const content = c.content;
+  if (typeof content === "string") return repairMangledCommentMarkers(content);
+  if (Array.isArray(content)) {
+    const parts: string[] = [];
+    for (const p of content) {
+      if (typeof p === "string") parts.push(p);
+      else if (p && typeof p === "object") {
+        const b = p as Record<string, unknown>;
+        if (b.type === "text" && typeof b.text === "string") parts.push(b.text);
+        // A tool that RETURNS an image (e.g. a browser/Playwright screenshot) has an "image" sub-block
+        // here — mirror the top-level image handling in extractText so the turn doesn't fall back to
+        // the bare "-> tool result" placeholder with no indication an image came back.
+        else if (b.type === "image") parts.push("[image]");
+      }
+    }
+    return repairMangledCommentMarkers(parts.join("\n"));
+  }
+  return "";
+}
+
+// A short correlation tag (last 8 chars of the full tool_use_id) embedded in both a tool_use turn's
+// "[tool]" marker and its matching tool_result turn's "-> tool result" marker, so a reader scanning a
+// transcript with many interleaved tool calls can visually pair a result back to its call — full ids
+// are long opaque tokens (`toolu_01…`) that add noise; the tail is enough to disambiguate within one
+// transcript (same convention as a git short SHA) without a schema change or a UI rendering change.
+function shortToolTag(id: unknown): string {
+  return typeof id === "string" && id.length > 0 ? ` {${id.slice(-8)}}` : "";
+}
+
+function extractText(content: unknown): string {
+  if (typeof content === "string") return content;
+  if (!Array.isArray(content)) return "";
+  const parts: string[] = [];
+  // The turn markers are kept ASCII ("[tool]" / "-> tool result") ON PURPOSE: a rendered transcript is
+  // read on Windows too, where a downstream char-slice / print of the text crashes if it carries non-ASCII
+  // glyphs that don't round-trip cp1252 (the old "⚙"/"↳" markers did exactly that). Keeping OUR injected
+  // markup ASCII removes that hazard from the part of the transcript Loom controls.
+  for (const c of content as Array<Record<string, unknown>>) {
+    if (c.type === "text" && typeof c.text === "string") parts.push(c.text);
+    // NOT truncated (card 68d85015 — previously a fixed 200-char slice, which silently ate a large
+    // tool-call argument such as a worker_report body). A fixed cap here has no size that's ever right —
+    // spill, don't widen: the full argument becomes part of this turn's `text`, so it's bounded the SAME
+    // way the rest of the turn is — pageTranscript's per-page char budget, then spillableTurnsResponse's
+    // overflow-to-scratch-file for a turn too large to inline — never truncated at the source.
+    else if (c.type === "tool_use") parts.push(`[tool]${shortToolTag(c.id)} ${String(c.name ?? "")}(${JSON.stringify(c.input ?? {})})`);
+    // A pasted screenshot with no caption text is a content array of ONLY an "image" block — without
+    // this, the whole turn produces no text and parseTranscriptFile's `text.trim()` check drops it
+    // silently (no placeholder at all, unlike the tool_result case right below), so an auditor can't
+    // even tell a turn happened there.
+    else if (c.type === "image") parts.push("[image]");
+    else if (c.type === "tool_result") {
+      // Retain the body (truncated) instead of collapsing to a bare placeholder, so an auditor can
+      // verify error strings / structured returns rather than read only the agent's paraphrase.
+      const tag = shortToolTag(c.tool_use_id);
+      const errFlag = c.is_error === true ? " (error)" : "";
+      const body = toolResultBody(c).trim();
+      if (!body) { parts.push(`-> tool result${tag}${errFlag}`); continue; }
+      const shown = body.length > TOOL_RESULT_BODY_CAP
+        ? `${body.slice(0, TOOL_RESULT_BODY_CAP)}... [+${body.length - TOOL_RESULT_BODY_CAP} chars truncated]`
+        : body;
+      parts.push(`-> tool result${tag}${errFlag}: ${shown}`);
+    }
+  }
+  return parts.join("\n");
+}
+
+/**
+ * Claude Code submits a tool's result back to the engine as a JSONL entry with `type: "user"` — the
+ * Anthropic Messages API models a tool_result as a "user"-role turn even though no human typed it. A
+ * REAL human turn's content is a string or an array of "text"/"image" blocks; a tool-result submission's
+ * content is an array of ONLY "tool_result" blocks. Reclassify the latter so the transcript view doesn't
+ * mislabel a tool's output as something the human typed.
+ */
+function classifyRole(engineType: "user" | "assistant", content: unknown): TranscriptTurn["role"] {
+  if (engineType === "assistant") return "assistant";
+  if (
+    Array.isArray(content) &&
+    content.length > 0 &&
+    content.every((b) => b !== null && typeof b === "object" && (b as Record<string, unknown>).type === "tool_result")
+  ) {
+    return "tool_result";
+  }
+  return "user";
+}
+
+/**
+ * Parse one transcript JSONL file at `file` into clean, ordered turns — shared by every consumer that
+ * needs to render a Claude engine transcript, live or archived (a Loom archive snapshot is a raw copy of
+ * the same engine JSONL, so the wire format is identical either way; see `sessions/transcript.ts`'s
+ * `readArchivedTranscript`, which imports this).
+ */
+export function parseTranscriptFile(file: string, opts: TranscriptParseOpts = {}): TranscriptTurn[] {
+  let raw: string;
+  try { raw = fs.readFileSync(file, "utf8"); } catch { return []; }
+  const turns: TranscriptTurn[] = [];
+  for (const line of raw.split("\n")) {
+    if (!line.trim()) continue;
+    let o: Record<string, unknown>;
+    try { o = JSON.parse(line); } catch { continue; }
+    if (o.type !== "user" && o.type !== "assistant") continue; // skip system/meta/summary
+    const msg = o.message as { content?: unknown } | undefined;
+    const text = extractText(msg?.content);
+    if (!text.trim()) continue;
+    const turn: TranscriptTurn = { role: classifyRole(o.type, msg?.content), text };
+    const ts = opts.withTs ? lineTimestamp(o) : undefined;
+    if (ts !== undefined) turn.ts = ts;
+    turns.push(turn);
+  }
+  return turns;
+}
+
+/**
+ * Render Claude's session JSONL into a clean, ordered transcript — the canonical
+ * "read past conversation" surface (terminal scrollback is best-effort live-only).
+ */
+export function readTranscript(cwd: string, engineSessionId: string, opts: TranscriptParseOpts = {}): TranscriptTurn[] {
+  const file = resolveTranscriptFile(cwd, engineSessionId);
+  if (!file) return [];
+  return parseTranscriptFile(file, opts);
+}
+
+/**
+ * Card 66ff7321 — the terminal "Prompt is too long" / context-exhaustion api-error record. Keyed
+ * on this NAMED allowlist (never widen to a generic api-error/invalid_request match — every OTHER
+ * `isApiErrorMessage` class, e.g. a rate-limit or billing error, is OUT OF SCOPE and must never
+ * notify as exhaustion): today exactly one pattern, the literal text the real specimen (worker
+ * 09e8c9f1, 2026-11-02) carried.
+ * @decision 66ff7321 — add a FUTURE variant text here, never loosen the record-shape predicate below.
+ */
+export const CONTEXT_EXHAUSTION_TEXT_PATTERNS: readonly RegExp[] = [/^Prompt is too long/i];
+
+export interface ContextExhaustionMatch {
+  /** The record's own `error` field verbatim (e.g. "invalid_request") — recorded, never required to
+   *  equal a specific value, so a future CLI variant is still captured rather than silently missed. */
+  error?: string;
+  /** The matched assistant-text content, verbatim. */
+  matchedText: string;
+}
+
+/**
+ * A genuine new human-authored turn (`type:"user"` whose content is NOT purely tool_result blocks —
+ * see `classifyRole`'s identical distinction above). A tool-result submission is also `type:"user"` on
+ * the wire but is bookkeeping for the SAME turn, never a new one, so it must not count here.
+ *
+ * @decision 66ff7321 — do not drop the `isMeta` check below: a real `type:"user"` record the CLI
+ * stamps `isMeta:true` (its own metaTexts/hook-caveat content) is never human-authored and must not
+ * count as a genuine turn, even though its content shape otherwise passes every check below.
+ */
+function isGenuineUserTurn(rec: Record<string, unknown>): boolean {
+  if (rec.type !== "user") return false;
+  if (rec.isMeta === true) return false;
+  const content = (rec.message as { content?: unknown } | undefined)?.content;
+  // A typed slash-command ECHO (`<command-name>…`) is not a recovery signal: a failed `/compact`
+  // (or `/context`, `/cost`) after an exhaustion marker must not reset it. A SUCCESSFUL /compact
+  // still supersedes via the compact_boundary/summary check at the call site. This shape is
+  // BINARY-DERIVED and UNVERIFIED against a real transcript (66ff7321 record, round 3 section); if the
+  // real shape differs this is a no-op, never a regression.
+  if (typeof content === "string") return !content.trimStart().startsWith("<command-name>");
+  if (!Array.isArray(content)) return false;
+  const first = content[0] as Record<string, unknown> | null | undefined;
+  if (first && typeof first === "object" && first.type === "text" && typeof first.text === "string"
+    && first.text.trimStart().startsWith("<command-name>")) return false;
+  return !(content.length > 0 &&
+    content.every((b) => b !== null && typeof b === "object" && (b as Record<string, unknown>).type === "tool_result"));
+}
+
+/**
+ * Detect the terminal context-exhaustion record in `tailText` (an arbitrary byte-bounded SUFFIX of a
+ * transcript file — its first line may be a truncated JSON fragment, skipped rather than a parse
+ * failure). Keys on the RECORD SHAPE (`type:"assistant"` + `message.model === "<synthetic>"` +
+ * `isApiErrorMessage === true` + text matching {@link CONTEXT_EXHAUSTION_TEXT_PATTERNS}), never a
+ * bare substring scan, and returns non-null ONLY when that record is also the LATEST
+ * `type:"assistant"` record in `tailText` — a later real (non-synthetic-model) assistant record means
+ * the session went on to produce real output and is no longer exhausted.
+ * @decision 66ff7321 — a marker is ALSO superseded by a later genuine user turn with no assistant
+ * reply yet, or by a compact-boundary/summary record (round-2 fix, record has the real wire shapes).
+ *
+ * @decision 5f825506 — `notBeforeMs` rejects only a record it can PROVE predates the current turn;
+ * any ambiguity (missing/unparseable timestamp, or omitted cutoff) fails open to the old behaviour.
+ */
+export function detectContextExhaustionInTail(tailText: string, notBeforeMs?: number | null): ContextExhaustionMatch | null {
+  let latest: ContextExhaustionMatch | null = null;
+  for (const rawLine of tailText.split("\n")) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    let rec: Record<string, unknown>;
+    try { rec = JSON.parse(line); } catch { continue; } // a bounded tail's first line may be a truncated fragment
+    if (rec.type === "assistant") {
+      const message = rec.message as { model?: unknown; content?: unknown } | undefined;
+      const content = message?.content;
+      const firstBlock = Array.isArray(content) ? (content[0] as Record<string, unknown> | undefined) : undefined;
+      const text = firstBlock?.type === "text" && typeof firstBlock.text === "string" ? firstBlock.text : undefined;
+      const shapeMatch = message?.model === "<synthetic>" && rec.isApiErrorMessage === true
+        && typeof text === "string" && CONTEXT_EXHAUSTION_TEXT_PATTERNS.some((re) => re.test(text));
+      // @decision 5f825506 — a shape-match that's PROVABLY from before the current turn started is not
+      // a match at all (see this function's own doc above for the fail-open rules on a missing/
+      // unparseable timestamp or an exact tie).
+      const recTs = typeof rec.timestamp === "string" ? Date.parse(rec.timestamp) : NaN;
+      const isStale = shapeMatch && notBeforeMs != null && !Number.isNaN(recTs) && recTs < notBeforeMs;
+      const isMatch = shapeMatch && !isStale;
+      latest = isMatch ? { error: typeof rec.error === "string" ? rec.error : undefined, matchedText: text as string } : null;
+      continue;
+    }
+    if (isGenuineUserTurn(rec) || rec.type === "summary" || (rec.type === "system" && rec.subtype === "compact_boundary")) {
+      latest = null;
+    }
+  }
+  return latest;
+}
+
+/**
+ * POSITIVE recovery evidence in `tailText` (a byte-bounded transcript suffix): true ONLY when, after the
+ * latest context-exhaustion marker (or anywhere in the tail if no marker is in it), the tail holds a
+ * non-synthetic ASSISTANT record, a `summary`, or a `system`/`compact_boundary`. A user record never counts
+ * (it is the first step of every failing retry, including a failed `/compact` slash-command record); an
+ * empty or unparseable tail is false ("keep watching"), never "recovered". Distinct from
+ * {@link detectContextExhaustionInTail}'s null, which also reads null for a user record after the marker.
+ */
+export function hasRecoveryEvidenceInTail(tailText: string): boolean {
+  let evidence = false;
+  for (const rawLine of tailText.split("\n")) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    let rec: Record<string, unknown>;
+    try { rec = JSON.parse(line); } catch { continue; }
+    if (rec.type === "assistant") {
+      const message = rec.message as { model?: unknown; content?: unknown } | undefined;
+      const synthetic = message?.model === "<synthetic>" || rec.isApiErrorMessage === true;
+      evidence = !synthetic;
+    } else if (rec.type === "summary" || (rec.type === "system" && rec.subtype === "compact_boundary")) {
+      evidence = true;
+    }
+  }
+  return evidence;
+}

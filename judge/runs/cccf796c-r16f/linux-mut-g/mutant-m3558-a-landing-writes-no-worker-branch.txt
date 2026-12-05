@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed  a ledger table that has the worker tip column but not the worker branch column opens in place: the branch column is added once, every old row keeps its commit ids and worker tip with a null branch, a further boot changes nothing, and a real landing afterwards writes its worker's branch beside its tip while the old rows stay as they were  (6 checks, 26920ms)
+        x it wrote a row with the squash commit, the worker's head and its branch beside the untouched old rows -- expected [{"tip":"1111111111111111111111111111111111111111","base":"0000000000000000000000000000000000000000","worker_landed_tip":null,"worker_branch":null},{"tip":"2222222222222222222222222222222222222222","base":"1111111111111111111111111111111111111111","worker_landed_tip":null,"worker_branch":null},{"tip got [{"tip":"1111111111111111111111111111111111111111","base":"0000000000000000000000000000000000000000","worker_landed_tip":null,"worker_branch":null},{"tip":"2222222222222222222222222222222222222222","base":"1111111111111111111111111111111111111111","worker_landed_tip":null,"worker_branch":null},{"tip
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:63681) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed: kept /tmp/judge-failures/db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-wo-1796088871049.log
+
+EXIT=1

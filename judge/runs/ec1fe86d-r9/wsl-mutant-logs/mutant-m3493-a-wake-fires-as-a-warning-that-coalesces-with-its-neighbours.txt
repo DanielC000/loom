@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn  three wakes of an idle manager due together fire once each, each as a turn of its own carrying its own note in the whole wake text with a set time inside the scheduling window, without restarting the live manager, a cancelled wake and one due in an hour do not fire and the one-shot wakes have left the list, a wake due for a stopped manager resumes it and is delivered to the resumed engine once, and a wake due while its session sleeps in a turn has left the list and filed its fired event and a queued record but reaches the engine only after that turn  (15 checks, 118763ms)
+        x each of the three wakes reached the manager once, in a turn that holds no other wake -- expected [[1,1],[1,1],[1,1]] got [[1,1],[1,0],[1,0]]
+        x each wake's turn is the whole wake text and nothing else -- expected ["","",""] got ["","\n\n────────\n\n[loom:wake] Your scheduled wake-up (set 2026-11-30T08:21:49.694Z) fired. Your note: \"WAKEC-10907-MX301SIX-6\". If you were waiting on a process or condition, check it now.",""]
+        x each wake's set time is a whole ISO time inside the window the wakes were scheduled in -- [{"setAt":"2026-11-30T08:21:49.666Z","rest":""},{"setAt":"2026-11-30T08:21:49.687Z","rest":"\n\n────────\n\n[loom:wake] Your scheduled wake-up (set 2026-11-30T08:21:49.694Z) fired. Your note: \"WAKEC-10907-MX301SIX-6\". If you were waiting on a process or condition, check it now."},{"setAt":"2026-11-30T08:21:49.687Z) fired. Your note: \"WAKEB-10907-MX301SIX-5\". If you were waiting on a process or condition, check it now.\n\n────────\n\n[loom:wake] Your scheduled wake-up (set 2026-11-30T08:21:49.694Z","rest":""}]
+        x the held wake was recorded as one queued message of the agent kind for the sleeping session -- expected [1,"01603bb0-64f8-4779-9ad3-fa24cc00cca6","agent"] got [1,"01603bb0-64f8-4779-9ad3-fa24cc00cca6","warning"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:10907) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn: kept /tmp/judge-failures/pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cance-1796027009827.log
+
+EXIT=1

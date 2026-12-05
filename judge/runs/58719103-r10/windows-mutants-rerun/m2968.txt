@@ -1,0 +1,3 @@
+OK   m2968-notify-lead-sends-the-text-unframed  exit=1  killed (rule-3 confirmed) by mcp-notify-lead-relays-an-assistants-message-to-its-live-manager-framed-or-boards-a-card-when-none-is-live-and-caps-a-flood: x (2) the manager's turn carries the text framed with the assistant's name and session id -- "can you check on the merge queue?"  130s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin  creating a project pins the real top level of its primary repo and of each extra repo at bind time, without a pin for a repo that is not bound, and deleting the project retires its own pins and no other project's  (7 checks, 2111ms)
+        x the primary repo is pinned at bind time, with its owner and where the pin came from -- expected ["bind","16446d80-e277-4d15-b49b-38e615e584bb","primary","string","string"] got [null,null,null,"undefined","undefined"]
+        x an extra repo is pinned too, under its own key -- expected ["bind","16446d80-e277-4d15-b49b-38e615e584bb","extra"] got [null,null,null]
+        x the project's index names each repo key and its bound path -- expected ["extra","primary"] got []
+        x the other project is pinned on its own -- expected ["402fa6d8-ed43-4d9a-83fb-7c72aa3b56ca","primary"] got [null,null]
+        x the other project's pin survives -- expected ["402fa6d8-ed43-4d9a-83fb-7c72aa3b56ca",1] got [null,0]
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped
+
+--- stderr ---
+(node:20536) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

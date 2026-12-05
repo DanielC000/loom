@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2144-a-held-reason-no-longer-says-the-commits-were-never-gated",
+  "firstPass": "killed",
+  "scenario": "merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it",
+  "check": "(again) A is reported held, not started, its reason naming worker_merge and that its commits were never gated -- [{\"workerSessionId\":\"5cad9004-a51b-42f7-9213-2984da0fb507\",\"reason\":\"held, NOT re-attem",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(again) A is reported held, not started, its reason naming worker_merge and that its commits were never gated -- [{\"workerSessionId\":\"9882e9c2-dc32-4f3e-ad70-561d48517d04\",\"reason\":\"held, NOT re-attem",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(again) A is reported held, not started, its reason naming worker_merge and that its commits were never gated -- [{\"workerSessionId\":\"86991504-dc1c-422e-a0a5-0cd3e219d64c\",\"reason\":\"held, NOT re-attem",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ }
+]

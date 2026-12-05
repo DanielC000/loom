@@ -1,0 +1,6 @@
+BAD  m3302-the-stray-branch-nudge-is-enqueued-twice-on-the-first-landing  exit=1  UNMUTATED-RED (first pass killed by db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once: x one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [2,true,true,true])  114s
+BAD  m3303-a-deduped-second-first-sight-landing-nudges-again  exit=3221225794  SURVIVED  0s
+BAD  m3304-a-delivered-marker-is-read-as-unread-at-a-rebind  exit=3221225794  SURVIVED  0s
+BAD  m3305-only-the-primary-repo-key-resets-at-a-path-change  exit=3221225794  SURVIVED  0s
+
+0/4 mutants killed (rule-3 confirmed) [0 confirmed, 0 unconfirmed, 0 order-dependent, 1 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

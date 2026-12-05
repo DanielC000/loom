@@ -1,0 +1,29 @@
+[package]
+name = "loom-store"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+loom-contract.workspace = true
+rusqlite = { workspace = true, features = ["backup"] }
+serde.workspace = true
+serde_json.workspace = true
+serde_path_to_error.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync", "fs", "time"] }
+uuid.workspace = true
+tracing.workspace = true
+unicode-general-category.workspace = true
+url.workspace = true
+
+[features]
+# Test seams on the DB thread; only another crate's dev-dependency on this one enables it.
+test-hooks = []
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "process", "io-util", "fs"] }
+
+[lints]
+workspace = true

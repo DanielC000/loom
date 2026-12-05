@@ -1,0 +1,28 @@
+# card 016eacf5 run 'board-no-backstop-sweep', commit b5b10ab7a57f98078caac1c818f99700ad9446f0, patch mutant-board-no-backstop-sweep.diff
+# box MemAvailable: 11157240 kB
+## cargo test --locked -p loom-store --lib board_layout
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.93s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-179923008-target/debug/deps/loom_store-5e6a83adb296e1ab)
+
+running 3 tests
+test board_layout::tests::a_landing_column_the_layout_lacks_is_refused ... ok
+test board_layout::tests::ids_come_back_in_board_order_for_the_one_project ... ok
+test board_layout::tests::a_removed_column_re_keys_its_cards_and_a_pre_existing_orphan_lands_too ... FAILED
+
+failures:
+
+---- board_layout::tests::a_removed_column_re_keys_its_cards_and_a_pre_existing_orphan_lands_too stdout ----
+
+thread 'board_layout::tests::a_removed_column_re_keys_its_cards_and_a_pre_existing_orphan_lands_too' (556592) panicked at crates/loom-store/src/board_layout.rs:92:14:
+called `Result::unwrap()` on an `Err` value: Invariant("the column layout would orphan cards")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    board_layout::tests::a_removed_column_re_keys_its_cards_and_a_pre_existing_orphan_lands_too
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 410 filtered out; finished in 0.11s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+test exit=101
+# run dir removed

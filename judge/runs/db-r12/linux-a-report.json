@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2900-a-self-recycle-never-settles-a-dead-predecessor-forward",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-dead-predecessor-is-settled-forward-from-the-successor-side-and-only-once-the-fault-is-gone",
+  "check": "the self-recycle is refused: the predecessor is not live and the forward settle still fails on the wakes step -- expected [\"string\",true,true,true] got [\"string\",false,false,true]",
+  "error": "Error: timed out waiting for the successor of 1640221b-1fbe-4eda-b490-fb8a704f6a5a |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-db-r11",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the self-recycle is refused: the predecessor is not live and the forward settle still fails on the wakes step -- expected [\"string\",true,true,true] got [\"string\",false,false,true]",
+     "error": "Error: timed out waiting for the successor of 72f6c2ca-1aeb-43d0-8539-a88b177ca3fe |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-db-r11"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the self-recycle is refused: the predecessor is not live and the forward settle still fails on the wakes step -- expected [\"string\",true,true,true] got [\"string\",false,false,true]",
+     "error": "Error: timed out waiting for the successor of bebd913a-6e27-464b-8287-e881ed873f60 |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-db-r11"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb6ed4bbea3157db53f6adb8816a01e12a284291",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T13:08:30.810Z"
+ },
+ {
+  "id": "m2901-the-forward-settle-files-a-different-resolution-kind",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-dead-predecessor-is-settled-forward-from-the-successor-side-and-only-once-the-fault-is-gone",
+  "check": "the forward settle files the resolved marker under the successor, naming the dead predecessor -- expected [1,\"e51b8119-faf3-44a8-bfd4-7a302d93f717\",\"e51b8119-faf3-44a8-bfd4-7a302d93f717\"] got [0,null,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the forward settle files the resolved marker under the successor, naming the dead predecessor -- expected [1,\"6d96546f-4c49-4ea7-bf30-74f4b5eb4b19\",\"6d96546f-4c49-4ea7-bf30-74f4b5eb4b19\"] got [0,null,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the forward settle files the resolved marker under the successor, naming the dead predecessor -- expected [1,\"0d3d1772-b6e8-468d-b83c-b10b21a0fc85\",\"0d3d1772-b6e8-468d-b83c-b10b21a0fc85\"] got [0,null,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb6ed4bbea3157db53f6adb8816a01e12a284291",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T13:08:30.810Z"
+ },
+ {
+  "id": "m2902-the-failed-forward-settle-event-names-another-source",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-dead-predecessor-is-settled-forward-from-the-successor-side-and-only-once-the-fault-is-gone",
+  "check": "one forward-settle failure event is filed under the successor, naming the dead predecessor, the failed step and the successor -- expected [1,\"afee2d07-533f-4f2a-a910-2e83206c3916\",\"forward-settle\",[\"w",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one forward-settle failure event is filed under the successor, naming the dead predecessor, the failed step and the successor -- expected [1,\"ec6a0015-938c-49ea-8c6a-09326276fc42\",\"forward-settle\",[\"w",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one forward-settle failure event is filed under the successor, naming the dead predecessor, the failed step and the successor -- expected [1,\"7b3cc4f2-9c88-48bc-beee-2f1705ec9ab1\",\"forward-settle\",[\"w",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb6ed4bbea3157db53f6adb8816a01e12a284291",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T13:08:30.810Z"
+ }
+]

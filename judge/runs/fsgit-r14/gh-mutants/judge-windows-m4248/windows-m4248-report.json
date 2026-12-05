@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m4248-pass-a-does-not-record-its-own-merge-done-in-the-boot-lookup",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "2bc41944950d877c047ee6a4f2e4f3b02902c229",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-03T05:49:08.475Z"
+ }
+]

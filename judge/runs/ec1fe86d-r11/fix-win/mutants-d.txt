@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=3079008KB min=2621440KB waited=1s at 2026-12-02T14:15:52.681Z
+OK   m4038-a-human-enter-drains-the-queue-at-once  exit=1  killed (rule-3 confirmed) by pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it: x right after the Enter the message is still queued once and the engine has not been handed it -- expected [1,-1] got [0,12]  586s
+OK   m4039-the-human-submit-hold-never-expires  exit=1  killed (rule-3 confirmed) by pty-message-queued-behind-a-human-turn-whose-hook-never-confirms-is-delivered-once-the-hold-bound-expires: x the message reached the engine's stdin after it withheld the human's hook and before it sent that hook -- held 10, arrival 12, hook 11  304s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

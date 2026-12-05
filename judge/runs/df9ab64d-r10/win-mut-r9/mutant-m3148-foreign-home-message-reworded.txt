@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home  PUT /api/companion/home and the config routes' home field refuse an in-app chat owned by another session with the same 400 text and leave the stored home as it was, while the session's own chat, an unbound telegram chat and a non-numeric telegram id keep their own messages  (15 checks, 2143ms)
+        x (1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{"error":"(channel=in-app, chatId=4f737b18-b359-4f02-9640-3a5154fbd36c) on session 202e7333 names a route owned by another session — this cannot be set as a home"}] got [400,{"error":"(channel=in-app, chatId=4f737b18-b359-4f02-9640-3a5154fbd36c) on session 202e7333 names a route owned by another session"}]
+        x (2a) a config POST carrying a foreign in-app home is a 400 with the same message -- expected [400,{"error":"(channel=in-app, chatId=4f737b18-b359-4f02-9640-3a5154fbd36c) on session 202e7333 names a route owned by another session — this cannot be set as a home"}] got [400,{"error":"(channel=in-app, chatId=4f737b18-b359-4f02-9640-3a5154fbd36c) on session 202e7333 names a route owned by another session"}]
+        x (2b) a config PUT carrying a foreign in-app home is a 400 with the same message -- expected [400,{"error":"(channel=in-app, chatId=4f737b18-b359-4f02-9640-3a5154fbd36c) on session 202e7333 names a route owned by another session — this cannot be set as a home"}] got [400,{"error":"(channel=in-app, chatId=4f737b18-b359-4f02-9640-3a5154fbd36c) on session 202e7333 names a route owned by another session"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:16788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home: kept <home>\AppData\Local\Temp\judge-failures\rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-kee-1795910361910.log
+
+EXIT=1

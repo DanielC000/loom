@@ -1,0 +1,15 @@
+# test: -p loom-gateway --lib vault_guard::
+diff --git a/a/crates/loom-gateway/src/vault_guard.rs b/b/crates/loom-gateway/src/vault_guard.rs
+index c9caa14..a81f3f2 100644
+--- a/a/crates/loom-gateway/src/vault_guard.rs
++++ b/b/crates/loom-gateway/src/vault_guard.rs
+@@ -37,6 +37,9 @@ pub(super) fn join_inside(root: &Path, rel: &str) -> Option<PathBuf> {
+             Component::Normal(name) => out.push(name),
+             Component::CurDir => {}
+             Component::ParentDir => {
++                if out == root {
++                    return None;
++                }
+                 out.pop();
+             }
+             Component::RootDir | Component::Prefix(_) => return None,

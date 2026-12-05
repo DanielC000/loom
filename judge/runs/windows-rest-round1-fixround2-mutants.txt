@@ -1,0 +1,30 @@
+OK   m1054-cli-update-channel-unchecked  exit=1  killed by cli-parses-its-arguments-and-refuses-bad-ones: x loom update --channel bogus exits 2 with nothing on stdout and a message naming it -- 1 "" "loom: invalid channel 'bogus' (expected stable | beta)\n  5s
+OK   m1060-cli-service-without-action-exits-1  exit=1  killed by cli-parses-its-arguments-and-refuses-bad-ones: x loom service exits 2 with nothing on stdout and a message naming it -- 1 "" "loom: service requires an action (install | uninstall | status)\n"  5s
+OK   m1061-cli-update-installs-under-a-daemon-that-will-not-stop  exit=1  killed by cli-update-refuses-while-a-daemon-with-no-pid-record-will-not-stop: x it says it is refusing and names the still-running daemon -- loom: npm install failed (exit 97). The daemon was NOT restarted — start it with 'loom   3s
+OK   m1062-cli-stop-does-not-collapse-doubled-separators  exit=1  killed by cli-stop-identifies-a-daemon-launched-through-a-cmd-shim: x loom stop identifies the shim-launched stand-in and does not refuse it as unverified -- loom: the daemon rejected our stop credential (401) — fallin  15s
+OK   m1063-cli-ignores-the-home-env-file  exit=1  killed by cli-resolves-its-port-from-the-home-env-file-when-the-environment-names-none: x the port comes from the .env file -- expected [0,"http://127.0.0.1:5123/?token=env-file-secret"] got [0,"http://127.0.0.1:4317/?token=env-file-secre  4s
+OK   m1064-operator-tool-input-schemas-strip-unknown-keys  exit=1  killed by rest-no-gate-by-design-is-human-only: x the Platform Lead: project_create with noGateByDesign is refused naming it -- {"id":"91a01e50-83a1-4a84-bec3-07a300b5c0e3","name":"smuggled-15768-mw  15s
+OK   m1065-instructions-dedupe-outlives-a-respawn  exit=1  killed by hook-instructions-loaded-files-one-event-per-distinct-load: x a respawn files the same (file, type, reason) again: the dedupe does not outlive the incarnation -- expected 2 got 1  34s
+OK   m1055-profile-confers-any-role-on-spawn  exit=1  killed by rest-a-profile-spawn-never-confers-the-workspace-auditor-role: x the session of the Workspace Auditor profile has no role -- expected null got "workspace-auditor"  5s
+OK   m1058-dotted-key-rotation-refused-for-a-stored-key  exit=1  killed by rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one: x rotating the stored dotted key's value is accepted -> HTTP 200 -- got 400: {"error":"invalid config: sessionEnv key \"JUDGE_PROBE_old.key\" contains  12s
+OK   m1059-dotted-key-allowed-beside-a-stored-one  exit=1  killed by rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one: x a new dotted key is refused naming it -- 200  12s
+OK   m1056-platform-auditor-profile-seeds-without-dev-mode  exit=1  killed by rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only: x the Platform-audit profile is not seeded without dev mode -- Bugfix,Code Reviewer,Companion,Content Strategy,Dev,Docs & Vault,Orchestrator,Planning   3s
+OK   m1057-platform-lead-profile-seeds-only-under-dev-mode  exit=1  killed by rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only: x the Platform-lead profile is seeded for every install  3s
+
+12/12 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+OK   m1055-profile-confers-any-role-on-spawn  exit=1  killed by rest-a-profile-spawn-never-confers-the-workspace-auditor-role: x the session of the Workspace Auditor profile has no role -- expected null got "workspace-auditor"  5s
+OK   m1058-dotted-key-rotation-refused-for-a-stored-key  exit=1  killed by rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one: x rotating the stored dotted key's value is accepted -> HTTP 200 -- got 400: {"error":"invalid config: sessionEnv key \"JUDGE_PROBE_old.key\" contains  13s
+OK   m1059-dotted-key-allowed-beside-a-stored-one  exit=1  killed by rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one: x a new dotted key is refused naming it -- 200  12s
+OK   m1056-platform-auditor-profile-seeds-without-dev-mode  exit=1  killed by rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only: x the Platform-audit profile is not seeded without dev mode -- Bugfix,Code Reviewer,Companion,Content Strategy,Dev,Docs & Vault,Orchestrator,Planning   3s
+OK   m1057-platform-lead-profile-seeds-only-under-dev-mode  exit=1  killed by rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only: x the Platform-lead profile is seeded for every install  3s
+
+5/5 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+OK   m1062-cli-stop-does-not-collapse-doubled-separators  exit=1  killed by cli-stop-identifies-a-daemon-launched-through-a-cmd-shim: x loom stop identifies the shim-launched stand-in and does not refuse it as unverified -- loom: the daemon rejected our stop credential (401) — fallin  15s
+OK   m1063-cli-ignores-the-home-env-file  exit=1  killed by cli-resolves-its-port-from-the-home-env-file-when-the-environment-names-none: x the port comes from the .env file -- expected [0,"http://127.0.0.1:5123/?token=env-file-secret"] got [0,"http://127.0.0.1:4317/?token=env-file-secre  3s
+OK   m1064-operator-tool-input-schemas-strip-unknown-keys  exit=1  killed by rest-no-gate-by-design-is-human-only: x the Platform Lead: project_create with noGateByDesign is refused naming it -- {"id":"f6fd8f5b-1998-4eca-b24c-6f4c21c47521","name":"smuggled-7332-mwl  14s
+OK   m1065-instructions-dedupe-outlives-a-respawn  exit=1  killed by hook-instructions-loaded-files-one-event-per-distinct-load: x a respawn files the same (file, type, reason) again: the dedupe does not outlive the incarnation -- expected 2 got 1  35s
+
+4/4 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+OK   m1053-control-identity-rest-scenarios  exit=0  (control: must be green)  143s
+
+0/0 mutants killed; 0 no-op rewrite(s) 0 green; control green

@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-scheduler-a-deferral-is-filed-again-when-its-reason-changes-between-passes-and-stamps-the-new-time  a manager schedule deferred by the manager cap and then changed to the auditor kind while the auditor budget is full is deferred again for the new reason, with a second event and a later stamp  (9 checks, 52243ms)
+        x two deferral events were filed, one per reason, in order -- expected [["manager","manager cap (1) reached"],["auditor","auditor budget (1) reached"]] got [["manager","manager cap (1) reached"]]
+        x the row carries the new reason and a later stamp, and never fired -- expected ["auditor budget (1) reached",true,null] got ["manager cap (1) reached",false,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:6964) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-scheduler-a-deferral-is-filed-again-when-its-reason-changes-between-passes-and-stamps-the-new-time: kept /tmp/judge-failures/db-scheduler-a-deferral-is-filed-again-when-its-reason-changes-between-passes-an-1796188335417.log
+
+EXIT=1

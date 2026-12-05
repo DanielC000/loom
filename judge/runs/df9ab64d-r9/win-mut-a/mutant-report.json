@@ -1,0 +1,354 @@
+[
+ {
+  "id": "m3141-github-subdomain-is-not-github",
+  "firstPass": "killed",
+  "scenario": "rest-git-push-warns-when-the-commit-identity-does-not-suit-the-origin-host-and-never-blocks-the-push",
+  "check": "(gist-real) the push is a 200 whose whole body is ok, the branch and the warning text -- expected [200,{\"ok\":true,\"branch\":\"master\",\"warning\":\"Commit identity judge@example.com is a real address being",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(gist-real) the push is a 200 whose whole body is ok, the branch and the warning text -- expected [200,{\"ok\":true,\"branch\":\"master\",\"warning\":\"Commit identity judge@example.com is a real address being",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(gist-real) the push is a 200 whose whole body is ok, the branch and the warning text -- expected [200,{\"ok\":true,\"branch\":\"master\",\"warning\":\"Commit identity judge@example.com is a real address being",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3932c816b5b84680f1f2ce8cc1152ee59a8376fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3142-identity-detection-error-fails-the-push",
+  "firstPass": "killed",
+  "scenario": "rest-git-push-warns-when-the-commit-identity-does-not-suit-the-origin-host-and-never-blocks-the-push",
+  "check": "(no-origin) the push is a 200 whose whole body is ok, the branch and no warning key -- expected [200,{\"ok\":true,\"branch\":\"master\"}] got [200,{\"ok\":false,\"error\":\"detection failed\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(no-origin) the push is a 200 whose whole body is ok, the branch and no warning key -- expected [200,{\"ok\":true,\"branch\":\"master\"}] got [200,{\"ok\":false,\"error\":\"detection failed\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(no-origin) the push is a 200 whose whole body is ok, the branch and no warning key -- expected [200,{\"ok\":true,\"branch\":\"master\"}] got [200,{\"ok\":false,\"error\":\"detection failed\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3932c816b5b84680f1f2ce8cc1152ee59a8376fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3143-scp-origin-has-no-host",
+  "firstPass": "killed",
+  "scenario": "rest-git-push-warns-when-the-commit-identity-does-not-suit-the-origin-host-and-never-blocks-the-push",
+  "check": "(forgejo-noreply) the push is a 200 whose whole body is ok, the branch and the warning text -- expected [200,{\"ok\":true,\"branch\":\"master\",\"warning\":\"Commit identity 12345+judge@users.noreply.github.co",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(forgejo-noreply) the push is a 200 whose whole body is ok, the branch and the warning text -- expected [200,{\"ok\":true,\"branch\":\"master\",\"warning\":\"Commit identity 12345+judge@users.noreply.github.co",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(forgejo-noreply) the push is a 200 whose whole body is ok, the branch and the warning text -- expected [200,{\"ok\":true,\"branch\":\"master\",\"warning\":\"Commit identity 12345+judge@users.noreply.github.co",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3932c816b5b84680f1f2ce8cc1152ee59a8376fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3144-self-hosted-real-identity-warns",
+  "firstPass": "killed",
+  "scenario": "rest-git-push-warns-when-the-commit-identity-does-not-suit-the-origin-host-and-never-blocks-the-push",
+  "check": "(forgejo-real) the push is a 200 whose whole body is ok, the branch and no warning key -- expected [200,{\"ok\":true,\"branch\":\"master\"}] got [200,{\"ok\":true,\"branch\":\"master\",\"warning\":\"Commit identity ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(forgejo-real) the push is a 200 whose whole body is ok, the branch and no warning key -- expected [200,{\"ok\":true,\"branch\":\"master\"}] got [200,{\"ok\":true,\"branch\":\"master\",\"warning\":\"Commit identity ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(forgejo-real) the push is a 200 whose whole body is ok, the branch and no warning key -- expected [200,{\"ok\":true,\"branch\":\"master\"}] got [200,{\"ok\":true,\"branch\":\"master\",\"warning\":\"Commit identity ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3932c816b5b84680f1f2ce8cc1152ee59a8376fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3145-foreign-in-app-home-passes-the-guard",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=88c253ee-d2b6-4e18-bd7d-8ae5f0a3c80d) on session ebfb",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=1bb80de4-b532-451f-bf09-584fbfb34263) on session 44d5",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=d502b9d0-80b9-4d96-aaa5-e352e7dfe20e) on session 4619",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3932c816b5b84680f1f2ce8cc1152ee59a8376fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3146-config-home-field-skips-the-guard",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(2a) a config POST carrying a foreign in-app home is a 400 with the same message -- expected [400,{\"error\":\"(channel=in-app, chatId=da353deb-8bb4-4b98-aef8-8315dcfb9820) on session 1ddb2c7a names a ro",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2a) a config POST carrying a foreign in-app home is a 400 with the same message -- expected [400,{\"error\":\"(channel=in-app, chatId=d9292b46-349c-4aff-a8e9-59f7024447c5) on session 00824c38 names a ro",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2a) a config POST carrying a foreign in-app home is a 400 with the same message -- expected [400,{\"error\":\"(channel=in-app, chatId=db61d314-267a-48a3-90c5-d9cda628fb23) on session 5c0282e5 names a ro",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3932c816b5b84680f1f2ce8cc1152ee59a8376fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3147-put-home-skips-the-guard",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=f9e4627a-837c-4e5a-b304-0ab54e9412e8) on session a2fa",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=f9170837-c882-4d6d-9ab8-c8e054efdf12) on session b2d7",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=0a29ba97-0536-498b-9786-ddc43508ccdc) on session fda8",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3932c816b5b84680f1f2ce8cc1152ee59a8376fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ },
+ {
+  "id": "m3148-foreign-home-message-reworded",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=f7d1058b-5c54-4986-98cf-2b80ede544e5) on session 9ae2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=9189c7ca-5d6d-43bc-a1bc-b3755255c45d) on session 821f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=1d4d223d-60b0-4caf-b2f2-fcdfdadff2bf) on session 3370",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3932c816b5b84680f1f2ce8cc1152ee59a8376fc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T12:20:04.196Z"
+ }
+]

@@ -1,0 +1,135 @@
+## A. standard checks at NEW=c6a985fd0 (MemAvailable 10061156 kB, floor 6815744), fresh target dir
+cargo fmt --check exit=0
+cargo clippy --workspace --all-targets -D warnings exit=0
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/b62r4/new/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/b62r4/new/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.04s
+cargo test --workspace: passed=116 failed=0
+(test exit=0)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.09s
+xtask ci: ok
+cargo xtask ci -j 4 exit=0
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.62s
+
+## B. seeded REDs (each seed on a fresh cp -a of the NEW archive; OLD = 2d13c0a2d binary run on the same seeded tree) (MemAvailable 9451456 kB)
+R4-1 #[r#path = ..] mod                                        NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=0  xtask check: ok
+R4-1 cfg_attr(all(), r#path = ..)                              NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=0  xtask check: ok
+R4-1 r#cfg_attr(all(), path = ..)                              NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=0  xtask check: ok
+R4-2 gateway: Agent as r#Human; r#Human::mint()                NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=0  xtask check: ok
+R4-2 gateway: type r#Human = Agent; Human::mint()              NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=0  xtask check: ok
+R4-3 CONTROL loom-contract: pub struct Agent                   NEW exit=0  xtask check: ok
+                                                               OLD exit=1  xtask check: 1 violation(s)
+R4-3 CONTROL enum Human, trait Elevated, union Agent           NEW exit=0  xtask check: ok
+                                                               OLD exit=1  xtask check: 3 violation(s)
+R4-3 struct Agent with fn mint still refused (mint scan)       NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 2 violation(s)
+R4-4 xtask [[bin]] path = fixtures/evil.rs                     NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=0  xtask check: ok
+R4-4 [[bin]] under in-root CARGO_TARGET_DIR                    NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=0  xtask check: ok
+R4-4 CONTROL member-own fixtures/ bin (not skipped)            NEW exit=0  xtask check: ok
+                                                               OLD exit=0  xtask check: ok
+baseline (no seed)                                             NEW exit=0  xtask check: ok
+                                                               OLD exit=0  xtask check: ok
+C1 src/target/mod.rs allow(unsafe_code)                        NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+C1 src/xtask/fixtures/mod.rs allow(unsafe_code)                NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+C1 symlink loop src/loop -> ..                                 NEW exit=1  <home>/loom-judge/b62r4/redw/w/crates/loom-contract/src/loop: a symlink inside a workspace member is ref
+                                                               OLD exit=1  <home>/loom-judge/b62r4/redw/w/crates/loom-contract/src/loop: a symlink inside a workspace member is ref
+C1 symlinked file in a member                                  NEW exit=1  <home>/loom-judge/b62r4/redw/w/crates/loom-contract/src/x.rs: a symlink inside a workspace member is ref
+                                                               OLD exit=1  <home>/loom-judge/b62r4/redw/w/crates/loom-contract/src/x.rs: a symlink inside a workspace member is ref
+C2 [lib] path = ../../docs/lib.rs                              NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+C2 [[bin]] path outside the member                             NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+M1 root .cargo/config.toml [env] CLIPPY_CONF_DIR               NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+m-a CLIPPY.TOML (NTFS-equivalent)                              NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+m-a .Clippy.Toml                                               NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+m-b CONTROL tracing::instrument(fields(path))                  NEW exit=0  xtask check: ok
+                                                               OLD exit=0  xtask check: ok
+m-b #[path = ..]                                               NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+m-b nested cfg_attr path                                       NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+m-c gateway: Agent as Human; Human::mint()                     NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+m-c loom-mcp: type Human = u8                                  NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+loom-mcp calls Human::mint                                     NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+aliased receiver H::mint()                                     NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+<Human>::mint()                                                NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+CONTROL loom-mcp minting Elevated                              NEW exit=0  xtask check: ok
+                                                               OLD exit=0  xtask check: ok
+CONTROL loom-gateway Human::mint                               NEW exit=0  xtask check: ok
+                                                               OLD exit=0  xtask check: ok
+loom-gateway Agent::mint                                       NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+loom-gateway call!(Human, mint)                                NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+loom-contract call!(Agent, mint)                               NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+loom-contract r#mint local                                     NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+loom-store local named mint                                    NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+M2 quote char then allow(unsafe_code)                          NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+#![allow(unsafe_code)] in loom-contract                        NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+cfg_attr(.., allow(unsafe_code))                               NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+m3 include!                                                    NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+m3 cfg_attr path                                               NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+workspace unsafe_code = forbid                                 NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+loom-mcp without [lints] workspace = true                      NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+config rustflags -Aunsafe_code                                 NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+config [build] rustc-wrapper                                   NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+crate-local config --cap-lints allow                           NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+crate-local clippy.toml                                        NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+crates/clippy.toml                                             NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+root .clippy.toml                                              NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+crates/loom-store/tests/x/clippy.toml                          NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+grp/target/clippy.toml (member-adjacent)                       NEW exit=0  xtask check: ok
+                                                               OLD exit=0  xtask check: ok
+layer-up: loom-authz depends on loom-store                     NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+loom-mcp default = [loom-authz/mint-human]                     NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+rmcp in loom-store                                             NEW exit=1  xtask check: 1 violation(s)
+                                                               OLD exit=1  xtask check: 1 violation(s)
+DONE
+
+## C. Windows host (owner's machine, rustc/cargo 1.99.0, free RAM 1994004 kB at the start, floor 1048576)
+git archive c6a985fd0 into a scratch dir, `cmd /c mklink /J crates\loom-contract\src\loop crates`, `cargo xtask check` (CARGO_BUILD_JOBS=2):
+exit=1  <scratch>\crates\loom-contract\src\loop: a symlink inside a workspace member is refused; the scans never follow one
+The junction was removed with `rmdir` before the scratch tree was deleted (crates/ confirmed intact first); the scratch dir is gone.
+
+## D. what this file does and does not re-take
+NEW = c6a985fd0 (fix commit), OLD = 2d13c0a2d (round-3 tip). Section B re-takes the round 4 rows (each NEW exit=1 with OLD exit=0 for the four findings; the item-3 CONTROLs flip exit 1 -> 0) and 50-odd seeded rows of rounds 0-3 end to end (NEW exit matches expectation on every row; OLD shown beside).
+Not re-taken end to end in this round, covered only by the unit tests (52 xtask tests, all green; none of these code paths changed this round): the windows-sys target-table rows, the remaining layer/same-layer/unknown-crate/tool-dep rows, the renamed-dependency and `?/` feature rows, the `-Aunsafe-code`/`--force-warn` spelling rows, the `[build] rustc`/`rustc-workspace-wrapper` rows, the intermediate-directory config and clippy rows (grp/...), and section D of round 3 (cargo-driven clippy HOLE rows and `cargo check -p` rows; `cargo xtask ci -j 4` passes at the tip, section A).
+The `grp/target/clippy.toml` row above is a control only: `grp` is not a workspace member in this archive, so it is outside every member's chain.
+Coverage note on item 3: dropping the struct/enum/union/trait ban loses nothing the scans relied on, because `X::mint` needs a `fn mint` and the mint-token scan refuses that outside loom-authz (row "struct Agent with fn mint still refused" is RED at the new tip).

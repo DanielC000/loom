@@ -1,0 +1,3 @@
+OK   m2162-an-unappliable-late-commit-is-worded-as-a-merge-commit  exit=1  killed (rule-3 confirmed) by merge-batch-retained-branch-late-commit-main-changed-is-refused-by-name-and-one-main-already-made-lands-nothing: x (conflict) the review shows no late range and its warning names the commit that does not apply -- expected [null,true] got [null,false]  602s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
