@@ -2095,7 +2095,7 @@ const WORKER_SETTABLE_MODES: ReadonlySet<string> = new Set<WorkerSettableMode>([
  * `messageWorker` hold means, so the two must read differently at the call site, not identically.
  */
 type RedirectResult = Omit<EnqueueResult, "landsAt"> & {
-  msgId: string; landsAt?: "next-turn-boundary" | "after-interrupt"; interrupting?: boolean;
+  msgId: string; landsAt?: "next-turn-boundary" | "after-interrupt" | "on-resume"; interrupting?: boolean;
   /** Card aa4e24ff: how many queued messages `deliverRedirect`'s flush (a) just superseded — the count a
    *  caller-specific advisory (e.g. redirectWorker's) can cite verbatim instead of re-deriving it. */
   discarded?: number;
@@ -10116,6 +10116,8 @@ export class SessionService {
       // Not live (exited / starting) or live-without-pty → stuck; surface to the sender below.
       const recipientId = e.workerSessionId;
       if (!recipientId) continue;
+      // @decision 84ede618 — a PARKED worker's row is not stuck: its resume redrives it, and the sender was already told "parked, don't re-send". Never nudge a re-send (a duplicate).
+      if (this.parkedRecipient(recipientId)) continue;
       const sender = typeof e.detail?.sender === "string" ? e.detail.sender : e.managerSessionId;
       const set = stuckBySender.get(sender) ?? new Set<string>();
       set.add(recipientId);
@@ -12259,8 +12261,10 @@ export class SessionService {
       console.warn(`[orchestration] auto-cancel-on-nudge skipped for session ${target.slice(0, 8)} (op ${opId}) — op start time unavailable, leaving every pending wake untouched`);
       return;
     }
+    // @decision 84ede618 — never sweep a parked worker's OWN timed wake (a park is always bounded); its settle nudge now reads "queued".
+    const parkWakeId = this.db.getParkWakeForSession(target)?.id;
     for (const w of this.db.listWakesForSession(target)) {
-      if (w.createdAt >= opStartedAt) {
+      if (w.id !== parkWakeId && w.createdAt >= opStartedAt) {
         console.log(`[orchestration] auto-cancelling wake ${w.id} (due ${w.wakeAt}) on session ${target.slice(0, 8)} — its awaited op ${opId} just settled`);
         this.db.deleteWake(w.id);
       }
@@ -13162,6 +13166,18 @@ export class SessionService {
     for (const m of flushed) {
       if (m.onDeliver) { try { m.onDeliver("superseded"); } catch { /* a resolution fault must never block the redirect */ } }
     }
+    // @decision 84ede618 — a PARKED target's queue is its durable rows only (no pty queue): supersede them NOW,
+    // the same outcome as the live flush above, so `discarded` counts exactly the rows retired and none can
+    // redrive on resume behind the redirect.
+    let parkedDiscarded = 0;
+    if (opts.supersedeQueue !== false && this.parkedRecipient(target.id)) {
+      for (const e of this.db.listUnresolvedQueuedMessagesForWorker(target.id)) {
+        const mid = typeof e.detail?.msgId === "string" ? e.detail.msgId : null;
+        if (!mid) continue;
+        this.resolveQueuedMessage(mid, { recipientId: target.id, reason: "superseded", sender: typeof e.detail?.sender === "string" ? e.detail.sender : e.managerSessionId });
+        parkedDiscarded++;
+      }
+    }
     // (b) ENQUEUE the authoritative redirect (durable-tracked like messageWorker). Distinctly framed so the
     // receiver knows this REPLACED its pending direction and may have interrupted it mid-edit.
     const framed = opts.frame(text);
@@ -13176,10 +13192,11 @@ export class SessionService {
     // @decision 66ff7321 — a context-exhausted target has nothing in flight to interrupt (busy already
     // false); report the ordinary next-turn-boundary hold, never a false after-interrupt claim.
     const exhausted = target.contextExhaustedAt != null;
-    const r: RedirectResult = r0.delivered || exhausted
-      ? { ...r0, discarded: flushed.length }
+    // A parked target has nothing in flight to interrupt: keep the parked shape (landsAt:"on-resume"), no Esc.
+    const r: RedirectResult = r0.delivered || exhausted || r0.reason === "parked"
+      ? { ...r0, discarded: flushed.length + parkedDiscarded }
       : { ...r0, landsAt: "after-interrupt", interrupting: true, discarded: flushed.length };
-    if (!r.delivered && !exhausted) this.pty.interruptForRedirect(target.id);
+    if (!r.delivered && !exhausted && r0.reason !== "parked") this.pty.interruptForRedirect(target.id);
     // @decision 99339bcd — queuedMsgId + turnSeqAtDelivery must be stamped on BOTH the held and immediate
     //  redirect paths, never held-only — the immediate path has no session_message_queued record to
     //  collide with, but still needs both fields or session_message_gave_up/resolveDirectiveOutcome misread it.
@@ -13187,7 +13204,7 @@ export class SessionService {
       id: randomUUID(), ts: new Date().toISOString(),
       managerSessionId: opts.eventManagerId, workerSessionId: target.id, taskId: target.taskId ?? null, kind: "redirect_worker",
       detail: {
-        delivered: r.delivered, superseded: flushed.length, queuedMsgId: r.msgId,
+        delivered: r.delivered, superseded: flushed.length + parkedDiscarded, queuedMsgId: r.msgId,
         ...(r.delivered ? { turnSeqAtDelivery: target.turnSeq ?? 0 } : {}),
         ...opts.extraDetail,
       },
@@ -13196,7 +13213,7 @@ export class SessionService {
     // redirect had actually happened required a direct read-only query against orchestration_events;
     // now "did the interrupt fire" is answerable from the log stream alone.
     // eslint-disable-next-line no-console
-    console.log(`[orchestration] redirect_worker ${target.id}: delivered=${r.delivered} superseded=${flushed.length}${r.delivered ? "" : " (interrupt requested)"}`);
+    console.log(`[orchestration] redirect_worker ${target.id}: delivered=${r.delivered} superseded=${flushed.length + parkedDiscarded}${r.delivered ? "" : " (interrupt requested)"}`);
     return r;
   }
 
@@ -13500,10 +13517,24 @@ export class SessionService {
         );
       }
     }
+    // @decision 84ede618 — a PARKED worker has no pty, so the host answers "session-dead"/"dropped", but the
+    // durable row just written above IS redriven by resume() (the park wake, worker_unpark, worker_resume).
+    // Never report that as a drop; the host stays park-unaware, this is the one place that knows.
+    const parked = !r.delivered && r.reason === "session-dead" ? this.parkedRecipient(recipientId) : undefined;
+    if (parked) {
+      return { ...r, reason: "parked", queued: true, landsAt: "on-resume", wakeAt: parked.wakeAt, deliveryState: "queued", msgId };
+    }
     // msgId is returned UNCONDITIONALLY (not just on the held path) so a caller that needs to correlate
     // its OWN follow-up event to this exact enqueue attempt (deliverRedirect's redirect_worker event, card
     // 02621025) always has it to hand — cheap, since it's already minted above regardless of outcome.
     return { ...r, msgId };
+  }
+
+  /** @decision 84ede618 — a worker in a park epoch (no pty, resumable). `wakeAt` is the park's OWN timed wake, null if untimed. */
+  private parkedRecipient(sessionId: string): { wakeAt: string | null } | undefined {
+    const s = this.db.getSession(sessionId);
+    if (!s || s.role !== "worker" || s.processState === "live" || !this.db.isWorkerParked(sessionId)) return undefined;
+    return { wakeAt: this.db.getParkWakeForSession(sessionId)?.wakeAt ?? null };
   }
 
   /**
@@ -15391,7 +15422,7 @@ export class SessionService {
   private deliverSessionMessage(
     sessionId: string, text: string, senderSessionId: string | undefined,
     framing: { tag: string; senderFallback: string; boardHeading: string; boardFromLine: (s?: string) => string; boardTitlePrefix: string },
-  ): { deliveryStatus: DeliveryStatus; position?: number; taskId?: string; routedTo?: string; replacedBy?: string } {
+  ): { deliveryStatus: DeliveryStatus; position?: number; taskId?: string; routedTo?: string; replacedBy?: string; reason?: "parked"; landsAt?: "on-resume"; wakeAt?: string | null } {
     const session = this.db.getSession(sessionId);
     if (!session) throw new Error("session not found");
     const framed = `[${framing.tag}]\n${text}`;
@@ -15409,8 +15440,14 @@ export class SessionService {
         id: randomUUID(), ts: new Date().toISOString(),
         managerSessionId: "", workerSessionId: target.id, taskId: target.taskId ?? null, kind: "session_message",
       });
-      return { deliveryStatus: this.deliveryStatusFor(r), position: r.position };
+      return {
+        deliveryStatus: this.deliveryStatusFor(r), position: r.position,
+        ...(r.reason === "parked" ? { reason: "parked" as const, landsAt: "on-resume" as const, wakeAt: r.wakeAt ?? null } : {}),
+      };
     };
+    // @decision 84ede618 — a PARKED worker is not live but is not gone either: queue it durably (redriven on its
+    // resume) rather than boarding a card its worker never reads.
+    if (this.parkedRecipient(sessionId)) return deliverLive(session);
     if (session.processState === "live") {
       // @decision fb5e39c3 — do not deliver into an addressed session whose `processState` still reads
       // "live" but already has a recycle successor, and do not silently redirect to that successor either;
@@ -16572,8 +16609,9 @@ export class SessionService {
    * this helper persists a DURABLE record (a board task, or a worker_report event + wake trigger) before
    * relying on it, so "no live taker" still means "durably routed, surfaces later", never lost.
    */
-  private deliveryStatusFor(r: { delivered: boolean; position?: number }): DeliveryStatus {
+  private deliveryStatusFor(r: { delivered: boolean; position?: number; reason?: string }): DeliveryStatus {
     if (r.delivered) return "delivered-live";
+    if (r.reason === "parked") return "queued"; // @decision 84ede618 — durably queued for the park's resume
     if (r.position !== undefined) return "queued";
     return "boarded";
   }

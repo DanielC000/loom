@@ -3585,7 +3585,9 @@ export class PlatformMcpRouter {
           "proof, for anything safety-critical or time-sensitive. A NOT-LIVE target whose recycle lineage has a " +
           "LIVE successor is routed there instead (deliveryStatus reflects the successor's delivery, routedTo names " +
           "it); a NOT-LIVE target with no live successor is BOARDED as a durable card on that target's project " +
-          "board and the returned taskId names it. A target that is STILL `live` but has ALREADY been recycled " +
+          "board and the returned taskId names it. A worker PARKED by its manager is neither: the message is " +
+          "durably queued and lands when the worker resumes (deliveryStatus queued, reason parked, landsAt " +
+          "on-resume, wakeAt = its timed wake or null); it is not boarded. A target that is STILL `live` but has ALREADY been recycled " +
           "(its predecessor stays live until its successor settles) is disclosed, not delivered: deliveryStatus is " +
           "dropped and replacedBy names the successor (which may itself be dead; a dead successor falls through to " +
           "the NOT-LIVE/boarding path). Re-send addressed to `replacedBy` if the message should still go out. " +

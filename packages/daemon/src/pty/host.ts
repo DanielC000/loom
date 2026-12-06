@@ -3185,7 +3185,7 @@ export type QueuedMessage = { id: string; text: string; source: QueueSource; onD
  * member here; every `kind:"warning"` entry is either sanitized or logged, never dropped on shape alone.
  * A caller that only checked `delivered:false` could conflate "dropped" with "queued".
  */
-export type EnqueueDeliveryReason = "session-dead" | "held" | "shell-terminal" | "modal-held";
+export type EnqueueDeliveryReason = "session-dead" | "held" | "shell-terminal" | "modal-held" | "parked";
 /**
  * `enqueueStdin`'s full return shape. `delivered` NEVER changes meaning — callers and tests read it
  * as-is (delivered now vs not-yet).
@@ -3243,7 +3243,9 @@ export type EnqueueResult = {
   /** Human-readable text for `reason:"modal-held"` (card 20ff76de); absent otherwise. */
   message?: string;
   queued?: boolean;
-  landsAt?: "next-turn-boundary";
+  landsAt?: "next-turn-boundary" | "on-resume";
+  /** Only with `reason:"parked"` (set by sessions/service.ts `enqueueDurableMessage`, never by the pty host): when the park's own timed wake fires; null for an untimed park. */
+  wakeAt?: string | null;
   busyForMs?: number;
   deliveryState: "handed-off" | "queued" | "dropped";
 };
