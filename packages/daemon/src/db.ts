@@ -7836,11 +7836,13 @@ export class Db {
   /**
    * Sessions whose id STARTS WITH `prefix` — across all projects and incl. archived, like getSession
    * (an archived row is still addressable by id-prefix). Powers transcript_read's id-prefix resolution:
-   * the caller treats exactly 1 match as a hit and >1 as ambiguous. Session ids are UUIDs (hex + hyphens,
-   * no `%`/`_`), so the prefix is a literal LIKE pattern with no wildcard-escaping needed.
+   * the caller treats exactly 1 match as a hit and >1 as ambiguous. The PREFIX is caller input, so a literal
+   * `%`/`_`/`\` in it is escaped (same scheme as {@link listMetaByPrefix}) — otherwise `%` would match every
+   * session; an escaped non-id character simply matches nothing, so callers keep their "not found" shape.
    */
   findSessionsByIdPrefix(prefix: string): Session[] {
-    return (this.db.prepare("SELECT * FROM sessions WHERE id LIKE ? ORDER BY id").all(`${prefix}%`) as Row[]).map(toSession);
+    const escaped = prefix.replace(/[\\%_]/g, "\\$&");
+    return (this.db.prepare("SELECT * FROM sessions WHERE id LIKE ? ESCAPE '\\' ORDER BY id").all(`${escaped}%`) as Row[]).map(toSession);
   }
   /** All sessions across all projects, enriched with project/agent names (global grid). */
   listAllSessions(): SessionListItem[] {
