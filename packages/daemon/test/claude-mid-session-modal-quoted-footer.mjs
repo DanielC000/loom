@@ -76,6 +76,10 @@ const rows = [
   ["single quotes", `'${foot}'`, true],
   ["backtick", `\`${foot}\``, true],
   ["only a closing quote", `see:${foot}"`, true],
+  // Each quote char as the CLOSING char on its own (dropping any one from MODAL_QUOTE_CHAR_RE must fail a row).
+  ["only a closing U+201C (left double quote)", `see:${foot}“`, true],
+  ["only a closing U+2018 (left single quote)", `see:${foot}‘`, true],
+  ["only a closing U+2019 (right single quote)", `see:${foot}’`, true],
   // HAZARD (manager round): a real dialog's last option row can end in a backtick/quote right before its live footer.
   ["opening quote only (real dialog whose last row ends in a backtick)", `3.Allow\`npmrunbuild\`${foot}`, false],
   ["opening quote only (straight quote)", `says"${foot}`, false],
@@ -106,6 +110,23 @@ check("(3) the same partial echo with the turn closed (or no turn flag) is still
 const shortFlat = c(`Hi ${FOOT}`);
 check("(3) footerIsOwnEchoFragment: fewer than 16 chars of context before the footer -> false even if the echo contains it",
   typeof fragFn === "function" && fragFn(shortFlat, shortFlat.search(/enterto/i), shortFlat.length, c(`Hi ${FOOT} and a long enough continuation`)) === false);
+// Echo context width pinned at exactly MODAL_ECHO_CONTEXT_CHARS = 24: the 24 chars before the footer must be in the echo
+// (kills any wider window), and the 25th char need not be; a window narrower than 24 matches the 23-char-only echo (kills it).
+const ctx24 = "abcdefghijklmnopqrstuvwx";
+const longTail = " and a long enough continuation";
+const widthFlat = c(`ZZZZ${ctx24}${foot}`);
+const widthStart = widthFlat.search(/enterto/i);
+check("(3) footerIsOwnEchoFragment: echo holds exactly the 24 chars before the footer -> true (a >24 window would need a 25th)",
+  typeof fragFn === "function" && fragFn(widthFlat, widthStart, widthFlat.length, c(`${ctx24}${foot}${longTail}`)) === true);
+check("(3) footerIsOwnEchoFragment: echo holds only 23 chars before the footer -> false (a <24 window would match)",
+  typeof fragFn === "function" && fragFn(widthFlat, widthStart, widthFlat.length, c(`${ctx24.slice(1)}${foot}${longTail}`)) === false);
+// Fragment minimum boundary: exactly 16 chars of context passes (`< 16`), 15 does not.
+const min16 = c(`${ctx24.slice(0, 16)}${foot}`);
+check("(3) footerIsOwnEchoFragment: exactly 16 chars of context before the footer -> true (boundary is `< 16`, not `<= 16`)",
+  typeof fragFn === "function" && fragFn(min16, min16.search(/enterto/i), min16.length, c(`${min16}${longTail}`)) === true);
+const min15 = c(`${ctx24.slice(0, 15)}${foot}`);
+check("(3) footerIsOwnEchoFragment: 15 chars of context before the footer -> false",
+  typeof fragFn === "function" && fragFn(min15, min15.search(/enterto/i), min15.length, c(`${min15}${longTail}`)) === false);
 // specific signature + footer quoted: the quote rule hands classifySpecificModal "no footer".
 const TRUST_Q = `Is this a project you trust?\r\n"${FOOT}"`;
 check("(3) specific signature + closing-quoted footer: the footer is not credited as live (bare text keeps the specific name, fail toward visible)", verdict(TRUST_Q) === "workspace-trust");
