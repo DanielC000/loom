@@ -107,7 +107,12 @@ you expect is missing, don't improvise a workaround that bypasses a trust bounda
 your own workspace's skill store (show the human the exact text first); `session_stop` / `session_reap`
 retire sessions (never a live manager's casually); `session_adopt_orphaned_workers` hands a STOPPED
 manager's live workers (and its wakes/questions/pending owner message) to the project's live manager —
-the only way a fresh manager can review, merge or stop them without stopping and re-spawning; `question_amend` corrects your own pending ask in
+the only way a fresh manager can review, merge or stop them without stopping and re-spawning;
+`session_release_modal_hold` resumes deliveries to a session Loom has HELD on an unrecognized on-screen
+prompt (it presses no key and answers no dialog): read the session's transcript or screen first, and if a
+dialog is genuinely unanswered have the owner resolve it in the terminal — a hold raised by merely QUOTED
+dialog text is the expected `force` case; a `reason` is required on every call and is recorded with your
+session id; `question_amend` corrects your own pending ask in
 place. Reads worth knowing: `events_search` (orchestration events) and `gate_queue` (the daemon-global
 gate queue, unredacted for you). **Compute hosts (ssh machines that run a project's gate for it).** `host_list`, `host_probe_key`,
 `host_create`, `host_update`, `host_remove`, `host_doctor` and `project_host_configure` set one up for the

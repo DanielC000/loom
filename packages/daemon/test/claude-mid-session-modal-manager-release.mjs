@@ -45,7 +45,7 @@ const { SessionService } = await import("../dist/sessions/service.js");
 const { OrchestrationControl } = await import("../dist/orchestration/control.js");
 const { OrchestrationMcpRouter } = await import("../dist/mcp/orchestration.js");
 
-const MODAL = "Some brand-new Claude Code prompt\n❯ 1. Yes\n  2. No\nEnter to confirm · Esc to cancel";
+const MODAL = "Some brand-new Claude Code prompt\n❯ 1. Yes\n  2. No\n" + ["Enter to con", "firm · Esc to ", "cancel"].join("");
 
 // ---------- (1) REAL PtyHost ----------
 const fakes = new Map();

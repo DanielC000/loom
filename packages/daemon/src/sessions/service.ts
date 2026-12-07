@@ -12595,6 +12595,17 @@ export class SessionService {
     return this.pty.releaseModalHold(workerSessionId, { force: opts.force, by: { kind: "manager", sessionId: managerSessionId, reason: opts.reason } });
   }
 
+  /**
+   * The Platform Lead releases the mid-session modal hold of ANY session (cross-project; no parentage check, unlike the
+   * manager's own-worker path above). Calls the ONE shared `PtyHost.releaseModalHold` with platform-lead provenance; writes
+   * no Enter and answers no dialog. The caller validates `reason` with `validateModalReleaseReason`.
+   * @decision 20ff76de — never route this around `releaseModalHold`; the event/log provenance comes from that one path.
+   */
+  releaseSessionModalHold(leadSessionId: string, targetSessionId: string, opts: { force: boolean; reason: string }): { released: boolean; held: boolean; candidate: boolean; stillOnScreen?: boolean } {
+    if (!this.db.getSession(targetSessionId)) throw new Error("session not found");
+    return this.pty.releaseModalHold(targetSessionId, { force: opts.force, by: { kind: "platform-lead", sessionId: leadSessionId, reason: opts.reason } });
+  }
+
   /** Stop one of a manager's workers (parent-scoped). Worktree is RETAINED (merge/recycle own it).
    *  Returns whether a live pty actually existed to stop — NEVER `{stopped:true}` unconditionally.
    *  `pty.stop()` silently no-ops when there's no in-memory Live entry for this session (a phantom
@@ -14593,7 +14604,7 @@ export class SessionService {
       `- **Origin project:** ${originProject?.name ?? s?.projectId ?? "unknown"} (\`${s?.projectId ?? "unknown"}\`)`,
       `- **Signature:** ${sigLabel}`,
       "",
-      "Loom paused every Enter/queue write to it and answered nothing (the prompt may be a consent prompt). The owner must " + MODAL_RESOLVE_STEPS + " (raw terminal input alone does not release the hold). Do NOT session_stop it unless the prompt cannot be resolved.",
+      "Loom paused every Enter/queue write to it and answered nothing (the prompt may be a consent prompt). The owner must " + MODAL_RESOLVE_STEPS + " (raw terminal input alone does not release the hold). You, the Lead, can release it with session_release_modal_hold after reading the session's transcript or screen; a hold raised by merely QUOTED dialog text is the expected force case. Do NOT session_stop it unless the prompt cannot be resolved.",
     ] : [
       "**A project manager never reached SessionStart — possibly stuck on a blocking CLI dialog.**",
       "",
@@ -14606,7 +14617,7 @@ export class SessionService {
     ]).join("\n");
     return this.notifyLeadOfParentlessManagerIssue(
       sessionId, "claude_boot_dialog_stuck", midSession ? `[Manager held on prompt] ${sessionId.slice(0, 8)}` : `[Manager boot stuck] ${sessionId.slice(0, 8)}`, body,
-      (leadBoardTaskId) => `[loom:claude-boot-dialog-stuck] manager session ${sessionId}${s?.taskId ? ` (task ${s.taskId})` : ""} ${info.phase === "mid-session" ? "has an UNCONFIRMED delivery with a modal prompt on screen (its Enter/queue writes are held; nothing was answered)" : `never reached SessionStart within ${info.timeoutMs}ms`} — possible blocking CLI dialog (${sigLabel}). Filed as Platform task ${leadBoardTaskId}. Check the session's live screen and, if genuinely stuck, session_stop + respawn.`,
+      (leadBoardTaskId) => `[loom:claude-boot-dialog-stuck] manager session ${sessionId}${s?.taskId ? ` (task ${s.taskId})` : ""} ${info.phase === "mid-session" ? "has an UNCONFIRMED delivery with a modal prompt on screen (its Enter/queue writes are held; nothing was answered)" : `never reached SessionStart within ${info.timeoutMs}ms`} — possible blocking CLI dialog (${sigLabel}). Filed as Platform task ${leadBoardTaskId}. Check the session's live screen and, if genuinely stuck, ${info.phase === "mid-session" ? "release it with session_release_modal_hold once its transcript shows no unanswered dialog (a quoted-text false hold needs force and a reason), else resolve the prompt first or session_stop + respawn" : "session_stop + respawn"}.`,
       midSession ? "mid-session" : "boot",
     );
   }

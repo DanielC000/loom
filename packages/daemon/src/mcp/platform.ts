@@ -19,6 +19,7 @@ import { eventsSearchQuery, eventsCountQuery, DEFAULT_EVENTS_SEARCH_CAP, EVENT_S
 import type { SessionService } from "../sessions/service.js";
 import type { PtyHost } from "../pty/host.js";
 import { isClaudeConfigDirEnvKey } from "../pty/claude-config.js";
+import { MODAL_RELEASE_REASON_MAX, validateModalReleaseReason } from "../pty/modal-hold-text.js";
 import { ALLOW_REAL_HOME_IN_SESSION_ENV } from "../boot-precheck.js";
 import { QUESTION_ASK_INPUT_SHAPE, buildQuestionAsk, finalizeQuestionAsk, appendQuestionAskedEvent, pullQuestionsForAgent, cancelQuestionForAgent, amendQuestionForAgent, resolveQuestionForAgent, resolveOwnerTextForQuestionResolve, applySupersede, noticeOwnerActionAdvisory } from "./questionTool.js";
 import { resolveAlias, strictShape } from "./arg-alias.js";
@@ -2486,6 +2487,38 @@ export class PlatformMcpRouter {
         if ("error" in resolved) return ok({ error: resolved.error });
         try {
           return ok(sessions.stopSession(resolved.session.id, mode ?? "graceful"));
+        } catch (e) {
+          return ok({ error: (e as Error).message });
+        }
+      },
+    );
+
+    server.registerTool(
+      "session_release_modal_hold",
+      {
+        description:
+          `RESUME DELIVERIES to ANY session (cross-project) that Loom has HELD because an unrecognized on-screen prompt was detected mid-session (you get a nudge and a board card for a held manager; a worker's hold is reported to its own manager, so read the session's transcript). ` +
+          `While held, Loom writes nothing to the session (queued messages wait); this tool ends the hold, requeues what it parked and drains the queue. It NEVER answers a dialog: it presses no Enter and no Esc. ` +
+          `Judge before calling: read the session's transcript (session_transcript) or live screen for a dialog that is still unanswered. ` +
+          `If the prompt is genuinely still up, it must be resolved in the terminal first (the owner does that); releasing over a live consent prompt just makes Loom's next write land in it. ` +
+          `A hold caused by the session's own tool output merely QUOTING a dialog is a false hold: that is the expected case for \`force\`. ` +
+          `Without \`force\`, the call is soft-refused with \`{released:false, stillOnScreen:true}\` while Loom's screen tracking still sees the prompt; retry with \`force:true\` only after the transcript or screen shows no unanswered dialog. ` +
+          `\`reason\` is REQUIRED on every call (non-empty, max ${MODAL_RELEASE_REASON_MAX} chars): it is recorded with your session id as the release's provenance. ` +
+          `Returns \`{released, held, candidate, stillOnScreen?}\`: \`held\` = an engaged hold existed, \`candidate\` = a detected-but-not-yet-engaged prompt also blocking writes; \`released:false\` with both false means there was nothing to release (or no live process). ` +
+          `\`sessionId\` is a full session id OR an unambiguous ${MIN_ID_PREFIX_LEN}-char id-prefix. {error} if the session id is unknown or the prefix is ambiguous.`,
+        inputSchema: strictShape({ sessionId: z.string(), force: z.boolean().optional(), reason: z.string() }),
+      },
+      async ({ sessionId, force, reason }) => {
+        const checked = validateModalReleaseReason(reason);
+        if (!checked.ok) return ok({ error: `session_release_modal_hold: ${checked.error}` });
+        const resolved = resolveSessionByIdOrPrefix(sessionId);
+        if ("error" in resolved) return ok({ error: resolved.error });
+        try {
+          const r = sessions.releaseSessionModalHold(callerSessionId ?? "", resolved.session.id, { force: force === true, reason: checked.reason });
+          if (r.stillOnScreen) {
+            return ok({ ...r, hint: "Loom's screen tracking still sees the prompt. Read the session's transcript or screen: if a dialog is genuinely unanswered, have it resolved in the terminal first; if it was only quoted text, retry with force:true and a reason." });
+          }
+          return ok(r);
         } catch (e) {
           return ok({ error: (e as Error).message });
         }

@@ -10,6 +10,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1)
 //       derive from) and nudges nobody; a second escalation adds nothing (latest event is already owner-visible).
 //   (C) a parentless manager's initial event is already owner-visible, so an escalation adds nothing.
 //   (D) a mid-session Lead card is NEVER silently reused from an open BOOT-stuck card (phase-keyed reuse), and says so.
+//   (G) the stuck-manager card body and Lead nudge name session_release_modal_hold for the mid-session phase only (boot unchanged).
 //   (E) the companion attention push words a mid-session episode as a held prompt, never a boot failure.
 //   (F) deliverRedirect refuses a held target with the manager-readable reason BEFORE enqueueing anything
 //       (positive control: an unheld target proceeds past the refusal); system redirects opt out.
@@ -119,6 +120,27 @@ try {
       /held on prompt/i.test(t?.title ?? "") && !/boot stuck/i.test(t?.title ?? "") && /HELD on an unrecognized on-screen prompt/.test(t?.body ?? "") && !/Timeout:/.test(t?.body ?? "") && !/never reached SessionStart/.test(t?.body ?? ""));
     sessions.handleClaudeBootDialogStuck(mgr, { timeoutMs: 0, signatureName: "unknown-modal", role: "manager", phase: "mid-session" });
     check("(D) a SECOND mid-session episode reuses the open mid-session card (reuse still works within a phase)", stuckEvents(mgr)[2]?.detail?.leadBoardTaskId === midTask);
+  }
+
+  // ===== (G) stuck-MANAGER wording names the Lead's release tool for the MID-SESSION phase only =====
+  {
+    const pty = new PtyStub();
+    const sessions = new SessionService(db, pty, new OrchestrationControl());
+    const lead = `cmms-g-lead-${sfx}`, midMgr = `cmms-g-mm-${sfx}`, bootMgr = `cmms-g-bm-${sfx}`;
+    mkSession({ id: lead, role: "platform" }); pty.setLive(lead); pty.setPastBoot(lead);
+    mkSession({ id: midMgr, role: "manager" }); pty.setLive(midMgr); pty.setPastBoot(midMgr);
+    mkSession({ id: bootMgr, role: "manager" }); pty.setLive(bootMgr); pty.setPastBoot(bootMgr);
+    sessions.handleClaudeBootDialogStuck(midMgr, { timeoutMs: 0, signatureName: "unknown-modal", role: "manager", phase: "mid-session" });
+    sessions.handleClaudeBootDialogStuck(bootMgr, { timeoutMs: 150_000, signatureName: "workspace-trust", role: "manager" });
+    const midBody = db.getTask(stuckEvents(midMgr)[0]?.detail?.leadBoardTaskId)?.body ?? "";
+    const bootBody = db.getTask(stuckEvents(bootMgr)[0]?.detail?.leadBoardTaskId)?.body ?? "";
+    const nudgeTo = (id) => pty.enqueueCalls.filter((c) => c.id === lead && c.text.includes(id)).map((c) => c.text);
+    const midNudge = nudgeTo(midMgr)[0] ?? "", bootNudge = nudgeTo(bootMgr)[0] ?? "";
+    check("(G) precondition: both episodes filed a card and nudged the live Lead", midBody.length > 0 && bootBody.length > 0 && midNudge.length > 0 && bootNudge.length > 0);
+    check("(G) the mid-session card body names the Lead's session_release_modal_hold and no longer names the manager tool", /session_release_modal_hold/.test(midBody) && !/worker_release_modal_hold/.test(midBody));
+    check("(G) the mid-session Lead nudge names session_release_modal_hold", /session_release_modal_hold/.test(midNudge));
+    check("(G) the BOOT card body and BOOT nudge are unchanged: no release tool, still 'session_stop + respawn'",
+      !/release_modal_hold/.test(bootBody) && !/release_modal_hold/.test(bootNudge) && /session_stop \+ respawn/.test(bootBody) && /session_stop \+ respawn/.test(bootNudge));
   }
 
   // ===== (E) companion attention push wording =====
