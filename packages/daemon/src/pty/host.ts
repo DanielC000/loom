@@ -1620,7 +1620,7 @@ export const MODAL_TAIL_MAX_CHARS = 3000;
  * Mid-session unknown-modal check (PURE): raw tail in, signature NAME (never screen text) or null out.
  * @decision 20ff76de — evaluate only on an unconfirmed delivery or during a hold; never answer a modal.
  */
-export function detectMidSessionModal(rawTail: string, opts?: { echoText?: string | null }): string | null {
+export function detectMidSessionModal(rawTail: string, opts?: { echoText?: string | null; echoTurnOpen?: boolean }): string | null {
   let raw = rawTail.slice(-MODAL_TAIL_MAX_CHARS);
   // CURRENT frame only: drop everything before the last full-screen erase (cursor-home alone is not an erase).
   let cut = -1;
@@ -1635,6 +1635,10 @@ export function detectMidSessionModal(rawTail: string, opts?: { echoText?: strin
   const enter = [...flat.matchAll(/enterto(?:confirm|select|continue|accept|choose)/gi)].at(-1);
   const hasFooter = escIdx >= 0 && !!enter;
   const footerEnd = hasFooter ? Math.max(escIdx + "esctocancel".length, (enter!.index ?? 0) + enter![0].length) : -1;
+  const footerStart = hasFooter ? Math.min(escIdx, enter!.index ?? 0) : -1;
+  // @decision 20ff76de — a footer that is QUOTED text (closing quote right after it, or a fragment of the session's own
+  // prompt while that prompt's turn is open) is not a live dialog: no candidate. Idle mode chrome is never evidence.
+  const footerQuoted = hasFooter && (isQuotedFooter(flat, footerStart, footerEnd) || (opts?.echoTurnOpen === true && footerIsOwnEchoFragment(flat, footerStart, footerEnd, echo)));
   // STALE / QUOTED: a footer followed by the redrawn composer box (a long border run then the ❯ prompt) is
   // no longer the live frame — it was dismissed, or it is text inside an agent reply. Status-line repaints
   // after a LIVE modal (timers, spinner) are cursor-addressed text and never draw that box.
@@ -1645,17 +1649,43 @@ export function detectMidSessionModal(rawTail: string, opts?: { echoText?: strin
     // only with the dialog's STRUCTURE after it (the confirm/cancel footer, or its option rows); bare text
     // followed by the live frame's own chrome is quoted output. Bare text with NO such chrome stays a
     // detection (fail toward visible: a missed real dialog stalls a session silently).
-    const verdict = classifySpecificModal(known, flat, hasFooter ? { escIdx, enterIdx: enter!.index ?? 0, footerEnd } : null);
+    const verdict = classifySpecificModal(known, flat, hasFooter && !footerQuoted ? { escIdx, enterIdx: enter!.index ?? 0, footerEnd } : null);
     if (verdict === "live") return known;
     if (verdict === "stale") return null;
     // "quoted": fall through — a footer alone (handled above) still yields the generic name, text alone nothing.
   }
-  return hasFooter ? "unknown-modal" : null;
+  return hasFooter && !footerQuoted ? "unknown-modal" : null;
 }
 
 /** Collapsed text of the live frame's own chrome (mode footer / status line) — drawn on every repaint of the idle
  *  or busy composer, never part of a modal's own question. Matched only AFTER a bare signature, as quoted-output evidence. */
 const MODAL_LIVE_CHROME_RE = /shift\+?tabtocycle|accepteditson|planmodeon|automodeon|manualmodeon|bypasspermissionson|\/effort|esctointerrupt/i;
+/** Quote characters that enclose quoted text: straight/curly double and single quotes, backtick. */
+const MODAL_QUOTE_CHAR_RE = /["'`“”‘’]/;
+
+/**
+ * PURE (Rust-sibling port: `isQuotedFooter`): is the footer at [footerStart, footerEnd) of the collapsed frame
+ * quoted text rather than a live footer? True only when the char immediately AFTER it is a quote character.
+ * Idle mode chrome is NOT evidence: the statusline row is repainted under a LIVE modal. Residual: an UNquoted quote still triggers.
+ * @decision 20ff76de — prevent the candidate at detection; never release an ENGAGED hold on a screen settle.
+ */
+export function isQuotedFooter(flat: string, footerStart: number, footerEnd: number): boolean {
+  // Closing quote AFTER the footer only: a real dialog's last option row may end in a quote/backtick directly before its footer.
+  return footerEnd < flat.length && MODAL_QUOTE_CHAR_RE.test(flat[footerEnd]!);
+}
+
+/**
+ * PURE (Rust-sibling port: `footerIsOwnEchoFragment`): the footer plus the text just before it is a PARTIAL echo
+ * of the session's own submitted prompt. The footer chunk can land mid-render, so the whole-echo strip cannot match
+ * yet; a fragment match on the preceding context can.
+ */
+export function footerIsOwnEchoFragment(flat: string, footerStart: number, footerEnd: number, echo: string): boolean {
+  if (echo.length < MODAL_ECHO_MIN_CHARS || footerStart < 0) return false;
+  const from = Math.max(0, footerStart - MODAL_ECHO_CONTEXT_CHARS);
+  if (footerStart - from < MODAL_ECHO_MIN_CHARS) return false;
+  return echo.includes(flat.slice(from, footerEnd));
+}
+const MODAL_ECHO_CONTEXT_CHARS = 24;
 /** Option rows a specific dialog draws under its question (collapsed). Only dialogs whose real rows were captured. */
 const MODAL_OPTION_ROWS: Readonly<Record<string, RegExp>> = { "workspace-trust": /yes,itrustthisfolder/gi };
 
@@ -1718,9 +1748,10 @@ const MODAL_FRAME_RESET_RE = /\x1b\[[23]J/g;
 /** Positive dismissal evidence in the output since a snapshot: a composer box redrawn AFTER the last modal
  *  footer (or with no footer at all). A box redrawn BEFORE a footer (erase, box, modal) means still up. */
 function modalDismissedBy(afterCollapsed: string): boolean {
+  const lastFooter = afterCollapsed.search(/esctocancel(?![\s\S]*esctocancel)/i);
   const box = [...afterCollapsed.matchAll(/[─━]{20,}❯/g)].at(-1);
   if (!box) return false;
-  return afterCollapsed.search(/esctocancel(?![\s\S]*esctocancel)/i) < (box.index ?? 0);
+  return lastFooter < (box.index ?? 0);
 }
 const MODAL_ECHO_MIN_CHARS = 16;
 /** Raw chars of rolling window kept to sight a footer split across chunks while a candidate is live (longest footer + ANSI slack). */
@@ -13203,7 +13234,9 @@ export class PtyHost {
     }
     // The footer's last word may be split across chunks ("can|cel"): look at the tail END, not the chunk.
     if (!(live.modalTail ?? "").slice(-(d.length + 6)).includes("cancel")) return;
-    const signature = detectMidSessionModal(live.modalTail ?? "", { echoText: live.lastPrompt });
+    // The echo FRAGMENT rule applies only while the echoed prompt's turn is open (busy since its submit, until Stop):
+    // `lastPrompt` is never cleared, so an old kickoff must not hide a real dialog for the session's life.
+    const signature = detectMidSessionModal(live.modalTail ?? "", { echoText: live.lastPrompt, echoTurnOpen: live.busy });
     if (signature === null) return;
     live.modalCandidate = { tail: live.modalTail ?? "", signature, after: "", frameReset: false, shown: true, recent: "", dismissSince: null, settleTimer: null };
     // A candidate blocks writes; the episode starts at engagement: with anything pending or an unconfirmed turn outstanding it
