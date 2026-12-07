@@ -7470,8 +7470,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     return reply.send(enq);
   });
   // Card 20ff76de: the HUMAN release of a session held on an unrecognized on-screen prompt. HUMAN/REST only
-  // (loopback; deliberately NOT in the remote Tier-1 list, NEVER an agent MCP tool): the human has resolved the
-  // prompt themselves. Drops the detector's frozen candidate, ends the hold, requeues the parked turn and drains;
+  // (loopback; deliberately NOT in the remote Tier-1 list; the only agent door is a manager's own-worker tool and the Lead's tool, both over the
+  // SAME PtyHost.releaseModalHold path): the human has resolved the prompt themselves. Drops the detector's frozen candidate, ends the hold, requeues the parked turn and drains;
   // writes no Enter. A UserPromptSubmit is the only other way out. 404 unknown/not live; 409 nothing to release.
   app.post("/api/sessions/:id/modal-hold/release", async (req, reply) => {
     const { id } = req.params as { id: string };

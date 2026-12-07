@@ -45,7 +45,7 @@ const SETTLE_MS = 150;
 process.env.LOOM_MODAL_DISMISS_SETTLE_MS = String(SETTLE_MS);
 
 const {
-  PtyHost, detectMidSessionModal, MODAL_TAIL_MAX_CHARS, MODAL_HOLD_REFUSAL, MODAL_DISMISS_SETTLE_MS,
+  PtyHost, detectMidSessionModal, MODAL_TAIL_MAX_CHARS, MODAL_HOLD_REFUSAL, MODAL_HOLD_REFUSAL_MANAGER, MODAL_DISMISS_SETTLE_MS,
 } = await import("../dist/pty/host.js");
 const { REAL_FIRST_SCREEN_RAW, REAL_STATUS_REPAINT_AFTER, OWNER_SECOND_SCREEN } = await import("./_fixture-teach-auto-mode-modal.mjs");
 const { createSeamHost } = await import("./_seam-host-fixture.mjs");
@@ -206,7 +206,7 @@ try {
   host.interruptForRedirect(MGR);
   check("(A) interruptForRedirect on a held pane writes NO Esc and does not bump the submit generation", escs(fm) === 0 && liveM.submitGeneration === genBefore);
   const flushRes = await host.flushComposer(MGR);
-  check("(A) flushComposer on a held pane refuses with the manager-readable reason", flushRes.ok === false && flushRes.reason === MODAL_HOLD_REFUSAL && /resolve the prompt in the terminal, then press Resume deliveries/.test(flushRes.reason));
+  check("(A) flushComposer on a held pane refuses with the manager-readable reason", flushRes.ok === false && flushRes.reason === MODAL_HOLD_REFUSAL_MANAGER && /resolve the prompt in the terminal, then press Resume deliveries/.test(flushRes.reason) && /worker_release_modal_hold/.test(flushRes.reason) && !/worker_release_modal_hold/.test(MODAL_HOLD_REFUSAL));
   check("(A) modalHoldRefusal exposes the same reason for a service pre-check", host.modalHoldRefusal(MGR) === MODAL_HOLD_REFUSAL && host.modalHoldRefusal("sess-ctl-1") === null);
   check("(A) enqueueStdin (system) while held writes nothing", (() => { const n = fm.writes.length; host.enqueueStdin(MGR, "queued while held", "system"); return fm.writes.length === n; })());
   // positive control for the interrupt refusal: the SAME call on an UNHELD busy+ready session DOES write the Esc

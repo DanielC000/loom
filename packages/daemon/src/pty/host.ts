@@ -62,7 +62,7 @@ import { CODEX_BINARY_NAME, hashConfigBefore, diffConfigAfterSpawn, pollConfigDi
 import { isTrustDialogPrompt, trustDialogAnswer, scanCodexBusy, isCodexReadyMarkerPresent, isCodexModelLoaded, mcpServersToCodexArgs, unsupportedCodexMcpServers, buildCodexResumeArgs, buildCodexModelArgs, buildCodexProviderArgs, codexTrustDialogLock, codexAsciiFold, CODEX_UPDATE_CHECK_OVERRIDE_ARGS, CODEX_PLUGIN_SYNC_OVERRIDE_ARGS, describeCodexScreenTail, MCP_TOKEN_ENV_VAR } from "./codex-host.js";
 import { describeRolloutCandidatesForDiagnostic, findConversationIdForSpawn, snapshotExistingConversationIdsForSpawn, resolveTranscriptFile as resolveCodexRolloutFile } from "./codex-transcript.js";
 import { restoreArchivedCodexRollout } from "./codex-rollout-archive.js";
-import { MODAL_RESOLVE_STEPS } from "./modal-hold-text.js";
+import { MODAL_RESOLVE_STEPS, MODAL_MANAGER_RESOLVE_STEPS } from "./modal-hold-text.js";
 
 /** @decision 702f2197 — the ONLY server ids passed as `mcpServersToCodexArgs`'s `autoApproveServerIds` at
  *  `createCodexPty`'s call site: Loom's own first-party, daemon-local, role-gated surfaces. Never widen
@@ -1703,7 +1703,13 @@ export const MODAL_HOLD_ESCALATE_MS = Number(process.env.LOOM_MODAL_HOLD_ESCALAT
  *  env-overridable for tests. */
 export const MODAL_DISMISS_SETTLE_MS = Number(process.env.LOOM_MODAL_DISMISS_SETTLE_MS) || 1500;
 const MODAL_HOLD_EXEMPT_TAGS: ReadonlySet<string> = new Set(["stop-ctrl-c", "stop-escalate-ctrl-c", "repaint-ctrl-l"]);
+/** Who released a mid-session modal hold through the shared `PtyHost.releaseModalHold` path. */
+export interface ModalHoldReleaser { kind: "human" | "manager" | "platform-lead"; sessionId?: string | null; reason?: string | null }
+/** What `onModalHoldReleased` carries: the releaser's provenance + what was actually released. */
+export interface ModalHoldReleaseInfo { releasedBy: ModalHoldReleaser["kind"]; bySessionId: string | null; reason: string | null; force: boolean; held: boolean; candidate: boolean }
 export const MODAL_HOLD_REFUSAL = `session is held on an unrecognized on-screen prompt; ${MODAL_RESOLVE_STEPS}`;
+/** The same refusal as a MANAGER reads it (worker_redirect / worker_flush): it also names the manager's release tool. */
+export const MODAL_HOLD_REFUSAL_MANAGER = `session is held on an unrecognized on-screen prompt; ${MODAL_MANAGER_RESOLVE_STEPS}`;
 /** A redrawn composer box: a long border run directly followed by the ❯ prompt (collapsed text). */
 const MODAL_COMPOSER_BOX_RE = /[─━]{20,}❯/;
 /** Full-screen ERASE only (cursor-home alone is not an erase). An erase is NOT dismissal evidence by itself:
@@ -4644,6 +4650,9 @@ export interface PtyHostEvents {
    *  is the one that decides whether there's anything to pair against, so it must stay cheap and never
    *  throw back into deliverHook. */
   onClaudeBootDialogResolved?(sessionId: string): void;
+  /** Provenance of an explicit modal-hold release (never the hook release): fired by `releaseModalHold` only when
+   *  something was released. The handler files the `modal_hold_released` event; it must stay cheap and never throw. */
+  onModalHoldReleased?(sessionId: string, info: ModalHoldReleaseInfo): void;
   /** Card 8c70e33c — onInstructionsLoaded: fires once per (file_path, memory_type, load_reason) the
    *  engine actually loaded, deduped per Live incarnation by `deliverHook` BEFORE this is ever invoked —
    *  the implementer never sees a repeat for the same live session. `filePath`/`memoryType`/`loadReason`
@@ -13224,9 +13233,15 @@ export class PtyHost {
     return true;
   }
 
-  /** @decision 20ff76de — the human release: the ONLY non-hook way out of an episode (human-only loopback REST route,
-   *  never an agent tool). Drops the candidate, ends the hold, requeues what it parked and drains. */
+  /** @decision 20ff76de — the human release (loopback REST route): the human-provenance wrapper over the ONE release path. */
   releaseModalHoldByHuman(sessionId: string, opts?: { force?: boolean }): { released: boolean; held: boolean; candidate: boolean; stillOnScreen?: boolean } {
+    return this.releaseModalHold(sessionId, { force: opts?.force, by: { kind: "human" } });
+  }
+
+  /** @decision 20ff76de — the ONE explicit release path (the human REST route, a manager's own-worker tool, the Platform Lead
+   *  tool all call it; never a second copy): the only non-hook way out of an episode. Drops the candidate, ends the hold,
+   *  requeues what it parked and drains; writes no Enter. `by` is provenance only (log line + `onModalHoldReleased`). */
+  releaseModalHold(sessionId: string, opts: { force?: boolean; by: ModalHoldReleaser }): { released: boolean; held: boolean; candidate: boolean; stillOnScreen?: boolean } {
     const live = this.live.get(sessionId);
     if (!live) return { released: false, held: false, candidate: false };
     const held = !!live.midSessionModal;
@@ -13234,8 +13249,21 @@ export class PtyHost {
     // SOFT refusal (the dismissal evidence is synthetic, so overridable): the current frame still shows a modal footer.
     if (!opts?.force && (held || candidate) && this.modalFrameStillShown(live)) return { released: false, held, candidate, stillOnScreen: true };
     this.dropModalCandidate(live, opts?.force ? "wipe" : "after-footer"); // only a FORCE release wipes (a stale footer must not resurrect a hold)
-    if (held) this.releaseMidSessionModal(sessionId, live, "human", "explicit human release");
+    const by = opts.by;
+    // The shared daemon log carries NO agent-supplied text (card 16c93a50's message-content rule): the reason is logged as its
+    // LENGTH only; the durable `modal_hold_released` event keeps the full reason.
+    const reasonLine = by.reason ? ` reasonLen=${by.reason.length}` : "";
+    const why = `explicit release${by.sessionId ? ` by session ${by.sessionId}` : ""}${reasonLine}${opts.force ? " (force)" : ""}`;
+    if (held) this.releaseMidSessionModal(sessionId, live, "human", why, by.kind);
     else if (candidate) this.drainPending(sessionId);
+    if (held || candidate) {
+      try {
+        this.events.onModalHoldReleased?.(sessionId, { releasedBy: by.kind, bySessionId: by.sessionId ?? null, reason: by.reason ?? null, force: opts.force === true, held, candidate });
+      } catch (err) {
+        // eslint-disable-next-line no-console
+        console.error(`[claude-modal-hold] ${sessionId} onModalHoldReleased handler threw — swallowed: ${(err as Error)?.message ?? String(err)}`);
+      }
+    }
     return { released: held || candidate, held, candidate };
   }
 
@@ -13336,16 +13364,21 @@ export class PtyHost {
     return live && this.modalBlockedEngaging(sessionId, live) ? MODAL_HOLD_REFUSAL : null;
   }
 
+  /** The same check as `modalHoldRefusal`, worded for a MANAGER (names `worker_release_modal_hold`). The gateway's human composer 409 keeps the owner wording. */
+  modalHoldRefusalForManager(sessionId: string): string | null {
+    return this.modalHoldRefusal(sessionId) === null ? null : MODAL_HOLD_REFUSAL_MANAGER;
+  }
+
   /**
    * @decision 20ff76de — exactly two release kinds, neither writes an Enter: "hook" (a UserPromptSubmit: the engine
    * accepted a prompt) clears only; "human" (the explicit release route) requeues the parked turn and drains.
    */
-  private releaseMidSessionModal(sessionId: string, live: Live, kind: "hook" | "human", why: string): void {
+  private releaseMidSessionModal(sessionId: string, live: Live, kind: "hook" | "human", why: string, logLabel: string = kind): void {
     const held = live.midSessionModal;
     if (!held) return;
     this.clearMidSessionModal(live);
     // eslint-disable-next-line no-console
-    console.log(`[claude-modal-hold] ${sessionId} released (${kind}: ${why}) after ${Date.now() - held.since}ms`);
+    console.log(`[claude-modal-hold] ${sessionId} released (${logLabel}: ${why}) after ${Date.now() - held.since}ms`);
     try {
       this.events.onClaudeBootDialogResolved?.(sessionId);
     } catch (err) {
@@ -14556,7 +14589,7 @@ export class PtyHost {
       return Promise.resolve({ ok: false, reason: "session-dead" });
     }
     // Card 20ff76de: a held pane refuses a Loom flush (its paste-reassert + Enter would answer the modal).
-    if (this.modalBlockedEngaging(sessionId, live)) return Promise.resolve({ ok: false, reason: MODAL_HOLD_REFUSAL });
+    if (this.modalBlockedEngaging(sessionId, live)) return Promise.resolve({ ok: false, reason: MODAL_HOLD_REFUSAL_MANAGER }); // only worker_flush (a manager) calls this
     const stranded = !live.enterConfirmed && (live.busy || live.composerDirtyLen > 0);
     if (!stranded) return Promise.resolve({ ok: false, reason: "composer-empty" });
     // Card 29b3c396 (CR follow-up): captured BEFORE this call writes anything, so `recovered` below can

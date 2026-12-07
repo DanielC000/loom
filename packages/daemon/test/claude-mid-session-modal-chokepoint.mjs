@@ -43,7 +43,7 @@ process.env.LOOM_GIVE_UP_HOLD_MS = String(GIVE_UP_HOLD);
 // Long enough for: settle (150) + give-up hold (150) + a drain tick + retry ladder (3 x 60) — all of which a leak would use.
 const STABLE_WINDOW = 1200;
 
-const { PtyHost, MODAL_HOLD_REFUSAL } = await import("../dist/pty/host.js");
+const { PtyHost, MODAL_HOLD_REFUSAL, MODAL_HOLD_REFUSAL_MANAGER } = await import("../dist/pty/host.js");
 const { MODAL_RESOLVE_STEPS } = await import("../dist/pty/modal-hold-text.js");
 const { REAL_FIRST_SCREEN_RAW, REAL_STATUS_REPAINT_AFTER, OWNER_SECOND_SCREEN } = await import("./_fixture-teach-auto-mode-modal.mjs");
 const { createSeamHost } = await import("./_seam-host-fixture.mjs");
@@ -349,7 +349,7 @@ try {
     liveOf("sess-p3").ready = true; liveOf("sess-p3").busy = true;
     host.interruptForRedirect("sess-p3");
     const fl = await host.flushComposer("sess-p3");
-    check("(P) interruptForRedirect writes no Esc and flushComposer refuses on a candidate-only session", f3.writes.length === 0 && fl.ok === false && fl.reason === MODAL_HOLD_REFUSAL);
+    check("(P) interruptForRedirect writes no Esc and flushComposer refuses on a candidate-only session", f3.writes.length === 0 && fl.ok === false && fl.reason === MODAL_HOLD_REFUSAL_MANAGER);
     const fk = spawnOne("sess-p-ctl");
     fk.feed(ORDINARY);
     liveOf("sess-p-ctl").ready = true; liveOf("sess-p-ctl").busy = true;

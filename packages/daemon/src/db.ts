@@ -2103,7 +2103,7 @@ const DURABLE_AUDIT_EVENT_KINDS: ReadonlySet<OrchestrationEventKind> = new Set<O
   "manager_exited_with_live_workers", "fleet_resume_failed", "manager_crash_resume_failed",
   "parked_manager_workers_unresumed", "crash_recovery_nul_filled", "fleet_resume_entry_failed", "setup_resume_superseded", "rate_limit_bailed", "usage_latch_cleared", "session_message_gave_up", "manager_kickoff_dropped", "manager_kickoff_dropped_resolved",
   "paste_length_loss", "paste_tripwire_give_up", "prompt_mismatch_unresolved", "repeated_tool_call",
-  "codex_submit_unconfirmed", "codex_boot_stuck", "claude_boot_dialog_stuck", "claude_boot_dialog_resolved", "codex_unsupported_capability", "harness_default_skipped", "harness_role_forced_claude", "codex_isolation_gap_disclosed", "companion_zero_reply_detected",
+  "codex_submit_unconfirmed", "codex_boot_stuck", "claude_boot_dialog_stuck", "claude_boot_dialog_resolved", "modal_hold_released", "codex_unsupported_capability", "harness_default_skipped", "harness_role_forced_claude", "codex_isolation_gap_disclosed", "companion_zero_reply_detected",
   // Card ba22005b: a real host-process kill decision (a daemon-managed, fleet-shared background server child), same bucket as codex_auto_commit above.
   "code_graph_memory_recycled",
   // Card ba22005b CR follow-up: the paired "backstop tripped, stopped recycling" record — see that kind's own doc in shared/src/types.ts.

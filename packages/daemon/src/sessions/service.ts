@@ -12583,6 +12583,18 @@ export class SessionService {
     if (session?.role === "worker") this.retireWorkerSession(sessionId, reason);
   }
 
+  /**
+   * A manager releases the mid-session modal hold of its OWN worker (exact parent match, like every write op here).
+   * Calls the ONE shared `PtyHost.releaseModalHold` with manager provenance; writes no Enter and answers no dialog.
+   * The caller validates `reason` with `validateModalReleaseReason` (pty/modal-hold-text.ts), the one shared validator.
+   * @decision 20ff76de — a manager may release only its own worker; never route this around `releaseModalHold`.
+   */
+  releaseWorkerModalHold(managerSessionId: string, workerSessionId: string, opts: { force: boolean; reason: string }): { released: boolean; held: boolean; candidate: boolean; stillOnScreen?: boolean } {
+    const worker = this.db.getSession(workerSessionId);
+    if (!worker || worker.parentSessionId !== managerSessionId) throw new Error("not your worker");
+    return this.pty.releaseModalHold(workerSessionId, { force: opts.force, by: { kind: "manager", sessionId: managerSessionId, reason: opts.reason } });
+  }
+
   /** Stop one of a manager's workers (parent-scoped). Worktree is RETAINED (merge/recycle own it).
    *  Returns whether a live pty actually existed to stop — NEVER `{stopped:true}` unconditionally.
    *  `pty.stop()` silently no-ops when there's no in-memory Live entry for this session (a phantom
@@ -13157,7 +13169,7 @@ export class SessionService {
     },
   ): RedirectResult {
     if (opts.refuseWhenModalHeld !== false) {
-      const heldReason = this.pty.modalHoldRefusal?.(target.id) ?? null; // optional call: hermetic pty stubs predate it
+      const heldReason = this.pty.modalHoldRefusalForManager?.(target.id) ?? this.pty.modalHoldRefusal?.(target.id) ?? null; // optional call: hermetic pty stubs predate it
       if (heldReason) throw new Error(heldReason);
     }
     // (a) FLUSH + SUPERSEDE the target's queued direction before the authoritative redirect lands — SKIPPED
@@ -14480,7 +14492,7 @@ export class SessionService {
     // lib/attention.ts both derive the owner alert from THIS event via `parentNudged===false`. For a
     // manager this means BOTH the Lead nudge above AND the owner alert always fire, never an either/or.
     if (parentNudged) {
-      const senderMsg = `[loom:claude-boot-dialog-stuck] your ${info.role ?? "unattended"} session ${sessionId}${s?.taskId ? ` (task ${s.taskId})` : ""} ${info.phase === "mid-session" ? "has an UNCONFIRMED delivery with a modal prompt on screen (its Enter/queue writes are held; nothing was answered)" : `never reached SessionStart within ${info.timeoutMs}ms`} — possible blocking CLI dialog (${sigLabel}). ${info.phase === "mid-session" ? `You have no tool to resolve it: the OWNER must ${MODAL_RESOLVE_STEPS}; worker_stop + respawn is the fallback.` : "It will not resolve on its own; check the session's live screen and, if it's genuinely stuck on a dialog, worker_stop + respawn."}`;
+      const senderMsg = `[loom:claude-boot-dialog-stuck] your ${info.role ?? "unattended"} session ${sessionId}${s?.taskId ? ` (task ${s.taskId})` : ""} ${info.phase === "mid-session" ? "has an UNCONFIRMED delivery with a modal prompt on screen (its Enter/queue writes are held; nothing was answered)" : `never reached SessionStart within ${info.timeoutMs}ms`} — possible blocking CLI dialog (${sigLabel}). ${info.phase === "mid-session" ? `Loom answered nothing and cannot see the screen: the prompt must be resolved in the terminal (the OWNER must ${MODAL_RESOLVE_STEPS}). Once it is resolved, or if it was only quoted text and no dialog is up, release the hold yourself with worker_release_modal_hold; worker_stop + respawn is the last resort.` : "It will not resolve on its own; check the session's live screen and, if it's genuinely stuck on a dialog, worker_stop + respawn."}`;
       this.enqueueSystemNudge(s!.parentSessionId!, senderMsg, { kind: "warning", taskId: s?.taskId ?? null });
     }
   }
@@ -14806,6 +14818,27 @@ export class SessionService {
     } catch (err) {
       // eslint-disable-next-line no-console
       console.error(`[claude-boot-dialog-stuck] ${sessionId} handleClaudeBootDialogResolved threw — swallowed: ${(err as Error)?.message ?? String(err)}`);
+    }
+  }
+
+  /**
+   * The DB-holding implementer for `PtyHostEvents.onModalHoldReleased`: files the `modal_hold_released` provenance event
+   * (who released — human / manager / platform-lead — their session id and why). Filed under the released session's own
+   * manager (its parent, else itself) so `listEventsForWorker` finds it. Wrapped: a DB fault never reaches the release path.
+   */
+  handleModalHoldReleased(sessionId: string, info: { releasedBy: string; bySessionId: string | null; reason: string | null; force: boolean; held: boolean; candidate: boolean }): void {
+    try {
+      const s = this.db.getSession(sessionId);
+      this.db.markSessionChanged(sessionId);
+      this.db.appendEvent({
+        id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s?.parentSessionId ?? sessionId,
+        workerSessionId: sessionId, taskId: s?.taskId ?? null,
+        kind: "modal_hold_released",
+        detail: { releasedBy: info.releasedBy, bySessionId: info.bySessionId, reason: info.reason, force: info.force, held: info.held, candidate: info.candidate },
+      });
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.error(`[claude-modal-hold] ${sessionId} handleModalHoldReleased threw — swallowed: ${(err as Error)?.message ?? String(err)}`);
     }
   }
 

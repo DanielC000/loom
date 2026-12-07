@@ -623,6 +623,8 @@ async function main(): Promise<void> {
     // PtyHostEvents.onClaudeBootDialogResolved's own doc). `sessions` decides whether there's an unpaired
     // claude_boot_dialog_stuck to pair against; see SessionService.handleClaudeBootDialogResolved's own doc.
     onClaudeBootDialogResolved: (sessionId) => sessions.handleClaudeBootDialogResolved(sessionId),
+    // An EXPLICIT modal-hold release (human REST / manager tool / Lead tool): `sessions` files the provenance event.
+    onModalHoldReleased: (sessionId, info) => sessions.handleModalHoldReleased(sessionId, info),
     // Card 8c70e33c: an instruction file actually loaded — `sessions` (forward reference, same pattern as
     // onClaudeBootDialogResolved above) is the DB-holding implementer that appends the durable
     // `instructions_loaded` event. See PtyHostEvents.onInstructionsLoaded's own doc / docs/decisions/
