@@ -89,7 +89,11 @@ process.env.ANTHROPIC_API_KEY = "sk-CANARY-real-child-c8eeda93";
 const opts = {
   sessionId: SESSION_ID, cwd: spawnCwd, role: "worker", projectId: PROJECT_ID,
   permission: { mode: "acceptEdits", allow: [], deny: [], startupModeCycles: 0 },
-  geometry: { cols: 120, rows: 40 }, sessionEnv: {},
+  geometry: { cols: 120, rows: 40 },
+  // Card c5325e30: Windows case-variant spellings of daemon-pinned names — the pinned value must be the ONLY
+  // spelling the real child sees (a reverted assignPinnedEnv call site leaves the attacker spelling beside it),
+  // and the human-only real-home opt-in must never arrive from the session side in any spelling.
+  sessionEnv: { loom_daemon_home: "C:\\ATTACKER", loom_project_work_dir: "C:\\ATTACKER", loom_mcp_token: "ATTACKER-TOKEN", loom_scratch_dir: "C:\\ATTACKER", loom_allow_real_home_in_session: "1" },
 };
 
 host.spawn(opts);
@@ -107,6 +111,16 @@ check("[c8eeda93] the daemon's inherited ANTHROPIC_API_KEY (canary) is ABSENT fr
 const expectedWorkDir = projectWorkDir(PROJECT_ID);
 check("[5eace211] LOOM_PROJECT_WORK_DIR reaches the real CLAUDE harness child env, matching projectWorkDir(projectId)", spawnedEnv?.LOOM_PROJECT_WORK_DIR === expectedWorkDir);
 check("[5eace211] the project work dir was actually created on disk (ensureProjectWorkDir's mkdir)", fs.existsSync(expectedWorkDir) && fs.statSync(expectedWorkDir).isDirectory());
+
+{
+  const keysOf = (name) => Object.keys(spawnedEnv ?? {}).filter((k) => k.toUpperCase() === name);
+  for (const name of ["LOOM_DAEMON_HOME", "LOOM_PROJECT_WORK_DIR", "LOOM_MCP_TOKEN", "LOOM_SCRATCH_DIR"]) {
+    check(`[c5325e30] the real child sees exactly ONE spelling of ${name}`, keysOf(name).length === 1);
+  }
+  check("[c5325e30] no ATTACKER sessionEnv value reaches the real child env", !JSON.stringify(spawnedEnv ?? {}).includes("ATTACKER"));
+  check("[c5325e30] the pinned LOOM_PROJECT_WORK_DIR is the one the child sees (not a case-variant sessionEnv value)", keysOf("LOOM_PROJECT_WORK_DIR")[0] === "LOOM_PROJECT_WORK_DIR" && spawnedEnv?.LOOM_PROJECT_WORK_DIR === expectedWorkDir);
+  check("[c5325e30] LOOM_ALLOW_REAL_HOME_IN_SESSION never reaches the real child in any spelling", keysOf("LOOM_ALLOW_REAL_HOME_IN_SESSION").length === 0);
+}
 
 // --- negative control (mirrors pty-codex-spawn-env.mjs's own): a SECOND spawn with NO projectId at all
 // must NOT carry the var — proves the block is additive-when-absent, not unconditional. ---

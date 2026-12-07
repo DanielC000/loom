@@ -10,6 +10,7 @@ import { killGateProcessTree } from "../orchestration/gate-runner.js";
 import { assertRepoNotQuarantined } from "./merge-quarantine.js";
 import { RepoQuarantinedError, findExistingAncestorRealpath, resolveGitDirsSync } from "./repo-lock.js";
 import { WIN_JOB_LAUNCHER_PATH, LOOM_HOME } from "../paths.js";
+import { envKeysNamed as sharedEnvKeysNamed, deleteEnvKeys as sharedDeleteEnvKeys } from "../env-key-match.js";
 
 /**
  * Neutral extraction (card 9df3ea71) of the bounded-git primitives six independent copies across this
@@ -1319,13 +1320,11 @@ export function localReadGitEnv(base: Record<string, string | undefined>, overri
 /** The keys of `env` that name one of `names` — on win32 case-INSENSITIVELY (env names are case-insensitive there: `Git_Pager` IS `GIT_PAGER` to git-for-windows, and
  *  a `{...process.env}` copy keeps the key as spelled); on POSIX exact-match only (`Git_Config` is a different, inert variable). Card e93703d9. */
 export function envKeysNamed(env: Record<string, string | undefined>, names: readonly string[]): string[] {
-  if (process.platform !== "win32") return names.filter((n) => Object.prototype.hasOwnProperty.call(env, n));
-  const upper = new Set(names.map((n) => n.toUpperCase()));
-  return Object.keys(env).filter((k) => upper.has(k.toUpperCase()));
+  return sharedEnvKeysNamed(env, names);
 }
 /** Delete every key {@link envKeysNamed} finds, in place. */
 export function deleteEnvKeys(env: Record<string, string | undefined>, names: readonly string[]): void {
-  for (const k of envKeysNamed(env, names)) delete env[k];
+  sharedDeleteEnvKeys(env, names);
 }
 
 /** The keys of `env` that START WITH `prefix` — same case-aware split as {@link envKeysNamed}: win32

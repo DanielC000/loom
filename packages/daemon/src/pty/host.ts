@@ -31,6 +31,8 @@ import { meetsMinVersion } from "./session-name.js";
 import { getCachedClaudeVersion } from "../orchestration/usage-status.js";
 import { writeSessionSettings, writeSessionMcpConfig, unlinkSessionMcpConfig, unlinkSessionSettings, mcpTokenRidesEnv, withSettingsDirDenyForSpawn, toCliPermissionMode, sessionSettingsPath, type CliPermissionMode } from "./claude-settings.js";
 import { ensureTrustedResilient, isClaudeConfigDirEnvKey } from "./claude-config.js";
+import { envKeysNamed } from "../env-key-match.js";
+import { ALLOW_REAL_HOME_IN_SESSION_ENV } from "../boot-precheck.js";
 import { ToolAttributionTracker, WATCHED_TOOL_NAMES, SubagentDriftTracker, LOOM_TASKS_SERVER_ID, LOOM_ORCHESTRATION_SERVER_ID, LOOM_PLATFORM_SERVER_ID, LOOM_AUDIT_SERVER_ID, LOOM_USER_AUDIT_SERVER_ID, LOOM_SETUP_SERVER_ID, LOOM_RUN_SERVER_ID, type ToolAttributionResult } from "./tool-attribution.js";
 import { RepeatedCallTracker, REPEATED_CALL_THRESHOLD } from "./repeated-call-tracker.js";
 import { injectSkills } from "../skills/inject.js";
@@ -2861,7 +2863,7 @@ export function blanksMcpToken(mount: { type?: string }): boolean {
  * tokenRidesEnv) env[...] = mcpToken` one-liner is exactly what regressed, twice, before this extraction.
  */
 export function applyMcpTokenEnv(env: Record<string, string>, mcpToken: string | undefined, ridesEnv: boolean): void {
-  if (mcpToken && ridesEnv) env[MCP_TOKEN_ENV_VAR] = mcpToken;
+  if (mcpToken && ridesEnv) assignPinnedEnv(env, { [MCP_TOKEN_ENV_VAR]: mcpToken });
 }
 
 /** Card C2 + card 5a7491d3 — `--allowedTools` for a mounted Codescape MCP: ONLY the 9 read tools, NEVER
@@ -5138,6 +5140,15 @@ export function preflightWindowsCommandLine(
   bin: string,
   args: readonly string[],
 ): { ok: true } | { ok: false; message: string } {
+  // @decision c5325e30 — CreateProcessW reads the command line as a NUL-terminated string, so a NUL in any
+  // argument silently drops everything after it (the structural --disallowedTools/--mcp-config backstops).
+  const nulAt = [bin, ...args].findIndex((a) => a.includes("\0"));
+  if (nulAt !== -1) {
+    return {
+      ok: false,
+      message: `Spawn refused: ${nulAt === 0 ? "the executable path" : `argument #${nulAt}`} contains a NUL character, which would truncate the Windows command line and silently drop every argument after it.`,
+    };
+  }
   const cmdLine = windowsCommandLine(bin, args);
   if (cmdLine.length <= WINDOWS_COMMAND_LINE_LIMIT) return { ok: true };
   const over = cmdLine.length - WINDOWS_COMMAND_LINE_LIMIT;
@@ -5180,6 +5191,56 @@ let openAiScrubLogged = false;
  */
 export const SPAWN_ENV_SCRUB_BOOT_ONLY: ReadonlySet<string> = new Set(["LOOM_ALLOW_REAL_HOME_IN_SESSION", "LOOM_DAEMON_HOME"]);
 
+/** True for a name the child must never inherit from the DAEMON's env. Windows env names are
+ * case-insensitive, so on win32 every case variant is matched (`platform` is injectable for tests). */
+export function isAlwaysScrubbedEnvKey(k: string, platform: string = process.platform): boolean {
+  const n = platform === "win32" ? k.toUpperCase() : k;
+  return n === "CLAUDECODE" || n.startsWith("CLAUDE_CODE_") || n === MCP_TOKEN_ENV_VAR.toUpperCase() ||
+    n === "LOOM_PROJECT_WORK_DIR" || n === CODEX_PROVIDER_KEY_ENV_VAR.toUpperCase() || SPAWN_ENV_SCRUB_BOOT_ONLY.has(n);
+}
+
+/** Assign `entries` into `env`; on win32 first remove every case variant of each key so the assigned value is
+ * the only spelling left (node-pty's `_parseEnv` emits every own key as its own `K=V` pair, no de-dupe).
+ * @decision c5325e30 — pinned post-buildSpawnEnv sets must use this, never a bare Object.assign. */
+export function assignPinnedEnv(env: Record<string, string>, entries: Record<string, string>, platform: string = process.platform): void {
+  for (const [k, v] of Object.entries(entries)) {
+    if (platform === "win32") {
+      const up = k.toUpperCase();
+      for (const existing of Object.keys(env)) if (existing !== k && existing.toUpperCase() === up) delete env[existing];
+    }
+    env[k] = v;
+  }
+}
+
+/** Log-safe label for a refused env key: ONLY the part before the first `=`/NUL (the tail is value-shaped,
+ * often a pasted secret), control characters escaped. */
+function envKeyLogLabel(k: string): string {
+  const cut = k.search(/[=\0]/);
+  if (cut === 0 || k.length === 0) return "(empty name)";
+  const prefix = cut === -1 ? k : k.slice(0, cut);
+  return JSON.stringify(cut === -1 ? prefix : `${prefix}=<…>`);
+}
+
+/** Spawn-time backstop for session-sourced env (project sessionEnv + credentialEnv): drop an empty key, a key
+ * containing `=` or NUL, and a value containing NUL — each would corrupt the child's env block (node-pty keeps
+ * a NUL on Windows and splits on it). Logs the label only, never the value or the key's tail.
+ * @decision c5325e30 — closes env-block smuggling for every entry point, validated or not. */
+export function sanitizeSessionEnv(sessionEnv: Record<string, string>, spawnCwd: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(sessionEnv)) {
+    if (k.length === 0 || /[=\0]/.test(k)) {
+      console.warn(`[pty] cwd=${spawnCwd} dropping sessionEnv key ${envKeyLogLabel(k)} — an empty name or a name containing "=" or NUL cannot be a valid environment variable`);
+      continue;
+    }
+    if (typeof v === "string" && v.includes("\0")) {
+      console.warn(`[pty] cwd=${spawnCwd} dropping sessionEnv key ${JSON.stringify(k)} — its value contains a NUL character`);
+      continue;
+    }
+    out[k] = v;
+  }
+  return out;
+}
+
 export function buildSpawnEnv(
   processEnv: Record<string, string | undefined>,
   sessionEnv: Record<string, string>,
@@ -5191,6 +5252,8 @@ export function buildSpawnEnv(
   // "pass" is the human-only LOOM_PASS_OPENAI_ENV=1 hatch (resolved by createCodexPty), "off" (default, every
   // claude spawn) leaves the env byte-identical. A project sessionEnv entry still wins in every mode.
   openAi: "off" | "scrub" | "pass" = "off",
+  // Injectable so the Windows-only case-insensitivity is testable on any host (same shape as isClaudeConfigDirEnvKey).
+  platform: string = process.platform,
 ): Record<string, string> {
   const env: Record<string, string> = {};
   const passedOpenAiKeys: string[] = [];
@@ -5228,9 +5291,12 @@ export function buildSpawnEnv(
     // would still win — consistent with every other var in this function.
     // Card 2ef54430: same scrub for the codex model-provider key — its only legitimate source is the explicit
     // per-spawn assignment in createCodexPty (from the stored Connection), never the daemon's own env.
-    if (k === "CLAUDECODE" || k.startsWith("CLAUDE_CODE_") || k === MCP_TOKEN_ENV_VAR || k === "LOOM_PROJECT_WORK_DIR" || k === CODEX_PROVIDER_KEY_ENV_VAR || SPAWN_ENV_SCRUB_BOOT_ONLY.has(k)) continue;
+    if (isAlwaysScrubbedEnvKey(k, platform)) continue;
     if (v !== undefined) env[k] = v;
   }
+  // @decision c5325e30 — everything merged into the child env from the session side (project sessionEnv AND
+  // the credential env the callers spread in front of it) passes the structural backstop first.
+  const safeSessionEnv = sanitizeSessionEnv(sessionEnv, spawnCwd);
   // Git-safety vars for the unattended worker pty (close the "git blocks the pty" wedge class). Set
   // BEFORE the sessionEnv merge so a project's deliberate override still wins.
   env.GIT_PAGER = "cat";
@@ -5240,7 +5306,7 @@ export function buildSpawnEnv(
   env.PYTHONIOENCODING = "utf-8";
   env.PYTHONUTF8 = "1";
   // Loud, once-per-spawn, KEY NAMES ONLY (never a value): the session will bill per token / use another endpoint.
-  const sessionAnthropicKeys = Object.keys(sessionEnv).filter((k) => isAnthropicSpawnEnvKey(k));
+  const sessionAnthropicKeys = Object.keys(safeSessionEnv).filter((k) => isAnthropicSpawnEnvKey(k));
   if (sessionAnthropicKeys.length > 0) {
     console.warn(`[pty] cwd=${spawnCwd} project sessionEnv sets ${sessionAnthropicKeys.join(", ")} — this session will NOT use the subscription login (per-token billing and/or a rerouted endpoint)`);
   }
@@ -5254,7 +5320,7 @@ export function buildSpawnEnv(
     console.warn(`[pty] not forwarding the daemon's inherited ${scrubbedAnthropicKeys.join(", ")} into sessions (subscription login stays in force); set LOOM_PASS_ANTHROPIC_ENV=1 to forward them, or use the project's sessionEnv for a per-project gateway (logged once per daemon process)`);
   }
   if (openAi !== "off") {
-    const sessionOpenAiKeys = Object.keys(sessionEnv).filter((k) => isOpenAiSpawnEnvKey(k));
+    const sessionOpenAiKeys = Object.keys(safeSessionEnv).filter((k) => isOpenAiSpawnEnvKey(k));
     if (sessionOpenAiKeys.length > 0) {
       console.warn(`[pty] cwd=${spawnCwd} project sessionEnv sets ${sessionOpenAiKeys.join(", ")} — this codex session may bill per token and/or use another endpoint instead of the ChatGPT login`);
     }
@@ -5269,23 +5335,24 @@ export function buildSpawnEnv(
   // @decision fbb6e8ec — scrub EVERY sessionEnv-sourced key matching CLAUDE_CONFIG_DIR, never just the
   // first (win32's case-insensitivity lets more than one spelling coexist in one sessionEnv object), via
   // the SAME shared predicate the write-time validator (mcp/platform.ts) uses.
-  const sessionEnvClaudeConfigDirKeys = Object.keys(sessionEnv).filter((k) => isClaudeConfigDirEnvKey(k));
-  if (sessionEnvClaudeConfigDirKeys.length > 0) {
-    // The write-time validator (mcp/platform.ts) only closes the PATCH-shaped entry points (human REST
-    // PATCH + the elevated Platform Lead's project_configure) — it does NOT cover POST /api/projects or
-    // POST /api/setup/project-init (gateway/server.ts), which store a raw, unvalidated config straight
-    // from the request body. THIS scrub is the real backstop for every entry point, past or future, not
-    // just a belt-and-suspenders net for pre-existing rows. Name each dropped KEY, never the value, and
-    // once per spawn (this function runs once per fresh/resume/fork/recycle spawn).
-    const sanitizedSessionEnv = { ...sessionEnv };
-    for (const key of sessionEnvClaudeConfigDirKeys) {
-      console.warn(`[pty] cwd=${spawnCwd} dropping sessionEnv key "${key}" — a per-project CLAUDE_CONFIG_DIR override is refused; set it in the daemon's own environment instead`);
-      delete sanitizedSessionEnv[key];
-    }
-    Object.assign(env, sanitizedSessionEnv);
-  } else {
-    Object.assign(env, sessionEnv);
+  // @decision c5325e30 — the human-only real-home opt-in is also never taken from the session side (every
+  // case variant on win32); spec: "never forwarded into agent sessions".
+  const sessionEnvClaudeConfigDirKeys = Object.keys(safeSessionEnv).filter((k) => isClaudeConfigDirEnvKey(k, platform));
+  const sessionEnvRealHomeOptInKeys = envKeysNamed(safeSessionEnv, [ALLOW_REAL_HOME_IN_SESSION_ENV], platform);
+  // The write-time validator (mcp/platform.ts) covers the human PATCH, the Platform Lead's project_configure and
+  // the project create/init routes (via projects/create-input.ts), but NOT the credential env spread in front
+  // of sessionEnv or rows stored before a rule existed. THIS drop is the backstop for every entry point. Name
+  // each dropped KEY, never the value, once per spawn (a fresh/resume/fork/recycle spawn each runs this).
+  const sanitizedSessionEnv = { ...safeSessionEnv };
+  for (const key of sessionEnvClaudeConfigDirKeys) {
+    console.warn(`[pty] cwd=${spawnCwd} dropping sessionEnv key "${key}" — a per-project CLAUDE_CONFIG_DIR override is refused; set it in the daemon's own environment instead`);
+    delete sanitizedSessionEnv[key];
   }
+  for (const key of sessionEnvRealHomeOptInKeys) {
+    console.warn(`[pty] cwd=${spawnCwd} dropping sessionEnv key "${key}" — a human-only daemon-launch opt-in is never forwarded into an agent session`);
+    delete sanitizedSessionEnv[key];
+  }
+  assignPinnedEnv(env, sanitizedSessionEnv, platform);
   // AFTER the sessionEnv merge on purpose (unlike the vars above): this APPENDS to whatever value won
   // (inherited or a deliberate override) rather than replacing it, so the user's own hosts survive.
   withLoopbackNoProxy(env);
@@ -7789,7 +7856,7 @@ export class PtyHost {
         console.warn(`[pty] ${opts.sessionId} codex model-provider "${codexProvider.id}": connection ${codexProvider.connectionId ?? "(none)"} did not resolve (missing, revoked, out of project scope, or undecryptable) — refusing to spawn`);
         throw new Error(`codex spawn ${opts.sessionId}: the model-provider connection ${codexProvider.connectionId ?? "(none)"} did not resolve — refusing to fall back to codex's default provider`);
       }
-      env[CODEX_PROVIDER_KEY_ENV_VAR] = providerSecret;
+      assignPinnedEnv(env, { [CODEX_PROVIDER_KEY_ENV_VAR]: providerSecret });
     }
     return codexProviderArgs;
   }
@@ -7838,7 +7905,7 @@ export class PtyHost {
     // bearer_token_env_var=` pointer for every mount carrying an Authorization header.
     // @decision 2e7373ab — on POSIX this env-carried token is readable by same-UID processes; accepted
     // residual, don't claim otherwise.
-    if (mcpToken) env[MCP_TOKEN_ENV_VAR] = mcpToken;
+    if (mcpToken) assignPinnedEnv(env, { [MCP_TOKEN_ENV_VAR]: mcpToken });
     // Card 2ef54430: the pinned custom model-provider endpoint (human-only Profile field). The key rides ONLY
     // this child's env, assigned AFTER buildSpawnEnv so a project sessionEnv can never win; argv carries just
     // the variable NAME. FAIL CLOSED on an invalid pin or an unresolvable connection: falling back to codex's
@@ -7847,12 +7914,12 @@ export class PtyHost {
     const codexProviderArgs = this.applyCodexProvider(opts, env);
     const scratchDir = sessionScratchDir(opts.sessionId);
     try { fs.mkdirSync(scratchDir, { recursive: true }); } catch { /* best-effort; never block spawn */ }
-    Object.assign(env, scratchDirEnv(opts.sessionId), daemonHomeEnv());
+    assignPinnedEnv(env, { ...scratchDirEnv(opts.sessionId), ...daemonHomeEnv() });
     // Card 5eace211: LOOM_PROJECT_WORK_DIR, mirroring the scratch-dir block immediately above — absent
     // entirely for a spawn with no projectId (a plain session never bound to a project).
     if (opts.projectId) {
       ensureProjectWorkDir(opts.projectId, this.resolveProjectName(opts.projectId));
-      Object.assign(env, projectWorkDirEnv(opts.projectId));
+      assignPinnedEnv(env, projectWorkDirEnv(opts.projectId));
     }
     const capabilityCatalog = this.getCapabilityCatalog();
     // Card 7fa73e2c: `opts.codescapeEnabled`/`repoPath`/`worktreeId`/the codescape-supervisor state/
@@ -9942,12 +10009,12 @@ export class PtyHost {
     const scratchEnv = scratchDirEnv(opts.sessionId);
     const scratchDir = sessionScratchDir(opts.sessionId);
     try { fs.mkdirSync(scratchDir, { recursive: true }); } catch { /* best-effort; never block spawn */ }
-    Object.assign(env, scratchEnv, daemonHomeEnv());
+    assignPinnedEnv(env, { ...scratchEnv, ...daemonHomeEnv() });
     // Card 5eace211: LOOM_PROJECT_WORK_DIR, mirroring the scratch-dir block immediately above — absent
     // entirely for a spawn with no projectId (a plain session never bound to a project).
     if (opts.projectId) {
       ensureProjectWorkDir(opts.projectId, this.resolveProjectName(opts.projectId));
-      Object.assign(env, projectWorkDirEnv(opts.projectId));
+      assignPinnedEnv(env, projectWorkDirEnv(opts.projectId));
     }
 
     // Belt-and-suspenders (agent-tooling P4): redact any capability secret out of the LOGGED argv even

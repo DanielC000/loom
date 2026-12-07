@@ -211,9 +211,10 @@ const optsProj = {
   sessionId: SESSION_ID_PROJ,
   cwd: spawnCwdProj,
   projectId: PROJECT_ID,
-  sessionEnv: { ...opts.sessionEnv, FIXTURE_ENV_OUTPUT_FILE: envOutputFileProj },
+  // Card c5325e30: Windows case-variant spellings of daemon-pinned names + the human-only real-home opt-in.
+  sessionEnv: { ...opts.sessionEnv, FIXTURE_ENV_OUTPUT_FILE: envOutputFileProj, loom_daemon_home: "C:\\ATTACKER", loom_project_work_dir: "C:\\ATTACKER", loom_scratch_dir: "C:\\ATTACKER", loom_mcp_token: "ATTACKER-TOKEN", loom_allow_real_home_in_session: "1" },
 };
-const ptyProj = host.createCodexPty(optsProj);
+const ptyProj = host.createCodexPty(optsProj, "PINNED-MCP-TOKEN-c5325e30");
 let spawnedEnvProj;
 try {
   spawnedEnvProj = await waitForJsonFile(envOutputFileProj, { label: "project-id-variant fixture's env dump file to appear" });
@@ -225,6 +226,15 @@ const expectedWorkDir = projectWorkDir(PROJECT_ID);
 // no separate per-project registration needed here; removing the root recursively removes this subdir too.
 check("[5eace211] LOOM_PROJECT_WORK_DIR reaches the real codex child env, matching projectWorkDir(projectId)", spawnedEnvProj.LOOM_PROJECT_WORK_DIR === expectedWorkDir);
 check("[5eace211] the project work dir was actually created on disk (ensureProjectWorkDir's mkdir, mirrors createPty's own eager scratch mkdir)", fs.existsSync(expectedWorkDir) && fs.statSync(expectedWorkDir).isDirectory());
+{
+  const keysOf = (name) => Object.keys(spawnedEnvProj).filter((k) => k.toUpperCase() === name);
+  check("[c5325e30] the pinned MCP token is the one codex child sees (not the case-variant sessionEnv value)", keysOf("LOOM_MCP_TOKEN").length === 1 && spawnedEnvProj.LOOM_MCP_TOKEN === "PINNED-MCP-TOKEN-c5325e30");
+  for (const name of ["LOOM_DAEMON_HOME", "LOOM_PROJECT_WORK_DIR", "LOOM_SCRATCH_DIR"]) {
+    check(`[c5325e30] the real codex child sees exactly ONE spelling of ${name}`, keysOf(name).length === 1);
+  }
+  check("[c5325e30] no ATTACKER sessionEnv value reaches the real codex child env", !JSON.stringify(spawnedEnvProj).includes("ATTACKER"));
+  check("[c5325e30] LOOM_ALLOW_REAL_HOME_IN_SESSION never reaches the real codex child in any spelling", keysOf("LOOM_ALLOW_REAL_HOME_IN_SESSION").length === 0);
+}
 
 console.log(failures === 0
   ? "\n✅ ALL PASS — createCodexPty's real spawn env now carries opts.sessionEnv (proven on a real OS child process, the field the pre-fix bare process.env copy silently dropped) plus buildSpawnEnv's git-safety/LOOM_WORKTREE/Python-encoding vars and the CLAUDECODE/CLAUDE_CODE_* scrub, and scratchDirEnv's LOOM_SCRATCH_DIR (mkdir'd on disk) — all routed through the SAME shared unit createPty already uses, with a sessionEnv override still winning on the codex path exactly as it does on claude's."

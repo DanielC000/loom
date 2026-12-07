@@ -19,6 +19,7 @@ import { eventsSearchQuery, eventsCountQuery, DEFAULT_EVENTS_SEARCH_CAP, EVENT_S
 import type { SessionService } from "../sessions/service.js";
 import type { PtyHost } from "../pty/host.js";
 import { isClaudeConfigDirEnvKey } from "../pty/claude-config.js";
+import { ALLOW_REAL_HOME_IN_SESSION_ENV } from "../boot-precheck.js";
 import { QUESTION_ASK_INPUT_SHAPE, buildQuestionAsk, finalizeQuestionAsk, appendQuestionAskedEvent, pullQuestionsForAgent, cancelQuestionForAgent, amendQuestionForAgent, resolveQuestionForAgent, resolveOwnerTextForQuestionResolve, applySupersede, noticeOwnerActionAdvisory } from "./questionTool.js";
 import { resolveAlias, strictShape } from "./arg-alias.js";
 import { instrumentServer } from "./call-record.js";
@@ -570,6 +571,33 @@ function claudeConfigDirSessionEnvKeyError(sessionEnv: Record<string, string> | 
   return `sessionEnv key "${found}" may not be set to CLAUDE_CONFIG_DIR — a per-project override relocates where the engine writes transcripts while Loom's transcript reads and deny rules still resolve the daemon's own CLAUDE_CONFIG_DIR, opening a trust-boundary gap; set CLAUDE_CONFIG_DIR in the daemon's own process environment instead if you need it relocated for every project`;
 }
 
+// @decision c5325e30 — reject empty/"="/NUL keys and NUL values; error names only the key part before the first
+// "="/NUL, never a value or tail. Runtime refine only; the spawn-time backstop (`pty/host.ts`) is the real guarantee.
+function malformedSessionEnvError(sessionEnv: Record<string, string> | undefined): string | null {
+  if (!sessionEnv) return null;
+  for (const [k, v] of Object.entries(sessionEnv)) {
+    if (k.length === 0 || /[=\0]/.test(k)) {
+      const cut = k.search(/[=\0]/);
+      const label = cut <= 0 ? "(empty name)" : JSON.stringify(k.slice(0, cut));
+      return `sessionEnv key ${label} is not a valid environment variable name — a name may not be empty or contain "=" or NUL`;
+    }
+    if (typeof v === "string" && v.includes("\0")) {
+      return `sessionEnv value for key ${JSON.stringify(k)} contains a NUL character — NUL is not allowed in an environment variable value`;
+    }
+  }
+  return null;
+}
+
+// @decision c5325e30 — reject a sessionEnv key naming the human-only real-home opt-in, case-insensitively on
+// EVERY platform (a stored config can move between hosts and no spelling has a legitimate use); the spawn-time
+// backstop (`pty/host.ts`) drops it per-platform and is the real guarantee.
+function realHomeOptInSessionEnvKeyError(sessionEnv: Record<string, string> | undefined): string | null {
+  if (!sessionEnv) return null;
+  const found = Object.keys(sessionEnv).find((k) => k.toUpperCase() === ALLOW_REAL_HOME_IN_SESSION_ENV);
+  if (found === undefined) return null;
+  return `sessionEnv key "${found}" may not be set — ${ALLOW_REAL_HOME_IN_SESSION_ENV} is a human-only daemon-launch control that is never forwarded into agent sessions`;
+}
+
 const projectConfigOverrideSchema = z.object({
   kanbanColumns: kanbanColumnsSchema.optional(),
   permission: permissionOverride.optional(),
@@ -713,8 +741,14 @@ export function validateProjectConfigOverride(
   const r = projectConfigOverrideSchema.safeParse(raw ?? {});
   if (!r.success) return { ok: false, error: formatZodIssues(r.error) };
   const value = r.data as ProjectConfigOverride;
+  // The malformed check runs FIRST: the dotted-key error below echoes the whole raw key, which for a key
+  // shaped `NAME=secret.tail` would leak its value-shaped tail.
+  const malformedError = malformedSessionEnvError(value.sessionEnv);
+  if (malformedError) return { ok: false, error: malformedError };
   const dottedSessionEnvError = dottedSessionEnvKeyError(value.sessionEnv, opts?.priorSessionEnvKeys);
   if (dottedSessionEnvError) return { ok: false, error: dottedSessionEnvError };
+  const realHomeOptInError = realHomeOptInSessionEnvKeyError(value.sessionEnv);
+  if (realHomeOptInError) return { ok: false, error: realHomeOptInError };
   const claudeConfigDirError = claudeConfigDirSessionEnvKeyError(value.sessionEnv);
   if (claudeConfigDirError) return { ok: false, error: claudeConfigDirError };
   if (value.obsidian?.path !== undefined) value.obsidian.path = expandTilde(value.obsidian.path);

@@ -6,6 +6,7 @@ import "./_guard.mjs"; // suite consistency (sets LOOM_TEST=1)
 import { useOwnLoomHome, finishAndExit } from "./_tmp-fixture.mjs";
 import path from "node:path";
 import os from "node:os";
+import { spawnSync } from "node:child_process";
 
 const home = useOwnLoomHome("loom-bp-markers-");
 const { AGENT_SESSION_ENV_MARKERS, DAEMON_HOME_STAMP_ENV, ALLOW_REAL_HOME_IN_SESSION_ENV } = await import("../dist/boot-precheck.js");
@@ -59,6 +60,36 @@ check("negative control: an un-scrubbed key (KEEP_ME) is visible in the same env
   check(`a gate child does not inherit ${ALLOW_REAL_HOME_IN_SESSION_ENV} (saw: ${out.trim()})`, r.status === 0 && out.includes("OPT=absent"));
   check("...but does carry the daemon-home stamp passed through its env override (the probe CAN see a var)", out.includes(`STAMP=${home}`));
   delete process.env[ALLOW_REAL_HOME_IN_SESSION_ENV];
+}
+
+// ── (b'-win32) card c5325e30: the REAL runGateStep must route through buildGateChildEnv — a NON-canonical spelling in
+// the daemon's own env (win32 `{...process.env}` keeps the key as set) must not reach the gate child. Win32 only: on
+// POSIX a differently-cased name is a different variable, so there is nothing to assert. ──
+if (process.platform === "win32") {
+  const odd = "Loom_Allow_Real_Home_In_Session";
+  process.env[odd] = "1";
+  const probe = `process.stdout.write("OPT=" + (process.env.${ALLOW_REAL_HOME_IN_SESSION_ENV} ?? "absent"));`;
+  const cmd = `node -e "${probe.replace(/"/g, '\\"')}"`;
+  const r = await runGateStep(cmd, os.tmpdir(), 60_000, { [DAEMON_HOME_STAMP_ENV]: home });
+  const out = r.outputTail ?? "";
+  check(`(win32) a gate child never sees a non-canonical spelling of the opt-in through the REAL runGateStep (saw: ${out.trim()})`, r.status === 0 && out.includes("OPT=absent"));
+  // positive control: the probe CAN see the variable when nothing removes it
+  const ctl = spawnSync(process.execPath, ["-e", probe], { env: process.env, encoding: "utf8" }).stdout ?? "";
+  check("(win32) positive control: an unscrubbed child of this process DOES see the non-canonical spelling", ctl.includes("OPT=1"));
+  delete process.env[odd];
+} else {
+  console.log("SKIP  (b'-win32) — a differently-cased env name is a different variable off Windows");
+}
+
+// ── (b'') card c5325e30: ...in EVERY case spelling on win32 (the platform is injected, so this is host-agnostic) ──
+{
+  const { buildGateChildEnv } = await import("../dist/orchestration/gate-runner.js");
+  const base = { KEEP_ME: "yes", [ALLOW_REAL_HOME_IN_SESSION_ENV]: "1", [ALLOW_REAL_HOME_IN_SESSION_ENV.toLowerCase()]: "1", Loom_Allow_Real_Home_In_Session: "1" };
+  const win = buildGateChildEnv(base, { LOOM_GATE_TEST_CONCURRENCY: "3" }, "win32");
+  check("gate child env (win32): every spelling of the opt-in is removed", !Object.keys(win).some((k) => k.toUpperCase() === ALLOW_REAL_HOME_IN_SESSION_ENV));
+  check("gate child env (win32): ordinary + override vars survive, GIT_TERMINAL_PROMPT=0 set", win.KEEP_ME === "yes" && win.LOOM_GATE_TEST_CONCURRENCY === "3" && win.GIT_TERMINAL_PROMPT === "0");
+  const posix = buildGateChildEnv(base, undefined, "linux");
+  check("gate child env (posix): the exact-case name is removed, a differently-cased one is a different variable and stays", !(ALLOW_REAL_HOME_IN_SESSION_ENV in posix) && posix.Loom_Allow_Real_Home_In_Session === "1");
 }
 
 // ── (e) ONE copy: boot-precheck re-exports the launchers' shared module, never its own list ──
