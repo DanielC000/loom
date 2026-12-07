@@ -55,6 +55,7 @@ export function TerminalTile({
       onStop={onStop}
       stopPending={stopPending}
       maximizable
+      offerResume
       statusMode="busy"
       subPanels={{ queue: true, wakes: true, taskCard: true, queueData, wakesData, onQueueMutated, onWakeCancelled }}
       actionsExtra={actionsExtra}

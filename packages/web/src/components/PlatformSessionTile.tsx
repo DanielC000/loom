@@ -51,6 +51,9 @@ export function PlatformSessionTile({
       stopPending={stop.isPending}
       stopTitle={stopTitle}
       maximizable
+      // Card e47d421b. A preview still sends nothing: `readOnly={previewOnly}` above makes the card watch-only,
+      // and TerminalCard never renders the Resume button on a watch-only card.
+      offerResume
       statusMode="busy"
       // The bound-task BAR is read-only, but SessionQueue and SessionWakes each carry their own writes
       // against this session, so the whole set is withheld rather than picked apart.

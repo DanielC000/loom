@@ -1,6 +1,7 @@
 // The mid-session modal hold (card 20ff76de) as the web sees it: pure, JSX-free helpers shared by the
-// "Resume deliveries" control on the fleet attention rows AND on the session page (card 91d182c6), so the
-// two surfaces can never disagree on when the control shows or what its button says. Unit-tested by
+// "Resume deliveries" control on the fleet attention rows, the session page (card 91d182c6) and the terminal
+// cards' header (card e47d421b), so the surfaces can never disagree on when the control shows or what its
+// button says. Unit-tested by
 // test/modalHold.mjs.
 import type { SessionModalHold } from "@loom/shared";
 
@@ -44,6 +45,15 @@ export const RESUME_BUTTON_LABEL: Record<ResumeButtonState, string> = {
   confirm: "Prompt still on screen — resume anyway?",
   "not-held": "Not held",
   failed: "Failed",
+};
+
+/** The same states, worded for a terminal tile's header (card e47d421b), where the action cluster never
+ *  compresses and every character is taken from the session's identity. Only the confirm differs: the full
+ *  sentence moves into the button's title. The idle label stays whole, so the action is never ambiguous
+ *  next to Stop. */
+export const RESUME_BUTTON_LABEL_COMPACT: Record<ResumeButtonState, string> = {
+  ...RESUME_BUTTON_LABEL,
+  confirm: "Still on screen — resume?",
 };
 
 /** A click sends `force` only while the soft refusal's confirm is armed. */

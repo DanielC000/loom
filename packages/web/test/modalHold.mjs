@@ -8,7 +8,8 @@
 // Run standalone: node --experimental-strip-types packages/web/test/modalHold.mjs
 import assert from "node:assert/strict";
 import {
-  activeModalHold, resumeButtonState, resumeClickForces, RESUME_BUTTON_LABEL, modalHoldSignatureLabel,
+  activeModalHold, resumeButtonState, resumeClickForces, RESUME_BUTTON_LABEL, RESUME_BUTTON_LABEL_COMPACT,
+  modalHoldSignatureLabel,
 } from "../src/lib/modalHold.ts";
 
 let pass = 0;
@@ -59,6 +60,18 @@ check("any other failure", () => {
   const st = resumeButtonState({ ...base, failed: true, errorMessage: "/api/sessions/x/modal-hold/release -> 500" });
   assert.equal(st, "failed");
   assert.equal(RESUME_BUTTON_LABEL[st], "Failed");
+});
+check("compact (terminal card header, card e47d421b): only the confirm is reworded, never the idle action", () => {
+  for (const st of Object.keys(RESUME_BUTTON_LABEL)) {
+    if (st === "confirm") continue;
+    assert.equal(RESUME_BUTTON_LABEL_COMPACT[st], RESUME_BUTTON_LABEL[st], `compact ${st} must match the full label`);
+  }
+  assert.equal(RESUME_BUTTON_LABEL_COMPACT.confirm, "Still on screen — resume?");
+  assert.ok(RESUME_BUTTON_LABEL_COMPACT.confirm.length < RESUME_BUTTON_LABEL.confirm.length);
+  assert.deepEqual(Object.keys(RESUME_BUTTON_LABEL_COMPACT).sort(), Object.keys(RESUME_BUTTON_LABEL).sort());
+});
+check("a held WORKER row offers the control from the moment the hold engages (card e47d421b: no role filter)", () => {
+  assert.deepEqual(activeModalHold({ processState: "live", modalHold: hold, role: "worker" }), hold);
 });
 check("signature label falls back to 'none recognized'", () => {
   assert.equal(modalHoldSignatureLabel(hold), "unknown-modal");

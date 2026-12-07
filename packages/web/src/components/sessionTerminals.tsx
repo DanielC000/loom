@@ -110,7 +110,7 @@ export function SessionTerminalList({ rows, ids, regionId, showProject = false, 
             // Composer stays: watching without being able to steer is the half of a terminal that is
             // not worth mounting.
             <TerminalCard session={expanded} height={height} showProject={showProject}
-              lifecycle="none" maximizable
+              lifecycle="none" maximizable offerResume
               subPanels={{ taskCard: true, queue: true, wakes: true }} />
           ) : (
             <BandEmpty>

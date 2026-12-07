@@ -74,3 +74,63 @@ test.describe("session page: Resume deliveries (card 91d182c6)", () => {
     expect(releaseBodies).toEqual([null, { force: true }]);
   });
 });
+
+// Card e47d421b — the SAME button on the terminal cards, beside Stop + maximize, for every role. The owner could
+// not resume a held WORKER: its fleet attention row appears only at the 3-minute escalation (the engage-time
+// event is parent-nudged, so the owner surface skips it), and the tiles had no control at all. So the leg
+// seeds a PARENTED worker and reads the button off the workspace Terminals grid, scoped by data-session-id.
+test.describe("terminal cards: Resume deliveries (card e47d421b)", () => {
+  test("a held parented worker's tile offers it next to Stop; a click releases it; an unheld sibling's tile does not", async ({ page, loomDaemon }) => {
+    test.setTimeout(120_000);
+    const stamp = Date.now();
+    const mgr = await loomDaemon.seedLiveSession({
+      role: "manager", agentName: "TileMgr", id: `e2e-tilemgr-${stamp}`,
+      ptyGeometry: { cols: 80, rows: 24 }, ptyBytes: "tile manager\r\n",
+    });
+    const wkr = await loomDaemon.seedLiveSession({
+      project: mgr.project, role: "worker", agentName: "TileHeldWkr", id: `e2e-tilehold-${stamp}`,
+      parentSessionId: mgr.sessionId, ptyGeometry: { cols: 80, rows: 24 }, ptyBytes: "held tile worker\r\n",
+    });
+    const sib = await loomDaemon.seedLiveSession({
+      project: mgr.project, role: "worker", agentName: "TileFreeWkr", id: `e2e-tilefree-${stamp}`,
+      parentSessionId: mgr.sessionId, ptyGeometry: { cols: 80, rows: 24 }, ptyBytes: "free tile worker\r\n",
+    });
+
+    let held = true;
+    const releaseBodies: unknown[] = [];
+    await injectHold(page, wkr.sessionId, () => held);
+    await page.route(`**/api/sessions/${wkr.sessionId}/modal-hold/release`, async (route) => {
+      const body = route.request().postDataJSON() as { force?: boolean } | null;
+      releaseBodies.push(body);
+      if (body?.force !== true) {
+        await route.fulfill({ status: 409, json: { error: "the prompt still seems to be on screen; resume anyway only if you have resolved it", stillOnScreen: true } });
+        return;
+      }
+      held = false;
+      await route.fulfill({ json: { released: true, held: true, candidate: true } });
+    });
+
+    await page.goto(`${loomDaemon.baseURL}/workspace-terminals`);
+    const node = page.getByTestId("atlas-terminals-node");
+    const actions = (id: string) => node.locator(`[data-testid="terminal-card-actions"][data-session-id="${id}"]`);
+
+    // Presence first (a still-loading page also has no button): both tiles' action clusters are up.
+    await expect(actions(wkr.sessionId)).toBeVisible();
+    await expect(actions(sib.sessionId)).toBeVisible();
+    const button = actions(wkr.sessionId).getByTestId("resume-deliveries");
+    await expect(button).toHaveText("Resume deliveries");
+    await expect(actions(wkr.sessionId).getByRole("button", { name: "Stop" })).toBeVisible();
+    await expect(actions(sib.sessionId).getByTestId("resume-deliveries")).toHaveCount(0);
+    await expect(actions(mgr.sessionId).getByTestId("resume-deliveries")).toHaveCount(0);
+
+    // The session page's two-click semantics, unchanged: a soft refusal arms the (compact) confirm, which forces.
+    await button.click();
+    await expect(button).toHaveAttribute("data-state", "confirm");
+    await expect(button).toHaveText("Still on screen — resume?");
+    expect(releaseBodies).toEqual([null]);
+    await button.click();
+    await expect(button).toHaveCount(0);
+    expect(releaseBodies).toEqual([null, { force: true }]);
+    await expect(actions(wkr.sessionId)).toBeVisible(); // the tile stays; only the control goes
+  });
+});

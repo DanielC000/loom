@@ -18,6 +18,8 @@ import { McpActivity } from "./McpActivity";
 import { SessionQueue } from "./SessionQueue";
 import { SessionWakes } from "./SessionWakes";
 import { SessionTaskCard } from "./SessionTaskCard";
+import { ResumeDeliveriesButton } from "./ModalHold";
+import { activeModalHold } from "../lib/modalHold";
 import { Panel, Button, SectionLabel, StatusPill } from "./ui";
 import { font, color, radius, fs } from "../theme";
 
@@ -58,7 +60,7 @@ export type TerminalTab = SessionNodeTab;
 // assignable, so those call sites are byte-identical. `id` is the only field a title-override + renderBody
 // consumer actually surfaces; the rest are optional and consumed only by the default title/task paths.
 export type TerminalCardSession = Pick<SessionListItem, "id"> &
-  Partial<Pick<SessionListItem, "projectId" | "taskId" | "busy" | "role" | "agentName" | "projectName" | "harness">>;
+  Partial<Pick<SessionListItem, "projectId" | "taskId" | "busy" | "role" | "agentName" | "projectName" | "harness" | "processState" | "modalHold">>;
 
 // Optional role-scoped tab bar. When provided, the body gains a Terminal + Transcript tab bar (both
 // owned by the base — the shared TerminalPane / TranscriptPane), plus a Timeline and/or Diff tab ONLY
@@ -240,6 +242,7 @@ export function TerminalCard({
   actionsExtra,
   notice,
   hideRecycle,
+  offerResume = false,
 }: {
   session: TerminalCardSession;
   height: number | string;
@@ -282,6 +285,11 @@ export function TerminalCard({
   /** The caller already renders the context-exhausted recycle control (card 5b26d672), so the queue strip keeps
    *  its wording but renders no second button. Absent ⇒ the strip owns it, as before. */
   hideRecycle?: boolean;
+  /** Card e47d421b: while the session is held on an on-screen prompt, put the shared Resume deliveries button
+   *  in the header cluster beside Stop + maximize, from the moment the hold engages (any role, workers
+   *  included). Opt-in, so the session page, whose `notice` already carries the same button, shows one. Never
+   *  on a watch-only card: a release is a write to the session. */
+  offerResume?: boolean;
 }) {
   void statusMode; // only "busy" is wired; non-busy variants carry a "title" override pill (see header note).
   // COMPANION GUARD (card 5c87f4b6) — the SURFACE half. TerminalPane self-guards its own stdin transport,
@@ -453,6 +461,10 @@ export function TerminalCard({
       ? <StopButton onStop={() => onStop?.()} stopping={stopPending} />
       : null;
 
+  const resumeButton = offerResume && !watchOnly && activeModalHold(session)
+    ? <ResumeDeliveriesButton sessionId={session.id} compact />
+    : null;
+
   const header = (
     <div className={atlasNode ? "loom-atlas-nodehead-row loom-atlas-sessionhead-row" : undefined}
       // A tile's own gap (card eb516fba, audit A-20): with none, the short id butted straight into Fork
@@ -460,9 +472,10 @@ export function TerminalCard({
       style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: atlasNode ? 0 : 4, gap: atlasNode ? undefined : 8 }}>
       {title ?? <TileTitle s={session} showProject={showProject} />}
       {/* Never compresses — the identity prefix beside it is the element that gives up space (ad3157b9). */}
-      <div style={{ display: "flex", gap: 4, flexShrink: 0 }}>
+      <div data-testid="terminal-card-actions" data-session-id={session.id} style={{ display: "flex", gap: 4, flexShrink: 0 }}>
         {offerFork && <ForkButton onFork={() => onFork?.()} busy={session.busy ?? false} pending={forkPending} />}
         {lifecycleButton}
+        {resumeButton}
         {actionsExtra}
         {maximizable && (
           <Button style={{ padding: "0 6px" }} title={maximized ? "Restore terminal (Esc)" : "Maximize terminal"}

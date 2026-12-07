@@ -440,6 +440,10 @@ check("PlatformSessionTile gates through TerminalCard's EXISTING props — the s
     "the queue/wakes sub-panels write to the previewed home's session — withhold the whole set");
   assert.ok(!terminalCardSrc.includes("previewOnly"),
     "TerminalCard.tsx must NOT learn about previewOnly — that is the point of reusing readOnly/lifecycle");
+  // Card e47d421b put the Resume deliveries button (api.releaseModalHold, a WRITE) in TerminalCard's header. The
+  // tile opts in unconditionally, so what keeps a preview request-free is the card withholding it when watch-only.
+  assert.match(terminalCardSrc, /offerResume && !watchOnly && activeModalHold\(session\)/,
+    "TerminalCard must withhold the Resume deliveries button on a watch-only (readOnly) card");
 });
 
 check("the cadence form gates the COMPONENT behind one derived flag, not its individual buttons", () => {
@@ -958,7 +962,8 @@ const SWEEP_BOUNDARIES = new Map(Object.entries({
   "components/PlatformSessionTile.tsx":
     "GATED AT THIS BOUNDARY — in a preview the tile passes readOnly + lifecycle=\"none\" + no subPanels"
     + " (each asserted by its own check above), so neither its own stop nor anything in TerminalCard's"
-    + " subtree (Composer stdin, SessionQueue, SessionWakes, PresetPrompts, useSessionActions) is"
+    + " subtree (Composer stdin, SessionQueue, SessionWakes, PresetPrompts, useSessionActions, the"
+    + " Resume deliveries button, which TerminalCard withholds on a readOnly card) is"
     + " reachable. The props ARE the gate; that is why they are pinned and not just commented.",
   // 🔴 The ground here was WRONG until round 3, and wrong in the direction that matters. It used to read
   // "the same board is reachable at /board, so a gate here contains nothing" — FALSE: a RESERVED home is

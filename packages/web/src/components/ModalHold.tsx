@@ -5,14 +5,16 @@ import { api, ApiError } from "../lib/api";
 import { errorText } from "../lib/loopbackCredential";
 import { relativeTime } from "../lib/atlasHome";
 import {
-  RESUME_BUTTON_LABEL, RESUME_CONFIRM_MS, modalHoldSignatureLabel, resumeButtonState, resumeClickForces,
+  RESUME_BUTTON_LABEL, RESUME_BUTTON_LABEL_COMPACT, RESUME_CONFIRM_MS, modalHoldSignatureLabel, resumeButtonState,
+  resumeClickForces,
 } from "../lib/modalHold";
 import { Button, Dot } from "./ui";
 import { color, font, fs, radius, wash } from "../theme";
 
 // Card 20ff76de's human release of a session held on an unrecognized on-screen prompt
 // (POST /api/sessions/:id/modal-hold/release, human-only REST, never an agent tool). ONE hook + ONE button,
-// mounted by the fleet attention rows and the session page (card 91d182c6), so the two cannot drift.
+// mounted by the fleet attention rows, the session page (card 91d182c6) and the terminal cards' header
+// (card e47d421b, via TerminalCard's `offerResume`), so they cannot drift.
 
 /** The release mutation plus the button state derived from it (lib/modalHold.ts owns the rules). */
 export function useReleaseModalHold(sessionId: string) {
@@ -46,14 +48,26 @@ export function useReleaseModalHold(sessionId: string) {
   };
 }
 
-export function ResumeDeliveriesButton({ sessionId, variant = "default" }: { sessionId: string; variant?: "default" | "primary" }) {
+const RESUME_TITLE = "Only after you resolved the prompt in the session's terminal: resume this session's held deliveries";
+
+/**
+ * `compact` is the terminal card header's sizing (card e47d421b): the cluster's own `0 8px` padding, the
+ * shorter confirm wording (the full sentence rides the title), and a danger dot, because on a tile this
+ * button is the only sign the session is held. The hook, and so the stillOnScreen → force flow, is the same.
+ */
+export function ResumeDeliveriesButton({ sessionId, variant = "default", compact = false }: {
+  sessionId: string; variant?: "default" | "primary"; compact?: boolean;
+}) {
   const r = useReleaseModalHold(sessionId);
+  const label = compact ? RESUME_BUTTON_LABEL_COMPACT[r.state] : r.label;
+  const title = r.errorMessage ?? (compact && r.state === "confirm" ? `${RESUME_BUTTON_LABEL.confirm} ${RESUME_TITLE}` : RESUME_TITLE);
   return (
     <Button variant={r.state === "confirm" ? "danger" : variant} disabled={r.state === "pending"}
-      data-testid="resume-deliveries" data-state={r.state}
-      title={r.errorMessage ?? "Only after you resolved the prompt in the session's terminal: resume this session's held deliveries"}
-      onClick={r.resume}>
-      {r.label}
+      data-testid="resume-deliveries" data-state={r.state} title={title}
+      style={compact ? { padding: "0 8px", display: "inline-flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" } : undefined}
+      onClick={(ev) => { ev.stopPropagation(); r.resume(); }}>
+      {compact && r.state !== "confirm" && <Dot tone="danger" />}
+      {label}
     </Button>
   );
 }
