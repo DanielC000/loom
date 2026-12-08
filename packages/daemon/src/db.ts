@@ -7249,9 +7249,15 @@ export class Db {
     this.db.prepare("UPDATE runs SET result_json = ?, status = 'completed', ended_at = ? WHERE id = ?")
       .run(JSON.stringify(result ?? null), endedAt, id);
   }
-  /** Mark a run terminally failed/timed_out/cancelled with an error detail (idempotent for already-terminal). */
-  failRun(id: string, error: string, status: Extract<RunStatus, "failed" | "timed_out" | "cancelled"> = "failed", endedAt = new Date().toISOString()): void {
-    this.db.prepare("UPDATE runs SET status = ?, error = ?, ended_at = ? WHERE id = ?").run(status, error, endedAt, id);
+  /**
+   * Mark a run terminally failed/timed_out/cancelled with an error detail. completed/timed_out/cancelled
+   * are sticky: on one of those it returns false and changes nothing. `failed` stays overwritable on
+   * purpose — startRun replaces onRunSessionExit's generic failure with the precise spawn error when the
+   * exit wins the race. Returns whether a row changed.
+   */
+  failRun(id: string, error: string, status: Extract<RunStatus, "failed" | "timed_out" | "cancelled"> = "failed", endedAt = new Date().toISOString()): boolean {
+    return this.db.prepare("UPDATE runs SET status = ?, error = ?, ended_at = ? WHERE id = ? AND status NOT IN ('completed','timed_out','cancelled')")
+      .run(status, error, endedAt, id).changes > 0;
   }
   /** Retain a run's usage snapshot + transcript pointer at teardown (omitted fields left as-is). */
   setRunTeardown(id: string, patch: { usage?: unknown; transcriptRef?: string | null }): void {
