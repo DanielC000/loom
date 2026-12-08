@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { randomBytes } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
@@ -242,7 +243,8 @@ function staleLockCeilingMs(): number {
 /** Card 5b97da80: the lock file's own content, written at acquire time so a later waiter can identify
  *  (and liveness-probe) the holder instead of treating the lockfile as an opaque marker. */
 function lockHolderContent(): string {
-  return JSON.stringify({ pid: process.pid, acquiredAt: Date.now() });
+  // @decision 1e2bdb9c — keep `nonce` an EXTRA key beside pid/acquiredAt: older builds' parsers ignore it, a renamed/removed pid or acquiredAt would read as unknown to them.
+  return JSON.stringify({ pid: process.pid, acquiredAt: Date.now(), nonce: randomBytes(8).toString("hex") });
 }
 
 /** TEST SEAM: swap the `fs.statSync(path, {bigint:true})` {@link shouldBreakLock} uses to identify a
@@ -258,7 +260,7 @@ export function __setLockStatSyncForTest(fn?: LockStatSyncFn): void {
   lockStatSyncImpl = fn ?? ((p) => fs.statSync(p, { bigint: true }));
 }
 
-/** TEST SEAM: swap the `fs.readFileSync` {@link readLockHolderContent} uses to read a lock's own
+/** TEST SEAM: swap the `fs.readFileSync` {@link readLockRaw} uses to read a lock's own
  *  holder-identity content — separate from `__setReadFileSyncForTest` above (that one feeds
  *  `readCfgFailClosed`'s unrelated `.claude.json` read). Lets a hermetic test simulate the lock's
  *  content changing (or staying fixed) between the two reads {@link shouldBreakLock} makes. Defaults
@@ -277,15 +279,19 @@ interface LockHolderContent { pid: number; acquiredAt: number }
  *  build (an empty marker file), or any other unreadable/malformed content, is UNKNOWN liveness, never
  *  a confirmed-dead holder (the same "unknown treated like alive, never deleted" conservatism
  *  {@link classifyPathLiveness} already uses elsewhere in this file). */
-function readLockHolderContent(lockPath: string): LockHolderContent | null {
+function parseLockHolder(raw: string): LockHolderContent | null {
   try {
-    const parsed = JSON.parse(lockContentReadImpl(lockPath)) as { pid?: unknown; acquiredAt?: unknown };
+    const parsed = JSON.parse(raw) as { pid?: unknown; acquiredAt?: unknown };
     if (typeof parsed.pid !== "number" || !Number.isInteger(parsed.pid) || parsed.pid <= 0) return null;
     if (typeof parsed.acquiredAt !== "number") return null;
     return { pid: parsed.pid, acquiredAt: parsed.acquiredAt };
   } catch {
     return null;
   }
+}
+/** The lock's raw content, or `null` when unreadable. */
+function readLockRaw(lockPath: string): string | null {
+  try { return lockContentReadImpl(lockPath); } catch { return null; }
 }
 
 /**
@@ -317,18 +323,147 @@ function isPidConfirmedDead(pid: number): boolean {
  * holder content can only ever be broken via condition (2).
  */
 export function shouldBreakLock(lockPath: string, stat: fs.BigIntStats): boolean {
+  return judgeLockBreak(lockPath, stat) !== null;
+}
+
+/** {@link shouldBreakLock}'s verdict, carrying the raw content the verdict was reached on (`null` =
+ *  unreadable) so the caller can break EXACTLY that incarnation ({@link removeLockIfIncarnation}) rather
+ *  than whatever happens to sit at the path by the time it deletes. `null` = do not break. */
+function judgeLockBreak(lockPath: string, stat: fs.BigIntStats): { raw: string | null } | null {
   const age = Date.now() - Number(stat.mtimeMs);
-  if (age > staleLockCeilingMs()) return true;
-  const content = readLockHolderContent(lockPath);
-  if (content === null || !isPidConfirmedDead(content.pid)) return false;
+  if (age > staleLockCeilingMs()) return { raw: readLockRaw(lockPath) };
+  const raw = readLockRaw(lockPath);
+  const content = raw === null ? null : parseLockHolder(raw);
+  if (content === null || !isPidConfirmedDead(content.pid)) return null;
   // @decision 5b97da80 — never trust a dead-pid verdict without re-verifying the SAME lock incarnation:
   // mtime equality alone does NOT prove it (measured 1064/2000 identical-mtime collisions across
   // distinct dev+ino on a real NTFS host). Require dev+ino equality AND byte-identical re-read content.
   let reStat: fs.BigIntStats;
-  try { reStat = lockStatSyncImpl(lockPath); } catch { return false; /* vanished under us */ }
-  if (reStat.dev !== stat.dev || reStat.ino !== stat.ino) return false;
-  const reContent = readLockHolderContent(lockPath);
-  return reContent !== null && reContent.pid === content.pid && reContent.acquiredAt === content.acquiredAt;
+  try { reStat = lockStatSyncImpl(lockPath); } catch { return null; /* vanished under us */ }
+  if (reStat.dev !== stat.dev || reStat.ino !== stat.ino) return null;
+  const reRaw = readLockRaw(lockPath);
+  const reContent = reRaw === null ? null : parseLockHolder(reRaw);
+  if (reContent === null || reContent.pid !== content.pid || reContent.acquiredAt !== content.acquiredAt) return null;
+  return { raw: reRaw };
+}
+
+/** A lock file's identity: where it lives on disk (dev+ino) plus exactly what it says (`raw`). `null`
+ *  members are UNKNOWN and not compared (ino `0n` — some filesystems report it for everything — is
+ *  treated as unknown too, leaving `raw`, which carries a random per-acquire nonce, as the identity). */
+interface LockIdentity { dev: bigint | null; ino: bigint | null; raw: string | null }
+type LockRemoval = "removed" | "gone" | "mismatch" | "failed";
+interface LockIo { stat(p: string): fs.BigIntStats; read(p: string): string }
+/** Break-time identity reads go through the same seams {@link judgeLockBreak} judged with. */
+const seamedLockIo = (): LockIo => ({ stat: (p) => lockStatSyncImpl(p), read: (p) => lockContentReadImpl(p) });
+/** Release-time identity reads use the real fs: the stat/content seams fake a FOREIGN lock for the break
+ *  judgement and must not redefine what "my own lock" looks like. */
+const realLockIo: LockIo = { stat: (p) => fs.statSync(p, { bigint: true }), read: (p) => fs.readFileSync(p, "utf8") };
+
+/** TEST SEAM: the `renameSync` {@link removeLockIfIncarnation} moves a lock aside with. Lets a hermetic
+ *  test fault-inject a refused rename (a Windows delete-pending/sharing refusal) or act "as another
+ *  process" at the exact instant the lock is aside. Production never calls the setter. */
+let lockRenameImpl: (from: string, to: string) => void = fs.renameSync;
+export function __setLockRenameSyncForTest(fn?: (from: string, to: string) => void): void { lockRenameImpl = fn ?? fs.renameSync; }
+/** TEST SEAM: called once, with the lock path, between a break VERDICT and the move-aside — the window a
+ *  racing process exploits. Production never calls the setter. */
+let lockBreakInterposerForTest: ((lockPath: string) => void) | undefined;
+export function __setLockBreakInterposerForTest(fn?: (lockPath: string) => void): void { lockBreakInterposerForTest = fn; }
+
+function lockIdentityMatches(io: LockIo, p: string, expected: LockIdentity): boolean {
+  try {
+    const st = io.stat(p);
+    if (expected.ino !== null && expected.ino !== 0n && (st.ino !== expected.ino || (expected.dev !== null && st.dev !== expected.dev))) return false;
+    if (expected.raw !== null && io.read(p) !== expected.raw) return false;
+    return true;
+  } catch { return false; }
+}
+
+/**
+ * Remove the lock at `lockPath` ONLY if it is still the incarnation `expected` describes: move it ASIDE
+ * to a unique name first (an atomic rename — nobody else can then be handed it or delete it), verify the
+ * moved file's identity, and only then delete it. A bare `rmSync(lockPath)` after a verdict deletes
+ * whatever is there NOW — a newer holder's lock when the path was re-created in between.
+ *
+ * - `"removed"`  the aside file was ours to remove, and is deleted.
+ * - `"gone"`     nothing was at the path (someone else removed it first).
+ * - `"mismatch"` a DIFFERENT incarnation was at the path; it is put back (see {@link restoreAsideLock}).
+ * - `"failed"`   the rename itself was refused (Windows sharing/delete-pending, a permission error). The
+ *                caller must NOT treat this as removed and must not spin on it.
+ *
+ * @decision 1e2bdb9c — never `rmSync(lockPath)` on a break or a release; never put back by a clobbering rename.
+ */
+function removeLockIfIncarnation(lockPath: string, expected: LockIdentity, io: LockIo, breaking = false): LockRemoval {
+  // An all-unknown identity (no usable ino AND no content) matches anything: never remove on it.
+  if (expected.raw === null && (expected.ino === null || expected.ino === 0n)) return "failed";
+  const aside = `${lockPath}.aside-${process.pid}-${randomBytes(4).toString("hex")}`;
+  try { lockRenameImpl(lockPath, aside); }
+  catch (err) { return (err as NodeJS.ErrnoException).code === "ENOENT" ? "gone" : "failed"; }
+  // @decision 1e2bdb9c — on a BREAK, re-run the abandonment verdict on the aside file itself: ino/content captured by path can be a NEWER holder's (ext4 reuses inodes at once, some filesystems report ino 0).
+  if (lockIdentityMatches(io, aside, expected) && (!breaking || asideStillAbandoned(io, aside))) {
+    try { fs.rmSync(aside, { force: true }); } catch { /* the lock is gone from lockPath either way */ }
+    return "removed";
+  }
+  restoreAsideLock(lockPath, aside);
+  return "mismatch";
+}
+
+/** The break verdict, re-run on the MOVED-ASIDE file: past the hard ceiling (rename and link keep mtime),
+ *  or a recorded holder pid confirmed dead. A fresh lock from a newer holder fails both on any filesystem. */
+function asideStillAbandoned(io: LockIo, aside: string): boolean {
+  try {
+    if (Date.now() - Number(io.stat(aside).mtimeMs) > staleLockCeilingMs()) return true;
+    const holder = parseLockHolder(io.read(aside));
+    return holder !== null && isPidConfirmedDead(holder.pid);
+  } catch { return false; }
+}
+
+/** TEST SEAM: the `linkSync` {@link restoreAsideLock} puts a set-aside lock back with. Production never calls the setter. */
+let lockLinkImpl: (existing: string, next: string) => void = fs.linkSync;
+export function __setLockLinkSyncForTest(fn?: (existing: string, next: string) => void): void { lockLinkImpl = fn ?? fs.linkSync; }
+
+/** Put a moved-aside FOREIGN lock back. A hard link is atomic and never overwrites (EEXIST when someone
+ *  re-created the lock meanwhile) and keeps the inode, so the holder's identity survives. NEVER clobbers:
+ *  if the link fails for any reason the aside file is left in place (not deleted, not renamed over the
+ *  path) and a possible double hold is warned about. */
+function restoreAsideLock(lockPath: string, aside: string): void {
+  const name = path.basename(lockPath);
+  let foreign = "unreadable";
+  try { foreign = `pid=${parseLockHolder(fs.readFileSync(aside, "utf8"))?.pid ?? "unknown"} ino=${fs.statSync(aside, { bigint: true }).ino}`; } catch { /* metadata only, best-effort */ }
+  try { lockLinkImpl(aside, lockPath); }
+  catch (err) {
+    const code = (err as NodeJS.ErrnoException).code;
+    if (code === "EEXIST") {
+      console.warn(`[claude-config] ${name}: another process took the lock while a live holder's lock (${foreign}) was set aside — a possible double hold; the set-aside copy was dropped`);
+    } else {
+      console.warn(`[claude-config] ${name}: could not put back a live holder's lock (${foreign}, ${code ?? "unknown"}) — treated as not restored, a possible double hold; the set-aside copy was left in place`);
+      return;
+    }
+  }
+  try { fs.rmSync(aside, { force: true }); } catch { /* junk file only */ }
+}
+
+/** Break a lock {@link judgeLockBreak} judged abandoned: the interposer seam, then remove exactly the
+ *  judged incarnation. */
+function breakJudgedLock(lockPath: string, stat: fs.BigIntStats, judged: { raw: string | null }): LockRemoval {
+  lockBreakInterposerForTest?.(lockPath);
+  return removeLockIfIncarnation(lockPath, { dev: stat.dev, ino: stat.ino, raw: judged.raw }, seamedLockIo(), true);
+}
+
+/** The incarnation a successful {@link attemptCreateLock} created — what a release is entitled to remove. */
+type OwnedLock = LockIdentity;
+
+/** Release a lock this process created: removes it only if it is STILL our incarnation. A holder that
+ *  outlived the ceiling may have had its lock broken and re-taken; deleting by path would free the NEXT
+ *  holder's lock. Never throws. */
+function releaseOwnedLock(lockPath: string, owned: OwnedLock): void {
+  try {
+    const removal = removeLockIfIncarnation(lockPath, owned, realLockIo);
+    if (removal === "mismatch") {
+      console.warn(`[claude-config] ${path.basename(lockPath)}: our lock (pid=${process.pid} ino=${owned.ino ?? "unknown"}) was replaced by another holder before release — left theirs in place (the guarded section outlived the stale-lock ceiling)`);
+    } else if (removal === "failed") {
+      console.warn(`[claude-config] ${path.basename(lockPath)}: our lock (pid=${process.pid} ino=${owned.ino ?? "unknown"}) was not released (identity unknown or the move-aside was refused) — left for the stale-lock paths`);
+    }
+  } catch { /* best-effort */ }
 }
 
 /** Open `lockPath` exclusively and write the holder-identity content into it (card 5b97da80). On
@@ -338,13 +473,19 @@ export function shouldBreakLock(lockPath: string, stat: fs.BigIntStats): boolean
  *  `openSync` call just to recover the code attemptCreateLock already saw. A content-write failure
  *  AFTER a successful create is swallowed — best-effort diagnostics, never a reason to report the lock
  *  as not-held when the exclusive create itself already succeeded. */
-function attemptCreateLock(lockPath: string): { ok: true } | { ok: false; code: string } {
+function attemptCreateLock(lockPath: string): { ok: true; owned: OwnedLock } | { ok: false; code: string } {
   let fd: number;
   try { fd = openSyncImpl(lockPath, "wx"); }
   catch (err) { return { ok: false, code: (err as NodeJS.ErrnoException).code ?? "" }; }
-  try { fs.writeSync(fd, lockHolderContent()); } catch { /* best-effort — we still hold the lock */ }
+  // The incarnation we just created, captured from the open fd (not by path), for a later release.
+  const owned: OwnedLock = { dev: null, ino: null, raw: null };
+  // `dev` is deliberately NOT recorded: on Windows fstat(fd).dev is the volume serial while a path stat's
+  // dev is 0n (measured on Node 22/NTFS), so comparing them would call our own lock foreign. ino matches.
+  try { owned.ino = fs.fstatSync(fd, { bigint: true }).ino; } catch { /* identity falls back to content */ }
+  const content = lockHolderContent();
+  try { fs.writeSync(fd, content); owned.raw = content; } catch { /* best-effort — we still hold the lock; unknown content is not compared */ }
   try { fs.closeSync(fd); } catch { /* already gone */ }
-  return { ok: true };
+  return { ok: true, owned };
 }
 
 /**
@@ -416,12 +557,15 @@ function withTrustLock(lockPath: string, fn: () => void, opts?: { requireLock?: 
   const timeout = trustLockMs();
   const deadline = Date.now() + timeout;
   let held = false;
+  let owned: OwnedLock | undefined;
   let transientAttempt = 0;
+  let statFailAttempt = 0;
+  let breakFailure: string | undefined;
   let degradeReason: string | undefined;
   try { fs.mkdirSync(path.dirname(lockPath), { recursive: true }); } catch { /* best-effort */ }
   while (true) {
     const attempt = attemptCreateLock(lockPath);
-    if (attempt.ok) { held = true; break; }
+    if (attempt.ok) { held = true; owned = attempt.owned; break; }
     const code = attempt.code;
     if (isTransientFsError(code)) {
       // Windows can throw EPERM/EACCES/EBUSY here instead of EEXIST when our create races another
@@ -445,8 +589,31 @@ function withTrustLock(lockPath: string, fn: () => void, opts?: { requireLock?: 
     // shouldBreakLock's own doc: a confirmed-dead holder, or the hard ceiling).
     let lockStat: fs.BigIntStats;
     try { lockStat = lockStatSyncImpl(lockPath); }
-    catch { continue; /* lock vanished between open and stat → retry immediately */ }
-    if (shouldBreakLock(lockPath, lockStat)) { try { fs.rmSync(lockPath); } catch { /* lost the race */ } continue; }
+    catch {
+      // @decision 1e2bdb9c — an unstattable path (vanished, or a dangling symlink that keeps failing the create with EEXIST) must pass through the deadline and a sleep, never a bare `continue` (100% CPU spin).
+      if (Date.now() >= deadline) {
+        degradeReason = `trust lock ${lockPath} could not be inspected for ${timeout}ms — ${
+          opts?.requireLock ? "requireLock set, SKIPPING the write" : "proceeding best-effort (possible clobber)"
+        }`;
+        console.warn(`[claude-config] trust lock ${path.basename(lockPath)} could not be inspected for ${timeout}ms — ${opts?.requireLock ? "requireLock set, SKIPPING the write" : "proceeding best-effort (possible clobber)"}`);
+        break;
+      }
+      sleepSync(Math.min(50, 2 ** statFailAttempt++)); // a lock that merely vanished retries after ~1ms
+      continue;
+    }
+    statFailAttempt = 0; // progress: the backoff restarts for any later stat failure in this call
+    const judged = judgeLockBreak(lockPath, lockStat);
+    if (judged !== null) {
+      const removal = breakJudgedLock(lockPath, lockStat, judged);
+      if (removal === "removed" || removal === "gone") continue;
+      // "mismatch": a newer holder owns the path now — wait on THEM like any busy lock (re-stat so the
+      // stuck-incarnation memo below keys the live holder, not the gone one).
+      // "failed": the stale lock could not be removed — wait out the deadline, then degrade.
+      if (removal === "failed") breakFailure = "the stale lock could not be removed";
+      else {
+        try { lockStat = lockStatSyncImpl(lockPath); } catch { continue; /* vanished since the put-back: retry the acquire */ }
+      }
+    }
     const key = incarnationKey(lockPath, lockStat.dev, lockStat.ino);
     if (knownStuckIncarnations.has(key)) {
       // Card 5b97da80 Minor 4: this EXACT incarnation already cost a full wait once this process —
@@ -456,7 +623,7 @@ function withTrustLock(lockPath: string, fn: () => void, opts?: { requireLock?: 
       break;
     }
     if (Date.now() >= deadline) {
-      degradeReason = `trust lock ${lockPath} busy after ${timeout}ms — ${
+      degradeReason = `trust lock ${lockPath} busy after ${timeout}ms${breakFailure ? ` (${breakFailure})` : ""} — ${
         opts?.requireLock ? "requireLock set, SKIPPING the write" : "proceeding best-effort (possible clobber)"
       }`;
       console.warn(`[claude-config] ${degradeReason}`);
@@ -473,9 +640,8 @@ function withTrustLock(lockPath: string, fn: () => void, opts?: { requireLock?: 
     fn();
   } finally {
     if (measureHold) lockHoldObserverForTest!(performance.now() - holdStartedAt);
-    if (held) {
-      try { fs.rmSync(lockPath); } catch { /* already gone */ }
-    }
+    // @decision 1e2bdb9c — release only OUR incarnation; a bare rmSync(lockPath) frees a newer holder's lock.
+    if (held && owned) releaseOwnedLock(lockPath, owned);
   }
   return { held, reason: held ? undefined : degradeReason };
 }
@@ -495,19 +661,23 @@ function withTrustLock(lockPath: string, fn: () => void, opts?: { requireLock?: 
  * it as a side effect. This still honors the "never sleep or retry" contract: it is a single additional
  * synchronous attempt, not a retry loop.
  */
-function tryTrustLockOnce(lockPath: string): boolean {
+function tryTrustLockOnce(lockPath: string): OwnedLock | null {
   try { fs.mkdirSync(path.dirname(lockPath), { recursive: true }); } catch { /* best-effort */ }
-  if (attemptCreateLock(lockPath).ok) return true;
+  const first = attemptCreateLock(lockPath);
+  if (first.ok) return first.owned;
   let lockStat: fs.BigIntStats;
-  try { lockStat = lockStatSyncImpl(lockPath); } catch { return attemptCreateLock(lockPath).ok; /* vanished → one more try */ }
-  if (!shouldBreakLock(lockPath, lockStat)) return false;
-  try { fs.rmSync(lockPath); } catch { return false; /* lost the race */ }
-  return attemptCreateLock(lockPath).ok;
+  try { lockStat = lockStatSyncImpl(lockPath); } catch { const again = attemptCreateLock(lockPath); return again.ok ? again.owned : null; /* vanished → one more try */ }
+  const judged = judgeLockBreak(lockPath, lockStat);
+  if (judged === null) return null;
+  const removal = breakJudgedLock(lockPath, lockStat, judged);
+  if (removal !== "removed" && removal !== "gone") return null; // a newer holder owns it, or it can't be removed: skip
+  const second = attemptCreateLock(lockPath);
+  return second.ok ? second.owned : null;
 }
 
-/** Release a lock acquired via {@link tryTrustLockOnce}. Best-effort — never throws. */
-function releaseTrustLockOnce(lockPath: string): void {
-  try { fs.rmSync(lockPath); } catch { /* already gone */ }
+/** Release a lock acquired via {@link tryTrustLockOnce} — only if it is still OUR incarnation. Never throws. */
+function releaseTrustLockOnce(lockPath: string, owned: OwnedLock): void {
+  releaseOwnedLock(lockPath, owned);
 }
 
 /** {@link ensureTrusted}'s result (card 5b97da80). `locked:true` means either no write was needed (the
@@ -802,7 +972,8 @@ export function removeClaudeConfigEntryForWorktree(worktreePath: string): void {
     try {
       const claudeJson = claudeJsonPath();
       const lockPath = `${claudeJson}.loom-lock`;
-      if (!tryTrustLockOnce(lockPath)) {
+      const ownedLock = tryTrustLockOnce(lockPath);
+      if (ownedLock === null) {
         // Card f761fdf3 item 2: this used to skip SILENTLY. "caught by a later GC" was false — a later
         // GC removal only ever matches its OWN worktree's path, never a previously-skipped one. Card
         // 5b97da80: tryTrustLockOnce now DOES recover from a crashed holder (a confirmed-dead pid, or a
@@ -835,7 +1006,7 @@ export function removeClaudeConfigEntryForWorktree(worktreePath: string): void {
         }
         if (matched) writeJsonAtomic(claudeJson, cfg);
       } finally {
-        releaseTrustLockOnce(lockPath);
+        releaseTrustLockOnce(lockPath, ownedLock);
       }
     } catch (err) {
       console.warn(`[claude-config] failed to prune .claude.json entry for removed worktree ${worktreePath}: ${(err as Error).message}`);
