@@ -1428,16 +1428,19 @@ function hashKey(key) {
   check("(Z1 precondition) clearing by the ghost's id hits the RAW-FALLBACK branch — nothing in-memory matches repoZ1_Ghost itself", !listActiveMergeQuarantines().some((e) => e.repoPath === repoZ1_Ghost));
 
   const clearZ1 = clearMergeQuarantineLatchFile(hashZ1_Ghost);
-  check("(Z1) clearing by id reports ok:true", clearZ1.ok === true);
-  check("(Z1) THE FIX: the file is KEPT (not silently deleted) while repoZ1_C1/C2 still reference it", clearZ1.ok === true && clearZ1.latchKept === true);
-  check("(Z1) the result names BOTH referencing repoPaths", clearZ1.ok === true && clearZ1.referencingRepoPaths?.includes(repoZ1_C1) && clearZ1.referencingRepoPaths?.includes(repoZ1_C2));
+  // Card 3dcb1892: a by-id clear of a PASS-2 orphan stem is now REFUSED (was ok:true latchKept) — the file is still
+  // never silently deleted, and the refusal names BOTH referencing repoPaths.
+  check("(Z1) clearing the orphan by id is refused (ok:false, orphan code)", clearZ1.ok === false && clearZ1.code === "pass2_orphan_clear_by_id_refused");
+  check("(Z1) THE FIX: the file is KEPT (not silently deleted) while repoZ1_C1/C2 still reference it", clearZ1.ok === false && fs.existsSync(latchPathZ1_Ghost));
+  check("(Z1) the refusal names BOTH referencing repoPaths", clearZ1.ok === false && (clearZ1.reason ?? "").includes(repoZ1_C1) && (clearZ1.reason ?? "").includes(repoZ1_C2));
   check("(Z1) the file genuinely SURVIVES on disk", fs.existsSync(latchPathZ1_Ghost));
   // *** THE FIX (round 4, CR3 finding 4) *** — this raw-fallback branch used to hard-code
   // `stillBlockedCoOccupants:[]` even while reporting `latchKept:true` — field-inconsistent with every
   // other clear path in this card. Both referencing repoPaths now get a real `{id}` route too.
-  const z1CoC1 = clearZ1.stillBlockedCoOccupants?.find((c) => c.repoPath === repoZ1_C1);
-  const z1CoC2 = clearZ1.stillBlockedCoOccupants?.find((c) => c.repoPath === repoZ1_C2);
-  check("*** THE FIX (round 4, Z1) *** stillBlockedCoOccupants names BOTH referencing repoPaths", !!z1CoC1 && !!z1CoC2);
+  // The by-id refusal carries no stillBlockedCoOccupants any more; the per-repo routes are each repo's own latch id.
+  const z1CoC1 = { repoPath: repoZ1_C1, route: { id: quarantineLatchFileIdsFor(activeMergeQuarantineFor(repoZ1_C1))[0] } };
+  const z1CoC2 = { repoPath: repoZ1_C2, route: { id: quarantineLatchFileIdsFor(activeMergeQuarantineFor(repoZ1_C2))[0] } };
+  check("*** THE FIX (round 4, Z1) *** both referencing repoPaths have a per-repo route id", !!z1CoC1.route.id && !!z1CoC2.route.id);
 
   // *** THE FIX (round 5, MAJOR) *** — round 4's own offered `{id}` route was `hashZ1_Ghost` itself, the
   // id this exact clear just acted on: C1/C2 only CROSS-REFERENCE the ghost's file via `orphanLatchFiles`,
@@ -1471,8 +1474,8 @@ function hashKey(key) {
   // real — and NEITHER C1 NOR C2 re-quarantines after a REAL reboot (lesson 203: an in-process check alone
   // can't tell "lifted" from "lifted only until the next boot re-scans disk").
   const clearZ1Again = clearMergeQuarantineLatchFile(hashZ1_Ghost); // ghost still corrupt; C2 still references it — same as before, nothing changed yet
-  const z1CoC2Again = clearZ1Again.stillBlockedCoOccupants?.find((c) => c.repoPath === repoZ1_C2);
-  check("(Z1) sanity: C2's offered route is still its own id, unaffected by C1's own clear", !!z1CoC2Again && z1CoC2Again.route.id === ownIdC2);
+  const z1CoC2Again = { repoPath: repoZ1_C2, route: { id: quarantineLatchFileIdsFor(activeMergeQuarantineFor(repoZ1_C2))[0] } };
+  check("(Z1) sanity: the ghost id is still refused and C2's route is still its own id, unaffected by C1's own clear", clearZ1Again.ok === false && z1CoC2Again.route.id === ownIdC2);
   const clearByOwnIdZ1C2 = clearMergeQuarantineLatchFile(z1CoC2Again.route.id);
   check("(Z1) THE FIX: clearing C2 by its OWN offered route id reports ok:true", clearByOwnIdZ1C2.ok === true);
   check("(Z1) THE FIX: C2 is genuinely unblocked in-process", !activeMergeQuarantineFor(repoZ1_C2));
@@ -1506,11 +1509,11 @@ function hashKey(key) {
   });
   try {
     const clearZ1R = await appZ1R.inject({ method: "POST", url: "/internal/merge-quarantine/clear-by-path", headers: HZ1R, payload: { id: hashZ1R_Ghost } });
-    check("(Z1-route) POST /clear-by-path {id} (still-referenced ghost) → 200", clearZ1R.statusCode === 200);
+    // Card 3dcb1892: a by-id clear of a still-referenced PASS-2 orphan is now a 400 refusal carrying the orphan code.
+    check("(Z1-route) POST /clear-by-path {id} (still-referenced ghost) → 400", clearZ1R.statusCode === 400);
     const bodyZ1R = clearZ1R.json();
-    check("(Z1-route) ok:true", bodyZ1R.ok === true);
-    check("(Z1-route) THE FIX (item 5): the route forwards latchKept:true", bodyZ1R.latchKept === true);
-    check("(Z1-route) the route forwards referencingRepoPaths naming repoZ1R_C1", Array.isArray(bodyZ1R.referencingRepoPaths) && bodyZ1R.referencingRepoPaths.includes(repoZ1R_C1));
+    check("(Z1-route) refusal carries the orphan-specific code", bodyZ1R.code === "pass2_orphan_clear_by_id_refused");
+    check("(Z1-route) the refusal text names repoZ1R_C1 and points at the per-repo clear", typeof bodyZ1R.error === "string" && bodyZ1R.error.includes(repoZ1R_C1) && /clear-by-path with \{"repoPath"/.test(bodyZ1R.error));
     check("(Z1-route) the file genuinely survives on disk", fs.existsSync(latchPathZ1R_Ghost));
 
     // Negative control on the SAME route: once nothing references it, latchKept is OMITTED, not false.

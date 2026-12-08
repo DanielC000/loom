@@ -1452,8 +1452,8 @@ try {
 
     const clearOnFreedIdWhileAlive = reboot1.clearMergeQuarantineLatchFile(legacyHashL);
     check(
-      "(clear-by-id while O still genuinely exists) correctly reports it KEPT, referencing L — this is TRUE right now, not misattribution",
-      clearOnFreedIdWhileAlive.ok === true && clearOnFreedIdWhileAlive.latchKept === true && (clearOnFreedIdWhileAlive.referencingRepoPaths ?? []).includes(l),
+      "(clear-by-id while O still genuinely exists) is REFUSED as a PASS-2 orphan (card 3dcb1892), naming L as a referencer — this is TRUE right now, not misattribution",
+      clearOnFreedIdWhileAlive.ok === false && clearOnFreedIdWhileAlive.code === "pass2_orphan_clear_by_id_refused" && (clearOnFreedIdWhileAlive.reason ?? "").includes(l),
     );
     check("(clear-by-id while O still genuinely exists) O's file survives this id-mismatched clear", fs.existsSync(fileO));
 

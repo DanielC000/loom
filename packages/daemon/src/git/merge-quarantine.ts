@@ -4562,6 +4562,39 @@ function pass2OrphanRefsAmong(refs: string[]): Set<string> {
   return out;
 }
 
+/** Machine-readable `code` of a clear-by-id refusal of a PASS-2 orphan stem. */
+export const PASS2_ORPHAN_CLEAR_BY_ID_REFUSED_CODE = "pass2_orphan_clear_by_id_refused";
+
+/**
+ * The refusal for a clear-by-id of `id` when `<id>.json` (or its tmp residue) is a PASS-2 orphan — still corrupt, matching
+ * no registered repo ({@link orphanLatchStillCorruptUnmatched}, boot's own classification) — AND at least one live entry
+ * still names it in `orphanLatchFiles`. No entry lives at the orphan's hash, so a by-id clear could only no-op or lift
+ * every repo at once; it refuses and names the referencing repos instead (card 3dcb1892). Undefined when it is not such
+ * an orphan, or nothing references it (the raw-file fallback then deletes it as before).
+ */
+function pass2OrphanClearByIdRefusalFor(id: string): { ok: false; reason: string; code: typeof PASS2_ORPHAN_CLEAR_BY_ID_REFUSED_CODE } | undefined {
+  const entries = [...new Set([...activeQuarantines.values(), ...pendingUnresolvedQuarantines.map((p) => p.entry)])];
+  const refs = new Set<string>();
+  let ownersCache: ReturnType<typeof buildLatchOwnerIndex> | undefined;
+  const owners = () => (ownersCache ??= buildLatchOwnerIndex(liveRegisteredRepoPaths()));
+  const verdicts = new Map<string, boolean>();
+  for (const e of entries) {
+    for (const f of e.orphanLatchFiles ?? []) {
+      if (latchHashStemOf(f) !== id) continue;
+      let v = verdicts.get(f);
+      if (v === undefined) { v = orphanLatchStillCorruptUnmatched(f, owners); verdicts.set(f, v); }
+      if (v) refs.add(e.repoPath);
+    }
+  }
+  if (refs.size === 0) return undefined;
+  const named = [...refs].sort();
+  return {
+    ok: false,
+    code: PASS2_ORPHAN_CLEAR_BY_ID_REFUSED_CODE,
+    reason: `latch id '${id}' is a corrupt/unreadable latch file that matches no registered repo — it has no entry of its own to clear, and boot fans it out to EVERY registered repo, so a clear by this id is refused (it can neither lift one repo's quarantine nor, by design, lift every repo's in one call). It is still referenced by ${named.length} claimant(s) (${named.join(", ")}). Nothing was cleared. Clear each named claimant by its own repoPath (POST /internal/merge-quarantine/clear-by-path with {"repoPath": <claimant>}) or route id; once none of them references it any more, that clear deletes the orphan file and a restart arms nothing from it.`,
+  };
+}
+
 /** The "Separately, …" clause for referencers kept by another route (shared by the mixed texts below). */
 function separatelyKeptClauseFor(otherRefs: string[]): string {
   return `Separately, a latch file it referenced is also still needed by ${otherRefs.length} other claimant(s) that structurally depend on it (${otherRefs.join(", ")}) — it stays on disk, and those claimants WILL RE-DIVERT on the next restart until each of them is cleared too (clear each by its own repoPath or id; see stillBlockedCoOccupants).`;
@@ -10574,9 +10607,9 @@ const QUARANTINE_LATCH_ID_PATTERN = /^[0-9a-f]{24}$/;
  * names only an identity actually freed, never one still blocked by its own independent (d4b25feb) record
  * — `stillQuarantined`/`reason` name that case instead of a silently-false success.
  */
-export function clearMergeQuarantineLatchFile(id: string): { ok: true; wasQuarantined: boolean; liftedRepoPaths: string[]; releasedRepoPaths?: string[]; releasedStillBlockedRepoPaths?: ReleasedStillBlockedEntry[]; addressedRepoPaths?: string[]; stillQuarantined?: true; refusedBeforeClear?: true; reason?: string; latchKept?: true; referencingRepoPaths?: string[]; contentKeptRepoPaths?: string[]; contentKeptBlockedBy?: ContentKeptBlockedByEntry[]; stillBlockedCoOccupants: BlockedCoOccupant[] } | { ok: false; reason: string } {
+export function clearMergeQuarantineLatchFile(id: string): { ok: true; wasQuarantined: boolean; liftedRepoPaths: string[]; releasedRepoPaths?: string[]; releasedStillBlockedRepoPaths?: ReleasedStillBlockedEntry[]; addressedRepoPaths?: string[]; stillQuarantined?: true; refusedBeforeClear?: true; reason?: string; latchKept?: true; referencingRepoPaths?: string[]; contentKeptRepoPaths?: string[]; contentKeptBlockedBy?: ContentKeptBlockedByEntry[]; stillBlockedCoOccupants: BlockedCoOccupant[] } | { ok: false; reason: string; code?: typeof PASS2_ORPHAN_CLEAR_BY_ID_REFUSED_CODE } {
   if (!QUARANTINE_LATCH_ID_PATTERN.test(id)) {
-    return { ok: false, reason: `invalid latch id '${id}' — expected a 24-hex-character id (see GET /internal/merge-quarantine/list ${INTERNAL_ROUTE_CREDENTIAL_HINT})` };
+    return { ok: false, reason: `invalid latch id '${id}' — expected a 24-hex-character id (see GET /internal/merge-quarantine/list ${INTERNAL_ROUTE_CREDENTIAL_HINT}). If this names a corrupt latch file that matches no registered repo, it cannot be cleared by id: clear each repo that references it by its own repoPath instead (POST /internal/merge-quarantine/clear-by-path with {"repoPath": <repo>}), which deletes the file once none references it.` };
   }
   const resolvedDir = path.resolve(MERGE_QUARANTINE_DIR);
   const finalPath = path.resolve(resolvedDir, `${id}.json`);
@@ -10931,6 +10964,9 @@ export function clearMergeQuarantineLatchFile(id: string): { ok: true; wasQuaran
       ...(keptContentBlockedBy.size > 0 ? { contentKeptBlockedBy: contentKeptBlockedByEntries(keptContentBlockedBy) } : {}),
     };
   }
+  // No entry matches `id`. If `<id>.json` is a PASS-2 orphan still referenced by registered repos' entries, refuse.
+  const orphanRefusal = pass2OrphanClearByIdRefusalFor(id);
+  if (orphanRefusal) return orphanRefusal;
   // No in-memory entry anywhere matches this id — a truly corrupt/unparsable latch (or its own tmp
   // residue) with no repoPath to delegate to. Routed through the shared helper (card 9cabd143 — see this
   // function's own doc), never a bare unlink: `<id>.json` can still be a SURVIVING entry's own reference

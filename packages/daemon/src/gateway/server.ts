@@ -3761,7 +3761,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       };
     }
     const result = clearMergeQuarantineLatchFile(body.id as string);
-    if (!result.ok) return reply.code(400).send({ error: result.reason });
+    if (!result.ok) return reply.code(400).send({ error: result.reason, ...(result.code ? { code: result.code } : {}) });
     // @decision 1872935d (CR round 2, MINOR) — addressed against the function's own `addressedRepoPaths`
     // (the id's own resolved key), never `result.liftedRepoPaths` against itself — that made the field
     // permanently dead (every lifted entry trivially matched itself). See the decision record.
