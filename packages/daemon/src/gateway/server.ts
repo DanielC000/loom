@@ -6620,6 +6620,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     return null;
   };
 
+  /** keyId → run starts admitted by POST /api/runs but not yet visible to countInFlightRunsForKey. */
+  const reservedRunSlots = new Map<string, number>();
   // POST /api/runs — start a run (key-authed, async). 202 + { runId } on success.
   app.post("/api/runs", async (req, reply) => {
     const key = authRunKey(req, reply);
@@ -6665,7 +6667,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       } catch { /* audit is best-effort — a write fault must never break the 429 / cap path */ }
     };
     if (key.caps.maxConcurrentRuns != null) {
-      const inFlight = deps.db.countInFlightRunsForKey(key.id);
+      const inFlight = deps.db.countInFlightRunsForKey(key.id) + (reservedRunSlots.get(key.id) ?? 0);
       if (inFlight >= key.caps.maxConcurrentRuns) {
         recordCapReject("concurrency", key.caps.maxConcurrentRuns, inFlight);
         return reply.code(429).send({ error: "concurrency cap reached" });
@@ -6691,6 +6693,11 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
         return reply.code(429).send({ error: "daily spend cap reached" });
       }
     }
+    // Reserve the concurrency slot synchronously (no await between the cap check above and here): the count
+    // only sees INSERTED runs, and startRun inserts its row after an await, so without this reservation
+    // concurrent requests all read a stale count. Released in `finally` once startRun settles.
+    const reserveKeyId = key.caps.maxConcurrentRuns != null ? key.id : null;
+    if (reserveKeyId) reservedRunSlots.set(reserveKeyId, (reservedRunSlots.get(reserveKeyId) ?? 0) + 1);
     try {
       const { run } = await deps.sessions.startRun({
         agentId: b.agent, input: b.input ?? null, schema: b.schema ?? null, keyId: key.id, webhook, idempotencyKey,
@@ -6703,6 +6710,11 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
         if (existing) return reply.code(202).send({ runId: existing.id });
       }
       return reply.code(500).send({ error: `could not start run: ${(e as Error).message}` });
+    } finally {
+      if (reserveKeyId) {
+        const left = (reservedRunSlots.get(reserveKeyId) ?? 1) - 1;
+        if (left > 0) reservedRunSlots.set(reserveKeyId, left); else reservedRunSlots.delete(reserveKeyId);
+      }
     }
   });
 
