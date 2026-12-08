@@ -1552,6 +1552,73 @@ function quarantineHashFor(repoPath: string): string {
   return quarantineHashForKey(canonicalRepoLockKey(repoPath));
 }
 
+/** THE one "would boot treat this latch content as corrupt" classifier: returns the parsed record, or THROWS for
+ *  content boot's PASS 1 sends down its corrupt path (unparsable JSON, `null`/a non-object, or missing a string
+ *  repoPath/branch/reason). Shared by PASS 1 and {@link orphanLatchStillCorruptUnmatched} so they cannot drift. */
+function parseLatchRecordForBoot(raw: string): Partial<MergeQuarantineEntry> & { token?: string; repoPath: string; branch: string; reason: string } {
+  const parsed = JSON.parse(raw) as (Partial<MergeQuarantineEntry> & { token?: string }) | null;
+  if (parsed === null || typeof parsed !== "object" || typeof parsed.repoPath !== "string" || typeof parsed.branch !== "string" || typeof parsed.reason !== "string") {
+    throw new Error("latch JSON is missing repoPath/branch/reason");
+  }
+  return parsed as ReturnType<typeof parseLatchRecordForBoot>;
+}
+
+/** The absolute repoPath a parsed-but-unarmable tmp latch's content NAMES, if any — boot's PASS 1b attributes such a
+ *  tmp to that repo BY CONTENT instead of orphaning it (decision 0f58a09a). Shared with the clear-path predicate. */
+function namedAbsoluteRepoPathOf(parsed: unknown): string | undefined {
+  if (!isReadableLatchRecord(parsed)) return undefined;
+  const rp = (parsed as { repoPath?: unknown }).repoPath;
+  return typeof rp === "string" && rp.length > 0 && path.isAbsolute(rp) ? rp : undefined;
+}
+
+/** The three hash-ownership tiers boot's PASS 1 consults to decide which registered repo(s) own a latch file's
+ *  hash stem, weakest first (legacy hash < resolvable fresh hash; unresolvable claimants; ANCESTOR walk, lowest
+ *  precedence, built lazily and memoized because an unreachable UNC path's walk can stall — decision f5c42043).
+ *  A stem that misses ALL three is a PASS-2 orphan.
+ *  Shared by boot and {@link orphanLatchStillCorruptUnmatched} so the two cannot drift. */
+function buildLatchOwnerIndex(registeredRepoPaths: string[]): {
+  hashToRepo: Map<string, string>;
+  unresolvedClaimantsByHash: Map<string, string[]>;
+  ancestorHashToRepo: () => Map<string, string[]>;
+} {
+  const hashToRepo = new Map<string, string>();
+  for (const p of registeredRepoPaths) {
+    hashToRepo.set(legacyQuarantineHashFor(p), p);
+  }
+  for (const p of registeredRepoPaths) {
+    if (isRepoPathCurrentlyResolvable(p)) hashToRepo.set(quarantineHashFor(p), p);
+  }
+  const unresolvedClaimantsByHash = new Map<string, string[]>();
+  for (const p of registeredRepoPaths) {
+    if (!isRepoPathCurrentlyResolvable(p)) {
+      const h = quarantineHashFor(p);
+      const claimants = unresolvedClaimantsByHash.get(h) ?? [];
+      claimants.push(p);
+      unresolvedClaimantsByHash.set(h, claimants);
+    }
+  }
+  // A claimant for a hash `hashToRepo` ALSO resolves is redundant — its verified match takes precedence.
+  for (const [h] of unresolvedClaimantsByHash) {
+    if (hashToRepo.has(h)) unresolvedClaimantsByHash.delete(h);
+  }
+  // @decision f5c42043 (Code Review 2dd4401e) — built LAZILY on the FIRST miss in tiers 1+2, memoized after.
+  let ancestorHashToRepoCache: Map<string, string[]> | null = null;
+  const ancestorHashToRepo = (): Map<string, string[]> => {
+    if (ancestorHashToRepoCache) return ancestorHashToRepoCache;
+    const built = new Map<string, string[]>();
+    for (const p of registeredRepoPaths) {
+      for (const h of ancestorToplevelHashes(p)) {
+        const claimants = built.get(h) ?? [];
+        claimants.push(p);
+        built.set(h, claimants);
+      }
+    }
+    ancestorHashToRepoCache = built;
+    return built;
+  };
+  return { hashToRepo, unresolvedClaimantsByHash, ancestorHashToRepo };
+}
+
 /**
  * @decision f5c42043 — never write/arm at one of these hashes; an ancestor walk is never proof that `p`
  * itself owns a corrupt latch, only that it WOULD have degraded there. Pure pending-divert only.
@@ -4393,13 +4460,28 @@ function sharedLatchKeptAfterGraduatedClearReasonFor(refs: string[]): string {
 
 /** Picks the kept-latch reason for an identity-wide clear's `refs` by SUBSET: any ref in `sharedGraduatedRefs`
  *  means the cleared claimant itself may re-divert, so {@link keptOnlyReasonFor} is used only when none is. */
-function keptReasonForRefs(refs: string[], sharedGraduatedRefs: ReadonlySet<string>): string {
-  const graduatedRefs = refs.filter((r) => sharedGraduatedRefs.has(r));
-  const otherRefs = refs.filter((r) => !sharedGraduatedRefs.has(r));
-  if (graduatedRefs.length === 0) return keptOnlyReasonFor(refs);
-  return otherRefs.length === 0 ? sharedLatchKeptAfterGraduatedClearReasonFor(refs) : mixedKeptReasonAfterGraduatedClearFor(graduatedRefs, otherRefs);
+function keptReasonForRefs(refs: string[], sharedGraduatedRefs: ReadonlySet<string>, pass2OrphanRefs: ReadonlySet<string> = new Set()): string {
+  // A ref in BOTH sets goes to the ORPHAN group: the graduated text's 24-hex id remedy does nothing for its orphan
+  // part, while clearing each named claimant by its own repoPath (the orphan text) is true for both.
+  const graduatedRefs = refs.filter((r) => sharedGraduatedRefs.has(r) && !pass2OrphanRefs.has(r));
+  const orphanRefs = refs.filter((r) => pass2OrphanRefs.has(r));
+  const otherRefs = refs.filter((r) => !sharedGraduatedRefs.has(r) && !pass2OrphanRefs.has(r));
+  if (graduatedRefs.length === 0 && orphanRefs.length === 0) return keptOnlyReasonFor(refs);
+  if (orphanRefs.length === 0) return otherRefs.length === 0 ? sharedLatchKeptAfterGraduatedClearReasonFor(refs) : mixedKeptReasonAfterGraduatedClearFor(graduatedRefs, otherRefs);
+  // A PASS-2 orphan ref is present: state the orphan disclosure (never "will NOT itself re-divert"), then ONE
+  // "Separately, …" clause per other kind, so the composed text is a single grammatical paragraph.
+  return [
+    pass2OrphanKeptReasonFor(orphanRefs),
+    graduatedRefs.length > 0 ? separatelySharedLatchClauseFor(graduatedRefs) : "",
+    otherRefs.length > 0 ? separatelyKeptClauseFor(otherRefs) : "",
+  ].filter((s) => s !== "").join(" ");
 }
-export function keptReasonForRefsTestOnly(refs: string[], sharedGraduatedRefs: string[]): string { return keptReasonForRefs(refs, new Set(sharedGraduatedRefs)); }
+
+/** The "Separately, …" clause for pending shared-corrupt-latch claimants when a PASS-2 orphan text leads the reason. */
+function separatelySharedLatchClauseFor(refs: string[]): string {
+  return `Separately, it also shares a corrupt/unreadable latch file that is still needed by ${refs.length} other pending claimant(s) (${refs.join(", ")}) — that file stays on disk too, so this identity MAY RE-DIVERT from it as well; clearing that shared latch by its own 24-hex id (POST /internal/merge-quarantine/clear-by-path with {id}) lifts this identity and those claimants together.`;
+}
+export function keptReasonForRefsTestOnly(refs: string[], sharedGraduatedRefs: string[], pass2OrphanRefs: string[] = []): string { return keptReasonForRefs(refs, new Set(sharedGraduatedRefs), new Set(pass2OrphanRefs)); }
 
 /** True when `file` (a latch basename) is still present in the quarantine dir. */
 function latchBasenameStillOnDisk(file: string): boolean {
@@ -4425,12 +4507,80 @@ function sharedCorruptPendingRefsAmong(refs: string[]): Set<string> {
   return out;
 }
 
+/** True when `file` (a `.json` latch basename named in some entry's `orphanLatchFiles`) is still on disk, boot
+ *  would treat its content as corrupt ({@link parseLatchRecordForBoot}) and its hash stem matches NO registered
+ *  repo under boot's own three tiers ({@link buildLatchOwnerIndex}) — i.e. the shape boot's PASS 2 fans out to
+ *  EVERY registered repo. The file is read and classified FIRST; the registered-repo index is built (via `owners`,
+ *  memoized by the caller) only once a corrupt candidate exists, so a clear with no orphan never touches a
+ *  registered path. A read failure other than a missing file counts as corrupt (fails toward MAY RE-DIVERT). */
+function orphanLatchStillCorruptUnmatched(file: string, owners: () => ReturnType<typeof buildLatchOwnerIndex>): boolean {
+  // `.json`, `.json.tmp-<pid>` and `.json.tmp-safety-<pid>-<hex>` are all collected into boot's orphanFilenames.
+  const stem = latchHashStemOf(file);
+  if (stem === undefined) return false;
+  let raw: string | undefined;
+  try { raw = fs.readFileSync(path.join(MERGE_QUARANTINE_DIR, file), "utf8"); } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return false;
+    // Unreadable: boot routes it to the hash's owner when one matches, else it is an orphan — so fall through
+    // to the owner check below rather than calling it unmatched outright.
+  }
+  if (raw !== undefined) {
+    try { parseLatchRecordForBoot(raw); return false; } catch { /* boot treats it as corrupt */ }
+    // PASS 1b attributes a plain (non-safety) tmp whose content names an absolute repo BY CONTENT, never orphans it.
+    if (!file.includes(".json.tmp-safety-") && /\.json\.tmp-/.test(file)) {
+      let named: string | undefined;
+      try { named = namedAbsoluteRepoPathOf(JSON.parse(raw)); } catch { /* unparsable: no content identity */ }
+      if (named !== undefined) return false;
+    }
+  }
+  const o = owners();
+  return !(o.hashToRepo.has(stem) || o.unresolvedClaimantsByHash.has(stem) || (o.ancestorHashToRepo().get(stem)?.length ?? 0) > 0);
+}
+
+/** The refs among `refs` whose live entry (armed or pending) names a still-corrupt latch file that matches no
+ *  registered repo (a PASS-2 orphan). A restart re-runs PASS 2 over that file, so the CLEARED claimant is
+ *  re-diverted too — the kept-latch text must not claim it will NOT re-divert (card c56b4f39). Decided from live
+ *  state; a ref with no such entry is simply not counted (fails toward the unchanged wording). */
+function pass2OrphanRefsAmong(refs: string[]): Set<string> {
+  const out = new Set<string>();
+  if (refs.length === 0) return out;
+  const withOrphanFiles = [...new Set([...activeQuarantines.values(), ...pendingUnresolvedQuarantines.map((p) => p.entry)])]
+    .filter((e) => (e.orphanLatchFiles?.length ?? 0) > 0)
+    .map((e) => ({ id: directPathIdentity(e.repoPath), files: e.orphanLatchFiles ?? [] }));
+  if (withOrphanFiles.length === 0) return out;
+  let ownersCache: ReturnType<typeof buildLatchOwnerIndex> | undefined;
+  const owners = () => (ownersCache ??= buildLatchOwnerIndex(liveRegisteredRepoPaths()));
+  const verdicts = new Map<string, boolean>();
+  const isOrphan = (f: string): boolean => {
+    let v = verdicts.get(f);
+    if (v === undefined) { v = orphanLatchStillCorruptUnmatched(f, owners); verdicts.set(f, v); }
+    return v;
+  };
+  for (const ref of refs) {
+    const id = directPathIdentity(ref);
+    if (withOrphanFiles.some((e) => e.id === id && e.files.some(isOrphan))) out.add(ref);
+  }
+  return out;
+}
+
+/** The "Separately, …" clause for referencers kept by another route (shared by the mixed texts below). */
+function separatelyKeptClauseFor(otherRefs: string[]): string {
+  return `Separately, a latch file it referenced is also still needed by ${otherRefs.length} other claimant(s) that structurally depend on it (${otherRefs.join(", ")}) — it stays on disk, and those claimants WILL RE-DIVERT on the next restart until each of them is cleared too (clear each by its own repoPath or id; see stillBlockedCoOccupants).`;
+}
+
 /** The reason text when a GRADUATED clear's referencers are a MIX: `graduatedRefs` (the shared-latch
  *  disclosure — the cleared claimant itself MAY re-divert) plus `otherRefs` (kept by another route). The
  *  "will NOT itself re-divert" claim of {@link keptOnlyReasonFor} is never stated here, since it is false
  *  whenever any graduated ref is present. */
 function mixedKeptReasonAfterGraduatedClearFor(graduatedRefs: string[], otherRefs: string[]): string {
-  return `${sharedLatchKeptAfterGraduatedClearReasonFor(graduatedRefs)} Separately, a latch file it referenced is also still needed by ${otherRefs.length} other claimant(s) that structurally depend on it (${otherRefs.join(", ")}) — it stays on disk, and those claimants WILL RE-DIVERT on the next restart until each of them is cleared too (clear each by its own repoPath or id; see stillBlockedCoOccupants).`;
+  return `${sharedLatchKeptAfterGraduatedClearReasonFor(graduatedRefs)} ${separatelyKeptClauseFor(otherRefs)}`;
+}
+
+/** The reason text when the kept latch file is a PASS-2 ORPHAN (a corrupt file matching no registered repo): no
+ *  entry lives at its hash, so a clear by its 24-hex id lifts nothing — the working remedy is clearing each
+ *  referencer by its own repoPath/route id, after which the clear deletes the file. The cleared identity MAY
+ *  RE-DIVERT because boot fails every registered repo closed on that file (card c56b4f39). */
+function pass2OrphanKeptReasonFor(refs: string[]): string {
+  return `this identity's own quarantine record is lifted, but a corrupt/unreadable latch file matching no registered repo is still on disk and is still referenced by ${refs.length} other claimant(s) (${refs.join(", ")}) — the file stays on disk, and on the next restart boot fails EVERY registered repo closed on it, so this identity MAY RE-DIVERT too, along with those claimants. Clear each named claimant by its own repoPath or route id (see stillBlockedCoOccupants); once none of them references it any more, that clear deletes the orphan file and a restart arms nothing from it.`;
 }
 
 /** The reason text for a clear whose OWN identity is genuinely lifted, but a latch file it referenced is
@@ -9523,8 +9673,9 @@ function tryClearMergeQuarantineByOwnIdentityBody(
     // @decision 882d6cff (Follow-up 7d767b90) — a pending ref fanning out from a still-present shared corrupt
     // latch gets the MAY RE-DIVERT text. Disclosure only: what is lifted and deleted is unchanged.
     // @decision c4f0d786 — no ref can name a file this clear removed (the tmp sweep keeps a residue a sibling's sourceFile names).
+    // Card c56b4f39 — likewise a ref naming a still-corrupt PASS-2 orphan: a restart re-diverts the cleared claimant too.
     const sharedRefs = new Set<string>([...sharedGraduatedRefs, ...sharedCorruptPendingRefsAmong(refs)]);
-    const keptReason = [keptReasonForRefs(refs, sharedRefs), liveForeignBlockedOrderClause(refs, keptContentBlockedBy)].filter((s) => s !== "").join(" ");
+    const keptReason = [keptReasonForRefs(refs, sharedRefs, pass2OrphanRefsAmong(refs)), liveForeignBlockedOrderClause(refs, keptContentBlockedBy)].filter((s) => s !== "").join(" ");
     // @decision 182c01cc (round 3, M1) — a repoPath BOTH kept and relocated is named ONCE, with BOTH
     // routes, same fix as clearMergeQuarantineByKey's own dedupe — see the decision record.
     const relocatedSet = new Set(relocated.map((co) => co.repoPath));
@@ -10380,7 +10531,7 @@ export function clearMergeQuarantineReporting(repoPath: string): { wasQuarantine
         ? clearResult.reason
         : withUnlinkFailedClause(composeReasonWithRelocated(
             (clearResult.referencingRepoPaths?.length ?? 0) > 0
-              ? [keptReasonForRefs(clearResult.referencingRepoPaths ?? [], sharedCorruptPendingRefsAmong(clearResult.referencingRepoPaths ?? [])), liveForeignBlockedOrderClause(clearResult.referencingRepoPaths ?? [], new Map(clearResult.contentKeptBlockedBy?.map((e) => [e.repoPath, e.blockedBy])))].filter((s) => s !== "").join(" ")
+              ? [keptReasonForRefs(clearResult.referencingRepoPaths ?? [], sharedCorruptPendingRefsAmong(clearResult.referencingRepoPaths ?? []), pass2OrphanRefsAmong(clearResult.referencingRepoPaths ?? [])), liveForeignBlockedOrderClause(clearResult.referencingRepoPaths ?? [], new Map(clearResult.contentKeptBlockedBy?.map((e) => [e.repoPath, e.blockedBy])))].filter((s) => s !== "").join(" ")
               : (clearResult.contentKeptRepoPaths?.length ?? 0) > 0
                 // @decision 25d0d45b (Round 5) — rebuild the repoPath-keyed Map `contentKeptOnlyReasonFor`
                 // wants from the array-shaped `contentKeptBlockedBy` this result actually carries.
@@ -11032,48 +11183,8 @@ function reenterMergeQuarantinesAtBootImpl(
   // @decision 882d6cff (round 3) — an unresolvable path's own degraded fresh hash is NEVER folded into
   // `hashToRepo` as a single winner (two can genuinely share one degraded key) — keep the FULL SET of
   // claimants instead, each getting its own divert. See the decision record for the fail-open repro.
-  const hashToRepo = new Map<string, string>();
-  for (const p of registeredRepoPaths) {
-    hashToRepo.set(legacyQuarantineHashFor(p), p);
-  }
-  for (const p of registeredRepoPaths) {
-    if (isRepoPathCurrentlyResolvable(p)) hashToRepo.set(quarantineHashFor(p), p);
-  }
-  const unresolvedClaimantsByHash = new Map<string, string[]>();
-  for (const p of registeredRepoPaths) {
-    if (!isRepoPathCurrentlyResolvable(p)) {
-      const h = quarantineHashFor(p);
-      const claimants = unresolvedClaimantsByHash.get(h) ?? [];
-      claimants.push(p);
-      unresolvedClaimantsByHash.set(h, claimants);
-    }
-  }
-  // Every claimant for a hash `hashToRepo` ALSO resolves (a resolvable or legacy match at that exact
-  // hash) is redundant to carry here — `hashToRepo`'s own verified match always takes precedence at both
-  // lookup sites below, so stripping it here keeps `unresolvedClaimantsByHash` exactly the AMBIGUOUS,
-  // multi-claimant-or-nothing-else-claims-it population the two lookup sites actually need to fall back to.
-  for (const [h] of unresolvedClaimantsByHash) {
-    if (hashToRepo.has(h)) unresolvedClaimantsByHash.delete(h);
-  }
-  // @decision f5c42043 — THIRD, LOWEST-precedence tier, consulted only when both tiers above miss. See
-  // the decision record for why `hashToRepo`/`unresolvedClaimantsByHash` alone can go permanently stale.
-  //
-  // @decision f5c42043 (Code Review 2dd4401e) — built LAZILY on the FIRST miss in tiers 1+2, memoized
-  // after: an unreachable UNC/SMB registered path's own ancestor walk can stall every boot otherwise.
-  let ancestorHashToRepoCache: Map<string, string[]> | null = null;
-  const ancestorHashToRepo = (): Map<string, string[]> => {
-    if (ancestorHashToRepoCache) return ancestorHashToRepoCache;
-    const built = new Map<string, string[]>();
-    for (const p of registeredRepoPaths) {
-      for (const h of ancestorToplevelHashes(p)) {
-        const claimants = built.get(h) ?? [];
-        claimants.push(p);
-        built.set(h, claimants);
-      }
-    }
-    ancestorHashToRepoCache = built;
-    return built;
-  };
+  // Built by buildLatchOwnerIndex, shared with the clear-path orphan predicate (its own doc has the tiers).
+  const { hashToRepo, unresolvedClaimantsByHash, ancestorHashToRepo } = buildLatchOwnerIndex(registeredRepoPaths);
 
   let files: string[];
   // @decision bde5d1fe (item 5) — a leftover `.json.tmp-<pid>` is a write whose fsync completed but whose
@@ -11386,10 +11497,7 @@ function reenterMergeQuarantinesAtBootImpl(
     const hash = f.slice(0, -".json".length);
     try {
       const raw = fs.readFileSync(path.join(MERGE_QUARANTINE_DIR, f), "utf8");
-      const parsed = JSON.parse(raw) as Partial<MergeQuarantineEntry> & { token?: string };
-      if (typeof parsed.repoPath !== "string" || typeof parsed.branch !== "string" || typeof parsed.reason !== "string") {
-        throw new Error("latch JSON is missing repoPath/branch/reason");
-      }
+      const parsed = parseLatchRecordForBoot(raw);
       // A pre-round-7 latch may carry the OLD singular `token` (or, pre-round-6, none at all) — accept
       // either shape. It can never be auto-cleared this way regardless (every raising process is gone by
       // definition of a restart); only the human REST route (or a fresh in-process raise) ever reaches it.
@@ -11739,8 +11847,9 @@ function reenterMergeQuarantinesAtBootImpl(
       if (typeof parsed.repoPath !== "string" || typeof parsed.branch !== "string" || typeof parsed.reason !== "string") {
         // @decision 0f58a09a — scoped to THIS throw only: a later throw for an otherwise-armable record keeps
         // the filename cascade.
-        if (isReadableLatchRecord(parsed) && typeof parsed.repoPath === "string" && parsed.repoPath.length > 0 && path.isAbsolute(parsed.repoPath)) {
-          contentIdentity = parsed.repoPath;
+        const namedRepoPath = namedAbsoluteRepoPathOf(parsed);
+        if (namedRepoPath !== undefined) {
+          contentIdentity = namedRepoPath;
           // @decision ad66e57e — dispose only when >=1 REAL string token exists and ALL are tombstoned for the
           // named identity; tokenless / non-string / partial / other-identity falls through unchanged.
           const contentTokens = readSurvivingOnDiskTokens(parsed, contentIdentity);
