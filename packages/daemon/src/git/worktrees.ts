@@ -8,7 +8,7 @@ import type { SimpleGit } from "simple-git";
 import { WORKTREES_DIR } from "../paths.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
-import { withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, describeGitFailure, canonicalFailureMessage, isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, type CheckCommondirTrustOpts } from "./bounded.js";
+import { withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, describeGitFailure, canonicalFailureMessage, isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, type CheckCommondirTrustOpts } from "./bounded.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync } from "./repo-lock.js";
 import { enterMergeDangerWindow, exitMergeDangerWindow } from "./merge-danger-window.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
@@ -10214,7 +10214,7 @@ export async function mergeMainIntoWorktree(
     try {
       const wtRaw = (args: string[]) => withTimeout(wtGit.raw(args), timeoutMs, `git ${args[0]} (owed landing)`);
       tip = (await wtRaw(["rev-parse", "--verify", "HEAD"])).trim();
-      landing = await computeOwedLanding(wtRaw, owedBase, tip, mainSha, timeoutMs);
+      landing = await computeOwedLanding(wtRaw, owedBase, tip, mainSha, timeoutMs, 0, owedCommitTreeRaw(worktreePath, timeoutMs, deps, resolvedTrustedMainRoot, wtRaw));
       if (!landing.ok) return { ok: false, ...(landing.kind === "conflict" ? { conflict: true } : {}), reason: describeOwedFailure(landing) };
       // @decision 868e0135 — `--end-of-options` added: round-2 CR retracted the compound-suffix exemption this relied on.
       const tipTree = (await wtRaw(["rev-parse", "--verify", "--end-of-options", `${tip}^{tree}`])).trim();
@@ -10541,12 +10541,29 @@ export type OwedLanding =
   | { ok: false; kind: "conflict"; commit: string; subject: string }
   | { ok: false; kind: "merge"; commit: string; subject: string; why: string };
 
+/**
+ * @decision 2677a3fd — the throwaway `commit-tree` runs through `commitRaw`, a git instance whose ENV carries the fallback identity
+ * ({@link owedCommitTreeRaw}); a `-c user.name=` pair loses to an ambient (even set-but-EMPTY) `GIT_COMMITTER_NAME`/`GIT_AUTHOR_NAME`. Without `commitRaw`
+ * (a test seam that cannot carry env) it falls back to that `-c` pair via `raw`.
+ */
+export function owedCommitTreeRaw(
+  cwd: string, timeoutMs: number, deps: BoundedGitDeps, trustedMainRoot: string | undefined, fallbackRaw: (args: string[]) => Promise<string>,
+): (args: string[]) => Promise<string> {
+  if (deps.gitFactory) return fallbackRaw;
+  const env = localReadGitEnv(nonInteractiveEnv(), buildGitIdentityFallbackEnv(false, false));
+  return (args) => withTimeout(
+    canonicalGit(cwd, timeoutMs, env, undefined, undefined, trustedMainRoot, trustedMainRoot === undefined ? BOUNDED_GIT_ADVISORY_READ : undefined).raw(args),
+    timeoutMs, "git commit-tree (owed landing)",
+  );
+}
+
 export async function computeOwedLanding(
   raw: (args: string[]) => Promise<string>, base: string, tip: string, main: string, timeoutMs: number, depth = 0,
+  commitRaw?: (args: string[]) => Promise<string>,
 ): Promise<OwedLanding> {
   const oid = /^[0-9a-f]{40,64}$/;
   const lines = (text: string) => text.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
-  const identity = ["-c", `user.name=${FALLBACK_GIT_IDENTITY.name}`, "-c", `user.email=${FALLBACK_GIT_IDENTITY.email}`];
+  const identity = commitRaw ? [] : ["-c", `user.name=${FALLBACK_GIT_IDENTITY.name}`, "-c", `user.email=${FALLBACK_GIT_IDENTITY.email}`];
   // @decision 868e0135 — `--end-of-options` before `sha`: MEASURED, `git log -1 --format=%s --all` (option-shaped) would otherwise silently read some OTHER commit's subject instead of erroring.
   const subjectOf = async (sha: string) => (await raw(["log", "-1", "--format=%s", "--end-of-options", sha])).trim();
   // @decision 4b559feb — `--end-of-options` right after `--not`, before `main`: `--not` must stay BEFORE
@@ -10562,7 +10579,7 @@ export async function computeOwedLanding(
     const parents = lines(await raw(["rev-list", "--parents", "-n", "1", "--end-of-options", m])).flatMap((l) => l.split(/\s+/)).slice(1);
     let ownUnion = false;
     if (parents.length === 2 && depth < 8) {
-      const inner = await computeOwedLanding(raw, base, parents[0]!, parents[1]!, timeoutMs, depth + 1);
+      const inner = await computeOwedLanding(raw, base, parents[0]!, parents[1]!, timeoutMs, depth + 1, commitRaw);
       // @decision 868e0135 — `--end-of-options` added: round-2 CR retracted the compound-suffix exemption this relied on.
       ownUnion = inner.ok && inner.tree === (await raw(["rev-parse", "--verify", "--end-of-options", `${m}^{tree}`])).trim();
     }
@@ -10583,7 +10600,7 @@ export async function computeOwedLanding(
     commits.push({ sha, subject, emptyOnMain: empty });
     if (empty) continue;
     curTree = out[0]!;
-    cur = (await raw([...identity, "commit-tree", curTree, "-p", cur, "-m", `owed ${sha.slice(0, 8)}`])).trim();
+    cur = (await (commitRaw ?? raw)([...identity, "commit-tree", curTree, "-p", cur, "-m", `owed ${sha.slice(0, 8)}`])).trim();
   }
   return { ok: true, tree: curTree, mainTree, commits };
 }
@@ -10606,7 +10623,7 @@ export async function diffOwedLanding(repoPath: string, tip: string, owedBase: s
     const { git, timeoutMs } = boundedGit(repoPath, deps);
     const raw = (args: string[]) => withTimeout(git.raw(args), timeoutMs, `git ${args.find((a) => !a.startsWith("-")) ?? args[0]} (owed landing)`);
     const main = (await raw(["rev-parse", "--verify", "HEAD"])).trim();
-    const landing = await computeOwedLanding(raw, owedBase, tip, main, timeoutMs);
+    const landing = await computeOwedLanding(raw, owedBase, tip, main, timeoutMs, 0, owedCommitTreeRaw(repoPath, timeoutMs, deps, deps.trustedMainRoot, raw));
     if (!landing.ok) return { failure: landing };
     // @decision fdf09672 — `-z` + parseNumstatZ, never a hand-rolled line/regex parse of plain `--numstat`
     // text (which C-quotes a non-ASCII path and collapses a rename into unusable "old => new" text).
@@ -10662,7 +10679,8 @@ export async function verifyReviewedTipChain(
       // Card 13fc5227: a HELD branch's union is main plus the commits it still owes (see mergeMainIntoWorktree's `owedBase`): accepted only when its tree is EXACTLY what {@link computeOwedLanding}
       // makes of `prev` and `m` for the caller's owed base — a merge of main adds nothing else, and a non-merge commit never reaches this point (it fails the two-parent check above).
       for (const base of unionOk ? [] : extraUnionBases) {
-        const landing = await computeOwedLanding((args) => raw(args, `git ${args.find((a) => !a.startsWith("-")) ?? args[0]} (owed landing walk)`), base, prev, m, timeoutMs);
+        const walkRaw = (args: string[]) => raw(args, `git ${args.find((a) => !a.startsWith("-")) ?? args[0]} (owed landing walk)`);
+        const landing = await computeOwedLanding(walkRaw, base, prev, m, timeoutMs, 0, owedCommitTreeRaw(repoPath, timeoutMs, deps, deps.trustedMainRoot, walkRaw));
         if (landing.ok && landing.tree === tree) { unionOk = true; break; }
       }
       if (!unionOk) return { ok: false, reason: `${short(cur)} could not be verified as a clean union of ${short(prev)} and ${short(m)} (conflicted, or not what merging main would produce)` };

@@ -151,16 +151,27 @@ child-process API — `execFileSync`, not simple-git's `.raw()`), so it has its 
 `resolveGitIdentityFallbackArgsSync` — but follows the identical rule (probe author/committer separately
 via `git var`, fall back only when one is genuinely unresolvable).
 
-**Out of scope, deliberately:** `computeOwedLanding` (`git/worktrees.ts` ~7745) ALSO references
-`FALLBACK_GIT_IDENTITY`, but unconditionally, via the ORIGINAL shared `-c user.name=`/`-c user.email=`
-pair — it builds THROWAWAY commit-tree objects for computing a tree (nothing is checked out, no ref moves,
-as its own doc states), never a real landed, attributed commit. It was never one of the four buggy sites
-this card named, and applying a conditional probe there would add real cost to a purely internal
-computation with no identity-attribution consequence. Left untouched, still unconditional, still the
-shared `-c` pair — **this is NOT a violation of the "Do not reintroduce a shared `-c user.*` pair" bullet
-below**, which scopes to the per-role fallback card `7b59e981` fixed (the four real, landed-commit sites);
-`computeOwedLanding`'s own throwaway, never-attributed use was carved out of that card's scope from the
-start and stays carved out here.
+**`computeOwedLanding` (carved out here, then fixed by card `2677a3fd`):** `computeOwedLanding`
+(`git/worktrees.ts`) builds THROWAWAY commit-tree objects for computing a tree (nothing is checked out, no
+ref moves, as its own doc states), never a real landed, attributed commit. This card left it alone — never
+one of the four buggy sites, and a conditional probe would add real cost to a purely internal computation —
+on the stated ground that it had "no identity-attribution consequence". That ground was true about
+ATTRIBUTION and missed a FAILURE consequence: it used the shared `-c user.name=`/`-c user.email=` pair, and
+git reads `GIT_COMMITTER_NAME`/`GIT_AUTHOR_NAME` from the ENV ahead of `user.name`, where a set-but-EMPTY
+value still counts as set — so under an ambient empty name the `-c` pair was ignored and `commit-tree` died
+with "empty ident name (for <loom@localhost>) not allowed". That surfaced as a misleading "late-range union
+… failed" on every confirm of a HELD branch whose owed range held a commit not empty on main, and made
+`diffOwedLanding` (the `worker_merge` owed diff) return `undefined`; `verifyReviewedTipChain`'s owed walk
+shares the same call.
+
+**Fix (card `2677a3fd`):** the throwaway `commit-tree` now runs through a git instance whose ENV carries the
+fallback (`owedCommitTreeRaw`, `git/worktrees.ts`: `localReadGitEnv(nonInteractiveEnv(),
+buildGitIdentityFallbackEnv(false, false))`), which outranks both config and an empty ambient value. It is
+deliberately UNCONDITIONAL — no `git var` probe — because the objects are never landed or attributed, so
+the per-role probe's purpose (never re-author a resolvable role) does not apply; reusing
+`buildGitIdentityFallbackEnv` keeps ONE definition of the fallback identity. A test `gitFactory` cannot
+carry env, so under that seam the old `-c` pair is still used (test-only). Regression:
+`test/owed-landing-empty-ambient-identity.mjs`.
 
 ## Do not
 
@@ -182,18 +193,19 @@ start and stays carved out here.
   the FOUR real, landed-commit sites this card and `7b59e981` cover** — that is precisely the
   contamination surface this card's own round-2 correction identified and `7b59e981` closed; a shared
   override can never discriminate roles, so it will always carry the same residual risk regardless of how
-  carefully its call sites are reviewed. Use `buildGitIdentityFallbackEnv`. (`computeOwedLanding`'s own
-  unconditional, throwaway-commit use of the shared pair is a SEPARATE, pre-existing, deliberately
-  out-of-scope exception — see that bullet above; it does not violate this one.)
+  carefully its call sites are reviewed. Use `buildGitIdentityFallbackEnv`. (`computeOwedLanding`'s
+  throwaway commit-tree used to be a separate exception; card `2677a3fd` moved it onto the same env
+  helper — see the section above.)
 - (CR `7163d56a` round 2) Do not run the identity probe on the caller's REAL commit instance, and do not
   call `.env()` on that instance to pin the probe's locale — `.env()`'s single-object form REPLACES
   `_executor.env` wholesale (simple-git's own `Git2.prototype.env`), so it would permanently clobber
   whatever env the real commit needs afterward. The probe always runs on its OWN, DEDICATED instance,
   built via `makeProbeGit` with an env from `localReadGitEnv(baseEnv, {LC_ALL:"C", LANGUAGE:"C"})` — never
   the real instance, mutated or otherwise.
-- Do not widen this card's scope to `computeOwedLanding`'s unconditional, throwaway-commit use of
-  `FALLBACK_GIT_IDENTITY` — it is a different kind of use entirely (no real attribution consequence) and
-  was never part of the reported bug.
+- (card `2677a3fd`) Do not give `computeOwedLanding`'s throwaway commit-tree a `-c user.name=`/`-c
+  user.email=` pair again, and do not read "no attribution consequence" as "no failure consequence": a
+  `-c` pair loses to an ambient (even empty) `GIT_COMMITTER_NAME`/`GIT_AUTHOR_NAME`. Pass the fallback as
+  env via `owedCommitTreeRaw`. Do not add a `git var` probe there either — the objects are never landed.
 - Do not move the solo squash's identity-probe call below the `c862f14c` pathset/base capture in
   `mergeBranchLocked` — the LOAD-BEARING ADJACENCY rule on that capture (no git call between it and the
   commit) still applies; the probe stays hoisted above it, exactly as before this card.
