@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { decryptSecret } from "./envelope.js";
+import { decryptSecret, SecretKeyMissingError } from "./envelope.js";
 
 /**
  * Narrow structural seam onto `Db` (mirrors `connections/store.ts`'s `ConnectionsDbStore`) so this
@@ -171,6 +171,16 @@ export function resolveCredentialSessionEnv(db: CredentialSessionEnvDbStore, pro
     try {
       env[row.credentialEnvVar] = decryptSecret(row.secretBlob);
     } catch (err) {
+      if (err instanceof SecretKeyMissingError) {
+        // Distinct from an auth failure: the key file is absent (e.g. loom.db restored without secret.key).
+        // Nothing was created; restore the original secret.key to make these rows deliverable again.
+        // eslint-disable-next-line no-console
+        console.error(
+          `[credential-session-env] credential for "${row.credentialEnvVar}" (delivered credential ${row.id}, project ${projectId}) ` +
+            `undeliverable: secret key missing (secret.key not found) — dropped, not delivered.`,
+        );
+        continue;
+      }
       // eslint-disable-next-line no-console
       console.error(
         `[credential-session-env] failed to decrypt stored credential for "${row.credentialEnvVar}" ` +

@@ -116,6 +116,22 @@ try {
   // Prove the key file — not an in-process global — is the root of trust: re-import the module and decrypt.
   const fresh = await import(`../dist/keys/envelope.js?reload=${Date.now()}`);
   check("(E) a freshly re-imported module decrypts a blob written by the first (key file is the root of trust)", fresh.decryptSecret(blob, keyPath) === secret);
+
+  // ===================== (F) card 4893d7f5 — decrypt NEVER creates the key =====================
+  const { SecretKeyMissingError } = await import("../dist/keys/envelope.js");
+  const noKeyPath = path.join(tmpHome, "keys-fresh", "secret.key");
+  check("(F) precondition: no key file yet", !fs.existsSync(noKeyPath));
+  let missingErr;
+  try { decryptSecret(blob, noKeyPath); } catch (e) { missingErr = e; }
+  check("(F) decrypt with NO key file throws SecretKeyMissingError", missingErr instanceof SecretKeyMissingError && missingErr.code === "SECRET_KEY_MISSING");
+  check("(F) the error is not a GCM auth failure and leaks no key path/material", !/auth/i.test(missingErr?.message ?? "") && !(missingErr?.message ?? "").includes(noKeyPath));
+  check("(F) decrypt created NO key file and no directory", !fs.existsSync(noKeyPath) && !fs.existsSync(path.dirname(noKeyPath)));
+  const sealed = encryptSecret("fresh-secret", noKeyPath);
+  check("(F) encrypt creates the key once", fs.existsSync(noKeyPath));
+  const freshKeyBytes = fs.readFileSync(noKeyPath);
+  check("(F) decrypt then works", decryptSecret(sealed, noKeyPath) === "fresh-secret");
+  encryptSecret("again", noKeyPath);
+  check("(F) a second encrypt never rewrites the key", Buffer.compare(fs.readFileSync(noKeyPath), freshKeyBytes) === 0);
 } finally {
   cleanupPathSync(tmpHome);
 }

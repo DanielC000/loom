@@ -58,6 +58,29 @@ function loadOrCreateKey(keyPath: string): Buffer {
   return key;
 }
 
+/**
+ * Thrown by `decryptSecret` when the local key file does not exist. Distinct from a GCM auth failure (wrong
+ * key / tampered blob) so a caller can tell "this host has no key — restore secret.key" apart from "this
+ * blob is bad". Decrypt never creates the key (only `encryptSecret` does).
+ *
+ * @decision 4893d7f5 — a decrypt-path key mint on a host restored from a loom.db backup (secret.key is
+ * deliberately not backed up) would write a NEW key, failing every stored row forever.
+ */
+export class SecretKeyMissingError extends Error {
+  readonly code = "SECRET_KEY_MISSING";
+  constructor() {
+    super("secret key file is missing — stored credentials cannot be decrypted until the original secret.key is restored");
+    this.name = "SecretKeyMissingError";
+  }
+}
+
+/** Load the key for DECRYPT: never creates one. Throws `SecretKeyMissingError` when absent. */
+function loadKeyForDecrypt(keyPath: string): Buffer {
+  const existing = readKeyIfPresent(keyPath);
+  if (!existing) throw new SecretKeyMissingError();
+  return existing;
+}
+
 /** Read the key file if it exists; null if absent. Throws on a wrong-length (corrupt) key file. */
 function readKeyIfPresent(keyPath: string): Buffer | null {
   let key: Buffer;
@@ -104,7 +127,7 @@ export function decryptSecret(blob: string, keyPath: string = SECRET_KEY_PATH): 
   if (iv.length !== IV_LEN || tag.length !== TAG_LEN) {
     throw new Error("malformed secret envelope (bad iv/tag length)");
   }
-  const key = loadOrCreateKey(keyPath);
+  const key = loadKeyForDecrypt(keyPath);
   const decipher = createDecipheriv(ALGORITHM, key, iv);
   decipher.setAuthTag(tag); // decipher.final() throws if this tag does not authenticate the ciphertext
   return Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString("utf8");

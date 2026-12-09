@@ -311,10 +311,30 @@ function askAndAnswer(proj, { id, envVar, secret, provisionTo, answeredAt }) {
   check("(D4) ...and the audit event now fires exactly once", eventCountFor(txnBadRowId) === 1);
 }
 
+// ===== (K) card 4893d7f5 — a MISSING key file drops the row with a key-missing reason and mints NO key =====
+{
+  const { SECRET_KEY_PATH } = await import("../dist/paths.js");
+  const proj = mkProject("cse-keymissing");
+  askAndAnswer(proj, { id: "cse-k1", envVar: "KEYMISSING_VAR", secret: "sk-needs-key", answeredAt: "2026-01-01T00:00:00.000Z" });
+  const sealedKey = fs.readFileSync(SECRET_KEY_PATH);
+  fs.rmSync(SECRET_KEY_PATH);
+  const logged = [];
+  const origErr = console.error;
+  console.error = (...a) => { logged.push(a.join(" ")); };
+  let resolvedK, threwK = false;
+  try { resolvedK = resolveCredentialSessionEnv(db, proj.projectId); } catch { threwK = true; } finally { console.error = origErr; }
+  check("(K) resolve never throws when the key file is absent", !threwK);
+  check("(K) the row is dropped, not delivered", !("KEYMISSING_VAR" in (resolvedK ?? {})));
+  check("(K) the drop log names the missing key (not a generic decrypt failure)", logged.some((l) => /secret key missing/.test(l) && l.includes("KEYMISSING_VAR")) && !logged.some((l) => /failed to decrypt/.test(l)));
+  check("(K) resolving did NOT create secret.key", !fs.existsSync(SECRET_KEY_PATH));
+  fs.writeFileSync(SECRET_KEY_PATH, sealedKey); // restore the original key → the same row delivers again
+  check("(K) after restoring the original key the row delivers", resolveCredentialSessionEnv(db, proj.projectId).KEYMISSING_VAR === "sk-needs-key");
+}
+
 try { db.close(); } catch { /* ignore */ }
 for (const ext of ["", "-wal", "-shm"]) { try { fs.rmSync(dbFile + ext, { force: true }); } catch { /* ignore */ } }
 
 console.log(failures === 0
-  ? "\n✅ ALL PASS — Db.listCredentialSessionEnvSources scopes strictly to answered/consumed, un-provisioned, project-owned credential rows, resolveCredentialSessionEnv decrypts them into a flat env map that is fail-closed per row (a corrupt blob is dropped, never thrown, never blocking a sibling) and resolves a rotated env-var name to its most recent answer, the resolve-time backstop drops a reserved legacy row regardless of case or exact-vs-prefix match, and the card f44cc187 undeliverable signal (deliverable/reason fields + the once-per-row credential_undeliverable audit event) is correct and deduped."
+  ? "\n✅ ALL PASS — Db.listCredentialSessionEnvSources scopes strictly to answered/consumed, un-provisioned, project-owned credential rows, resolveCredentialSessionEnv decrypts them into a flat env map that is fail-closed per row (a corrupt blob is dropped, never thrown, never blocking a sibling) and resolves a rotated env-var name to its most recent answer, the resolve-time backstop drops a reserved legacy row regardless of case or exact-vs-prefix match, and the card f44cc187 undeliverable signal (deliverable/reason fields + the once-per-row credential_undeliverable audit event) is correct and deduped, and a missing secret.key drops the row with a key-missing reason without minting a key (card 4893d7f5, section K)."
   : `\n❌ ${failures} FAILURE(S).`);
 process.exit(failures === 0 ? 0 : 1);
