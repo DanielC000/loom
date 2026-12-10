@@ -52,7 +52,7 @@ export function ReenterBadge({ id, ids }: { id: string; ids: ReadonlySet<string>
   if (!ids.has(id)) return null;
   return (
     <Badge tone="attn" data-testid={`reenter-${id}`}
-      title="Sealed with a secret key this host no longer has. Save the secret again to make it readable.">
+      title="Sealed with a different secret key than the one this host has now. Save the secret again to make it readable.">
       re-enter
     </Badge>
   );
@@ -178,7 +178,7 @@ function PresentBody({ s, header }: { s: SecretKeyStatus; header: (pill: ReactNo
     <>
       {header(<StatusPill tone="live" label="Present" />, startedLabel && <span style={{ fontSize: fs.sm, color: color.text3 }}>{startedLabel}</span>)}
       <p style={{ ...p, color: color.text }} data-testid="secret-key-reenter-summary">
-        {reenter.length} {reenter.length === 1 ? "secret was" : "secrets were"} sealed with a key this host no longer has and {reenter.length === 1 ? "needs" : "need"} re-entering:
+        {reenter.length} {reenter.length === 1 ? "secret doesn't" : "secrets don't"} open with this host's current key and {reenter.length === 1 ? "needs" : "need"} re-entering:
       </p>
       <div style={tileGrid}>
         <Tile testId="reenter-tile-connection" count={k.connection.length} label="Connections" tone={k.connection.length ? "attn" : undefined}
@@ -193,7 +193,7 @@ function PresentBody({ s, header }: { s: SecretKeyStatus; header: (pill: ReactNo
       <p style={p}>
         Each one is marked <Badge tone="attn">re-enter</Badge> where it lives until you save it again; nothing was deleted.
         Webhook secrets can't be edited in place: delete the endpoint and create it again with its secret.
-        Keep a copy of the new <FileChip>secret.key</FileChip> with your backups: Loom's database backups don't include it.
+        Keep a copy of the current <FileChip>secret.key</FileChip> with your backups: Loom's database backups don't include it.
       </p>
     </>
   );

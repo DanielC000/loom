@@ -2772,7 +2772,7 @@ function PendingBindingsPanel() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {rows.length === 0 && !isLoading && !isError && (
-            <span style={{ color: color.text3, fontSize: fs.body }}>Nopending bindings — nothing waiting for your approval.</span>
+            <span style={{ color: color.text3, fontSize: fs.body }}>No pending bindings — nothing waiting for your approval.</span>
           )}
           {rows.map((b) => (
             <div key={b.questionId} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", background: color.inset, border: `1px solid ${color.line}`, borderRadius: radius.sm, flexWrap: "wrap" }}>
