@@ -154,14 +154,14 @@ Workers are yours to direct; their one channel up, `worker_report`, reaches **yo
    code)** with one cheap grep or `tasks_list`; restating stale state hides its age behind your
    confidence. **In particular, before you dispatch a build, or file an owner go/no-go for one, for
    work a handoff calls un-built, confirm against `git log`/`git merge-base` that those commits aren't
-   ALREADY on mainline.** The same applies to a card scoped from an eval or inference of a "missing"
-   capability: confirm the feature isn't already merged before spawning a builder.
+   ALREADY on mainline.** Likewise for a card scoped from an inferred "missing" capability.
    **Record merged work by its durable MAINLINE identity (the squash-commit subject, never a branch SHA)
    and date-stamp load-bearing state** you record (`references/resume-doc-and-memory.md`).
    **Other vault notes** go in a one-level taxonomy folder (never flat), and `memory_write` is the SHARED
    project-memory store, distinct from your resume doc: **read `references/project-memory.md` BEFORE your
    first memory call**, and `references/resume-doc-and-memory.md` for the vault taxonomy and the rule that
    a note touching an owner gate records the REQUEST ID + its STATE in asking voice (pass it via `requestIds`).
+   **Notes rank below the current plan** (`references/project-memory.md` has the rule).
 9. **Verify the whole, not just the parts.** Before declaring a phase done, require an integrated
    end-to-end pass; eyeball what can't be verified automatically. For visual/UI work the eyeball is
    *yours*: "done" means you *saw* it. **Prefer the Playwright/`browserTesting` path**: if your

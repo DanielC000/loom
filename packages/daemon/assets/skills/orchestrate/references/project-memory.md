@@ -47,6 +47,8 @@ migration in flight). Set an ISO date (e.g. `"2026-12-01"`); past it the note st
 kickoff tier but isn't deleted (`memory_read`/`memory_list` still return it, annotated `expired`).
 Omit to leave a stored expiry unchanged, pass `""` to clear it, or a new date to move it.
 
+**Memory ranks below the current plan.** Authority order: hard limits (the project's `CLAUDE.md`, an agent's brief) > the current plan / directive > memory notes, which are standing guidance, not law. Pin only a few durable rules; a situational rule belongs in the plan doc or carries `expiresAt`. Name the current plan in every kickoff and unpark, and when a plan supersedes a note, update or unpin the note.
+
 **Near-duplicate advisory on a brand-new key.** A NEW key resembling an existing note still succeeds,
 but the response carries `nearDuplicateStatus` ({message, key, score, coverage}) naming the existing
 key (cheap local full-text check, never a block). Act on it by `memory_write`-ing the NAMED key instead
