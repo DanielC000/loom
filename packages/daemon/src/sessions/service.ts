@@ -40,7 +40,7 @@ import { computeBatchSize, runBatchedMerge, fastForwardCanonicalMain, type Batch
 import { resolveEscalationDestMerged } from "../orchestration/linked-fixes.js";
 import { detectUnanchoredAddedCommentBlocks, formatUnanchoredCommentBlocksAdvisory } from "../git/unanchored-comment-blocks.js";
 import type { SimpleGit } from "simple-git";
-import { boundedSimpleGit, canonicalGit, isNotAGitRepositoryError, withTimeout, detectShallowCanonicalRepo, defaultTrustedMainRoot, CanonicalGitRefusal } from "../git/bounded.js";
+import { boundedSimpleGit, canonicalGit, isNotAGitRepositoryError, withTimeout, detectShallowCanonicalRepo, defaultTrustedMainRoot, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal } from "../git/bounded.js";
 import { classifyMainlineMove, mainlineWatermarkKey, mainlineBootAlertKey, mainlineDivertEpisodeKey, mainlineDeferStreakKey, MAINLINE_FIRST_SIGHT_DEFER_ALERT_THRESHOLD, parseMainlineWatermark, readMainlineWatermarkStrict, parseMainlineBootAlert, mainlineMovedNudgeText, MAINLINE_BOOT_ALERT_PREFIX, MAINLINE_WATERMARK_MISSING_REASON, MAINLINE_LOOM_TIP_CAP_REASON, type MainlineBootAlert, type MainlineEvidence, isAncestorCommit, readFirstParent, readMainlineFacts, readMainlineHead, mergeOfMainHeadSet, MainlineDeadlineError } from "../git/mainline-watch.js";
 import { GitReader } from "../git/reader.js";
 import { GitWriter, unsafeBranchNameReason } from "../git/writer.js";
@@ -31644,9 +31644,9 @@ export class SessionService {
     try {
       // @decision e5458ccd — verify OLDEST-first: a coincidental later match must never win over this
       // worker's own true landing.
-      // @decision 1e7d6956 — findAllLandedTrailerCommits never lets a CanonicalGitRefusal escape (it
-      // swallows one internally to `[]`) and never throws anything else — the only exception reaching
-      // here is GitTransientReadFailure; anything else rethrows to the generic outer catch below.
+      // @decision 1e7d6956 — findAllLandedTrailerCommits swallows a trust CanonicalGitRefusal internally
+      // to `[]`; it rethrows a CanonicalGitWorkingTreeListingRefusal (a caller bug) and throws
+      // GitTransientReadFailure; anything else reaching here goes to the generic outer catch below.
       let discovered: Awaited<ReturnType<typeof findAllLandedTrailerCommits>>;
       try {
         discovered = await findAllLandedTrailerCommits(repoPath, branch, base, { timeoutMs: this.gitOpMs, gitFactory: this.staleGenerationDiscoveryGitFactory });
@@ -31665,6 +31665,7 @@ export class SessionService {
       try {
         recordedTipEntries = await fullTreeEntries(repoPath, reviewedTip, { timeoutMs: this.gitOpMs });
       } catch (e) {
+        if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never a definitive "no-match" — b7878266
         if (e instanceof CanonicalGitRefusal) return { kind: "no-match", checked: false };
         return { kind: "transient", candidateShas: candidates.map((c) => c.sha) };
       }
@@ -32992,6 +32993,7 @@ export class SessionService {
       dirty = worktreeStatusHasWork(porcelainZ);
     } catch (e) {
       dirty = true; // fail safe — an error means "don't know", not "clean"
+      if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never "verification refused" — b7878266
       if (e instanceof CanonicalGitRefusal) {
         verificationRefused = true;
         // @decision fa56549d (round 2, NIT2) — names the real kind, never a blanket "commondir".

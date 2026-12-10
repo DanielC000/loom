@@ -1206,6 +1206,7 @@ export async function killableCanonicalRaw(
 ): Promise<string> {
   const quarantineCheck = assertRepoNotQuarantined(quarantineRepoPath);
   if (!quarantineCheck.ok) throw new RepoQuarantinedError(quarantineCheck.reason);
+  assertNoWorkingTreeNameListingDiff(args); // also covers the injected-gitFactory path, which never reaches canonicalRaw
   if (gitFactory) return withTimeout(gitFactory(repoPath, timeoutMs).raw(args), timeoutMs, label);
   const controller = new AbortController();
   return withTimeoutKillingChild(
@@ -1488,6 +1489,8 @@ function withConsoleWarnSuppressed<T>(fn: () => T): T {
  * @decision 1143e6c3 — `diff.autoRefreshIndex=false` stops porcelain `git diff` rewriting the index (taking `index.lock`) to refresh the
  * stat cache; `GIT_OPTIONAL_LOCKS=0` does NOT cover `diff`. Patch/--stat/--numstat output is unchanged, but `--name-only`/`--name-status`/
  * `--raw` against the WORKING TREE would list stat-stale unchanged files — only ever use those on a commit range or `--cached`.
+ * ENFORCED: {@link assertNoWorkingTreeNameListingDiff} makes `canonicalRaw` (so `canonicalGit().raw` and `killableCanonicalRaw`) and
+ * `canonicalGit()`'s `diff`/`diffSummary` throw a {@link CanonicalGitRefusal} for such a call before any git process runs.
  */
 export const CANONICAL_GIT_CONFIG = ["core.useReplaceRefs=false", "core.commitGraph=false", "diff.autoRefreshIndex=false"] as const;
 /** The `-c` argv equivalent of {@link CANONICAL_GIT_CONFIG}, for a raw `spawn("git", …)` site that cannot use {@link canonicalGit}. */
@@ -1527,6 +1530,116 @@ export function canRunMergeDriver(args: readonly string[]): boolean {
 /** A canonicalGit refusal: thrown BEFORE any git process runs, so nothing was changed. Callers tell it from a real git failure via {@link describeGitFailure}. */
 export class CanonicalGitRefusal extends Error {
   constructor(message: string) { super(message); this.name = "CanonicalGitRefusal"; }
+}
+
+/**
+ * The DISTINCT subclass of {@link CanonicalGitRefusal} thrown for a working-tree name-listing diff (card b7878266). It is a CALLER BUG
+ * (a programming error in the argv), never a trust/redirect/merge-driver refusal — so a handler that swallows or relabels a
+ * {@link CanonicalGitRefusal} (a `return []`, "no-match", `canonicalTrustRefusal`) must rethrow this one instead of hiding it.
+ */
+export class CanonicalGitWorkingTreeListingRefusal extends CanonicalGitRefusal {
+  constructor(message: string) { super(message); this.name = "CanonicalGitWorkingTreeListingRefusal"; }
+}
+
+/** The long diff output flags that LIST paths/entries without comparing content (so a stat-stale file shows up as changed). */
+const NAME_LISTING_DIFF_FLAGS = ["--name-only", "--name-status", "--raw", "--patch-with-raw"] as const;
+/** Long output flags that compare CONTENT (never list a stat-stale file); a plumbing `diff-files`/`diff-index` carrying one is not on the default raw listing. */
+const CONTENT_DIFF_FLAGS = ["--patch", "--stat", "--numstat", "--shortstat", "--dirstat", "--summary", "--patch-with-stat", "--compact-summary", "--no-patch",
+  "--unified", "--word-diff", "--word-diff-regex", "--check", "--function-context", "--binary", "--cc", "--combined-all-paths"] as const;
+
+/** A bundled short-flag token (`-p`, `-pz`, `-U3`, `-W`) that selects a content format. Walks left to right and stops at the first value-taking letter. */
+function shortFlagsSelectContent(tok: string): boolean {
+  if (!/^-[A-Za-z]/.test(tok)) return false;
+  for (const ch of tok.slice(1)) {
+    if ("pucWs".includes(ch)) return true;
+    if (ch === "U") return true; // -U<n> is a unified patch
+    if ("SGOlMCBI".includes(ch)) return false; // value/optional-arg flag: the rest is its value
+  }
+  return false;
+}
+
+/** `tok` (a `--long[=value]` flag) is `full` or an abbreviation of it at least `minLen` chars long (git accepts unambiguous prefixes of long options). */
+function isLongFlagOrPrefix(tok: string, full: string, minLen: number): boolean {
+  if (!tok.startsWith("--")) return false;
+  const name = tok.split("=", 1)[0]!;
+  return name.length >= minLen && full.startsWith(name);
+}
+
+/**
+ * @decision 1143e6c3 — a name-listing diff (`--name-only`/`--name-status`/`--raw`) that compares the WORKING TREE (even with ONE commit
+ * operand) lists stat-stale files under `diff.autoRefreshIndex=false`; only `--cached`/`--staged` or a tree pair is safe. Do not narrow.
+ *
+ * Returns the refusal text, or `undefined` when the call is fine. Operands: everything before a bare `--` that is not a flag; after
+ * `--end-of-options` every token is an operand. Named residual (not closed): a commit plus a PATH given without `--` counts as two operands.
+ */
+export function workingTreeNameListingDiffRefusal(args: readonly string[]): string | undefined {
+  const { subcommandIndex } = walkGitGlobalPrefix(args);
+  const sub = args[subcommandIndex];
+  if (sub !== "diff" && sub !== "diff-files" && sub !== "diff-index") return undefined;
+  let listing: string | undefined;
+  let contentFormat = false;
+  let cached = false;
+  let noIndex = false;
+  let operands = 0;
+  let rangeOperand = false;
+  let endOfOptions = false;
+  for (const tok of args.slice(subcommandIndex + 1)) {
+    if (tok === "--") break;
+    if (!endOfOptions && tok === "--end-of-options") { endOfOptions = true; continue; }
+    if (!endOfOptions && tok.startsWith("-") && tok !== "-") {
+      // `--patch-with-raw` needs more of its name than the others: `--patch`/`--pat` abbreviate the plain `--patch` (a content format), not it.
+      const hit = NAME_LISTING_DIFF_FLAGS.find((f) => isLongFlagOrPrefix(tok, f, f === "--patch-with-raw" ? 9 : 4));
+      if (hit !== undefined) listing = tok;
+      if (shortFlagsSelectContent(tok) || CONTENT_DIFF_FLAGS.some((f) => isLongFlagOrPrefix(tok, f, Math.min(5, f.length)))) contentFormat = true;
+      if (isLongFlagOrPrefix(tok, "--cached", 5) || isLongFlagOrPrefix(tok, "--staged", 6)) cached = true;
+      if (tok === "--no-index") noIndex = true;
+      continue;
+    }
+    operands++;
+    if (/.+\.{2,3}.+/.test(tok)) rangeOperand = true;
+  }
+  // The plumbing commands default to RAW output (a listing) and never auto-refresh the index whatever diff.autoRefreshIndex says, so a flagless
+  // `diff-files`/`diff-index` IS a listing unless a content format flag is present. Porcelain `diff` defaults to a patch (content-based).
+  if (listing === undefined && sub !== "diff" && !contentFormat) listing = "(default raw output)";
+  if (listing === undefined) return undefined;
+  if (noIndex) return undefined;
+  // diff-files is ALWAYS working-tree vs index; diff-index/diff are working-tree unless --cached (or, for diff, a tree-to-tree pair).
+  const treeToTree = sub === "diff" && (operands >= 2 || rangeOperand);
+  if (sub !== "diff-files" && (cached || treeToTree)) return undefined;
+  const why = sub === "diff"
+    ? "canonical git runs with diff.autoRefreshIndex=false"
+    : `"git ${sub}" is plumbing: it never refreshes the index's stat data (independent of diff.autoRefreshIndex) and defaults to raw output`;
+  return `canonicalGit: refusing "git ${sub} ${listing}" — it compares the WORKING TREE (no --cached/--staged and no two-tree operand pair or A..B range), and ${why}, so every stat-stale but unchanged file would be listed as modified. Use a commit range, --cached, or a content-based output (--numstat/--stat/-p) instead (docs/decisions/1143e6c3).`;
+}
+
+/** Throws {@link CanonicalGitRefusal} when {@link workingTreeNameListingDiffRefusal} objects; runs before ANY git process. */
+export function assertNoWorkingTreeNameListingDiff(args: readonly string[]): void {
+  const why = workingTreeNameListingDiffRefusal(args);
+  if (why !== undefined) throw new CanonicalGitWorkingTreeListingRefusal(why);
+}
+
+/**
+ * The git argv simple-git 3.36 (`getTrailingOptions`/`appendTaskOptions`, `dist/cjs/index.js`) builds for `diff(...)`/`diffSummary(...)`
+ * (both bypass `raw`), mirrored exactly and proven against the real spawned argv by test R7. Only the LAST argument (before one trailing
+ * callback) is read, and only if it is a plain object (rendered first) or an array (appended): so `diff(["--","p"], {k:null})` renders ONLY
+ * `--k`, and `diff({"--name-only":null}, ["HEAD"])` renders ONLY `HEAD`. Object values: string/number → `k=v`; boolean (either), null,
+ * undefined → the bare key `k`; array → one `k=v` per non-boolean element. `diffSummary`'s first argument, when a string/number, is ONE unsplit
+ * token. `diff` with a string first argument runs nothing (simple-git returns a configuration error), so it renders just `diff`.
+ */
+export function simpleGitOptionsToArgs(sub: "diff" | "diffSummary", callArgs: readonly unknown[]): string[] {
+  const out: string[] = ["diff"];
+  if (sub === "diff" && typeof callArgs[0] === "string") return out;
+  if (sub === "diffSummary" && (typeof callArgs[0] === "string" || typeof callArgs[0] === "number")) out.push(String(callArgs[0]));
+  const lastIdx = callArgs.length - (typeof callArgs[callArgs.length - 1] === "function" ? 2 : 1);
+  const last = lastIdx >= 0 ? callArgs[lastIdx] : undefined;
+  if (last !== null && typeof last === "object" && Object.prototype.toString.call(last) === "[object Object]") {
+    for (const [k, v] of Object.entries(last as Record<string, unknown>)) {
+      if (typeof v === "string" || typeof v === "number") out.push(`${k}=${v}`);
+      else if (Array.isArray(v)) { for (const x of v) if (typeof x !== "boolean") out.push(`${k}=${String(x)}`); }
+      else out.push(k);
+    }
+  } else if (Array.isArray(last)) out.push(...last.map(String));
+  return out;
 }
 
 /**
@@ -1593,7 +1706,9 @@ export function describeGitFailure(e: unknown): { text: string; refusal: boolean
   const asPinMismatch = e instanceof CanonicalGitPinMismatchRefusal ? e : undefined;
   return {
     text,
-    refusal: e instanceof CanonicalGitRefusal,
+    // A CanonicalGitWorkingTreeListingRefusal is a caller bug, not a trust/merge-driver refusal: reporting `refusal:true` would let every `.refusal`-gated
+    // site relabel it `canonicalTrustRefusal`. Its own message (which names the rule) still reaches `text`.
+    refusal: e instanceof CanonicalGitRefusal && !(e instanceof CanonicalGitWorkingTreeListingRefusal),
     commondirRedirect: e instanceof CanonicalGitCommondirRefusal,
     boundRepoIsWorktree: e instanceof CanonicalGitBoundWorktreeRefusal,
     unpinned: e instanceof CanonicalGitUnpinnedRefusal,
@@ -2125,6 +2240,7 @@ export async function canonicalRaw(
   buildPrefix: MergeDriverPrefixBuilder = defaultPrefixBuilder,
   commondirOpts?: CheckCommondirTrustOpts,
 ): Promise<string> {
+  assertNoWorkingTreeNameListingDiff(args);
   const commondirCheck = checkCommondirTrust(repoPath, trustedMainRoot, commondirOpts);
   if (!commondirCheck.ok) {
     throw commondirCheck.kind === "boundRepoIsWorktree"
@@ -2354,6 +2470,16 @@ export function canonicalGit(
     get(target, prop) {
       if (prop === "raw") return raw;
       if (prop === "customBinary") return customBinaryRefused;
+      // simple-git's own `diff`/`diffSummary` build their argv internally and never go through `raw`; check the same rule on them.
+      if (prop === "diff" || prop === "diffSummary") {
+        const m = Reflect.get(target, prop, target) as (...a: unknown[]) => unknown;
+        return (...a: unknown[]): unknown => {
+          const why = workingTreeNameListingDiffRefusal(simpleGitOptionsToArgs(prop, a));
+          // A rejected promise (like every other refusal on this path), never a synchronous throw out of a method callers `await`.
+          if (why !== undefined) return Promise.reject(new CanonicalGitWorkingTreeListingRefusal(why));
+          return m.apply(target, a);
+        };
+      }
       const v = Reflect.get(target, prop, target);
       return typeof v === "function" ? v.bind(target) : v;
     },

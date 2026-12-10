@@ -8,7 +8,7 @@ import type { SimpleGit } from "simple-git";
 import { WORKTREES_DIR } from "../paths.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
-import { withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, describeGitFailure, canonicalFailureMessage, isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, type CheckCommondirTrustOpts } from "./bounded.js";
+import { withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, describeGitFailure, canonicalFailureMessage, isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, type CheckCommondirTrustOpts } from "./bounded.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync } from "./repo-lock.js";
 import { enterMergeDangerWindow, exitMergeDangerWindow } from "./merge-danger-window.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
@@ -3217,6 +3217,7 @@ export async function precheckWorkerDone(
   } catch (e) {
     // @decision fa56549d — a classified refusal must never degrade SILENTLY: name it distinctly (the
     // worktree, that commondir verification refused) even though the result still ALLOWs, per 907b9f50.
+    if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never "verification refused" — b7878266
     if (e instanceof CanonicalGitRefusal) {
       dirtyCheckVerificationRefused = true;
       // eslint-disable-next-line no-console
@@ -3679,6 +3680,7 @@ export async function worktreeHasWorkDetailed(
   } catch (e) {
     // bounded failure → fail SAFE (assume work, keep the dir).
     // @decision fa56549d — name a CLASSIFIED refusal distinctly, never for an ordinary error/timeout.
+    if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never "verification refused" — b7878266
     return {
       hasWork: true,
       ...(e instanceof CanonicalGitRefusal
@@ -3704,6 +3706,7 @@ export async function worktreeHasWorkDetailed(
     } catch (e) {
       // @decision fa56549d — this probe reads `boundedGit(repoPath, deps)` (the MAIN repo, directory-
       // shaped `.git`), never the worktree-scoped `wt` handle — bounded failure → fail SAFE.
+      if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never "verification refused" — b7878266
       return {
         hasWork: true,
         ...(e instanceof CanonicalGitRefusal
@@ -3788,6 +3791,7 @@ export async function detectStrandedWork(
     // @decision b4cc7114 (round 2, m1) — this phase reads ONLY the REPO-level `git` handle (never `wt`);
     // a classified refusal here is worded via its OWN describeGitFailure classification (e.g. a
     // pin-mismatch's own repin guidance), never `verificationRefused`'s worktree-commondir wording.
+    if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never a trust refusal — b7878266
     if (e instanceof CanonicalGitRefusal) {
       const d = describeGitFailure(e);
       return { stranded: true, refusalText: canonicalFailureMessage(d, `could not determine whether this worktree holds stranded work: ${d.text}`) };
@@ -3833,6 +3837,7 @@ export async function detectStrandedWork(
     // @decision b4cc7114 — a classified commondir-trust refusal on the WORKTREE's own probe fails safe
     // the OTHER way (assume stranded), never as clean/not-stranded; an ordinary error/timeout keeps the
     // fail-safe below. Scoped to THIS try block only (round 2, m1) — a repo-level refusal is handled above.
+    if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never "verification refused" — b7878266
     if (e instanceof CanonicalGitRefusal) return { stranded: true, verificationRefused: true };
     return { stranded: false }; // FAIL SAFE: a check error/timeout must never block a legitimate merge
   }
@@ -8678,6 +8683,7 @@ export async function findAllLandedTrailerCommits(
   } catch (e) {
     // @decision 1e7d6956 — explicit, not folded into the generic fallback below (mirrors the
     // fullTreeEntries/resolveObjectKind idiom): a refusal is a trust-boundary fact, never a host hiccup.
+    if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never "no candidates" — b7878266
     if (e instanceof CanonicalGitRefusal) return [];
     if (isWithTimeoutExpiry(e) || isSpawnLevelFailure(e)) {
       throw new GitTransientReadFailure(`findAllLandedTrailerCommits: discovery (git log --grep) failed for branch ${branch} at ${base} (treated as transient)`);
@@ -8975,6 +8981,7 @@ export async function stampedPathsPlausible(
   } catch (e) {
     // @decision 05915fc7 — a refusal is definitive; a GitTransientReadFailure (from fullTreeEntries) or
     // any other failure on this pre-confirmed-good pair is a transient git/host condition — retry, never escalate.
+    if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never a definitive "no match" — b7878266
     if (e instanceof CanonicalGitRefusal) return false;
     return "transient";
   }
@@ -9016,6 +9023,7 @@ export async function recordedTipContentLanded(
   } catch (e) {
     // @decision 05915fc7 — a refusal is definitive (escalate, never retry); a GitTransientReadFailure
     // (or any other failure reaching here) is transient — retry, never escalate.
+    if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never a definitive "no-match" — b7878266
     if (e instanceof CanonicalGitRefusal) return "no-match";
     return "transient";
   }
@@ -10186,6 +10194,7 @@ export async function mergeMainIntoWorktree(
       defaultTrustedMainRoot(repoPath),
     );
   } catch (e) {
+    if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never `canonicalTrustRefusal` — b7878266
     // canonicalFailureMessage keeps a classified canonical-git refusal's human guidance here too —
     // `probeGitIdentResolvable` rethrows a CanonicalGitRefusal (e.g. a pinMismatch) verbatim.
     // canonicalFailureMessage's own refusal branches already open with "refused,"/"refusing," — dropping
@@ -10691,6 +10700,7 @@ export async function verifyReviewedTipChain(
     // @decision 1e7d6956 — a CanonicalGitRefusal, and any other failure not matching the two host-condition
     // checks below, stays definitive (no `transient`) — see this card's own decision record for why.
     const reason = `could not verify (${(e as Error).message.split("\n")[0]})`;
+    if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never a "could not verify" verdict — b7878266
     if (e instanceof CanonicalGitRefusal) return { ok: false, reason };
     if (isWithTimeoutExpiry(e) || isSpawnLevelFailure(e)) return { ok: false, reason, transient: true };
     return { ok: false, reason };
@@ -11104,8 +11114,11 @@ export async function verifyCommitParentAndTree(
 
 // @decision c395b4fb — the ONE shared classifier for mergeBranchLocked's pre/post-squash canonicalGit
 // call sites. Call FIRST in each catch, before that catch's own existing classification; null means `e`
-// is some other kind of error, so the caller falls through to its own handling unchanged.
+// is some other kind of error, so the caller falls through to its own handling unchanged. EXCEPTION: it THROWS (never returns)
+// a CanonicalGitWorkingTreeListingRefusal — a caller bug, not a trust refusal — so every call site (incl. the ones fed a stored
+// error object, `preHeadRawError`/`ancestry.probeErrorObject`) can propagate it out of its enclosing function.
 function trustRefusalResult(e: unknown): { ok: false; canonicalTrustRefusal: true; reason: string } | null {
+  if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never a trust refusal — b7878266
   if (!(e instanceof CanonicalGitRefusal)) return null;
   const detail = describeGitFailure(e);
   return { ok: false, canonicalTrustRefusal: true, reason: canonicalFailureMessage(detail, detail.text) };
@@ -11504,6 +11517,7 @@ async function mergeBranchLocked(
       defaultTrustedMainRoot(repoPath),
     );
   } catch (e) {
+    if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never `canonicalTrustRefusal` — b7878266
     // canonicalFailureMessage keeps a classified canonical-git refusal's human guidance here too —
     // `probeGitIdentResolvable` rethrows a CanonicalGitRefusal (e.g. a pinMismatch) verbatim.
     // canonicalFailureMessage's own refusal branches already open with "refused,"/"refusing," —
@@ -11544,6 +11558,7 @@ async function mergeBranchLocked(
       // message used to be discarded here entirely, leaving the caller with a generic "git merge --squash
       // failed" for a class of failure that actually has a specific, diagnosable cause and a specific,
       // different remedy (see that branch's own doc).
+      if (e instanceof CanonicalGitWorkingTreeListingRefusal) throw e; // a caller bug (argv), never `canonicalTrustRefusal` — b7878266
       rawErrorMessage = (e as Error).message;
       // Round 3 (Code Review B-1): the REAL error object, not just its message — `treeDeathUnconfirmed`
       // checks a typed marker on it first, which a `{ message }` reconstruction below would lose.
