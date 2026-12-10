@@ -26,6 +26,7 @@
  */
 import { randomInt } from "node:crypto";
 import type { CompanionRoute } from "@loom/shared";
+import { neutraliseLoomFrames } from "../sessions/current-plan.js";
 
 // --- Primitive B — verbatim-substring enforcement ("relay, don't author") --------------------------------
 
@@ -51,7 +52,10 @@ export function isVerbatimOwnerSubstring(candidate: string, ownerText: string | 
   // true, which would let a whitespace-only "owner-words" arg match ANY owner text. Reject on the
   // NORMALIZED emptiness, not the raw length, so this can't be bypassed by padding with whitespace.
   if (normCandidate.length === 0) return false;
-  return normalizeWhitespace(ownerText).includes(normCandidate);
+  // @decision de614802 — the model sees the NEUTRALISED turn text (VS16/ZWJ/ZWNJ stripped, frames escaped) while
+  // ownerText stays literal, so a faithful quote of what it saw must match too. Both forms derive from the owner's bytes.
+  return normalizeWhitespace(ownerText).includes(normCandidate)
+    || normalizeWhitespace(neutraliseLoomFrames(ownerText)).includes(normCandidate);
 }
 
 /**

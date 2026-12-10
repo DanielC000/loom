@@ -46,6 +46,7 @@ import { inMemoryVoicePrefs, voicePrefRoute, type CompanionVoicePrefs } from "./
 import { parseCommand, commandHandler } from "./commands.js";
 import { vendorProcessSlashCommand } from "../pty/claude-doctrine.js";
 import { IN_APP_CHANNEL } from "./in-app.js";
+import { neutraliseLoomFrames } from "../sessions/current-plan.js";
 import { companionRouteBlockReason, type CompanionRouteBlockReason } from "./reconcile.js";
 import { DOWNLOAD_TIMEOUT_MS } from "./telegram.js";
 import { STT_ACQUIRE_MAX_WAIT_MS, STT_SUBPROCESS_TIMEOUT_MS } from "./stt.js";
@@ -696,7 +697,9 @@ export class ChatGateway {
       // and the owner-text primitive together, by construction, rather than let a trust window read back
       // one member's id paired with a DIFFERENT member's attested words.
       submit = this.submitTurn(
-        binding.sessionId, body, { channel: msg.channel, chatId: msg.chatId }, body,
+        // @decision de614802 — the TURN text is neutralised (DM and group: forwarded/quoted content is not the
+        // owner's); `ownerText` and the history row keep the literal body.
+        binding.sessionId, neutraliseLoomFrames(body), { channel: msg.channel, chatId: msg.chatId }, body,
         binding.scope === "group" ? (msg.sender?.id ?? null) : null,
         // A held message was already acked "queued"; if its replay finds the session dead, error-ack the
         // SAME chat with the SAME text a dead inbound gets (tryAck never throws).

@@ -15563,6 +15563,9 @@ export class SessionService {
     boardHeading: "**Message from the owner** (relayed via companion; boarded because the target session was not live).",
     boardFromLine: (s?: string) => (s ? `- **From (companion session):** \`${s}\`` : "- **From:** the owner (via companion)"),
     boardTitlePrefix: "[Companion message]",
+    // @decision de614802 — the companion relays owner/external text and is NOT the target's superior; the
+    // Platform Lead's framing omits this flag and stays byte-identical.
+    neutralise: true,
   };
 
   /**
@@ -15591,11 +15594,13 @@ export class SessionService {
    *  forward) there is nothing to select between here. We disclose (`replacedBy`), never silently redirect.
    */
   private deliverSessionMessage(
-    sessionId: string, text: string, senderSessionId: string | undefined,
-    framing: { tag: string; senderFallback: string; boardHeading: string; boardFromLine: (s?: string) => string; boardTitlePrefix: string },
+    sessionId: string, rawText: string, senderSessionId: string | undefined,
+    framing: { tag: string; senderFallback: string; boardHeading: string; boardFromLine: (s?: string) => string; boardTitlePrefix: string; neutralise?: boolean },
   ): { deliveryStatus: DeliveryStatus; position?: number; taskId?: string; routedTo?: string; replacedBy?: string; reason?: "parked"; landsAt?: "on-resume"; wakeAt?: string | null } {
     const session = this.db.getSession(sessionId);
     if (!session) throw new Error("session not found");
+    // Body only (live turn AND the boarded fallback); the `[tag]` line below stays Loom's own.
+    const text = framing.neutralise ? neutraliseLoomFrames(rawText) : rawText;
     const framed = `[${framing.tag}]\n${text}`;
     // Card 21a281b6: mint captured here, never baked into `framed` — see enqueueDurableMessage's own
     // `mintedAtWallClock` doc (this covers session_message for BOTH the Platform Lead and the Companion,

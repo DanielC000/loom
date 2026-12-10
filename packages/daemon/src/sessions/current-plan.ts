@@ -163,6 +163,13 @@ export function neutraliseLoomFrames(body: string): string {
   return out + text.slice(last);
 }
 
+/** @decision de614802 — a note title, description or body is agent-authored DATA inside a markdown digest: backslash-
+ *  escape a `##`/`###` line (0-3 leading spaces) so it cannot forge a digest section or a note header. Leaves `#` and
+ *  `####+` headings alone (the digests never emit those). Call AFTER `neutraliseLoomFrames`. */
+export function escapeForgedDigestHeadings(s: string): string {
+  return s.replace(/^( {0,3})(#{2,3}[ \t])/gm, "$1\\$2");
+}
+
 /** Same stat identity (device + inode)? Used to refuse a path swapped between stat and open.
  *
  *  Windows RESIDUAL, stated plainly: a by-PATH stat reports dev 0 while a by-HANDLE stat reports the real volume

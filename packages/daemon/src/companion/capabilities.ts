@@ -35,6 +35,7 @@ import { resolveVaultGitTarget, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE
 
 import { permissionGrant } from "../mcp/questionTool.js";
 import { requestAnsweredTriggerNotice } from "../orchestration/deferred-trigger-notice.js";
+import { neutraliseLoomFrames } from "../sessions/current-plan.js";
 
 const ok = (data: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(data) }] });
 
@@ -975,7 +976,8 @@ const DECISIONS_RELAY: CompanionCapability = {
           try {
             // Card f75a2202: append the request-answered deferred-trigger appendix (see that function's
             // own doc) — must be wired at every "was answered" push site, not just the REST route.
-            const nudge = `Your question "${updated.title}" was answered — pull it (question_pull) when you reach that decision point.` +
+            // @decision de614802 — the title is agent-written and goes into the ASKING session's turn: neutralise it.
+            const nudge = `Your question "${neutraliseLoomFrames(updated.title)}" was answered — pull it (question_pull) when you reach that decision point.` +
               requestAnsweredTriggerNotice(db, updated.projectId, updated.id);
             ctx.pty.enqueueStdin(updated.sessionId, nudge, "human", undefined, undefined, "agent", updated.id);
           } catch { /* best-effort — the answer already persisted; question_pull is the durable fallback */ }
@@ -996,7 +998,7 @@ const DECISIONS_RELAY: CompanionCapability = {
           // subsequent Tier-A calls on this (session, route, sender) skip the round-trip; Tier X never arms.
           onStepUpCommitted(ctx.trustWindow, tier, friction, frictionScope);
           try {
-            const nudge = `Your question "${updated.title}" was answered — pull it (question_pull) when you reach that decision point.` +
+            const nudge = `Your question "${neutraliseLoomFrames(updated.title)}" was answered — pull it (question_pull) when you reach that decision point.` +
               requestAnsweredTriggerNotice(db, updated.projectId, updated.id);
             ctx.pty.enqueueStdin(updated.sessionId, nudge, "human", undefined, undefined, "agent", updated.id);
           } catch { /* best-effort — the answer already persisted; question_pull is the durable fallback */ }

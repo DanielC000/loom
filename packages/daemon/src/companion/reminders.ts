@@ -24,6 +24,7 @@ import type { HeartbeatPty } from "./heartbeat.js";
 import { nextFireAt } from "../orchestration/cron.js";
 import { inAppHomeRoute } from "./in-app.js";
 import type { CompanionReminder } from "./types.js";
+import { neutraliseLoomFrames } from "../sessions/current-plan.js";
 
 /** The trusted-daemon framing tag — shared with the one-shot route-aware `wake_me` reminder framing
  *  (orchestration/wake.ts `framedReminder`), so every daemon-driven reminder turn — one-shot or
@@ -39,7 +40,8 @@ export function reminderMarker(id: string): string {
 
 /** Frame a reminder's prompt as a clearly-marked, per-reminder-unique reminder turn. */
 export function framedReminder(reminder: Pick<CompanionReminder, "id" | "prompt">): string {
-  return `${reminderMarker(reminder.id)} ${reminder.prompt}`;
+  // @decision de614802 — the stored prompt is user/agent-authored: only the marker is live.
+  return `${reminderMarker(reminder.id)} ${neutraliseLoomFrames(reminder.prompt)}`;
 }
 
 /**

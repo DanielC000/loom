@@ -1,4 +1,5 @@
 import type { CompanionMemoryEntry } from "../skills/companion-memory-store.js";
+import { neutraliseLoomFrames, escapeForgedDigestHeadings } from "../sessions/current-plan.js";
 
 /**
  * Loom Companion — MEMORY RECALL: turns the companion's own durable `memory_write` entries (inert since
@@ -47,6 +48,11 @@ import type { CompanionMemoryEntry } from "../skills/companion-memory-store.js";
 
 export const MEMORY_RECALL_TAG = "[loom:memory]";
 
+/** A note's title, description and body are agent-authored DATA: neutralise frames, then escape forged headings. */
+function safeRecallText(s: string): string {
+  return escapeForgedDigestHeadings(neutraliseLoomFrames(s));
+}
+
 /** Byte budget for the digest BODY (before framing) — generous for a handful of pinned entries plus a
  *  sizeable index, small enough to never dominate a turn. */
 export const MEMORY_RECALL_MAX_BYTES = 8_000;
@@ -81,7 +87,7 @@ export function composeMemoryRecallDigest(
       const m = pinned[i]!;
       const content = readFull(m.name);
       if (content == null) continue; // vanished between list + read — skip, never throw
-      const block = `### ${m.name}\n${content.trim()}`;
+      const block = `### ${safeRecallText(m.name)}\n${safeRecallText(content.trim())}`;
       const candidate = ["## Pinned memories (in full)", ...blocks, block].join(SECTION_SEP);
       if (Buffer.byteLength(candidate, "utf8") > maxBytes) {
         droppedPinned.push(...pinned.slice(i)); // this one and any remaining name-sorted pinned entries
@@ -100,7 +106,7 @@ export function composeMemoryRecallDigest(
   let indexSection: string | null = null;
   if (indexCandidates.length > 0) {
     const header = "## Other memories (name: description — memory_read the name for the full entry)";
-    const lines = indexCandidates.map((m) => `- ${m.name}: ${m.description}`);
+    const lines = indexCandidates.map((m) => `- ${safeRecallText(m.name)}: ${safeRecallText(m.description)}`);
     const remaining = maxBytes - usedBytes - (pinnedSection ? SECTION_SEP_BYTES : 0);
     // Deterministic tail-truncation: the longest name-sorted PREFIX of lines that fits the remaining budget.
     for (let n = lines.length; n > 0; n--) {

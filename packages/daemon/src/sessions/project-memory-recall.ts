@@ -2,7 +2,7 @@ import type { ProjectMemoryEntry } from "@loom/shared";
 import { resolveConfig, isProjectMemoryExpired } from "@loom/shared";
 import type { Db } from "../db.js";
 import { annotateNote } from "./project-memory-annotations.js";
-import { neutraliseLoomFrames } from "./current-plan.js";
+import { neutraliseLoomFrames, escapeForgedDigestHeadings } from "./current-plan.js";
 import { extractPathTokens } from "./project-memory-path-tokens.js";
 
 /**
@@ -182,8 +182,10 @@ function noteBlock(m: ProjectMemoryEntry, annotations: string[] = [], full = fal
   // escape characters and a note can neither forge a `[loom:` frame nor the `[/loom:project-memory]` closing fence.
   const title = neutraliseLoomFrames(sanitizeTitle(m.title)) || m.key;
   const rawBody = full ? m.text.trim() : isNeverDrop(m) ? floorRuleLine(m) : leadOrWhole(m.text.trim(), m.key);
-  const body = neutraliseLoomFrames(rawBody);
-  const lines = [`### ${title} (${m.key}) [${versionStamp(m)}]`, body, ...annotations.map(neutraliseLoomFrames)];
+  // @decision de614802 — body and annotations also get a forged `##`/`###` line escaped, so a note cannot fake a
+  // digest section (`## Related project memory`) or a note header; the real header line below is built, not escaped.
+  const body = escapeForgedDigestHeadings(neutraliseLoomFrames(rawBody));
+  const lines = [`### ${title} (${m.key}) [${versionStamp(m)}]`, body, ...annotations.map((a) => escapeForgedDigestHeadings(neutraliseLoomFrames(a)))];
   return lines.join("\n");
 }
 

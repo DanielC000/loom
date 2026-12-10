@@ -36,6 +36,7 @@ import { MODAL_RESOLVE_STEPS } from "../pty/modal-hold-text.js";
 import type { HeartbeatPty } from "./heartbeat.js";
 import { resolveCompanionGrant, type ResolvedGrantScope } from "./capabilities.js";
 import { inAppHomeRoute } from "./in-app.js";
+import { neutraliseLoomFrames } from "../sessions/current-plan.js";
 // CR round 4, item 7 (card 015fdb23): imported from the LEAF module, never `../skills/permission-scan.js`
 // — that file pulls in `inject.js` + pty-doctrine transitively, weight this module has no need for.
 import { CWD_SKILLS_SCAN_SCOPE } from "../pty/claude-dirname.js";
@@ -135,6 +136,14 @@ function fitTitledLine(head: string, rawTitle: string, hint: string, tail: strin
   }
   const room = ALERT_LINE_MAX_CHARS - wrap("", hint, "").length;
   return wrap(truncateText(rawTitle, Math.min(ALERT_TITLE_MAX_CHARS, Math.max(room, 1))), hint, "");
+}
+
+/** @decision de614802 — every free-text field an alert line embeds (titles, names, reasons) is neutralised AND has
+ *  its line breaks (CR, LF, NEL, VT, FF, LS, PS) collapsed to one space, so a multi-line title cannot forge a
+ *  second digest bullet or a column-0 `[loom:` line. Neutralise FIRST, collapse second. */
+const ALERT_LINE_BREAKS_RE = new RegExp("[\\r\\n\\v\\f\\u0085\\u2028\\u2029]+", "g");
+function safeAlertText(s: string): string {
+  return neutraliseLoomFrames(s).replace(ALERT_LINE_BREAKS_RE, " ");
 }
 
 /** Truncate `s` to at most `maxChars`, appending an ellipsis marker when cut. A no-op when already short
@@ -361,7 +370,10 @@ export interface AlertLineOpts {
   taskTerminalNow?: boolean;
 }
 
-export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass, projectName: string, taskIdResolvable = true, opts: AlertLineOpts = {}): string {
+export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass, projectNameRaw: string, taskIdResolvable = true, opts: AlertLineOpts = {}): string {
+  // @decision de614802 — project names, agent-written titles and reason text are not Loom-authored: only the
+  // `[loom:alert]` tag (framedAlert/framedDigest) and this line's own words stay live.
+  const projectName = safeAlertText(projectNameRaw);
   const canFetch = opts.canFetchDecision === true && alertClass !== "notice"; // decision_get refuses notices
   const truncHint = canFetch ? " [title TRUNCATED — fetch it with decision_get before answering]" : " [title TRUNCATED]";
   const detail = e.detail ?? {};
@@ -414,7 +426,7 @@ export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass
       // question_asked/request_escalated already use below. One representative reason (the first failed
       // entry that has one), not all of them — already allowlist-sanitized at the source, re-bounded here.
       const firstReasoned = rawFailed.find((f) => typeof (f as Record<string, unknown> | null)?.reason === "string" && (f as Record<string, unknown>).reason);
-      const reasonSuffix = firstReasoned ? ` (${truncateText((firstReasoned as Record<string, unknown>).reason as string, ALERT_RESUME_REASON_MAX_CHARS)})` : "";
+      const reasonSuffix = firstReasoned ? ` (${truncateText(safeAlertText((firstReasoned as Record<string, unknown>).reason as string), ALERT_RESUME_REASON_MAX_CHARS)})` : "";
       line = `${projectName}: ${count} session(s) elsewhere in the fleet failed to resume after a restart` +
         (idPreview ? ` — ${idPreview}${more}` : "") + reasonSuffix;
       break;
@@ -438,13 +450,13 @@ export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass
       // the card names ("could not be resumed" with no reason) — rendered AFTER the worker id preview +
       // more tail (never before), same id-before-truncatable-text discipline as fleet_resume_failed above.
       // Already allowlist-sanitized + bounded at the source (normalizeResumeOneResult), re-bounded here.
-      const reason2 = typeof detail.reason === "string" && detail.reason ? ` — ${truncateText(detail.reason, ALERT_RESUME_REASON_MAX_CHARS)}` : "";
+      const reason2 = typeof detail.reason === "string" && detail.reason ? ` — ${truncateText(safeAlertText(detail.reason), ALERT_RESUME_REASON_MAX_CHARS)}` : "";
       line = `${projectName}: manager could not be resumed after a crash, ${workerCount} in-flight worker(s) stranded — ${m8}` +
         (idPreview2 ? ` (${idPreview2}${more2})` : "") + reason2;
       break;
     }
     case "question_asked": {
-      const rawTitle = typeof detail.title === "string" ? detail.title : "untitled";
+      const rawTitle = typeof detail.title === "string" ? safeAlertText(detail.title) : "untitled";
       const pn = truncateText(projectName, TITLED_ALERT_PROJECT_NAME_MAX_CHARS);
       // Card e9688b1b: generalizes the platform_escalate fold-in below — carry the FULL questionId (not
       // an 8-char slice) so a decisions-relay-granted recipient can decisions_list() to resolve the full
@@ -466,7 +478,7 @@ export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass
       // questionId goes BEFORE the (unbounded, truncatable) title, and a cut title says so explicitly.
       // Worded "amended", not "needed", so a recipient who already saw the original ask doesn't read this
       // as a duplicate — it is the SAME decision, updated wording, never a new row.
-      const rawTitle = typeof detail.title === "string" ? detail.title : "untitled";
+      const rawTitle = typeof detail.title === "string" ? safeAlertText(detail.title) : "untitled";
       const qRef = typeof detail.questionId === "string" ? ` (question:${detail.questionId})` : "";
       line = fitTitledLine(`${truncateText(projectName, TITLED_ALERT_PROJECT_NAME_MAX_CHARS)}: pending decision amended${qRef}`,
         rawTitle, truncHint, ` (${m8})`);
@@ -479,7 +491,7 @@ export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass
       // the bare `default:` below (`${projectName}: decision-pending — ${m8}`) — no request id, no age, no
       // title — degrading this escalation to exactly the contentless passive signal the card exists to
       // defeat: live, but nothing a human could act on from the push alone.
-      const rawTitle = typeof detail.title === "string" ? detail.title : "untitled";
+      const rawTitle = typeof detail.title === "string" ? safeAlertText(detail.title) : "untitled";
       const qRef = typeof detail.questionId === "string" ? ` (question:${detail.questionId})` : "";
       const ageDays = typeof detail.ageMinutes === "number" ? Math.floor(detail.ageMinutes / 1440) : null;
       const ageStr = ageDays !== null
@@ -511,7 +523,7 @@ export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass
       line = `${projectName}: manager mid-turn ${typeof detail.minutesBusy === "number" ? `~${detail.minutesBusy}m ` : ""}with no context reading — ${m8}`;
       break;
     case "platform_escalate": {
-      const rawTitle = typeof detail.title === "string" ? detail.title : "untitled";
+      const rawTitle = typeof detail.title === "string" ? safeAlertText(detail.title) : "untitled";
       // CR fold-in (companion re-delivery card): the FULL taskId (not the 8-char `task8` slice every other
       // case uses for human display) — a board-reach-granted companion (e.g. lead mode, which grants
       // board-reach act-mode on every project incl. the reserved Platform home) needs the EXACT id to
@@ -557,7 +569,7 @@ export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass
     case "fleet_resume_entry_failed": {
       const roleStr = typeof detail.role === "string" ? detail.role : "plain";
       const reasonSuffix3 = typeof detail.reason === "string" && detail.reason
-        ? ` (${truncateText(detail.reason, ALERT_RESUME_REASON_MAX_CHARS)})` : "";
+        ? ` (${truncateText(safeAlertText(detail.reason), ALERT_RESUME_REASON_MAX_CHARS)})` : "";
       line = `${projectName}: ${roleStr} entry failed to resume after a restart — ${who}${reasonSuffix3}`;
       break;
     }
@@ -631,7 +643,7 @@ export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass
       const seenVectors = new Set<string>();
       for (const f of rawFindings) {
         if (!f || typeof f !== "object" || !("name" in f)) { skillNames.push("?"); continue; }
-        skillNames.push(String((f as { name: unknown }).name));
+        skillNames.push(safeAlertText(String((f as { name: unknown }).name)));
         const rawFields = (f as { fields?: unknown }).fields;
         const fields = Array.isArray(rawFields) ? rawFields.map(String) : [];
         for (const v of fields) if (!seenVectors.has(v)) { seenVectors.add(v); vectorIds.push(v); }
@@ -650,7 +662,7 @@ export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass
             if (!t || typeof t !== "object") return "scan truncated";
             const tt = t as { cap?: unknown; names?: unknown; skippedCount?: unknown };
             const cap = typeof tt.cap === "string" ? tt.cap : "?";
-            const tNames = Array.isArray(tt.names) ? tt.names.map(String) : [];
+            const tNames = Array.isArray(tt.names) ? tt.names.map((n) => safeAlertText(String(n))) : [];
             const shown = tNames.slice(0, TRUNC_NOTE_NAMES_MAX).map((n) => truncateText(n, TRUNC_NOTE_NAME_MAX_CHARS));
             const more = tNames.length > shown.length ? `, +${tNames.length - shown.length} more` : "";
             const skippedCount = typeof tt.skippedCount === "number" ? tt.skippedCount : null;

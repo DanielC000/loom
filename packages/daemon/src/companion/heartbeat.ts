@@ -23,13 +23,15 @@ import { randomUUID } from "node:crypto";
 import type { Db } from "../db.js";
 import type { CompanionRoute } from "@loom/shared";
 import { inAppHomeRoute } from "./in-app.js";
+import { neutraliseLoomFrames } from "../sessions/current-plan.js";
 
 /** The trusted-daemon framing tag — also the marker the no-stacking guard matches in the pending queue. */
 export const HEARTBEAT_TAG = "[loom:heartbeat]";
 
 /** Frame the (trusted) proactive prompt as a clearly-marked heartbeat turn, distinct from untrusted chat. */
 export function framedHeartbeat(prompt: string): string {
-  return `${HEARTBEAT_TAG} ${prompt}`;
+  // @decision de614802 — the prompt is configured text, not Loom-authored: only HEARTBEAT_TAG is live.
+  return `${HEARTBEAT_TAG} ${neutraliseLoomFrames(prompt)}`;
 }
 
 /** The slice of PtyHost the watcher needs (injectable so the tick logic unit-tests claude-free). The
