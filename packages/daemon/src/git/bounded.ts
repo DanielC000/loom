@@ -679,10 +679,11 @@ export function summarizeGitArgsForLog(args: readonly string[]): string {
 // Subcommands safe to assume do NOT touch `.git/index.lock`, for logCanonicalGitAbnormalOutcome's WARN
 // classification ONLY — a DEDICATED set, never PURE_READ_SUBCOMMANDS (that one answers "could this run
 // a merge driver", a different question). `status`/`diff`/`ls-files` are excluded even though `status`
-// is in that other set: git opportunistically takes `.git/index.lock` to refresh stat-cache info on
-// `status` (and `diff`, per git's own GIT_OPTIONAL_LOCKS docs) unless GIT_OPTIONAL_LOCKS=0 is set (never
-// is, anywhere here); `ls-files` reads the index directly and can refresh it too. Every other member here
-// operates purely on refs/objects/a named tree, never the index.
+// is in that other set: they read the index, and a call that does not get `prepareCanonicalEnv`'s
+// GIT_OPTIONAL_LOCKS=0 (`status`) / `CANONICAL_GIT_CONFIG`'s diff.autoRefreshIndex=false (porcelain `diff`)
+// can still take `.git/index.lock` to refresh the stat cache. `ls-files` was measured NOT to rewrite the
+// index, but stays out of this set as an index reader. Every other member here operates purely on
+// refs/objects/a named tree, never the index.
 /** @decision 62c4953a (round 2, CR 6ed0d5da M4) — never fold `status`/`diff`/`ls-files` back into this
  *  set; each can opportunistically take `.git/index.lock` and must keep getting the WARN. */
 const NEVER_INDEX_TOUCHING_SUBCOMMANDS = new Set([
@@ -1317,6 +1318,23 @@ export function localReadGitEnv(base: Record<string, string | undefined>, overri
   return { ...out, ...overrides };
 }
 
+/** @decision 1143e6c3 — git's switch for the OPTIONAL `.git/index.lock` a read-only `status`/`diff` takes to
+ *  refresh the stat cache. A read-only call killed inside that window leaves a stale lock that blocks every
+ *  later `git add`/`commit`; with `0` it never takes it (the only cost is a slower next call). */
+export const GIT_OPTIONAL_LOCKS_KEY = "GIT_OPTIONAL_LOCKS";
+
+/**
+ * The env for a daemon READ-ONLY git call that is not routed through {@link canonicalGit} (which pins
+ * {@link GIT_OPTIONAL_LOCKS_KEY} itself via `prepareCanonicalEnv`): `base` (default `process.env`) with
+ * `GIT_OPTIONAL_LOCKS=0` (any differently-cased spelling removed first on win32) and the transport keys
+ * stripped, via {@link localReadGitEnv}. Harmless for a caller that also writes the index (add/commit take
+ * mandatory locks, which this never touches): it only suppresses the opportunistic stat-cache refresh of
+ * `status`. It does NOT cover porcelain `git diff` (that needs `-c diff.autoRefreshIndex=false`).
+ */
+export function readOnlyGitEnv(base: Record<string, string | undefined> = process.env, overrides: Record<string, string> = {}): Record<string, string | undefined> {
+  return localReadGitEnv(base, { ...overrides, [GIT_OPTIONAL_LOCKS_KEY]: "0" });
+}
+
 /** The keys of `env` that name one of `names` — on win32 case-INSENSITIVELY (env names are case-insensitive there: `Git_Pager` IS `GIT_PAGER` to git-for-windows, and
  *  a `{...process.env}` copy keeps the key as spelled); on POSIX exact-match only (`Git_Config` is a different, inert variable). Card e93703d9. */
 export function envKeysNamed(env: Record<string, string | undefined>, names: readonly string[]): string[] {
@@ -1466,8 +1484,12 @@ function withConsoleWarnSuppressed<T>(fn: () => T): T {
  *
  * @decision 356538ef — do NOT construct git on the canonical path any other way (guarded by canonical-git-helper-guard.mjs), and do NOT
  * swap the driver blanking for `--attr-source`/`core.attributesFile` (verified not to stop a driver). Residual + not-hardened: the record.
+ *
+ * @decision 1143e6c3 — `diff.autoRefreshIndex=false` stops porcelain `git diff` rewriting the index (taking `index.lock`) to refresh the
+ * stat cache; `GIT_OPTIONAL_LOCKS=0` does NOT cover `diff`. Patch/--stat/--numstat output is unchanged, but `--name-only`/`--name-status`/
+ * `--raw` against the WORKING TREE would list stat-stale unchanged files — only ever use those on a commit range or `--cached`.
  */
-export const CANONICAL_GIT_CONFIG = ["core.useReplaceRefs=false", "core.commitGraph=false"] as const;
+export const CANONICAL_GIT_CONFIG = ["core.useReplaceRefs=false", "core.commitGraph=false", "diff.autoRefreshIndex=false"] as const;
 /** The `-c` argv equivalent of {@link CANONICAL_GIT_CONFIG}, for a raw `spawn("git", …)` site that cannot use {@link canonicalGit}. */
 export const CANONICAL_GIT_CONFIG_ARGS: readonly string[] = CANONICAL_GIT_CONFIG.flatMap((c) => ["-c", c]);
 
@@ -2186,6 +2208,10 @@ export function prepareCanonicalEnv(env: Record<string, string | undefined> | un
   const stripKeys = [...envKeysNamed(base, ["GIT_CONFIG"]), ...envKeysWithPrefix(base, "GIT_TEST_")];
   if (stripKeys.some((k) => base[k] !== undefined)) { cleanEnv = { ...base }; deleteEnvKeys(cleanEnv, stripKeys); }
   const merged = { ...(cleanEnv ?? base) };
+  // @decision 1143e6c3 — never drop this: `status`/`diff` take git's OPTIONAL `.git/index.lock` to refresh
+  // the stat cache, and a call killed inside that window leaves the lock behind. Mandatory locks (add,
+  // commit, merge) are untouched by this variable.
+  deleteEnvKeys(merged, [GIT_OPTIONAL_LOCKS_KEY]);
   // B1/P4 (round 3): bound git's own upward repo-discovery walk to repoPath's own PARENT — if `.git`
   // isn't found exactly at `repoPath` (a TOCTOU window after checkCommondirTrust's own check settles, or
   // any other reason), git must report "not a git repository" rather than silently discovering a
@@ -2222,6 +2248,7 @@ export function prepareCanonicalEnv(env: Record<string, string | undefined> | un
   }
   const withSentinels = {
     ...merged,
+    [GIT_OPTIONAL_LOCKS_KEY]: "0",
     GIT_GRAFT_FILE: freshGitSentinelPath("graft"),
     GIT_SHALLOW_FILE: freshGitSentinelPath("shallow"),
     ...(ceilingParent || ambientCeiling

@@ -3,7 +3,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { loomRepoRoot } from "../paths.js";
 import { nonInteractiveEnv } from "../git/writer.js";
-import { resolveGitBinaryForSpawn } from "../git/bounded.js";
+import { readOnlyGitEnv, resolveGitBinaryForSpawn } from "../git/bounded.js";
 import type { SkillStoreStaleness } from "./store.js";
 
 /**
@@ -58,7 +58,7 @@ function runGit(repoRoot: string, args: string[], timeoutMs: number): string {
     encoding: "utf8",
     timeout: timeoutMs,
     windowsHide: true,
-    env: nonInteractiveEnv(),
+    env: readOnlyGitEnv(nonInteractiveEnv()),
   });
 }
 

@@ -9,7 +9,7 @@ import type { Db } from "../db.js";
 import { LOOM_HOME, WORKTREES_DIR } from "../paths.js";
 import { validateVaultPath, isUnsafeToCanonicalize, canonicalizeForContainment } from "../projects/vault-path.js";
 import { comparisonKey } from "../projects/repos.js";
-import { withTimeout, boundedSimpleGit, localReadGitEnv, isNotAGitRepositoryError, stripRepoLocationEnv, killableCanonicalRaw, treeDeathUnconfirmed, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, resolveGitIdentityFallbackArgs, buildGitIdentityFallbackEnv, isGitIdentityUnresolvedError } from "../git/bounded.js";
+import { withTimeout, boundedSimpleGit, localReadGitEnv, readOnlyGitEnv, isNotAGitRepositoryError, stripRepoLocationEnv, killableCanonicalRaw, treeDeathUnconfirmed, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, resolveGitIdentityFallbackArgs, buildGitIdentityFallbackEnv, isGitIdentityUnresolvedError } from "../git/bounded.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "../git/merge-quarantine.js";
 import { isSharedVaultRoot, canonicalSharedRootKey } from "./shared-roots.js";
 import { canonicalRepoLockKey, withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitToplevelSync, resolveGitMainCheckoutRootSync } from "../git/repo-lock.js";
@@ -375,7 +375,7 @@ function messageClassifiedProbeEnv(): Record<string, string | undefined> {
  * {@link boundedVaultGitAtConfirmedRoot}'s own doc for why it also strips the transport env-var family.
  */
 function pinnedVaultGitEnv(confirmedRoot: string): Record<string, string | undefined> {
-  return localReadGitEnv(process.env, {
+  return readOnlyGitEnv(process.env, {
     GIT_DIR: path.join(confirmedRoot, ".git"),
     GIT_WORK_TREE: confirmedRoot,
   });
@@ -1936,7 +1936,7 @@ export class VaultVersioner {
       // @decision ffe98495 — pin GIT_DIR/GIT_WORK_TREE here too: `this.commitPath` is already the
       // CONFIRMED governing root (resolved once, at `start()`), so — unlike `commitVault`'s own discovery
       // step — there is no "might still be a subfolder" case left to preserve upward search for.
-      const env = localReadGitEnv(process.env, {
+      const env = readOnlyGitEnv(process.env, {
         GIT_TERMINAL_PROMPT: "0",
         GIT_DIR: path.join(this.commitPath, ".git"), GIT_WORK_TREE: this.commitPath,
       });
