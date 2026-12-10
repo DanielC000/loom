@@ -5,6 +5,7 @@ import type { Project } from "@loom/shared";
 import { canonicalGit } from "../git/bounded.js";
 import { readHeadShaAndBranch } from "../git/mainline-watch.js";
 import { resolveRepoByKey } from "../projects/resolve-repo.js";
+import { FRAME_CONFUSABLES } from "./frame-confusables.js";
 import { stripEscapeAndControlChars } from "../security/control-chars.js";
 
 /**
@@ -28,7 +29,6 @@ const GIT_OP_MS = 10_000;
 /** Zero-width / bidi / format characters: invisible in a diff review, so none may appear in a configured path nor
  *  survive in an injected plan body (U+200B-200F, U+202A-202E, U+2060-2064, U+2066-2069, U+FEFF). */
 const INVISIBLE_FORMAT_CHARS = "\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff";
-const INVISIBLE_FORMAT_CHARS_RE = new RegExp(`[${INVISIBLE_FORMAT_CHARS}]`, "g");
 
 /** Control chars (C0, DEL, C1, line/paragraph separators), invisible/bidi format chars and `]` — none may appear in
  *  a configured path, since the path is echoed into the `[loom:current-plan <path> …]` stamp (a `]` would close it
@@ -85,16 +85,74 @@ function unavailable(rel: string, cls: CurrentPlanUnavailableClass): string {
 /** Closing marker of the fenced plan body. */
 export const CURRENT_PLAN_CLOSE = "[/loom:current-plan]";
 
+/** Every Unicode Default_Ignorable_Code_Point and general-category Cf char (property escapes, so the set tracks the
+ *  engine's Unicode tables — Node 22.16 / ICU Unicode 16.0): invisible, so none may hide inside a frame prefix. */
+const IGNORABLE_OR_FORMAT_RE = /[\p{Default_Ignorable_Code_Point}\p{Cf}\u007f]/gu;
+const COMBINING_MARK_RE = /^\p{M}$/u;
+/** Dropped from the PROJECTION only (never from the output): blanks (spaces, tab, U+2800, LS, PS, CR), so `[ loom:` match.
+ *  A real line feed is deliberately kept: it is a genuine break. */
+const BLANK_RE = /^[\p{Zs}\p{Zl}\p{Zp}\t\r⠀]$/u;
+const NON_ASCII_OPEN_PUNCT_RE = /^[^\x00-\x7f]$/u;
+const OPEN_PUNCT_RE = /^\p{Ps}$/u;
+const FRAME_RE = /\[(\/?loom:)/gi;
+
+/** Project ONE code point to what a reader may see it as: "" (dropped), or its folded/confusable form. */
+function projectCodePoint(cp: string): string {
+  const direct = FRAME_CONFUSABLES.get(cp.codePointAt(0)!);
+  if (direct !== undefined) return direct;
+  // Non-ASCII opening punctuation (e.g. U+3010 `【`, which UTS #39 does not list) reads as a bracket.
+  if (NON_ASCII_OPEN_PUNCT_RE.test(cp) && OPEN_PUNCT_RE.test(cp)) return "[";
+  // Table first, THEN drop: some confusable sources are themselves combining marks (e.g. U+0903 `ः` looks like `:`).
+  if (COMBINING_MARK_RE.test(cp) || BLANK_RE.test(cp)) return "";
+  let r = "";
+  for (const u of cp.normalize("NFKD")) {
+    if (COMBINING_MARK_RE.test(u) || BLANK_RE.test(u)) continue;
+    const c = FRAME_CONFUSABLES.get(u.codePointAt(0)!);
+    r += c !== undefined ? c : NON_ASCII_OPEN_PUNCT_RE.test(u) && OPEN_PUNCT_RE.test(u) ? "[" : u;
+  }
+  return r;
+}
+
 /** Make the plan body unable to forge a Loom frame or the closing fence, wherever it sits:
- *  (1) strip every zero-width/bidi/format char (U+FEFF BOM included, anywhere) — they hide a prefix before `[loom:`;
- *  (2) fold the fullwidth bracket U+FF3B to `[`;
- *  (3) prefix EVERY `[loom:` / `[/loom:` (case-insensitive, NO line anchor — a mid-line occurrence counts) with a
- *      backslash: `\[loom:…`. */
+ *  (1) strip every Default_Ignorable / Cf char and U+007F (DEL — the composer models it as a backspace) from the
+ *      body, anywhere (U+FEFF BOM included);
+ *  (2) MATCH on a projection of the stripped text — per code point: combining marks and horizontal blanks dropped,
+ *      a single-code-point UTS #39 confusable of `[ / l o m :` (table: `frame-confusables.ts`) or non-ASCII opening
+ *      punctuation mapped to its prototype, everything else NFKD-folded — while an index map ties each projected
+ *      unit back to its original offset;
+ *  (3) ESCAPE in the original: insert a backslash immediately before the original code point that projected to the
+ *      `[` of every `[loom:` / `[/loom:` (case-insensitive, NO line anchor — a mid-line occurrence counts), unless the
+ *      run of backslashes already before it has ODD length (an escape already). An attacker-written `\\[loom:` has an
+ *      even run, so it gets a third backslash.
+ *  Nothing else is rewritten, so CJK, accents and ligatures survive byte-for-byte — but the stripped invisibles are
+ *  gone, which includes VS16 (⚠️ → ⚠) and tag characters (subdivision flags lose their tags); that is deliberate
+ *  (bidi overrides and tags can visually reorder text into a frame). Idempotent by the parity rule.
+ *  STILL OPEN: multi-code-point confusables (`(l)`, `|o|`; `rn` is covered only as the single code points that share
+ *  its skeleton), UTS-listed `m` lookalikes under another prototype (ᴍ U+1D0D, м U+043C → `ʍ`), unlisted bracket and
+ *  colon shapes (⎡⎢⎣ ⌜ ┌, ፡ ⦂ ⠆, Pi brackets U+2E02/2E0C/2E1C), and anything else a font draws alike.
+ *
+ *  @decision e9e3ed33 — match on the projection, escape in the original; never NFKC-fold and emit the whole body. */
 export function neutraliseLoomFrames(body: string): string {
-  return body
-    .replace(INVISIBLE_FORMAT_CHARS_RE, "")
-    .replace(/\uff3b/g, "[")
-    .replace(/\[(\/?loom:)/gi, "\\[$1");
+  const text = body.replace(IGNORABLE_OR_FORMAT_RE, "");
+  let proj = "";
+  const map: number[] = []; // projected UTF-16 unit index -> original UTF-16 offset
+  let off = 0;
+  for (const cp of text) {
+    const p = projectCodePoint(cp);
+    for (let k = 0; k < p.length; k++) map.push(off);
+    proj += p;
+    off += cp.length;
+  }
+  let out = "";
+  let last = 0;
+  for (const m of proj.matchAll(FRAME_RE)) {
+    const at = map[m.index ?? 0] ?? 0;
+    let run = 0;
+    while (at - 1 - run >= 0 && text.charCodeAt(at - 1 - run) === 0x5c) run++;
+    out += text.slice(last, at) + (run % 2 === 0 ? "\\" : "");
+    last = at;
+  }
+  return out + text.slice(last);
 }
 
 /** Same stat identity (device + inode)? Used to refuse a path swapped between stat and open.
