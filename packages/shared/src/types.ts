@@ -4668,6 +4668,9 @@ export interface SecretKeyStatus {
   checkedAt: string;
   /** When the owner last started a fresh key (human-only action), else null. */
   freshKeyStartedAt: string | null;
+  /** Card 832463ae — when Loom first saw the key missing over sealed rows (the shell banner's "missing
+   *  since"). Null unless `state` is "missing" with sealed rows; cleared by itself once the file is back. */
+  missingSince: string | null;
   rows: SecretKeyRowStatus[];
   /** The fresh-key action is available: the key is missing AND sealed rows exist. */
   canStartFresh: boolean;

@@ -2964,7 +2964,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // GET lists sealed rows by name with a DERIVED `reenter` flag; never ciphertext, never a resolved path.
   // POST /fresh is a non-GET /api write, so the loopback bearer guard covers it, and it is Tier 0 (absent
   // from trust-tier.ts's allowlists). It re-checks the typed phrase, creates a key ONLY when none exists,
-  // and deletes nothing.
+  // and deletes nothing. The GET also raises/clears the missing-key episode (card 832463ae, the shell
+  // banner's `missingSince`): idempotent health bookkeeping in app_meta, so it is safe on a read route.
   app.get("/api/secret-key", async () => readSecretKeyStatus(deps.db));
   app.post("/api/secret-key/fresh", async (req, reply) => {
     const b = (req.body ?? {}) as { confirm?: unknown };

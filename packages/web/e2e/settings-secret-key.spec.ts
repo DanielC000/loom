@@ -8,7 +8,7 @@
 // shared daemon is never even booted for it.
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import { ISOLATED_DAEMON_BOOT_TIMEOUT_MS, startIsolatedDaemon, type IsolatedDaemon } from "./fixtures/isolated-daemon";
 
@@ -77,6 +77,53 @@ test("a missing key shows what is stranded and restore-first steps; Check now no
   await expect(page.getByTestId("settings-index-secret-key-dot")).toHaveCount(0);
 });
 
+// Card 832463ae: the shell banner (direction A). Runs BEFORE the fresh-key test, which loses the original key.
+test("a missing key raises the shell banner on every page; it links to Settings and clears by itself once the key is back", async ({ page }) => {
+  rmSync(keyPath);
+  await page.goto(d.baseURL + "/");
+  const banner = page.getByTestId("secret-key-banner");
+  await expect(banner).toHaveAttribute("data-state", "missing");
+  await expect(banner).toContainText("Stored credentials can't be read: the secret key file is missing.");
+  await expect(banner).toContainText("2 secrets on this daemon are sealed"); // the fixture's own two connections
+  await expect(banner).toContainText("<LOOM_HOME>/secret.key");
+  const status = (await (await d.api("/api/secret-key")).json()) as { state: string; missingSince: string | null };
+  expect(status.state).toBe("missing");
+  expect(status.missingSince, "the daemon reports the episode's onset").not.toBeNull();
+  await expect(page.getByTestId("secret-key-banner-meta")).toContainText("Missing since");
+  // A broken state with one fix: no dismiss while the key is missing.
+  await expect(page.getByTestId("secret-key-banner-dismiss")).toHaveCount(0);
+
+  // The link lands on Workspace Settings, scrolled to the Secret key section (the banner stays up there too).
+  await page.getByTestId("secret-key-banner-open").click();
+  await expect(page).toHaveURL(/tab=settings&section=secret-key/);
+  await expect(page.getByTestId("settings-section-secret-key")).toBeInViewport();
+  await expect(page.getByTestId("settings-index-secret-key")).toHaveAttribute("aria-current", "location");
+  await expect(panel(page)).toHaveAttribute("data-state", "missing");
+  await expect(banner).toHaveAttribute("data-state", "missing");
+
+  // ANOTHER machine's key comes back (right shape, wrong bytes): the file is found, but nothing it seals reads,
+  // so the banner warns and never claims "read again".
+  writeFileSync(keyPath, randomBytes(32));
+  await page.getByTestId("secret-key-banner-check").click();
+  await expect(banner).toHaveAttribute("data-state", "wrong-key");
+  await expect(banner).toContainText("Secret key file found, but 2 of 2 secrets can't be read with it.");
+  await expect(banner).not.toContainText("read again");
+  await expect(page.getByTestId("secret-key-banner-open")).toBeVisible();
+  const wrong = (await (await d.api("/api/secret-key")).json()) as { missingSince: string | null };
+  expect(wrong.missingSince, "the file is present, so the missing episode closed").toBeNull();
+
+  // The ORIGINAL key replaces it: the same line, derived from the status, now says the secrets read again.
+  writeFileSync(keyPath, originalKey);
+  await page.getByTestId("secret-key-banner-check").click();
+  await expect(banner).toHaveAttribute("data-state", "restored");
+  await expect(banner).toContainText("Secret key found.");
+  await expect(banner).toContainText("All 2 secrets read again.");
+  const after = (await (await d.api("/api/secret-key")).json()) as { state: string; missingSince: string | null };
+  expect(after.missingSince, "the episode cleared without a restart").toBeNull();
+  await page.getByTestId("secret-key-banner-dismiss").click();
+  await expect(banner).toHaveCount(0);
+});
+
 test("starting a fresh key needs the exact phrase, keeps every row, and flags each one re-enter until it is saved again", async ({ page }) => {
   rmSync(keyPath);
   await openSettings(page);
@@ -106,6 +153,9 @@ test("starting a fresh key needs the exact phrase, keeps every row, and flags ea
 
   await expect(panel(page)).toHaveAttribute("data-state", "present");
   await expect(page.getByTestId("secret-key-reenter-summary")).toContainText("2 secrets");
+  // The owner just started the fresh key: the shell shows no "found / read again" line over it.
+  await expect(page.getByTestId("secret-key-banner")).toHaveCount(0);
+  await expect(page.getByText("read again")).toHaveCount(0);
   await expect(page.getByTestId("reenter-tile-connection")).toContainText("2");
   expect(existsSync(keyPath)).toBe(true);
   expect(Buffer.compare(readFileSync(keyPath), originalKey), "a NEW key was created").not.toBe(0);

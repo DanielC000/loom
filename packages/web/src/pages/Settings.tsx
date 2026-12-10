@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useLocation } from "react-router-dom";
 import {
   resolveConfig,
   resolveHarnessConfig,
@@ -252,24 +253,42 @@ export function WorkspaceSettings() {
 
 const sectionAnchor = (key: string) => `settings-${key}`;
 
+
 // The in-page index for the Workspace Settings node. Buttons, not hash links: the app's router owns the
 // URL, and a `#fragment` would add a history entry per jump. The CURRENT section is the last one whose
 // top has scrolled above a line a little below the top of the scroll area, read from the sections
 // themselves on scroll, so the marker follows a reader who scrolls by hand as well as one who clicks.
 // A click pins its own section for a moment: the last sections are too short to scroll to the top,
 // so the scroll that the jump itself causes would otherwise move the marker back to an earlier one.
+// The line is measured from the TOP OF THE SCROLL CONTAINER, not the viewport: a shell banner above the
+// content column pushes that container down, and a viewport line would then mark the previous section.
 function SettingsIndex({ sections }: { sections: SettingsSection[] }) {
   const [current, setCurrent] = useState(sections[0]?.key ?? "");
   const pinnedUntil = useRef(0);
   const keys = sections.map((s) => s.key).join(",");
+  const jump = (key: string) => {
+    pinnedUntil.current = performance.now() + 400;
+    document.getElementById(sectionAnchor(key))?.scrollIntoView({ block: "start" });
+    setCurrent(key);
+  };
+  // `?section=<key>` deep link (card 832463ae: the secret-key shell banner's "Open Secret key settings"),
+  // handled as a click on that index entry. Keyed on the navigation, so following the same link again
+  // scrolls again.
+  const location = useLocation();
+  useEffect(() => {
+    const key = new URLSearchParams(location.search).get("section");
+    if (key && keys.split(",").includes(key)) jump(key);
+  }, [location.key, location.search, keys]);
   useEffect(() => {
     const els = keys.split(",").map((k) => document.getElementById(sectionAnchor(k))).filter((e): e is HTMLElement => !!e);
     const first = els[0];
     if (!first) return;
+    const container = scrollParent(first);
     const onScroll = () => {
       if (performance.now() < pinnedUntil.current) return;
+      const base = container ? container.getBoundingClientRect().top : 0;
       let at = first.id;
-      for (const el of els) if (el.getBoundingClientRect().top <= 120) at = el.id;
+      for (const el of els) if (el.getBoundingClientRect().top - base <= 120) at = el.id;
       setCurrent(at.slice("settings-".length));
     };
     onScroll();
@@ -287,11 +306,7 @@ function SettingsIndex({ sections }: { sections: SettingsSection[] }) {
             <button type="button" data-testid={`settings-index-${s.key}`}
               aria-current={current === s.key ? "location" : undefined}
               className={current === s.key ? "is-current" : undefined}
-              onClick={() => {
-                pinnedUntil.current = performance.now() + 400;
-                document.getElementById(sectionAnchor(s.key))?.scrollIntoView({ block: "start" });
-                setCurrent(s.key);
-              }}>
+              onClick={() => jump(s.key)}>
               {s.label}
               {s.key === "secret-key" && <SecretKeyIndexDot />}
             </button>
@@ -300,6 +315,15 @@ function SettingsIndex({ sections }: { sections: SettingsSection[] }) {
       </ul>
     </nav>
   );
+}
+
+/** The nearest ancestor that scrolls vertically, or null when the window does. */
+function scrollParent(el: HTMLElement): HTMLElement | null {
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    const oy = getComputedStyle(p).overflowY;
+    if (oy === "auto" || oy === "scroll") return p;
+  }
+  return null;
 }
 
 // The in-page index's flag on "Secret key" while the key is missing or unreadable (card 6ad95cfe).

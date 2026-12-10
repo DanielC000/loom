@@ -6,6 +6,7 @@ import { AtlasShell } from "./components/AtlasShell";
 import { CommandPalette } from "./components/CommandPalette";
 import { SetupWizard } from "./components/SetupWizard";
 import { CredentialBanner } from "./components/CredentialBanner";
+import { SecretKeyBanner } from "./components/SecretKeyBanner";
 import { RateLimitBanner } from "./components/RateLimitBanner";
 import { GatewayTokenBanner } from "./components/GatewayTokenBanner";
 import { NewBuildNotice } from "./components/NewBuildNotice";
@@ -347,6 +348,7 @@ function ShellBanners() {
   return (
     <>
       <CredentialBanner />
+      <SecretKeyBanner />
       <GatewayTokenBanner />
       <RateLimitBanner />
       <UpdateBanner />

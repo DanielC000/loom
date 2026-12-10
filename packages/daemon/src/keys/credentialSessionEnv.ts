@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { decryptSecret, SecretKeyMissingError } from "./envelope.js";
+import { observeSecretKeyHealth, type SecretKeyHealthStore } from "./secretKeyHealth.js";
 
 /**
  * Narrow structural seam onto `Db` (mirrors `connections/store.ts`'s `ConnectionsDbStore`) so this
@@ -16,7 +17,7 @@ import { decryptSecret, SecretKeyMissingError } from "./envelope.js";
  * same "decryption-only, no pty import" testability reason the module doc below already gives for the
  * resolver itself.
  */
-export interface CredentialSessionEnvDbStore {
+export interface CredentialSessionEnvDbStore extends SecretKeyHealthStore {
   listCredentialSessionEnvSources(
     projectId: string,
   ): Array<{ id: string; credentialEnvVar: string; secretBlob: string; deliveredAt: string }>;
@@ -115,6 +116,11 @@ export function describeReservedEnvVarNames(): string {
   return `must not be ${exact} or start with ${prefixes}`;
 }
 
+/** `${episode onset}:${projectId}` pairs whose dropped-rows line was already logged. Holds the CURRENT
+ *  episode's pairs only (emptied whenever the observed onset changes), so it stays bounded by project count. */
+const keyMissingLogged = new Set<string>();
+let keyMissingEpisode: string | null = null;
+
 /**
  * Card 82b22817 — deliver every un-provisioned, NOT-YET-REVOKED `type:"credential"` secret this project has
  * stored under a declared `credentialEnvVar` into a flat `{ENV_VAR: plaintext}` map, merged into a spawn's
@@ -142,6 +148,7 @@ export function resolveCredentialSessionEnv(db: CredentialSessionEnvDbStore, pro
     console.error(`[credential-session-env] failed to read credential rows for project ${projectId}: ${(err as Error).message} — no credentials delivered this spawn.`);
     return env;
   }
+  const keyMissingVars: string[] = [];
   for (const row of rows) {
     if (!isValidCredentialEnvVarName(row.credentialEnvVar)) {
       // Card f44cc187: a deny-list widening can silently de-provision a row that was perfectly valid when
@@ -173,18 +180,46 @@ export function resolveCredentialSessionEnv(db: CredentialSessionEnvDbStore, pro
     } catch (err) {
       if (err instanceof SecretKeyMissingError) {
         // Distinct from an auth failure: the key file is absent (e.g. loom.db restored without secret.key).
-        // Nothing was created; restore the original secret.key to make these rows deliverable again.
-        // eslint-disable-next-line no-console
-        console.error(
-          `[credential-session-env] credential for "${row.credentialEnvVar}" (delivered credential ${row.id}, project ${projectId}) ` +
-            `undeliverable: secret key missing (secret.key not found) — dropped, not delivered.`,
-        );
+        // Nothing was created and the row is never marked: restoring the original secret.key makes it
+        // deliverable again. Logged once per episode below, not per row per spawn (card 832463ae).
+        keyMissingVars.push(row.credentialEnvVar);
         continue;
       }
       // eslint-disable-next-line no-console
       console.error(
         `[credential-session-env] failed to decrypt stored credential for "${row.credentialEnvVar}" ` +
           `(delivered credential ${row.id}, project ${projectId}): ${(err as Error).message} — dropped, not delivered.`,
+      );
+    }
+  }
+  // Card 832463ae: the daemon-level "secret key missing" episode (the shell banner's signal). Raised or
+  // cleared here, once per transition, never per spawn; best-effort, so it can never block a spawn. The
+  // dropped-rows line is logged once per (episode, project), so a boot-raised episode still names them.
+  if (rows.length > 0) {
+    let missingSince: string | null = null;
+    let observed = false;
+    try {
+      const health = observeSecretKeyHealth(db);
+      observed = true;
+      missingSince = health.missingSince;
+      if (missingSince !== keyMissingEpisode) {
+        keyMissingLogged.clear();
+        keyMissingEpisode = missingSince;
+      }
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.error(`[credential-session-env] failed to record the secret-key health state: ${(err as Error).message}`);
+    }
+    const logKey = `${missingSince}:${projectId}`;
+    const firstForEpisode = !observed || (missingSince !== null && !keyMissingLogged.has(logKey));
+    if (firstForEpisode && keyMissingVars.length > 0) {
+      if (observed) keyMissingLogged.add(logKey);
+      const shown = keyMissingVars.slice(0, 10).map((v) => `"${v}"`).join(", ");
+      const more = keyMissingVars.length > 10 ? ` and ${keyMissingVars.length - 10} more` : "";
+      // eslint-disable-next-line no-console
+      console.error(
+        `[credential-session-env] ${keyMissingVars.length} credential(s) for project ${projectId} undeliverable: secret key missing ` +
+          `(secret.key not found) — dropped, not delivered: ${shown}${more}. Logged once per project per episode; every spawn drops them until the key is back.`,
       );
     }
   }

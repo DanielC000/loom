@@ -58,6 +58,7 @@ import { EventTriggerService } from "./orchestration/event-triggers.js";
 import { performAuthenticatedRequest } from "./connections/request.js";
 import { resolveScopedConnectionSecret } from "./connections/store.js";
 import { resolveCredentialSessionEnv } from "./keys/credentialSessionEnv.js";
+import { observeSecretKeyHealth } from "./keys/secretKeyHealth.js";
 import { ContextWatcher } from "./orchestration/context-watcher.js";
 import { IdleWatcher } from "./orchestration/idle-watcher.js";
 import { BusyWorkerWatcher } from "./orchestration/busy-worker-watcher.js";
@@ -169,6 +170,9 @@ async function main(): Promise<void> {
   declareDaemonProcess();
   const db = new Db();
   dbForShutdown = db; // lets the boot-safe shutdown stub registered above best-effort close it
+  // Card 832463ae: a host restored from a DB backup boots without secret.key; raise the shell banner's
+  // missing-key episode now, not at the first spawn. Best-effort: never blocks boot.
+  try { observeSecretKeyHealth(db); } catch (err) { console.error(`[boot] secret-key health check failed: ${(err as Error).message}`); }
   // Card 8ef582d0: per-call MCP latency/outcome recorder — batched off the call path, pruned at boot + hourly.
   startMcpCallRecorder(
     (rows) => db.insertMcpCalls(rows, MCP_CALL_PER_SESSION_CAP),

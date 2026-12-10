@@ -20,13 +20,24 @@ import { color, font, fs, radius } from "../theme";
 const QUERY_KEY = ["secretKey"] as const;
 const PHRASE = "start a fresh key";
 
-/** The secret-key status, shared by the panel and the per-row "re-enter" badges (one fetch, one cache). */
+/** Where the shell banner sends the owner: the Workspace Settings tab, scrolled to this section.
+ *
+ *  @decision 832463ae — keep this a function, never a module-level constant: nav.tsx imports this module (via
+ *  Settings), so calling into nav at import time throws a TDZ ReferenceError and blanks the whole app. */
+export const secretKeySettingsHref = () => `${workspaceTabHref("settings")}&section=secret-key`;
+
+/**
+ * The secret-key status, shared by the shell banner, the panel and the per-row "re-enter" badges (one
+ * fetch, one cache). Mounted in the shell, so it polls everywhere: every 30s while the key is not present
+ * (a restored file is noticed within a minute, "clears by itself"), every 5 min while it is (plus on window
+ * focus), so a key that disappears mid-session still raises the banner (card 832463ae).
+ */
 export function useSecretKeyStatus() {
   return useQuery({
     queryKey: QUERY_KEY,
     queryFn: ({ signal }) => api.secretKeyStatus(signal),
-    // While the key is missing, poll so a restored file is noticed within a minute ("clears by itself").
-    refetchInterval: (q) => (q.state.data && q.state.data.state !== "present" ? 30_000 : false),
+    refetchInterval: (q) => (q.state.data && q.state.data.state !== "present" ? 30_000 : 5 * 60_000),
+    refetchOnWindowFocus: true,
   });
 }
 
@@ -62,7 +73,7 @@ const FileChip = ({ children }: { children: ReactNode }) => (
 );
 const Rule = () => <div style={{ height: 1, background: color.line, margin: "4px 0" }} />;
 
-function agoLabel(iso: string, now: number): string {
+export function agoLabel(iso: string, now: number): string {
   const s = Math.max(0, Math.round((now - Date.parse(iso)) / 1000));
   if (s < 60) return `${s}s ago`;
   const m = Math.round(s / 60);

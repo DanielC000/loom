@@ -2,6 +2,7 @@ import type { SecretKeyRowStatus, SecretKeyStatus } from "@loom/shared";
 import type { SealedSecretRow } from "../db.js";
 import { SECRET_KEY_PATH } from "../paths.js";
 import { decryptSecret, secretKeyFileState, startFreshSecretKey, type SealedSecretProbe } from "./envelope.js";
+import { observeSecretKeyHealth, type SecretKeyHealthStore } from "./secretKeyHealth.js";
 
 /**
  * Settings → Secret key (card 6ad95cfe): the status read and the deliberate, human-only "start a fresh key".
@@ -20,16 +21,19 @@ export const FRESH_KEY_STARTED_META = "secret-key:fresh-started-at";
 export const FRESH_KEY_CONFIRM_PHRASE = "start a fresh key";
 
 /** The narrow `Db` surface this module reads (the real `Db` satisfies it). */
-export interface SecretKeyStatusStore extends SealedSecretProbe {
+export interface SecretKeyStatusStore extends SealedSecretProbe, SecretKeyHealthStore {
   listSealedSecretRows(): SealedSecretRow[];
   listDeliveredCredentials(projectId: string): Array<{ id: string; effective: boolean }>;
   getProject(id: string): { name: string } | undefined;
-  getMeta(key: string): string | undefined;
-  setMeta(key: string, value: string): void;
 }
 
-/** Read the key file state and every sealed row, deriving `reenter` per row. Never throws for a bad key. */
+/**
+ * Read the key file state and every sealed row, deriving `reenter` per row. Never throws for a bad key.
+ * Also observes the missing-key episode (card 832463ae), so every read raises or clears it live; that is
+ * idempotent bookkeeping, safe on a GET.
+ */
 export function readSecretKeyStatus(db: SecretKeyStatusStore, keyPath: string = SECRET_KEY_PATH, now: Date = new Date()): SecretKeyStatus {
+  const health = observeSecretKeyHealth(db, keyPath, now);
   const file = secretKeyFileState(keyPath);
   const sealed = db.listSealedSecretRows();
 
@@ -77,6 +81,7 @@ export function readSecretKeyStatus(db: SecretKeyStatusStore, keyPath: string = 
     file: SECRET_KEY_DISPLAY_PATH,
     checkedAt: now.toISOString(),
     freshKeyStartedAt: db.getMeta(FRESH_KEY_STARTED_META) ?? null,
+    missingSince: file.state === "missing" ? health.missingSince : null,
     rows,
     canStartFresh: file.state === "missing" && db.hasSealedSecretRows(),
   };
