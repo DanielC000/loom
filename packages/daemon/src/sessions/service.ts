@@ -2975,6 +2975,17 @@ function diffCapabilitySurfaceFields(
   return diff;
 }
 
+/**
+ * THE one answer to "does a start of this resolved role render the opt-in current-plan block?" — manager and
+ * worker only. `startNew`'s own kickoff gate, `preReadCurrentPlanBlockForAgent` and `startNewWithPrefetch`'s
+ * no-I/O short-circuit all call this, so widening the set can never leave one of them suppressing the others.
+ * Deliberately NOT the deploy-staleness gate: `preReadDeployStalenessForAgent` is manager-ONLY (a worker never
+ * renders the notice) and stays its own, narrower check.
+ */
+export function rendersPrefetchedKickoff(role: string | null | undefined): boolean {
+  return role === "manager" || role === "worker";
+}
+
 /** Ties the session registry (Db) to the PtyHost. Owns new/resume orchestration. */
 export class SessionService {
   /**
@@ -4628,7 +4639,7 @@ export class SessionService {
       const projectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, opts.kickoffPrompt ?? startupPrompt ?? "");
       // Opt-in current-plan block (prefetched async by the caller), by RESOLVED role — manager or worker only —
       // placed before the memory digest. Absent ⇒ byte-identical.
-      const withCurrentPlan = opts.currentPlanBlock && (role === "manager" || role === "worker")
+      const withCurrentPlan = opts.currentPlanBlock && rendersPrefetchedKickoff(role)
         ? appendMemoryRecallToStartupPrompt(composedStartupPrompt ?? "", opts.currentPlanBlock)
         : composedStartupPrompt;
       const withProjectMemory = projectMemoryFramed
@@ -12218,7 +12229,7 @@ export class SessionService {
       if (!agent) return null;
       const profileRole = agent.profileId ? this.db.getProfile(agent.profileId)?.role : undefined;
       const role = forcedRole ?? profileRole;
-      if (role !== "manager" && role !== "worker") return null;
+      if (!rendersPrefetchedKickoff(role)) return null;
       const project = this.db.getProject(agent.projectId);
       return project ? await resolveCurrentPlanBlock(project) : null;
     } catch {
@@ -12236,6 +12247,47 @@ export class SessionService {
     } catch {
       return null;
     }
+  }
+
+  /**
+   * THE async entry for a fresh `startNew`: awaits every prefetch the synchronous spawn window cannot (the
+   * manager deploy-staleness notice and the opt-in current-plan block — each role-gated and non-throwing, so a
+   * non-manager/worker agent pays for no read), then calls the sync core. EVERY non-test async caller routes
+   * here; `async-session-start-wrapper-guard.mjs` fails a direct `.startNew(`. A new prefetched value is added
+   * HERE once, never re-implemented per caller. `forcePlain` spawns a role-less session, which renders neither
+   * value, so they are skipped (no reads).
+   */
+  async startNewWithPrefetch(agentId: string, opts: { forcePlain?: boolean; companionName?: string; kickoffPrompt?: string } = {}): Promise<Session> {
+    // Only a start whose role renders a prefetched value ({@link rendersPrefetchedKickoff}) prefetches. Every
+    // other role (assistant, plain, role-less, a missing agent) calls the core with NO await and NO I/O, so a
+    // caller whose surrounding span is otherwise synchronous (the companion create route) is never opened to
+    // interleaving by a read. (The two prefetch helpers below re-read the agent/profile — two cheap synchronous
+    // DB gets — rather than widen their public signatures; the staleness helper stays manager-only inside.)
+    const agent = this.db.getAgent(agentId);
+    const profileRole = agent?.profileId ? this.db.getProfile(agent.profileId)?.role : undefined;
+    if (opts.forcePlain || !rendersPrefetchedKickoff(profileRole)) return this.startNew(agentId, opts);
+    const deployStaleness = await this.preReadDeployStalenessForAgent(agentId).catch(() => undefined);
+    const currentPlanBlock = await this.preReadCurrentPlanBlockForAgent(agentId);
+    return this.startNew(agentId, { ...opts, deployStaleness, currentPlanBlock });
+  }
+
+  /**
+   * THE async entry for `startManager` (see {@link startNewWithPrefetch}). A caller that already holds a
+   * staleness read passes it as `deployStaleness` — the KEY being present (even `undefined`) means "use this,
+   * do not read again" — which is how the Scheduler keeps ONE read per tick across every due manager schedule.
+   */
+  async startManagerWithPrefetch(agentId: string, prompt?: string | null, opts: { scheduled?: boolean; spawnHumanAuthorized?: boolean; deployStaleness?: DeployStalenessResult } = {}): Promise<Session> {
+    const deployStaleness = "deployStaleness" in opts ? opts.deployStaleness : await this.resolveDeployStalenessAsync().catch(() => undefined);
+    const currentPlanBlock = await this.preReadCurrentPlanBlockForAgent(agentId, "manager");
+    return this.startManager(agentId, prompt, { ...opts, deployStaleness, currentPlanBlock });
+  }
+
+  /** THE async entry for `spawnSessionAsPlatform` (the platform/setup `session_spawn` tools and the companion
+   *  lever): a manager spawn gets both prefetches; "plain" gets neither. See {@link startNewWithPrefetch}. */
+  async spawnSessionAsPlatformWithPrefetch(projectId: string, agentId: string, role: "manager" | "plain"): Promise<Session> {
+    const deployStaleness = role === "manager" ? await this.resolveDeployStalenessAsync().catch(() => undefined) : undefined;
+    const currentPlanBlock = await this.preReadCurrentPlanBlockForPlatformSpawn(projectId, role);
+    return this.spawnSessionAsPlatform(projectId, agentId, role, { deployStaleness, currentPlanBlock });
   }
 
   /** Same idea for a RESUME: only a manager row can reach the kickoff-composing resume path. */

@@ -86,7 +86,7 @@ try {
     db.insertAgent({ id: "rcm-prov-agent", projectId: "rcm-proj", name: "Companion Rig", startupPrompt: "P", position: 0, profileId: "rcm-profile" });
 
     let startNewCalls = 0;
-    const sessionsStub = { startNew: () => { startNewCalls++; return { id: `rcm-prov-sess-${startNewCalls}` }; } };
+    const sessionsStub = { startNewWithPrefetch: () => { startNewCalls++; return { id: `rcm-prov-sess-${startNewCalls}` }; } };
     const companionStub = { bind: () => {}, unbind: () => {}, reconcile: async () => {} };
     const provApp = await buildServer({
       db, pty: stub, sessions: sessionsStub, mcp: stub, orchMcp: stub, platformMcp: stub, auditMcp: stub,

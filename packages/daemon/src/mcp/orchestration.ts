@@ -2240,12 +2240,9 @@ export class OrchestrationMcpRouter {
       // traceability only, mirroring messageSession/redirectSession's own trailing param — the backing
       // op does not itself consume it. `role` is validated to "manager"|"plain" by the lever's own
       // spawnableRoleError guard before this is reachable, so the narrowing cast here is safe.
-      // Card bba7a8ec: async so a manager spawn can take its deploy staleness from an off-loop pre-read.
-      spawnSession: async (projectId, agentId, role, _senderSessionId) =>
-        sessions.spawnSessionAsPlatform(projectId, agentId, role as "manager" | "plain", {
-          deployStaleness: role === "manager" ? await sessions.resolveDeployStalenessAsync().catch(() => undefined) : undefined,
-          currentPlanBlock: await sessions.preReadCurrentPlanBlockForPlatformSpawn(projectId, role),
-        }),
+      // Async so a manager spawn can take its deploy staleness / current plan from the off-loop prefetch.
+      spawnSession: (projectId, agentId, role, _senderSessionId) =>
+        sessions.spawnSessionAsPlatformWithPrefetch(projectId, agentId, role as "manager" | "plain"),
     }, this.trustWindow,
     // `git-push` lever's own seam (card a3c3ade8) — builds a bounded, non-interactive GitWriter for ONE
     // repo path, sharing the SAME boot-resolved timeouts the human git-write REST routes and the Platform

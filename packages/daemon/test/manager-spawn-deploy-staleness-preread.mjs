@@ -175,6 +175,70 @@ const spawn = (agentId, opts) => {
   check("(7) spawnSessionAsPlatform(manager, {deployStaleness}) renders the pre-read stale alarm in the kickoff", p.includes("[loom:deploy-stale]") && p.includes("carries 3 `packages/daemon/src`"));
 }
 
+// (8) the async wrappers (`startNewWithPrefetch` / `startManagerWithPrefetch`) own the staleness prefetch
+{
+  db.insertProfile({ id: "profMgr", name: "profMgr", role: "manager", description: "", allowDelta: [], skills: null, model: null, icon: null });
+  db.insertAgent({ id: "agentPMgr", projectId: "pM", name: "PMgr", startupPrompt: "DOCTRINE", position: 9, profileId: "profMgr" });
+  const stale = { ...CLEAN_STALENESS, available: true, stale: true, commitsBehind: 3, mainlineHeadSha: "1234abcd5678", mainlineHeadDate: "2026-02-01T00:00:00Z", runningCodeBuiltAt: "2026-01-01T00:00:00Z" };
+  const promptFor = (s) => { const p = promptOf(s.id); host.handles.get(s.id).kill(); return p; };
+  const realRead = svc.resolveDeployStalenessAsync.bind(svc);
+  let reads = 0;
+  svc.resolveDeployStalenessAsync = async () => { reads++; return stale; };
+  try {
+    const viaNew = promptFor(await svc.startNewWithPrefetch("agentPMgr"));
+    check("(8) startNewWithPrefetch on a manager-profile agent takes the staleness from its own prefetch (one read)", viaNew.includes("[loom:deploy-stale]") && reads === 1);
+    reads = 0;
+    const viaMgr = promptFor(await svc.startManagerWithPrefetch("agentMgr1", undefined, {}));
+    check("(8) startManagerWithPrefetch with no caller-supplied staleness reads it (one read) and renders it", viaMgr.includes("[loom:deploy-stale]") && reads === 1);
+    reads = 0;
+    const preSupplied = promptFor(await svc.startManagerWithPrefetch("agentMgr1", undefined, { deployStaleness: CLEAN_STALENESS }));
+    check("(8) a caller-supplied staleness is used AS-IS with NO second read (the Scheduler's one read per tick)", reads === 0 && !preSupplied.includes("[loom:deploy-stale]"));
+    const explicitUndefined = promptFor(await svc.startManagerWithPrefetch("agentMgr1", undefined, { deployStaleness: undefined }));
+    check("(8) an explicit `deployStaleness: undefined` also means 'already read, do not read again' (no read, not-measured line)", reads === 0 && explicitUndefined.includes("[loom:deploy-staleness-not-measured]"));
+    reads = 0;
+    const viaPlatform = promptFor(await svc.spawnSessionAsPlatformWithPrefetch("pM", "agentMgr4", "manager"));
+    check("(8) spawnSessionAsPlatformWithPrefetch(manager) takes it from its own prefetch (one read)", viaPlatform.includes("[loom:deploy-stale]") && reads === 1);
+    reads = 0;
+    await svc.spawnSessionAsPlatformWithPrefetch("pM", "agentMgr4", "plain").then((s) => host.handles.get(s.id).kill());
+    check("(8) a 'plain' platform spawn does no staleness read", reads === 0);
+
+    // A start that renders neither value (assistant / role-less rig) performs NO prefetch I/O at all — the
+    // companion create route awaits this inside an otherwise-synchronous span and relies on exactly that.
+    db.insertProfile({ id: "profAst", name: "profAst", role: "assistant", description: "", allowDelta: [], skills: null, model: null, icon: null });
+    db.insertAgent({ id: "agentAst", projectId: "pM", name: "Ast", startupPrompt: "AST", position: 10, profileId: "profAst" });
+    const spied = { dep: 0, plan: 0, depForAgent: 0 };
+    const origPlan = svc.preReadCurrentPlanBlockForAgent.bind(svc);
+    const origDepAgent = svc.preReadDeployStalenessForAgent.bind(svc);
+    svc.preReadCurrentPlanBlockForAgent = async (...a) => { spied.plan++; return origPlan(...a); };
+    svc.preReadDeployStalenessForAgent = async (...a) => { spied.depForAgent++; return origDepAgent(...a); };
+    svc.resolveDeployStalenessAsync = async () => { spied.dep++; return stale; };
+    try {
+      const ast = await svc.startNewWithPrefetch("agentAst", { companionName: "Zed" });
+      host.handles.get(ast.id).kill();
+      check("(M2) an assistant-profile start performs NO prefetch read (no staleness read, no plan read)", spied.dep === 0 && spied.plan === 0 && spied.depForAgent === 0);
+      const noProfile = await svc.startNewWithPrefetch("agentMgr1");
+      host.handles.get(noProfile.id).kill();
+      check("(M2) a role-less agent's start performs no prefetch read either", spied.dep === 0 && spied.plan === 0 && spied.depForAgent === 0);
+      const mgrStart = await svc.startNewWithPrefetch("agentPMgr");
+      host.handles.get(mgrStart.id).kill();
+      check("(M2) CONTROL: a manager-profile start DOES prefetch (the spies can see a read)", spied.dep === 1 && spied.plan === 1 && spied.depForAgent === 1);
+    } finally {
+      svc.preReadCurrentPlanBlockForAgent = origPlan;
+      svc.preReadDeployStalenessForAgent = origDepAgent;
+    }
+
+    // Deliberate delta (b): a THROWING read used to fail the REST default route's spawn (that one entry had no
+    // catch); it now degrades to no notice, like every other entry point.
+    svc.resolveDeployStalenessAsync = async () => { throw new Error("git read exploded"); };
+    const degraded = await svc.startNewWithPrefetch("agentPMgr").then(promptFor, (e) => `THREW:${e.message}`);
+    check("(b) a throwing staleness read does NOT fail startNewWithPrefetch; the spawn proceeds with the not-measured line", !degraded.startsWith("THREW:") && degraded.includes("[loom:deploy-staleness-not-measured]"));
+    const degradedMgr = await svc.startManagerWithPrefetch("agentMgr1", undefined, {}).then(promptFor, (e) => `THREW:${e.message}`);
+    check("(b) ...and likewise startManagerWithPrefetch (the REST manager route)", !degradedMgr.startsWith("THREW:") && degradedMgr.includes("[loom:deploy-staleness-not-measured]"));
+  } finally {
+    svc.resolveDeployStalenessAsync = realRead;
+  }
+}
+
 db.close();
 try { cleanupPathSync(tmpHome); } catch { /* best effort */ }
 console.log(failures === 0

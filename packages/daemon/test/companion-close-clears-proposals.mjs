@@ -104,7 +104,7 @@ function makeFakeSessions() {
   const calls = [];
   return {
     calls,
-    spawnSessionAsPlatform(projectId, agentId, role) {
+    spawnSessionAsPlatformWithPrefetch(projectId, agentId, role) {
       calls.push({ projectId, agentId, role });
       return { id: `spawned-${calls.length}`, projectId, agentId, role, engineSessionId: null };
     },

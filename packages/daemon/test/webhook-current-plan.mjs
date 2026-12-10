@@ -1,16 +1,17 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
 // Opt-in per-project "current plan" file (orchestration.kickoffPlanFile) — WEBHOOK-SPAWN wiring.
-// A spawn-mode webhook endpoint starts a session through `sessions.startNew`; that path must prefetch the
-// plan block (async, ahead of the synchronous spawn) exactly like the REST/MCP/scheduler entry points do.
-// Real Db + the REAL SessionService.preReadCurrentPlanBlockForAgent over a real tmp git repo, the real
-// ingress route (registerWebhookIngress) with a recording startNew.
+// A spawn-mode webhook endpoint starts a session through `sessions.startNewWithPrefetch`, the one async spawn
+// entry that prefetches (ahead of the synchronous spawn) the plan block AND the manager deploy-staleness
+// notice, exactly like the REST/MCP/scheduler entry points. Real Db + the REAL SessionService wrapper over a
+// real tmp git repo, the real ingress route (registerWebhookIngress), with the sync core `startNew` recorded.
 //
 //   (1) a manager-profile agent's webhook spawn is handed `currentPlanBlock` (stamped, with the plan content)
 //   (2) a worker-profile agent's webhook spawn is handed it too
-//   (3) a role-less agent gets none, and the opts stay byte-identical (`{ kickoffPrompt }` only)
-//   (4) key UNSET: no `currentPlanBlock` key on any spawn (byte-identical)
-//   (5) a sessions double WITHOUT the pre-read method (every pre-existing test double) still spawns, unchanged
-//   (6) a pre-read that THROWS never blocks the spawn
+//   (3) a role-less agent gets neither value (nothing prefetched)
+//   (4) key UNSET: no plan block on any spawn
+//   (a) DELIBERATE DELTA: a manager-profile webhook spawn is now handed the deploy staleness (it used to be
+//       dropped on this path only); a worker-profile one is not (no read for a non-manager)
+//   (6) a staleness read that THROWS never blocks the spawn (degrades to no notice); the plan still lands
 //
 // NOT COVERED: delivery of the block into the prompt (current-plan-delivery.mjs).
 // Run: 1) build, 2) node test/webhook-current-plan.mjs
@@ -21,6 +22,7 @@ import { execFileSync } from "node:child_process";
 import Fastify from "fastify";
 import { useOwnLoomHome } from "./_tmp-fixture.mjs";
 import { requireHermeticEnv } from "./_guard.mjs";
+import { MISMATCH_STALENESS } from "./_deploy-staleness-fixture.mjs";
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -62,9 +64,12 @@ async function scenario(label, { planKey, sessionsOverride }) {
   db.insertAgent({ id: "a-plain", projectId: "p", name: "plain", startupPrompt: "", position: 2 });
   const real = new SessionService(db, { stop() {}, isAlive() { return false; }, enqueueStdin() {} }, new OrchestrationControl());
   const calls = [];
+  // The REAL async wrapper (`startNewWithPrefetch`) over a RECORDING sync core: the core is replaced on the
+  // instance, so the wrapper's own prefetches and its hand-off of them are what is under test.
+  real.startNew = (agentId, opts) => { calls.push({ agentId, opts }); return { id: `s${calls.length}` }; };
   const sessions = sessionsOverride
     ? sessionsOverride(calls, real)
-    : { startNew: (agentId, opts) => { calls.push({ agentId, opts }); return { id: `s${calls.length}` }; }, resume: () => ({}), enqueueDurableNudge() {}, preReadCurrentPlanBlockForAgent: (id, role) => real.preReadCurrentPlanBlockForAgent(id, role) };
+    : { startNewWithPrefetch: (agentId, opts) => real.startNewWithPrefetch(agentId, opts), resume: () => ({}), enqueueDurableNudge() {} };
   const app = Fastify();
   registerWebhookIngress(app, { db, sessions, pty: { isAlive: () => false, enqueueStdin: () => ({ delivered: true }) }, now: () => FIXED_NOW_MS });
   await app.ready();
@@ -81,7 +86,7 @@ async function scenario(label, { planKey, sessionsOverride }) {
     await settle();
     return r.statusCode;
   };
-  return { db, calls, fire, app };
+  return { db, calls, fire, app, real };
 }
 
 try {
@@ -94,29 +99,31 @@ try {
     check("(2) worker-profile webhook spawn: 200", (await s.fire("a-wrk", 2)) === 200);
     const w = s.calls.find((c) => c.agentId === "a-wrk");
     check("(2) it is handed the plan block too", !!w && typeof w.opts.currentPlanBlock === "string" && w.opts.currentPlanBlock.includes("PLAN-FOR-set"));
-    check("(3) role-less agent: spawns, with NO currentPlanBlock key (opts byte-identical)", (await s.fire("a-plain", 3)) === 200 && (() => { const p = s.calls.find((c) => c.agentId === "a-plain"); return !!p && !("currentPlanBlock" in p.opts) && Object.keys(p.opts).join() === "kickoffPrompt"; })());
+    check("(3) role-less agent: spawns, with NO plan block and NO staleness (nothing prefetched)", (await s.fire("a-plain", 3)) === 200 && (() => { const p = s.calls.find((c) => c.agentId === "a-plain"); return !!p && !p.opts.currentPlanBlock && p.opts.deployStaleness === undefined && p.opts.kickoffPrompt.includes("[loom:webhook]"); })());
     await s.app.close();
   }
   {
     const s = await scenario("unset", { planKey: null });
     await s.fire("a-mgr", 1);
-    check("(4) key UNSET: the manager spawn carries no currentPlanBlock key (byte-identical)", s.calls.length === 1 && Object.keys(s.calls[0].opts).join() === "kickoffPrompt");
+    check("(4) key UNSET: the manager spawn carries no plan block", s.calls.length === 1 && !s.calls[0].opts.currentPlanBlock);
     await s.app.close();
   }
   {
-    const s = await scenario("nopre", {
-      planKey: "PLAN.md",
-      sessionsOverride: (calls) => ({ startNew: (agentId, opts) => { calls.push({ agentId, opts }); return { id: "x" }; }, resume: () => ({}), enqueueDurableNudge() {} }),
-    });
-    check("(5) a sessions double without the pre-read method still spawns, opts unchanged", (await s.fire("a-mgr", 1)) === 200 && s.calls.length === 1 && Object.keys(s.calls[0].opts).join() === "kickoffPrompt");
+    // Deliberate delta (a): this ingress path used to prefetch ONLY the plan block, so a manager-profile webhook
+    // spawn silently lost the deploy-staleness notice every other async entry point delivers.
+    const s = await scenario("stale", { planKey: "PLAN.md" });
+    s.real.setDeployStalenessOverrideForTest(MISMATCH_STALENESS);
+    check("(a) manager-profile webhook spawn: 200", (await s.fire("a-mgr", 1)) === 200);
+    const m = s.calls.find((c) => c.agentId === "a-mgr");
+    check("(a) it is handed the deploy staleness read", !!m && m.opts.deployStaleness === MISMATCH_STALENESS);
+    check("(a) a worker-profile webhook spawn is NOT handed one (no read for a non-manager)", (await s.fire("a-wrk", 2)) === 200 && s.calls.find((c) => c.agentId === "a-wrk").opts.deployStaleness === undefined);
     await s.app.close();
   }
   {
-    const s = await scenario("throws", {
-      planKey: "PLAN.md",
-      sessionsOverride: (calls) => ({ startNew: (agentId, opts) => { calls.push({ agentId, opts }); return { id: "x" }; }, resume: () => ({}), enqueueDurableNudge() {}, preReadCurrentPlanBlockForAgent: async () => { throw new Error("boom"); } }),
-    });
-    check("(6) a throwing pre-read never blocks the spawn", (await s.fire("a-mgr", 1)) === 200 && s.calls.length === 1 && !("currentPlanBlock" in s.calls[0].opts));
+    // A throwing staleness read degrades to "no notice" and NEVER blocks the spawn (the wrapper's catch).
+    const s = await scenario("throws", { planKey: "PLAN.md" });
+    s.real.resolveDeployStalenessAsync = async () => { throw new Error("boom"); };
+    check("(6) a throwing staleness read never blocks the spawn; the plan block still lands", (await s.fire("a-mgr", 1)) === 200 && s.calls.length === 1 && s.calls[0].opts.deployStaleness === undefined && typeof s.calls[0].opts.currentPlanBlock === "string");
     await s.app.close();
   }
 } finally {

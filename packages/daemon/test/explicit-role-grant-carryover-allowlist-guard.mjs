@@ -165,7 +165,7 @@ function runAllowlistedScan({ label, re, allowlist, expectedCount }) {
 // three pre-existing, unrelated allowlisted sites.
 const SPAWN_HUMAN_AUTHORIZED_RE = /\bspawnHumanAuthorized\s*:\s*true\b/;
 const SPAWN_HUMAN_AUTHORIZED_ALLOWLIST = [
-  { file: "gateway/server.ts", mustContain: "startManager(id" },
+  { file: "gateway/server.ts", mustContain: "startManagerWithPrefetch(id" },
   { file: "gateway/server.ts", mustContain: "startPlatformLead(id" },
   { file: "gateway/server.ts", mustContain: "startAuditor(id" },
   { file: "gateway/server.ts", mustContain: "startWorkspaceAuditor(id" },

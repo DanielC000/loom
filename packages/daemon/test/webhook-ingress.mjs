@@ -128,7 +128,7 @@ try {
   // the SAME `ptyStub.enqueueStdin` above so `wakeEnqueues` still records what was actually dispatched
   // and `opts.kind` is forwarded, same as production's `enqueueDurableMessage` would.
   const sessionsStub = {
-    startNew: (agentId, opts) => { spawnCalls.push({ agentId, opts }); return { id: `spawned-${spawnCalls.length}` }; },
+    startNewWithPrefetch: (agentId, opts) => { spawnCalls.push({ agentId, opts }); return { id: `spawned-${spawnCalls.length}` }; },
     resume: (sessionId) => { resumeCalls++; return { id: sessionId }; },
     enqueueDurableNudge: (id, _role, text, _taskId, opts) => {
       const result = ptyStub.enqueueStdin(id, text, "system", undefined, undefined, opts.kind);
@@ -277,7 +277,7 @@ try {
     const legacyApp = Fastify();
     registerWebhookIngress(legacyApp, {
       db: dbLegacy,
-      sessions: { startNew: (agentId, opts) => { legacySpawnCalls.push({ agentId, opts }); return { id: `legacy-${legacySpawnCalls.length}` }; }, resume: () => ({}) },
+      sessions: { startNewWithPrefetch: (agentId, opts) => { legacySpawnCalls.push({ agentId, opts }); return { id: `legacy-${legacySpawnCalls.length}` }; }, resume: () => ({}) },
       pty: { isAlive: () => false, enqueueStdin: () => ({ delivered: true }) },
       now: () => FIXED_NOW_MS,
     });
@@ -443,7 +443,7 @@ try {
     let rrAllow = false; // controllable: false = rate-limited, true = capacity available
     registerWebhookIngress(rrApp, {
       db: dbRR,
-      sessions: { startNew: (agentId, opts) => { rrSpawnCalls.push({ agentId, opts }); return { id: `rr-${rrSpawnCalls.length}` }; }, resume: () => ({}) },
+      sessions: { startNewWithPrefetch: (agentId, opts) => { rrSpawnCalls.push({ agentId, opts }); return { id: `rr-${rrSpawnCalls.length}` }; }, resume: () => ({}) },
       pty: { isAlive: () => false, enqueueStdin: () => ({ delivered: true }) },
       spawnRateLimiter: { allow: () => rrAllow },
       spawnRatePerMin: 10,
@@ -492,7 +492,7 @@ try {
     registerWebhookIngress(ffApp, {
       db: dbFF,
       sessions: {
-        startNew: (agentId, opts) => {
+        startNewWithPrefetch: (agentId, opts) => {
           if (ffShouldFail) throw new Error("simulated spawn failure");
           ffSpawnCalls.push({ agentId, opts });
           return { id: `ff-${ffSpawnCalls.length}` };
@@ -582,7 +582,7 @@ try {
       registerWebhookIngress(wdApp, {
         db: dbWD,
         sessions: {
-          startNew: () => { throw new Error("should not be called (wake mode)"); },
+          startNewWithPrefetch: () => { throw new Error("should not be called (wake mode)"); },
           resume: () => ({}),
           enqueueDurableNudge: (id, role, text, taskId, opts) => {
             wdEnqueueCalls.push({ id, role, text, taskId, opts });
@@ -664,7 +664,7 @@ try {
       registerWebhookIngress(bkApp, {
         db: throwingDb,
         sessions: {
-          startNew: (agentId, opts) => { bkSpawnCalls.push({ agentId, opts }); return { id: `bk-${bkSpawnCalls.length}` }; },
+          startNewWithPrefetch: (agentId, opts) => { bkSpawnCalls.push({ agentId, opts }); return { id: `bk-${bkSpawnCalls.length}` }; },
           resume: () => ({}),
         },
         pty: { isAlive: () => false, enqueueStdin: () => ({ delivered: true }) },
@@ -715,7 +715,7 @@ try {
     const shapeApp = Fastify();
     registerWebhookIngress(shapeApp, {
       db: dbShape,
-      sessions: { startNew: (agentId, opts) => { shapeSpawnCalls.push({ agentId, opts }); return { id: `shape-${shapeSpawnCalls.length}` }; }, resume: () => ({}) },
+      sessions: { startNewWithPrefetch: (agentId, opts) => { shapeSpawnCalls.push({ agentId, opts }); return { id: `shape-${shapeSpawnCalls.length}` }; }, resume: () => ({}) },
       pty: { isAlive: () => false, enqueueStdin: () => ({ delivered: true }) },
       now: () => FIXED_NOW_MS,
     });
@@ -810,7 +810,7 @@ try {
     try {
       registerWebhookIngress(csApp, {
         db: dbCs,
-        sessions: { startNew: (agentId, opts) => { csSpawnCalls.push({ agentId, opts }); return { id: `cs-${csSpawnCalls.length}` }; }, resume: () => ({}) },
+        sessions: { startNewWithPrefetch: (agentId, opts) => { csSpawnCalls.push({ agentId, opts }); return { id: `cs-${csSpawnCalls.length}` }; }, resume: () => ({}) },
         pty: { isAlive: () => false, enqueueStdin: () => ({ delivered: true }) },
       });
       await csApp.ready();
@@ -870,7 +870,7 @@ try {
     const ctSpawnCalls = [];
     const app2 = await buildServer({
       db: db2, pty: { isAlive: () => false, enqueueStdin: () => ({ delivered: true }) },
-      sessions: { startNew: (agentId, opts) => { ctSpawnCalls.push({ agentId, opts }); return { id: "s" }; }, resume: () => ({}) },
+      sessions: { startNewWithPrefetch: (agentId, opts) => { ctSpawnCalls.push({ agentId, opts }); return { id: "s" }; }, resume: () => ({}) },
       mcp: stub, orchMcp: stub, platformMcp: stub, auditMcp: stub, userAuditMcp: stub, setupMcp: stub, runMcp: stub,
       control: stub, usageStatus: stub, verifyGatewayToken: (token) => token === GOOD_TOKEN,
     });

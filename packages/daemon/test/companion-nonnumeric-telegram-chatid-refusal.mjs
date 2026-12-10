@@ -200,7 +200,7 @@ try {
     db.insertAgent({ id: agentId, projectId: "chatid-prov-proj", name: "Companion Rig", startupPrompt: "P", position: 0, profileId: profId });
 
     let startNewCalls = 0;
-    const sessionsStub = { startNew: () => { startNewCalls++; return { id: `fake-session-${startNewCalls}` }; } };
+    const sessionsStub = { startNewWithPrefetch: () => { startNewCalls++; return { id: `fake-session-${startNewCalls}` }; } };
     const otherStub = {};
     const companion = { bind: () => {}, unbind: () => {}, reconcile: async () => {} };
     const app = await buildServer({ db, pty: otherStub, sessions: sessionsStub, mcp: otherStub, orchMcp: otherStub, platformMcp: otherStub, auditMcp: otherStub, userAuditMcp: otherStub, setupMcp: otherStub, runMcp: otherStub, control: otherStub, usageStatus: otherStub, companion });
@@ -380,7 +380,7 @@ try {
     const companionStub = { bind: () => {}, unbind: () => {}, reconcile: async () => {} };
     const otherStubI = {};
     let startNewCallsI = 0;
-    const sessionsStubI = { startNew: () => { startNewCallsI++; return { id: `fake-session-i-${startNewCallsI}` }; } };
+    const sessionsStubI = { startNewWithPrefetch: () => { startNewCallsI++; return { id: `fake-session-i-${startNewCallsI}` }; } };
     const appI = await buildServer({ db, pty: otherStubI, sessions: sessionsStubI, mcp: otherStubI, orchMcp: otherStubI, platformMcp: otherStubI, auditMcp: otherStubI, userAuditMcp: otherStubI, setupMcp: otherStubI, runMcp: otherStubI, control: otherStubI, usageStatus: otherStubI, companion: companionStub });
 
     // I1/I2: PUT /api/companion/home.
@@ -523,7 +523,7 @@ try {
     // Telegram dm route THIS call is about to bind (negative/group-shaped chatId ⇒ the write chokepoint
     // would flag it non-private) is refused up front, before any session is spawned.
     let startNewCallsK = 0;
-    const sessionsStubK = { startNew: () => { startNewCallsK++; return { id: `fake-session-k-${startNewCallsK}` }; } };
+    const sessionsStubK = { startNewWithPrefetch: () => { startNewCallsK++; return { id: `fake-session-k-${startNewCallsK}` }; } };
     const appK = await buildServer({ db, pty: otherStubI, sessions: sessionsStubK, mcp: otherStubI, orchMcp: otherStubI, platformMcp: otherStubI, auditMcp: otherStubI, userAuditMcp: otherStubI, setupMcp: otherStubI, runMcp: otherStubI, control: otherStubI, usageStatus: otherStubI, companion: companionStub });
     const badProvisionFlaggedHome = await appK.inject({
       method: "POST", url: "/api/companion/provision",

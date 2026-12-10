@@ -89,7 +89,7 @@ try {
         enqueueStdin: (...args) => { rawEnqueueCalls.push(args); return { delivered: true, deliveryState: "handed-off" }; },
       },
       sessions: {
-        startNew: () => { throw new Error("should not be called (wake mode)"); },
+        startNewWithPrefetch: () => { throw new Error("should not be called (wake mode)"); },
         resume: () => { throw new Error("should not be called (already alive)"); },
         enqueueDurableNudge: (id, role, text, taskId, opts) => {
           durableCalls.push({ id, role, text, taskId, opts });
@@ -127,7 +127,7 @@ try {
         enqueueStdin: () => { throw new Error("MUST NOT be reached — pre-a21f5c9e code takes this path, post-a21f5c9e code must not"); },
       },
       sessions: {
-        startNew: () => { throw new Error("should not be called (wake mode)"); },
+        startNewWithPrefetch: () => { throw new Error("should not be called (wake mode)"); },
         resume: () => { throw new Error("should not be called (already alive)"); },
         enqueueDurableNudge: (id, role, text, taskId, opts) => {
           // Simulates waitForMcpSeen rejecting — enqueueDurableMessage never ran, nothing was recorded.
@@ -163,7 +163,7 @@ try {
         enqueueStdin: () => ({ delivered: false, deliveryState: "dropped", reason: "session-dead" }),
       },
       sessions: {
-        startNew: () => { throw new Error("should not be called (wake mode)"); },
+        startNewWithPrefetch: () => { throw new Error("should not be called (wake mode)"); },
         resume: () => { throw new Error("should not be called (already alive)"); },
         enqueueDurableNudge: (id, role, text, taskId, opts) => {
           // enqueueDurableMessage ran and durably recorded a session_message_queued event even though the
@@ -200,7 +200,7 @@ try {
     try {
       registerWebhookIngress(app, {
         db, pty: { isAlive: () => true },
-        sessions: { startNew: () => { throw new Error("should not be called"); }, resume: () => { throw new Error("should not be called"); } }, // NO enqueueDurableNudge
+        sessions: { startNewWithPrefetch: () => { throw new Error("should not be called"); }, resume: () => { throw new Error("should not be called"); } }, // NO enqueueDurableNudge
       });
       await app.ready();
       const { payload, headers } = signGeneric("p1d-secret", '{"i":1}', "p1d-delivery-1");
@@ -233,7 +233,7 @@ try {
       db,
       pty: { isAlive: () => false, enqueueStdin: () => ({ delivered: true, deliveryState: "handed-off" }) },
       sessions: {
-        startNew: (agentId, opts) => { spawnCalls.push({ agentId, opts }); throw new Error("simulated: target always broken"); },
+        startNewWithPrefetch: (agentId, opts) => { spawnCalls.push({ agentId, opts }); throw new Error("simulated: target always broken"); },
         resume: () => ({}),
       },
       now: () => nowMs,

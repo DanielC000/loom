@@ -96,9 +96,8 @@ function makeFakeSessions(opts = {}) {
   const calls = [];
   return {
     calls,
-    // Card bba7a8ec: a manager spawn through the lever pre-reads deploy staleness first (async, off the loop).
-    resolveDeployStalenessAsync: async () => undefined,
-    spawnSessionAsPlatform(projectId, agentId, role) {
+    // The lever's seam calls the async prefetching wrapper (it owns the off-loop staleness/plan pre-reads).
+    spawnSessionAsPlatformWithPrefetch(projectId, agentId, role) {
       calls.push({ projectId, agentId, role });
       if (opts.throwMessage) throw new Error(opts.throwMessage);
       return { id: opts.spawnedId ?? `spawned-${calls.length}`, projectId, agentId, role, engineSessionId: null };

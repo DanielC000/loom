@@ -281,7 +281,7 @@ try {
     db.insertProfile({ id: "verify-profile", name: "Companion", role: "assistant", description: "", allowDelta: [], skills: null, model: null, icon: null });
     db.insertAgent({ id: "verify-agent", projectId: "verify-proj", name: "Companion Rig", startupPrompt: "P", position: 0, profileId: "verify-profile" });
     let startNewCalls = 0;
-    const sessionsStub = { startNew: () => { startNewCalls++; return { id: `fake-session-${startNewCalls}` }; } };
+    const sessionsStub = { startNewWithPrefetch: () => { startNewCalls++; return { id: `fake-session-${startNewCalls}` }; } };
     const otherStub = {};
     const companionStub = { bind: () => {}, unbind: () => {}, reconcile: async () => {} };
     const app = await buildServer({ db, pty: otherStub, sessions: sessionsStub, mcp: otherStub, orchMcp: otherStub, platformMcp: otherStub, auditMcp: otherStub, userAuditMcp: otherStub, setupMcp: otherStub, runMcp: otherStub, control: otherStub, usageStatus: otherStub, companion: companionStub });

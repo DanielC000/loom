@@ -2339,7 +2339,10 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     // composeAssistantStartupPrompt).
     let sessionId: string;
     try {
-      sessionId = deps.sessions.startNew(agentId!, { companionName: name }).id;
+      // DEPENDENCY: this `await` sits inside an otherwise-synchronous span (name checks → clone mint → config
+      // upsert). It stays safe ONLY because startNewWithPrefetch does no I/O for a non-manager/worker rig, and
+      // GUARD 3 above admits assistant rigs only; if that short-circuit is ever removed, the span interleaves.
+      sessionId = (await deps.sessions.startNewWithPrefetch(agentId!, { companionName: name })).id;
     } catch (e) {
       if (clonedAgentId) { try { deleteAgentCore(deps.db, clonedAgentId); } catch { /* best-effort — nothing else was written */ } }
       return reply.code(500).send({ error: `failed to spawn the companion session: ${(e as Error).message}` });
@@ -7139,8 +7142,10 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     try {
       // @decision acd3c688 — this route is the ONE human-REST session-start call site; it passes
       // spawnHumanAuthorized:true into every explicit-role start* below to bypass the grant-carryover check.
-      // Card bba7a8ec: the sync spawn takes its deploy-staleness from this async pre-read (off the event loop).
-      if (role === "manager") return deps.sessions.startManager(id, undefined, { spawnHumanAuthorized: true, deployStaleness: await deps.sessions.resolveDeployStalenessAsync(), currentPlanBlock: await deps.sessions.preReadCurrentPlanBlockForAgent(id, "manager") });
+      // The start* wrappers are ASYNC (they prefetch the staleness/current-plan off the event loop first), so
+      // every wrapper call below is `return await`ed: a bare `return` hands back a rejected promise the
+      // catch below never sees, and the 409/404 mappings would turn into a 500.
+      if (role === "manager") return await deps.sessions.startManagerWithPrefetch(id, undefined, { spawnHumanAuthorized: true });
       if (role === "platform") return deps.sessions.startPlatformLead(id, { spawnHumanAuthorized: true });
       // P5: spawn the read-and-file-only Platform Auditor. HUMAN-REST only (like startPlatformLead) — the
       // session role is locked to "auditor" via callerRole, regardless of the agent's profile role.
@@ -7160,8 +7165,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       // P3 force-plain override (web "Spawn → force plain"): a VANILLA session even in an agent with a
       // manager/platform profile — bypasses the profile entirely (role null, agent's own prompt, no allow
       // delta). Absent/undefined role = auto (the profile's role applies — P2 default).
-      if (role === "plain") return deps.sessions.startNew(id, { forcePlain: true });
-      return deps.sessions.startNew(id, { deployStaleness: await deps.sessions.preReadDeployStalenessForAgent(id), currentPlanBlock: await deps.sessions.preReadCurrentPlanBlockForAgent(id) });
+      if (role === "plain") return await deps.sessions.startNewWithPrefetch(id, { forcePlain: true });
+      return await deps.sessions.startNewWithPrefetch(id);
     } catch (e) {
       if (e instanceof SecondLiveManagerError) return reply.code(409).send({ error: e.message, holderSessionId: e.holderSessionId });
       // An unknown agent id is a 404, never a generic 500 (every start* method throws this same message).

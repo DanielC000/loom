@@ -77,7 +77,7 @@ export interface PollServiceDeps {
   /**
    * Spawn a fresh spawn-mode session, handing it `kickoffPrompt` (the untrusted-framed DATA block, as
    * plain text — NOT yet composed with the agent's own brief) as its kickoff. Prod-wired to
-   * `(agentId, kickoffPrompt) => sessions.startNew(agentId, { kickoffPrompt })`, which composes it with
+   * `(agentId, kickoffPrompt) => sessions.startNewWithPrefetch(agentId, { kickoffPrompt })`, which composes it with
    * the target agent's own startup prompt via the existing `composeWorkerStartupPrompt` shape (brief +
    * "---" + dynamic part) — reused verbatim, no new compose path.
    */

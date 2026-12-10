@@ -1088,10 +1088,7 @@ export class SetupMcpRouter {
         try {
           // Narrowed by spawnableRoleError above (only "manager"/"plain" reach here). projectId/agentId
           // prefix resolution (card e6a756ea) lives in spawnSessionAsPlatform itself.
-          // Card bba7a8ec: the sync spawn takes a manager's deploy staleness from this async pre-read.
-          const deployStaleness = role === "manager" ? await sessions.resolveDeployStalenessAsync().catch(() => undefined) : undefined;
-          const currentPlanBlock = await sessions.preReadCurrentPlanBlockForPlatformSpawn(projectId, role);
-          return ok(sessions.spawnSessionAsPlatform(projectId, agentId, role as "manager" | "plain", { deployStaleness, currentPlanBlock }));
+          return ok(await sessions.spawnSessionAsPlatformWithPrefetch(projectId, agentId, role as "manager" | "plain"));
         } catch (e) {
           return ok({ error: (e as Error).message });
         }

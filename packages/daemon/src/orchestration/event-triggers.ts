@@ -51,7 +51,7 @@ export interface EventTriggerServiceDeps {
   ) => void;
   /** Spawn a fresh spawn-mode session with the matched event(s) as its kickoff (composed with the
    *  target agent's own startup prompt, same as PollService.spawn). Prod-wired to
-   *  `(agentId, kickoffPrompt) => sessions.startNew(agentId, { kickoffPrompt })`. */
+   *  `(agentId, kickoffPrompt) => sessions.startNewWithPrefetch(agentId, { kickoffPrompt })`. */
   spawn: (agentId: string, kickoffPrompt: string) => unknown;
   /** Tick cadence; defaults to 60s. Injectable so a test can drive tick() directly. */
   intervalMs?: number;
