@@ -5,6 +5,7 @@ import type { Db } from "../db.js";
 import type { OrchestrationControl } from "./control.js";
 import type { QueueSource, TurnRoute, QueuedMessageKind } from "../pty/host.js";
 import type { IdleWorkerNotifyOutcome } from "../sessions/service.js";
+import { neutraliseLoomFrames } from "../sessions/current-plan.js";
 import { computeBoardDelta, formatBoardDeltaDigest } from "./board-read.js";
 import { findPlatformCardsWithMergedFixes, formatLinkedFixesLine } from "./linked-fixes.js";
 import { requestAnsweredTriggerNotice } from "./deferred-trigger-notice.js";
@@ -614,7 +615,7 @@ export class IdleWatcher {
       const ACTIONABLE_LIST_CAP = 10;
       const actionableList = openCards
         .slice(0, ACTIONABLE_LIST_CAP)
-        .map((t) => `${t.id.slice(0, 8)} ${t.title} (held:${t.held === true}, deferred:${t.deferred === true}${t.deferredStuck === true ? " STUCK" : ""})`)
+        .map((t) => `${t.id.slice(0, 8)} ${neutraliseLoomFrames(t.title)} (held:${t.held === true}, deferred:${t.deferred === true}${t.deferredStuck === true ? " STUCK" : ""})`)
         .join("; ");
       const actionableSuffix = openCards.length === 0
         ? ""
@@ -978,7 +979,7 @@ export class IdleWatcher {
       // question_pull yet"), so it is the one delivery that most needs the pointer. `q.projectId` comes
       // straight off the full Question row (db.ts's toQuestion), same as the answer route's
       // `updated.projectId` — no narrower projection here to work around.
-      const msg = `[loom:answered-stuck] Your decision "${q.title}" was answered a while ago but you haven't pulled it — call question_pull to fetch it.` +
+      const msg = `[loom:answered-stuck] Your decision "${neutraliseLoomFrames(q.title)}" was answered a while ago but you haven't pulled it — call question_pull to fetch it.` +
         requestAnsweredTriggerNotice(db, q.projectId, q.id);
       // Tag with q.id (mirrors the answer-route push-nudge, card bbc46336) so a LATER question_pull that
       // consumes this question purges this exact nudge if it's still queued when it goes stale — otherwise

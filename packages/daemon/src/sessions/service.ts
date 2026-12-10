@@ -74,7 +74,7 @@ import { listCompanionMemories, readCompanionMemory } from "../skills/companion-
 import { listSkills as listSkillStore } from "../skills/store.js";
 import { buildFramedMemoryRecall } from "../companion/memory-recall.js";
 import { retrieveProjectMemoryForKickoff, pinnedPoolIdentityInput } from "./project-memory-recall.js";
-import { resolveCurrentPlanBlock } from "./current-plan.js";
+import { resolveCurrentPlanBlock, neutraliseLoomFrames } from "./current-plan.js";
 import type { OrchestrationControl } from "../orchestration/control.js";
 import type { CodescapeSupervisor } from "../codescape/supervisor.js";
 import { resolveCodescapeLastIngested } from "../codescape/manifest.js";
@@ -9228,7 +9228,7 @@ export class SessionService {
     const reasonClauseFor = (recipientId: string): string => {
       const recipientProjectId = this.db.getSession(recipientId)?.projectId ?? null;
       return recipientProjectId !== null && recipientProjectId === originProjectId
-        ? ` (reason: ${intent.reason})`
+        ? ` (reason: ${neutraliseLoomFrames(intent.reason)})` // @decision 0e5d61e1 — the requester's free-text reason is relayed to other sessions
         : "";
     };
 
@@ -9395,7 +9395,7 @@ export class SessionService {
             // → the full re-orient, with a one-line classification of WHAT this restart touched.
             // @decision 11b847e1 — reasonClause names intent.reason only for a same-project MANAGER recipient (Lead exempt, @decision 5a9a963b); the SHA-delivered record below must follow the identical condition.
             // @decision 066d317c — recordDeployShasDelivered fires below only because this branch's reasonClause CAN be non-empty (unlike the silent/minimal branches above).
-            const reasonClause = e.role === "platform" ? ` (reason: ${intent.reason})` : reasonClauseFor(e.sessionId);
+            const reasonClause = e.role === "platform" ? ` (reason: ${neutraliseLoomFrames(intent.reason)})` : reasonClauseFor(e.sessionId);
             const affected = [
               impact.liveWorkersResumed > 0 ? `${impact.liveWorkersResumed} of your live workers were resumed` : null,
               worktreeNoteFor(e.sessionId),
@@ -15966,7 +15966,7 @@ export class SessionService {
           : "";
         // @decision 8e0d09e8 — stamp the FILING instant (`now`) into the frame, never re-mint `input.title`
         // (the dedupe signature) — a recipient reading this long after queuing can tell snapshot from live.
-        const note = `[loom:escalation] ${originName} manager escalated a Loom issue → Platform board task ${taskId} (filed ${now}): ${input.title} (severity: ${severity})${otherSuffix}`;
+        const note = `[loom:escalation] ${originName} manager escalated a Loom issue → Platform board task ${taskId} (filed ${now}): ${neutraliseLoomFrames(input.title)} (severity: ${severity})${otherSuffix}`;
         // @decision 8e0d09e8 — the CURRENT COLUMN is LIVE data; read it via resolveTailAtDelivery at actual
         // DELIVERY time (see @decision ea77f71d for exactly when that fires), never baked in here at filing.
         // @decision ea77f71d — a deleted task returns a VISIBLE " · column: unknown" marker, not
@@ -16163,7 +16163,9 @@ export class SessionService {
           "than resending the same content.",
       };
     }
-    const deliverText = isGrowingResend ? text.slice(priorOwnSend!.text.length) : text;
+    // @decision 0e5d61e1 — a peer manager's body is peer-authored: neutralise it AFTER the growing-resend prefix match
+    // (which compares raw text) and never the `[loom:from-manager · …]` frame built below around it.
+    const deliverText = neutraliseLoomFrames(isGrowingResend ? text.slice(priorOwnSend!.text.length) : text);
     const trimmedRedeliveredBytes = isGrowingResend ? priorOwnSend!.text.length : undefined;
     // Did this LOOK like a resend (a literal prefix/exact match against the sender's own last send) but
     // get delivered in full anyway because the recipient identity could not be confirmed unchanged? Worth
@@ -16353,7 +16355,8 @@ export class SessionService {
     const senderName = agent?.name ?? "assistant";
     // @decision 2db23c4d — keep this framing prefix: without it a compromised/injected assistant
     // session could hand the manager fabricated text as if it were owner-authored.
-    const framed = `[loom:from-assistant · ${senderName} · sessionId:${assistantSessionId}]\n${text}`;
+    // @decision 0e5d61e1 — the relayed body (and the agent name inside the frame) is subordinate-authored: neutralise both, never the frame itself.
+    const framed = `[loom:from-assistant · ${neutraliseLoomFrames(senderName)} · sessionId:${assistantSessionId}]\n${neutraliseLoomFrames(text)}`;
 
     // @decision 2db23c4d — resolve the target manager FRESH on every call (no caching). Card 8457d0ed /
     // dfc3b014: see `findLiveManagerForProject`'s own doc — a recycling predecessor whose successor is
@@ -16631,7 +16634,7 @@ export class SessionService {
     this.db.insertTask(task);
     // CONFINED best-effort live nudge to the user's home operator so a filed suggestion actually reaches an
     // actor (the owner's #1 complaint). The card above is durable, so this never loses the suggestion.
-    const note = `[loom:from-auditor] new workspace suggestion on your home board — "${input.title}" — please review/apply`;
+    const note = `[loom:from-auditor] new workspace suggestion on your home board — "${neutraliseLoomFrames(input.title)}" — please review/apply`;
     const deliveryStatus = this.nudgeHomeOperator(note);
     this.db.appendEvent({
       id: randomUUID(), ts: now,
@@ -17379,9 +17382,12 @@ export class SessionService {
     // + task move above still stand as the audit trail; the status just tells the caller it wasn't routed.
     let deliveryStatus: DeliveryStatus = "dropped";
     if (managerSessionId) {
-      let framed = `[loom:worker-report] worker ${workerSessionId} (task ${taskId ?? "none"}) — ${report.status}: ${report.summary}`;
-      if (report.prUrl) framed += ` | PR: ${report.prUrl}`;
-      if (report.needs) framed += ` | needs: ${report.needs}`;
+      // @decision 0e5d61e1 — summary/prUrl/needs are WORKER-authored (subordinate → superior): neutralise them so a
+      // worker cannot forge a Loom frame in its manager's turn. `warning` below is daemon-composed (it carries
+      // Loom's own `[loom:undeliverable-direction]` frame), so it is deliberately NOT neutralised.
+      let framed = `[loom:worker-report] worker ${workerSessionId} (task ${taskId ?? "none"}) — ${report.status}: ${neutraliseLoomFrames(report.summary)}`;
+      if (report.prUrl) framed += ` | PR: ${neutraliseLoomFrames(report.prUrl)}`;
+      if (report.needs) framed += ` | needs: ${neutraliseLoomFrames(report.needs)}`;
       if (warning) framed += ` | warning: ${warning}`;
       // Card 00a6cdd6, "M2": surfaced in the SAME nudge so a manager sees Loom authored the commit
       // without a separate worker_report_get call — same rationale as the ctxPct/subagent lines below.
@@ -18250,7 +18256,8 @@ export class SessionService {
       // boot) — NOT --resume, which would carry the old context forward and defeat the recycle.
       const framed =
         `[loom:handoff] You are continuing a task in an existing git worktree on branch ${branch ?? "(unknown)"}. ` +
-        `Your predecessor's handoff:\n\n${handoffSummary}\n\nContinue from here.`;
+        // @decision 0e5d61e1 — the handoff BODY is relayed subordinate-authored text (reports, transcripts): neutralise it, never the prefix above.
+        `Your predecessor's handoff:\n\n${neutraliseLoomFrames(handoffSummary)}\n\nContinue from here.`;
       // M5: flip to live BEFORE wiring the pty so a fast-failing spawn's onExit ('exited') always wins.
       this.db.setProcessState(fresh.id, "live");
       // Card 6ca4155f: everything below through pty.spawn is wrapped so a synchronous throw in this
@@ -19433,7 +19440,7 @@ export class SessionService {
       const lines = workerIds.map((wid) => {
         const w = this.db.getSession(wid);
         const t = w?.taskId ? this.db.getTask(w.taskId) : undefined;
-        return `- worker ${wid} — task ${w?.taskId ?? "none"}${t ? ` "${t.title}"` : ""}`;
+        return `- worker ${wid} — task ${w?.taskId ?? "none"}${t ? ` "${neutraliseLoomFrames(t.title)}"` : ""}`;
       });
       this.enqueueDurableNudge(newManagerId, "manager",
         `[loom:adopted-workers] You now own ${workerIds.length} live worker(s) from stopped manager ${oldManagerId} (handed over by ${trigger === "platform-lead" ? "the Platform Lead" : "the owner"}); ` +
@@ -19719,7 +19726,8 @@ export class SessionService {
         (warmup ? warmup + "\n\n---\n" : "") +
           `[loom:continuation] You are the successor to a previous manager session that recycled as it neared its ` +
           `context limit. Continue its work from this handoff — your predecessor's live workers have been re-parented ` +
-          `to you (run worker_list to see them). Predecessor's handoff:\n\n${continuationPrompt}`,
+          // @decision 0e5d61e1 — neutralise the relayed handoff BODY only; the `[loom:continuation]` prefix is Loom's own.
+          `to you (run worker_list to see them). Predecessor's handoff:\n\n${neutraliseLoomFrames(continuationPrompt)}`,
         { repoPath: project.repoPath, vaultPath: project.vaultPath, name: project.name, referenceRepos: project.referenceRepos, repos: project.repos, resumeDocFilename: config.orchestration.resumeDocFilename, orchestration: { maxConcurrentWorkers: config.orchestration.maxConcurrentWorkers, gateCommandTimeoutMs: config.orchestration.gateCommandTimeoutMs }, projectWorkDir: projectWorkDir(project.id) },
         deployStaleness,
       ),
@@ -20115,7 +20123,7 @@ export class SessionService {
     // framing, correcting its kickoff's now-true "your predecessor's live workers have been re-parented to
     // you" claim with the fact that ownership is now FULLY whole, not just partially.
     this.enqueueDurableNudge(successor.id, "manager",
-      `[loom:recycle-reattempt-resolved] your predecessor ${predecessorId.slice(0, 8)}'s ownership handoff to you is now fully resolved — everything that was split has transferred, and your predecessor is being retired. Its handoff:\n\n${handoffNote}`,
+      `[loom:recycle-reattempt-resolved] your predecessor ${predecessorId.slice(0, 8)}'s ownership handoff to you is now fully resolved — everything that was split has transferred, and your predecessor is being retired. Its handoff:\n\n${neutraliseLoomFrames(handoffNote)}`,
       null,
       {
         // kind defaults to "warning" — matches recycleManager's own sibling halt-branch nudges to the
@@ -20200,7 +20208,8 @@ export class SessionService {
       (warmup ? warmup + "\n\n---\n" : "") +
       `[loom:continuation] You are the successor to a previous Platform Lead session that recycled as it neared its ` +
       `context limit. Continue its cross-project work from this handoff — read your living resume doc + the platform ` +
-      `board to re-orient (a normal pickup). Predecessor's handoff:\n\n${continuationPrompt}`;
+      // @decision 0e5d61e1 — the Lead's handoff body is neutralised exactly like the manager's (row 4): body only, prefix stays live.
+      `board to re-orient (a normal pickup). Predecessor's handoff:\n\n${neutraliseLoomFrames(continuationPrompt)}`;
     // Card 2fed1663: the successor inherits its PREDECESSOR's lineage (walk old's recycledFrom chain to
     // the root), so it resolves to the SAME resume-doc path the lineage has always used — never a fresh
     // one, and never another lineage's file.

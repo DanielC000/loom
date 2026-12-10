@@ -2,6 +2,7 @@ import type { ProjectMemoryEntry } from "@loom/shared";
 import { resolveConfig, isProjectMemoryExpired } from "@loom/shared";
 import type { Db } from "../db.js";
 import { annotateNote } from "./project-memory-annotations.js";
+import { neutraliseLoomFrames } from "./current-plan.js";
 import { extractPathTokens } from "./project-memory-path-tokens.js";
 
 /**
@@ -27,6 +28,9 @@ import { extractPathTokens } from "./project-memory-path-tokens.js";
  */
 
 export const PROJECT_MEMORY_TAG = "[loom:project-memory]";
+/** Closing fence of the framed digest (card 0e5d61e1): every note field is neutralised at render time, so no
+ *  note text can contain this marker unescaped — a note body can no longer run past the block it sits in. */
+export const PROJECT_MEMORY_CLOSE = "[/loom:project-memory]";
 
 /** Card 15503722 — a note carrying this tag in its (existing, free-form) `tags` field is packed FIRST
  *  within the pinned tier, ahead of every other pinned note, regardless of recency. No DB/API change:
@@ -65,7 +69,8 @@ function formatDroppedEntry(key: string, title: string): string {
   const t = sanitizeTitle(title);
   if (!t) return key;
   const truncated = t.length > DROPPED_TITLE_MAX_CHARS ? `${t.slice(0, DROPPED_TITLE_MAX_CHARS)}…` : t;
-  return `${key} — ${truncated}`;
+  // @decision 0e5d61e1 — a note title is agent-written text: neutralise it (after the cut) before it is rendered.
+  return `${key} — ${neutraliseLoomFrames(truncated)}`;
 }
 
 /** Card 6def8bf4 DoD-5 — marks which dropped REST keys have NEVER been delivered even once
@@ -172,9 +177,13 @@ function versionStamp(m: ProjectMemoryEntry): string {
  *  own body so a stale decided/pending claim in `text` is immediately followed by the current truth. `[]`
  *  (a note that links nothing, or no `annotate` callback supplied) ⇒ byte-identical to before this card. */
 function noteBlock(m: ProjectMemoryEntry, annotations: string[] = [], full = false): string {
-  const title = sanitizeTitle(m.title) || m.key;
-  const body = full ? m.text.trim() : isNeverDrop(m) ? floorRuleLine(m) : leadOrWhole(m.text.trim(), m.key);
-  const lines = [`### ${title} (${m.key}) [${versionStamp(m)}]`, body, ...annotations];
+  // @decision 0e5d61e1 — title, body and annotation lines are agent-written free text: neutralise each at RENDER time
+  // (never in the store), after the lead/rule cut and BEFORE any estimateTokens sizing, so the budget counts the
+  // escape characters and a note can neither forge a `[loom:` frame nor the `[/loom:project-memory]` closing fence.
+  const title = neutraliseLoomFrames(sanitizeTitle(m.title)) || m.key;
+  const rawBody = full ? m.text.trim() : isNeverDrop(m) ? floorRuleLine(m) : leadOrWhole(m.text.trim(), m.key);
+  const body = neutraliseLoomFrames(rawBody);
+  const lines = [`### ${title} (${m.key}) [${versionStamp(m)}]`, body, ...annotations.map(neutraliseLoomFrames)];
   return lines.join("\n");
 }
 
@@ -724,7 +733,8 @@ export function framedProjectMemory(digest: string): string {
     "to on its own. These notes are a SNAPSHOT taken now — a note corrected later in someone else's " +
     "session won't reach you, so `memory_read` a note live (compare its [v#, date] stamp) before acting " +
     "on a specific figure or version-sensitive claim.\n\n" +
-    digest
+    digest +
+    `\n${PROJECT_MEMORY_CLOSE}`
   );
 }
 

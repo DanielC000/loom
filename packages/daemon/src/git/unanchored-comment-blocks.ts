@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 import { diffBranch, resolveBranchTip, type DiffBranchDeps, type DiffstatFile } from "./worktrees.js";
 import { boundedSimpleGit, withTimeout } from "./bounded.js";
 import { COMMENT_ANCHOR_LINT_SCRIPT } from "../paths.js";
+import { neutraliseLoomFrames } from "../sessions/current-plan.js";
 
 export interface UnanchoredCommentBlock {
   file: string;
@@ -352,7 +353,8 @@ export function formatUnanchoredCommentBlocksAdvisory(
   result: DetectUnanchoredAddedCommentBlocksResult, audience: "worker" | "manager",
 ): string | undefined {
   if (result.blocks.length === 0 || result.minLines === null) return undefined;
-  const list = result.blocks.map((b) => `${b.file}:${b.startLine}-${b.endLine} (${b.length} lines)`).join(", ");
+  // @decision 0e5d61e1 — `b.file` is a path from the WORKER's own diff: neutralise it before it is relayed to the manager.
+  const list = result.blocks.map((b) => `${neutraliseLoomFrames(b.file)}:${b.startLine}-${b.endLine} (${b.length} lines)`).join(", ");
   const more = result.truncated ? ` (showing ${result.blocks.length} of ${result.totalCount} — list truncated)` : "";
   const action = audience === "worker"
     ? "classify each: a class A guard (keep inline) or a class B decision/incident narrative (extract to a record). Include the classification in your next report — do not send a standalone re-report for this, and these blocks will not be listed again unless they change"

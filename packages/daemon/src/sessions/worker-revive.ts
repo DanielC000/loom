@@ -1,3 +1,5 @@
+import { neutraliseLoomFrames } from "./current-plan.js";
+
 /**
  * `worker_revive` (card dc13bcf1) — bring a MERGED worker's conversation back onto a FRESH worktree/branch
  * bound to a follow-up card, so its manager can instruct a fix to the landed commit.
@@ -49,7 +51,16 @@ export interface ReviveKickoffInput {
  * The revive kickoff — delivered post-ready as the fork's first turn (the fork itself boots with no prompt,
  * like every spawn). It replaces the agent's base brief: the forked conversation already carries it.
  */
-export function composeReviveKickoff(i: ReviveKickoffInput): string {
+export function composeReviveKickoff(raw: ReviveKickoffInput): string {
+  // @decision 0e5d61e1 — the card titles/body and the manager note are agent-written free text: neutralise all
+  // four before they are interpolated, so none can forge a Loom frame in the revived worker's first turn.
+  const i: ReviveKickoffInput = {
+    ...raw,
+    originalTaskTitle: neutraliseLoomFrames(raw.originalTaskTitle),
+    followUpTitle: neutraliseLoomFrames(raw.followUpTitle),
+    followUpBody: neutraliseLoomFrames(raw.followUpBody),
+    note: raw.note === undefined ? undefined : neutraliseLoomFrames(raw.note),
+  };
   const sha = i.commitSha ? `commit \`${i.commitSha}\`` : "its landed commit (the ship-state sha was not recorded — find it with `git log --grep` on the card title)";
   const oldPath = i.oldWorktreePath ? ` (\`${i.oldWorktreePath}\`)` : "";
   const note = i.note?.trim();

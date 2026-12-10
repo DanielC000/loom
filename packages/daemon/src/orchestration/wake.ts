@@ -3,6 +3,7 @@ import { resolveConfig } from "@loom/shared";
 import type { Db } from "../db.js";
 import type { CompanionRoute, SessionRole, Wake } from "@loom/shared";
 import { isLikelyNearClaudeUsageLimit } from "./usage-awareness.js";
+import { neutraliseLoomFrames } from "../sessions/current-plan.js";
 
 /** The slice of PtyHost the WakeService needs (injectable so the tick logic unit-tests claude-free). */
 export interface WakePty {
@@ -282,12 +283,13 @@ export class WakeService {
   }
 }
 
+// @decision 0e5d61e1 — the wake note is agent-written text that outlives its turn (it survives a recycle): neutralise it in both frames.
 function framedNote(w: Wake): string {
-  return `[loom:wake] Your scheduled wake-up (set ${w.createdAt}) fired. Your note: "${w.note}". If you were waiting on a process or condition, check it now.`;
+  return `[loom:wake] Your scheduled wake-up (set ${w.createdAt}) fired. Your note: "${neutraliseLoomFrames(w.note)}". If you were waiting on a process or condition, check it now.`;
 }
 
 /** Companion-route variant of framedNote — distinctly tagged so a wake fired back into a chat route
  *  reads as a reminder-to-continue-the-conversation, not a bare internal nudge. */
 function framedReminder(w: Wake): string {
-  return `[loom:reminder] Your scheduled wake-up (set ${w.createdAt}) fired. Your note: "${w.note}". If you were waiting on a process or condition, check it now.`;
+  return `[loom:reminder] Your scheduled wake-up (set ${w.createdAt}) fired. Your note: "${neutraliseLoomFrames(w.note)}". If you were waiting on a process or condition, check it now.`;
 }

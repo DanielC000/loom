@@ -34,6 +34,7 @@ import type { SessionService } from "../sessions/service.js";
 import { filterRetainedWorktreesByProject, CodexForkUnsupportedError, SETUP_SESSION_FORK_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR, TASK_CLAIM_RESUME_REFUSAL_PREFIX, PLATFORM_SESSION_FORK_BARRED_ERROR, SecondLiveManagerError, ForkLiveManagerError, RepinGrantsRefusalError, AdoptOrphanedWorkersRefusalError } from "../sessions/service.js";
 import { deleteAgentCore } from "../sessions/delete-agent-core.js";
 import { findInboundBacklinksBulk } from "../sessions/project-memory-backlinks.js";
+import { neutraliseLoomFrames } from "../sessions/current-plan.js";
 import type { TaskMcpRouter } from "../mcp/server.js";
 import { toBoardTasks, resolveMergedInfo, computeDeferralReleasePatch, taskPolicyView, invalidTaskPositionError } from "../mcp/tasks.js";
 import { boardRollup, buildRelationView, planTaskStructure, applyTaskPlan, resolveDeferralInput, hasStructureInput, type TaskStructureInput, type StructurePlan } from "../tasks/relations.js";
@@ -7786,7 +7787,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       // Card f75a2202: append the request-answered deferred-trigger appendix (see that function's own
       // doc) — a card bound to THIS request via deferredUntilEvent gets a pointer the moment it's
       // answered, mirroring deferredTriggerNotice's gate-fail-naming sibling.
-      const nudge = (sshNudge ?? `Your question "${updated.title}" was answered — pull it (question_pull) when you reach that decision point.`) +
+      const nudge = (sshNudge ?? `Your question "${neutraliseLoomFrames(updated.title)}" was answered — pull it (question_pull) when you reach that decision point.`) +
         requestAnsweredTriggerNotice(deps.db, updated.projectId, updated.id);
       // Tagged with the question id (questionId) so a LATER question_pull that consumes this question in
       // the same batch as others can purge this exact nudge if it's still queued when it goes stale
