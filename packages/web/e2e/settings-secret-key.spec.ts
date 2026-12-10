@@ -124,6 +124,37 @@ test("a missing key raises the shell banner on every page; it links to Settings 
   await expect(banner).toHaveCount(0);
 });
 
+// Card ffd3b52e: a key file that is PRESENT but unreadable raises the same banner, in the same layout, with its
+// own copy. Also runs BEFORE the fresh-key test.
+test("a wrong-length key file raises the unreadable banner (same layout, no fresh-key offer) and clears once a valid key is back", async ({ page }) => {
+  writeFileSync(keyPath, randomBytes(5)); // present, but not a 32-byte key
+  await page.goto(d.baseURL + "/");
+  const banner = page.getByTestId("secret-key-banner");
+  await expect(banner).toHaveAttribute("data-state", "unreadable");
+  await expect(banner).toHaveAttribute("data-reason", "wrong-length");
+  await expect(banner).toContainText("Stored credentials can't be read: the secret key file is the wrong length.");
+  await expect(banner).toContainText("2 secrets on this daemon are sealed");
+  await expect(banner).toContainText("<LOOM_HOME>/secret.key");
+  await expect(banner).not.toContainText(d.loomHome);
+  await expect(page.getByTestId("secret-key-banner-meta")).toContainText("Unreadable since");
+  await expect(page.getByTestId("secret-key-banner-dismiss")).toHaveCount(0);
+  await expect(page.getByTestId("secret-key-banner-open")).toBeVisible();
+  const status = (await (await d.api("/api/secret-key")).json()) as { state: string; missingSince: string | null; canStartFresh: boolean; unusable: { reason: string } | null };
+  expect(status.state).toBe("unreadable");
+  expect(status.unusable?.reason).toBe("wrong-length");
+  expect(status.missingSince, "missingSince keeps its meaning: null unless the file is missing").toBeNull();
+  expect(status.canStartFresh, "a fresh key is never offered over an unreadable file").toBe(false);
+
+  writeFileSync(keyPath, originalKey);
+  await page.getByTestId("secret-key-banner-check").click();
+  await expect(banner).toHaveAttribute("data-state", "restored");
+  await expect(banner).toContainText("All 2 secrets read again.");
+  await expect(banner).toContainText("Sessions started without it get their credentials on their next resume.");
+  await expect(banner).not.toContainText("while it was missing");
+  await page.getByTestId("secret-key-banner-dismiss").click();
+  await expect(banner).toHaveCount(0);
+});
+
 test("starting a fresh key needs the exact phrase, keeps every row, and flags each one re-enter until it is saved again", async ({ page }) => {
   rmSync(keyPath);
   await openSettings(page);

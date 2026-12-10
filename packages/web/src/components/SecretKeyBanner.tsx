@@ -35,7 +35,10 @@ const secrets = (n: number) => `${n} ${n === 1 ? "secret" : "secrets"}`;
 export function SecretKeyBanner() {
   const q = useSecretKeyStatus();
   const s = q.data;
-  const missing = s?.state === "missing" && s.missingSince !== null ? s : null;
+  // `unusable` (card ffd3b52e) widens "missing" to wrong-length / read-error; an older daemon without the field
+  // falls back to the missing-only signal.
+  const unusable = s?.unusable ?? (s?.state === "missing" && s.missingSince !== null ? { reason: "missing" as const, since: s.missingSince } : null);
+  const missing = s && unusable ? { ...s, unusable } : null;
   const reenterable = (s?.rows ?? []).filter((r) => r.reenterable);
   const count = reenterable.length;
 
@@ -45,15 +48,15 @@ export function SecretKeyBanner() {
   const [returned, setReturned] = useState(false);
   useEffect(() => {
     if (!s) return;
-    if (s.state === "missing" && s.missingSince !== null) {
-      lastMissingSince.current = s.missingSince;
+    if (unusable) {
+      lastMissingSince.current = unusable.since;
       setReturned(false);
     } else if (s.state === "present" && lastMissingSince.current !== null) {
       const startedFresh = s.freshKeyStartedAt !== null && s.freshKeyStartedAt >= lastMissingSince.current;
       setReturned(!startedFresh);
       lastMissingSince.current = null;
     }
-  }, [s]);
+  }, [s, unusable?.since]);
 
   // Keep "checked Ns ago" honest while the banner is up.
   const [now, setNow] = useState(() => Date.now());
@@ -65,19 +68,37 @@ export function SecretKeyBanner() {
   }, [missing]);
 
   if (missing) {
+    const reason = missing.unusable.reason;
+    const isMissing = reason === "missing";
     return (
-      <div role="status" data-testid="secret-key-banner" data-state="missing" style={{ display: "flex", alignItems: "flex-start", gap: 12,
+      <div role="status" data-testid="secret-key-banner" data-state={isMissing ? "missing" : "unreadable"} data-reason={reason} style={{ display: "flex", alignItems: "flex-start", gap: 12,
         padding: "10px 20px", background: wash(color.danger, 7), borderBottom: `1px solid ${color.danger}`, fontSize: fs.sm, lineHeight: 1.5 }}>
         <Dot tone="danger" glow style={{ marginTop: 5, flex: "0 0 auto" }} />
         <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
           <span style={{ color: color.text }}>
-            <strong style={{ color: color.dangerText, fontWeight: 600 }}>Stored credentials can't be read: the secret key file is missing.</strong>{" "}
+            <strong style={{ color: color.dangerText, fontWeight: 600 }}>
+              Stored credentials can't be read: the secret key file is {isMissing ? "missing" : reason === "wrong-length" ? "the wrong length" : "unreadable"}.
+            </strong>{" "}
             {count > 0 ? `${secrets(count)} on this daemon ${count === 1 ? "is" : "are"}` : "Stored secrets on this daemon are"} sealed with a key that
-            isn't on this host. Agents start without their delivered credentials, and Loom won't save new ones until this is fixed.
+            {isMissing ? " isn't on this host" : " this host can't use"}. Agents start without their delivered credentials, and Loom won't save new ones until this is fixed.
           </span>
           <span style={{ color: color.text2 }}>
-            Put the original <code style={code}>secret.key</code> back at <code style={code}>{missing.file}</code>. Database backups
-            don't include it, so look where you keep the old machine's Loom folder. This notice clears by itself once the file is back.
+            {isMissing ? (
+              <>
+                Put the original <code style={code}>secret.key</code> back at <code style={code}>{missing.file}</code>. Database backups
+                don't include it, so look where you keep the old machine's Loom folder. This notice clears by itself once the file is back.
+              </>
+            ) : reason === "wrong-length" ? (
+              <>
+                The file at <code style={code}>{missing.file}</code> was cut short or isn't Loom's key. Put the original <code style={code}>secret.key</code> back
+                in its place. Loom never overwrites it. This notice clears by itself once a valid file is there.
+              </>
+            ) : (
+              <>
+                Loom hit an error reading <code style={code}>{missing.file}</code>. Check that it is a file (not a folder), that Loom can read it, and that
+                no other program has it locked. This notice clears by itself once it reads.
+              </>
+            )}
           </span>
           <span style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <Link to={secretKeySettingsHref()} className="loom-btn loom-btn-primary" style={linkBtn} data-testid="secret-key-banner-open">
@@ -87,7 +108,7 @@ export function SecretKeyBanner() {
               {q.isFetching ? "Checking…" : "Check now"}
             </Button>
             <span style={{ color: color.text3 }} data-testid="secret-key-banner-meta">
-              Missing since {onsetLabel(missing.missingSince!)} · checked {agoLabel(missing.checkedAt, now)}
+              {isMissing ? "Missing" : "Unreadable"} since {onsetLabel(missing.unusable.since)} · checked {agoLabel(missing.checkedAt, now)}
             </span>
           </span>
         </div>
@@ -131,8 +152,8 @@ export function SecretKeyBanner() {
         {line.kind === "restored" ? (
           <>
             <strong style={{ color: color.liveText, fontWeight: 600 }}>Secret key found.</strong>{" "}
-            {line.count > 1 ? `All ${secrets(line.count)} read again.` : "The stored secret reads again."} Sessions started while it
-            was missing get their credentials on their next resume.
+            {line.count > 1 ? `All ${secrets(line.count)} read again.` : "The stored secret reads again."} Sessions started without it
+            get their credentials on their next resume.
           </>
         ) : (
           // Nothing reenterable is stored, so nothing was checked: say the file is back and claim no more.

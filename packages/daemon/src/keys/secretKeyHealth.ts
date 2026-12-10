@@ -1,3 +1,4 @@
+import type { SecretKeyUnusableReason } from "@loom/shared";
 import { SECRET_KEY_PATH } from "../paths.js";
 import { decryptSecret, secretKeyFileState, type SealedSecretProbe } from "./envelope.js";
 
@@ -25,40 +26,76 @@ export interface SecretKeyHealthStore extends SealedSecretProbe {
   listSealedSecretRows(): Array<{ blob: string }>;
 }
 
+/** app_meta key holding WHY the key is unusable in the current episode (card ffd3b52e). Absent = "missing" (an
+ *  episode raised before this key existed). It carries the reason enum only: never a path, a code or a byte. */
+export const SECRET_KEY_UNUSABLE_REASON_META = "secret-key:unusable-reason";
+
 export interface SecretKeyHealth {
-  /** Onset of the current missing-key episode, else null. */
+  /** Onset of the current MISSING-key episode, else null (null for a wrong-length / read-error episode). */
   missingSince: string | null;
-  /** What THIS observation changed: "raised" opens an episode, "cleared" closes one, null changed nothing. */
-  transition: "raised" | "cleared" | null;
+  /** The whole episode (card ffd3b52e): why the key is unusable over sealed rows, and since when. */
+  unusable: { reason: SecretKeyUnusableReason; since: string } | null;
+  /** What THIS observation changed: "raised" opens an episode, "cleared" closes one, "changed" moves an open
+   *  episode to another reason (same onset), null changed nothing. */
+  transition: "raised" | "cleared" | "changed" | null;
+}
+
+const REASON_TEXT: Record<SecretKeyUnusableReason, string> = {
+  missing: "missing",
+  "wrong-length": "the wrong length",
+  "read-error": "unreadable (an I/O error on read)",
+};
+
+function parseReason(raw: string | undefined): SecretKeyUnusableReason {
+  return raw === "wrong-length" || raw === "read-error" ? raw : "missing";
 }
 
 /**
  * Observe the key file and update the episode: raise it once (onset + one log line) when the key is missing
  * over sealed rows, clear it once (one log line) when the file is back. Idempotent between transitions, so
- * any caller may run it as often as it likes (boot, the status GET, every credential resolve). An UNREADABLE
- * file (wrong length, I/O) changes nothing here: it is not the missing-key case this signal covers.
+ * any caller may run it as often as it likes (boot, the status GET, every credential resolve). A key file that
+ * is present but UNREADABLE (wrong length, I/O error; card ffd3b52e) is the same episode with another reason:
+ * the onset is kept when the reason changes, and one line is logged for the change.
  */
 export function observeSecretKeyHealth(db: SecretKeyHealthStore, keyPath: string = SECRET_KEY_PATH, now: Date = new Date()): SecretKeyHealth {
   const file = secretKeyFileState(keyPath);
   const onset = db.getMeta(SECRET_KEY_MISSING_SINCE_META) ?? null;
-  if (file.state === "missing") {
+  if (file.state !== "present") {
+    const reason: SecretKeyUnusableReason =
+      file.state === "missing" ? "missing" : file.code === "WRONG_LENGTH" ? "wrong-length" : "read-error";
     if (!db.hasSealedSecretRows()) {
       // Nothing sealed is left to strand (or never was): not an episode. Close a stale one quietly.
-      if (onset) db.deleteMeta(SECRET_KEY_MISSING_SINCE_META);
-      return { missingSince: null, transition: onset ? "cleared" : null };
+      if (onset) {
+        db.deleteMeta(SECRET_KEY_MISSING_SINCE_META);
+        db.deleteMeta(SECRET_KEY_UNUSABLE_REASON_META);
+      }
+      return { missingSince: null, unusable: null, transition: onset ? "cleared" : null };
     }
-    if (onset) return { missingSince: onset, transition: null };
+    if (onset) {
+      const stored = parseReason(db.getMeta(SECRET_KEY_UNUSABLE_REASON_META));
+      const view = { missingSince: reason === "missing" ? onset : null, unusable: { reason, since: onset } };
+      if (stored === reason) return { ...view, transition: null };
+      db.setMeta(SECRET_KEY_UNUSABLE_REASON_META, reason);
+      // eslint-disable-next-line no-console
+      console.error(`[secret-key] secret.key is now ${REASON_TEXT[reason]} (still unusable since ${onset}); this clears by itself once a valid secret.key is back. (logged once per change)`);
+      return { ...view, transition: "changed" };
+    }
     const at = now.toISOString();
     db.setMeta(SECRET_KEY_MISSING_SINCE_META, at);
+    db.setMeta(SECRET_KEY_UNUSABLE_REASON_META, reason);
     // eslint-disable-next-line no-console
     console.error(
-      "[secret-key] secret.key is missing while stored secrets are sealed with it: agents start without their delivered " +
-        "credentials and new secrets can't be saved. Put the original secret.key back in the Loom home folder; this clears by itself. (logged once per episode)",
+      reason === "missing"
+        ? "[secret-key] secret.key is missing while stored secrets are sealed with it: agents start without their delivered " +
+            "credentials and new secrets can't be saved. Put the original secret.key back in the Loom home folder; this clears by itself. (logged once per episode)"
+        : `[secret-key] secret.key is ${REASON_TEXT[reason]} while stored secrets are sealed with it: agents start without their delivered ` +
+            "credentials and new secrets can't be saved. Put the original secret.key back in the Loom home folder; this clears by itself. (logged once per episode)",
     );
-    return { missingSince: at, transition: "raised" };
+    return { missingSince: reason === "missing" ? at : null, unusable: { reason, since: at }, transition: "raised" };
   }
-  if (file.state === "present" && onset) {
+  if (onset) {
     db.deleteMeta(SECRET_KEY_MISSING_SINCE_META);
+    db.deleteMeta(SECRET_KEY_UNUSABLE_REASON_META);
     // The FILE is back; that is all this proves. It may be a fresh key or another machine's, so count what
     // actually opens under it rather than claim the secrets read again (once per episode, so cheap enough).
     let opened = 0;
@@ -72,12 +109,12 @@ export function observeSecretKeyHealth(db: SecretKeyHealthStore, keyPath: string
     const unopened = total - opened;
     // eslint-disable-next-line no-console
     console.log(
-      `[secret-key] secret.key is present again (missing since ${onset}): ${opened} of ${total} sealed secret(s) open with it` +
+      `[secret-key] secret.key is present again (unusable since ${onset}): ${opened} of ${total} sealed secret(s) open with it` +
         // No re-enter instruction here: Settings → Secret key is the one list of what needs re-entering
         // (it excludes revoked/superseded history, which this raw count includes).
         (unopened > 0 ? `, ${unopened} don't open.` : "."),
     );
-    return { missingSince: null, transition: "cleared" };
+    return { missingSince: null, unusable: null, transition: "cleared" };
   }
-  return { missingSince: file.state === "present" ? null : onset, transition: null };
+  return { missingSince: null, unusable: null, transition: null };
 }

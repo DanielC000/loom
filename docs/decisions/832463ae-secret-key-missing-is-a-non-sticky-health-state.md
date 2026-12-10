@@ -13,10 +13,20 @@ Since card 4893d7f5, a spawn whose delivered credentials can't be decrypted beca
 
 ## Not done
 
-- An UNREADABLE key file (wrong length, I/O error) has the same consequence, but it is out of scope here (manager ruling); `observeSecretKeyHealth` leaves the episode unchanged for it and the banner doesn't show. Settings → Secret key already shows that state.
+- (Closed by card ffd3b52e, below.) An UNREADABLE key file (wrong length, I/O error) was out of scope here.
 - The dropped-rows dedupe is in-memory: after a daemon restart during an episode, each project's line is logged once more.
 
+## Widened by card ffd3b52e: a present-but-unreadable key is the same episode
+
+- One episode, one onset (`secret-key:missing-since`), plus `secret-key:unusable-reason` (`missing | wrong-length | read-error`; absent reads as `missing`). `GET /api/secret-key` gains `unusable: {reason, since} | null`; `missingSince` keeps its meaning (non-null only while the file is missing), so older readers are unaffected. A reason change inside an episode keeps the onset and logs one line (`transition: "changed"`). The same sealed-rows gate applies: an unreadable key with nothing sealed strands nothing and is not an episode.
+- `resolveCredentialSessionEnv` routes `SecretKeyFileError` to the once-per-episode dropped-rows line (named by reason) instead of a per-row, per-spawn "failed to decrypt" line.
+- The banner keeps its layout and testids; only the copy follows the reason (`data-state` is `unreadable` with `data-reason`). It never offers a fresh key (`canStartFresh` stays missing-only).
+- Windows: a directory at the key path reads as `EISDIR`; a permission-denied read (`EACCES`) was not reproduced.
+
 ## Do not
+
+- Do not put a resolved path, an errno-bearing message or key bytes into the stored reason, the banner copy or any episode log: the reason is the three-value enum, and the banner copy is fixed per reason.
+- Do not offer "start a fresh key" for an unreadable file: Loom never overwrites it.
 
 - Do not reuse the permanent once-per-row `credential_undeliverable` mark (or any stored per-row flag) for a missing key: restoring the original key must make every row deliverable again with no de-provisioning step.
 - Do not add an await anywhere inside `observeSecretKeyHealth`: the file read and the meta read/write must run in one tick, or two concurrent observers can both raise one episode.

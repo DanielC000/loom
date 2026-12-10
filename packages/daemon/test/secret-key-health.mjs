@@ -6,7 +6,10 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //       (with the dropped count + names); rows are dropped, never marked undeliverable, no audit event, no
 //       key is minted;
 //   (C) a restart (a new Db on the same file) neither re-raises nor resets "missing since";
-//   (U) an UNREADABLE (wrong-length) key file keeps the episode OPEN (only a present key closes it);
+//   (U) an UNREADABLE (wrong-length) key file keeps the episode OPEN (only a present key closes it); since card
+//       ffd3b52e the same onset moves to reason wrong-length (one "changed" transition, missingSince null);
+//   (H) card ffd3b52e: wrong-length and read-error (EISDIR) each raise ONCE, drop with a reason-named line,
+//       leak no path/key bytes, and clear when a valid key returns; nothing sealed = no episode;
 //   (D) the original key file coming back clears the episode with no restart, and the SAME rows deliver
 //       again with no manual de-provisioning step;
 //   (E) a second disappearance is a new episode (re-raises), and an episode raised OUTSIDE a resolve (boot)
@@ -41,7 +44,8 @@ const { SECRET_KEY_PATH } = await import("../dist/paths.js");
 const { encryptSecret } = await import("../dist/keys/envelope.js");
 const { buildQuestionAsk } = await import("../dist/mcp/questionTool.js");
 const { resolveCredentialSessionEnv } = await import("../dist/keys/credentialSessionEnv.js");
-const { observeSecretKeyHealth, SECRET_KEY_MISSING_SINCE_META } = await import("../dist/keys/secretKeyHealth.js");
+const { observeSecretKeyHealth, SECRET_KEY_MISSING_SINCE_META, SECRET_KEY_UNUSABLE_REASON_META } = await import("../dist/keys/secretKeyHealth.js");
+const { secretKeyFileState } = await import("../dist/keys/envelope.js");
 const { readSecretKeyStatus, startFreshKey } = await import("../dist/keys/secretKeyStatus.js");
 
 check("hermetic: SECRET_KEY_PATH lives under the temp LOOM_HOME", path.resolve(SECRET_KEY_PATH).startsWith(path.resolve(tmpHome)));
@@ -56,6 +60,7 @@ const CLEAR_RE = /\[secret-key\] secret\.key is present again/;
 const READ_AGAIN_RE = /read again/i;
 const dropLinesFor = (lines, projectId) => lines.filter((l) => DROP_RE.test(l) && l.includes(`for project ${projectId} `));
 const DROP_RE = /undeliverable: secret key missing/;
+const dropLinesUnreadable = (lines, projectId, re) => lines.filter((l) => re.test(l) && l.includes(`for project ${projectId} `));
 
 const now = new Date().toISOString();
 const dbFile = path.join(tmpHome, "skh.db");
@@ -153,7 +158,14 @@ try {
     const logs = captureLogs();
     let h, status;
     try { h = observeSecretKeyHealth(db); status = readSecretKeyStatus(db); } finally { logs.restore(); }
-    check("(U) a wrong-length file does not close the episode (onset kept, no transition)", h.transition === null && h.missingSince === firstOnset && onset() === firstOnset);
+    // Card ffd3b52e: this used to assert `transition === null && missingSince === firstOnset` (the episode was
+    // left untouched). The episode is now WIDENED: the same onset moves to reason "wrong-length", logged once.
+    check("(U) a wrong-length file does not close the episode: the SAME onset moves to reason wrong-length (one 'changed' transition)",
+      h.transition === null ? false : h.transition === "changed" && h.unusable?.since === firstOnset && h.unusable?.reason === "wrong-length" && onset() === firstOnset);
+    check("(U) missingSince is null while the reason isn't 'missing' (its meaning is unchanged)", h.missingSince === null && status.missingSince === null);
+    check("(U) the status carries unusable {wrong-length, same onset}", status.unusable?.reason === "wrong-length" && status.unusable?.since === firstOnset);
+    check("(U) the 'secret.key is now ...' change line is logged EXACTLY once across the observe + status read", logs.lines.filter((l) => /\[secret-key\] secret\.key is now the wrong length/.test(l)).length === 1);
+    check("(U) a further observe after the change returns transition null", observeSecretKeyHealth(db).transition === null);
     check("(U) no clear line for it", !logs.lines.some((l) => CLEAR_RE.test(l)));
     check("(U) the status read says unreadable", status.state === "unreadable");
     fs.rmSync(SECRET_KEY_PATH);
@@ -235,6 +247,123 @@ try {
     const h = observeSecretKeyHealth(db2, kp);
     check("(G) nothing sealed: the stale onset is deleted and no episode is reported", h.missingSince === null && db2.getMeta(SECRET_KEY_MISSING_SINCE_META) === undefined);
     db2.close();
+  }
+
+  // ===== (H) card ffd3b52e: a PRESENT-but-unreadable key (wrong-length, read-error) is an episode too =====
+  // Each reason: raised ONCE (many spawns/observes/status reads), the drop line says unreadable and names the
+  // reason, nothing leaks a path or key bytes, the key file is never touched, and a valid key clears it.
+  {
+    const validKey = fs.readFileSync(SECRET_KEY_PATH); // the fresh key (F) started
+    deliverCredential("p1", "q9", "DELTA_TOKEN", "sk-delta"); // sealed under the valid key
+    const heal = () => { try { fs.rmSync(SECRET_KEY_PATH, { recursive: true, force: true }); } catch { /* ignore */ } fs.writeFileSync(SECRET_KEY_PATH, validKey); };
+    const cases = [
+      { reason: "wrong-length", raiseRe: /\[secret-key\] secret\.key is the wrong length while/, dropRe: /undeliverable: secret key unreadable \(secret\.key is the wrong length\)/,
+        break: () => fs.writeFileSync(SECRET_KEY_PATH, Buffer.alloc(7, 9)) },
+      { reason: "read-error", raiseRe: /\[secret-key\] secret\.key is unreadable \(an I\/O error on read\) while/, dropRe: /undeliverable: secret key unreadable \(an I\/O error reading secret\.key\)/,
+        break: () => { fs.rmSync(SECRET_KEY_PATH); fs.mkdirSync(SECRET_KEY_PATH); } }, // a DIRECTORY at the key path: EISDIR on read
+    ];
+    for (const c of cases) {
+      check(`(H:${c.reason}) precondition: valid key, no episode`, onset() === null && observeSecretKeyHealth(db).unusable === null);
+      c.break();
+      const st0 = secretKeyFileState(SECRET_KEY_PATH);
+      console.log(`INFO  (H:${c.reason}) secretKeyFileState -> state=${st0.state} code=${st0.code}`);
+      check(`(H:${c.reason}) the break is classified unreadable`, st0.state === "unreadable" && (c.reason === "wrong-length" ? st0.code === "WRONG_LENGTH" : st0.code !== "WRONG_LENGTH"));
+      const logs = captureLogs();
+      const envs = []; let observed = [], status, p2n = 0;
+      try {
+        for (let i = 0; i < 4; i++) envs.push(resolveCredentialSessionEnv(db, "p1"));
+        observed.push(observeSecretKeyHealth(db), observeSecretKeyHealth(db));
+        status = readSecretKeyStatus(db);
+        for (let i = 0; i < 3; i++) { resolveCredentialSessionEnv(db, "p2"); p2n++; }
+      } finally { logs.restore(); }
+      const since = onset();
+      check(`(H:${c.reason}) an onset and the reason are stored`, typeof since === "string" && db.getMeta(SECRET_KEY_UNUSABLE_REASON_META) === c.reason);
+      check(`(H:${c.reason}) raised exactly ONCE across 7 resolves + 2 observes + a status read`,
+        logs.lines.filter((l) => c.raiseRe.test(l)).length === 1 && observed.every((o) => o.transition === null && o.unusable?.since === since));
+      check(`(H:${c.reason}) status.unusable carries the reason and onset; missingSince stays null`,
+        status.state === "unreadable" && status.unusable?.reason === c.reason && status.unusable?.since === since && status.missingSince === null);
+      check(`(H:${c.reason}) ONE dropped-rows line per project, naming the unreadable reason (not the generic per-row decrypt failure)`,
+        dropLinesUnreadable(logs.lines, "p1", c.dropRe).length === 1 && dropLinesUnreadable(logs.lines, "p2", c.dropRe).length === 1 && !logs.lines.some((l) => /failed to decrypt stored credential/.test(l)));
+      check(`(H:${c.reason}) the rows are still dropped per spawn and never marked undeliverable`,
+        envs.every((e) => !("ALPHA_TOKEN" in e) && !("DELTA_TOKEN" in e)) && undeliverableMarks() === 0 && undeliverableEvents() === 0);
+      // PRIVACY: no key-directory path, no key bytes, in any log, meta value or status response.
+      const surfaces = [...logs.lines, JSON.stringify(status), String(db.getMeta(SECRET_KEY_MISSING_SINCE_META)), String(db.getMeta(SECRET_KEY_UNUSABLE_REASON_META))].join("\n");
+      check(`(H:${c.reason}) PRIVACY: no resolved path (tmp home, key path, os tmpdir) in any log, meta value or status`,
+        !surfaces.includes(tmpHome) && !surfaces.includes(path.resolve(tmpHome)) && !surfaces.includes(SECRET_KEY_PATH) && !surfaces.includes(os.tmpdir()) && !surfaces.includes("loom-secret-key-health"));
+      check(`(H:${c.reason}) PRIVACY: no key bytes in any of them`, !surfaces.includes(validKey.toString("hex")) && !surfaces.includes(validKey.toString("base64")));
+      check(`(H:${c.reason}) the key path was never replaced or minted`, c.reason === "wrong-length" ? fs.readFileSync(SECRET_KEY_PATH).length === 7 : fs.statSync(SECRET_KEY_PATH).isDirectory());
+      // CLEAR: a valid key returns.
+      heal();
+      const clogs = captureLogs();
+      let ch, again, env;
+      try { env = resolveCredentialSessionEnv(db, "p1"); ch = observeSecretKeyHealth(db); again = observeSecretKeyHealth(db); status = readSecretKeyStatus(db); } finally { clogs.restore(); }
+      check(`(H:${c.reason}) cleared by itself: onset and reason gone, status.unusable null, ONE clear line`,
+        onset() === null && db.getMeta(SECRET_KEY_UNUSABLE_REASON_META) === undefined && status.unusable === null && ch.unusable === null && again.transition === null
+        && clogs.lines.filter((l) => CLEAR_RE.test(l)).length === 1);
+      check(`(H:${c.reason}) a row sealed under the valid key delivers again with no restart`, env.DELTA_TOKEN === "sk-delta");
+    }
+    // (H3) a reason change inside ONE episode: the change line is logged exactly once, a further observe is a
+    // no-op, and each project gets a NEW drop line naming the new reason (the dedupe key carries the reason).
+    {
+      const CHANGE_RE = /\[secret-key\] secret\.key is now the wrong length/;
+      fs.rmSync(SECRET_KEY_PATH);
+      const l1 = captureLogs();
+      let r1; try { r1 = resolveCredentialSessionEnv(db, "p1"); } finally { l1.restore(); }
+      const since = onset();
+      check("(H3) precondition: a MISSING episode is open and p1 logged its 'missing' drop line", typeof since === "string" && dropLinesFor(l1.lines, "p1").length === 1);
+      fs.writeFileSync(SECRET_KEY_PATH, Buffer.alloc(6, 3)); // missing -> wrong-length, same episode
+      const l2 = captureLogs();
+      let a, b, c, st;
+      try {
+        a = observeSecretKeyHealth(db); // the change
+        b = observeSecretKeyHealth(db); // a second observe after the change
+        resolveCredentialSessionEnv(db, "p1"); resolveCredentialSessionEnv(db, "p1");
+        c = observeSecretKeyHealth(db); st = readSecretKeyStatus(db);
+      } finally { l2.restore(); }
+      const wl = /undeliverable: secret key unreadable \(secret\.key is the wrong length\)/;
+      check("(H3) the change is a 'changed' transition on the SAME onset", a.transition === "changed" && a.unusable?.reason === "wrong-length" && a.unusable?.since === since && onset() === since);
+      check("(H3) a second observe after the reason change returns transition null (and so does a third)", b.transition === null && c.transition === null);
+      check("(H3) the 'secret.key is now ...' change line is logged EXACTLY once", l2.lines.filter((l) => CHANGE_RE.test(l)).length === 1);
+      check("(H3) the reason change logs a NEW per-project drop line naming the new reason, once across two spawns",
+        dropLinesUnreadable(l2.lines, "p1", wl).length === 1 && !l2.lines.some((l) => DROP_RE.test(l)));
+      check("(H3) status carries the new reason on the unchanged onset", st.unusable?.reason === "wrong-length" && st.unusable?.since === since);
+      heal();
+      observeSecretKeyHealth(db);
+      check("(H3) cleanup: a valid key clears the episode", onset() === null);
+    }
+
+    // (H2) a TRANSIENT unreadable key (cleared before the episode observe) still leaves ONE path-free trace line.
+    {
+      deliverCredential("p2", "q10", "EPS_TOKEN", "sk-eps");
+      fs.writeFileSync(SECRET_KEY_PATH, Buffer.alloc(5, 1)); // wrong length while the rows are decrypted
+      const racing = new Proxy(db, {
+        get(target, prop) {
+          const v = target[prop];
+          if (prop !== "listCredentialSessionEnvSources") return typeof v === "function" ? v.bind(target) : v;
+          return (pid) => {
+            const rows = target.listCredentialSessionEnvSources(pid);
+            // After the LAST row has been decrypted, the valid key comes back, before the episode observe.
+            rows[Symbol.iterator] = function* () { yield* Array.prototype.values.call(this); heal(); };
+            return rows;
+          };
+        },
+      });
+      const logs = captureLogs();
+      let env; try { env = resolveCredentialSessionEnv(racing, "p2"); } finally { logs.restore(); }
+      const traces = logs.lines.filter((l) => /undeliverable: secret key unreadable \(secret\.key is the wrong length\)/.test(l) && l.includes("for project p2 "));
+      check("(H2) the transient dropped the credential (it was undecryptable at decrypt time)", !("EPS_TOKEN" in env));
+      check("(H2) no episode was opened (the key was valid again at the observe)", onset() === null);
+      check("(H2) exactly ONE trace line names the dropped var and the reason class", traces.length === 1 && traces[0].includes("EPS_TOKEN") && !traces[0].includes("sk-eps"));
+      check("(H2) the trace line is path-free", traces.length === 1 && !traces[0].includes(tmpHome) && !traces[0].includes(os.tmpdir()));
+    }
+
+    // Nothing sealed: an unreadable key strands nothing, so it is not an episode (parity with a missing key).
+    const db3 = new Db(path.join(tmpHome, "empty3.db"));
+    const dirKey = path.join(tmpHome, "dirkey", "secret.key");
+    fs.mkdirSync(dirKey, { recursive: true });
+    const h3 = observeSecretKeyHealth(db3, dirKey);
+    check("(H) nothing sealed + unreadable key: no episode, nothing stored", h3.unusable === null && h3.transition === null && db3.getMeta(SECRET_KEY_MISSING_SINCE_META) === undefined);
+    db3.close();
   }
 } finally {
   try { db.close(); } catch { /* ignore */ }

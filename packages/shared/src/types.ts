@@ -4658,6 +4658,9 @@ export interface SecretKeyRowStatus {
   reenter: boolean;
 }
 
+/** Card ffd3b52e — why the secret key can't be used. */
+export type SecretKeyUnusableReason = "missing" | "wrong-length" | "read-error";
+
 /** Card 6ad95cfe — `GET /api/secret-key`. Names the key file only as `<LOOM_HOME>/secret.key`; never a
  *  resolved path. */
 export interface SecretKeyStatus {
@@ -4671,6 +4674,10 @@ export interface SecretKeyStatus {
   /** Card 832463ae — when Loom first saw the key missing over sealed rows (the shell banner's "missing
    *  since"). Null unless `state` is "missing" with sealed rows; cleared by itself once the file is back. */
   missingSince: string | null;
+  /** Card ffd3b52e — the wider episode the banner reads: the key can't be used over sealed rows because it is
+   *  missing, the wrong length, or hit an I/O error on read. `since` is the episode's one onset (a reason change
+   *  inside an episode keeps it). Null when nothing is sealed or the key is present. Carries no path. */
+  unusable: { reason: SecretKeyUnusableReason; since: string } | null;
   rows: SecretKeyRowStatus[];
   /** The fresh-key action is available: the key is missing AND sealed rows exist. */
   canStartFresh: boolean;

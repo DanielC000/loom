@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { decryptSecret, SecretKeyMissingError } from "./envelope.js";
+import type { SecretKeyUnusableReason } from "@loom/shared";
+import { decryptSecret, SecretKeyFileError, SecretKeyMissingError } from "./envelope.js";
 import { observeSecretKeyHealth, type SecretKeyHealthStore } from "./secretKeyHealth.js";
 
 /**
@@ -149,6 +150,7 @@ export function resolveCredentialSessionEnv(db: CredentialSessionEnvDbStore, pro
     return env;
   }
   const keyMissingVars: string[] = [];
+  let errReason: SecretKeyUnusableReason = "missing";
   for (const row of rows) {
     if (!isValidCredentialEnvVarName(row.credentialEnvVar)) {
       // Card f44cc187: a deny-list widening can silently de-provision a row that was perfectly valid when
@@ -178,11 +180,13 @@ export function resolveCredentialSessionEnv(db: CredentialSessionEnvDbStore, pro
     try {
       env[row.credentialEnvVar] = decryptSecret(row.secretBlob);
     } catch (err) {
-      if (err instanceof SecretKeyMissingError) {
-        // Distinct from an auth failure: the key file is absent (e.g. loom.db restored without secret.key).
-        // Nothing was created and the row is never marked: restoring the original secret.key makes it
-        // deliverable again. Logged once per episode below, not per row per spawn (card 832463ae).
+      if (err instanceof SecretKeyMissingError || err instanceof SecretKeyFileError) {
+        // Distinct from an auth failure: the key file is absent (e.g. loom.db restored without secret.key), or
+        // present but unreadable (wrong length / I/O error; card ffd3b52e). Nothing was created and the row is
+        // never marked: restoring the original secret.key makes it deliverable again. Logged once per
+        // episode below, not per row per spawn (card 832463ae).
         keyMissingVars.push(row.credentialEnvVar);
+        errReason = err instanceof SecretKeyMissingError ? "missing" : err.code === "WRONG_LENGTH" ? "wrong-length" : "read-error";
         continue;
       }
       // eslint-disable-next-line no-console
@@ -201,7 +205,9 @@ export function resolveCredentialSessionEnv(db: CredentialSessionEnvDbStore, pro
     try {
       const health = observeSecretKeyHealth(db);
       observed = true;
-      missingSince = health.missingSince;
+      // The dedupe key carries the reason, so a reason change inside one episode logs its own line per project.
+      missingSince = health.unusable ? `${health.unusable.since}/${health.unusable.reason}` : null;
+      if (health.unusable) errReason = health.unusable.reason;
       if (missingSince !== keyMissingEpisode) {
         keyMissingLogged.clear();
         keyMissingEpisode = missingSince;
@@ -212,14 +218,20 @@ export function resolveCredentialSessionEnv(db: CredentialSessionEnvDbStore, pro
     }
     const logKey = `${missingSince}:${projectId}`;
     const firstForEpisode = !observed || (missingSince !== null && !keyMissingLogged.has(logKey));
-    if (firstForEpisode && keyMissingVars.length > 0) {
-      if (observed) keyMissingLogged.add(logKey);
+    // A drop with no open episode at the observe (the key came back between the decrypt and the observe, a
+    // transient EBUSY/EPERM) still leaves ONE path-free trace line for this spawn, so a dropped credential is
+    // never silent. It is not an episode: nothing is stored and it is not deduped.
+    const transient = observed && missingSince === null && keyMissingVars.length > 0;
+    if ((firstForEpisode || transient) && keyMissingVars.length > 0) {
+      if (observed && !transient) keyMissingLogged.add(logKey);
       const shown = keyMissingVars.slice(0, 10).map((v) => `"${v}"`).join(", ");
       const more = keyMissingVars.length > 10 ? ` and ${keyMissingVars.length - 10} more` : "";
       // eslint-disable-next-line no-console
       console.error(
-        `[credential-session-env] ${keyMissingVars.length} credential(s) for project ${projectId} undeliverable: secret key missing ` +
-          `(secret.key not found) — dropped, not delivered: ${shown}${more}. Logged once per project per episode; every spawn drops them until the key is back.`,
+        `[credential-session-env] ${keyMissingVars.length} credential(s) for project ${projectId} undeliverable: secret key ` +
+          (errReason === "missing" ? "missing (secret.key not found)" : errReason === "wrong-length" ? "unreadable (secret.key is the wrong length)" : "unreadable (an I/O error reading secret.key)") +
+          ` — dropped, not delivered: ${shown}${more}. ` +
+          (transient ? "The key file reads fine again now, so this was transient; this spawn still started without them." : "Logged once per project per episode; every spawn drops them until the key is back."),
       );
     }
   }

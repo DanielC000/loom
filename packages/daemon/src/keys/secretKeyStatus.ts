@@ -82,6 +82,7 @@ export function readSecretKeyStatus(db: SecretKeyStatusStore, keyPath: string = 
     checkedAt: now.toISOString(),
     freshKeyStartedAt: db.getMeta(FRESH_KEY_STARTED_META) ?? null,
     missingSince: file.state === "missing" ? health.missingSince : null,
+    unusable: health.unusable,
     rows,
     canStartFresh: file.state === "missing" && db.hasSealedSecretRows(),
   };
