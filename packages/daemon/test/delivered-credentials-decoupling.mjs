@@ -1,4 +1,5 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Card af08f7e8 — the CORE claim this card exists to prove: deleting the asking SESSION or AGENT no longer
 // destroys a delivered credential's audit trail, because delivered_credentials has no FK tie to either.
 // Before this card, deleteSession/deleteAgent hard-deleted every `questions` row for that session/agent in
@@ -57,7 +58,7 @@ function askAndAnswer(proj, { id, envVar, secret }) {
   if ("error" in built) throw new Error(`unexpected buildQuestionAsk error: ${built.error}`);
   const q = { ...built.question, id };
   db.insertQuestion(q);
-  db.answerCredentialQuestion(id, { secretBlob: encryptSecret(secret), answeredAt: new Date().toISOString() });
+  db.answerCredentialQuestion(id, { secretBlob: encryptSecret(secret, NO_SEALED_ROWS), answeredAt: new Date().toISOString() });
 }
 
 // ===== (A) deleteSession never touches delivered_credentials =====

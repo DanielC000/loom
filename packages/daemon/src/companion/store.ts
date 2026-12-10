@@ -23,7 +23,7 @@
  * its own home from its own session id, or multi-companion messages cross-deliver to the wrong owner.
  */
 import { createHash } from "node:crypto";
-import { encryptSecret, decryptSecret } from "../keys/envelope.js";
+import { encryptSecret, decryptSecret, SecretKeyFileError, SecretKeyMissingError } from "../keys/envelope.js";
 import { readCompanionConfig, DEFAULT_HEARTBEAT_PROMPT, type CompanionConfig } from "./config.js";
 import { TELEGRAM_CHANNEL } from "./telegram.js";
 import { isLikelyGroupTelegramChatId, isNonNumericTelegramChatId } from "./types.js";
@@ -34,6 +34,8 @@ import type { CompanionConfigMasked, CompanionRoute } from "@loom/shared";
 /** The narrow db surface the resolver needs — the run-config accessors + the app_meta home store. */
 export interface CompanionConfigStore {
   listCompanionConfigs(): CompanionConfigRow[];
+  /** card 6ad95cfe — `encryptSecret` refuses to create the key while this is true. */
+  hasSealedSecretRows(): boolean;
   getCompanionConfig(sessionId: string): CompanionConfigRow | undefined;
   upsertCompanionConfig(input: {
     sessionId: string; botTokenBlob: string; channel: string; allowedChatId: string;
@@ -73,11 +75,26 @@ export function resolveAllCompanionConfigs(
   const envCfg = readCompanionConfig(env);
   // The env spike path ALWAYS carries a token (readCompanionConfig returns null without one — the in-app-only
   // tokenless companion is a DB-provision-only shape, never an env config), so envCfg.botToken is non-null here.
+  // card 6ad95cfe: on a key-missing host with sealed rows, encrypt REFUSES (it won't mint a key over them).
+  // Boot must never fail on that: skip the env bootstrap write (the stored rows stay as they are) and log
+  // without any path. A wrong-length/unreadable key file is skipped the same way.
+  let envTokenBlob: string | null = null;
   if (envCfg && envCfg.botToken) {
+    try {
+      envTokenBlob = encryptSecret(envCfg.botToken, db, keyPath);
+    } catch (err) {
+      if (!(err instanceof SecretKeyMissingError) && !(err instanceof SecretKeyFileError)) throw err;
+      console.error(
+        `[companion] SETUP: the LOOM_COMPANION_* env bootstrap for session ${envCfg.sessionId.slice(0, 8)} was skipped: ` +
+          `${err.message}`,
+      );
+    }
+  }
+  if (envCfg && envTokenBlob !== null) {
     // Env bootstrap/override: seed/override the DB row from env BEFORE the gateway is built (token encrypted).
     db.upsertCompanionConfig({
       sessionId: envCfg.sessionId,
-      botTokenBlob: encryptSecret(envCfg.botToken, keyPath),
+      botTokenBlob: envTokenBlob,
       channel: TELEGRAM_CHANNEL,
       allowedChatId: envCfg.allowedChatId,
       chatScope: envCfg.chatScope,

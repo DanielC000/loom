@@ -187,16 +187,30 @@ try {
   const { SECRET_KEY_PATH } = await import("../dist/paths.js");
   fs.mkdirSync(path.dirname(SECRET_KEY_PATH), { recursive: true });
   const goodKeyBytes = fs.existsSync(SECRET_KEY_PATH) ? fs.readFileSync(SECRET_KEY_PATH) : null;
-  fs.writeFileSync(SECRET_KEY_PATH, Buffer.alloc(5, 1)); // wrong length -> envelope throws "envelope key at <path> has unexpected length"
+  // Card 6ad95cfe: a wrong-length key is now a KNOWN key fault — a 409 with a stable code and a path-free,
+  // actionable message — not an unexpected server fault.
+  fs.writeFileSync(SECRET_KEY_PATH, Buffer.alloc(5, 1)); // wrong length
   const origErr = console.error; const logged = []; console.error = (...a) => { logged.push(a.join(" ")); };
   let faultRes;
   try { faultRes = await post(ed.private, "n-fault"); } finally { console.error = origErr; if (goodKeyBytes) fs.writeFileSync(SECRET_KEY_PATH, goodKeyBytes); }
   console.log(`  [observed] envelope fault: status=${faultRes.statusCode} body=${faultRes.payload}`);
-  check("envelope-key fault -> 500", faultRes.statusCode === 500);
-  check("envelope-key fault -> fixed text", JSON.parse(faultRes.payload).error === "could not save the connection");
-  check("envelope-key fault: body names no secret-key path / 'envelope' / tmp home", !/envelope|unexpected length|loom-ssh-pub|secret/i.test(faultRes.payload));
-  check("envelope-key fault: server log lines carry no path or key marker", logged.length > 0 && logged.every((l) => !l.includes(tmpHome) && !l.includes(bodyMarker(ed.private))));
+  check("envelope-key fault -> 409 SECRET_KEY_UNREADABLE", faultRes.statusCode === 409 && JSON.parse(faultRes.payload).code === "SECRET_KEY_UNREADABLE");
+  check("envelope-key fault -> names the wrong length and the original secret.key", /wrong length/.test(JSON.parse(faultRes.payload).error) && /original secret\.key/.test(JSON.parse(faultRes.payload).error));
+  check("envelope-key fault: body names no secret-key path / 'envelope' / tmp home", !/envelope|unexpected length|loom-ssh-pub/i.test(faultRes.payload) && !faultRes.payload.includes(tmpHome) && !faultRes.payload.includes(path.basename(tmpHome)));
+  check("envelope-key fault: server log lines carry no path or key marker", logged.every((l) => !l.includes(tmpHome) && !l.includes(bodyMarker(ed.private))));
   check("envelope-key fault wrote no row", db.listConnections().length === countAfterControl);
+
+  // An UNEXPECTED server fault (a DB write that throws, its message naming a path) stays a fixed 500.
+  const realCreate = db.createConnection.bind(db);
+  db.createConnection = () => { throw new Error(`disk failure at ${tmpHome}`); };
+  const logged2 = []; console.error = (...a) => { logged2.push(a.join(" ")); };
+  let fault2;
+  try { fault2 = await post(ed.private, "n-fault2"); } finally { console.error = origErr; db.createConnection = realCreate; }
+  check("db fault -> 500", fault2.statusCode === 500);
+  check("db fault -> fixed text", JSON.parse(fault2.payload).error === "could not save the connection");
+  check("db fault: body names no path", !fault2.payload.includes(tmpHome) && !/disk failure/.test(fault2.payload));
+  check("db fault: server log lines carry no path or key marker", logged2.length > 0 && logged2.every((l) => !l.includes(tmpHome) && !l.includes(bodyMarker(ed.private))));
+  check("db fault wrote no row", db.listConnections().length === countAfterControl);
 
   await app.close();
   db.close();

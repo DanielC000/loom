@@ -21,6 +21,8 @@ import { WEBHOOK_SOURCE_TYPES } from "@loom/shared";
 /** The narrow db surface this module needs (mirrors ConnectionsDbStore's shape in connections/store.ts). */
 export interface WebhookEndpointsDbStore {
   listWebhookEndpoints(): WebhookEndpointRow[];
+  /** card 6ad95cfe — `encryptSecret` refuses to create the key while this is true. */
+  hasSealedSecretRows(): boolean;
   getWebhookEndpoint(id: string): WebhookEndpointRow | undefined;
   getWebhookEndpointByPath(path: string): WebhookEndpointRow | undefined;
   createWebhookEndpoint(input: {
@@ -108,7 +110,7 @@ export function createWebhookEndpoint(
   for (let attempt = 0; attempt < 5 && db.getWebhookEndpointByPath(path); attempt++) path = generateEndpointPath();
   const row = db.createWebhookEndpoint({
     path, name: input.name.trim(), sourceType: input.sourceType,
-    secretBlob: encryptSecret(input.secret.trim(), keyPath),
+    secretBlob: encryptSecret(input.secret.trim(), db, keyPath),
     mode: input.mode, targetSessionId: input.targetSessionId, agentId: input.agentId,
   });
   return toMetadata(row);

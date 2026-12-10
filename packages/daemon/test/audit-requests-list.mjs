@@ -1,4 +1,5 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Card 59489267: a cross-project, NON-CONSUMING Requests read (`requests_list`) on the Platform Auditor's
 // `loom-audit` surface (mcp/audit.ts) — so the Auditor can intake the Requests inbox directly instead of
 // hoping one happens to appear in a transcript. HERMETIC, claude-free — a REAL Db + the REAL AuditMcpRouter
@@ -152,7 +153,7 @@ try {
   check("(B) a PENDING credential response has NO secret_blob/secretBlob/secret field", !("secretBlob" in rowCred) && !("secret_blob" in rowCred) && !("secret" in rowCred));
 
   const plaintext = "sk_live_super_secret_do_not_leak_9876543210";
-  const secretBlob = encryptSecret(plaintext, keyPath);
+  const secretBlob = encryptSecret(plaintext, NO_SEALED_ROWS, keyPath);
   db.answerCredentialQuestion(qCred, { secretBlob, answeredAt: new Date().toISOString() });
   const afterCredAnswer = await call("requests_list", { type: "credential" });
   const rowCredAnswered = afterCredAnswer.find((r) => r.id === qCred);

@@ -1,4 +1,5 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Card 1d882a8c — the owner's per-connection opt-in to PLAIN HTTP for a private/LAN host. This RELAXES an egress
 // control, so every group below pins one invariant the relaxation must keep. Hermetic: temp LOOM_HOME, real Db,
 // real envelope key, DNS is always an injected stub, the only sockets are loopback servers this file opens.
@@ -132,7 +133,7 @@ const run = async (host, resolved, extra = {}) => {
   __resetConnectionsRateLimitState();
   // db layer on purpose: some rows here are ones the SAVE validator refuses (a public literal), proving the
   // REQUEST-time check is independent of the save-time one.
-  const c = db.createConnection({ name: `d${Math.random().toString(36).slice(2, 8)}`, host, authScheme: extra.authScheme ?? "api-key", secretBlob: (await import("../dist/keys/envelope.js")).encryptSecret(SECRET), allowPlainHttp: true });
+  const c = db.createConnection({ name: `d${Math.random().toString(36).slice(2, 8)}`, host, authScheme: extra.authScheme ?? "api-key", secretBlob: (await import("../dist/keys/envelope.js")).encryptSecret(SECRET, NO_SEALED_ROWS), allowPlainHttp: true });
   const seen = { targets: [], lookups: 0, fetches: [] };
   const deps = reqDeps({
     lookupImpl: async (h) => { seen.lookups++; seen.lookedUp = h; if (resolved instanceof Error) throw resolved; return resolved; },
@@ -346,7 +347,7 @@ const portOf = (s) => s.address().port;
   check("G: REQUEST refuses ::ffff:127.0.0.1 written dotted, on the daemon port", mappedDotted.ok === false && mappedDotted.error === DAEMON_SELF_TARGET_REFUSED);
   // proxyPort via the real request path (db-sourced), literal and a stub-resolved `localhost`.
   __resetConnectionsRateLimitState();
-  const px = db.createConnection({ name: "proxyself", host: `127.0.0.1:${PROXY_PORT}`, authScheme: "api-key", secretBlob: (await import("../dist/keys/envelope.js")).encryptSecret(SECRET), allowPlainHttp: true });
+  const px = db.createConnection({ name: "proxyself", host: `127.0.0.1:${PROXY_PORT}`, authScheme: "api-key", secretBlob: (await import("../dist/keys/envelope.js")).encryptSecret(SECRET, NO_SEALED_ROWS), allowPlainHttp: true });
   let pxFactory = 0;
   const pxDb = Object.assign(Object.create(db), { getPlatformConfig: () => ({ remoteAccess: { proxyPort: PROXY_PORT } }) });
   const pxRes = await performAuthenticatedRequest(reqDeps({ db: pxDb, pinnedFetchFactory: () => { pxFactory++; return async () => new Response("x"); } }), [px.id], GUARD, { connection: px.id, path: "/api/projects" });

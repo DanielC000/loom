@@ -333,6 +333,17 @@ export interface WebhookEndpointRow {
   lastFiredAt: string | null;
 }
 
+/** One stored secret's envelope ciphertext + display identity (card 6ad95cfe, `Db.listSealedSecretRows`).
+ *  Daemon-internal: `blob` never leaves the process. */
+export interface SealedSecretRow {
+  kind: "connection" | "webhook" | "companion" | "delivered" | "question";
+  id: string;
+  name: string;
+  projectId: string | null;
+  blob: string;
+  revoked: boolean;
+}
+
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS projects (
   id TEXT PRIMARY KEY,
@@ -11564,6 +11575,50 @@ export class Db {
       const isEffective = winner.id === r.id;
       return toDeliveredCredentialSummary(r, { effective: isEffective, shadowedBy: isEffective ? null : (winner.id as string) });
     });
+  }
+  // --- Sealed-secret inventory (card 6ad95cfe). The FIVE columns that hold envelope ciphertext, each
+  // mapped from its writer: connections.secret_blob, webhook_endpoints.secret_blob,
+  // companion_config.bot_token_blob ("" = tokenless, not sealed), questions.secret_blob (NULL until
+  // answered / when provisioned) and delivered_credentials.secret_blob. A new sealed column must join
+  // BOTH methods below, or encrypt can mint a key over it. ---
+  /** True iff ANY row in the five columns holds ciphertext. `encryptSecret`'s probe: it refuses to create
+   *  the key while this is true. Each EXISTS stops at its first match. */
+  hasSealedSecretRows(): boolean {
+    const r = this.db.prepare(
+      `SELECT EXISTS(SELECT 1 FROM connections WHERE secret_blob IS NOT NULL AND secret_blob != '')
+           OR EXISTS(SELECT 1 FROM webhook_endpoints WHERE secret_blob IS NOT NULL AND secret_blob != '')
+           OR EXISTS(SELECT 1 FROM companion_config WHERE bot_token_blob IS NOT NULL AND bot_token_blob != '')
+           OR EXISTS(SELECT 1 FROM questions WHERE secret_blob IS NOT NULL AND secret_blob != '')
+           OR EXISTS(SELECT 1 FROM delivered_credentials WHERE secret_blob IS NOT NULL AND secret_blob != '') AS sealed`,
+    ).get() as Row;
+    return Number(r.sealed) === 1;
+  }
+  /** Every sealed row WITH its ciphertext, for the human-only Settings → Secret key status read (which
+   *  never returns the blob). `questions` rows appear only when no delivered_credentials row was copied
+   *  from them (`source_question_id`), so one secret is never listed twice. Daemon-internal. */
+  listSealedSecretRows(): SealedSecretRow[] {
+    const out: SealedSecretRow[] = [];
+    for (const r of this.db.prepare("SELECT id, name, project_id, secret_blob FROM connections WHERE secret_blob IS NOT NULL AND secret_blob != '' ORDER BY created_at, rowid").all() as Row[]) {
+      out.push({ kind: "connection", id: r.id as string, name: r.name as string, projectId: (r.project_id as string | null) ?? null, blob: r.secret_blob as string, revoked: false });
+    }
+    for (const r of this.db.prepare("SELECT id, name, secret_blob FROM webhook_endpoints WHERE secret_blob IS NOT NULL AND secret_blob != '' ORDER BY created_at, rowid").all() as Row[]) {
+      out.push({ kind: "webhook", id: r.id as string, name: r.name as string, projectId: null, blob: r.secret_blob as string, revoked: false });
+    }
+    for (const r of this.db.prepare("SELECT session_id, name, bot_token_blob FROM companion_config WHERE bot_token_blob IS NOT NULL AND bot_token_blob != '' ORDER BY created_at, rowid").all() as Row[]) {
+      out.push({ kind: "companion", id: r.session_id as string, name: (r.name as string | null) || (r.session_id as string), projectId: null, blob: r.bot_token_blob as string, revoked: false });
+    }
+    for (const r of this.db.prepare("SELECT id, project_id, credential_env_var, secret_blob, revoked_at FROM delivered_credentials WHERE secret_blob IS NOT NULL AND secret_blob != '' ORDER BY delivered_at, id").all() as Row[]) {
+      out.push({ kind: "delivered", id: r.id as string, name: r.credential_env_var as string, projectId: r.project_id as string, blob: r.secret_blob as string, revoked: r.revoked_at !== null });
+    }
+    for (const r of this.db.prepare(
+      `SELECT q.id, q.project_id, q.credential_env_var, q.secret_blob FROM questions q
+       WHERE q.secret_blob IS NOT NULL AND q.secret_blob != ''
+         AND NOT EXISTS (SELECT 1 FROM delivered_credentials d WHERE d.source_question_id = q.id)
+       ORDER BY q.created_at, q.id`,
+    ).all() as Row[]) {
+      out.push({ kind: "question", id: r.id as string, name: (r.credential_env_var as string | null) ?? "", projectId: (r.project_id as string | null) ?? null, blob: r.secret_blob as string, revoked: false });
+    }
+    return out;
   }
   getDeliveredCredential(id: string): DeliveredCredentialSummary | undefined {
     const r = this.db.prepare("SELECT * FROM delivered_credentials WHERE id = ?").get(id) as Row | undefined;

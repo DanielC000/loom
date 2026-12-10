@@ -1,10 +1,11 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Recoverable-secret envelope helper (keys/envelope.ts) — AES-256-GCM encrypt/decrypt for OUTWARD
 // credentials the daemon must DECRYPT to use (e.g. the companion bot token). Card 5ed5be7e.
 // HERMETIC + CLAUDE-FREE + NETWORK-FREE: pure crypto over a temp key file; never touches the real ~/.loom.
 //
 // Covers the card's DoD exactly:
-//   (A) round-trip: decryptSecret(encryptSecret(x)) === x for empty / unicode / long token-shaped inputs;
+//   (A) round-trip: decryptSecret(encryptSecret(x, NO_SEALED_ROWS)) === x for empty / unicode / long token-shaped inputs;
 //   (B) tamper-detect: flipping a byte in ciphertext / iv / tag makes decrypt THROW (GCM auth tag);
 //   (C) distinct ciphertext: encrypting the same plaintext twice yields DIFFERENT blobs, both decrypt back;
 //   (D) key-file: created lazily on first use with 0600 (POSIX), REUSED on a second call (same key →
@@ -55,14 +56,14 @@ try {
     randomTokenShaped(),                             // a bot-token-shaped string
   ];
   for (const x of inputs) {
-    const blob = encryptSecret(x, keyPath);
+    const blob = encryptSecret(x, NO_SEALED_ROWS, keyPath);
     const back = decryptSecret(blob, keyPath);
     check(`(A) round-trip preserves input (${describe(x)})`, back === x);
   }
 
   // ===================== (B) tamper-detect (GCM auth tag) =====================
   const secret = "lrk-companion-bot-token-abc123";
-  const blob = encryptSecret(secret, keyPath);
+  const blob = encryptSecret(secret, NO_SEALED_ROWS, keyPath);
   const [ver, ivB64, tagB64, ctB64] = blob.split(":");
   check("(E) blob carries the v1 version prefix", ver === "v1");
   check("(E) blob has exactly 4 colon-joined parts", blob.split(":").length === 4);
@@ -79,8 +80,8 @@ try {
   check("(B) a tampered blob never yields the plaintext", tamperedLeak !== secret);
 
   // ===================== (C) distinct ciphertext per encrypt (fresh iv) =====================
-  const b1 = encryptSecret(secret, keyPath);
-  const b2 = encryptSecret(secret, keyPath);
+  const b1 = encryptSecret(secret, NO_SEALED_ROWS, keyPath);
+  const b2 = encryptSecret(secret, NO_SEALED_ROWS, keyPath);
   check("(C) encrypting the same plaintext twice yields DIFFERENT blobs", b1 !== b2);
   check("(C) the two blobs use different ivs", b1.split(":")[1] !== b2.split(":")[1]);
   check("(C) both blobs decrypt back to the same plaintext", decryptSecret(b1, keyPath) === secret && decryptSecret(b2, keyPath) === secret);
@@ -96,19 +97,19 @@ try {
   }
   // REUSE: capture the key bytes, run more ops, confirm the file was not regenerated (same key → old blob still decrypts).
   const keyBytes = fs.readFileSync(keyPath);
-  encryptSecret("another", keyPath);
+  encryptSecret("another", NO_SEALED_ROWS, keyPath);
   check("(D) key file is REUSED, not regenerated, across calls", Buffer.compare(keyBytes, fs.readFileSync(keyPath)) === 0);
   check("(D) a blob encrypted earlier still decrypts after further ops (stable key)", decryptSecret(blob, keyPath) === secret);
 
   // ===================== (D) default key path derives from LOOM_HOME (paths.ts), lands under temp =====================
   check("(D) SECRET_KEY_PATH resolves under the (temp) LOOM_HOME, not the real ~/.loom", SECRET_KEY_PATH.startsWith(tmpHome));
-  const defBlob = encryptSecret("default-path-secret");        // no keyPath → uses SECRET_KEY_PATH
+  const defBlob = encryptSecret("default-path-secret", NO_SEALED_ROWS);        // no keyPath → uses SECRET_KEY_PATH
   check("(D) default-path encrypt lazily created SECRET_KEY_PATH", fs.existsSync(SECRET_KEY_PATH));
   check("(D) default-path round-trip works", decryptSecret(defBlob) === "default-path-secret");
 
   // ===================== (E) a WRONG key fails the auth tag (key isolation) =====================
   const otherKeyPath = path.join(tmpHome, "keys", "other-secret.key");
-  const otherBlob = encryptSecret(secret, otherKeyPath); // a distinct key file → a distinct key
+  const otherBlob = encryptSecret(secret, NO_SEALED_ROWS, otherKeyPath); // a distinct key file → a distinct key
   check("(E) a second key path generated a DIFFERENT key file", Buffer.compare(fs.readFileSync(keyPath), fs.readFileSync(otherKeyPath)) !== 0);
   throws("(E) decrypting one key's blob under another key THROWS (auth-tag mismatch)", () => decryptSecret(otherBlob, keyPath));
 
@@ -126,11 +127,11 @@ try {
   check("(F) decrypt with NO key file throws SecretKeyMissingError", missingErr instanceof SecretKeyMissingError && missingErr.code === "SECRET_KEY_MISSING");
   check("(F) the error is not a GCM auth failure and leaks no key path/material", !/auth/i.test(missingErr?.message ?? "") && !(missingErr?.message ?? "").includes(noKeyPath));
   check("(F) decrypt created NO key file and no directory", !fs.existsSync(noKeyPath) && !fs.existsSync(path.dirname(noKeyPath)));
-  const sealed = encryptSecret("fresh-secret", noKeyPath);
+  const sealed = encryptSecret("fresh-secret", NO_SEALED_ROWS, noKeyPath);
   check("(F) encrypt creates the key once", fs.existsSync(noKeyPath));
   const freshKeyBytes = fs.readFileSync(noKeyPath);
   check("(F) decrypt then works", decryptSecret(sealed, noKeyPath) === "fresh-secret");
-  encryptSecret("again", noKeyPath);
+  encryptSecret("again", NO_SEALED_ROWS, noKeyPath);
   check("(F) a second encrypt never rewrites the key", Buffer.compare(fs.readFileSync(noKeyPath), freshKeyBytes) === 0);
 } finally {
   cleanupPathSync(tmpHome);

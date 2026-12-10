@@ -1,4 +1,5 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Card 0683ac4d — an api-key connection may name the request header that carries its secret (Plex: X-Plex-Token).
 // HUMAN-only (loopback REST + Settings), never an MCP field. Hermetic: temp LOOM_HOME, real Db, real envelope key,
 // the only sockets are loopback servers this file opens.
@@ -138,13 +139,13 @@ const recordFetch = (calls, respond) => async (url, init) => { calls.push({ url:
   // refused) must FAIL CLOSED at request time: the db layer is below the validator, so write forbidden names
   // straight in and prove nothing is fetched and the secret is never sent.
   __resetConnectionsRateLimitState();
-  const tampered = db.createConnection({ name: "tamper", host: "api.example.com", authScheme: "api-key", secretBlob: encryptSecret(SECRET), apiKeyHeader: "X-Plex-Token" });
+  const tampered = db.createConnection({ name: "tamper", host: "api.example.com", authScheme: "api-key", secretBlob: encryptSecret(SECRET, NO_SEALED_ROWS), apiKeyHeader: "X-Plex-Token" });
   const callsT = [];
   const rT = await performAuthenticatedRequest(reqDeps({ fetchImpl: recordFetch(callsT) }), [tampered.id], GUARD, { connection: tampered.id, path: "/x" });
   check("C: (control) a db-layer row with a valid name works the same way", rT.ok && callsT[0].init.headers["X-Plex-Token"] === SECRET);
   for (const bad of ["Host", "User-Agent"]) {
     __resetConnectionsRateLimitState();
-    const t = db.createConnection({ name: `tamper-${bad}`, host: "api.example.com", authScheme: "api-key", secretBlob: encryptSecret(SECRET), apiKeyHeader: bad });
+    const t = db.createConnection({ name: `tamper-${bad}`, host: "api.example.com", authScheme: "api-key", secretBlob: encryptSecret(SECRET, NO_SEALED_ROWS), apiKeyHeader: bad });
     const calls = [];
     const rr = await performAuthenticatedRequest(reqDeps({ fetchImpl: recordFetch(calls) }), [t.id], GUARD, { connection: t.id, path: "/x" });
     check(`C: a stored forbidden header (${bad}) fails closed — refused, no fetch, secret never sent`, rr.ok === false && calls.length === 0 && !JSON.stringify(rr).includes(SECRET) && !JSON.stringify(rr).includes(bad));
@@ -162,14 +163,14 @@ const listen = (handler) => new Promise((resolve) => { const s = http.createServ
   const hostPort = `127.0.0.1:${srv.address().port}`;
   try {
     __resetConnectionsRateLimitState();
-    const plex = db.createConnection({ name: "plexreal", host: hostPort, authScheme: "api-key", secretBlob: encryptSecret(SECRET), allowPlainHttp: true, apiKeyHeader: "X-Plex-Token" });
+    const plex = db.createConnection({ name: "plexreal", host: hostPort, authScheme: "api-key", secretBlob: encryptSecret(SECRET, NO_SEALED_ROWS), allowPlainHttp: true, apiKeyHeader: "X-Plex-Token" });
     const r = await performAuthenticatedRequest(reqDeps(), [plex.id], GUARD, { connection: plex.id, path: "/identity", headers: { Accept: "application/json" } });
     check("D: pinned http — the server received the secret in the configured header", r.ok && hits[0]["x-plex-token"] === SECRET);
     check("D: pinned http — no X-API-Key on the wire; Host is the configured host; other caller headers survive", !("x-api-key" in hits[0]) && hits[0].host === hostPort && hits[0].accept === "application/json");
     check("D: pinned http — the echoed secret is redacted from the response headers", !JSON.stringify(r).includes(SECRET));
 
     __resetConnectionsRateLimitState();
-    const def = db.createConnection({ name: "defreal", host: hostPort, authScheme: "api-key", secretBlob: encryptSecret(SECRET), allowPlainHttp: true });
+    const def = db.createConnection({ name: "defreal", host: hostPort, authScheme: "api-key", secretBlob: encryptSecret(SECRET, NO_SEALED_ROWS), allowPlainHttp: true });
     const n0 = hits.length;
     const rd = await performAuthenticatedRequest(reqDeps(), [def.id], GUARD, { connection: def.id, path: "/identity" });
     check("D: pinned http default is unchanged (X-API-Key on the wire, no X-Plex-Token)", rd.ok && hits[n0]["x-api-key"] === SECRET && !("x-plex-token" in hits[n0]));
@@ -182,14 +183,14 @@ const listen = (handler) => new Promise((resolve) => { const s = http.createServ
   await new Promise((r) => loc.listen(0, "127.0.0.1", r));
   try {
     __resetConnectionsRateLimitState();
-    const c = db.createConnection({ name: "redact", host: `127.0.0.1:${loc.address().port}`, authScheme: "api-key", secretBlob: encryptSecret(SECRET), allowPlainHttp: true, apiKeyHeader: "X-Plex-Token" });
+    const c = db.createConnection({ name: "redact", host: `127.0.0.1:${loc.address().port}`, authScheme: "api-key", secretBlob: encryptSecret(SECRET, NO_SEALED_ROWS), allowPlainHttp: true, apiKeyHeader: "X-Plex-Token" });
     const r = await performAuthenticatedRequest(reqDeps(), [c.id], GUARD, { connection: c.id, path: "/x" });
     check("E: body, headers and location are redacted when the secret rides a custom header", r.ok && r.status === 302 && r.body.includes("[REDACTED") && !JSON.stringify(r).includes(SECRET) && !!r.location);
   } finally { loc.closeAllConnections(); await new Promise((res) => loc.close(res)); }
 
   __resetConnectionsRateLimitState();
   const dead = await listen((q, s) => s.end()); const deadPort = dead.address().port; dead.closeAllConnections(); await new Promise((res) => dead.close(res));
-  const cd = db.createConnection({ name: "deadc", host: `127.0.0.1:${deadPort}`, authScheme: "api-key", secretBlob: encryptSecret(SECRET), allowPlainHttp: true, apiKeyHeader: "X-Plex-Token" });
+  const cd = db.createConnection({ name: "deadc", host: `127.0.0.1:${deadPort}`, authScheme: "api-key", secretBlob: encryptSecret(SECRET, NO_SEALED_ROWS), allowPlainHttp: true, apiKeyHeader: "X-Plex-Token" });
   const rd = await performAuthenticatedRequest(reqDeps(), [cd.id], GUARD, { connection: cd.id, path: "/x" });
   check("E: a failed dial's error carries neither the secret nor the header name", rd.ok === false && !rd.error.includes(SECRET) && !rd.error.includes("X-Plex-Token"));
 }

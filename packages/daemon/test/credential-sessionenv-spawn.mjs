@@ -1,4 +1,5 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Card 82b22817 — RED-before-GREEN proof that a credential stored via question_ask(type:"credential")
 // actually reaches a REAL spawned OS child process's env under its declared credentialEnvVar, without
 // the human re-typing it and without widening the agent-writable sessionEnv surface (this test wires the
@@ -111,7 +112,7 @@ const CREDENTIAL_VALUE = "sk-real-spawn-secret-12345";
   if ("error" in built) throw new Error(`unexpected buildQuestionAsk error: ${built.error}`);
   const q = { ...built.question, id: "cse-spawn-q1" };
   db.insertQuestion(q);
-  db.answerCredentialQuestion(q.id, { secretBlob: encryptSecret(CREDENTIAL_VALUE), answeredAt: now });
+  db.answerCredentialQuestion(q.id, { secretBlob: encryptSecret(CREDENTIAL_VALUE, NO_SEALED_ROWS), answeredAt: now });
 }
 
 // --- the SAME production wiring index.ts uses: the REAL resolver over the REAL Db, never a mock --------
@@ -230,7 +231,7 @@ async function realSpawnEnv(opts) {
     );
     if ("error" in built) throw new Error(`unexpected buildQuestionAsk error: ${built.error}`);
     db.insertQuestion({ ...built.question, id });
-    db.answerCredentialQuestion(id, { secretBlob: encryptSecret(value), answeredAt: new Date().toISOString() });
+    db.answerCredentialQuestion(id, { secretBlob: encryptSecret(value, NO_SEALED_ROWS), answeredAt: new Date().toISOString() });
   };
   answerCredential("cse-spawn-rotate-old", OLD_VALUE);
   answerCredential("cse-spawn-rotate-new", NEW_VALUE);

@@ -1,4 +1,5 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Loom Companion — the HOT LIFECYCLE controller (Companion epic Phase 3 backend): the "no .env, no restart"
 // half of the PL ruling. Fully hermetic: a REAL Db on a temp LOOM_HOME + the REAL envelope key file, an
 // INJECTED fake gateway builder (a real ChatGateway wrapping a fake adapter — NO live Telegram / long-poll)
@@ -167,7 +168,7 @@ async function listTools(server) {
 // picks it up via resolveEffectiveConfig (env empty ⇒ first-enabled row).
 function writeConfig(db, { sessionId, token = TOKEN_A, chatId = "990990001", scope = "dm", cadence = 360, enabled = true }) {
   db.upsertCompanionConfig({
-    sessionId, botTokenBlob: encryptSecret(token), channel: "telegram", allowedChatId: chatId,
+    sessionId, botTokenBlob: encryptSecret(token, NO_SEALED_ROWS), channel: "telegram", allowedChatId: chatId,
     chatScope: scope, heartbeatIntervalMinutes: cadence, heartbeatPrompt: null, enabled,
   });
 }

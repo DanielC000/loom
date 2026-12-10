@@ -38,6 +38,8 @@ export interface ConnectionsDbStore {
   /** Optional: lets the plain-http host check read `remoteAccess.proxyPort` (the daemon's own ports are refused). */
   getPlatformConfig?(): PlatformConfigOverride;
   listConnections(): ConnectionRow[];
+  /** card 6ad95cfe — `encryptSecret` refuses to create the key while this is true. */
+  hasSealedSecretRows(): boolean;
   getConnection(id: string): ConnectionRow | undefined;
   /** Exact-name lookup — the create-or-update seam for credential auto-provisioning v1 (card 193de09e). */
   getConnectionByName(name: string): ConnectionRow | undefined;
@@ -410,7 +412,7 @@ export function createConnection(
     name: input.name.trim(),
     host: input.host.trim(),
     authScheme: input.authScheme,
-    secretBlob: encryptSecret(input.secret.trim(), keyPath),
+    secretBlob: encryptSecret(input.secret.trim(), db, keyPath),
     projectId: input.projectId ?? null,
     allowPlainHttp: input.allowPlainHttp === true,
   });
@@ -449,7 +451,7 @@ export function createSshConnection(
     name: input.name.trim(),
     host: input.host.trim(),
     authScheme: "ssh",
-    secretBlob: encryptSecret(stripped.privateKeyPem, keyPath),
+    secretBlob: encryptSecret(stripped.privateKeyPem, db, keyPath),
     projectId: input.projectId ?? null,
     sshPort: v.port,
     sshUser: input.user.trim(),
@@ -639,7 +641,7 @@ export function updateConnection(
       if (!isNonBlankStr(patch.secret, CONNECTION_SECRET_MAX)) {
         throw new ConnectionInputError(`secret must be at most ${CONNECTION_SECRET_MAX} characters`);
       }
-      next.secretBlob = encryptSecret(patch.secret.trim(), keyPath);
+      next.secretBlob = encryptSecret(patch.secret.trim(), db, keyPath);
       secretRotated = true;
     }
   }
@@ -722,7 +724,7 @@ export function updateSshConnection(
       }
       const stripped = stripSshKeyPassphrase(patch.privateKey, passphrase);
       if (!stripped.ok) throw new SshConnectionInputError(stripped.error);
-      next.secretBlob = encryptSecret(stripped.privateKeyPem, keyPath);
+      next.secretBlob = encryptSecret(stripped.privateKeyPem, db, keyPath);
       secretRotated = true;
     } else if (patch.privateKey !== undefined && typeof patch.privateKey !== "string") {
       throw new SshConnectionInputError("privateKey, when given, must be a string");
@@ -829,7 +831,7 @@ export function provisionConnection(
   const existing = db.getConnectionByName(input.name.trim());
   if (existing) {
     if (input.projectId && existing.projectId === input.projectId && existing.authScheme === "api-key") {
-      db.updateConnectionSecret(existing.id, encryptSecret(input.secret.trim(), keyPath));
+      db.updateConnectionSecret(existing.id, encryptSecret(input.secret.trim(), db, keyPath));
       return getConnectionMetadata(db, existing.id)!;
     }
     throw new Error(
@@ -1066,7 +1068,7 @@ export function createOAuthConnection(
   const bundle: OAuthTokenBundle = { clientSecret: input.clientSecret.trim(), accessToken: null, refreshToken: null, expiresAt: null };
   const row = db.createConnection({
     name: input.name.trim(), host: input.host.trim(), authScheme: "oauth2",
-    secretBlob: encryptSecret(JSON.stringify(bundle), keyPath),
+    secretBlob: encryptSecret(JSON.stringify(bundle), db, keyPath),
     provider: input.provider, clientId: input.clientId.trim(), authUrl: input.authUrl.trim(), tokenUrl: input.tokenUrl.trim(),
     scopes: input.scopes.join(" "), projectId: input.projectId ?? null,
   });
@@ -1088,7 +1090,7 @@ export function getOAuthTokenBundle(db: ConnectionsDbStore, id: string, keyPath?
  * consent exchange, or a later refresh) and clears `needsReauth`. Never call over REST/MCP.
  */
 export function saveOAuthTokens(db: ConnectionsDbStore, id: string, bundle: OAuthTokenBundle, keyPath?: string): void {
-  db.updateConnectionTokens(id, { secretBlob: encryptSecret(JSON.stringify(bundle), keyPath), tokenExpiresAt: bundle.expiresAt });
+  db.updateConnectionTokens(id, { secretBlob: encryptSecret(JSON.stringify(bundle), db, keyPath), tokenExpiresAt: bundle.expiresAt });
 }
 
 /** Mark an `oauth2` connection as needing re-authentication (a refresh attempt failed — revoked/invalid). */

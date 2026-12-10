@@ -1,4 +1,5 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Loom Companion — the DB-backed RUN-config layer (Companion epic Phase 3, SECURITY-CRITICAL). Fully
 // hermetic: a REAL Db on a temp LOOM_HOME + the REAL buildServer (app.inject) + the REAL envelope key file
 // under the temp home; NO live network, NO real claude, NO daemon, NO live Telegram. The bot token is an
@@ -91,7 +92,7 @@ try {
   // ============ Part 1 — round-trip + encryption at rest + masked read ============
   {
     const db = new Db(dbFile("p1.db"));
-    const blob = encryptSecret(PLAINTEXT);
+    const blob = encryptSecret(PLAINTEXT, NO_SEALED_ROWS);
     const stored = db.upsertCompanionConfig({
       sessionId: "sess-1", botTokenBlob: blob, channel: "telegram", allowedChatId: "chat-1",
       chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true,
@@ -232,7 +233,7 @@ try {
     // (2b) BOTH env AND a pre-existing DB row (SAME session) → env OVERRIDES (env wins per the PL ruling).
     const db2 = new Db(dbFile("p2b.db"));
     db2.upsertCompanionConfig({
-      sessionId: "sess-1", botTokenBlob: encryptSecret("DB-OLD-TOKEN-should-be-overridden"), channel: "telegram",
+      sessionId: "sess-1", botTokenBlob: encryptSecret("DB-OLD-TOKEN-should-be-overridden", NO_SEALED_ROWS), channel: "telegram",
       allowedChatId: "chat-DB-old", chatScope: "dm", heartbeatIntervalMinutes: 999, heartbeatPrompt: "old", enabled: true,
     });
     const envOverride = {
@@ -249,7 +250,7 @@ try {
     // (2c) NO env, an enabled DB row present → resolve picks it up (the REST-configured, env-free path).
     const db3 = new Db(dbFile("p2c.db"));
     db3.upsertCompanionConfig({
-      sessionId: "sess-rest", botTokenBlob: encryptSecret(PLAINTEXT), channel: "telegram", allowedChatId: "chat-rest",
+      sessionId: "sess-rest", botTokenBlob: encryptSecret(PLAINTEXT, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-rest",
       chatScope: "group", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: true,
     });
     const noEnv = resolveAllCompanionConfigs(db3, {});
@@ -257,7 +258,7 @@ try {
 
     // (2d) a DISABLED row + no env → OFF (empty array).
     db3.upsertCompanionConfig({
-      sessionId: "sess-rest", botTokenBlob: encryptSecret(PLAINTEXT), channel: "telegram", allowedChatId: "chat-rest",
+      sessionId: "sess-rest", botTokenBlob: encryptSecret(PLAINTEXT, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-rest",
       chatScope: "group", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: false,
     });
     check("disabled: a disabled row + no env ⇒ OFF (empty array)", resolveAllCompanionConfigs(db3, {}).length === 0);
@@ -280,15 +281,15 @@ try {
     const db5 = new Db(dbFile("p2f.db"));
     const TOKEN_DISTINCT_A = "8100000001:AAA-distinct-token-A-abcdefg";
     const TOKEN_DISTINCT_B = "8100000002:BBB-distinct-token-B-abcdefg";
-    db5.upsertCompanionConfig({ sessionId: "sess-A", botTokenBlob: encryptSecret(TOKEN_DISTINCT_A), channel: "telegram", allowedChatId: "chat-A", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: true });
-    db5.upsertCompanionConfig({ sessionId: "sess-B", botTokenBlob: encryptSecret(TOKEN_DISTINCT_B), channel: "telegram", allowedChatId: "chat-B", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: true });
+    db5.upsertCompanionConfig({ sessionId: "sess-A", botTokenBlob: encryptSecret(TOKEN_DISTINCT_A, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-A", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: true });
+    db5.upsertCompanionConfig({ sessionId: "sess-B", botTokenBlob: encryptSecret(TOKEN_DISTINCT_B, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-B", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: true });
     const warnBefore = logSink.filter((l) => /shares its Telegram bot token/.test(l)).length;
     const multi = resolveAllCompanionConfigs(db5, {});
     const warnAfter = logSink.filter((l) => /shares its Telegram bot token/.test(l)).length;
     check(">1-enabled (distinct tokens): resolves BOTH enabled rows (multi-companion runtime)", multi.length === 2 && multi.some((c) => c.sessionId === "sess-A") && multi.some((c) => c.sessionId === "sess-B"));
     check(">1-enabled (distinct tokens): emits NO shared-token warning (distinct tokens are first-class, not a misconfiguration)", warnAfter === warnBefore);
     // A single enabled row still resolves to exactly that one (no regression from the multi-row case).
-    db5.upsertCompanionConfig({ sessionId: "sess-B", botTokenBlob: encryptSecret(TOKEN_DISTINCT_B), channel: "telegram", allowedChatId: "chat-B", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: false });
+    db5.upsertCompanionConfig({ sessionId: "sess-B", botTokenBlob: encryptSecret(TOKEN_DISTINCT_B, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-B", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: false });
     const single = resolveAllCompanionConfigs(db5, {});
     check(">1-enabled: disabling one drops it — exactly the remaining enabled row resolves", single.length === 1 && single[0].sessionId === "sess-A");
     db5.close();
@@ -299,8 +300,8 @@ try {
     // created_at, rowid) and SKIP the rest with a clear diagnostic naming both sessions, instead of letting
     // the 2nd thrash forever on Telegram's HTTP 409.
     const db6 = new Db(dbFile("p2g.db"));
-    db6.upsertCompanionConfig({ sessionId: "sess-old", botTokenBlob: encryptSecret(PLAINTEXT), channel: "telegram", allowedChatId: "chat-old", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: true });
-    db6.upsertCompanionConfig({ sessionId: "sess-new", botTokenBlob: encryptSecret(PLAINTEXT), channel: "telegram", allowedChatId: "chat-new", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: true });
+    db6.upsertCompanionConfig({ sessionId: "sess-old", botTokenBlob: encryptSecret(PLAINTEXT, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-old", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: true });
+    db6.upsertCompanionConfig({ sessionId: "sess-new", botTokenBlob: encryptSecret(PLAINTEXT, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-new", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: true });
     const collideWarnBefore = logSink.filter((l) => /shares its Telegram bot token/.test(l)).length;
     const collided = resolveAllCompanionConfigs(db6, {});
     const collideWarnAfter = logSink.filter((l) => /shares its Telegram bot token/.test(l)).length;
@@ -308,7 +309,7 @@ try {
     check("same-token collision: emits exactly one diagnostic naming BOTH sessions", collideWarnAfter === collideWarnBefore + 1 && logSink.some((l) => l.includes("sess-old") && l.includes("sess-new") && /shares its Telegram bot token/.test(l)));
     check("same-token collision: the diagnostic never leaks the plaintext token", logSink.every((l) => !l.includes(PLAINTEXT)));
     // Once given a DISTINCT token, the previously-skipped session arms too (the guard is token-scoped only).
-    db6.upsertCompanionConfig({ sessionId: "sess-new", botTokenBlob: encryptSecret(TOKEN_DISTINCT_B), channel: "telegram", allowedChatId: "chat-new", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: true });
+    db6.upsertCompanionConfig({ sessionId: "sess-new", botTokenBlob: encryptSecret(TOKEN_DISTINCT_B, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-new", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: true });
     const distinctNow = resolveAllCompanionConfigs(db6, {});
     check("same-token collision: given a distinct token, BOTH sessions now arm", distinctNow.length === 2);
     db6.close();
@@ -330,8 +331,8 @@ try {
     db7.insertSession({ id: "sess-quiet", projectId: "p2h-proj", agentId: "p2h-agent", engineSessionId: "eng-sess-quiet", title: null, cwd: "p2h-proj", processState: "live", resumability: "resumable", busy: false, createdAt: p2hNow, lastActivity: p2hNow, lastError: null, role: "assistant" });
     db7.setContextCounters("sess-active", { ctxInputTokens: 10000, ctxTurns: 50 });
     db7.setContextCounters("sess-quiet", { ctxInputTokens: 200, ctxTurns: 1 });
-    db7.upsertCompanionConfig({ sessionId: "sess-active", botTokenBlob: encryptSecret(TOKEN_HOME_A), channel: "telegram", allowedChatId: "chat-active", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
-    db7.upsertCompanionConfig({ sessionId: "sess-quiet", botTokenBlob: encryptSecret(TOKEN_HOME_B), channel: "telegram", allowedChatId: "chat-quiet", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
+    db7.upsertCompanionConfig({ sessionId: "sess-active", botTokenBlob: encryptSecret(TOKEN_HOME_A, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-active", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
+    db7.upsertCompanionConfig({ sessionId: "sess-quiet", botTokenBlob: encryptSecret(TOKEN_HOME_B, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-quiet", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
     db7.setCompanionHome("sess-active", SHARED_HOME);
     db7.setCompanionHome("sess-quiet", SHARED_HOME);
     const homeWarnBefore = logSink.filter((l) => /resolves the same home/.test(l)).length;
@@ -368,8 +369,8 @@ try {
     db8.insertAgent({ id: "p2i-agent", projectId: "p2i-proj", name: "Companion", startupPrompt: "P", position: 0, profileId: null, endpoint: false, ioSchema: null });
     db8.insertSession({ id: "sess-newer", projectId: "p2i-proj", agentId: "p2i-agent", engineSessionId: "eng-sess-newer", title: null, cwd: "p2i-proj", processState: "live", resumability: "resumable", busy: false, createdAt: tNew, lastActivity: tNew, lastError: null, role: "assistant" });
     db8.insertSession({ id: "sess-older", projectId: "p2i-proj", agentId: "p2i-agent", engineSessionId: "eng-sess-older", title: null, cwd: "p2i-proj", processState: "live", resumability: "resumable", busy: false, createdAt: tOld, lastActivity: tOld, lastError: null, role: "assistant" });
-    db8.upsertCompanionConfig({ sessionId: "sess-newer", botTokenBlob: encryptSecret(TOKEN_HOME_A), channel: "telegram", allowedChatId: "chat-newer", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
-    db8.upsertCompanionConfig({ sessionId: "sess-older", botTokenBlob: encryptSecret(TOKEN_HOME_B), channel: "telegram", allowedChatId: "chat-older", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
+    db8.upsertCompanionConfig({ sessionId: "sess-newer", botTokenBlob: encryptSecret(TOKEN_HOME_A, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-newer", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
+    db8.upsertCompanionConfig({ sessionId: "sess-older", botTokenBlob: encryptSecret(TOKEN_HOME_B, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-older", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
     db8.setCompanionHome("sess-newer", SHARED_HOME);
     db8.setCompanionHome("sess-older", SHARED_HOME);
     const tieBroken = resolveAllCompanionConfigs(db8, {});
@@ -403,8 +404,8 @@ try {
     db9.insertSession({ id: "sess-live-quiet", projectId: "p2j-proj", agentId: "p2j-agent", engineSessionId: "eng-sess-live-quiet", title: null, cwd: "p2j-proj", processState: "live", resumability: "resumable", busy: false, createdAt: p2jNow, lastActivity: p2jNow, lastError: null, role: "assistant" });
     db9.setContextCounters("sess-dead-active", { ctxInputTokens: 50000, ctxTurns: 99 });
     db9.setContextCounters("sess-live-quiet", { ctxInputTokens: 200, ctxTurns: 2 });
-    db9.upsertCompanionConfig({ sessionId: "sess-dead-active", botTokenBlob: encryptSecret(TOKEN_DEAD_A1), channel: "telegram", allowedChatId: "chat-dead-active", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
-    db9.upsertCompanionConfig({ sessionId: "sess-live-quiet", botTokenBlob: encryptSecret(TOKEN_DEAD_A2), channel: "telegram", allowedChatId: "chat-live-quiet", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
+    db9.upsertCompanionConfig({ sessionId: "sess-dead-active", botTokenBlob: encryptSecret(TOKEN_DEAD_A1, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-dead-active", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
+    db9.upsertCompanionConfig({ sessionId: "sess-live-quiet", botTokenBlob: encryptSecret(TOKEN_DEAD_A2, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-live-quiet", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
     db9.setCompanionHome("sess-dead-active", HOME_CTXTURNS_CASE);
     db9.setCompanionHome("sess-live-quiet", HOME_CTXTURNS_CASE);
     // Now kill it: exited + archived, config row's `enabled` left untouched (mirrors index.ts's onExit).
@@ -415,8 +416,8 @@ try {
     // must NOT suppress the live, newer sibling on the tie-break either.
     db9.insertSession({ id: "sess-dead-older", projectId: "p2j-proj", agentId: "p2j-agent", engineSessionId: "eng-sess-dead-older", title: null, cwd: "p2j-proj", processState: "live", resumability: "resumable", busy: false, createdAt: p2jOld, lastActivity: p2jOld, lastError: null, role: "assistant" });
     db9.insertSession({ id: "sess-live-newer", projectId: "p2j-proj", agentId: "p2j-agent", engineSessionId: "eng-sess-live-newer", title: null, cwd: "p2j-proj", processState: "live", resumability: "resumable", busy: false, createdAt: p2jNow, lastActivity: p2jNow, lastError: null, role: "assistant" });
-    db9.upsertCompanionConfig({ sessionId: "sess-dead-older", botTokenBlob: encryptSecret(TOKEN_DEAD_B1), channel: "telegram", allowedChatId: "chat-dead-older", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
-    db9.upsertCompanionConfig({ sessionId: "sess-live-newer", botTokenBlob: encryptSecret(TOKEN_DEAD_B2), channel: "telegram", allowedChatId: "chat-live-newer", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
+    db9.upsertCompanionConfig({ sessionId: "sess-dead-older", botTokenBlob: encryptSecret(TOKEN_DEAD_B1, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-dead-older", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
+    db9.upsertCompanionConfig({ sessionId: "sess-live-newer", botTokenBlob: encryptSecret(TOKEN_DEAD_B2, NO_SEALED_ROWS), channel: "telegram", allowedChatId: "chat-live-newer", chatScope: "dm", heartbeatIntervalMinutes: 360, heartbeatPrompt: null, enabled: true });
     db9.setCompanionHome("sess-dead-older", HOME_TIEBREAK_CASE);
     db9.setCompanionHome("sess-live-newer", HOME_TIEBREAK_CASE);
     db9.setProcessState("sess-dead-older", "exited");

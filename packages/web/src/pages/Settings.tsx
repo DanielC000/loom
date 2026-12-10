@@ -53,6 +53,7 @@ import {
   UNIT_MS, msFromUnit, msInUnit, msRangeError, msRangeErrors, msRangeHint, msStr, type Unit,
 } from "../lib/msUnits";
 import { HostsPanel, ProjectHostsPanel } from "../components/hosts";
+import { ReenterBadge, SecretKeyPanel, useReenterIds, useSecretKeyStatus } from "../components/secretKey";
 import { MergeGateCadencePanel, MergeGateStrip, CommitMessagePanel, cadenceDraftFrom, type CadenceDraft } from "../components/mergeGate";
 import { ReleasedSkillsPanel } from "../components/releasedSkills";
 // The project lifecycle controls (rename / vaultPath / reference repos / registered repos / archive /
@@ -150,6 +151,11 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
   // Owner-controlled encrypted credential store (agent-tooling epic, P1) — daemon-global, like the
   // tuning above. HUMAN-only; there is no agent-facing surface in this phase.
   { key: "connections", label: "Connections", scope: "workspace", render: () => <ConnectionsPanel /> },
+
+  // The key that seals every stored secret above (card 6ad95cfe): status, restore-first steps, and the
+  // human-only type-to-confirm "Start a fresh key". WORKSPACE: `GET /api/secret-key` is daemon-global.
+  // Directly below Connections, whose rows it explains.
+  { key: "secret-key", label: "Secret key", scope: "workspace", render: () => <SecretKeyPanel /> },
 
   // Compute hosts (card 0e742b2a): ssh machines that run a project's gate. HUMAN-only REST; per-project enablement is under Merge gate.
   { key: "hosts", label: "Hosts", scope: "workspace", render: () => <HostsPanel /> },
@@ -287,12 +293,21 @@ function SettingsIndex({ sections }: { sections: SettingsSection[] }) {
                 setCurrent(s.key);
               }}>
               {s.label}
+              {s.key === "secret-key" && <SecretKeyIndexDot />}
             </button>
           </li>
         ))}
       </ul>
     </nav>
   );
+}
+
+// The in-page index's flag on "Secret key" while the key is missing or unreadable (card 6ad95cfe).
+function SecretKeyIndexDot() {
+  const { data } = useSecretKeyStatus();
+  if (!data || data.state === "present") return null;
+  return <span aria-label="needs attention" data-testid="settings-index-secret-key-dot"
+    style={{ display: "inline-block", width: 6, height: 6, borderRadius: radius.pill, background: color.danger, marginLeft: 6, verticalAlign: "middle" }} />;
 }
 
 // The theme (lib/themePref.ts).
@@ -2423,7 +2438,9 @@ function ConnectionsPanel() {
   const allAgentsForBound = useAllAgents();
   const boundConnectionIds = new Set((allAgentsForBound.data ?? []).flatMap((a) => a.connections ?? []));
 
-  const invalidate = () => qc.invalidateQueries({ queryKey: ["connections"] });
+  // A re-saved secret clears its own "re-enter" flag (derived by the daemon), so re-read the key status too.
+  const invalidate = () => { void qc.invalidateQueries({ queryKey: ["connections"] }); void qc.invalidateQueries({ queryKey: ["secretKey"] }); };
+  const reenterIds = useReenterIds();
   const create = useMutation({
     meta: { inlineError: true },
     mutationFn: (b: { name: string; host: string; authScheme: ConnectionAuthScheme; secret: string; projectId: string | null; allowPlainHttp?: boolean; apiKeyHeader?: string }) => api.createConnection(b),
@@ -2524,6 +2541,7 @@ function ConnectionsPanel() {
                 {/* Scope is identity, not liveness: a project name or "Global", both neutral. */}
                 <Badge tone="muted">{c.projectId ? projectName(c.projectId) : "Global"}</Badge>
                 {c.autoProvisioned && <Badge tone="muted">Auto-provisioned</Badge>}
+                <ReenterBadge id={c.id} ids={reenterIds} />
                 {/* A stored host the current validator refuses (e.g. a scheme/port/path pasted into it): this
                     connection can never resolve, so say so instead of letting it read as bound-and-fine. */}
                 {c.invalidHost && <Badge tone="attn" title={c.invalidHostReason} data-testid="connection-invalid-host">Invalid host</Badge>}

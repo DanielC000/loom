@@ -4635,6 +4635,44 @@ export interface Question {
   attachments: QuestionAttachment[];
 }
 
+/** Card 6ad95cfe — one stored secret as the human-only Settings → Secret key read lists it. Never carries
+ *  ciphertext or plaintext. `kind:"delivered"` also covers an answered credential request whose secret was
+ *  never copied into a delivered credential (folded in, never listed twice). */
+export interface SecretKeyRowStatus {
+  kind: "connection" | "webhook" | "companion" | "delivered";
+  id: string;
+  name: string;
+  projectId: string | null;
+  projectName: string | null;
+  /** A revoked delivered credential: still stored (sealed), but never delivered and never re-entered. */
+  revoked: boolean;
+  /** Something still READS this secret, so losing its key means re-entering it: every connection,
+   *  webhook and companion token, and only the EFFECTIVE delivered credential per env var. False for a
+   *  revoked or superseded credential and for a credential request's own copy (kept as history). The ONE
+   *  server-side answer to "will need re-entering": the UI counts this set before a fresh key starts, and
+   *  `reenter` is only ever true for a row that is also `reenterable`. */
+  reenterable: boolean;
+  /** The key is present and this row will NOT decrypt under it: it must be saved again ("re-enter").
+   *  DERIVED at read time, never stored — so it clears by itself on a re-save or if the original key
+   *  returns. Always false while the key is missing or unreadable. */
+  reenter: boolean;
+}
+
+/** Card 6ad95cfe — `GET /api/secret-key`. Names the key file only as `<LOOM_HOME>/secret.key`; never a
+ *  resolved path. */
+export interface SecretKeyStatus {
+  state: "present" | "missing" | "unreadable";
+  /** Path-free reason when `state` is "unreadable" (wrong length / I/O), else null. */
+  reason: string | null;
+  file: string;
+  checkedAt: string;
+  /** When the owner last started a fresh key (human-only action), else null. */
+  freshKeyStartedAt: string | null;
+  rows: SecretKeyRowStatus[];
+  /** The fresh-key action is available: the key is missing AND sealed rows exist. */
+  canStartFresh: boolean;
+}
+
 /**
  * Card af08f7e8 — a `delivered_credentials` row, the DELIVERY record for a sessionEnv-delivered credential
  * (card 82b22817), deliberately decoupled from the `questions` row that asked for it: `questions.session_id`

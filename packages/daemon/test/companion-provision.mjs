@@ -1,4 +1,5 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Loom Companion — the one-shot human-only PROVISION endpoint (card cbc9fa68): POST /api/companion/provision.
 // Fully hermetic: a REAL Db on a temp LOOM_HOME + the REAL envelope key file, the REAL SessionService driven
 // against a FAKE pty (PtyHost.createPty() seam — NO real claude), the REAL CompanionController with an INJECTED
@@ -253,7 +254,7 @@ try {
 
     // (4b) a MANUALLY-bound pre-existing session (provisioned:false) → delete does NOT retire it.
     const manualSid = rig.svc.startNew(rig.companionAgentId).id; // a real, human-owned session
-    rig.db.upsertCompanionConfig({ sessionId: manualSid, botTokenBlob: encryptSecret(TOKEN), channel: TELEGRAM, allowedChatId: "chat-m", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: true }); // no `provisioned` ⇒ false
+    rig.db.upsertCompanionConfig({ sessionId: manualSid, botTokenBlob: encryptSecret(TOKEN, NO_SEALED_ROWS), channel: TELEGRAM, allowedChatId: "chat-m", chatScope: "dm", heartbeatIntervalMinutes: 0, heartbeatPrompt: null, enabled: true }); // no `provisioned` ⇒ false
     check("provenance(4b): the manual config row is provisioned:false", rig.db.getCompanionConfig(manualSid)?.provisioned === false);
     rig.stopped.length = 0;
     const delM = await rig.app.inject({ method: "DELETE", url: `/api/companion/config/${manualSid}` });
@@ -537,6 +538,40 @@ try {
     check("(8) a session was spawned on the bundled Companion agent despite the rename", rig.spawned.length === 1);
     const sid = rig.spawned[0];
     check("(8) the spawned session is bound to the SAME companion agent", rig.db.getSession(sid)?.agentId === rig.companionAgentId);
+  }
+
+  // (9) card 6ad95cfe — a KEY-MISSING host with a sealed row: provision seals the token BEFORE minting a clone
+  // or spawning, so the refusal (409 SECRET_KEY_MISSING) leaves nothing to roll back; a config edit is refused
+  // the same way and the stored blob is untouched. Neither creates a key file.
+  {
+    const rig = await makeRig("p9.db"); rigs.push(rig);
+    const { SECRET_KEY_PATH } = await import("../dist/paths.js");
+    const home = rig.db.getReservedProjectByName(SETUP_PROJECT_NAME);
+    const first = await rig.app.inject({ method: "POST", url: "/api/companion/provision", payload: { botToken: TOKEN, allowedChatId: "970970009" } });
+    check("keymissing(9): setup — a telegram companion provisions (its token is a sealed row)", first.statusCode === 201 && rig.db.hasSealedSecretRows());
+    const firstSid = JSON.parse(first.payload).sessionId;
+    const savedKey = fs.readFileSync(SECRET_KEY_PATH);
+    fs.rmSync(SECRET_KEY_PATH);
+    try {
+      const agentsBefore = rig.db.listAgents(home.id).length;
+      const sessionsBefore = rig.spawned.length;
+      const configsBefore = rig.db.listCompanionConfigs().length;
+      // A 2nd provision WOULD clone (the default agent already has an enabled companion) and seal a new token.
+      const second = await rig.app.inject({ method: "POST", url: "/api/companion/provision", payload: { botToken: "8222222222:AAanother-token", allowedChatId: "970970010" } });
+      const sb = JSON.parse(second.payload);
+      check("keymissing(9): provision on a key-missing host → 409 SECRET_KEY_MISSING", second.statusCode === 409 && sb.code === "SECRET_KEY_MISSING" && /original secret\.key/.test(sb.error));
+      check("keymissing(9): NO agent/clone row was minted", rig.db.listAgents(home.id).length === agentsBefore);
+      check("keymissing(9): NO session spawned and NO config written", rig.spawned.length === sessionsBefore && rig.db.listCompanionConfigs().length === configsBefore);
+      check("keymissing(9): NO key file was created", !fs.existsSync(SECRET_KEY_PATH));
+      check("keymissing(9): the refusal names no path", !second.payload.includes(tmpHome));
+      // A config edit that re-seals a new token is refused the same way.
+      const blobBefore = rig.db.getCompanionConfig(firstSid)?.botTokenBlob;
+      const put = await rig.app.inject({ method: "PUT", url: `/api/companion/config/${firstSid}`, payload: { botToken: "8333333333:AAedited-token" } });
+      check("keymissing(9): PUT /api/companion/config/:sessionId with a new token → 409 SECRET_KEY_MISSING", put.statusCode === 409 && JSON.parse(put.payload).code === "SECRET_KEY_MISSING");
+      check("keymissing(9): the stored token blob is untouched and no key file appeared", rig.db.getCompanionConfig(firstSid)?.botTokenBlob === blobBefore && !fs.existsSync(SECRET_KEY_PATH));
+    } finally {
+      fs.writeFileSync(SECRET_KEY_PATH, savedKey);
+    }
   }
 } finally {
   for (const r of rigs) { try { await r.app.close(); } catch { /* ignore */ } try { r.db.close(); } catch { /* ignore */ } }

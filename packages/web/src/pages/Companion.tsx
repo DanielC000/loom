@@ -27,6 +27,7 @@ import { TerminalCard } from "../components/TerminalCard";
 import { IN_APP_CHANNEL, isArmedInApp } from "../lib/companionChat";
 import { color, font, radius, wash, fs } from "../theme";
 import { errorText } from "../lib/loopbackCredential";
+import { ReenterBadge, useReenterIds } from "../components/secretKey";
 
 // Loom Companion management (Companion epic Phase 3). The HUMAN-only cockpit surface over the loopback
 // companion REST: create/configure a companion (masked bot token, cadence, home, enabled), manage its
@@ -124,6 +125,8 @@ export default function Companion() {
     // companion delete that retires its provisioned session change that list too — invalidate it
     // alongside the two above so either action's result disappears from the page without a manual reload.
     qc.invalidateQueries({ queryKey: ["allSessions"] });
+    // A re-entered bot token clears its derived "re-enter" flag (card 6ad95cfe).
+    qc.invalidateQueries({ queryKey: ["secretKey"] });
   };
 
   // Which companion is in focus, and whether the "New companion" create form is open OVER the current one.
@@ -913,6 +916,7 @@ function ConfigSection({ companion, onChanged, createLabel = "Configure" }: {
   createLabel?: string;
 }) {
   const cfg = companion.config;
+  const reenterIds = useReenterIds();
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<CompanionConfigForm>(() => (cfg ? formFromMasked(cfg) : emptyConfigForm(companion.sessionId)));
   const [localErr, setLocalErr] = useState<string | null>(null);
@@ -973,6 +977,7 @@ function ConfigSection({ companion, onChanged, createLabel = "Configure" }: {
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
             <Chip label="name" value={cfg.name || "unnamed"} tone={cfg.name ? undefined : "muted"} />
             <Chip label="token" value={maskedToken(cfg)} />
+            <ReenterBadge id={companion.sessionId} ids={reenterIds} />
             <Chip label="channel" value={cfg.channel} tone="muted" />
             <Chip label="initial scope" value={cfg.chatScope} />
             <Chip label="initial chat" value={cfg.allowedChatId} />

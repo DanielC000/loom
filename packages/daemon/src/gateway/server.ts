@@ -67,7 +67,8 @@ import { sshApprovalAnswerNudge, sshApprovalConnectionId, sshApprovalNudgeTarget
 import { performSshExec } from "../connections/sshExec.js";
 import { isSshApprovalAction } from "../mcp/questionTool.js";
 import { listCapabilitySummaries, createCapabilityDef, deleteCapabilityDef, getCapabilityProvisionStatus, resolveCapabilityServer, updateCapabilityDefPassEnv, requirePassEnvKey, resetCapabilityProvisionStatus } from "../capabilities/registry.js";
-import { encryptSecret, decryptSecret } from "../keys/envelope.js";
+import { encryptSecret, decryptSecret, SecretKeyFileError, SecretKeyMissingError } from "../keys/envelope.js";
+import { readSecretKeyStatus, startFreshKey } from "../keys/secretKeyStatus.js";
 import { validateProjectConfigOverride, validatePlatformConfigOverride, validatePlatformConfigPatch, validateColumnLayout, validateColumnOrder, mergeConfigOverride, unsetConfigPath, findConfigPatchUnsetCollisions } from "../mcp/platform.js";
 import { setProjectConfigSafe } from "../tasks/columns.js";
 import type { OrchestrationControl } from "../orchestration/control.js";
@@ -1913,11 +1914,23 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // Validate + merge a config body against any existing row, returning either an error string (→ 400) or the
   // resolved upsert input (token encrypted). `requireCreateFields` is true for POST-create/PUT where the
   // full record must be present; on update the caller keeps existing values for omitted fields.
+  // Card 6ad95cfe: an encrypt the envelope REFUSED — the secret key file is missing while sealed rows exist
+  // (it won't mint a key over them), or the key file can't be read or created. 409 with a stable `code` and the error's
+  // own path-free message, so the UI can say "restore the original secret.key" rather than a generic fault.
+  const secretKeyRefusal = (err: unknown): { status: 409; body: { error: string; code: string } } | null => {
+    if (err instanceof SecretKeyMissingError) return { status: 409, body: { error: err.message, code: err.code } };
+    if (err instanceof SecretKeyFileError) return { status: 409, body: { error: err.message, code: err.unwritable ? "SECRET_KEY_UNWRITABLE" : "SECRET_KEY_UNREADABLE" } };
+    return null;
+  };
+  const sendSecretKeyRefusal = (reply: FastifyReply, err: unknown): FastifyReply | null => {
+    const r = secretKeyRefusal(err);
+    return r ? reply.code(r.status).send(r.body) : null;
+  };
   const buildCompanionUpsert = (
     body: Record<string, unknown>,
     sessionId: string,
     existing: import("../db.js").CompanionConfigRow | undefined,
-  ): { error: string } | {
+  ): { error: string; status?: number; code?: string } | {
     sessionId: string; botTokenBlob: string; channel: string; allowedChatId: string;
     chatScope: "dm" | "group"; heartbeatIntervalMinutes: number; heartbeatPrompt: string | null; enabled: boolean;
     name?: string;
@@ -1925,7 +1938,13 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     // Bot token: required to CREATE (no existing row); on update, an omitted token keeps the stored blob.
     let botTokenBlob: string;
     if (isNonBlankStr(body.botToken, COMPANION_TOKEN_MAX)) {
-      botTokenBlob = encryptSecret(body.botToken.trim());
+      try {
+        botTokenBlob = encryptSecret(body.botToken.trim(), deps.db);
+      } catch (err) {
+        const r = secretKeyRefusal(err);
+        if (!r) throw err;
+        return { error: r.body.error, status: r.status, code: r.body.code };
+      }
     } else if (body.botToken !== undefined && body.botToken !== null) {
       return { error: `botToken must be a non-empty string of at most ${COMPANION_TOKEN_MAX} characters` };
     } else if (existing) {
@@ -2060,7 +2079,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     if (!roleCheck.ok) return reply.code(roleCheck.code).send({ error: roleCheck.error });
     const existing = deps.db.getCompanionConfig(sessionId);
     const built = buildCompanionUpsert(b, sessionId, existing);
-    if ("error" in built) return reply.code(400).send({ error: built.error });
+    if ("error" in built) return reply.code(built.status ?? 400).send({ error: built.error, ...(built.code ? { code: built.code } : {}) });
     const tokenErr = checkTokenCollision(built);
     if (tokenErr) return reply.code(409).send({ error: tokenErr });
     const homeErr = applyHomeIfPresent(b, sessionId);
@@ -2075,7 +2094,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     if (!existing) return reply.code(404).send({ error: "no companion config for that session" });
     const b = (req.body ?? {}) as Record<string, unknown>;
     const built = buildCompanionUpsert(b, sessionId, existing);
-    if ("error" in built) return reply.code(400).send({ error: built.error });
+    if ("error" in built) return reply.code(built.status ?? 400).send({ error: built.error, ...(built.code ? { code: built.code } : {}) });
     const tokenErr = checkTokenCollision(built);
     if (tokenErr) return reply.code(409).send({ error: tokenErr });
     const homeErr = applyHomeIfPresent(b, sessionId);
@@ -2273,6 +2292,18 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       home = { channel: homeChannel, chatId: homeChatId };
     }
 
+    // Card 6ad95cfe: seal the token BEFORE minting a clone or spawning, so a key-missing refusal leaves
+    // nothing to roll back.
+    let provisionTokenBlob = "";
+    if (botToken) {
+      try {
+        provisionTokenBlob = encryptSecret(botToken, deps.db);
+      } catch (err) {
+        if (sendSecretKeyRefusal(reply, err)) return;
+        throw err;
+      }
+    }
+
     // Mint the DEFERRED clone now — every pre-spawn guard above has passed, so this insert and the session
     // spawn below live on the SAME guarded/rollback path (no orphan agent on a later spawn/post-spawn
     // failure — see the two rollback sites below). An unnamed clone gets a distinguishing numeric-suffixed
@@ -2321,7 +2352,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       // (b) config row bound to the NEW session — token encrypted IF given, else empty blob (no token stored).
       const row = deps.db.upsertCompanionConfig({
         sessionId,
-        botTokenBlob: botToken ? encryptSecret(botToken) : "",
+        botTokenBlob: provisionTokenBlob,
         channel: botToken ? channel : IN_APP_CHANNEL,
         allowedChatId,
         chatScope: "dm",
@@ -2928,6 +2959,19 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     const autoIds = new Set(deps.db.listAutoProvisionedConnectionIds());
     return listConnections(deps.db).map((c) => ({ ...c, autoProvisioned: autoIds.has(c.id) }));
   });
+  // --- Settings → Secret key (card 6ad95cfe). HUMAN-ONLY loopback REST, NOT an MCP tool (no router
+  // registers either route) — the same posture as Disk Reclaim's `POST /api/worktrees/reclaim-node-modules`.
+  // GET lists sealed rows by name with a DERIVED `reenter` flag; never ciphertext, never a resolved path.
+  // POST /fresh is a non-GET /api write, so the loopback bearer guard covers it, and it is Tier 0 (absent
+  // from trust-tier.ts's allowlists). It re-checks the typed phrase, creates a key ONLY when none exists,
+  // and deletes nothing.
+  app.get("/api/secret-key", async () => readSecretKeyStatus(deps.db));
+  app.post("/api/secret-key/fresh", async (req, reply) => {
+    const b = (req.body ?? {}) as { confirm?: unknown };
+    const r = startFreshKey(deps.db, b.confirm);
+    if (r.ok) return reply.code(200).send(r.status);
+    return reply.code(r.code === "CONFIRM_MISMATCH" ? 400 : 409).send({ error: r.error, code: r.code });
+  });
   app.post("/api/connections", async (req, reply) => {
     const b = (req.body ?? {}) as Record<string, unknown>;
     if (typeof b.name !== "string" || typeof b.host !== "string" || typeof b.secret !== "string") {
@@ -2944,6 +2988,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       const created = createConnection(deps.db, { name: b.name, host: b.host, authScheme: b.authScheme, secret: b.secret, projectId: scope.projectId, allowPlainHttp: b.allowPlainHttp as boolean | undefined, apiKeyHeader: b.apiKeyHeader as string | null | undefined });
       return reply.code(201).send(created);
     } catch (err) {
+      if (sendSecretKeyRefusal(reply, err)) return;
       if (err instanceof ConnectionInputError) return reply.code(err.status).send({ error: err.message });
       return reply.code(400).send({ error: (err as Error).message });
     }
@@ -2952,6 +2997,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // the Platform Lead's tools reuse the SAME hosts/store.ts functions, so the rules cannot diverge. A host's key never appears in
   // a response: create returns the daemon-generated PUBLIC line only (an existing private key may be supplied here, by the UI).
   const sendHostError = (reply: FastifyReply, err: unknown) => {
+    if (sendSecretKeyRefusal(reply, err)) return reply;
     if (err instanceof HostInputError) return reply.code(err.status).send({ error: err.message });
     return reply.code(400).send({ error: (err as Error).message });
   };
@@ -3007,6 +3053,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // `secretRotated` only. A change is read at the NEXT use (next authenticated_request/ssh_exec call; next
   // spawn for codexProvider/capability env), never inside an already-built spawn environment.
   const sendConnectionEditError = (reply: FastifyReply, err: unknown) => {
+    if (sendSecretKeyRefusal(reply, err)) return reply;
     if (err instanceof ConnectionInputError) return reply.code(err.status).send({ error: err.message });
     return sendSshConnectionError(reply, err, "update");
   };
@@ -3044,6 +3091,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // naming the secret-key path, sqlite faults) is a server fault -> fixed 500. Only the error's NAME is
   // logged server-side — never its message (which can carry a path) and never any request/key material.
   const sendSshConnectionError = (reply: FastifyReply, err: unknown, op: "create" | "update") => {
+    if (sendSecretKeyRefusal(reply, err)) return reply;
     if (err instanceof SshConnectionInputError) return reply.code(400).send({ error: err.message });
     if (err instanceof ConnectionInputError) return reply.code(err.status).send({ error: err.message });
     console.error(`[gateway] ssh connection ${op} failed (server fault): ${err instanceof Error ? err.name : typeof err}`);
@@ -3235,6 +3283,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       });
       return reply.code(201).send(created);
     } catch (err) {
+      if (sendSecretKeyRefusal(reply, err)) return;
       if (err instanceof ConnectionInputError) return reply.code(err.status).send({ error: err.message });
       return reply.code(400).send({ error: (err as Error).message });
     }
@@ -3297,8 +3346,13 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     let bundle;
     try {
       bundle = getOAuthTokenBundle(deps.db, pending.connectionId);
-    } catch {
-      return reply.code(500).send(oauthHtmlPage("This connection's stored credentials could not be read. Revoke and re-register it."));
+    } catch (err) {
+      // Card 6ad95cfe: a missing key must never steer the owner into revoke/re-register (that re-encrypts
+      // under a NEW key and strands every other stored secret) — restore the original key first.
+      if (err instanceof SecretKeyMissingError) {
+        return reply.code(500).send(oauthHtmlPage("Loom can't read this connection's stored credentials because its secret key file is missing. Put the original secret.key back in your Loom home folder, then start the consent again from Loom Settings → Connections. Don't revoke or re-register this connection yet."));
+      }
+      return reply.code(500).send(oauthHtmlPage("This connection's stored credentials are damaged and can't be read. Revoke and re-register it in Loom Settings → Connections."));
     }
     if (!bundle) {
       return reply.code(404).send(oauthHtmlPage("The connection for this consent no longer exists."));
@@ -3592,6 +3646,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       });
       return reply.code(201).send(created);
     } catch (err) {
+      if (sendSecretKeyRefusal(reply, err)) return;
       return reply.code(400).send({ error: (err as Error).message });
     }
   });
@@ -4176,7 +4231,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
         }
         deps.db.upsertCompanionConfig({
           sessionId: c.sessionId,
-          botTokenBlob: typeof c.botToken === "string" && c.botToken ? encryptSecret(c.botToken) : "",
+          botTokenBlob: typeof c.botToken === "string" && c.botToken ? encryptSecret(c.botToken, deps.db) : "",
           channel: c.channel ?? IN_APP_CHANNEL,
           allowedChatId: c.allowedChatId ?? "",
           chatScope: c.chatScope ?? "dm",
@@ -7621,6 +7676,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
           const connection = provisionConnection(deps.db, { name: target.connection.name, host: target.connection.host, secret });
           provision = { connectionId: connection.id, bindingState: target.binding ? "pending" : "none" };
         } catch (e) {
+          if (sendSecretKeyRefusal(reply, e)) return;
           return reply.code(400).send({ error: `credential provisioning failed: ${(e as Error).message}` });
         }
       }
@@ -7628,8 +7684,18 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       // this secret — deliberately pass secretBlob:null rather than ALSO encrypting it onto the question
       // row (no new at-rest location). Without a provisionTarget, behavior is byte-identical to before this
       // card: the question's own secret_blob is the only copy, exactly as today.
+      // Card 6ad95cfe: seal first; a key-missing refusal leaves the request 'pending' (nothing written).
+      let secretBlob: string | null = null;
+      if (!provision) {
+        try {
+          secretBlob = encryptSecret(secret, deps.db);
+        } catch (err) {
+          if (sendSecretKeyRefusal(reply, err)) return;
+          throw err;
+        }
+      }
       updated = deps.db.answerCredentialQuestion(id, {
-        secretBlob: provision ? null : encryptSecret(secret),
+        secretBlob,
         answeredAt,
         provision,
       });

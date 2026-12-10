@@ -10,7 +10,7 @@ needed a manual overwrite). This record closes only the DECRYPT-triggered mint; 
 
 - `decryptSecret` loads the key with `loadKeyForDecrypt`: an absent key file throws the exported
   `SecretKeyMissingError` (`code: "SECRET_KEY_MISSING"`) and leaves no file behind.
-- Only `encryptSecret` may create the key. `loadOrCreateKey` is unchanged (never rewrites an existing key).
+- Only `encryptSecret` may create the key, and it never rewrites an existing one. Since card 6ad95cfe it also refuses to create one while any sealed row exists.
 - `SecretKeyMissingError` is distinct from a GCM auth failure, so a caller can say "key missing" rather than
   "blob corrupt". Its message carries no key material.
 - `keys/credentialSessionEnv.ts` drops the row with a log line naming the missing key, separate from the
@@ -26,14 +26,9 @@ No human-facing "credentials undeliverable: key missing" surface was added. The 
 wrong for a recoverable missing key: restoring `secret.key` must make the rows deliverable again. So this case
 is log-only; a visible notice needs a new non-sticky signal and likely new UI (follow-up card 832463ae).
 
-**The encrypt side is NOT fixed.** On a host restored from a DB backup, the FIRST ENCRYPT still creates a fresh
-key via `loadOrCreateKey`, while the restored rows stay sealed under the old one. Encrypt sites include
-connection/webhook create, answering a credential (`gateway/server.ts` ~:7632), a companion token edit, and
-OAuth consent/refresh. Follow-up card 6ad95cfe: encrypt refuses to mint a key while sealed rows exist.
-
-Two remediation texts are misleading on a key-missing host because they steer the user into exactly that
-encrypt: `hosts/doctor.ts:37` ("Re-create the host.") and the OAuth consent callback in `gateway/server.ts`
-~:3301 ("Revoke and re-register it."). Both are also covered by card 6ad95cfe.
+The encrypt-side hazard (the first encrypt on a restored host minting a fresh key over rows sealed under the old
+one) and the two remediation texts that steered the owner into it are closed by card 6ad95cfe; see
+`docs/decisions/6ad95cfe-encrypt-refuses-to-mint-a-key-over-sealed-rows.md`.
 
 ## Do not
 

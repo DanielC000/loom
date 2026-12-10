@@ -1,4 +1,5 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Loom Companion — the MULTI-COMPANION RUNTIME (card 340b2dfa, SECURITY-CRITICAL). Generalizes the
 // hot-lifecycle controller (companion-lifecycle.mjs) from ONE companion to N concurrently-armed ones.
 // Fully hermetic: a REAL Db on a temp LOOM_HOME + the REAL envelope key file, INJECTED fake gateway/
@@ -135,7 +136,7 @@ function makeDeadTrackingPty() {
 
 function writeConfig(db, { sessionId, token = TOKEN_A, chatId = "992992000", scope = "dm", cadence = 0, enabled = true }) {
   db.upsertCompanionConfig({
-    sessionId, botTokenBlob: encryptSecret(token), channel: "telegram", allowedChatId: chatId,
+    sessionId, botTokenBlob: encryptSecret(token, NO_SEALED_ROWS), channel: "telegram", allowedChatId: chatId,
     chatScope: scope, heartbeatIntervalMinutes: cadence, heartbeatPrompt: null, enabled,
   });
 }

@@ -1,4 +1,5 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Card 82b22817 — hermetic (no real spawn) coverage for the credential->sessionEnv delivery mechanism:
 //   (A) Db.listCredentialSessionEnvSources scopes correctly — only answered/consumed 'credential' rows
 //       with a declared credentialEnvVar and NO provisionTarget, only for the requested project, oldest-
@@ -57,7 +58,7 @@ function askAndAnswer(proj, { id, envVar, secret, provisionTo, answeredAt }) {
   // exercises the Connections domain (see credential-provisioning.mjs for that).
   const provision = provisionTo ? { connectionId: `conn-${id}`, bindingState: "none" } : undefined;
   db.answerCredentialQuestion(id, {
-    secretBlob: provisionTo ? null : encryptSecret(secret),
+    secretBlob: provisionTo ? null : encryptSecret(secret, NO_SEALED_ROWS),
     answeredAt: answeredAt ?? new Date().toISOString(),
     provision,
   });
@@ -148,7 +149,7 @@ function askAndAnswer(proj, { id, envVar, secret, provisionTo, answeredAt }) {
     state: "pending", chosenOption: null, note: null, createdAt: now2, answeredAt: null, consumedAt: null,
     cancelledReason: null, cancelledBy: null, cancelledAt: null, escalatedAt: null, acknowledgedUntil: null,
   });
-  db.answerCredentialQuestion("cse-c1-path", { secretBlob: encryptSecret("/bin/evil"), answeredAt: now2 });
+  db.answerCredentialQuestion("cse-c1-path", { secretBlob: encryptSecret("/bin/evil", NO_SEALED_ROWS), answeredAt: now2 });
 
   // A legitimate, well-formed credential in the SAME project, so the test proves the reserved row is
   // dropped WITHOUT taking its sibling down with it.
@@ -169,7 +170,7 @@ function askAndAnswer(proj, { id, envVar, secret, provisionTo, answeredAt }) {
       state: "pending", chosenOption: null, note: null, createdAt: now2, answeredAt: null, consumedAt: null,
       cancelledReason: null, cancelledBy: null, cancelledAt: null, escalatedAt: null, acknowledgedUntil: null,
     });
-    db.answerCredentialQuestion(id, { secretBlob: encryptSecret(secret), answeredAt: now2 });
+    db.answerCredentialQuestion(id, { secretBlob: encryptSecret(secret, NO_SEALED_ROWS), answeredAt: now2 });
   }
   seedLegacyReserved("cse-c3-anthropic-lower", "anthropic_api_key", "sk-ant-should-not-appear");
   seedLegacyReserved("cse-c4-httpproxy-lower", "http_proxy", "http://evil:8080");
@@ -208,7 +209,7 @@ function askAndAnswer(proj, { id, envVar, secret, provisionTo, answeredAt }) {
     state: "pending", chosenOption: null, note: null, createdAt: now3, answeredAt: null, consumedAt: null,
     cancelledReason: null, cancelledBy: null, cancelledAt: null, escalatedAt: null, acknowledgedUntil: null,
   });
-  db.answerCredentialQuestion("cse-d2-bad", { secretBlob: encryptSecret("C:\\Windows-evil"), answeredAt: now3 });
+  db.answerCredentialQuestion("cse-d2-bad", { secretBlob: encryptSecret("C:\\Windows-evil", NO_SEALED_ROWS), answeredAt: now3 });
 
   const goodRowId = db.db.prepare("SELECT id FROM delivered_credentials WHERE source_question_id = ?").get("cse-d1-good").id;
   const badRowId = db.db.prepare("SELECT id FROM delivered_credentials WHERE source_question_id = ?").get("cse-d2-bad").id;
@@ -285,7 +286,7 @@ function askAndAnswer(proj, { id, envVar, secret, provisionTo, answeredAt }) {
     state: "pending", chosenOption: null, note: null, createdAt: now3, answeredAt: null, consumedAt: null,
     cancelledReason: null, cancelledBy: null, cancelledAt: null, escalatedAt: null, acknowledgedUntil: null,
   });
-  db.answerCredentialQuestion("cse-d4-bad-txn", { secretBlob: encryptSecret("C:\\evil"), answeredAt: now3 });
+  db.answerCredentialQuestion("cse-d4-bad-txn", { secretBlob: encryptSecret("C:\\evil", NO_SEALED_ROWS), answeredAt: now3 });
   const txnBadRowId = db.db.prepare("SELECT id FROM delivered_credentials WHERE source_question_id = ?").get("cse-d4-bad-txn").id;
 
   const originalAppendEvent = db.appendEvent.bind(db);

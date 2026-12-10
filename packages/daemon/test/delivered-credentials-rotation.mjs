@@ -1,4 +1,5 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Code Review BLOCKER (post-af08f7e8) — hermetic DB-level coverage for the rotation fix, complementing the
 // REAL-spawn proof in test/credential-sessionenv-spawn.mjs's section (E) (that one proves the end-to-end
 // spawn behavior; this one pins the exact DB CONTRACT: `effective`/`shadowedBy` on DeliveredCredentialSummary,
@@ -64,7 +65,7 @@ function askAndAnswer(proj, { id, envVar, secret, answeredAt }) {
   );
   if ("error" in built) throw new Error(`unexpected buildQuestionAsk error: ${built.error}`);
   db.insertQuestion({ ...built.question, id });
-  db.answerCredentialQuestion(id, { secretBlob: encryptSecret(secret), answeredAt: answeredAt ?? new Date().toISOString() });
+  db.answerCredentialQuestion(id, { secretBlob: encryptSecret(secret, NO_SEALED_ROWS), answeredAt: answeredAt ?? new Date().toISOString() });
 }
 
 // ===== (A) a single answered credential is effective, unshadowed =====

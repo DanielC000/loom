@@ -1,4 +1,5 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Hermetic coverage for the Requests-object generalization (card 695ebab0): the durable, TYPED
 // {decision, input, permission, credential} object built on top of the original decision-inbox
 // (card 8701bdbb). Exercises the shared db.ts layer + mcp/questionTool.ts helpers directly (both
@@ -243,7 +244,7 @@ try {
     // Mirrors the REST answer route EXACTLY: encrypt here (the ONE human-only write boundary), then store
     // ONLY the ciphertext via answerCredentialQuestion — this test never lets the Db layer see plaintext
     // any differently than the real route would.
-    const secretBlob = encryptSecret(plaintext, keyPath);
+    const secretBlob = encryptSecret(plaintext, NO_SEALED_ROWS, keyPath);
     check("(D) the envelope ciphertext does not contain the plaintext substring", !secretBlob.includes(plaintext));
     const answered = db.answerCredentialQuestion(q.id, { secretBlob, answeredAt: new Date().toISOString() });
     check("(D) answerCredentialQuestion flips it to 'answered'", answered?.state === "answered");

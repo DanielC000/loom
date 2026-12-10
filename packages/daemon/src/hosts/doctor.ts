@@ -4,6 +4,7 @@
  * runner uses, and report only facts a human needs (never the key, never raw host identity beyond what they typed).
  */
 import type { Db } from "../db.js";
+import { SecretKeyFileError, SecretKeyMissingError } from "../keys/envelope.js";
 import { agentsGrantedConnection, sessionsPinnedToConnection } from "./store.js";
 import { HostSshError, HostLostError, openHostSession } from "./ssh-run.js";
 import { HostTargetError, prepareHost, resolveHostTarget } from "./remote-run.js";
@@ -34,7 +35,14 @@ export async function runDoctor(db: Db, host: ComputeHostRow, keyPath?: string):
   else add("connection-pinned-sessions", "PASS", "No non-archived session has the host's connection pinned.");
 
   let target;
-  try { target = resolveHostTarget(db, host, keyPath); } catch (e) { add("connection", "FAIL", (e as Error).message, "Re-create the host."); return finish(); }
+  // Card 6ad95cfe: a key fault must never be answered with "Re-create the host." — re-creating encrypts a
+  // new ssh key, which on a key-missing host mints a NEW secret key and strands every stored secret.
+  try { target = resolveHostTarget(db, host, keyPath); } catch (e) {
+    if (e instanceof SecretKeyMissingError) add("connection", "FAIL", "Can't read this host's connection: the secret key file is missing.", "Put the original secret.key back at <LOOM_HOME>/secret.key, then run Doctor again. Don't re-create the host: it can't be saved until the key is back.");
+    else if (e instanceof SecretKeyFileError) add("connection", "FAIL", `Can't read this host's connection: ${e.message}`, "Put the original secret.key back at <LOOM_HOME>/secret.key, then run Doctor again.");
+    else add("connection", "FAIL", (e as Error).message, "Re-create the host.");
+    return finish();
+  }
   let session;
   try { session = await openHostSession(target, { connectTimeoutMs: 15_000 }); } catch (e) {
     const kind = e instanceof HostSshError ? e.kind : "connection-failed";

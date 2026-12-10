@@ -1,4 +1,5 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
+const NO_SEALED_ROWS = { hasSealedSecretRows: () => false }; // card 6ad95cfe: encryptSecret's required sealed-row probe (these fixtures do not exercise the mint guard)
 // Card 988bb585: surface a task's connected Requests to agents working that task, and add a
 // NON-consuming task-scoped request read pair. HERMETIC, claude-free — a REAL Db + the REAL
 // TaskMcpRouter/OrchestrationMcpRouter over in-process MCP InMemoryTransports, no real claude/network/daemon.
@@ -149,7 +150,7 @@ try {
   const credAsk = await ask({ type: "credential", title: "Need the Stripe key", body: "for billing", envVar: "STRIPE_API_KEY", taskId: T });
   const credPending = await tCall("task_request_get", { id: credAsk.questionId });
   check("(D) a PENDING credential reads ack:null (not yet provided)", credPending.ack === null && credPending.state === "pending");
-  const secretBlob = encryptSecret(plaintext, keyPath);
+  const secretBlob = encryptSecret(plaintext, NO_SEALED_ROWS, keyPath);
   db.answerCredentialQuestion(credAsk.questionId, { secretBlob, answeredAt: new Date().toISOString() });
   const credAnswered = await tCall("task_request_get", { id: credAsk.questionId });
   check("(D) an ANSWERED credential surfaces a non-empty `ack` string", typeof credAnswered.ack === "string" && credAnswered.ack.length > 0);

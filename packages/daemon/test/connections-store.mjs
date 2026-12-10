@@ -14,6 +14,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //   4. HUMAN-ONLY: no MCP tool (setup / orchestration manager+worker+assistant / platform, each checked by
 //      a live buildServer()+listTools() scan) exposes a connection tool, name, or description.
 // Run: 1) build (turbo builds shared first), 2) node test/connections-store.mjs
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -93,9 +94,15 @@ try {
     // A second create with a DIFFERENT key path (test seam) uses a distinct key, proving the envelope's
     // keyPath parameter is genuinely threaded through (swappable-backend seam, not hardcoded).
     const altKeyPath = path.join(tmpHome, "keys", "alt-connections.key");
+    // Card 6ad95cfe: encrypt refuses to CREATE a key while sealed rows exist (the row above), so the alt key
+    // file is laid down first; this still proves the keyPath seam reaches the envelope.
+    fs.mkdirSync(path.dirname(altKeyPath), { recursive: true });
+    fs.writeFileSync(altKeyPath, crypto.randomBytes(32));
     const created2 = createConnection(db, { name: "Alt", host: "example.com", authScheme: "api-key", secret: "alt-secret-xyz" }, altKeyPath);
     check("alt keyPath: round-trips under its own key file", getSecretForUse(db, created2.id, altKeyPath) === "alt-secret-xyz");
-    check("alt keyPath: created a distinct key file", fs.existsSync(altKeyPath));
+    let underDefault = null;
+    try { underDefault = getSecretForUse(db, created2.id); } catch { /* expected: sealed under the alt key */ }
+    check("alt keyPath: the row was sealed under the ALT key, not the default one (it won't open under the default)", underDefault !== "alt-secret-xyz");
 
     // The store's OWN validation is the structural backstop (item 2 hardening): a caller that skips its
     // own pre-validation (e.g. a future P2 caller) still can't persist an invalid/oversized connection —
