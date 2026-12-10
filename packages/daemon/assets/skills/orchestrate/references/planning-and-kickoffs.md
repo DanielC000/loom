@@ -80,6 +80,18 @@ file carries the sub-rules.
    - **A card's cited file location is a HYPOTHESIS, not a scope fence.** Don't turn a guessed location
      into "touch only this file": a wrong guess forces the worker to block instead of tracing the real
      site. To de-conflict parallel workers, scope by SUBSYSTEM/TASK, not by a guessed path.
+   - **A project's CURRENT plan can be injected for you, instead of relying on you to name it.** A human
+     (or the platform lead) may set the project's `orchestration.kickoffPlanFile` to a repo-relative plan
+     file. The daemon then reads that file fresh from the primary checkout's working tree and injects it,
+     as a `[loom:current-plan <path> · mtime … · HEAD …]` … `[/loom:current-plan]` block (placed after the
+     brief in a kickoff, before the memory digest; AFTER the `[loom:from-manager]` text in an unpark/resume
+     nudge), at session-START boundaries only: a
+     worker's kickoff, recycle successor, unpark/resume/timed-wake nudge, and a manager's own kickoff and
+     recycle successor, never on an ordinary `worker_message`. Its stated authority order is hard limits
+     (CLAUDE.md, the brief) > the plan > project memory notes, so a pinned memory rule that conflicts with
+     the plan loses to it: say so in your report rather than applying the old rule. A plan block reading
+     `unavailable: <reason>` means the file could not be read (never a blocked spawn); tell the human. You
+     cannot set the key, and you still put a card's own task detail in its kickoff.
 
 ## Dispatch sizing and board structure
 

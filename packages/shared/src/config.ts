@@ -411,6 +411,10 @@ export const ORCHESTRATION_TIMEOUT_MS_BOUNDS = {
   ungatedLandingCheckTimeoutMs: { min: 1000, max: 1_800_000 },
 } as const;
 
+/** Max chars of the `orchestration.kickoffPlanFile` content injected into a kickoff (head-truncated with an
+ *  explicit marker). A fixed constant on purpose — no config knob. */
+export const KICKOFF_PLAN_MAX_CHARS = 8000;
+
 /** One field's accepted canonical-MS range — the shape of an `ORCHESTRATION_TIMEOUT_MS_BOUNDS` entry. */
 export interface MsBounds {
   min: number;
@@ -690,6 +694,16 @@ export interface OrchestrationConfig {
    * trust/omission posture. Default 600000 (10 minutes); bounds in `ORCHESTRATION_TIMEOUT_MS_BOUNDS`.
    */
   ungatedLandingCheckTimeoutMs: number;
+  /**
+   * Opt-in "current plan" file: a repo-relative path in the PRIMARY repo whose fresh content is injected
+   * at session-START boundaries only (worker kickoff/recycle/unpark/resume/wake; manager kickoff/recycle),
+   * read from the canonical checkout's WORKING TREE at send time. "" (default) = byte-identical to today.
+   * Capped at {@link KICKOFF_PLAN_MAX_CHARS}; sits after the brief and before the memory digest.
+   * Agents can never set it (the path is read into a prompt): `agentOrchestrationOverride` rejects it, the
+   * human REST PATCH and the elevated Lead's `project_configure` accept it. Read-time confinement lives in
+   * `sessions/current-plan.ts`; a refusal injects a one-line note and never blocks a spawn.
+   */
+  kickoffPlanFile: string;
   /**
    * Per-project, HUMAN-only timeout (ms) for a `gateCommand` run — pairs with `gateCommand`. Caps how
    * long the build/DoD gate may run before it's killed. Default 600000 (raised from 120000 by card
@@ -1932,7 +1946,7 @@ export const PLATFORM_DEFAULTS: ResolvedConfig = {
   },
   // no automated gate by default (the two-step review is the gate); cap concurrent workers at 3;
   // the cron Scheduler is OFF by default (opt-in via config or LOOM_SCHEDULER_ENABLED=1)
-  orchestration: { gateCommand: "", mergeGate: "on", gateCommandTimeoutMs: 600000, ungatedLandingCheckCommand: "", ungatedLandingCheckTimeoutMs: 600000, deployCommand: "", deployCommandTimeoutMs: 120000, alertWebhookTimeoutMs: 5000, maxConcurrentWorkers: 3, maxConcurrentManagers: 3, maxConcurrentAuditors: 2, maxConcurrentGates: 1, gateRetry: { enabled: true, settleMs: 5000 }, schedulerEnabled: false, recycleAtContextRatio: 0.80, emergencyRecycleAtContextRatio: 0.90, workerContextWarnRatio: 0.60, workerContextInterruptRatio: 0.85, recycleNudgeIntervalMinutes: 20, maxUnansweredRecycleNudges: 3, managerBlindTurnMinutes: 30, recycleAtTurnsNoTelemetry: 150, idleNudgeMinutes: 45, maxUnansweredNudges: 2, idleDefaultSnoozeMinutes: 30, idleWorkerMinutes: 45, staleRequestMinutes: 1440, maxNoticesPerHour: 6, attachmentMaxBytes: 25 * 1024 * 1024, attachmentMaxCount: 10, stuckWorkerMinutes: 60, crashRecoveryMaxAttempts: 3, resumeDocFilename: "Orchestrator Log.md", rotationMarkers: [], rotationLiveCommitmentsHeading: "", rotationLiveCommitmentsFloor: 0, rotationLiveCommitmentsMarker: "", commitTrailers: "on", commitLogBody: "on", cardPolicies: [], tasklessGuardedPaths: [] },
+  orchestration: { gateCommand: "", mergeGate: "on", gateCommandTimeoutMs: 600000, ungatedLandingCheckCommand: "", kickoffPlanFile: "", ungatedLandingCheckTimeoutMs: 600000, deployCommand: "", deployCommandTimeoutMs: 120000, alertWebhookTimeoutMs: 5000, maxConcurrentWorkers: 3, maxConcurrentManagers: 3, maxConcurrentAuditors: 2, maxConcurrentGates: 1, gateRetry: { enabled: true, settleMs: 5000 }, schedulerEnabled: false, recycleAtContextRatio: 0.80, emergencyRecycleAtContextRatio: 0.90, workerContextWarnRatio: 0.60, workerContextInterruptRatio: 0.85, recycleNudgeIntervalMinutes: 20, maxUnansweredRecycleNudges: 3, managerBlindTurnMinutes: 30, recycleAtTurnsNoTelemetry: 150, idleNudgeMinutes: 45, maxUnansweredNudges: 2, idleDefaultSnoozeMinutes: 30, idleWorkerMinutes: 45, staleRequestMinutes: 1440, maxNoticesPerHour: 6, attachmentMaxBytes: 25 * 1024 * 1024, attachmentMaxCount: 10, stuckWorkerMinutes: 60, crashRecoveryMaxAttempts: 3, resumeDocFilename: "Orchestrator Log.md", rotationMarkers: [], rotationLiveCommitmentsHeading: "", rotationLiveCommitmentsFloor: 0, rotationLiveCommitmentsMarker: "", commitTrailers: "on", commitLogBody: "on", cardPolicies: [], tasklessGuardedPaths: [] },
   // auto-backup on by default: snapshot loom.db on boot + hourly + before a self-host restart, keep 48
   backup: { intervalMinutes: 60, keep: 48, enabled: true },
   // daemon-global platform tuning defaults (rate-limit numbers, watcher cadences, op timeouts). These
@@ -2571,6 +2585,7 @@ export function resolveConfig(
       // gateCommand/gateCommandTimeoutMs, no env layer, no cadence-changing semantics of its own.
       ungatedLandingCheckCommand: override.orchestration?.ungatedLandingCheckCommand ?? d.orchestration.ungatedLandingCheckCommand,
       ungatedLandingCheckTimeoutMs: override.orchestration?.ungatedLandingCheckTimeoutMs ?? d.orchestration.ungatedLandingCheckTimeoutMs,
+      kickoffPlanFile: override.orchestration?.kickoffPlanFile ?? d.orchestration.kickoffPlanFile,
       // Scoped per-project deploy (mirrors gateCommand's resolution exactly).
       deployCommand: override.orchestration?.deployCommand ?? d.orchestration.deployCommand,
       // Per-project timeout pairing deployCommand (no env layer). `??` so an explicit value survives.

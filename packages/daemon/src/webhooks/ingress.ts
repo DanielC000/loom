@@ -47,7 +47,7 @@ export interface WebhookIngressDb {
 
 export interface WebhookIngressDeps {
   db: WebhookIngressDb;
-  sessions: Pick<SessionService, "startNew" | "resume" | "enqueueDurableNudge">;
+  sessions: Pick<SessionService, "startNew" | "resume" | "enqueueDurableNudge"> & Partial<Pick<SessionService, "preReadCurrentPlanBlockForAgent">>;
   pty: Pick<PtyHost, "isAlive">;
   /** Card af165ec7: resolve the ACTUAL delivery target before resuming — redirects to a live manager
    *  that has superseded a stale, non-recycled wake-mode `targetSessionId` instead of resuming (and now
@@ -131,8 +131,12 @@ async function fireWebhookTarget(deps: WebhookIngressDeps, endpoint: WebhookEndp
       });
     });
   } else {
+    // Opt-in current-plan block (orchestration.kickoffPlanFile), read ASYNC before the synchronous spawn; only a
+    // manager/worker-profile agent gets one (null otherwise), and a null/absent block leaves the opts untouched.
+    let currentPlanBlock: string | null = null;
+    try { currentPlanBlock = (await deps.sessions.preReadCurrentPlanBlockForAgent?.(endpoint.agentId!)) ?? null; } catch { /* best-effort */ }
     try {
-      deps.sessions.startNew(endpoint.agentId!, { kickoffPrompt: kickoff });
+      deps.sessions.startNew(endpoint.agentId!, currentPlanBlock ? { kickoffPrompt: kickoff, currentPlanBlock } : { kickoffPrompt: kickoff });
     } catch (e) {
       // @decision b8196f51 — redirect a refused spawn (a live holder already exists) to that holder as
       // a message instead of letting the throw drop the payload. Any other throw is rethrown unchanged.

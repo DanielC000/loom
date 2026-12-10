@@ -74,6 +74,7 @@ import { listCompanionMemories, readCompanionMemory } from "../skills/companion-
 import { listSkills as listSkillStore } from "../skills/store.js";
 import { buildFramedMemoryRecall } from "../companion/memory-recall.js";
 import { retrieveProjectMemoryForKickoff, pinnedPoolIdentityInput } from "./project-memory-recall.js";
+import { resolveCurrentPlanBlock } from "./current-plan.js";
 import type { OrchestrationControl } from "../orchestration/control.js";
 import type { CodescapeSupervisor } from "../codescape/supervisor.js";
 import { resolveCodescapeLastIngested } from "../codescape/manifest.js";
@@ -4522,7 +4523,7 @@ export class SessionService {
    * prompt via `composeWorkerStartupPrompt`'s brief+"---"+dynamicPart shape (reused verbatim, no new
    * compose path) — omitted ⇒ byte-identical to today.
    */
-  startNew(agentId: string, opts: { forcePlain?: boolean; companionName?: string; kickoffPrompt?: string; deployStaleness?: DeployStalenessResult } = {}): Session {
+  startNew(agentId: string, opts: { forcePlain?: boolean; companionName?: string; kickoffPrompt?: string; deployStaleness?: DeployStalenessResult; currentPlanBlock?: string | null } = {}): Session {
     const agent = this.db.getAgent(agentId);
     if (!agent) throw new Error("agent not found");
     const project = this.db.getProject(agent.projectId);
@@ -4625,9 +4626,14 @@ export class SessionService {
       // own prompt — both empty ⇒ pinned-only. null (no project memory notes) ⇒ composedStartupPrompt is
       // passed through UNCHANGED (incl. `undefined`, a plain agent with no prompt) — fully byte-identical.
       const projectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, opts.kickoffPrompt ?? startupPrompt ?? "");
-      const withProjectMemory = projectMemoryFramed
-        ? appendMemoryRecallToStartupPrompt(composedStartupPrompt ?? "", projectMemoryFramed)
+      // Opt-in current-plan block (prefetched async by the caller), by RESOLVED role — manager or worker only —
+      // placed before the memory digest. Absent ⇒ byte-identical.
+      const withCurrentPlan = opts.currentPlanBlock && (role === "manager" || role === "worker")
+        ? appendMemoryRecallToStartupPrompt(composedStartupPrompt ?? "", opts.currentPlanBlock)
         : composedStartupPrompt;
+      const withProjectMemory = projectMemoryFramed
+        ? appendMemoryRecallToStartupPrompt(withCurrentPlan ?? "", projectMemoryFramed)
+        : withCurrentPlan;
       // Card ea648f89: stamp the dedup map so this session's FIRST resume compares against what this fresh
       // spawn just showed it, instead of treating "no prior digest" as license to redundantly re-inject.
       // Card e1864a31: stamped from the pinned POOL, not projectMemoryFramed — see stampProjectMemoryDigest.
@@ -4677,7 +4683,7 @@ export class SessionService {
   // @decision 53edd8d5 — a scheduled manager's custom prompt + scheduledSpawn flag are both additive;
   // every non-Scheduler caller stays byte-identical to before either existed. Never fold the Scheduler's
   // own manager-cap budget into the standing human/Lead-spawned fleet's cap — they are separate budgets.
-  startManager(agentId: string, prompt?: string | null, opts?: { scheduled?: boolean; spawnHumanAuthorized?: boolean; deployStaleness?: DeployStalenessResult }): Session {
+  startManager(agentId: string, prompt?: string | null, opts?: { scheduled?: boolean; spawnHumanAuthorized?: boolean; deployStaleness?: DeployStalenessResult; currentPlanBlock?: string | null }): Session {
     const agent = this.db.getAgent(agentId);
     if (!agent) throw new Error("agent not found");
     const project = this.db.getProject(agent.projectId);
@@ -4767,7 +4773,9 @@ export class SessionService {
           // fresh spawn just showed it (see stampProjectMemoryDigest's own doc). Card e1864a31: stamped
           // from the pinned POOL, not projectMemoryFramed.
           this.stampProjectMemoryDigest(session.id, this.db.listPinnedProjectMemory(project.id));
-          return projectMemoryFramed ? appendMemoryRecallToStartupPrompt(scheduled ?? "", projectMemoryFramed) : scheduled;
+          // Opt-in current-plan block (prefetched async by the caller; absent ⇒ byte-identical), BEFORE the memory digest.
+          const withPlan = opts?.currentPlanBlock ? appendMemoryRecallToStartupPrompt(scheduled ?? "", opts.currentPlanBlock) : scheduled;
+          return projectMemoryFramed ? appendMemoryRecallToStartupPrompt(withPlan ?? "", projectMemoryFramed) : withPlan;
         })(),
         role,
         browserTesting,
@@ -11440,6 +11448,10 @@ export class SessionService {
         this.unmarkCuttingWorktree(targetRepo.path);
       }
       const { worktreePath, branch, reusedDirtyWorktree, discardedOnRecut, staleBase, forkedFromReviewed, mainSha: cutBaseMainSha, cutBaseAdvanced } = cutResult;
+      // Opt-in current-plan block (orchestration.kickoffPlanFile), read ASYNC here — before the synchronous
+      // insert → live → pty.spawn window below — from the PRIMARY canonical checkout at send time. null when
+      // unset (the prompt is then byte-identical). Never throws; a refusal is a one-line note.
+      const currentPlanBlock = await resolveCurrentPlanBlock(project);
       // @decision 0eaaa693 — a retained (non-recut) reuse must carry forward the prior cut base, never
       // overwrite it with the reuse-time HEAD. See WorktreeInfo.cutBaseAdvanced's own doc for the rule.
       const workerId = randomUUID();
@@ -11547,11 +11559,14 @@ export class SessionService {
           // degrades to the block + kickoff. Without this, the agent brief was dead config for workers.
           startupPrompt: appendMemoryRecallToStartupPrompt(
             appendMemoryRecallToStartupPrompt(
+              appendMemoryRecallToStartupPrompt(
               // `targetRepo` is the repo this worktree was JUST cut from and whose key is stamped on the
               // session row above — the same resolution, so the prompt can never disagree with the worktree.
               // A revive drops the agent base brief: the forked conversation already carries it (card dc13bcf1).
               composeWorkerStartupPrompt(internal?.revive ? undefined : workerAgent.startupPrompt, opts.kickoffPrompt + policyKickoffNote, worktreePath, project.referenceRepos, reusedDirtyWorktree, staleBase, buildWorkerRepoContext(project, targetRepo), reviewForkFrom ? { branch: reviewForkFrom.branch, headSha: reviewForkFrom.headSha } : undefined, discardedOnRecut, projectWorkDir(project.id)),
               codescapeStatus.text,
+              ),
+              currentPlanBlock, // after the brief + kickoff + codescape, BEFORE the memory digest
             ),
             workerProjectMemoryFramed,
           ),
@@ -12190,6 +12205,39 @@ export class SessionService {
     return role === "manager" ? this.resolveDeployStalenessAsync() : undefined;
   }
 
+  /**
+   * Opt-in current-plan block (`orchestration.kickoffPlanFile`) for an ASYNC entry point about to call a
+   * synchronous fresh-spawn method (`startNew`/`startManager`/`spawnSessionAsPlatform`). The ROLE decides, not
+   * the entry path: `forcedRole` is the explicit role a caller passes (e.g. "manager"); otherwise the agent's
+   * Profile role applies. Only manager and worker resolve a block; anything else, an unset key, or a missing
+   * agent ⇒ `null` (no file read at all, text byte-identical). Never throws.
+   */
+  async preReadCurrentPlanBlockForAgent(agentId: string, forcedRole?: string): Promise<string | null> {
+    try {
+      const agent = this.db.getAgent(agentId);
+      if (!agent) return null;
+      const profileRole = agent.profileId ? this.db.getProfile(agent.profileId)?.role : undefined;
+      const role = forcedRole ?? profileRole;
+      if (role !== "manager" && role !== "worker") return null;
+      const project = this.db.getProject(agent.projectId);
+      return project ? await resolveCurrentPlanBlock(project) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** The {@link preReadCurrentPlanBlockForAgent} twin for `spawnSessionAsPlatform`'s (possibly id-PREFIX) project
+   *  argument: only a "manager" spawn gets a block; "plain" and any unresolvable id ⇒ `null`. Never throws. */
+  async preReadCurrentPlanBlockForPlatformSpawn(projectId: string, role: string): Promise<string | null> {
+    if (role !== "manager") return null;
+    try {
+      const project = getByIdPrefix(projectId, (id) => this.db.getProject(id), () => this.db.listAllProjects(), "project");
+      return "error" in project ? null : await resolveCurrentPlanBlock(project);
+    } catch {
+      return null;
+    }
+  }
+
   /** Same idea for a RESUME: only a manager row can reach the kickoff-composing resume path. */
   async preReadDeployStalenessForSession(sessionId: string): Promise<DeployStalenessResult | undefined> {
     return this.db.getSession(sessionId)?.role === "manager" ? this.resolveDeployStalenessAsync() : undefined;
@@ -12808,6 +12856,10 @@ export class SessionService {
     if (!worker.worktreePath || !fs.existsSync(worker.worktreePath)) return refuse("worktree-gone", "that worker's worktree no longer exists");
     const project = this.db.getProject(worker.projectId);
     if (!project) return refuse("other-project", "project not found");
+    // Opt-in current-plan block, read ASYNC here — hoisted above the branch-exists await so every structured
+    // refusal check below (merge-in-flight, gate, task claim) stays adjacent to the synchronous cap check + resume().
+    // null when unset (the nudge text is then byte-identical).
+    const currentPlanBlock = await resolveCurrentPlanBlock(project);
     if (worker.branch) {
       const repoPath = resolveRepoByKey(project, worker.repoKey).path;
       if (!(await branchExistsInRepo(repoPath, worker.branch, { timeoutMs: this.gitOpMs }))) return refuse("branch-gone", "that worker's branch no longer exists");
@@ -12827,7 +12879,10 @@ export class SessionService {
       ? "your manager resumed you from a park; your context is intact. Continue where you left off."
       : "your manager resumed you after a stop; your context is intact. Continue where you left off.");
     let nudgeQueued = false;
-    try { this.enqueueDurableNudge(worker.id, "worker", `[loom:from-manager] ${text}`, worker.taskId ?? null, { kind: "agent" }); nudgeQueued = true; } catch { /* the worker is up either way */ }
+    // The plan block (when set) is APPENDED to this SAME delivered text: one turn, the manager's instruction FIRST
+    // (so the LEAD_TAG classification and the done-refusal preview still show it), the plan after it.
+    const nudgeText = `[loom:from-manager] ${text}${currentPlanBlock ? `\n\n${currentPlanBlock}` : ""}`;
+    try { this.enqueueDurableNudge(worker.id, "worker", nudgeText, worker.taskId ?? null, { kind: "agent" }); nudgeQueued = true; } catch { /* the worker is up either way */ }
     const after = this.db.getSession(worker.id) ?? worker;
     return {
       resumed: true, workerSessionId: worker.id, engineSessionId: after.engineSessionId ?? null, taskId: after.taskId ?? null,
@@ -12840,7 +12895,27 @@ export class SessionService {
    *  per episode); every other session resumes exactly as before.
    *
    *  @decision e6277d9c — a deferred park wake is re-inserted, never dropped. */
-  resumeForWake(sessionId: string): Session {
+  async resumeForWake(sessionId: string): Promise<Session> {
+    // Opt-in current-plan block for a PARKED worker's timed wake (an automatic unpark). "Parked" is captured
+    // SYNCHRONOUSLY and the resume runs IMMEDIATELY (no await between), so the cap/pause/resume logic is exactly as
+    // it was and a manager unpark landing during the plan read finds the worker already live (refused) — no
+    // duplicate plan turn. The plan is read AFTER the resume and enqueued only if the captured state was parked.
+    // ACCEPTED RESIDUAL: a crash between the wake's claim and the wake's own note (a window of at most the two
+    // bounded git calls in the plan read) loses that note-to-self — and only when a plan is set.
+    const parked = this.db.getSession(sessionId);
+    const isParkedWorker = !!(parked && parked.role === "worker" && parked.parentSessionId && this.db.isWorkerParked(parked.id) && !this.pty.isAlive(parked.id));
+    const planProject = isParkedWorker && parked ? this.db.getProject(parked.projectId) : undefined;
+    const resumed = this.resumeForWakeSync(sessionId);
+    const planBlock = planProject ? await resolveCurrentPlanBlock(planProject) : null;
+    if (planBlock && isParkedWorker && parked) {
+      // No manager nudge text exists on a timed wake (the wake service queues its own note), so the plan block
+      // rides alone, queued ahead of that note.
+      try { this.enqueueDurableNudge(parked.id, "worker", planBlock, parked.taskId ?? null, { kind: "agent" }); } catch { /* the worker is up either way */ }
+    }
+    return resumed;
+  }
+
+  private resumeForWakeSync(sessionId: string): Session {
     const s = this.db.getSession(sessionId);
     if (s && s.role === "worker" && s.parentSessionId && this.db.isWorkerParked(s.id)) {
       // @decision e6277d9c — a latched pause (global or the parent manager's) holds a park wake: it is re-inserted
@@ -17914,6 +17989,11 @@ export class SessionService {
     // below) and seed an empty successor — destroying the only carrier of intent. Reject up front, so the
     // old worker stays alive and the manager can re-issue a real handoff (mirrors recycleManager).
     if (!handoffSummary || !handoffSummary.trim()) throw new Error("handoffSummary must not be blank");
+    // Opt-in current-plan block — read ASYNC here, BEFORE every check below, so the whole pre-spawn block (the
+    // successor/park/claim checks, flush, mutex, hard-stop and sibling sweep) keeps its no-interleaving shape and
+    // no new await sits after the predecessor's teardown has begun. null when unset.
+    const recycleCurrentPlanProject = this.db.getProject(old.projectId);
+    const recycleCurrentPlanBlock = recycleCurrentPlanProject ? await resolveCurrentPlanBlock(recycleCurrentPlanProject) : null;
     // IDEMPOTENCY / anti-double-recycle: a worker may be recycled at MOST once. A SECOND worker_recycle
     // on the same predecessor (e.g. a stale cached id, a duplicate/retried tool call) would retire the
     // already-exited predecessor again and spawn a SECOND successor for the SAME lineage — worse, the
@@ -18174,8 +18254,11 @@ export class SessionService {
           // (mirrors spawnWorker + the manager recycle warm-up). Empty brief ⇒ the block + handoff.
           startupPrompt: appendMemoryRecallToStartupPrompt(
             appendMemoryRecallToStartupPrompt(
-              composeWorkerStartupPrompt(agent?.startupPrompt, framed, worktreePath, project.referenceRepos, undefined, undefined, recycleRepoContext, undefined, undefined, projectWorkDir(project.id)),
-              codescapeStatus.text,
+              appendMemoryRecallToStartupPrompt(
+                composeWorkerStartupPrompt(agent?.startupPrompt, framed, worktreePath, project.referenceRepos, undefined, undefined, recycleRepoContext, undefined, undefined, projectWorkDir(project.id)),
+                codescapeStatus.text,
+              ),
+              recycleCurrentPlanBlock, // after the brief + handoff + codescape, BEFORE the memory digest
             ),
             recycleProjectMemoryFramed,
           ),
@@ -19448,6 +19531,10 @@ export class SessionService {
     // Card bba7a8ec: the successor's kickoff carries the deploy-staleness notice; read it off the event loop
     // FIRST (before any check or state change below) — every step after this await is as synchronous as before.
     const deployStaleness = await this.resolveDeployStalenessAsync();
+    // Opt-in current-plan block, read ASYNC in the same pre-check window (read-only; null when unset).
+    const planProjectId = this.db.getSession(oldManagerId)?.projectId;
+    const planProject = planProjectId ? this.db.getProject(planProjectId) : undefined;
+    const currentPlanBlock = planProject ? await resolveCurrentPlanBlock(planProject) : null;
     const old = this.db.getSession(oldManagerId);
     if (!old || old.role !== "manager") throw new Error("not a manager session");
     // FAIL SAFE before any teardown/spawn: a blank/whitespace continuation would seed an empty successor
@@ -19648,7 +19735,7 @@ export class SessionService {
         docLint: config.docLint, // card d92ec82b: explicit signal for the comment-anchor-lint hook, independent of vaultPath
         codescapeEnabled: resolveCodescapeConfig(project.config).enabled, projectId: project.id, // card C2
         repoPath: project.repoPath, // P4 wiring (088afc94); no worktreeId — a manager runs in the main repo
-        startupPrompt: appendMemoryRecallToStartupPrompt(startupPrompt, recycleManagerProjectMemoryFramed),
+        startupPrompt: appendMemoryRecallToStartupPrompt(appendMemoryRecallToStartupPrompt(startupPrompt, currentPlanBlock), recycleManagerProjectMemoryFramed),
         role: "manager", // successor keeps the orchestration surface
         browserTesting: old.browserTesting ?? false,
         documentConversion: old.documentConversion ?? false,
@@ -20854,13 +20941,13 @@ export class SessionService {
    *  SAME `getByIdPrefix` resolver every sibling `*_get` tool uses. Do not hand-roll a second
    *  prefix-resolution scheme here, and do not drop the belongs-to-project check below as "redundant".
    */
-  spawnSessionAsPlatform(projectId: string, agentId: string, role: "manager" | "plain", opts: { deployStaleness?: DeployStalenessResult } = {}): Session {
+  spawnSessionAsPlatform(projectId: string, agentId: string, role: "manager" | "plain", opts: { deployStaleness?: DeployStalenessResult; currentPlanBlock?: string | null } = {}): Session {
     const project = getByIdPrefix(projectId, (id) => this.db.getProject(id), () => this.db.listAllProjects(), "project");
     if ("error" in project) throw new Error(project.error);
     const agent = getByIdPrefix(agentId, (id) => this.db.getAgent(id), () => this.db.listAgents(project.id), "agent");
     if ("error" in agent) throw new Error(agent.error);
     if (agent.projectId !== project.id) throw new Error("agent does not belong to the given project");
-    if (role === "manager") return this.startManager(agent.id, undefined, { deployStaleness: opts.deployStaleness });
+    if (role === "manager") return this.startManager(agent.id, undefined, { deployStaleness: opts.deployStaleness, currentPlanBlock: opts.currentPlanBlock });
     return this.startNew(agent.id, { forcePlain: true });
   }
 

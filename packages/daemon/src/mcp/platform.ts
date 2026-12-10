@@ -62,6 +62,7 @@ import { WORKFLOW_TEMPLATES, findWorkflowTemplate, applyWorkflowTemplate, templa
 import { resolveLiveLeadHome } from "../projects/live-lead-home.js";
 import { resolvePlatformLeadResumeDocPath } from "../sessions/platform-lead-prompt.js";
 import { lineageRootId } from "../sessions/lineage.js";
+import { kickoffPlanFilePathProblem } from "../sessions/current-plan.js";
 import { runResumeDocCheck, containUnderVault } from "../orchestration/rotation-check.js";
 import { createProjectTaskChecked, getProjectTask, updateProjectTask, listProjectTasks, toTaskSummary, DEFAULT_TASK_SUMMARY_CAP, countProjectTasks, spillableTaskGet, spillableTaskUpdateResult, type TaskWithMerged, type TaskCounts } from "./tasks.js";
 import { spillTextIfLarge, spillRowsIfLarge, spillableAgentGet, SPILL_INLINE_BUDGET_CHARS } from "../spill.js";
@@ -303,6 +304,15 @@ const orchestrationOverride = z.object({
   ungatedLandingCheckCommand: gateCommandSchema,
   // Pairs with ungatedLandingCheckCommand; omitted from the agent path alongside it.
   ungatedLandingCheckTimeoutMs: msBounded(ORCHESTRATION_TIMEOUT_MS_BOUNDS.ungatedLandingCheckTimeoutMs),
+  // Opt-in current-plan file read INTO agent prompts at session-start boundaries. Syntactic checks only
+  // here (repo-relative, no `..`/`.git` segment, no control/invisible-format chars, `]` or ` · `); realpath/regular-file/not-ignored confinement is read-time
+  // (sessions/current-plan.ts). Omitted from the agent path (see agentOrchestrationOverride) so `.strict()`
+  // rejects it; NOT on the human-only nested list (the elevated Lead may set it) nor non-clearable.
+  kickoffPlanFile: z.string().optional().superRefine((v, ctx) => {
+    if (v === undefined || v === "") return; // "" = unset (also how a clear lands)
+    const bad = kickoffPlanFilePathProblem(v);
+    if (bad) ctx.addIssue({ code: "custom", message: `kickoffPlanFile ${bad}` });
+  }),
   // Scoped per-project DEPLOY command (design [[Scoped Per-Project Deploy — Design]] 13235b62) — a
   // manager's own-project outward-exec primitive, mirroring gateCommand exactly (host-RCE by design;
   // see the trust-boundary note on `confirmWorkerMerge`'s gate run and `deployOwnProject`). HUMAN-only:
@@ -631,6 +641,8 @@ const agentOrchestrationOverride = orchestrationOverride
   .omit({
     gateCommand: true, gateCommandTimeoutMs: true, mergeGate: true, mergeGateInterval: true,
     ungatedLandingCheckCommand: true, ungatedLandingCheckTimeoutMs: true,
+    // The current-plan path is read into agent prompts — an agent-settable path could pull secrets into transcripts.
+    kickoffPlanFile: true,
     deployCommand: true, deployCommandTimeoutMs: true,
     alertWebhook: true, alertWebhookTimeoutMs: true,
     maxNoticesPerHour: true,
@@ -2447,7 +2459,8 @@ export class PlatformMcpRouter {
           // prefix resolution (card e6a756ea) lives in spawnSessionAsPlatform itself.
           // Card bba7a8ec: the sync spawn takes a manager's deploy staleness from this async pre-read.
           const deployStaleness = role === "manager" ? await sessions.resolveDeployStalenessAsync().catch(() => undefined) : undefined;
-          return ok(sessions.spawnSessionAsPlatform(projectId, agentId, role as "manager" | "plain", { deployStaleness }));
+          const currentPlanBlock = await sessions.preReadCurrentPlanBlockForPlatformSpawn(projectId, role);
+          return ok(sessions.spawnSessionAsPlatform(projectId, agentId, role as "manager" | "plain", { deployStaleness, currentPlanBlock }));
         } catch (e) {
           return ok({ error: (e as Error).message });
         }

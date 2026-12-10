@@ -201,6 +201,41 @@ test.describe("Atlas Settings scope split (card 595e2a47)", () => {
     expect(await readGate(decoy.id), "the write reached the decoy project too").toBeNull();
   });
 
+  test("the project node's Current-plan file control validates inline, saves, and clears", async ({ page, loomDaemon }) => {
+    const proj = await loomDaemon.createProject(`atlas-settings-plan-${Date.now()}`);
+    await pinProject(page, proj.id);
+    await page.goto(loomDaemon.baseURL + PROJECT_NODE);
+
+    const plan = field(page, "Current-plan file");
+    await expect(plan).toBeVisible();
+    await expect(plan, "a freshly seeded project should carry no kickoffPlanFile override").toHaveValue("");
+    const save = page.locator("main").getByRole("button", { name: "Save", exact: true });
+    const readPlan = async () => {
+      const res = await fetch(`${loomDaemon.baseURL}/api/projects`);
+      const projects = (await res.json()) as Array<{ id: string; config?: { orchestration?: { kickoffPlanFile?: string } } }>;
+      return projects.find((p) => p.id === proj.id)?.config?.orchestration?.kickoffPlanFile ?? null;
+    };
+
+    // an invalid value shows the validator's reason inline and BLOCKS Save
+    await plan.fill("../outside.md");
+    await expect(page.getByTestId("kickoff-plan-file-error")).toContainText("`..`");
+    await expect(save, "an invalid plan path must block Save").toBeDisabled();
+
+    // a valid value saves
+    await plan.fill("docs/PLAN.md");
+    await expect(page.getByTestId("kickoff-plan-file-error")).toHaveCount(0);
+    await expect(save).toBeEnabled();
+    await save.click();
+    await expect.poll(readPlan, { message: "kickoffPlanFile never persisted" }).toBe("docs/PLAN.md");
+
+    // Clear empties the field and, once saved, removes the override
+    await page.getByTestId("kickoff-plan-file-clear").click();
+    await expect(plan).toHaveValue("");
+    await expect(save).toBeEnabled();
+    await save.click();
+    await expect.poll(readPlan, { message: "kickoffPlanFile was never cleared" }).toBeNull();
+  });
+
   test("a daemon-global section is only on the Workspace node, and writes the platform override", async ({ page, loomDaemon }) => {
     await pinProject(page, (await loomDaemon.createProject(`atlas-settings-global-${Date.now()}`)).id);
 

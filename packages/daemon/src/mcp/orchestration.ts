@@ -2244,6 +2244,7 @@ export class OrchestrationMcpRouter {
       spawnSession: async (projectId, agentId, role, _senderSessionId) =>
         sessions.spawnSessionAsPlatform(projectId, agentId, role as "manager" | "plain", {
           deployStaleness: role === "manager" ? await sessions.resolveDeployStalenessAsync().catch(() => undefined) : undefined,
+          currentPlanBlock: await sessions.preReadCurrentPlanBlockForPlatformSpawn(projectId, role),
         }),
     }, this.trustWindow,
     // `git-push` lever's own seam (card a3c3ade8) — builds a bounded, non-interactive GitWriter for ONE

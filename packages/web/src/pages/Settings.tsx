@@ -536,6 +536,7 @@ interface ProjectConfigFields {
   gateCommand: string;
   ungatedLandingCheckCommand: string;
   ungatedLandingCheckTimeout: string;
+  kickoffPlanFile: string;
   cadence: CadenceDraft;
   commitMessage: CommitMessageDraft;
   maxWorkers: string;
@@ -568,6 +569,19 @@ interface ProjectConfigFields {
   harnessScope: ScopeValue;
 }
 
+/** Client-side mirror of the daemon's `kickoffPlanFilePathProblem` (sessions/current-plan.ts) so the error shows
+ *  inline before Save; the daemon's validator stays authoritative (a server 400 still surfaces). */
+function kickoffPlanFileProblem(raw: string): string | null {
+  if (/[\x00-\x1f\x7f-\x9f\u2028\u2029\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff\]]/.test(raw) || raw.includes(" \u00b7 ")) return "must not contain control, invisible/bidi format or ` · ` characters, or a `]`";
+  if (raw.trim() !== raw || raw.trim() === "") return "must be a non-blank path without leading/trailing whitespace";
+  if (raw.startsWith("/") || raw.startsWith("\\") || /^[A-Za-z]:/.test(raw)) return "must be repo-relative (an absolute or drive-qualified path is not allowed)";
+  const segs = raw.split(/[\\/]+/);
+  if (segs.some((s) => s === "..")) return "must not contain a `..` segment";
+  if (segs.some((s) => s.toLowerCase() === ".git")) return "must not point into the .git directory";
+  if (raw.length > 512) return "is too long (max 512 chars)";
+  return null;
+}
+
 /** The stored override projected into this form's field shape — the ONE place the seed is derived. */
 function projectConfigFieldsOf(ov: ProjectConfigOverride): ProjectConfigFields {
   const orch = ov.orchestration;
@@ -576,6 +590,7 @@ function projectConfigFieldsOf(ov: ProjectConfigOverride): ProjectConfigFields {
     gateCommand: orch?.gateCommand ?? "",
     ungatedLandingCheckCommand: orch?.ungatedLandingCheckCommand ?? "",
     ungatedLandingCheckTimeout: msStr(orch?.ungatedLandingCheckTimeoutMs, "s"),
+    kickoffPlanFile: orch?.kickoffPlanFile ?? "",
     cadence: cadenceDraftFrom(orch),
     commitMessage: commitMessageDraftFrom(orch),
     maxWorkers: numStr(orch?.maxConcurrentWorkers),
@@ -637,6 +652,7 @@ const PROJECT_CONFIG_COMPARERS: FieldComparers<ProjectConfigFields> = {
   gateCommand: trimmedEq,
   ungatedLandingCheckCommand: trimmedEq,
   ungatedLandingCheckTimeout: trimmedEq,
+  kickoffPlanFile: trimmedEq,
   deployCommand: trimmedEq,
   pythonInterpreter: trimmedEq,
   rotationHeading: trimmedEq,
@@ -666,6 +682,7 @@ const PROJECT_CONFIG_FIELD_LABELS: Record<keyof ProjectConfigFields, string> = {
   gateCommand: "Gate command",
   ungatedLandingCheckCommand: "Ungated landing check command",
   ungatedLandingCheckTimeout: "Ungated landing check timeout (s)",
+  kickoffPlanFile: "Current-plan file",
   cadence: "Merge gate",
   commitMessage: "Commit message",
   maxWorkers: "Max workers / manager",
@@ -724,6 +741,8 @@ function ConfigEditor({ project }: { project: Project }) {
   // gateCommand (paired timeout below) — meaningful only on a skipReason:"gate-interval" landing.
   const [ungatedLandingCheckCommand, setUngatedLandingCheckCommand] = useState(mounted.ungatedLandingCheckCommand);
   const [ungatedLandingCheckTimeout, setUngatedLandingCheckTimeout] = useState(mounted.ungatedLandingCheckTimeout);
+  // Opt-in current-plan file (repo-relative, read live from the primary checkout at session-start boundaries).
+  const [kickoffPlanFile, setKickoffPlanFile] = useState(mounted.kickoffPlanFile);
   // Human-only merge-gate CADENCE (card e8df2659's on/off, widened to three values by card 00664e74).
   // The STORED shape stays `mergeGate: "on" | "off"` + an optional `mergeGateInterval`; the CONTROL is
   // three-valued, because "off with an interval 5" runs the gate regularly and calling that "off" would be
@@ -800,7 +819,7 @@ function ConfigEditor({ project }: { project: Project }) {
 
   // The live field values, as ONE record — what gets diffed, reconciled and narrowed into a payload below.
   const values: ProjectConfigFields = {
-    allowText, gateCommand, ungatedLandingCheckCommand, ungatedLandingCheckTimeout, cadence, commitMessage, maxWorkers, maxManagers, recycle, emergencyRecycle,
+    allowText, gateCommand, ungatedLandingCheckCommand, ungatedLandingCheckTimeout, kickoffPlanFile, cadence, commitMessage, maxWorkers, maxManagers, recycle, emergencyRecycle,
     workerCtxWarn, workerCtxInterrupt, idleNudge,
     stuckWorker, blindTurn, maxUnanswered, idleSnooze, docLint, pythonInterpreter, gateTimeout,
     webhookTimeout, deployCommand, deployTimeout, alertWebhookUrl, alertWebhookEventsText,
@@ -811,6 +830,7 @@ function ConfigEditor({ project }: { project: Project }) {
   const applyFields = (v: ProjectConfigFields) => {
     setAllowText(v.allowText); setGateCommand(v.gateCommand);
     setUngatedLandingCheckCommand(v.ungatedLandingCheckCommand); setUngatedLandingCheckTimeout(v.ungatedLandingCheckTimeout);
+    setKickoffPlanFile(v.kickoffPlanFile);
     setCadence(v.cadence);
     setCommitMessage(v.commitMessage);
     setMaxWorkers(v.maxWorkers); setMaxManagers(v.maxManagers); setRecycle(v.recycle);
@@ -877,6 +897,10 @@ function ConfigEditor({ project }: { project: Project }) {
     if (include("ungatedLandingCheckCommand")) {
       if (ungatedLandingCheckCommand.trim()) orch.ungatedLandingCheckCommand = ungatedLandingCheckCommand.trim();
       else unset.push("orchestration.ungatedLandingCheckCommand");
+    }
+    if (include("kickoffPlanFile")) {
+      if (kickoffPlanFile.trim()) orch.kickoffPlanFile = kickoffPlanFile.trim();
+      else unset.push("orchestration.kickoffPlanFile");
     }
     if (include("ungatedLandingCheckTimeout")) applyMs(orch, "ungatedLandingCheckTimeoutMs", ungatedLandingCheckTimeout, "s", unset);
     // Cadence → the two stored keys. `every` CLEARS both (inheriting the default) rather than writing
@@ -1163,7 +1187,8 @@ function ConfigEditor({ project }: { project: Project }) {
 
   // Everything that BLOCKS Save, in one list — it both disables the button and takes the error slot, so
   // a blocked Save can never be silent about which entry is blocking it.
-  const blockingErrors = [...timeoutRangeErrors, ...sessionEnvErrors, ...(cadenceIntervalError ? [cadenceIntervalError] : [])];
+  const kickoffPlanFileError = kickoffPlanFile.trim() ? kickoffPlanFileProblem(kickoffPlanFile.trim()) : null;
+  const blockingErrors = [...timeoutRangeErrors, ...sessionEnvErrors, ...(cadenceIntervalError ? [cadenceIntervalError] : []), ...(kickoffPlanFileError ? [`Current-plan file ${kickoffPlanFileError}`] : [])];
 
   // The switch-to-codex gate. Compared on EFFECTIVE values so blanking a codex override back onto a codex
   // platform default is correctly not a "switch", and a save that leaves codex alone never re-asks.
@@ -1287,6 +1312,15 @@ function ConfigEditor({ project }: { project: Project }) {
             {ungatedLandingCheckCommand.trim() && !gateCommand.trim() && (
               <Hint style={{ color: color.attnText }}>no gate command is configured for this project — this check is nested inside the same gate-skip logic, so with no gate command there is no interval to skip and it will never run</Hint>
             )}
+          </label>
+          <label style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 420, marginTop: 8 }} data-testid="kickoff-plan-file-field">
+            <span style={fieldLabel}>Current-plan file</span>
+            <div style={{ display: "flex", gap: 6 }}>
+              <Input mono style={{ flex: 1 }} data-testid="kickoff-plan-file-input" value={kickoffPlanFile} onChange={(e) => setKickoffPlanFile(e.target.value)} placeholder="e.g. docs/PLAN.md (blank = none)" />
+              <Button data-testid="kickoff-plan-file-clear" disabled={!kickoffPlanFile} onClick={() => setKickoffPlanFile("")}>Clear</Button>
+            </div>
+            <Hint>repo-relative path of a file in the PRIMARY checkout, read live and injected at session start (managers and workers) — authority: hard limits &gt; this plan &gt; project memory · {effHint(resolved.orchestration.kickoffPlanFile || "none")}</Hint>
+            {kickoffPlanFileError && <div data-testid="kickoff-plan-file-error"><Hint style={{ color: color.attnText }}>Current-plan file {kickoffPlanFileError}</Hint></div>}
           </label>
           <div style={{ marginTop: 8, maxWidth: 420 }}>
             <MsField label="Ungated landing check timeout (s)" value={ungatedLandingCheckTimeout} set={setUngatedLandingCheckTimeout} effectiveMs={resolved.orchestration.ungatedLandingCheckTimeoutMs} defMs={defaults.orchestration.ungatedLandingCheckTimeoutMs} unit="s" bounds={ORCHESTRATION_TIMEOUT_MS_BOUNDS.ungatedLandingCheckTimeoutMs} />
