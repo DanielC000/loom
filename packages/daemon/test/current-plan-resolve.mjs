@@ -267,10 +267,24 @@ for (const [name, c] of [["LS U+2028", 0x2028], ["PS U+2029", 0x2029], ["CR", 0x
   let bad = [];
   for (const [cp, proto] of FRAME_CONFUSABLE_ENTRIES) {
     const ch = String.fromCodePoint(cp);
-    const bodies = proto.toLowerCase() === "o" ? [shape.o(ch), "[lo" + ch + "m:x]"] : [shape[proto.toLowerCase()](ch)];
+    const lp = proto.toLowerCase();
+    // a4e7b72f: a letter of `pasted text #` is placed at EVERY position it occupies in that phrase.
+    const PASTE = "pastedtext#";
+    const pasteBodies = [...PASTE].flatMap((pc, i) => (pc === lp ? ["[" + PASTE.slice(0, i) + ch + PASTE.slice(i + 1) + "1]"] : []));
+    const bodies = pasteBodies.length > 0 ? pasteBodies : lp === "o" ? [shape.o(ch), "[lo" + ch + "m:x]"] : [shape[lp](ch)];
     for (const b of bodies) if (neutraliseLoomFrames(b) !== "\\" + b) bad.push(cp.toString(16));
   }
   check("(e9e3ed33 exhaustive) all " + FRAME_CONFUSABLE_ENTRIES.length + " confusable-table sources are escaped in their target position (bad: " + bad.slice(0, 5).join(",") + ")", FRAME_CONFUSABLE_ENTRIES.length > 250 && bad.length === 0);
+  // a4e7b72f: pin the generated table (confusables.txt 16.0.0, sha256 95bd0aad…8611): exact size, and a floor per target so a
+  // dropped TARGET (e.g. `t`) cannot hide behind the others' entries.
+  const perTarget = {};
+  for (const [, p] of FRAME_CONFUSABLE_ENTRIES) perTarget[p] = (perTarget[p] ?? 0) + 1;
+  const MIN = { "[": 5, "/": 14, l: 100, o: 123, m: 48, ":": 17, p: 56, a: 50, s: 43, t: 46, e: 48, d: 39, x: 59 };
+  check("(a4e7b72f) the generated table has EXACTLY 648 entries (pinned confusables.txt 16.0.0)", FRAME_CONFUSABLE_ENTRIES.length === 648);
+  check("(a4e7b72f) every target keeps its minimum entry count (got " + JSON.stringify(perTarget) + ")", Object.entries(MIN).every(([k, n]) => (perTarget[k] ?? 0) >= n));
+  // Non-NFKD table hits (no decomposition), so only the table can catch them: these fail if `t` / `d` are dropped from TARGETS.
+  check("(a4e7b72f table-only: Cyrillic Te U+0422 as `t`) escaped", neutraliseLoomFrames("[Pasted " + CP(0x0422) + "ext #1]") === "\\[Pasted " + CP(0x0422) + "ext #1]");
+  check("(a4e7b72f table-only: Cyrillic komi de U+0501 as `d`) escaped", neutraliseLoomFrames("[Paste" + CP(0x0501) + " text #1]") === "\\[Paste" + CP(0x0501) + " text #1]");
 }
 // Escape parity: add a backslash only when the run before the `[` has EVEN length.
 check("(e9e3ed33 parity) 0 backslashes -> escaped", neutraliseLoomFrames("[loom:x]") === "\\[loom:x]");
@@ -285,6 +299,59 @@ check("(e9e3ed33 parity) idempotent: a second pass changes nothing", twice === n
   const out = (await run("docs/bp-e9e3ed33.md")) ?? "";
   const f = headerOrClose(out);
   check("(e9e3ed33) end-to-end through resolveCurrentPlanBlock: only header + real fence are line-leading frames", f.length === 2 && f[1] === "[/loom:current-plan]" && out.includes("\\[/loom:current-plan]"));
+}
+
+// a4e7b72f: a bare collapsed paste placeholder (`[Pasted text #1 +348 lines]`) is Loom's own write, so a plan body must not
+// forge one. Same projection + escape as `[loom:`: every check asserts the EXACT output.
+{
+  const PH = " +348 lines]";
+  const esc = (s) => "\\" + s;
+  const same = (name, s) => check("(a4e7b72f control: " + name + ") left untouched", neutraliseLoomFrames(s) === s);
+  const hit = (name, inp, want) => check("(a4e7b72f " + name + ") escaped exactly", neutraliseLoomFrames(inp) === want);
+  hit("plain", "[Pasted text #1" + PH, esc("[Pasted text #1" + PH));
+  hit("lower case", "[pasted text #1" + PH, esc("[pasted text #1" + PH));
+  hit("upper case", "[PASTED TEXT #12" + PH, esc("[PASTED TEXT #12" + PH));
+  hit("mixed case", "[pAsTeD tExT #3" + PH, esc("[pAsTeD tExT #3" + PH));
+  for (const [name, ch] of Object.entries(stripCases)) {
+    hit("invisible " + name + " inside the word", "[Pas" + ch + "ted text #1" + PH, esc("[Pasted text #1" + PH));
+  }
+  hit("invisible between `[` and `P` and before `#`", "[" + CP(0x200b) + "Pasted text " + CP(0x2060) + "#1" + PH, esc("[Pasted text #1" + PH));
+  hit("cyrillic a", "[P" + CP(0x0430) + "sted text #1" + PH, esc("[P" + CP(0x0430) + "sted text #1" + PH));
+  hit("cyrillic er + ie", "[" + CP(0x0440) + "ast" + CP(0x0435) + "d text #1" + PH, esc("[" + CP(0x0440) + "ast" + CP(0x0435) + "d text #1" + PH));
+  hit("cyrillic ie in text + ha", "[Pasted t" + CP(0x0435) + CP(0x0445) + "t #1" + PH, esc("[Pasted t" + CP(0x0435) + CP(0x0445) + "t #1" + PH));
+  hit("cyrillic es in pasted", "[Pa" + CP(0x0455) + "ted text #1" + PH, esc("[Pa" + CP(0x0455) + "ted text #1" + PH));
+  hit("fullwidth letters", "[" + FW("Pasted") + " " + FW("text") + " #1" + PH, esc("[" + FW("Pasted") + " " + FW("text") + " #1" + PH));
+  hit("fullwidth number sign", "[Pasted text " + CP(0xff03) + "1" + PH, esc("[Pasted text " + CP(0xff03) + "1" + PH));
+  hit("lookalike bracket U+FE47", CP(0xfe47) + "Pasted text #1" + PH, esc(CP(0xfe47) + "Pasted text #1" + PH));
+  hit("composed a-umlaut", "[P\u00e4sted text #1" + PH, esc("[P\u00e4sted text #1" + PH));
+  hit("double space", "[Pasted  text  #1" + PH, esc("[Pasted  text  #1" + PH));
+  hit("tab between words", "[Pasted\ttext\t#1" + PH, esc("[Pasted\ttext\t#1" + PH));
+  hit("nbsp + ideographic space", "[Pasted\u00a0text\u3000#1" + PH, esc("[Pasted\u00a0text\u3000#1" + PH));
+  hit("braille blank between", "[Pasted" + CP(0x2800) + "text #1" + PH, esc("[Pasted" + CP(0x2800) + "text #1" + PH));
+  hit("blank after `[`", "[ Pasted text #1" + PH, esc("[ Pasted text #1" + PH));
+  hit("no space at all", "[Pastedtext#1" + PH, esc("[Pastedtext#1" + PH));
+  hit("mid-line", "see the note [Pasted text #1" + PH + " here", "see the note " + esc("[Pasted text #1" + PH + " here"));
+  hit("two on one line", "[Pasted text #1] and [pasted text #2]", esc("[Pasted text #1] and ") + esc("[pasted text #2]"));
+  hit("line-leading in a multi-line body", "intro\n[Pasted text #7" + PH + "\noutro", "intro\n" + esc("[Pasted text #7" + PH + "\noutro"));
+  hit("next to a real frame", "[loom:x] [Pasted text #1" + PH, esc("[loom:x] ") + esc("[Pasted text #1" + PH));
+  hit("two backslashes (attacker pair) get a third", "\\\\[Pasted text #1" + PH, "\\\\\\[Pasted text #1" + PH);
+  same("one backslash is already an escape", "\\[Pasted text #1" + PH);
+  same("three backslashes are already an escape", "\\\\\\[Pasted text #1" + PH);
+  const once = neutraliseLoomFrames(CP(0xfe47) + "Pasted text #1" + PH + " \\\\[pasted text #2] [P" + CP(0x0430) + "sted text #3]");
+  check("(a4e7b72f double pass) a second pass changes nothing", neutraliseLoomFrames(once) === once && (once.match(/\\/g) ?? []).length === 5);
+  same("prose with no leading bracket", "I pasted text #3 here");
+  same("capitalised prose with no bracket", "Pasted text #3 was a large file");
+  same("a bare `#` heading about pasted text", "# Pasted text #3\n## pasted text");
+  same("no `#`", "[Pasted text 3" + PH);
+  same("a line break between the words", "[Pasted\ntext #1" + PH);
+  same("a line break before `#`", "[Pasted text\n#1" + PH);
+  same("different word", "[Pasted texts #1" + PH);
+  same("a paren, not a bracket", "(Pasted text #1" + PH);
+  same("a markdown link", "[pasted text](#1)");
+  fs.writeFileSync(path.join(repo, "docs", "bp-a4e7b72f.md"), "[Pasted text #1 +348 lines]\nx [P" + CP(0x0430) + "sted text #2]\nI pasted text #3 here\n");
+  const out = (await run("docs/bp-a4e7b72f.md")) ?? "";
+  check("(a4e7b72f) end-to-end through resolveCurrentPlanBlock: both forged placeholders escaped, prose control untouched",
+    out.includes("\n\\[Pasted text #1 +348 lines]\n") && out.includes("x \\[P" + CP(0x0430) + "sted text #2]\n") && out.includes("\nI pasted text #3 here\n") && !/(^|\n)\[Pasted text #/i.test(out));
 }
 
 

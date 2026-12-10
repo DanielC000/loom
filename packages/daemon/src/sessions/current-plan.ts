@@ -94,7 +94,10 @@ const COMBINING_MARK_RE = /^\p{M}$/u;
 const BLANK_RE = /^[\p{Zs}\p{Zl}\p{Zp}\t\r⠀]$/u;
 const NON_ASCII_OPEN_PUNCT_RE = /^[^\x00-\x7f]$/u;
 const OPEN_PUNCT_RE = /^\p{Ps}$/u;
-const FRAME_RE = /\[(\/?loom:)/gi;
+/** A Loom frame opener (`[loom:`, `[/loom:`) or the collapsed paste placeholder prefix (`[Pasted text #`). Blanks are
+ *  already dropped from the projection, so the spaces of the placeholder are bridged (`pastedtext#`); a real line
+ *  feed is kept and still breaks the match. */
+const FRAME_RE = /\[(\/?loom:|pastedtext#)/gi;
 
 /** Project ONE code point to what a reader may see it as: "" (dropped), or its folded/confusable form. */
 function projectCodePoint(cp: string): string {
@@ -117,11 +120,12 @@ function projectCodePoint(cp: string): string {
  *  (1) strip every Default_Ignorable / Cf char and U+007F (DEL — the composer models it as a backspace) from the
  *      body, anywhere (U+FEFF BOM included);
  *  (2) MATCH on a projection of the stripped text — per code point: combining marks and horizontal blanks dropped,
- *      a single-code-point UTS #39 confusable of `[ / l o m :` (table: `frame-confusables.ts`) or non-ASCII opening
+ *      a single-code-point UTS #39 confusable of `[ / l o m : p a s t e d x #` (table: `frame-confusables.ts`) or non-ASCII opening
  *      punctuation mapped to its prototype, everything else NFKD-folded — while an index map ties each projected
  *      unit back to its original offset;
  *  (3) ESCAPE in the original: insert a backslash immediately before the original code point that projected to the
- *      `[` of every `[loom:` / `[/loom:` (case-insensitive, NO line anchor — a mid-line occurrence counts), unless the
+ *      `[` of every `[loom:` / `[/loom:` / `[Pasted text #` (case-insensitive, NO line anchor — a mid-line occurrence
+ *      counts; card a4e7b72f added the paste-placeholder prefix, whose bare form agents are taught is Loom's own write), unless the
  *      run of backslashes already before it has ODD length (an escape already). An attacker-written `\\[loom:` has an
  *      even run, so it gets a third backslash.
  *  Nothing else is rewritten, so CJK, accents and ligatures survive byte-for-byte — but the stripped invisibles are
@@ -129,9 +133,13 @@ function projectCodePoint(cp: string): string {
  *  (bidi overrides and tags can visually reorder text into a frame). Idempotent by the parity rule.
  *  STILL OPEN: multi-code-point confusables (`(l)`, `|o|`; `rn` is covered only as the single code points that share
  *  its skeleton), UTS-listed `m` lookalikes under another prototype (ᴍ U+1D0D, м U+043C → `ʍ`), unlisted bracket and
- *  colon shapes (⎡⎢⎣ ⌜ ┌, ፡ ⦂ ⠆, Pi brackets U+2E02/2E0C/2E1C), and anything else a font draws alike.
+ *  colon shapes (⎡⎢⎣ ⌜ ┌, ፡ ⦂ ⠆, Pi brackets U+2E02/2E0C/2E1C), unlisted `#` shapes (♯ ⌗ ⴼ ǂ №; `#` has no table
+ *  entry, only NFKD folds such as U+FF03), small caps (ᴘᴀꜱᴛᴇᴅ ᴛᴇxᴛ: only ꜱ is caught), Cyrillic т (prototype ᴛ), precomposed
+ *  stroke/hook letters whose prototype is letter+mark (ŧ đ ƭ ʂ ƥ ɇ, ł for `[łoom:`), near-placeholders without a `#`
+ *  (`[Pasted text 3]`, `[Pasted image #1]`; the `#` is required by ruling), and anything else a font draws alike.
  *
- *  @decision e9e3ed33 — match on the projection, escape in the original; never NFKC-fold and emit the whole body. */
+ *  @decision e9e3ed33 — match on the projection, escape in the original; never NFKC-fold and emit the whole body.
+ *  @decision a4e7b72f — the `[Pasted text #` prefix rides the same projection; the table gained its letters as targets. */
 export function neutraliseLoomFrames(body: string): string {
   const text = body.replace(IGNORABLE_OR_FORMAT_RE, "");
   let proj = "";
