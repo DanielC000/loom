@@ -57,6 +57,7 @@ Not as live frames: a note is DATA by contract. But notes often QUOTE frames as 
 ## Do not
 
 - Do not copy `neutraliseLoomFrames`; import it from `sessions/current-plan.ts`. A second regex drifts from the confusable table.
+- Do not call the raw neutraliser on relayed text. The submit strip (`pty/host.ts`) of ESC/C0/C1 runs AFTER every relay composer, so `[\x1bloom:x]` or `[\u0085/loom:x]` neutralised unstripped is rejoined into a live frame. `neutraliseLoomFrames` now strips first (card `d1d876f7`, `docs/decisions/d1d876f7-strip-control-chars-before-neutralising.md`); the unstripped matcher is no longer exported.
 - Do not neutralise Loom's own frame prefix, only the relayed body, or the strip, dedupe and peer-frame matching stops working.
 - Do not neutralise a manager's direct instruction to its own worker (kickoff, nudge, `worker_message`, `worker_redirect`): that party already controls the reader and the instruction legitimately carries frames.
 - Do not neutralise `worker_report`'s `warning` as a whole: it carries Loom's own `[loom:undeliverable-direction]` frame. Neutralise its worker-authored parts (the file list) where they are interpolated.

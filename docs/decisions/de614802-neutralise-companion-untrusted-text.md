@@ -34,6 +34,7 @@ Lead trust ruling (gen 550): neutralise every byte that did not come from Loom i
 ## Do not
 
 - Do not copy `neutraliseLoomFrames`; import it.
+- Do not call the raw neutraliser on relayed text: it must strip ESC/C0/C1 first (card `d1d876f7`, `docs/decisions/d1d876f7-strip-control-chars-before-neutralising.md`). The attestation's neutralised form is the stripped one too, because that is what the model sees. A caller that turns a control character into a space (attention-push's line-break collapse) must do so BEFORE the neutraliser, which would otherwise delete it.
 - Do not neutralise Loom's own prefixes (`[loom:heartbeat]`, `[loom:reminder]:<id>`, `[loom:memory]`, `[loom:from-owner-via-companion]`): the no-stacking guards and the agents' parsing match them.
 - Do not neutralise the Platform Lead's `session_message` path or `ownerText`.
 - Do not widen the heading escape to level 1 or 4+ headings without checking what the digest emits.

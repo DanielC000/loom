@@ -140,8 +140,9 @@ function projectCodePoint(cp: string): string {
  *  (`[Pasted text 3]`, `[Pasted image #1]`; the `#` is required by ruling), and anything else a font draws alike.
  *
  *  @decision e9e3ed33 — match on the projection, escape in the original; never NFKC-fold and emit the whole body.
- *  @decision a4e7b72f — the `[Pasted text #` prefix rides the same projection; the table gained its letters as targets. */
-export function neutraliseLoomFrames(body: string): string {
+ *  @decision a4e7b72f — the `[Pasted text #` prefix rides the same projection; the table gained its letters as targets.
+ *  NOT exported: a caller on relayed text must go through `neutraliseLoomFrames` (strip first). */
+function neutraliseFramesOnStrippedText(body: string): string {
   const text = body.replace(IGNORABLE_OR_FORMAT_RE, "");
   let proj = "";
   const map: number[] = []; // projected UTF-16 unit index -> original UTF-16 offset
@@ -162,6 +163,15 @@ export function neutraliseLoomFrames(body: string): string {
     last = at;
   }
   return out + text.slice(last);
+}
+
+/** THE relay entry: strip ESC/C0(excl. \t\n\r)/C1 FIRST (the same strip `pty/host.ts` applies at submit, which
+ *  runs AFTER this), then neutralise. Without the strip, `[\x1bloom:x]` is escaped-free here (ESC splits the
+ *  frame) and the submit strip then rejoins it into a LIVE `[loom:x]`; `\\` + ESC + `[loom:` likewise miscounts the
+ *  backslash parity. Every relay site calls this; the unstripped matcher above is deliberately not exported.
+ *  @decision d1d876f7 — never call the raw neutraliser on relayed text. */
+export function neutraliseLoomFrames(body: string): string {
+  return neutraliseFramesOnStrippedText(stripEscapeAndControlChars(body).text);
 }
 
 /** @decision de614802 — a note title, description or body is agent-authored DATA inside a markdown digest: backslash-
@@ -279,7 +289,7 @@ async function readPlanBlock(repoPath: string, rel: string): Promise<string> {
     const kept = sliceByCodePoints(text, KICKOFF_PLAN_MAX_CHARS);
     body = `${kept}\n[truncated: showing ${kept.length} of ${text.length}${oversize ? "+" : ""} chars]`;
   }
-  body = neutraliseLoomFrames(body);
+  body = neutraliseLoomFrames(body); // text is already stripped above (strip → cap → neutralise); the re-strip is an idempotent no-op
   const head = await readHeadShaAndBranch(canonicalGit(rootReal, GIT_OP_MS), GIT_OP_MS, "git rev-parse HEAD (current-plan stamp)");
   const sha = head ? head.sha.slice(0, 8) : "unknown";
   return `[loom:current-plan ${rel} · mtime ${st.mtime.toISOString()} · HEAD ${sha}] ${CURRENT_PLAN_FRAME}\n\n${body}\n${CURRENT_PLAN_CLOSE}`;
