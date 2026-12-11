@@ -28,6 +28,7 @@ The old defence stripped a hand-listed set of invisibles, folded only U+FF3B to 
 - UTS-listed `m` lookalikes under a DIFFERENT prototype are listed but NOT covered: ᴍ U+1D0D and м U+043C map to `ʍ` (turned w).
 - Unlisted bracket and colon shapes are NOT covered: ⎡ ⎢ ⎣ ⌜ ┌ for `[`; ፡ ⦂ ⠆ for `:`; Pi brackets U+2E02 / 2E0C / 2E1C.
 - Anything a reader's font draws alike that UTS #39 does not list.
+- Precomposed letters whose UTS #39 prototype is a target letter plus a combining mark (ł for `[łoom:`, ø, θ, and the like) are now collected (card 77c540dc, mark-stripped prototype match; see the a4e7b72f record). Still NOT caught: a lookalike whose prototype is a different skeleton even with marks stripped, and any letter whose prototype is a non-target letter plus a mark.
 - Over-escaping is accepted: `[ loom:`, `(`-class brackets and the like are escaped even where they were harmless prose.
 - The configured-path check (`UNSAFE_PATH_CHARS_RE`) keeps its hand list; it is human-config-only and out of scope.
 

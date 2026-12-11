@@ -134,8 +134,9 @@ function projectCodePoint(cp: string): string {
  *  STILL OPEN: multi-code-point confusables (`(l)`, `|o|`; `rn` is covered only as the single code points that share
  *  its skeleton), UTS-listed `m` lookalikes under another prototype (ᴍ U+1D0D, м U+043C → `ʍ`), unlisted bracket and
  *  colon shapes (⎡⎢⎣ ⌜ ┌, ፡ ⦂ ⠆, Pi brackets U+2E02/2E0C/2E1C), unlisted `#` shapes (♯ ⌗ ⴼ ǂ №; `#` has no table
- *  entry, only NFKD folds such as U+FF03), small caps (ᴘᴀꜱᴛᴇᴅ ᴛᴇxᴛ: only ꜱ is caught), Cyrillic т (prototype ᴛ), precomposed
- *  stroke/hook letters whose prototype is letter+mark (ŧ đ ƭ ʂ ƥ ɇ, ł for `[łoom:`), near-placeholders without a `#`
+ *  entry, only NFKD folds such as U+FF03), small caps (ᴘᴀꜱᴛᴇᴅ ᴛᴇxᴛ: only ꜱ is caught), Cyrillic т (prototype ᴛ), a lookalike
+ *  whose prototype is a different skeleton even after the mark strip (e.g. ᴍ, м, т above), a letter whose prototype is a
+ *  NON-target base letter plus a mark, near-placeholders without a `#`
  *  (`[Pasted text 3]`, `[Pasted image #1]`; the `#` is required by ruling), and anything else a font draws alike.
  *
  *  @decision e9e3ed33 — match on the projection, escape in the original; never NFKC-fold and emit the whole body.

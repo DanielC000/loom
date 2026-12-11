@@ -279,8 +279,23 @@ for (const [name, c] of [["LS U+2028", 0x2028], ["PS U+2029", 0x2029], ["CR", 0x
   // dropped TARGET (e.g. `t`) cannot hide behind the others' entries.
   const perTarget = {};
   for (const [, p] of FRAME_CONFUSABLE_ENTRIES) perTarget[p] = (perTarget[p] ?? 0) + 1;
-  const MIN = { "[": 5, "/": 14, l: 100, o: 123, m: 48, ":": 17, p: 56, a: 50, s: 43, t: 46, e: 48, d: 39, x: 59 };
-  check("(a4e7b72f) the generated table has EXACTLY 648 entries (pinned confusables.txt 16.0.0)", FRAME_CONFUSABLE_ENTRIES.length === 648);
+  const MIN = { "[": 5, "/": 15, l: 112, o: 174, m: 52, ":": 17, p: 58, a: 51, s: 45, t: 55, e: 51, d: 47, x: 62 };
+  check("(77c540dc) the generated table has EXACTLY 744 entries (pinned confusables.txt 16.0.0, incl. mark-stripped prototypes)", FRAME_CONFUSABLE_ENTRIES.length === 744);
+  // 77c540dc: PRECOMPOSED letters whose UTS #39 prototype is a target letter plus a combining mark. Only the table catches them
+  // (their NFKD has no base letter), so each is RED on a table without the mark-stripped collection.
+  const pre = (name, input) => check("(77c540dc precomposed: " + name + ") escaped", neutraliseLoomFrames(input) === "\\" + input);
+  pre("U+0142 ł in the l slot of [loom:", "[" + CP(0x142) + "oom:x]");
+  pre("U+0141 Ł in the l slot of [loom:", "[" + CP(0x141) + "oom:x]");
+  pre("U+0167 ŧ in `pasted text #`", "[Pas" + CP(0x167) + "ed text #1");
+  pre("U+0111 đ in `pasted text #`", "[Paste" + CP(0x111) + " text #1");
+  pre("U+00D0 Ð in `pasted text #`", "[Paste" + CP(0xd0) + " text #1");
+  pre("U+01AD ƭ in `pasted text #`", "[Pas" + CP(0x1ad) + "ed text #1");
+  pre("U+0282 ʂ in `pasted text #`", "[Pa" + CP(0x282) + "ted text #1");
+  pre("U+01A5 ƥ in `pasted text #`", "[" + CP(0x1a5) + "asted text #1");
+  pre("U+0247 ɇ in `pasted text #`", "[Past" + CP(0x247) + "d text #1");
+  pre("U+00F8 ø in the o slot of [loom:", "[l" + CP(0xf8) + "om:x]");
+  const MARKED = [0x142, 0x167, 0x111, 0xd0, 0x1ad, 0x282, 0x1a5, 0x247];
+  check("(77c540dc) every precomposed class is a table entry", MARKED.every((c) => FRAME_CONFUSABLE_ENTRIES.some(([cp]) => cp === c)));
   check("(a4e7b72f) every target keeps its minimum entry count (got " + JSON.stringify(perTarget) + ")", Object.entries(MIN).every(([k, n]) => (perTarget[k] ?? 0) >= n));
   // Non-NFKD table hits (no decomposition), so only the table can catch them: these fail if `t` / `d` are dropped from TARGETS.
   check("(a4e7b72f table-only: Cyrillic Te U+0422 as `t`) escaped", neutraliseLoomFrames("[Pasted " + CP(0x0422) + "ext #1]") === "\\[Pasted " + CP(0x0422) + "ext #1]");
