@@ -163,15 +163,16 @@ async function spawnAndCapture(sessionId, { role, withImageGen, catalog, capabil
     sessionEnv: { FIXTURE_ENV_OUTPUT_FILE: envOutputFile, FIXTURE_ARGV_OUTPUT_FILE: argvOutputFile },
     capabilities: resolvedCapabilities,
   };
-  const pty = host.createPty(opts);
+  // Card 725bd13b: pass an mcpToken, as every real spawn does — it puts `--mcp-config` in the file form. The
+  // token-less inline-JSON form contains `"`, which the preflight refuses on this `.cmd` wrapper bin.
+  const pty = host.createPty(opts, undefined, "test-mcp-token");
   try {
     await waitUntil(() => fs.existsSync(argvOutputFile), { label: `${sessionId} fixture's argv dump file to appear` });
     const argv = JSON.parse(fs.readFileSync(argvOutputFile, "utf8"));
     const mcpConfigIdx = argv.indexOf("--mcp-config");
     const mcpConfigValue = mcpConfigIdx !== -1 ? argv[mcpConfigIdx + 1] : null;
-    // Card c1575ee7's case (4) row has no secret, so this spawn rides the INLINE-JSON `--mcp-config` form
-    // (no file at all) — a shape the (1)-(3) cases never exercised. Try the file form first (existing
-    // cases), then fall back to parsing the value directly as inline JSON.
+    // Every spawn here passes an mcpToken (above), so `--mcp-config` is always the file form now. The
+    // inline-JSON fallback below is kept only as a defensive read for a token-less spawn.
     const mcpConfig = mcpConfigValue && fs.existsSync(mcpConfigValue)
       ? JSON.parse(fs.readFileSync(mcpConfigValue, "utf8"))
       : (mcpConfigValue ? (() => { try { return JSON.parse(mcpConfigValue); } catch { return null; } })() : null);

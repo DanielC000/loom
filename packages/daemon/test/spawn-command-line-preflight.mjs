@@ -103,7 +103,7 @@ check("WINDOWS_COMMAND_LINE_LIMIT is the empirically-confirmed 32766 (not a roun
     JSON.stringify(noPromptArgs) === JSON.stringify(hugePromptArgs));
   check("no-prompt vs dash-prefixed-prompt: byte-identical argv", JSON.stringify(noPromptArgs) === JSON.stringify(dashedPromptArgs));
   check("preflight: a 200KB startupPrompt alone never trips it (nothing else in this argv is oversized)",
-    preflightWindowsCommandLine("C:\\claude\\claude.cmd", hugePromptArgs).ok === true);
+    preflightWindowsCommandLine("C:\\claude\\claude.exe", hugePromptArgs).ok === true);
 }
 
 // --- The exact empirical boundary, reproduced deterministically — now probed via the SETTINGS PATH
@@ -112,7 +112,9 @@ check("WINDOWS_COMMAND_LINE_LIMIT is the empirically-confirmed 32766 (not a roun
 //     still ride argv; the real-OS cross-check was performed manually — see this file's header. ---
 {
   const mcpServers = { "loom-tasks": { type: "http", url: "http://127.0.0.1:4317/mcp/s1" } };
-  const bin = "C:\\claude\\claude.cmd";
+  // `.exe`, not `.cmd`: these args carry the inline `--mcp-config` JSON (contains `"`), which card 725bd13b's
+  // metacharacter refusal rejects on a `.cmd`; this block measures LENGTH only.
+  const bin = "C:\\claude\\claude.exe";
   // A settingsPath made of "X" has no space/tab, so windowsCommandLine's quoting rule never wraps it in
   // quotes — it contributes EXACTLY its own char count to the command line. That makes `base` (the
   // command-line length contributed by everything ELSE) exact, so padding to any target total is exact.
@@ -136,7 +138,7 @@ check("WINDOWS_COMMAND_LINE_LIMIT is the empirically-confirmed 32766 (not a roun
 {
   const mcpServers = { "loom-tasks": { type: "http", url: "http://127.0.0.1:4317/mcp/s1" } };
   const args = buildSpawnArgs({ settingsPath: "X".repeat(40_000), mode: "acceptEdits", mcpServers });
-  const result = preflightWindowsCommandLine("C:\\claude\\claude.cmd", args);
+  const result = preflightWindowsCommandLine("C:\\claude\\claude.exe", args);
   check("oversized spawn: preflight reports not-ok", result.ok === false);
   check("message names the assembled command-line length", /is \d+ characters/.test(result.message));
   check("message names the Windows CreateProcess limit (32766)", result.message.includes("32766"));

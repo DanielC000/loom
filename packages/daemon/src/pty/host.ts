@@ -5171,6 +5171,56 @@ export function windowsCommandLine(file: string, args: readonly string[]): strin
   return result;
 }
 
+/** The VALUE-taking flags Loom itself emits; the only argument texts a refusal message may quote (never a
+ * value). Boolean flags (`--fork-session`, `--strict-mcp-config`) are deliberately absent: they take no value. */
+const KNOWN_CLAUDE_VALUE_FLAGS: ReadonlySet<string> = new Set([
+  "--resume", "--session-id", "--settings", "--permission-mode", "--append-system-prompt",
+  "--model", "--disallowedTools", "-n", "--mcp-config",
+]);
+
+/**
+ * Scan the composed Windows command line (the exact string node-pty hands cmd.exe) for text cmd.exe would
+ * execute. Stateful: `"` toggles cmd's quote state across the whole line, and `& | < > ^` are refused only
+ * OUTSIDE quotes, so a spaced path like `C:\R & D\x.json` (which windowsCommandLine wraps) passes. Refused
+ * anywhere in an argument value: `"` (node-pty's `\"` escape is not an escape to cmd.exe and flips its quote
+ * state), `%` (variable expansion still runs inside quotes), and CR/LF. `!` is deliberately NOT refused:
+ * delayed expansion is off by default and runs after the special-character phase, so it can substitute a
+ * value but never execute. `( )` are refused outside quotes too: a pnpm block-form shim expands `%*` inside
+ * `IF ... ( ... ) ELSE ( ... %* )`, where an unquoted `)` closes the block and runs the rest. argv[0] (the
+ * bin) is not scanned.
+ * @decision 725bd13b — do not turn this back into a per-argument character set; that over-refuses a
+ * legitimate spaced Windows profile or LOOM_HOME path.
+ */
+export function findCmdExeInjection(bin: string, args: readonly string[]): { index: number; flag: string | null; cls: string } | null {
+  // Positional attribution: the flag is named only when the immediately preceding argument is a known
+  // value-taking flag, so the message never guesses (a variadic's later values, or a boolean flag, name none).
+  const classOf = (i: number, cls: string) => {
+    const prev = i > 0 ? (args[i - 1] as string) : null;
+    return { index: i + 1, flag: prev !== null && KNOWN_CLAUDE_VALUE_FLAGS.has(prev) ? prev : null, cls };
+  };
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i] as string;
+    if (a.includes("\"")) return classOf(i, "a double-quote character");
+    if (a.includes("%")) return classOf(i, "a percent sign");
+    if (/[\r\n]/.test(a)) return classOf(i, "a line break");
+  }
+  // region ends: offset just past each argument within the composed line
+  const line = windowsCommandLine(bin, args);
+  const ends: number[] = [];
+  for (let i = 0; i < args.length; i++) ends.push(windowsCommandLine(bin, args.slice(0, i + 1)).length);
+  const binEnd = windowsCommandLine(bin, []).length;
+  let inQuote = false;
+  let region = 0;
+  for (let p = 0; p < line.length; p++) {
+    const c = line[p] as string;
+    if (c === "\"") { inQuote = !inQuote; continue; }
+    if (inQuote || !"&|<>^()".includes(c) || p < binEnd) continue;
+    while (region < args.length - 1 && p >= (ends[region] as number)) region++;
+    return classOf(region, "a cmd.exe operator (one of & | < > ^ ( )) outside quotes");
+  }
+  return null;
+}
+
 /** @decision abcf0eba — preflight the EXACT command line (via the SAME buildSpawnArgs call the real
  * spawn uses) and fail actionably before Windows CreateProcess's opaque error 206; Windows-only.
  * @decision 0050a17e — the refusal message no longer breaks down "which knob to shorten" by startup-
@@ -5188,6 +5238,18 @@ export function preflightWindowsCommandLine(
       ok: false,
       message: `Spawn refused: ${nulAt === 0 ? "the executable path" : `argument #${nulAt}`} contains a NUL character, which would truncate the Windows command line and silently drop every argument after it.`,
     };
+  }
+  // @decision 725bd13b — a `.cmd`/`.bat` bin is run by cmd.exe, which re-parses the composed line (stateful
+  // scan of windowsCommandLine, not a per-argument character set). Refuse; name index/flag/class, never a value.
+  if (/\.(cmd|bat)$/i.test(bin)) {
+    const hit = findCmdExeInjection(bin, args);
+    if (hit) {
+      const where = hit.flag ? `argument #${hit.index} (the value of ${hit.flag})` : `argument #${hit.index}`;
+      return {
+        ok: false,
+        message: `Spawn refused: ${where} contains ${hit.cls}, and the executable is a .cmd/.bat file that Windows runs through cmd.exe, which would re-parse it as shell syntax. Install claude as a native executable (claude.exe) or fix the value behind this argument.`,
+      };
+    }
   }
   const cmdLine = windowsCommandLine(bin, args);
   if (cmdLine.length <= WINDOWS_COMMAND_LINE_LIMIT) return { ok: true };

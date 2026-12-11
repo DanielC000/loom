@@ -283,7 +283,9 @@ check("(disallow-assistant) all flags off ⇒ byte-identical to disallowedToolsF
       geometry: { cols: 120, rows: 40 },
       sessionEnv: { FIXTURE_ENV_OUTPUT_FILE: envOutputFile, FIXTURE_ARGV_OUTPUT_FILE: argvOutputFile },
     };
-    const pty = host.createPty(opts);
+    // Card 725bd13b: pass an mcpToken, as every real spawn does (file-form `--mcp-config`); the token-less
+    // inline JSON contains `"`, which the preflight refuses on this `.cmd` wrapper bin.
+    const pty = host.createPty(opts, undefined, "test-mcp-token");
     try {
       await waitUntil(() => fs.existsSync(argvOutputFile), { label: `${sessionId} fixture's argv dump file to appear` });
       return JSON.parse(fs.readFileSync(argvOutputFile, "utf8"));

@@ -386,10 +386,19 @@ if (process.platform !== "win32") {
   // own list so the finally block below stops it on the RIGHT host instance.
   const noTokenSpawned = [];
   const spawnNoToken = (sessionId, role = "worker") => {
-    noTokenHost.spawn({
-      sessionId, cwd: tmpHome, permission: { mode: "acceptEdits", allow: [], deny: [], startupModeCycles: 0 },
-      geometry: { cols: 120, rows: 40 }, sessionEnv: {}, role,
-    });
+    // Card 725bd13b: a no-mcpToken spawn carries the inline `--mcp-config` JSON (contains `"`), which the
+    // preflight refuses on a `.cmd` bin. Production always has an mcpToken, so this shape is test-only;
+    // spawn it through a real .exe (node itself exits at once on the unknown flags — only the unlink matters).
+    const prevBin = process.env.LOOM_CLAUDE_BIN;
+    process.env.LOOM_CLAUDE_BIN = process.execPath;
+    try {
+      noTokenHost.spawn({
+        sessionId, cwd: tmpHome, permission: { mode: "acceptEdits", allow: [], deny: [], startupModeCycles: 0 },
+        geometry: { cols: 120, rows: 40 }, sessionEnv: {}, role,
+      });
+    } finally {
+      process.env.LOOM_CLAUDE_BIN = prevBin;
+    }
     noTokenSpawned.push(sessionId);
   };
 

@@ -46,6 +46,14 @@ export const PROFILE_ROLE_SCHEMA = z.enum(["manager", "worker", "platform", "set
 export const LOCKED_PROFILE_ROLES = new Set<string>(PROFILE_ROLE_SCHEMA.options.filter((r) => r !== "manager" && r !== "worker"));
 
 /**
+ * Empty (engine default) or a model id/alias: letters, digits and `. _ : / @ + [ ] -`, starting alphanumeric,
+ * max 200. A strict superset of `CODEX_MODEL_ID_RE` (pty/codex-host.ts: same set minus `[ ]`, max 128), so
+ * every id the codex harness accepts is storable; a `[1m]` id is still dropped with a warning at codex spawn.
+ */
+export const PROFILE_MODEL_RE = /^(?:[A-Za-z0-9][A-Za-z0-9._:/@+[\]-]{0,199})?$/;
+const PROFILE_MODEL_MESSAGE = "model may only contain letters, digits and . _ : / @ + [ ] - (no spaces or shell characters), max 200 characters";
+
+/**
  * Strict zod validator for a Profile's WRITABLE shape (everything but the server-assigned id),
  * mirroring validateProjectConfigOverride (mcp/platform.ts): `.strict()` rejects unknown keys (typo
  * guard) and types are checked. ONE validator the future write paths (P3 REST + platform-MCP) share.
@@ -61,7 +69,8 @@ const profileSchema = z
     // entry (e.g. "Bash(*)") widens a rig's spawn permission allowlist, same trust class as gateCommand.
     allowDelta: z.array(z.string()).optional(),
     skills: z.array(z.string()).nullable().optional(),
-    model: z.string().nullable().optional(),
+    // @decision 725bd13b — `model` rides claude's argv, so it must never carry shell metacharacters.
+    model: z.string().regex(PROFILE_MODEL_RE, PROFILE_MODEL_MESSAGE).nullable().optional(),
     icon: z.string().nullable().optional(),
     // @decision 8c27ae8e — browserTesting is human-only (AGENT_FORBIDDEN_PROFILE_KEYS below).
     //

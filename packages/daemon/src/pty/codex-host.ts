@@ -264,6 +264,7 @@ export function unsupportedCodexMcpServers(mcpServers: Record<string, unknown>):
  * shell-interpreted). An unset pin yields no args (byte-identical to before); an INVALID pin is dropped
  * and reported via `console.warn` (falls back to codex's configured default model, the pre-change behavior).
  */
+// Kept a SUBSET of `PROFILE_MODEL_RE` (profiles/validate.ts): every id this admits must stay storable there.
 export const CODEX_MODEL_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,127}$/;
 export function buildCodexModelArgs(model: string | undefined | null): string[] {
   if (!model) return [];
