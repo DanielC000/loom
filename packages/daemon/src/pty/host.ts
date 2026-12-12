@@ -59,6 +59,7 @@ import { resolveGitDirsSync } from "../git/repo-lock.js";
  */
 export const CODEX_CODESCAPE_REASON = `codescape is enabled for this project but codex has no per-tool allow/disallow mechanism to pair with its write-tool restriction — never mounted for this harness, use harness "claude" for codescape access`;
 import { CODEX_BINARY_NAME, hashConfigBefore, diffConfigAfterSpawn, pollConfigDiffAfterSpawn, CODEX_TRUST_DIFF_POLL_DEADLINE_MS, removeAddedTrustBlocks, injectCodexDoctrine, withCodexRoleDoctrine, removeStaleCodexDoctrineArtifact } from "./codex-doctrine.js";
+import { isValidEngineSessionId, untrustedFieldSignature, assertEngineSessionIdForArgv } from "./engine-session-id.js";
 import { isTrustDialogPrompt, trustDialogAnswer, scanCodexBusy, isCodexReadyMarkerPresent, isCodexModelLoaded, mcpServersToCodexArgs, unsupportedCodexMcpServers, buildCodexResumeArgs, buildCodexModelArgs, buildCodexProviderArgs, codexTrustDialogLock, codexAsciiFold, CODEX_UPDATE_CHECK_OVERRIDE_ARGS, CODEX_PLUGIN_SYNC_OVERRIDE_ARGS, describeCodexScreenTail, MCP_TOKEN_ENV_VAR } from "./codex-host.js";
 import { describeRolloutCandidatesForDiagnostic, findConversationIdForSpawn, snapshotExistingConversationIdsForSpawn, resolveTranscriptFile as resolveCodexRolloutFile } from "./codex-transcript.js";
 import { restoreArchivedCodexRollout } from "./codex-rollout-archive.js";
@@ -257,6 +258,9 @@ export function redactedExcerpt(excerpt: string): string {
   if (excerpt.length < REDACTED_EXCERPT_MIN_HASH_LEN) return `<redacted len=${excerpt.length}>`;
   return `<redacted len=${excerpt.length} hash=${fnv1a32(excerpt)}>`;
 }
+
+// Card 165c2ee4: the engine-session-id shape rule + its length/hash signature live in engine-session-id.ts.
+export { isValidEngineSessionId };
 
 /**
  * Card c2c750a9: how many of the most-recent WRITTEN submissions `Live.recentWrittenTurns` retains per
@@ -5074,7 +5078,10 @@ export function buildSpawnArgs(o: {
   sessionName?: string;
 }): string[] {
   const args: string[] = [];
-  if (o.resumeId) args.push("--resume", o.resumeId);
+  if (o.resumeId) {
+    assertEngineSessionIdForArgv(o.resumeId, "resume"); // card 165c2ee4: a stored id never reaches argv unvalidated
+    args.push("--resume", o.resumeId);
+  }
   // Fork: resume the conversation but mint a FRESH engine session id so the copy diverges and the
   // source transcript is untouched. We PRE-ASSIGN that id (--session-id) rather than let claude
   // auto-generate it, because --fork-session mints the new id lazily (on the first turn, not at
@@ -7350,6 +7357,9 @@ export class PtyHost {
   }
 
   spawn(opts: SpawnOpts): void {
+    // Card 165c2ee4: refuse a stored/forged engine id BEFORE any side effect; argv builders re-check it.
+    if (opts.resumeId) assertEngineSessionIdForArgv(opts.resumeId, "resume");
+    if (opts.forkSessionId) assertEngineSessionIdForArgv(opts.forkSessionId, "fork");
     // Card c8f855e1: decorate BEFORE the codex dispatch and before `lastPrompt`/`startupPrompt` are seeded, so
     // both harnesses deliver, and a crash-resume re-submits, the SAME (possibly bannered) text. Advisory: a
     // failing decorator means no banner, never a failed spawn.
@@ -8593,10 +8603,8 @@ export class PtyHost {
   private captureCodexEngineSessionId(sessionId: string, live: CodexLive, cwd: string, attempt = 0): void {
     if (live.engineSessionId || !live.alive) return; // already captured, or the pty is already gone
     const found = findConversationIdForSpawn(cwd, live.startedAt, live.excludeEngineSessionIds ?? undefined);
-    if (found) {
-      live.engineSessionId = found;
-      this.events.onEngineSessionId(sessionId, found, null);
-      this.broadcastControl(live, { type: "sessionId", id: found });
+    // Card 165c2ee4: a refused rollout id (planted `session_meta`) falls through to the bounded retry ladder.
+    if (found && this.commitEngineSessionId(sessionId, live, found, null, "codex rollout")) {
       // @decision 184fd82e — do not size the per-cwd-lock decision off the ~120s ladder ceiling; measure
       // the real exposure instead. `sameCwdStillCapturing`: other live codex entries sharing this cwd
       // whose OWN id is still unresolved right now — the actual race precondition, not a proxy for it.
@@ -10261,7 +10269,7 @@ export class PtyHost {
       }
     }
     // eslint-disable-next-line no-console
-    console.log(`[hook] ${sessionId} ${hook.hook_event_name ?? "?"} session_id=${hook.session_id ?? "-"}`);
+    console.log(`[hook] ${sessionId} ${typeof hook.hook_event_name === "string" && /^[A-Za-z]{1,40}$/.test(hook.hook_event_name) ? hook.hook_event_name : hook.hook_event_name == null ? "?" : untrustedFieldSignature(hook.hook_event_name)} session_id=${hook.session_id == null ? "-" : isValidEngineSessionId(hook.session_id) ? hook.session_id : untrustedFieldSignature(hook.session_id)}`);
     // @decision 20ff76de — ONLY a UserPromptSubmit proves no modal has focus (the engine accepted a new prompt).
     // Stop/PreToolUse/PostToolUse/Notification neither release the hold nor drop the candidate: the offer fires at
     // the END of a turn, so a mid-turn hook proves nothing.
@@ -10359,7 +10367,11 @@ export class PtyHost {
         // transcript the engine had already stopped writing to, while the REAL, growing conversation went
         // on in a file Loom never knew existed. A later report of the SAME id (the overwhelmingly common
         // case — a plain resume/fork correctly re-reports what it was given) is still a no-op below.
-        if (typeof hook.session_id === "string" && hook.session_id !== live.engineSessionId) {
+        // Card 165c2ee4: validate BEFORE anything is set/persisted/broadcast. A refused id never gates
+        // readiness — everything below this block (mode cycle, markReady) still runs.
+        if (hook.session_id != null && !isValidEngineSessionId(hook.session_id)) {
+          this.commitEngineSessionId(sessionId, live, hook.session_id, null, "SessionStart"); // refuses + logs by length/hash (strings and non-strings alike)
+        } else if (typeof hook.session_id === "string" && hook.session_id !== live.engineSessionId) {
           // Card 932f13d4: capture the OLD id before it's overwritten below — this line (and the
           // console.warn it guards) is the ONLY place in the codebase where both the old and new engine
           // session ids are simultaneously in scope. `db.setEngineSessionId` (invoked via
@@ -10369,11 +10381,9 @@ export class PtyHost {
           const previousEngineId = live.engineSessionId;
           if (previousEngineId) {
             // eslint-disable-next-line no-console
-            console.warn(`[pty] ${sessionId} engine session id ROTATED mid-session: ${previousEngineId} -> ${hook.session_id} (SessionStart fired without a new spawn) — updating tracked id`);
+            console.warn(`[pty] ${sessionId} engine session id ROTATED mid-session: ${isValidEngineSessionId(previousEngineId) ? previousEngineId : untrustedFieldSignature(previousEngineId)} -> ${hook.session_id} (SessionStart fired without a new spawn) — updating tracked id`);
           }
-          live.engineSessionId = hook.session_id;
-          this.events.onEngineSessionId(sessionId, hook.session_id, previousEngineId);
-          this.broadcastControl(live, { type: "sessionId", id: hook.session_id });
+          this.commitEngineSessionId(sessionId, live, hook.session_id, previousEngineId, "SessionStart");
         }
         // Claude is up → converge the permission mode to its target, once per (re)spawn. Card 51926260:
         // `computeBootMode` now boots directly AT the target whenever it's directly expressible, so this
@@ -17213,6 +17223,26 @@ export class PtyHost {
     while (live.ring.bytes > RING_CAP_BYTES && live.ring.chunks.length > 1) {
       live.ring.bytes -= live.ring.chunks.shift()!.length;
     }
+  }
+
+  /**
+   * Card 165c2ee4: the ONE sink every engine-session-id producer (claude SessionStart hook, codex rollout
+   * capture, any future one) goes through to set `live.engineSessionId`, fire `onEngineSessionId` (→ db +
+   * rotation row) and broadcast. Validates FIRST: a refused id writes nothing anywhere and logs only
+   * length + hash. Lives in the host (not `db.setEngineSessionId`) because the live-state set and the
+   * broadcast sit on this side of the db call — a db-level check alone would leave both unvalidated.
+   * Returns whether the id was accepted.
+   */
+  private commitEngineSessionId(sessionId: string, live: Live | CodexLive, id: unknown, previousEngineId: string | null, source: string): boolean {
+    if (!isValidEngineSessionId(id)) {
+      // eslint-disable-next-line no-console
+      console.warn(`[pty] ${sessionId} ${source} session_id REFUSED (not a valid engine session id shape) ${untrustedFieldSignature(id)} — ignored, session continues`);
+      return false;
+    }
+    live.engineSessionId = id;
+    this.events.onEngineSessionId(sessionId, id, previousEngineId);
+    this.broadcastControl(live, { type: "sessionId", id });
+    return true;
   }
 
   private broadcastControl(live: Live | CodexLive, e: TerminalControl): void {

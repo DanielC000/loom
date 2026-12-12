@@ -50,6 +50,7 @@ import { checkVaultPathUpdate, checkVaultRepoTripleContainment, checkVaultOnlyOn
 import { foreignRepoContext } from "../projects/foreign-repos.js";
 import { isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
 import { sessionScratchDir, isCodescapeEnabled, CODESCAPE_PROMPT_BLOCK_ASSET, readCodescapePromptBlockAsset, isLogMessageContentEnabled, isLoomDev, WORKTREES_DIR, projectWorkDirEnv, projectWorkDir, daemonHomeEnv } from "../paths.js";
+import { isValidEngineSessionId, untrustedFieldSignature, RESUME_INVALID_ENGINE_ID_ERROR } from "../pty/engine-session-id.js";
 import { engineTranscriptExists, readTranscript, snapshotTranscript, deleteArchivedTranscript, archivedTranscriptExists, archivedTranscriptPath } from "./transcript.js";
 import { isDurablyResumable, type RecycleSettleEarlyResult } from "./recycle-settle-reconcile.js";
 import type { HaltedRecycleEarlyResult } from "./halted-recycle-reconcile.js";
@@ -5205,6 +5206,14 @@ export class SessionService {
     const forcedRoleFreshStart = isForcedRoleFreshStart(session);
     if (!forcedRoleFreshStart) {
       if (!session.engineSessionId) throw new Error("session has no engine id to resume");
+      // Card 165c2ee4: a stored id that is not a valid engine id (planted/forged) is never resumable and
+      // never reaches argv; same existing "dead" resumability the missing-transcript backstop uses.
+      if (!isValidEngineSessionId(session.engineSessionId)) {
+        this.db.setResumability(session.id, "dead");
+        // eslint-disable-next-line no-console
+        console.warn(`[sessions] resume ${session.id}: stored engine session id refused ${untrustedFieldSignature(session.engineSessionId)}`);
+        throw new Error(RESUME_INVALID_ENGINE_ID_ERROR); // static: must match the fleet-nudge allowlist verbatim
+      }
       // Backstop dead-ID detection: if the engine transcript is gone, this id is unresumable.
       if (!engineTranscriptExists(session.cwd, session.engineSessionId, session.harness)) {
         this.db.setResumability(session.id, "dead");
@@ -10456,6 +10465,8 @@ export class SessionService {
     // @decision 961da6c6 — refuse, never degrade to a fresh spawn: codex has no fork primitive, so a "fork" would silently be an empty conversation.
     if (src.harness === "codex") throw new CodexForkUnsupportedError();
     if (!src.engineSessionId) throw new Error("session has no engine context to fork (it never started)");
+    // Card 165c2ee4: never fork from a stored id that is not a valid engine id (it would ride argv as --resume).
+    if (!isValidEngineSessionId(src.engineSessionId)) throw new Error(`cannot fork: the source's stored engine session id is invalid ${untrustedFieldSignature(src.engineSessionId)}`);
     if (src.busy) throw new Error("cannot fork a busy session — wait until it's idle");
     // The fork reads the source's transcript; if it's gone there's nothing to branch from.
     if (!engineTranscriptExists(src.cwd, src.engineSessionId, src.harness)) {
@@ -11783,6 +11794,8 @@ export class SessionService {
       throw new Error("worker_revive: that worker has no merge_done event — it has not merged (an unmerged worker still has its worktree; resume or message it instead)");
     }
     if (!src.engineSessionId) throw new Error("worker_revive: the source worker has no engine conversation to fork (it never started)");
+    // Card 165c2ee4: refuse BEFORE the follow-up worker's row/worktree is cut — this id is handed on as `--resume`.
+    if (!isValidEngineSessionId(src.engineSessionId)) throw new Error(`worker_revive: the source worker's stored engine session id is invalid ${untrustedFieldSignature(src.engineSessionId)}`);
     if (!engineTranscriptExists(src.cwd, src.engineSessionId, src.harness)) {
       throw new Error("worker_revive: the source conversation transcript is missing (rotated or deleted) — nothing to fork; worker_spawn a fresh worker on the follow-up card with the offending commit sha in its kickoff instead");
     }

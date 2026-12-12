@@ -1,4 +1,5 @@
 import type { CodexProvider } from "@loom/shared";
+import { assertEngineSessionIdForArgv } from "./engine-session-id.js";
 import { CODEX_PROVIDER_KEY_ENV_VAR, codexProviderShapeError, isBuiltinCodexProviderId } from "../profiles/codex-provider.js";
 import { TRUST_DIALOG_MARKER, TRUST_DIALOG_ANSWER, BUSY_STATUS_MARKER, BUSY_TITLE_SPINNER_RE, CODEX_BUSY_MARKER_MAX_CHARS, CODEX_READY_PLACEHOLDER, CODEX_MODEL_LOADED_RE, stripAnsiCsi, normalizeCodexScreenText } from "./codex-doctrine.js";
 
@@ -317,6 +318,7 @@ export function buildCodexProviderArgs(p: CodexProvider | undefined | null): str
  * resume<uuid> for a fork risks two ptys racing writes into one rollout file.
  */
 export function buildCodexResumeArgs(opts: { resumeId?: string; fork?: boolean }): string[] {
+  if (opts.resumeId) assertEngineSessionIdForArgv(opts.resumeId, "resume"); // card 165c2ee4: even when fork discards it
   return opts.resumeId && !opts.fork ? ["resume", opts.resumeId] : [];
 }
 

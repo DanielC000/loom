@@ -3,6 +3,7 @@ import path from "node:path";
 import { lineTimestamp, type TranscriptTurn, type TranscriptParseOpts } from "./adapter.js";
 import { archivedTranscriptPath } from "../sessions/transcript.js";
 import { realCodexHome } from "./codex-doctrine.js";
+import { isValidEngineSessionId, untrustedFieldSignature } from "./engine-session-id.js";
 import { codexRolloutArchiveRoot } from "./codex-rollout-archive.js";
 
 /**
@@ -281,7 +282,8 @@ export function findConversationIdForSpawn(cwd: string, sinceMs: number, exclude
 
 type CandidateVerdict =
   | { verdict: "match"; sessionId: string }
-  | { verdict: "stale-mtime" | "no-session-meta" | "cwd-mismatch" | "excluded-predecessor"; sessionId?: string; metaCwd?: string };
+  | { verdict: "stale-mtime" | "no-session-meta" | "cwd-mismatch" | "excluded-predecessor"; sessionId?: string; metaCwd?: string }
+  | { verdict: "invalid-session-id"; idSignature: string };
 
 /**
  * The single per-candidate match predicate, shared by {@link findConversationIdForSpawn} (acts on `match`)
@@ -301,6 +303,9 @@ function candidateVerdict(
   const meta = readSessionMeta(full);
   if (!meta) return { verdict: "no-session-meta" };
   if (meta.cwd !== resolvedCwd) return { verdict: "cwd-mismatch", sessionId: meta.sessionId, metaCwd: meta.cwd };
+  // Card 165c2ee4: a planted/forged id is never a candidate (discovery then finds the real one), and the
+  // diagnostic shows only its length+hash — the shared sink in host.ts stays the backstop.
+  if (!isValidEngineSessionId(meta.sessionId)) return { verdict: "invalid-session-id", idSignature: untrustedFieldSignature(meta.sessionId) };
   if (excludeSessionIds?.has(meta.sessionId)) return { verdict: "excluded-predecessor", sessionId: meta.sessionId, metaCwd: meta.cwd };
   return { verdict: "match", sessionId: meta.sessionId };
 }
@@ -346,7 +351,7 @@ export function describeRolloutCandidatesForDiagnostic(cwd: string, sinceMs: num
     all.sort((a, b) => b.mtimeMs - a.mtimeMs);
     const parts = all.slice(0, ROLLOUT_DIAG_MAX_CANDIDATES).map((c) => {
       const v = candidateVerdict(c.full, c.mtimeMs, resolvedCwd, sinceMs, excludeSessionIds);
-      const detail = v.verdict === "cwd-mismatch" ? ` metaCwd=${v.metaCwd}` : v.verdict === "match" ? ` id=${v.sessionId}` : "";
+      const detail = v.verdict === "cwd-mismatch" ? ` metaCwd=${v.metaCwd}` : v.verdict === "match" ? ` id=${v.sessionId}` : v.verdict === "invalid-session-id" ? ` id=${v.idSignature}` : "";
       const skew = Math.round(c.mtimeMs - sinceMs);
       return `${c.name} mtime=${new Date(c.mtimeMs).toISOString()} (${skew >= 0 ? "+" : ""}${skew}ms vs start) verdict=${v.verdict}${detail}`;
     });

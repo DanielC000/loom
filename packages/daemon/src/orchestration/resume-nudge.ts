@@ -1,3 +1,4 @@
+import { RESUME_INVALID_ENGINE_ID_ERROR } from "../pty/engine-session-id.js";
 import { MANAGER_SESSION_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR } from "../agents/clone-core.js";
 
 /**
@@ -128,6 +129,9 @@ export const RESUME_KNOWN_SAFE_REASONS: ReadonlySet<string> = new Set([
   "session was recycled — a successor exists; only a manual (human) resume may force it",
   "session was administratively retired (its recycle successor was superseded by the predecessor) — only a manual (human) resume may force it",
   "project not found",
+  // resume()'s static, identity-free refusal of a planted/invalid stored engine id; without this entry it would be
+  // masked as RESUME_UNKNOWN_REASON_FALLBACK (same masking as the barred-manager case above). The length/hash goes to the daemon log only.
+  RESUME_INVALID_ENGINE_ID_ERROR,
   // @decision 4b2e0146 — a manager's own resume() throws this verbatim (identity-free); without this
   // entry it was silently rewritten to RESUME_UNKNOWN_REASON_FALLBACK, masking a barred-project resume
   // as a generic fault in fleet_resume_failed/manager_crash_resume_failed and the Lead's nudge.
