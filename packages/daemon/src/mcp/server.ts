@@ -12,7 +12,7 @@ import {
   listProjectTaskRequests, getProjectTaskRequest, deferTaskItem, updateDeferredItemStatus, countProjectTasks, countProjectTasksAsync,
   spillableTaskGet, spillableTaskUpdateResult, pickFields, applyBodyExcerpt, resolveParentIdFilter,
 } from "./tasks.js";
-import { writeProjectMemory, forgetProjectMemory, listProjectMemoryEntries, readProjectMemory, readProjectMemoryHistory, MAX_MEMORY_HISTORY_LIMIT } from "./memory.js";
+import { writeProjectMemory, forgetProjectMemory, resolveMemoryWriter, listProjectMemoryEntries, readProjectMemory, readProjectMemoryHistory, MAX_MEMORY_HISTORY_LIMIT } from "./memory.js";
 import { registerDecisionTools } from "./decisions.js";
 import { performAuthenticatedRequest } from "../connections/request.js";
 import { resolveUsableConnections, resolveUsableSshConnections, connectionGrantDrift, grantDriftNote } from "../connections/store.js";
@@ -667,7 +667,8 @@ export class TaskMcpRouter {
               "reasoning, not through a delegated Task/Agent sub-call.",
           });
         }
-        return ok(writeProjectMemory(db, projectId, args));
+        // Writer is derived from THIS session server-side — never from a tool argument.
+        return ok(writeProjectMemory(db, projectId, args, resolveMemoryWriter(db, sessionId)));
       },
     );
     // Card 42e9caf9 — mirrors memory_write's own sub-agent-attribution refusal (card 8d158088, see that
@@ -700,7 +701,7 @@ export class TaskMcpRouter {
               "reasoning, not through a delegated Task/Agent sub-call.",
           });
         }
-        return ok(forgetProjectMemory(db, projectId, key));
+        return ok(forgetProjectMemory(db, projectId, key, resolveMemoryWriter(db, sessionId)));
       },
     );
     // @decision 57a91801 — expiresAt gates kickoff DELIVERY, not existence (the note still reads back).
@@ -773,7 +774,9 @@ export class TaskMcpRouter {
           "THIS read with no `[[wikilink]]` needed; capped at 10, with `mentionsTruncated:true` when more " +
           "exist than are listed; `[]` is a measured zero. A bare 8-hex id only counts when it matches " +
           "exactly one card on this project. Single-note read only — `memory_list` does not carry it. " +
-          "Also carries `expired` (" +
+          "Also carries `lastWriter` — {sessionId,role,agentName} of the session that made the latest write, " +
+          "recorded by the daemon (never caller-supplied); `null` means writer unknown (an older note), not " +
+          "\"nobody\". Also carries `expired` (" +
           "`expiresAt` set AND already past) — the note is still returned here in full either " +
           "way; `expired:true` just means it's currently excluded from every kickoff tier.",
         inputSchema: strictShape({ key: z.string() }),
@@ -788,7 +791,9 @@ export class TaskMcpRouter {
           "version of its `text`, newest-first. A row exists only for an UPDATE that actually changed " +
           "`text` (a metadata-only patch — title/pinned/tags/etc with `text` omitted or resent " +
           "byte-identical — never writes one, and neither does the key's own first `memory_write`, which " +
-          "has no prior text to record). Each row is {id,projectId,key,version,oldText,newText,updatedAt} " +
+          "has no prior text to record). Each row is {id,projectId,key,version,oldText,newText,updatedAt,writer} " +
+          "— `writer` is {sessionId,role,agentName} of the session that produced that version (`null` = unknown, " +
+          "an older row) " +
           "— `version` is the note's `ProjectMemoryEntry.version` that this transition PRODUCED, so " +
           "`oldText` was the note's text as of `version - 1` and `newText` is its text as of `version`. " +
           "An unknown or never-edited key returns `{entries:[]}`, never an error — no history existing yet " +

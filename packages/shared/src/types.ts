@@ -2449,7 +2449,13 @@ export type OrchestrationEventKind =
   // A `daemon_restart` that proceeded DESPITE live gate/merge ops (the explicit override), filed once per affected
   // project right before the exit. `detail` = {overridingSessionId, reason, opIds, projectId}. Audit-only, same
   // bucket as `codex_auto_commit`: the restart intent is consumed at boot, so this row is the surviving trace.
-  | "restart_orphaned_ops";
+  | "restart_orphaned_ops"
+  // A project-memory write / forget (card 06fe6061), so events_search can answer "who wrote this note".
+  // `detail` = {projectId, key, version?, writerSessionId, writerRole, writerAgent} (never the note text).
+  // Filed under the writer's manager (a worker's parent) with workerSessionId = the worker. Audit-only,
+  // same bucket as `codex_auto_commit`: deliberately NOT added to EVENT_TRIGGER_EVENT_KINDS/
+  // GATE_HISTORY_KINDS/ORCH_ACTIVITY_KINDS/REPORT_RESOLVED_EVENT_KINDS.
+  | "memory_written" | "memory_forgotten";
 
 /**
  * Every `OrchestrationEventKind` value, as a runtime array — closes the gap where `events_search`
@@ -2523,6 +2529,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   connection_updated: true,
   ssh_host_key_repinned: true,
   restart_orphaned_ops: true,
+  memory_written: true, memory_forgotten: true,
 };
 export const ALL_ORCHESTRATION_EVENT_KINDS = Object.keys(ORCHESTRATION_EVENT_KIND_MEMBERSHIP) as OrchestrationEventKind[];
 
@@ -3351,6 +3358,23 @@ export interface ProjectMemoryEntry {
    * exemption, or a near-duplicate exclusion. See the decision record for the full field contract.
    */
   expiresAt: string | null;
+  /**
+   * Who last wrote this note, captured SERVER-SIDE from the calling session (never an agent-supplied
+   * field). `null` is an EXPLICIT "writer unknown" — every row written before this field existed, and any
+   * write path with no calling session (the e2e seed route) — never a guess.
+   */
+  lastWriter: ProjectMemoryWriter | null;
+}
+
+/**
+ * The session that made a project-memory write (card 06fe6061) — resolved by the daemon from the calling
+ * MCP session, so it cannot be spoofed by tool arguments. `role` and `agentName` are a snapshot at write
+ * time (the session row or agent may later change or be deleted); each is `null` when it did not resolve.
+ */
+export interface ProjectMemoryWriter {
+  sessionId: string;
+  role: string | null;
+  agentName: string | null;
 }
 
 /**
@@ -3387,6 +3411,8 @@ export interface ProjectMemoryHistoryEntry {
   oldText: string;
   newText: string;
   updatedAt: string;
+  /** The session that produced this version (card 06fe6061); `null` = writer unknown (a pre-migration row). */
+  writer: ProjectMemoryWriter | null;
 }
 
 /**

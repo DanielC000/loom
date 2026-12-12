@@ -223,6 +223,10 @@ function NoteDetail({ entry, max, onClose, onOpenKey }: { entry: ProjectMemoryEn
           <Chip label="key" value={entry.key} tone="muted" />
           <Chip label="↺ recall" value={entry.retrievalCount} tone={t} />
           <Chip label="updated" value={fmtDate(entry.updatedAt)} />
+          <Chip label="last writer" tone={entry.lastWriter ? undefined : "muted"}
+            value={entry.lastWriter
+              ? `${entry.lastWriter.agentName ?? entry.lastWriter.role ?? "session"} · ${entry.lastWriter.sessionId.slice(0, 8)}`
+              : "unknown"} />
           <Chip label="state" value={entry.pinned ? "always-injected" : "relevance-injected"} tone={entry.pinned ? "muted" : undefined} />
         </div>
       </div>

@@ -119,7 +119,7 @@ import type {
   UsageHistoryTotals, UsageHistoryProject, UsageHistoryAgent,
   UsageSample, SessionUsageTotals, SessionUsageProject, SessionUsageAgent, SessionUsageDay, SessionUsageSession, SessionUsageTask,
   ConnectionAuthScheme, CapabilityGrant, CapabilityProvisionKind, CodexProvider,
-  ProjectLink, ProjectMemoryEntry, ProjectMemoryHistoryEntry,
+  ProjectLink, ProjectMemoryEntry, ProjectMemoryHistoryEntry, ProjectMemoryWriter,
   DeferredItem, DeferredItemStatus, TaskRelationType,
   GateHistoryPage, GateHistoryRow, GateOutcome, GateType,
   RepoRegistryEntry, PlatformConfigHistoryEntry, ProjectConfigHistoryEntry,
@@ -1735,6 +1735,9 @@ CREATE TABLE IF NOT EXISTS project_memory (
   -- decision record for the full contract (eviction/dedup/deletion are all unaffected by this field).
   expires_at TEXT NOT NULL DEFAULT '',    -- optional ISO expiry; '' (same empty-means-unset convention as
                                            -- trigger_glob above) = never expires.
+  last_writer_session_id TEXT,            -- card 06fe6061: the session that made the latest write, stamped
+  last_writer_role TEXT,                  -- SERVER-SIDE from the calling session. NULL = writer unknown
+  last_writer_agent TEXT,                 -- (every pre-migration row) — never a guess.
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
   last_retrieved_at TEXT,                 -- NULL until first retrieved; feeds LRU-by-retrieval eviction
@@ -1783,7 +1786,10 @@ CREATE TABLE IF NOT EXISTS project_memory_history (
   version INTEGER NOT NULL,               -- the project_memory.version this transition PRODUCED (old_text was version-1's text, new_text is this version's)
   old_text TEXT NOT NULL,
   new_text TEXT NOT NULL,
-  updated_at TEXT NOT NULL
+  updated_at TEXT NOT NULL,
+  writer_session_id TEXT,                 -- card 06fe6061: who produced this version; NULL = unknown (pre-migration row).
+  writer_role TEXT,                       -- Added to existing DBs by migrateProjectMemory() (no index references them).
+  writer_agent TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_project_memory_history_key ON project_memory_history(project_id, key, updated_at);
 
@@ -2683,6 +2689,17 @@ const PROJECT_MEMORY_ADDED_COLUMNS: Record<string, string> = {
   // expires") in place — the same starting point a brand-new note gets, so every existing note is
   // byte-identical in behavior after this migration runs.
   expires_at: "TEXT NOT NULL DEFAULT ''",
+  // Writer provenance (card 06fe6061). Nullable, no DEFAULT: every legacy row backfills to NULL = "writer unknown".
+  last_writer_session_id: "TEXT",
+  last_writer_role: "TEXT",
+  last_writer_agent: "TEXT",
+};
+
+/** Same writer-provenance columns on `project_memory_history` (card 06fe6061); applied by migrateProjectMemory(). */
+const PROJECT_MEMORY_HISTORY_ADDED_COLUMNS: Record<string, string> = {
+  writer_session_id: "TEXT",
+  writer_role: "TEXT",
+  writer_agent: "TEXT",
 };
 
 /** Columns added to `companion_config` after its initial ship; applied to existing DBs by
@@ -3768,6 +3785,12 @@ export class Db {
     );
     for (const [name, type] of Object.entries(PROJECT_MEMORY_ADDED_COLUMNS)) {
       if (!have.has(name)) this.db.exec(`ALTER TABLE project_memory ADD COLUMN ${name} ${type}`);
+    }
+    const haveHistory = new Set(
+      (this.db.prepare("PRAGMA table_info(project_memory_history)").all() as { name: string }[]).map((c) => c.name),
+    );
+    for (const [name, type] of Object.entries(PROJECT_MEMORY_HISTORY_ADDED_COLUMNS)) {
+      if (!haveHistory.has(name)) this.db.exec(`ALTER TABLE project_memory_history ADD COLUMN ${name} ${type}`);
     }
   }
 
@@ -10504,6 +10527,7 @@ export class Db {
     projectId: string,
     input: { key: string; title?: string; text: string; pinned?: boolean; tags?: string[]; requestIds?: string[]; triggerGlob?: string; expiresAt?: string },
     maxNotes: number,
+    writer?: ProjectMemoryWriter | null,
   ): ProjectMemoryEntry | ProjectMemoryControlCharRejection {
     const rejection = findProjectMemoryControlCharRejection(input);
     if (rejection) return rejection;
@@ -10522,16 +10546,20 @@ export class Db {
     // (`?? null`, not a ternary/JSON.stringify) since all three are plain nullable-in-JS/empty-string-in-
     // SQL text fields with the identical "" ⇒ unset convention.
     this.db.prepare(
-      `INSERT INTO project_memory (id, project_id, key, title, text, pinned, tags, request_ids, trigger_glob, expires_at, created_at, updated_at, last_retrieved_at, retrieval_count, version)
-       VALUES (@id, @projectId, @key, COALESCE(@title, ''), @text, COALESCE(@pinned, 0), COALESCE(@tags, '[]'), @requestIds, COALESCE(@triggerGlob, ''), COALESCE(@expiresAt, ''), @now, @now, NULL, 0, 1)
+      `INSERT INTO project_memory (id, project_id, key, title, text, pinned, tags, request_ids, trigger_glob, expires_at, created_at, updated_at, last_retrieved_at, retrieval_count, version, last_writer_session_id, last_writer_role, last_writer_agent)
+       VALUES (@id, @projectId, @key, COALESCE(@title, ''), @text, COALESCE(@pinned, 0), COALESCE(@tags, '[]'), @requestIds, COALESCE(@triggerGlob, ''), COALESCE(@expiresAt, ''), @now, @now, NULL, 0, 1, @writerSessionId, @writerRole, @writerAgent)
        ON CONFLICT(project_id, key) DO UPDATE SET
          title = COALESCE(@title, title), text = @text,
          pinned = COALESCE(@pinned, pinned), tags = COALESCE(@tags, tags),
          request_ids = COALESCE(@requestIds, request_ids),
          trigger_glob = COALESCE(@triggerGlob, trigger_glob),
          expires_at = COALESCE(@expiresAt, expires_at),
-         updated_at = @now, version = version + 1`,
+         updated_at = @now, version = version + 1,
+         last_writer_session_id = @writerSessionId, last_writer_role = @writerRole, last_writer_agent = @writerAgent`,
     ).run({
+      // Writer is overwritten on EVERY update (a write with no resolvable writer reads back "unknown",
+      // never the previous writer's identity carried over onto text they did not write).
+      writerSessionId: writer?.sessionId ?? null, writerRole: writer?.role ?? null, writerAgent: writer?.agentName ?? null,
       id: randomUUID(),
       projectId,
       key: input.key,
@@ -10593,6 +10621,7 @@ export class Db {
     input: { key: string; title?: string; text: string; pinned?: boolean; tags?: string[]; requestIds?: string[]; triggerGlob?: string; expiresAt?: string },
     maxNotes: number,
     baseVersion: number | undefined,
+    writer?: ProjectMemoryWriter | null,
   ): { ok: true; entry: ProjectMemoryEntry } | { ok: false; current: ProjectMemoryEntry } | { ok: false; notFound: true } | ({ ok: false } & ProjectMemoryControlCharRejection) {
     const run = this.db.transaction((): { ok: true; entry: ProjectMemoryEntry } | { ok: false; current: ProjectMemoryEntry } | { ok: false; notFound: true } | ({ ok: false } & ProjectMemoryControlCharRejection) => {
       const existing = this.getProjectMemoryByKey(projectId, input.key);
@@ -10602,7 +10631,7 @@ export class Db {
       if (existing && existing.version !== baseVersion) {
         return { ok: false, current: existing };
       }
-      const result = this.upsertProjectMemory(projectId, input, maxNotes);
+      const result = this.upsertProjectMemory(projectId, input, maxNotes, writer);
       if ("rejected" in result) return { ok: false, ...result };
       // Card 5ccc2462: append-only history row, written in this SAME transaction, ONLY when `text`
       // actually changed — `existing` is undefined on a brand-new key (nothing prior to record), and a
@@ -10611,7 +10640,7 @@ export class Db {
       // the two strings here — never whether the caller's `input` happened to include a `text` field —
       // is what correctly distinguishes a real edit from a metadata-only touch.
       if (existing && existing.text !== input.text) {
-        this.recordProjectMemoryHistory(projectId, result.id, input.key, result.version, existing.text, input.text);
+        this.recordProjectMemoryHistory(projectId, result.id, input.key, result.version, existing.text, input.text, writer ?? null);
         this.pruneProjectMemoryHistoryOverCap(projectId, input.key);
       }
       return { ok: true, entry: result };
@@ -10623,11 +10652,13 @@ export class Db {
    *  TABLE's own doc comment for why this is keyed by `key` rather than a live FK to `memoryId`. */
   private recordProjectMemoryHistory(
     projectId: string, memoryId: string, key: string, version: number, oldText: string, newText: string,
+    writer: ProjectMemoryWriter | null,
   ): void {
     this.db.prepare(
-      `INSERT INTO project_memory_history (id, project_id, memory_id, key, version, old_text, new_text, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    ).run(randomUUID(), projectId, memoryId, key, version, oldText, newText, new Date().toISOString());
+      `INSERT INTO project_memory_history (id, project_id, memory_id, key, version, old_text, new_text, updated_at, writer_session_id, writer_role, writer_agent)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).run(randomUUID(), projectId, memoryId, key, version, oldText, newText, new Date().toISOString(),
+      writer?.sessionId ?? null, writer?.role ?? null, writer?.agentName ?? null);
   }
   /** Bounded-store backstop for `project_memory_history` (card 5ccc2462 round 2) — each row stores BOTH
    *  old AND new text, so an unbounded append-only log would grow twice as fast as the note itself; this
@@ -13602,7 +13633,13 @@ function toProjectMemoryEntry(r0: unknown): ProjectMemoryEntry {
     triggerGlob: (r.trigger_glob as string | null) || null,
     // Card 57a91801 — same "" ⇒ null ("never expires") convention as triggerGlob immediately above.
     expiresAt: (r.expires_at as string | null) || null,
+    lastWriter: toMemoryWriter(r.last_writer_session_id, r.last_writer_role, r.last_writer_agent),
   };
+}
+/** Card 06fe6061 — NULL session id ⇒ explicit `null` ("writer unknown"), never a guess. */
+function toMemoryWriter(sessionId: unknown, role: unknown, agent: unknown): ProjectMemoryWriter | null {
+  if (typeof sessionId !== "string" || !sessionId) return null;
+  return { sessionId, role: typeof role === "string" ? role : null, agentName: typeof agent === "string" ? agent : null };
 }
 function toProjectMemoryHistoryEntry(r0: unknown): ProjectMemoryHistoryEntry {
   const r = r0 as Row;
@@ -13610,6 +13647,7 @@ function toProjectMemoryHistoryEntry(r0: unknown): ProjectMemoryHistoryEntry {
     id: r.id as string, projectId: r.project_id as string, key: r.key as string,
     version: r.version as number, oldText: r.old_text as string, newText: r.new_text as string,
     updatedAt: r.updated_at as string,
+    writer: toMemoryWriter(r.writer_session_id, r.writer_role, r.writer_agent),
   };
 }
 /** Shared tokenizer behind {@link ftsProjectMemoryQuery} and {@link findNearDuplicateProjectMemory}'s

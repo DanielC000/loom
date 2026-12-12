@@ -1,4 +1,5 @@
-import type { ProjectMemoryEntry, ProjectMemoryHistoryEntry } from "@loom/shared";
+import { randomUUID } from "node:crypto";
+import type { ProjectMemoryEntry, ProjectMemoryHistoryEntry, ProjectMemoryWriter } from "@loom/shared";
 import { resolveConfig, isProjectMemoryExpired } from "@loom/shared";
 import type { Db } from "../db.js";
 import { annotateRequestLinks } from "../sessions/project-memory-request-links.js";
@@ -342,6 +343,7 @@ export function writeProjectMemory(
   db: Db,
   projectId: string,
   input: MemoryWriteInput,
+  writer?: ProjectMemoryWriter | null,
 ):
   | (ProjectMemoryEntry & { neverDropStatus?: NeverDropSignal; restTierStatus?: RestTierSignal; triggerGateStatus?: TriggerGateSignal; evictionStatus?: EvictionCandidateSignal; nearDuplicateStatus?: NearDuplicateSignal; expiryStatus?: ExpiryStatusSignal; unresolvedLinkStatus?: UnresolvedLinkSignal })
   | { error: string }
@@ -450,6 +452,7 @@ export function writeProjectMemory(
     { key, title, text, pinned: input.pinned, tags: input.tags, requestIds, triggerGlob, expiresAt },
     memoryConfig.maxNotes,
     input.baseVersion,
+    writer ?? null,
   );
   if (!result.ok) {
     // Card ea5fb00a — a control-char rejection (see db.ts's `upsertProjectMemory`) is a DIFFERENT
@@ -473,6 +476,7 @@ export function writeProjectMemory(
       current: result.current,
     };
   }
+  appendMemoryEvent(db, projectId, "memory_written", key, writer ?? null, result.entry.version);
   const neverDropStatus = computeNeverDropStatus(db, projectId, result.entry, memoryConfig.budgetTokens);
   const restTierStatus = computeRestTierSignal(db, projectId, result.entry, memoryConfig.budgetTokens);
   const triggerGateStatus = computeTriggerGateStatus(result.entry);
@@ -571,8 +575,47 @@ function computeRestTierSignal(
 
 /** Explicit curation (layer 1 of the two-layer cleanup mechanism — layer 2 is the bounded-store eviction
  *  in `writeProjectMemory`). Idempotent on a missing key: `deleted:false`, never an error. */
-export function forgetProjectMemory(db: Db, projectId: string, key: string): { ok: true; deleted: boolean } {
-  return { ok: true, deleted: db.deleteProjectMemory(projectId, key.trim()) };
+export function forgetProjectMemory(
+  db: Db, projectId: string, key: string, writer?: ProjectMemoryWriter | null,
+): { ok: true; deleted: boolean } {
+  const trimmed = key.trim();
+  const deleted = db.deleteProjectMemory(projectId, trimmed);
+  // A forget removes the row AND its history (so no stored writer survives); the event is the one durable
+  // trace of who deleted it. An idempotent no-op (nothing deleted) records nothing.
+  if (deleted) appendMemoryEvent(db, projectId, "memory_forgotten", trimmed, writer ?? null);
+  return { ok: true, deleted };
+}
+
+/** Card 06fe6061 — resolve the writer from the CALLING SESSION's own row (server-side; no tool argument is
+ *  ever consulted). Role/agent are a write-time snapshot; each is null if it no longer resolves. */
+export function resolveMemoryWriter(db: Db, sessionId: string): ProjectMemoryWriter {
+  const session = db.getSession(sessionId);
+  const agentName = session?.agentId ? (db.getAgent(session.agentId)?.name ?? null) : null;
+  return { sessionId, role: session?.role ?? null, agentName };
+}
+
+/** Best-effort `memory_written`/`memory_forgotten` audit row so `events_search` can find writes. Filed under
+ *  the writer's manager (a worker's parent) with `workerSessionId` = the worker, else under the writer itself.
+ *  Carries identifiers only, never note text. A fault here must never fail the write that already landed. */
+function appendMemoryEvent(
+  db: Db, projectId: string, kind: "memory_written" | "memory_forgotten", key: string,
+  writer: ProjectMemoryWriter | null, version?: number,
+): void {
+  if (!writer) return;
+  try {
+    const session = db.getSession(writer.sessionId);
+    const isWorker = session?.role === "worker";
+    db.appendEvent({
+      id: randomUUID(), ts: new Date().toISOString(),
+      managerSessionId: isWorker ? (session?.parentSessionId ?? writer.sessionId) : writer.sessionId,
+      workerSessionId: isWorker ? writer.sessionId : null,
+      kind,
+      detail: {
+        projectId, key, ...(version !== undefined ? { version } : {}),
+        writerSessionId: writer.sessionId, writerRole: writer.role, writerAgent: writer.agentName,
+      },
+    });
+  } catch { /* audit is best-effort */ }
 }
 
 /** A note plus its linked Requests' LIVE state, resolved fresh at read time (card e6d270b3) — see
