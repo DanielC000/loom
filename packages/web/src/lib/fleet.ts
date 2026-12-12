@@ -36,6 +36,17 @@ export function showsAsRateLimited(s: SessionListItem): boolean {
 // signal, so a genuinely stuck session (no workers, no snooze) is still caught.
 export const STUCK_BUSY_MS = 3 * 60_000; // busy with no activity this long → likely stuck (heuristic)
 
+// Card 8eb004fb: how long a session's queue may sit behind the human's own unsent terminal text before it is an
+// attention item. Measured from `drainBlock.since` (the first moment a drain was actually blocked by the draft with
+// something queued, stamped by the daemon), never from when the draft began.
+export const HUMAN_DRAFT_ATTENTION_MS = 5 * 60_000;
+
+/** A live session whose queue has been held by a human draft for longer than the threshold. Surfaces; never clears. */
+export function isHumanDraftHeld(s: SessionListItem, now: number = Date.now()): boolean {
+  const b = s.drainBlock;
+  return s.processState === "live" && b?.reason === "human-draft" && typeof b.since === "number" && now - b.since > HUMAN_DRAFT_ATTENTION_MS;
+}
+
 export interface StuckBusyContext {
   /** A manager currently supervising ≥1 live/pending worker — it's parked between turns, not stuck. */
   hasSupervisedWorkers?: boolean;

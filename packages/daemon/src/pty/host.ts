@@ -9,6 +9,7 @@ import { spawn, type IPty } from "node-pty";
 import type { PermissionPolicy, PtyGeometry, SessionRole, CompanionRoute, CapabilityGrant, CodexProvider } from "@loom/shared";
 import { CODEX_PROVIDER_KEY_ENV_VAR, isBuiltinCodexProviderId, codexProviderBindingError } from "../profiles/codex-provider.js";
 import type { TerminalControl, StopMode, SessionDrainBlockReason } from "@loom/shared";
+import { composerBoxEstablished } from "@loom/shared";
 import { resolveProfileCapabilities, usesOrchestrationMcp, mountsTaskMcp, LOOM_DRIVEN_ROLES, BOOT_DIALOG_DETECTOR_ROLES, isLoomDrivenRole } from "@loom/shared";
 import { resolveExecutable, winCmdShimSpawnTarget, resolveCodexLaunchTarget, isOpenAiSpawnEnvKey } from "./resolve-bin.js";
 import { wrapStdioMountWithEnvIsolation } from "./env-isolation.js";
@@ -64,6 +65,7 @@ import { isTrustDialogPrompt, trustDialogAnswer, scanCodexBusy, isCodexReadyMark
 import { describeRolloutCandidatesForDiagnostic, findConversationIdForSpawn, snapshotExistingConversationIdsForSpawn, resolveTranscriptFile as resolveCodexRolloutFile } from "./codex-transcript.js";
 import { restoreArchivedCodexRollout } from "./codex-rollout-archive.js";
 import { MODAL_RESOLVE_STEPS, MODAL_MANAGER_RESOLVE_STEPS } from "./modal-hold-text.js";
+import { readComposerFromRing, composerReadKey, COMPOSER_MAX_ROWS, type ComposerRead } from "./composer-screen.js";
 
 /** @decision 702f2197 — the ONLY server ids passed as `mcpServersToCodexArgs`'s `autoApproveServerIds` at
  *  `createCodexPty`'s call site: Loom's own first-party, daemon-local, role-gated surfaces. Never widen
@@ -1246,6 +1248,15 @@ const ENTER = "\r";
 const ESC_KEY = "\x1b";
 /** Backspace/DEL — used to surgically un-type a give-up'd injection char-by-char (see sendEnterAndVerify). */
 const BACKSPACE = "\x7f";
+const CTRL_U = "\x15";
+/** Card 8eb004fb: Ctrl-E, "end of line". Ctrl-U kills only from the cursor back to the line start, so an arrow-edited
+ *  draft keeps whatever sits right of the cursor; the discard first moves the cursor to the end of the draft. */
+const CTRL_E = "\x05";
+/** Card 8eb004fb: Ctrl-U presses sent when the composer cannot be read off the screen: enough for the tallest
+ *  composer the reader models (2 presses per row, less one). Extra presses on an empty composer do nothing. */
+const UNREADABLE_CTRL_U_BURST = 2 * COMPOSER_MAX_ROWS - 1;
+/** Card 8eb004fb: how long after the last Ctrl-U to wait for claude's repaint before reading the composer back. */
+const DRAFT_DISCARD_VERIFY_MS = Number(process.env.LOOM_DRAFT_DISCARD_VERIFY_MS) || 600;
 /** Strip CSI sequences so the boot-output scan matches the MCP prompt's words across TUI styling. */
 const ANSI_CSI = new RegExp(ESC_KEY + "\\[[0-9;?]*[ -/]*[@-~]", "g");
 /** Exported for testing (card 01160ae3, Code Review round 2 item (d)) — so a signature-detection test
@@ -1550,25 +1561,52 @@ export interface HumanDraftPeek {
   hash: string | null;
   /** Why a present draft is not `exact`; null when it is exact or absent. */
   inexactReason: HumanDraftInexactReason | null;
+  /** Card 8eb004fb: for a present, NOT exact draft only: the composer as the rendered screen shows it. `text` is
+   *  read off the pty output, never off the keystroke tracker, and is "" when not `readable`. `hash` fingerprints
+   *  what is shown (or the unreadable marker) and is what a screen discard must send back. */
+  screen?: { readable: boolean; text: string; rows: number; empty: boolean; hash: string;
+    /** Why the composer is not readable (absent when readable). `no-prompt` / `no-frame` = claude's input box is not
+     *  on screen (a dialog, a transcript line): the discard refuses and no key is written. */
+    reason?: string;
+    /** The cursor's row within the composer, when known (readable composers only). */ cursorLine?: number;
+    /** The ring has rolled: the box could not be verified from the screen history alone. */ rolled?: boolean };
+  /** Card 8eb004fb: a Ctrl-U discard has been written and its screen verification has not finished yet. */
+  clearing?: boolean;
 }
 
 /** Card a33bdfc0: "untracked-input" = a key or character the tracker can't replay one-for-one (see
- *  `nextRawDraftInexact`); "typed-during-clear" / "prompt-during-clear" = a discard burst stopped part-way. */
-export type HumanDraftInexactReason = "untracked-input" | "typed-during-clear" | "prompt-during-clear";
+ *  `nextRawDraftInexact`); "typed-during-clear" / "prompt-during-clear" = a discard burst stopped part-way;
+ *  "unverified-after-clear" (card 8eb004fb) = a Ctrl-U discard ran but the screen did not read as an empty composer. */
+export type HumanDraftInexactReason = "untracked-input" | "typed-during-clear" | "prompt-during-clear" | "unverified-after-clear";
 
 /** Card a33bdfc0: why `discardHumanDraft` refused. Each maps to a 409 on the route; none carries text. */
 export type HumanDraftDiscardRefusal =
   | "codex" | "shell" | "not-live" | "not-ready" | "screen-prompt" | "in-progress"
-  | "no-draft" | "draft-inexact" | "draft-changed";
+  | "no-draft" | "no-composer" | "draft-changed";
 
 export type HumanDraftDiscardResult =
-  | { ok: true; units: number; textLength: number; images: number }
-  | { ok: false; reason: HumanDraftDiscardRefusal };
+  | { ok: true; units: number; textLength: number; images: number;
+      /** Card 8eb004fb: "screen-pending" = an inexact draft sent Ctrl-U whose release is decided LATER by a screen
+       *  read (its outcome arrives as `onHumanDraftDiscardOutcome`), never a finished discard. */
+      mode?: "screen-pending" }
+  | { ok: false; reason: HumanDraftDiscardRefusal; /** `no-composer` on a rolled ring: the box could not be verified, not "a dialog is up". */ rolled?: boolean };
 
 /** Card a33bdfc0: the fingerprint the session page's discard confirm sends back, so the daemon clears only
  *  the exact draft the human was shown. Hashes the text and the image-chip count together. */
 export function humanDraftHash(text: string, images: number): string {
   return createHash("sha256").update(JSON.stringify({ text, images }), "utf8").digest("hex");
+}
+
+/** Card 8eb004fb: the fingerprint of what the screen shows for an inexact draft. A separate namespace from
+ *  `humanDraftHash`, so an exact-draft hash can never authorize a Ctrl-U clear or the reverse.
+ *  A readable composer binds the text the human was shown. An UNREADABLE one has no text to show, so it binds
+ *  what Loom does know: the tracker's draft length and the hold episode's start stamp. A keystroke or a fresh
+ *  hold between the confirm and the discard therefore refuses with `draft-changed`. It does NOT bind the ring
+ *  (a repainting spinner would refuse every time), so for an unreadable screen the guarantee is "same tracked
+ *  draft and same hold episode", never "same screen". */
+export function humanDraftScreenHash(read: ComposerRead, track?: { composerLen: number; uncertainAt: number | null }): string {
+  const extra = !read.readable && track ? { len: track.composerLen, at: track.uncertainAt } : undefined;
+  return createHash("sha256").update(JSON.stringify({ screen: composerReadKey(read), ...(extra ? { track: extra } : {}) }), "utf8").digest("hex");
 }
 
 /**
@@ -3633,6 +3671,11 @@ interface Live {
   // Enter / Tab / arrow / busy double Esc happened). A releasing UserPromptSubmit subtracts only this; whatever the
   // human typed after it stays dirty. Backspaces floor at it. 0 while not uncertain.
   composerUncertainLen: number;
+  // Card 8eb004fb: epoch ms of the FIRST moment a drain was actually blocked by the human-draft gate with a
+  // non-empty queue (never the moment the draft began: a person typing slowly must not be flagged the instant a
+  // message queues). Null whenever that hold is not in force. `syncHumanDraftBlock` is the one writer of the
+  // stamp; every composer clear, discard and queue-empty path nulls it through `endHumanDraftBlock`.
+  humanDraftBlockedSince: number | null;
   // Card cbb644e7: the exactness of what was typed AFTER the uncertain portion: "exact" (replayable), "inexact"
   // (an untracked key), or "uncertain" (a Tab/arrow on a live trigger: it becomes a fresh uncertain hold on release).
   postUncertain: "exact" | "inexact" | "uncertain";
@@ -3653,7 +3696,7 @@ interface Live {
   // Card a33bdfc0: why a discard burst stopped early ("typed": a human keystroke; "prompt": a write ptyWrite would
   // drop). The DELs already written are not tracked, so the draft stays inexact (held, never zeroed); this only
   // names that cause for the confirm. Cleared whenever `rawDraftInexact` returns to false (a real free).
-  rawDraftDiscardStopped?: "typed" | "prompt" | null;
+  rawDraftDiscardStopped?: "typed" | "prompt" | "unverified" | null;
   // Card d9af5472: count of image-paste chips (`[Image #N]`) in the raw draft, each tracked as ONE unit — the
   // text-less companion of `rawDraftText`, so an image-only Enter can still arm the human-submit hold.
   rawDraftImages: number;
@@ -4761,6 +4804,9 @@ export interface PtyHostEvents {
    * on top of the one being reported (the call site already wraps this in try/catch for that reason).
    */
   onCodexSubmitUnconfirmed?(sessionId: string, info: { attempts: number; maxAttempts: number }): void;
+  /** Card 8eb004fb: how a screen-verified Ctrl-U discard ended, once the verify read ran (or the discard was
+   *  stopped before it could). Sizes and a cause only, never text. OPTIONAL: test doubles are unaffected. */
+  onHumanDraftDiscardOutcome?(sessionId: string, info: { outcome: "released" | "unverified" | "stopped"; cause?: string }): void;
   /** @decision 448f1b4a — onCodexBootStuck: bootReadyTimer's one-shot fail-loud ceiling (never retried);
    *  a late boot still resolves normally via the onData composite check. info.readyMarker/modelLoaded/
    *  trustDialogResolved: all-true is a real outcome (never simultaneous in one tick), not a contradiction. */
@@ -7583,6 +7629,7 @@ export class PtyHost {
       rawDraftInexact: false,
       composerUncertainAt: null,
       composerUncertainLen: 0, composerUncertainOrigin: "enter",
+      humanDraftBlockedSince: null,
       postUncertain: "exact",
       lastHumanEscBusy: false, escClosedMenu: false,
       lastHumanEscAt: null,
@@ -7939,7 +7986,7 @@ export class PtyHost {
       // hook/readiness/drain paths), but the Live shape is shared, so seed neutral values.
       busy: false, busyPersistDirty: false, ready: true, readyFallbackTimer: null, busySince: null, contextExhausted: false, // a shell is ready immediately — no fallback timer is ever armed for it
       mcpSeen: true, mcpSeenWaiters: [], mcpRouterSeenAt: new Map(), // a shell/canned entry never mounts loom-orchestration — inert/unreachable, seeded true like ready
-      lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false, composerUncertainAt: null, composerUncertainLen: 0, composerUncertainOrigin: "enter", postUncertain: "exact", lastHumanEscBusy: false, escClosedMenu: false, lastHumanEscAt: null, humanSubmittedDuringTurn: false,
+      lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false, composerUncertainAt: null, composerUncertainLen: 0, composerUncertainOrigin: "enter", humanDraftBlockedSince: null, postUncertain: "exact", lastHumanEscBusy: false, escClosedMenu: false, lastHumanEscAt: null, humanSubmittedDuringTurn: false,
       pending: [], stopping: false, drainHeld: false, rateLimited: false, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
       pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null, pendingRawOwnerSubmitSeq: null,
       raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, raceDiscardedOwnerSubmitReason: null, ownerAttributionSeq: 0,
@@ -9282,7 +9329,7 @@ export class PtyHost {
       logBroken: false,
       busy: false, busyPersistDirty: false, ready: true, readyFallbackTimer: null, busySince: null, contextExhausted: false, // a canned entry is ready immediately — no fallback timer is ever armed for it
       mcpSeen: true, mcpSeenWaiters: [], mcpRouterSeenAt: new Map(), // a shell/canned entry never mounts loom-orchestration — inert/unreachable, seeded true like ready
-      lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false, composerUncertainAt: null, composerUncertainLen: 0, composerUncertainOrigin: "enter", postUncertain: "exact", lastHumanEscBusy: false, escClosedMenu: false, lastHumanEscAt: null, humanSubmittedDuringTurn: false,
+      lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false, composerUncertainAt: null, composerUncertainLen: 0, composerUncertainOrigin: "enter", humanDraftBlockedSince: null, postUncertain: "exact", lastHumanEscBusy: false, escClosedMenu: false, lastHumanEscAt: null, humanSubmittedDuringTurn: false,
       pending: [], stopping: false, drainHeld: false, rateLimited: false, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
       pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null, pendingRawOwnerSubmitSeq: null,
       raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, raceDiscardedOwnerSubmitReason: null, ownerAttributionSeq: 0,
@@ -10589,6 +10636,7 @@ export class PtyHost {
           live.composerUncertainLen = 0;
           live.postUncertain = "exact";
           live.composerUncertainAt = null;
+          live.humanDraftBlockedSince = null; // the hold this stamp measured has ended
           if (rest === 0) {
             live.rawDraftText = "";
             live.rawDraftImages = 0;
@@ -12273,7 +12321,10 @@ export class PtyHost {
           displaced.leapfrogCount = (displaced.leapfrogCount ?? 0) + 1;
         }
       }
+      // A queue that was EMPTY starts a new hold episode, however it emptied (any path that drains or discards it).
+      if (live.pending.length === 0) live.humanDraftBlockedSince = null;
       live.pending.splice(insertAt, 0, entry);
+      this.getDrainBlock(sessionId); // stamps the hold now if the human-draft gate is what blocks this entry
     }
     // @decision b5ab3aa4 — do not submit this entry alone when `idleEligible` is true here: drain through
     // `drainPending` instead, or an older eligible entry sitting behind it is skipped past.
@@ -12825,6 +12876,7 @@ export class PtyHost {
     const live = this.findAnyLive(sessionId);
     if (!live?.alive) return []; // dead/unknown session: nothing to consume (don't hand back a stale queue)
     const removed = live.pending.splice(0); // empty the queue in place AND keep the removed entries
+    if ("composerLen" in live) live.humanDraftBlockedSince = null; // nothing queued, so nothing is being held (claude only)
     // @decision 38ef3d5f — a pulled owner entry is delivered, so attribute it like a normal drain (FIFO);
     // skipping this made `question_resolve` quote a STALE earlier owner turn.
     this.attributePulledOwnerText(sessionId, live, removed);
@@ -12878,6 +12930,7 @@ export class PtyHost {
   flushPending(sessionId: string): QueuedMessage[] {
     const live = this.findAnyLive(sessionId);
     if (!live?.alive) return [];
+    if ("composerLen" in live) live.humanDraftBlockedSince = null; // nothing queued, so nothing is being held (claude only)
     return live.pending.splice(0); // empty the queue in place AND hand the removed entries (with onDeliver) back
   }
 
@@ -13155,6 +13208,12 @@ export class PtyHost {
     return live.composerLen > 0;
   }
 
+  /** Card 8eb004fb: stamp the first moment a drain was blocked by the human-draft gate with something queued.
+   *  Idempotent; `humanDraftBlockedSince` is read by `getDrainBlockDetail`. Never stamped on a bare draft. */
+  private noteHumanDraftBlock(live: Live): void {
+    if (live.pending.length > 0 && live.humanDraftBlockedSince == null) live.humanDraftBlockedSince = Date.now();
+  }
+
   /** Injectable seam (card d9af5472): the image-paste key counted as a draft unit. Tests override it to
    *  cover both OS branches on one host. */
   protected imagePasteKey(): string {
@@ -13191,13 +13250,122 @@ export class PtyHost {
     const present = live.composerLen > 0;
     const exact = present && !live.rawDraftInexact && live.composerLen === live.rawDraftText.length + live.rawDraftImages;
     const stopped = live.rawDraftDiscardStopped;
-    return {
+    const peek: HumanDraftPeek = {
       harness: live.kind, present, units: live.composerLen, exact,
       text: exact ? live.rawDraftText : "", images: exact ? live.rawDraftImages : 0,
       hash: exact ? humanDraftHash(live.rawDraftText, live.rawDraftImages) : null,
       inexactReason: !present || exact ? null
-        : stopped === "typed" ? "typed-during-clear" : stopped === "prompt" ? "prompt-during-clear" : "untracked-input",
+        : stopped === "typed" ? "typed-during-clear" : stopped === "prompt" ? "prompt-during-clear"
+          : stopped === "unverified" ? "unverified-after-clear" : "untracked-input",
     };
+    if (present && !exact) {
+      const read = this.readLiveComposer(live);
+      const track = { composerLen: live.composerLen, uncertainAt: live.composerUncertainAt };
+      const rolled = (live.ring.total ?? live.ring.bytes) > live.ring.bytes;
+      // `rolled` on the peek means "the read could not KNOW": a rolled ring and either no frame at all or a cell it
+      // needed unpainted. A `no-prompt` read from known cells stays false: there the box really is not on screen.
+      const unverifiable = !read.readable && rolled && (read.reason === "no-frame" || read.blind === true);
+      peek.screen = read.readable
+        ? { readable: true, text: read.text, rows: read.rows, empty: read.empty, hash: humanDraftScreenHash(read, track), ...(read.cursorLine !== undefined ? { cursorLine: read.cursorLine } : {}) }
+        : { readable: false, text: "", rows: 0, empty: false, hash: humanDraftScreenHash(read, track), reason: read.reason, ...(unverifiable ? { rolled: true } : {}) };
+    }
+    if (live.draftDiscard) peek.clearing = true;
+    return peek;
+  }
+
+  /** Card 8eb004fb: the composer as the rendered screen shows it, read off this session's output ring. Bounded
+   *  (the ring is capped) and never throws; `readable:false` is the answer wherever the replay is not sure. */
+  private readLiveComposer(live: Live): ComposerRead {
+    const ring = Buffer.concat(live.ring.chunks).toString("utf8");
+    const total = live.ring.total ?? live.ring.bytes;
+    return readComposerFromRing(ring, live.geometry.cols, live.geometry.rows, total <= live.ring.bytes);
+  }
+
+  /**
+   * Card 8eb004fb: discard an INEXACT draft (an uncertain Enter / Tab / arrow / Esc hold, or a draft the tracker
+   * cannot replay). The tracker cannot size a backspace burst for it, so this sends Ctrl-U instead, which
+   * claude's composer treats as "kill to the start of the line": it clears one line per press, so a draft of
+   * N rows takes up to 2N-1 presses, and extra presses on an empty composer do nothing (real-claude probe,
+   * card 8eb004fb; Ctrl-C would arm claude's exit confirm on an empty composer). The confirm token is the hash of
+   * what the SCREEN shows (or the unreadable marker), re-read here, so a composer that changed since the human
+   * looked is refused. The hold is released only when the screen then reads as an empty composer; otherwise
+   * the draft stays held and inexact. Never submits, never touches the hold on a guess.
+   */
+  private discardInexactDraft(sessionId: string, live: Live, peek: HumanDraftPeek, hash: string): HumanDraftDiscardResult {
+    const screen = peek.screen;
+    if (!screen || screen.hash !== hash) return { ok: false, reason: "draft-changed" };
+    // ALLOWLIST: keys are written only when claude's input box (rule, prompt rows, rule) is established, i.e. the
+    // composer reads, or is unreadable for a reason only reached after the box was found. Every other reason (no
+    // prompt, no frame, too tall, an unmodelled scroll region, a reason added later) refuses before any byte: a
+    // dialog would take the Downs as a selection move and the Ctrl-U as a cleared answer.
+    if (!composerBoxEstablished(screen)) return { ok: false, reason: "no-composer", ...(screen.rolled ? { rolled: true } : {}) };
+    const presses = screen.readable ? Math.max(1, 2 * screen.rows - 1) : UNREADABLE_CTRL_U_BURST;
+    const token = { aborted: false };
+    live.draftDiscard = token;
+    // eslint-disable-next-line no-console
+    console.log(`[draft-discard] ${sessionId} clearing an inexact terminal draft with Ctrl-U: presses=${presses} readable=${screen.readable} rows=${screen.rows}`);
+    const stop = (): boolean => {
+      if (!token.aborted && this.loomWriteDropped(live, "chunk")) {
+        token.aborted = true;
+        live.rawDraftInexact = true;
+        live.rawDraftDiscardStopped = "prompt";
+      }
+      return token.aborted;
+    };
+    const outcome = (o: "released" | "unverified" | "stopped", cause?: string): void => {
+      try { this.events.onHumanDraftDiscardOutcome?.(sessionId, { outcome: o, ...(cause ? { cause } : {}) }); } catch { /* audit only */ }
+    };
+    const finish = (): void => {
+      if (live.draftDiscard === token) live.draftDiscard = null;
+      const gone = this.live.get(sessionId) !== live || !live.alive || live.killed;
+      // A prompt that appeared during the verify wait stops it the same way one mid-burst does: stop() only runs
+      // between burst chunks, so re-check here before reading the screen as "empty".
+      if (!gone && !token.aborted && this.loomWriteDropped(live, "chunk")) {
+        token.aborted = true;
+        live.rawDraftInexact = true;
+        live.rawDraftDiscardStopped = "prompt";
+      }
+      if (token.aborted || gone) {
+        // eslint-disable-next-line no-console
+        console.log(`[draft-discard] ${sessionId} inexact discard stopped before it was verified (new input or an on-screen prompt); the draft stays held`);
+        outcome("stopped", gone ? "session-gone" : live.rawDraftDiscardStopped === "typed" ? "typed" : "prompt");
+        return;
+      }
+      const after = this.readLiveComposer(live);
+      if (!after.readable || !after.empty) {
+        live.rawDraftInexact = true;
+        live.rawDraftDiscardStopped = "unverified";
+        // eslint-disable-next-line no-console
+        console.log(`[draft-discard] ${sessionId} Ctrl-U sent but the composer did not read as empty (readable=${after.readable}); the draft stays held`);
+        outcome("unverified", after.readable ? "not-empty" : after.reason);
+        return;
+      }
+      live.composerLen = 0;
+      live.composerUncertainAt = null;
+      live.composerUncertainLen = 0;
+      live.composerUncertainOrigin = "enter";
+      live.postUncertain = "exact";
+      live.rawDraftText = "";
+      live.rawDraftImages = 0;
+      live.rawDraftInexact = false;
+      live.rawDraftDiscardStopped = null;
+      live.humanDraftBlockedSince = null;
+      outcome("released");
+      this.drainPending(sessionId);
+    };
+    // Cursor to the END of the draft first (real-claude probe, card 8eb004fb): Down moves to the last line, Ctrl-E to
+    // that line's end, so the Ctrl-U burst below clears from the end up and nothing right of an arrow-moved cursor
+    // survives. A bare Home + Ctrl-U left the whole line; Ctrl-E first cleared it; both were harmless on an empty composer
+    // and with an @ picker open. Only these keys and Ctrl-U are ever written; never Ctrl-C, never Enter.
+    // Exactly the rows between the cursor and the LAST row, from the reader's cursor row; never a Down when the cursor
+    // is already on the last row (a Down there recalls prompt history), and no Down at all when the cursor row is unknown.
+    const downs = screen.readable && screen.cursorLine !== undefined ? Math.max(0, screen.rows - 1 - screen.cursorLine) : 0;
+    this.writeChunked(sessionId, DOWN_ARROW.repeat(downs) + CTRL_E + CTRL_U.repeat(presses), () => {
+      if (token.aborted) { finish(); return; }
+      // The screen needs a moment to repaint before the verification read; a keystroke in that gap aborts via `token`.
+      setTimeout(finish, DRAFT_DISCARD_VERIFY_MS);
+    }, false, stop);
+    return { ok: true, units: live.composerLen, textLength: screen.readable ? screen.text.length : 0, images: 0, mode: "screen-pending" };
   }
 
   /**
@@ -13223,7 +13391,7 @@ export class PtyHost {
     if (live.draftDiscard) return { ok: false, reason: "in-progress" };
     const peek = this.peekHumanDraft(sessionId);
     if (!peek?.present) return { ok: false, reason: "no-draft" };
-    if (!peek.exact) return { ok: false, reason: "draft-inexact" };
+    if (!peek.exact) return this.discardInexactDraft(sessionId, live, peek, hash);
     if (peek.hash !== hash) return { ok: false, reason: "draft-changed" };
     const units = live.composerLen;
     const textLength = live.rawDraftText.length;
@@ -13250,6 +13418,8 @@ export class PtyHost {
       live.composerLen = 0;
       live.composerUncertainAt = null;
       live.composerUncertainLen = 0;
+      live.composerUncertainOrigin = "enter";
+      live.humanDraftBlockedSince = null;
       live.postUncertain = "exact";
       live.rawDraftText = "";
       live.rawDraftImages = 0;
@@ -13571,6 +13741,9 @@ export class PtyHost {
    * busy (its parked turn) and the hold, not the turn, is what needs the human.
    * It reads `humanSubmitHeldUntil` directly rather than calling `isHumanSubmitHeld`, which clears an
    * expired deadline: a read for a viewer must never change delivery state.
+   * It is NOT purely read-only: it WRITES `humanDraftBlockedSince` (card 8eb004fb), stamping it on the first
+   * `human-draft` block and nulling it when the queue is empty or another gate decides. That stamp is
+   * observability only; no delivery decision reads it.
    */
   getDrainBlock(sessionId: string): SessionDrainBlockReason | null {
     const codex = this.liveCodex.get(sessionId);
@@ -13583,7 +13756,10 @@ export class PtyHost {
       return null;
     }
     const live = this.live.get(sessionId);
-    if (!live?.alive || live.pending.length === 0) return null;
+    if (!live?.alive || live.pending.length === 0) {
+      if (live) live.humanDraftBlockedSince = null; // nothing queued: no hold episode (a read of an observability stamp only)
+      return null;
+    }
     if (!live.ready) return "starting";
     if (this.modalWriteBlocked(live)) return "screen-prompt";
     if (live.busy) return "busy";
@@ -13593,10 +13769,25 @@ export class PtyHost {
     if (live.rateLimited) return "rate-limited";
     if (live.humanSubmitHeldUntil !== null && Date.now() < live.humanSubmitHeldUntil) return "human-submit";
     if (live.drainHeld) return "drain-held";
-    if (this.deferForHumanDraft(live)) return "human-draft";
+    if (this.deferForHumanDraft(live)) { this.noteHumanDraftBlock(live); return "human-draft"; }
+    live.humanDraftBlockedSince = null;
     if (live.pending.every((m) => this.isGiveUpHeld(m))) return "retry-wait";
     if (live.contextExhausted && !live.pending.some((m) => !this.isGiveUpHeld(m) && !this.exhaustionHoldAppliesTo(m.senderId))) return "context-exhausted";
     return null;
+  }
+
+  /**
+   * Card 8eb004fb: `getDrainBlock` plus what a human-draft hold needs to be worth surfacing: when the hold began
+   * (`since`, epoch ms, the first moment a drain was actually blocked by it) and how many messages wait. Only a
+   * `human-draft` block carries `since`; every other reason returns just `{reason}`. It inherits
+   * `getDrainBlock`'s one write, `humanDraftBlockedSince` (observability only, never read by a delivery decision).
+   */
+  getDrainBlockDetail(sessionId: string): { reason: SessionDrainBlockReason; since?: number; queued?: number } | null {
+    const reason = this.getDrainBlock(sessionId);
+    if (!reason) return null;
+    const live = this.live.get(sessionId);
+    if (reason !== "human-draft" || !live) return { reason };
+    return { reason, since: live.humanDraftBlockedSince ?? Date.now(), queued: live.pending.length };
   }
 
   /** Manager-readable refusal for a Loom-originated interrupt/flush on a held pane; null = not held. */
@@ -13735,7 +13926,11 @@ export class PtyHost {
     // NEW turn to stay in `pending`, recoverable via `flushPending`, instead of vanishing into an active
     // turn the caller's own `pty.stop()` would then kill with no way to recapture it.
     if (live.drainHeld) return;
-    if (this.deferForHumanDraft(live)) return; // HOLD while the human's raw composer is dirty — never land on half-typed text
+    if (this.deferForHumanDraft(live)) { // HOLD while the human's raw composer is dirty — never land on half-typed text
+      this.noteHumanDraftBlock(live);
+      return;
+    }
+    live.humanDraftBlockedSince = null;
     // Find the first entry NOT currently held by an unresolved give-up requeue (card 73d5c34a) — held
     // entries stay in place, ineligible, so they can never be the effective head of this drain.
     const startIdx = live.pending.findIndex((m) => !this.isGiveUpHeld(m));
@@ -16589,6 +16784,7 @@ export class PtyHost {
       if (live.composerUncertainAt !== null) {
         if (doubleEsc || /[\x03\x15]/.test(data)) {
           live.composerUncertainAt = null; // an explicit human clear
+          live.humanDraftBlockedSince = null;
           live.composerUncertainLen = 0;
           live.postUncertain = "exact";
         } else if (heldByEnter) {
@@ -16618,6 +16814,7 @@ export class PtyHost {
         live.postUncertain = "exact";
       }
       live.composerLen = nextLen;
+      if (nextLen === 0) live.humanDraftBlockedSince = null; // the draft is gone: the hold this stamp measured ended
       // Card 0f9268cc: the text-carrying twin of the composerLen update above — see Live.lastRawSubmit's
       // doc. A genuine Enter-submit freezes the composed text into lastRawSubmit for the paste-tripwire;
       // any OTHER free (Ctrl-C/kill-line/double-Esc/backspace-to-empty) just resets the accumulator, same as
@@ -16754,6 +16951,7 @@ export class PtyHost {
     // field writes only (no await) → the M2 lower-busy→drain window in deliverHook is untouched.
     live.stopping = true;
     live.pending.length = 0;
+    live.humanDraftBlockedSince = null;
     // Bump the generation so a still-pending sendEnterAndVerify chain from whatever turn was in flight
     // recognizes it's stale and bails — the `alive` guard alone isn't enough during the graceful window
     // (the pty stays alive through escalateGracefulStop), and a stray retry-Enter or give-up→setBusy(false)

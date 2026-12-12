@@ -1295,6 +1295,9 @@ export const BROWSER_NOTIFICATION_KINDS = [
   // different mechanism (a give-up-budget exhaustion with no re-mint) and the manager's own session may
   // never have reached SessionStart at all.
   "manager-kickoff-dropped",
+  // Card 8eb004fb — Loom's deliveries to a session have been held by the human's own unsent terminal text for
+  // several minutes: its own toggle, since nothing is broken and the human is the one who can release it.
+  "human-draft-held",
 ] as const;
 
 /** One member of {@link BROWSER_NOTIFICATION_KINDS}. */

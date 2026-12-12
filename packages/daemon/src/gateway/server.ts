@@ -6,7 +6,7 @@ import websocket from "@fastify/websocket";
 import fastifyStatic from "@fastify/static";
 import type { WebSocket } from "ws";
 import type { TerminalInput, TerminalControl, ShellTerminal, Project, Agent, Task, ProjectConfigOverride, ProjectConfigHistoryEntry, Schedule, ApiKey, ApiKeyCaps, ApiKeyStatus, GatewayTokenStatus, UsageHistory, SessionUsageHistory, ScheduleHistoryPage, CompanionRoute, UsageSample, AgentRun, RunStatus, Session, SessionRole, ProcessState, Wake, PollJob, EventTrigger, EventTriggerEventKind, WebhookSourceType, OrchestrationEventKind, QuestionType, QuestionAttachmentKind, PermissionScope, PermissionAnswer, ProvisionTarget, FulfillmentTarget, ServerFleetMessage, ClientFleetMessage, RepoRegistryEntry } from "@loom/shared";
-import { POLICY_REQUIREMENT_KINDS, resolveConfig, resolveMergeGateCadence, resolveCodescapeConfig, columnKeyForRole, byRecentlyDone, describeCron, redactSessionEnvInConfig, redactAlertWebhookInConfig, PERMISSION_ANSWERS, PERMISSION_SCOPES, EVENT_TRIGGER_EVENT_KINDS, WEBHOOK_SOURCE_TYPES, SESSION_ROLES, ALL_ORCHESTRATION_EVENT_KINDS, WS_CLOSE_POLICY_VIOLATION, gatewayTokenCloseReason, SHELL_LOOPBACK_ONLY_CLOSE_REASON } from "@loom/shared";
+import { NO_COMPOSER_TEXT, POLICY_REQUIREMENT_KINDS, resolveConfig, resolveMergeGateCadence, resolveCodescapeConfig, columnKeyForRole, byRecentlyDone, describeCron, redactSessionEnvInConfig, redactAlertWebhookInConfig, PERMISSION_ANSWERS, PERMISSION_SCOPES, EVENT_TRIGGER_EVENT_KINDS, WEBHOOK_SOURCE_TYPES, SESSION_ROLES, ALL_ORCHESTRATION_EVENT_KINDS, WS_CLOSE_POLICY_VIOLATION, gatewayTokenCloseReason, SHELL_LOOPBACK_ONLY_CLOSE_REASON } from "@loom/shared";
 import { FleetHub } from "./fleet-hub.js";
 import { WS_CLOSE_TRY_AGAIN_LATER, closeSlowSocket } from "./slow-socket.js";
 import { GatewayTokenSocketRegistry } from "./token-sockets.js";
@@ -217,7 +217,7 @@ const HUMAN_DRAFT_REFUSAL_TEXT: Record<HumanDraftDiscardRefusal, string> = {
   "screen-prompt": "A prompt is waiting in the terminal. Answer it there first.",
   "in-progress": "This draft is already being cleared.",
   "no-draft": "There's no unsent text in this terminal any more.",
-  "draft-inexact": "Loom can't read this draft exactly, so it won't clear it. Clear it in the terminal.",
+  "no-composer": NO_COMPOSER_TEXT.dialog,
   "draft-changed": "The draft changed. Review it again.",
 };
 
@@ -7473,15 +7473,22 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     if (typeof hash !== "string" || !/^[0-9a-f]{64}$/.test(hash)) return reply.code(400).send({ error: "hash required" });
     if (!deps.db.getSession(id)) return reply.code(404).send({ error: "session not found" });
     const result = deps.pty.discardHumanDraft(id, hash);
-    if (!result.ok) return reply.code(409).send({ error: HUMAN_DRAFT_REFUSAL_TEXT[result.reason], reason: result.reason });
+    if (!result.ok) {
+      const error = result.reason === "no-composer" && result.rolled
+        ? NO_COMPOSER_TEXT.unverified
+        : HUMAN_DRAFT_REFUSAL_TEXT[result.reason];
+      return reply.code(409).send({ error, reason: result.reason });
+    }
     try {
       deps.db.appendEvent({
         id: randomUUID(), ts: new Date().toISOString(), managerSessionId: id,
         kind: "human_draft_discarded",
-        detail: { actor: "human_rest", units: result.units, textLength: result.textLength, images: result.images },
+        detail: { actor: "human_rest", units: result.units, textLength: result.textLength, images: result.images, ...(result.mode ? { mode: result.mode } : {}) },
       });
     } catch { /* best-effort audit trail — never break the discard itself */ }
-    return reply.send({ discarded: true, units: result.units });
+    // A screen-verified discard is only SENT here; whether the hold was released is decided by a later screen read
+    // and recorded as its own event, so the reply says pending, never a finished discard.
+    return reply.send({ discarded: result.mode !== "screen-pending", ...(result.mode === "screen-pending" ? { pending: true } : {}), units: result.units });
   });
   // Send a turn to a session through the busy-gated queue, so a human composer and the
   // programmatic worker_report enqueue share ONE coordinated submission path (the daemon owns

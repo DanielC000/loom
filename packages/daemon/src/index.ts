@@ -612,6 +612,15 @@ async function main(): Promise<void> {
     // the sender/manager. See PtyHostEvents.onCodexSubmitUnconfirmed's own doc /
     // SessionService.handleCodexSubmitUnconfirmed's own doc.
     onCodexSubmitUnconfirmed: (sessionId, info) => sessions.handleCodexSubmitUnconfirmed(sessionId, info),
+    // Card 8eb004fb: the verify step of a screen-verified draft discard finished: its OWN audit row, sizes/cause only.
+    onHumanDraftDiscardOutcome: (sessionId, info) => {
+      try {
+        db.appendEvent({
+          id: randomUUID(), ts: new Date().toISOString(), managerSessionId: sessionId, kind: "human_draft_discarded",
+          detail: { actor: "loom_verify", mode: "screen-verify", outcome: info.outcome, ...(info.cause ? { cause: info.cause } : {}) },
+        });
+      } catch { /* best-effort audit trail */ }
+    },
     // Card 448f1b4a: a codex session's `live.bootReady` latch never fired within its bounded ceiling —
     // `sessions` (forward reference, same pattern as onCodexSubmitUnconfirmed above) decides how to record
     // the durable event + fail loud to the recipient AND the sender/manager. See

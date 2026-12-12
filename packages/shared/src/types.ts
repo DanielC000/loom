@@ -734,9 +734,32 @@ export type SessionDrainBlockReason =
   | "starting" | "busy" | "stopping" | "boot-dialog" | "boot-mode-cycle" | "screen-prompt"
   | "rate-limited" | "human-submit" | "drain-held" | "human-draft" | "retry-wait" | "context-exhausted";
 
+/** Card 8eb004fb — the ONLY unreadable-composer reasons that are reached after claude's input box (rule, prompt rows,
+ *  rule) is established on screen. A screen discard may write keys for a readable composer or for one of these; every
+ *  other reason (`no-prompt`, `no-frame`, `too-tall`, `unsupported-sequence`, an unknown one) means the box is not
+ *  established and NO key is written. An allowlist on purpose: a new reason defaults to refusing. */
+export const COMPOSER_BOX_ESTABLISHED_REASONS = ["unknown-cells", "wide-char"] as const;
+export function composerBoxEstablished(screen: { readable: boolean; reason?: string } | null | undefined): boolean {
+  if (!screen) return false;
+  return screen.readable || (screen.reason !== undefined && (COMPOSER_BOX_ESTABLISHED_REASONS as readonly string[]).includes(screen.reason));
+}
+
+/** Card 8eb004fb — the one source of the `no-composer` refusal copy (daemon route and web dialog both use it).
+ *  `unverified` = the read could not KNOW (no frame, or a cell it needed was never painted in the rolled ring's
+ *  window); `dialog` = every cell it read was known and still no input box was there. */
+export const NO_COMPOSER_TEXT = {
+  unverified: "Loom can't verify claude's input box: the terminal's screen history is too old to prove where it is. Open the session so it repaints and look again, or clear it in the terminal with Ctrl-U.",
+  dialog: "Loom can't find claude's input box on the terminal screen. A prompt or dialog may be showing, and Loom will not type into it. Answer it in the terminal first.",
+} as const;
+
 /** Card c0990900 — see `Session.drainBlock`. An object (not a bare reason) so a later field stays additive. */
 export interface SessionDrainBlock {
   reason: SessionDrainBlockReason;
+  /** Card 8eb004fb, `human-draft` only: epoch ms of the first moment a drain was actually blocked by the draft
+   *  with something queued (not when the draft began). */
+  since?: number;
+  /** Card 8eb004fb, `human-draft` only: how many messages are queued behind the hold. */
+  queued?: number;
 }
 
 export interface PendingMerge {

@@ -12075,6 +12075,8 @@ export class SessionService {
    *  queue strip (`/api/sessions`, `/ws/fleet`, `GET /api/sessions/:id/queue`); null = nothing queued, nothing
    *  blocking, or not live. Optional-call: test fakes of PtyHost need not implement it. */
   peekDrainBlock(sessionId: string): SessionDrainBlock | null {
+    const detail = this.pty.getDrainBlockDetail?.(sessionId);
+    if (detail) return detail;
     const reason = this.pty.getDrainBlock?.(sessionId) ?? null;
     return reason ? { reason } : null;
   }

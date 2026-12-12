@@ -186,8 +186,8 @@ const delCount = (s) => [...s].filter((c) => c === DEL).length;
   check("B3 its cause is untracked input", peek.inexactReason === "untracked-input");
   const before = fake.writes.length;
   const r = host.discardHumanDraft(SID, humanDraftHash("abcX", 0));
-  check("B3 refused draft-inexact even with the would-be-right hash; nothing written",
-    r.reason === "draft-inexact" && fake.writes.length === before);
+  check("B3 a TEXT hash cannot authorize an inexact draft's discard (draft-changed); nothing written",
+    r.reason === "draft-changed" && fake.writes.length === before);
   host.writeStdin(SID, "\x15"); // kill-line frees: a fresh draft is exact again
   host.writeStdin(SID, "new");
   check("B3 after a real free a new draft is exact again", host.peekHumanDraft(SID).exact === true);
@@ -232,8 +232,8 @@ const delCount = (s) => [...s].filter((c) => c === DEL).length;
   const out = fake.writes.slice(before).join("");
   check("B5 no DEL was written after the keystroke (4 before it, none after)", delCount(out) === 4 && out.endsWith("Q"));
   check("B5 delivery is still held and nothing drained", host.isComposerDirty(SID) === true && !out.includes(REPORT) && host.getPending(SID).length === 1);
-  check("B5 the draft now reads inexact (shown without text), so it can't be discarded on a guess",
-    host.peekHumanDraft(SID).exact === false && host.discardHumanDraft(SID, peek.hash).reason === "draft-inexact");
+  check("B5 the draft now reads inexact (shown without text), so the old text hash no longer authorizes a discard",
+    host.peekHumanDraft(SID).exact === false && host.discardHumanDraft(SID, peek.hash).reason === "draft-changed");
   check("B5 the peek names the cause: the human typed during the clear",
     host.peekHumanDraft(SID).inexactReason === "typed-during-clear");
   host.writeStdin(SID, "\x15"); // a real free ends the stopped draft
@@ -281,9 +281,9 @@ const delCount = (s) => [...s].filter((c) => c === DEL).length;
   ];
   for (const [label, chunks] of inexactCases) {
     const r = await verdict(`draft-b7-${label.replace(/\W+/g, "-")}`, chunks);
-    check(`B7 ${label}: inexact (no text, no hash, untracked-input), refused draft-inexact, nothing written`,
+    check(`B7 ${label}: inexact (no text, no hash, untracked-input), a text hash is refused (draft-changed), nothing written`,
       r.peek.present && !r.peek.exact && r.peek.text === "" && r.peek.hash === null
-      && r.peek.inexactReason === "untracked-input" && r.refused === "draft-inexact" && !r.wrote);
+      && r.peek.inexactReason === "untracked-input" && r.refused === "draft-changed" && !r.wrote);
   }
 }
 
@@ -411,8 +411,8 @@ const delCount = (s) => [...s].filter((c) => c === DEL).length;
   host.writeStdin(SID, "ﾞ");
   await flushed(SID);
   const before = fake.writes.length;
-  check("B12 a voiced mark typed as its own keystroke makes the draft inexact, and a discard is refused",
-    host.peekHumanDraft(SID).exact === false && host.discardHumanDraft(SID, humanDraftHash("ｶﾞ", 0)).reason === "draft-inexact"
+  check("B12 a voiced mark typed as its own keystroke makes the draft inexact, and a text-hash discard is refused",
+    host.peekHumanDraft(SID).exact === false && host.discardHumanDraft(SID, humanDraftHash("ｶﾞ", 0)).reason === "draft-changed"
     && fake.writes.length === before);
   host.stop(SID, "hard");
 }

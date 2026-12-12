@@ -101,39 +101,18 @@ test.describe("session page: discard an unsent terminal draft (card a33bdfc0)", 
     await expect(readout).toHaveAttribute("data-reason", "human-draft", { timeout: 10_000 });
     const dialog = page.getByTestId("discard-draft-confirm");
 
-    // Inexact: plain explanation, no draft text, only Close.
+    // No claude input box on the screen (a permission dialog is up): no draft text, no discard button, only Close, and
+    // the discard route is never reached.
+    peeks = [{ ...inexact, screen: { readable: false, text: "", rows: 0, empty: false, hash: "d".repeat(64), reason: "no-prompt" } }];
     await readout.getByTestId("discard-draft-start").click();
-    await expect(dialog).toHaveAttribute("data-state", "inexact");
+    await expect(dialog).toHaveAttribute("data-state", "blocked");
     await expect(dialog).toContainText("Loom can't clear this draft");
-    await expect(dialog.getByTestId("discard-draft-inexact")).toContainText("Clear it in the terminal instead.");
+    await expect(dialog.getByTestId("discard-draft-nocomposer")).toContainText("Loom will not type into it");
     await expect(dialog.getByTestId("discard-draft-go")).toHaveCount(0);
     await expect(dialog.getByTestId("discard-draft-text")).toHaveCount(0);
     await dialog.getByTestId("discard-draft-close").click();
     await expect(dialog).toHaveCount(0);
-    expect(discardBodies, "an inexact draft never reaches the discard route").toEqual([]);
-
-    // A discard the human interrupted by typing: its own title and words, still only Close.
-    peeks = [{ ...inexact, inexactReason: "typed-during-clear" }];
-    await readout.getByTestId("discard-draft-start").click();
-    await expect(dialog).toHaveAttribute("data-state", "inexact");
-    await expect(dialog).toContainText("Loom stopped clearing this draft");
-    await expect(dialog.getByTestId("discard-draft-inexact")).toHaveText("You typed while Loom was clearing this draft. Clear the rest in the terminal.");
-    await expect(dialog.getByTestId("discard-draft-go")).toHaveCount(0);
-    await dialog.getByTestId("discard-draft-close").click();
-    await expect(dialog).toHaveCount(0);
-    expect(discardBodies).toEqual([]);
-
-    // A discard stopped by an on-screen prompt: the same title, its own words, still only Close.
-    peeks = [{ ...inexact, inexactReason: "prompt-during-clear" }];
-    await readout.getByTestId("discard-draft-start").click();
-    await expect(dialog).toHaveAttribute("data-state", "inexact");
-    await expect(dialog).toContainText("Loom stopped clearing this draft");
-    await expect(dialog.getByTestId("discard-draft-inexact")).toHaveAttribute("data-reason", "prompt-during-clear");
-    await expect(dialog.getByTestId("discard-draft-inexact")).toHaveText("A prompt appeared while Loom was clearing this draft. Answer it, then clear the rest in the terminal.");
-    await expect(dialog.getByTestId("discard-draft-go")).toHaveCount(0);
-    await dialog.getByTestId("discard-draft-close").click();
-    await expect(dialog).toHaveCount(0);
-    expect(discardBodies).toEqual([]);
+    expect(discardBodies, "a draft with no input box on screen never reaches the discard route").toEqual([]);
 
     // Changed between the confirm and the click: 409 → "review it again" with the CURRENT text, no discard.
     peeks = [draft("first version", H1), draft("second version", H2)];
@@ -149,5 +128,105 @@ test.describe("session page: discard an unsent terminal draft (card a33bdfc0)", 
     await dialog.getByTestId("discard-draft-go").click();
     await expect(dialog).toHaveCount(0);
     expect(discardBodies).toEqual([{ hash: H1 }, { hash: H2 }]);
+  });
+
+  // Card 8eb004fb — a draft Loom cannot replay (an uncertain hold, a paste) is read off the terminal SCREEN: the confirm
+  // shows what the screen shows (never the keystroke tracker), the button sends the SCREEN hash, and an unreadable or
+  // empty composer says so instead of inventing text. The daemon side is covered by
+  // packages/daemon/test/human-draft-discard-screen.mjs.
+  test("MOCKED: an inexact draft with a screen read is confirmable; text, empty and unreadable each say what they are", async ({ page, loomDaemon }) => {
+    test.setTimeout(120_000);
+    const s = await loomDaemon.seedLiveSession({
+      role: "worker", agentName: "DiscardScreen", id: `e2e-discard-screen-${Date.now()}`,
+      ptyGeometry: { cols: 80, rows: 24 }, ptyBytes: "ready\r\n",
+    });
+    await loomDaemon.enqueueMessage({ sessionId: s.sessionId, text: "first turn (delivers)", source: "human", kind: "agent" });
+    await loomDaemon.enqueueMessage({ sessionId: s.sessionId, text: "a held queued turn", source: "human", kind: "agent" });
+    await page.route(`**/api/sessions/${s.sessionId}/queue`, async (route: Route) => {
+      if (route.request().method() !== "GET") return route.continue();
+      const res = await route.fetch();
+      const body = (await res.json()) as Record<string, unknown>;
+      await route.fulfill({ response: res, json: { ...body, drainBlock: { reason: "human-draft" } } });
+    });
+    const HT = "a".repeat(64), HE = "b".repeat(64), HU = "c".repeat(64);
+    const base = { harness: "claude", present: true, units: 9, exact: false, text: "", images: 0, hash: null, inexactReason: "untracked-input" };
+    const withScreen = (screen: Record<string, unknown>, extra: Record<string, unknown> = {}) => ({ ...base, ...extra, screen });
+    let peeks: unknown[] = [];
+    await page.route(`**/api/sessions/${s.sessionId}/draft/peek`, (route) => route.fulfill({ json: peeks.shift() ?? peeks[0] }));
+    const discardBodies: unknown[] = [];
+    let discardJson: Record<string, unknown> = { discarded: true, units: 9 };
+    await page.route(`**/api/sessions/${s.sessionId}/draft/discard`, (route) => {
+      discardBodies.push(route.request().postDataJSON());
+      return route.fulfill({ status: 200, json: discardJson });
+    });
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${loomDaemon.baseURL}/session/${s.sessionId}`);
+    const readout = page.getByTestId("queue-drain-block");
+    await expect(readout).toHaveAttribute("data-reason", "human-draft", { timeout: 10_000 });
+    const dialog = page.getByTestId("discard-draft-confirm");
+
+    // Readable text: shown verbatim from the screen, line count named, the button sends the SCREEN hash.
+    peeks = [withScreen({ readable: true, text: "line one\nline two", rows: 2, empty: false, hash: HT })];
+    await readout.getByTestId("discard-draft-start").click();
+    await expect(dialog).toHaveAttribute("data-state", "screen");
+    await expect(dialog.getByTestId("discard-draft-screen-text")).toHaveText("line one\nline two");
+    await expect(dialog).toContainText("As the terminal shows it · 2 lines");
+    await expect(dialog.getByTestId("discard-draft-go")).toHaveText("Discard draft");
+    await dialog.getByTestId("discard-draft-go").click();
+    await expect(dialog).toHaveCount(0);
+    expect(discardBodies).toEqual([{ hash: HT }]);
+
+    // An EMPTY composer (the idle-paste-then-double-Esc case): says so, releases rather than "discards".
+    peeks = [withScreen({ readable: true, text: "", rows: 1, empty: true, hash: HE })];
+    await readout.getByTestId("discard-draft-start").click();
+    await expect(dialog).toHaveAttribute("data-state", "screen");
+    await expect(dialog.getByTestId("discard-draft-screen-empty")).toContainText("looks empty");
+    await expect(dialog.getByTestId("discard-draft-screen-text")).toHaveCount(0);
+    await expect(dialog.getByTestId("discard-draft-go")).toHaveText("Release the hold");
+    await dialog.getByTestId("discard-draft-go").click();
+    await expect(dialog).toHaveCount(0);
+    expect(discardBodies).toEqual([{ hash: HT }, { hash: HE }]);
+
+    // UNREADABLE: no text is invented, the warning is explicit, the button says what it does.
+    peeks = [withScreen({ readable: false, text: "", rows: 0, empty: false, hash: HU, reason: "wide-char" }, { inexactReason: "unverified-after-clear" })];
+    await readout.getByTestId("discard-draft-start").click();
+    await expect(dialog).toHaveAttribute("data-state", "screen");
+    await expect(dialog.getByTestId("discard-draft-screen-unreadable")).toContainText("Composer text unreadable");
+    await expect(dialog.getByTestId("discard-draft-screen-text")).toHaveCount(0);
+    await expect(dialog.getByTestId("discard-draft-stopped")).toHaveAttribute("data-reason", "unverified-after-clear");
+    await expect(dialog.getByTestId("discard-draft-go")).toHaveText("Clear with Ctrl-U");
+    await dialog.getByTestId("discard-draft-keep").click();
+    await expect(dialog).toHaveCount(0);
+    expect(discardBodies, "Keep it never reaches the discard route").toEqual([{ hash: HT }, { hash: HE }]);
+
+    // A PENDING screen discard is not shown as done: the dialog stays open on "Clearing…", re-reads until the daemon
+    // stops reporting `clearing`, then says whether the hold was released.
+    discardJson = { discarded: false, pending: true, units: 9 };
+    peeks = [
+      withScreen({ readable: true, text: "line one", rows: 1, empty: false, hash: HT }), // the confirm
+      { ...base, present: true, clearing: true },                                            // still clearing
+      { harness: "claude", present: false, units: 0, exact: false, text: "", images: 0, hash: null, inexactReason: null }, // released
+    ];
+    await readout.getByTestId("discard-draft-start").click();
+    await dialog.getByTestId("discard-draft-go").click();
+    await expect(dialog).toHaveAttribute("data-state", "outcome", { timeout: 10_000 });
+    await expect(dialog.getByTestId("discard-draft-outcome")).toHaveAttribute("data-outcome", "released");
+    await dialog.getByTestId("discard-draft-close").click();
+    await expect(dialog).toHaveCount(0);
+
+    // The same pending discard whose screen check failed: the dialog says the hold is STILL on and what to do.
+    peeks = [
+      withScreen({ readable: true, text: "line one", rows: 1, empty: false, hash: HT }),
+      { ...base, present: true, inexactReason: "unverified-after-clear" },
+    ];
+    await readout.getByTestId("discard-draft-start").click();
+    await dialog.getByTestId("discard-draft-go").click();
+    await expect(dialog).toHaveAttribute("data-state", "outcome", { timeout: 10_000 });
+    await expect(dialog.getByTestId("discard-draft-outcome")).toHaveAttribute("data-outcome", "held");
+    await expect(dialog.getByTestId("discard-draft-outcome")).toContainText("Still held: Loom sent Ctrl-U");
+    await expect(dialog.getByTestId("discard-draft-outcome")).toContainText("Clear it in the terminal (Ctrl-U)");
+    await dialog.getByTestId("discard-draft-close").click();
+    await expect(dialog).toHaveCount(0);
   });
 });

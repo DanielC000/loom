@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useQuery, useQueries } from "@tanstack/react-query";
 import type { SessionListItem, OrchestrationEvent, BrowserNotificationKind } from "@loom/shared";
 import { api } from "./api";
-import { activeBootStuckAlerts, activeCodexIsolationGapAlerts, activeCrashLoopAbandonments, activeKickoffDroppedAlerts, activeRecycleLineageConsolidatedAlerts, activeVaultAncestorRefusals, activeVaultLockAlerts, buildLatestMergeMap, deriveContextExhaustedAlerts, hasSupervisedWorkers, idleDoneEpisodeStarts, isActiveWaitingSnooze, isBailed, isRateLimited, isStuckBusy, rateLimitBailedDismissKey, rateLimitDismissKey, requestAttentionBranch, requestDismissKey, sessionEpisodeDismissKey, showsAsRateLimited } from "./fleet";
+import { activeBootStuckAlerts, activeCodexIsolationGapAlerts, activeCrashLoopAbandonments, activeKickoffDroppedAlerts, activeRecycleLineageConsolidatedAlerts, activeVaultAncestorRefusals, activeVaultLockAlerts, buildLatestMergeMap, deriveContextExhaustedAlerts, hasSupervisedWorkers, idleDoneEpisodeStarts, isActiveWaitingSnooze, isBailed, isHumanDraftHeld, isRateLimited, isStuckBusy, rateLimitBailedDismissKey, rateLimitDismissKey, requestAttentionBranch, requestDismissKey, sessionEpisodeDismissKey, showsAsRateLimited } from "./fleet";
 import { decisionAttentionText, decisionRoutingLabel, requestAttentionLabel } from "./questions";
 import type { Tone } from "../theme";
 
@@ -146,6 +146,7 @@ export const BROWSER_NOTIFICATION_LABELS: Record<BrowserNotificationKind, { labe
   "orphaned-fleet": { label: "Orphaned fleet", hint: "A worker outlived the manager that dispatched it." },
   "recycle-lineage-consolidated": { label: "Recycle lineage consolidated", hint: "A halted recycle's successor died too; its fleet was consolidated back onto the predecessor with no automatic owner." },
   "manager-kickoff-dropped": { label: "Manager kickoff dropped", hint: "A manager's own turn-1 kickoff was never confirmed delivered and Loom gave up retrying it." },
+  "human-draft-held": { label: "Unsent text holding messages", hint: "Messages to a session have waited several minutes behind unsent text in its terminal." },
 };
 
 /**
@@ -276,7 +277,17 @@ export function attentionOpenTarget(item: AttentionItem): string | null {
   return item.sessionId ? `/session/${item.sessionId}` : null;
 }
 
+// Card 8eb004fb: "5 min", "1 h 5 min". Whole minutes only: the threshold is minutes and the clock ticks every 30 s.
+export function formatHeldFor(ms: number): string {
+  const min = Math.max(1, Math.floor(ms / 60_000));
+  return min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${min % 60} min`;
+}
+
 export function useAttention(): { items: AttentionItem[]; count: number; resolved: boolean } {
+  // Card 8eb004fb: a threshold-based item (a hold that has lasted long enough) must appear with no other data
+  // changing, so the derivation re-runs on a slow clock.
+  const [, setTick] = useState(0);
+  useEffect(() => { const t = setInterval(() => setTick((n) => n + 1), 30_000); return () => clearInterval(t); }, []);
   const sessions = useQuery({ queryKey: ["allSessions"], queryFn: ({ signal }) => api.allSessions(signal) });
   const all = sessions.data ?? [];
   // Manager→human DECISION INBOX (card 8701bdbb): the GLOBAL "waiting on me" queue. A PENDING question is
@@ -860,6 +871,20 @@ export function useAttention(): { items: AttentionItem[]; count: number; resolve
       projectId: s.projectId,
       dismissKey: `${s.id}:${s.lastActivity}`,
       text: `${s.projectName} · ${s.role ?? "session"} ${s.id.slice(0, 8)} — busy, no activity since ${new Date(s.lastActivity).toLocaleTimeString()} (heuristic)`,
+    });
+  }
+  // Card 8eb004fb: a queue held behind the human's OWN unsent terminal text for longer than HUMAN_DRAFT_ATTENTION_MS.
+  // Nothing here clears or sends anything; it names the hold, how long, how many wait, and both recourses.
+  for (const s of all.filter((s) => isHumanDraftHeld(s, now))) {
+    const since = s.drainBlock!.since!;
+    const queued = s.drainBlock!.queued ?? 0;
+    items.push({
+      key: `hd-${s.id}`, tone: "attn", notify: "human-draft-held", kind: "UNSENT TEXT HOLDING MESSAGES", sessionId: s.id,
+      projectId: s.projectId,
+      // One episode per hold: a new hold (new `since`) is a new key, so a dismissed alert returns for the next one.
+      dismissKey: `${s.id}:hd:${since}`,
+      dismissHint: "until this session's queue is held behind unsent text again",
+      text: `${s.projectName} · ${s.role ?? "session"} ${s.id.slice(0, 8)} — ${queued} message${queued === 1 ? "" : "s"} waiting ${formatHeldFor(now - since)} behind unsent text in its terminal. Press Ctrl-U in the terminal, or use Discard draft on the session page. Nothing is cleared for you.`,
     });
   }
   for (const s of all.filter(isCrashLooped)) {

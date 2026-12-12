@@ -312,7 +312,16 @@ export interface HumanDraftPeek {
   hash: string | null;
   /** Why a present draft is not `exact` (null when exact or absent): an untracked key or character, or a discard
    *  that stopped part-way because the human typed or a prompt appeared. */
-  inexactReason: "untracked-input" | "typed-during-clear" | "prompt-during-clear" | null;
+  inexactReason: "untracked-input" | "typed-during-clear" | "prompt-during-clear" | "unverified-after-clear" | null;
+  /** Card 8eb004fb, only on a present draft that is NOT exact: the composer as the terminal screen shows it (never the
+   *  keystroke tracker's guess). `text` is "" when not `readable`. `hash` is what a screen discard sends back. */
+  screen?: { readable: boolean; text: string; rows: number; empty: boolean; hash: string;
+    /** Why the composer is unreadable. `no-prompt` / `no-frame` = claude's input box is not on screen (a dialog): no discard is offered. */
+    reason?: string;
+    /** The ring has rolled, so a missing input box means "could not verify", not "a dialog is up". */
+    rolled?: boolean };
+  /** A Ctrl-U discard has been written and its screen check has not finished yet. */
+  clearing?: boolean;
 }
 
 /** An Error that keeps the server's structured JSON body, so a caller can key on a field (e.g. `stillOnScreen`) instead of prose. */
@@ -1602,11 +1611,13 @@ export const api = {
     postErr<{ sessionId: string; session: Session; halted: boolean; failedSteps: string[] }>(`/api/sessions/${encodeURIComponent(sessionId)}/recycle`),
   // Card a33bdfc0: the human's unsent raw-terminal draft, and discarding it. Human-only loopback (Tier 0), no MCP
   // path. Both are POST so the loopback-secret guard covers them (peek returns a person's typed text). A refused
-  // discard throws an ApiError whose body carries `reason` (draft-changed, draft-inexact, no-draft, codex, ...).
+  // discard throws an ApiError whose body carries `reason` (draft-changed, no-composer, no-draft, codex, ...).
+  // A screen-verified discard answers `{ discarded: false, pending: true }`: Ctrl-U is sent, the hold is released
+  // only after a later screen read, so the caller re-peeks until `clearing` is gone.
   peekHumanDraft: (sessionId: string) =>
     post<HumanDraftPeek>(`/api/sessions/${encodeURIComponent(sessionId)}/draft/peek`, {}),
   discardHumanDraft: (sessionId: string, hash: string) =>
-    post<{ discarded: true; units: number }>(`/api/sessions/${encodeURIComponent(sessionId)}/draft/discard`, { hash }),
+    post<{ discarded: boolean; pending?: boolean; units: number }>(`/api/sessions/${encodeURIComponent(sessionId)}/draft/discard`, { hash }),
   recycleCompanionSession: (sessionId: string) =>
     postErr<{ sessionId: string; session: Session }>(`/api/companion/${encodeURIComponent(sessionId)}/recycle`),
   // Owner opt-in (card 1837a542): recycle this Companion automatically when its context is exhausted. Human-only
