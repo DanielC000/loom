@@ -283,7 +283,10 @@ async function readPlanBlock(repoPath: string, rel: string): Promise<string> {
   } catch {
     return unavailable(rel, "unreadable");
   }
-  text = stripEscapeAndControlChars(text).text;
+  // Strip, THEN normalize EOLs (`\r\n` and a lone `\r` → `\n`): the strip keeps `\r`, and the engine's paste wrap
+  // reports a multi-line kickoff without its `\r`s, so a CRLF plan file made every kickoff/nudge carrying the block
+  // fail the wrap recogniser (lenDelta = 58 - CR count) and raise a false prompt-mismatch.
+  text = stripEscapeAndControlChars(text).text.replace(/\r\n?/g, "\n");
   let body = text;
   if (text.length > KICKOFF_PLAN_MAX_CHARS || oversize) {
     const kept = sliceByCodePoints(text, KICKOFF_PLAN_MAX_CHARS);
