@@ -5504,6 +5504,10 @@ export function buildSpawnEnv(
   env.GIT_PAGER = "cat";
   env.PAGER = "cat";
   env.GIT_TERMINAL_PROMPT = "0";
+  // @decision ec605505 — read-only `git status` (agent or harness child) must never take git's OPTIONAL
+  // index.lock: a killed one leaves a 0-byte lock that blocks the next commit. NEVER inject GIT_CONFIG_COUNT
+  // here: simple-git refuses it (breaks daemon code and user tooling run from an agent shell).
+  env.GIT_OPTIONAL_LOCKS = "0";
   env.LOOM_WORKTREE = spawnCwd;
   env.PYTHONIOENCODING = "utf-8";
   env.PYTHONUTF8 = "1";
