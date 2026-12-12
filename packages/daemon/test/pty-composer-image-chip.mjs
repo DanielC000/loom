@@ -38,9 +38,10 @@ check("A2 0x16 counts as ONE unit when it is the image key (0→1)", nextCompose
 check("A3 two chips accumulate (0→2)", nextComposerLen(0, ALT_V + ALT_V, ALT_V) === 2);
 check("A4 text + chip in one chunk (0→3)", nextComposerLen(0, "ab" + ALT_V, ALT_V) === 3);
 check("A5 chip then backspace releases (1→0)", nextComposerLen(1, "\x7f", ALT_V) === 0);
-check("A6 Enter / Ctrl-C / Ctrl-U / Esc free a chip draft",
+check("A6 Enter / Ctrl-C / Ctrl-U / a double Esc free a chip draft; a lone Esc does not (card cbb644e7)",
   nextComposerLen(1, "\r", ALT_V) === 0 && nextComposerLen(1, "\x03", ALT_V) === 0
-  && nextComposerLen(1, "\x15", ALT_V) === 0 && nextComposerLen(1, "\x1b", ALT_V) === 0);
+  && nextComposerLen(1, "\x15", ALT_V) === 0 && nextComposerLen(1, "\x1b", ALT_V, { doubleEsc: true }) === 0
+  && nextComposerLen(1, "\x1b", ALT_V) === 1);
 check("A7 the OTHER OS's key is NOT counted (win32 key set, 0x16 sent → 0)", nextComposerLen(0, CTRL_V, ALT_V) === 0);
 check("A8 the OTHER OS's key is NOT counted (0x16 key set, ESC v sent → 0)", nextComposerLen(0, ALT_V, CTRL_V) === 0);
 check("A9 no imageKey (default) keeps the old behaviour: ESC v and 0x16 are zero-length",
@@ -157,7 +158,8 @@ try {
       host.enqueueStdin(SID, REPORT);
       check(`C6 [${os_}] held behind the chip before the Esc`, host.getPending(SID).length === 1);
       host.writeStdin(SID, "\x1b");
-      check(`C6 [${os_}] a lone Esc clears the chip draft and the held turn drains`,
+      host.writeStdin(SID, "\x1b"); // a lone Esc keeps the draft (card cbb644e7); the second Esc inside the window clears it
+      check(`C6 [${os_}] a double Esc clears the chip draft and the held turn drains`,
         host.isComposerDirty(SID) === false && fake.writes.join("").includes(REPORT));
       host.stop(SID, "hard");
     }

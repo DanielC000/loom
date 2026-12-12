@@ -162,7 +162,7 @@ try {
     live.composerBodyWrittenForGen === 1);
 
   // ===== 4) The human finishes/clears their raw draft (Esc) — composerLen back to 0 ========================
-  host.writeStdin(SID, "\x1b");
+  host.writeStdin(SID, "\x15"); // kill-line (a lone Esc keeps the draft since card cbb644e7)
   check("setup: composerLen is back to 0 (human cleared/finished their draft)", live.composerLen === 0);
 
   // ===== 5) B (gen2) also genuinely gives up — its own give-up mark is gated on `composerBodyWrittenForGen ==

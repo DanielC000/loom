@@ -46,7 +46,8 @@ check("nextComposerLen: backspace floors at 0", nextComposerLen(0, "\x7f") === 0
 check("nextComposerLen: \\b also decrements", nextComposerLen(2, "\x08") === 1);
 check("nextComposerLen: Enter frees the box → 0", nextComposerLen(5, "\r") === 0);
 check("nextComposerLen: Ctrl-C frees the box → 0", nextComposerLen(5, "\x03") === 0);
-check("nextComposerLen: lone Esc frees the box → 0", nextComposerLen(5, ESC) === 0);
+check("nextComposerLen: lone Esc does NOT free the box (claude keeps the text; card cbb644e7) → 5", nextComposerLen(5, ESC) === 5);
+check("nextComposerLen: the second Esc of a double-Esc frees the box → 0", nextComposerLen(5, ESC, undefined, { doubleEsc: true }) === 0);
 check("nextComposerLen: Ctrl-U (kill line) frees the box → 0", nextComposerLen(5, "\x15") === 0);
 // Navigation escape sequences are NOT freeing keys and add no draft length.
 check("nextComposerLen: arrow key on EMPTY box stays 0 (not miscounted as printable)", nextComposerLen(0, "\x1b[D") === 0);
@@ -168,8 +169,10 @@ try {
     host.writeStdin(SID, "draft");
     host.enqueueStdin(SID, REPORT);
     check("(b/esc) held while dirty", !written().includes(REPORT));
-    host.writeStdin(SID, ESC);                  // Esc dismisses/clears the box
-    check("(b/esc) Esc released the hold → REPORT delivered", written().includes(REPORT) && host.getPending(SID).length === 0);
+    host.writeStdin(SID, ESC);                  // a LONE Esc keeps the text (card cbb644e7) — still held
+    check("(b/esc) a lone Esc does NOT release the hold", !written().includes(REPORT) && host.getPending(SID).length === 1);
+    host.writeStdin(SID, ESC);                  // the second Esc inside DOUBLE_ESC_FREE_MS clears the box
+    check("(b/esc) a double Esc released the hold → REPORT delivered", written().includes(REPORT) && host.getPending(SID).length === 0);
     host.stop(SID, "hard");
   }
 

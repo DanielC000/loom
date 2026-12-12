@@ -1274,7 +1274,7 @@ const RESUME_GATE_MAX_POLLS = Number(process.env.LOOM_RESUME_GATE_MAX_POLLS) || 
  * a programmatic turn is HELD (never delivered onto the half-typed text) — see deferForHumanDraft.
  *
  * Classification of the chunk:
- *  - A LONE Esc (\x1b) dismisses/clears the box → 0.
+ *  - A LONE Esc (\x1b) keeps the draft (it only closes a menu / interrupts); only `opts.doubleEsc` → 0.
  *  - Otherwise walk the chunk in a single pass, tracking whether we're INSIDE a `\x1b[200~ … \x1b[201~`
  *    bracketed-paste span:
  *      - A BARE box-FREEING control encountered OUTSIDE a paste span — Enter (\r/\n), Ctrl-C (\x03),
@@ -1297,8 +1297,10 @@ const RESUME_GATE_MAX_POLLS = Number(process.env.LOOM_RESUME_GATE_MAX_POLLS) || 
  * ONE draft unit, matched BEFORE the generic ESC skip (which would drop ESC+v as zero-length); never
  * count the other OS's key. Omitted = no chip counting (pure-classifier callers).
  */
-export function nextComposerLen(prevLen: number, data: string, imageKey?: string): number {
-  if (data === ESC_KEY) return 0;                 // a lone Esc dismisses/clears the box
+export function nextComposerLen(prevLen: number, data: string, imageKey?: string, opts?: ComposerKeyOpts): number {
+  // @decision cbb644e7 — a lone Esc NEVER frees: claude keeps the typed text when Esc only closes an @ or /
+  // menu, and when no menu is open. Only the second Esc of a double-Esc (`opts.doubleEsc`) clears.
+  if (data === ESC_KEY) return opts?.doubleEsc ? 0 : prevLen;
   let len = prevLen;
   let inPaste = false;                            // inside a \x1b[200~ … \x1b[201~ bracketed-paste span
   for (let i = 0; i < data.length; i++) {
@@ -1325,7 +1327,18 @@ export function nextComposerLen(prevLen: number, data: string, imageKey?: string
       // Enter (\r/\n) / Ctrl-C / kill-line. OUTSIDE a paste these FREE the box (real submit/interrupt/
       // clear). INSIDE a bracketed paste a newline is pasted draft content, so count \r/\n toward length
       // and ignore the (vanishingly rare) other controls.
-      if (!inPaste) return 0;
+      if (!inPaste) {
+        // @decision cbb644e7 — an Enter on a draft the tracker can no longer replay may have accepted an @
+        // suggestion or answered a modal instead of submitting: HOLD (the caller releases on a later
+        // UserPromptSubmit). Ctrl-C / kill-line always free.
+        if ((c === 0x0d || c === 0x0a) && opts?.uncertainEnter && len > 0) {
+          // Keep counting: anything typed after this Enter in the same chunk is the NEXT draft. The length at the
+          // Enter is the uncertain portion a later UserPromptSubmit releases (never the whole composerLen).
+          opts.uncertainSnapshot = len;
+          continue;
+        }
+        return 0;
+      }
       if (c === 0x0d || c === 0x0a) len++;
       continue;
     }
@@ -1333,6 +1346,47 @@ export function nextComposerLen(prevLen: number, data: string, imageKey?: string
     // other C0 controls (Tab, etc.) — ignore for length
   }
   return len;
+}
+
+/** Card cbb644e7: caller-supplied context the pure trackers cannot derive from one chunk. */
+export interface ComposerKeyOpts {
+  /** This chunk is a lone Esc arriving within `DOUBLE_ESC_FREE_MS` of the previous lone Esc. */
+  doubleEsc?: boolean;
+  /** The draft was already inexact (or a discard burst is mid-flight) and non-empty before this chunk. */
+  uncertainEnter?: boolean;
+  /** OUTPUT of `nextComposerLen` (it mutates this opts object): the draft length at the uncertain Enter. */
+  uncertainSnapshot?: number;
+}
+
+/** Card cbb644e7: true when the draft's current word holds a live `@` trigger, or the whole draft is a leading-`/`
+ *  word. Claude has a suggestion menu open there, so a Tab / arrow may ACCEPT a completion the tracker cannot see,
+ *  and a double Esc is eaten by closing the menu (both measured on claude.exe v2.1.346). PURE. */
+export function draftHasLiveTrigger(text: string): boolean {
+  return /(^|\s)@\S*$/.test(text) || /^\/\S*$/.test(text);
+}
+
+/** Card cbb644e7: Tab or an arrow key (CSI / SS3 form): each can accept or navigate a suggestion. */
+export function isSuggestionNavKey(data: string): boolean {
+  return data === "\t" || /^\x1b(\[|O)[ABCD]$/.test(data);
+}
+
+/**
+ * Card cbb644e7: claude clears a non-empty draft on a second Esc inside its own window. Measured with claude.exe
+ * v2.1.346 (bare node-pty, two Esc chunks): gap 150 ms and 500 ms CLEARED the draft, gap 900 ms KEPT it. 400 sits
+ * inside the measured clearing range. A future claude whose window is SHORTER than 400 ms is the unsafe direction
+ * (we would free a draft claude kept), so re-measure when the engine's double-Esc behaviour changes.
+ */
+export const DOUBLE_ESC_FREE_MS = 400;
+
+/** Card cbb644e7: is an Esc at `nowMs` the second of a double-Esc, given the previous lone Esc's time (null = none)? */
+export function isDoubleEsc(prevEscAtMs: number | null, nowMs: number): boolean {
+  return prevEscAtMs !== null && nowMs - prevEscAtMs <= DOUBLE_ESC_FREE_MS;
+}
+
+/** Card cbb644e7: an Up arrow (CSI or SS3 form) — with a human submit queued behind a running turn it pulls the
+ *  queued prompt into the composer without moving the tracked length. */
+export function isUpArrowKey(data: string): boolean {
+  return data === "\x1b[A" || data === "\x1bOA";
 }
 
 /** @decision 1262d003 — the ONLY normalisation applied when comparing a raw-terminal reconstruction with
@@ -1344,7 +1398,7 @@ export function normalizeRawOwnerPrompt(s: string): string {
 /**
  * Card 0f9268cc: mirrors `nextComposerLen`'s exact parsing model, but tracks the raw-terminal draft's
  * actual TEXT (not just its length) and reports a genuine SUBMIT — an Enter that frees the box OUTSIDE a
- * bracketed-paste span — as opposed to Ctrl-C/kill-line/Esc, which discard the draft without producing a
+ * bracketed-paste span — as opposed to Ctrl-C/kill-line/double-Esc, which discard the draft without producing a
  * transcript turn. `submitted` is the composed text at the moment of that Enter (null on every other
  * chunk), which the caller stashes as the raw-channel counterpart of `live.lastPrompt` — see
  * `Live.lastRawSubmit`'s doc. Deliberately a SEPARATE function/state from `nextComposerLen` rather than a
@@ -1360,8 +1414,14 @@ export function nextRawDraftState(
   data: string,
   imageKey?: string,
   prevImages = 0,
+  opts?: ComposerKeyOpts,
 ): { text: string; submitted: string | null; images: number; imageSubmit: boolean } {
-  if (data === ESC_KEY) return { text: "", submitted: null, images: 0, imageSubmit: false };
+  // @decision cbb644e7 — a lone Esc keeps the draft (see nextComposerLen); only a double-Esc clears it.
+  if (data === ESC_KEY) {
+    return opts?.doubleEsc
+      ? { text: "", submitted: null, images: 0, imageSubmit: false }
+      : { text: prevText, submitted: null, images: prevImages, imageSubmit: false };
+  }
   let text = prevText;
   let images = prevImages;
   let inPaste = false;
@@ -1426,12 +1486,12 @@ function draftCharsJoin(prev: string, ch: string): boolean {
  * text before this chunk, so a joiner typed in its own chunk is checked against the character it lands after.
  * PURE + exported for the test.
  *
- * Sticky until a real free (Enter / Ctrl-C / kill-line outside a paste, or a lone Esc): NOT reset by a
+ * Sticky until a real free (Enter / Ctrl-C / kill-line outside a paste, or a double Esc, which the caller passes only for an exact, unheld draft; a lone Esc frees nothing): NOT reset by a
  * backspace-to-empty, because an Up-arrow history recall fills the composer without moving `composerLen`.
  * Errs toward true: an inexact draft is refused for discard, never cleared on a guess.
  */
-export function nextRawDraftInexact(prev: boolean, data: string, imageKey?: string, prevText = ""): boolean {
-  if (data === ESC_KEY) return false;
+export function nextRawDraftInexact(prev: boolean, data: string, imageKey?: string, prevText = "", opts?: ComposerKeyOpts): boolean {
+  if (data === ESC_KEY) return opts?.doubleEsc ? false : prev; // @decision cbb644e7 — a lone Esc frees nothing
   let inexact = prev;
   let inPaste = false;
   // The draft's tail as backspaces and typing move it, without copying `prevText`: its first `kept` units, then `added`.
@@ -1454,7 +1514,9 @@ export function nextRawDraftInexact(prev: boolean, data: string, imageKey?: stri
       // A free: the draft starts over. The parser ignores everything after the first free in a chunk, so
       // any trailing byte means the reconstruction already disagrees with the terminal.
       if (i < data.length - 1) return true;
-      inexact = false;
+      // @decision cbb644e7 — an Enter held as uncertain (nextComposerLen's `uncertainEnter`) leaves the draft
+      // inexact: the composer may still hold text, so it must not read as a clean, discardable draft.
+      inexact = (c === 0x0d || c === 0x0a) && opts?.uncertainEnter === true;
       continue;
     }
     if (c === 0x7f || c === 0x08) {
@@ -3543,7 +3605,7 @@ interface Live {
   lastOutputAt: number; // epoch ms of the last pty output — "is the engine actually producing?"
   composerLen: number;  // best-effort length of the human's UNCOMMITTED raw-terminal draft. >0 ("composer-dirty")
                         // HOLDS programmatic delivery so a queued turn can never land ON the human's half-typed
-                        // text; reset to 0 by a box-freeing key (Enter/Ctrl-C/Esc/kill-line) or backspace-to-empty.
+                        // text; reset to 0 by a box-freeing key (exact Enter/Ctrl-C/double-Esc/kill-line) or backspace-to-empty.
                         // The PRECISE collision signal (supersedes the old keystroke time-grace). Tracked in writeStdin.
   // Card 0f9268cc: the TEXT-carrying twin of `composerLen` — same lifecycle (nextRawDraftState mirrors
   // nextComposerLen's parsing), tracked ONLY so writeStdin can capture the composed text into
@@ -3554,6 +3616,37 @@ interface Live {
   // Card a33bdfc0: true once a key arrived that `rawDraftText` cannot replay (arrow / history / Tab /
   // Ctrl-edit) — see `nextRawDraftInexact`. Sticky until a real free. An inexact draft is never discarded.
   rawDraftInexact: boolean;
+  // Card cbb644e7: when set, `composerLen` is held (never zeroed) because the composer may still hold text the
+  // tracker cannot see. Set by: an Enter on an inexact draft (it may have accepted an @ suggestion or answered a
+  // modal), an Up arrow while a human submit sits queued behind a running turn, a Tab/arrow on a live @ or
+  // leading-/ trigger, a double Esc eaten while busy, and a double Esc over an inexact or already-held draft.
+  // Cleared by Ctrl-U/Ctrl-C or (Enter-born holds ONLY, see `composerUncertainOrigin`) a UserPromptSubmit arriving
+  // after it was set. NEVER by Stop, a double Esc, or a discard (a hold implies an inexact draft, which
+  // `discardHumanDraft` refuses).
+  composerUncertainAt: number | null;
+  // Card cbb644e7: how the hold began. "enter": an uncertain Enter submitted it, so the next UserPromptSubmit is
+  // (probably) its own turn and releases it. "key": a Tab/arrow/Up/Esc pair, no Enter yet: its own submit always
+  // passes through an Enter that re-snapshots it as "enter", so a UserPromptSubmit now belongs to ANOTHER turn
+  // (an earlier queued prompt) and must NOT release it. Meaningless while `composerUncertainAt` is null.
+  composerUncertainOrigin: "enter" | "key";
+  // Card cbb644e7: how many units of `composerLen` are the UNCERTAIN portion (the draft length when the uncertain
+  // Enter / Tab / arrow / busy double Esc happened). A releasing UserPromptSubmit subtracts only this; whatever the
+  // human typed after it stays dirty. Backspaces floor at it. 0 while not uncertain.
+  composerUncertainLen: number;
+  // Card cbb644e7: the exactness of what was typed AFTER the uncertain portion: "exact" (replayable), "inexact"
+  // (an untracked key), or "uncertain" (a Tab/arrow on a live trigger: it becomes a fresh uncertain hold on release).
+  postUncertain: "exact" | "inexact" | "uncertain";
+  // Card cbb644e7: time of the previous lone human Esc (null after any other key), for the double-Esc clear.
+  lastHumanEscAt: number | null;
+  // Card cbb644e7: whether that previous lone Esc landed while a turn was running (it then interrupts, and the
+  // second Esc of the pair is eaten: measured, the typed draft was kept).
+  lastHumanEscBusy: boolean;
+  // Card cbb644e7: an Esc pair on a live @ or / trigger just closed its suggestion menu, so the draft's trigger is
+  // no longer a menu until the next non-Esc key (the third Esc of a run then clears, as the real claude did).
+  escClosedMenu: boolean;
+  // Card cbb644e7: a human raw submit landed while a turn was running (so claude has a queued prompt an Up arrow
+  // would pull into the composer). Reset when the turn ends (`setBusy(false)`).
+  humanSubmittedDuringTurn: boolean;
   // Card a33bdfc0: the discard burst currently being written, null otherwise. `writeStdin` flips
   // `aborted` when the human types mid-burst so the remaining backspaces are never written over new text.
   draftDiscard?: { aborted: boolean } | null;
@@ -7484,6 +7577,12 @@ export class PtyHost {
       rawDraftText: "",
       rawDraftImages: 0,
       rawDraftInexact: false,
+      composerUncertainAt: null,
+      composerUncertainLen: 0, composerUncertainOrigin: "enter",
+      postUncertain: "exact",
+      lastHumanEscBusy: false, escClosedMenu: false,
+      lastHumanEscAt: null,
+      humanSubmittedDuringTurn: false,
       pending: [],
       stopping: false,
       drainHeld: false,
@@ -7836,7 +7935,7 @@ export class PtyHost {
       // hook/readiness/drain paths), but the Live shape is shared, so seed neutral values.
       busy: false, busyPersistDirty: false, ready: true, readyFallbackTimer: null, busySince: null, contextExhausted: false, // a shell is ready immediately — no fallback timer is ever armed for it
       mcpSeen: true, mcpSeenWaiters: [], mcpRouterSeenAt: new Map(), // a shell/canned entry never mounts loom-orchestration — inert/unreachable, seeded true like ready
-      lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false,
+      lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false, composerUncertainAt: null, composerUncertainLen: 0, composerUncertainOrigin: "enter", postUncertain: "exact", lastHumanEscBusy: false, escClosedMenu: false, lastHumanEscAt: null, humanSubmittedDuringTurn: false,
       pending: [], stopping: false, drainHeld: false, rateLimited: false, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
       pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null, pendingRawOwnerSubmitSeq: null,
       raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, raceDiscardedOwnerSubmitReason: null, ownerAttributionSeq: 0,
@@ -9179,7 +9278,7 @@ export class PtyHost {
       logBroken: false,
       busy: false, busyPersistDirty: false, ready: true, readyFallbackTimer: null, busySince: null, contextExhausted: false, // a canned entry is ready immediately — no fallback timer is ever armed for it
       mcpSeen: true, mcpSeenWaiters: [], mcpRouterSeenAt: new Map(), // a shell/canned entry never mounts loom-orchestration — inert/unreachable, seeded true like ready
-      lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false,
+      lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false, composerUncertainAt: null, composerUncertainLen: 0, composerUncertainOrigin: "enter", postUncertain: "exact", lastHumanEscBusy: false, escClosedMenu: false, lastHumanEscAt: null, humanSubmittedDuringTurn: false,
       pending: [], stopping: false, drainHeld: false, rateLimited: false, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
       pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null, pendingRawOwnerSubmitSeq: null,
       raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, raceDiscardedOwnerSubmitReason: null, ownerAttributionSeq: 0,
@@ -10472,6 +10571,35 @@ export class PtyHost {
         }
         break;
       case "UserPromptSubmit": {
+        // @decision cbb644e7 — ONLY a UserPromptSubmit after the uncertain key proves the composer was submitted;
+        // Stop must never release it (a running turn's own Stop would free a composer still holding text).
+        // A key-born hold (Tab/arrow/Up/Esc pair, no Enter yet) is NOT released here: its own submit passes through
+        // an Enter that re-snapshots it as Enter-born, so this hook belongs to another turn (an earlier queued prompt).
+        if (live.composerUncertainAt !== null && live.composerUncertainOrigin === "enter") {
+          // Release ONLY the uncertain portion (snapshotted when it began). Whatever the human typed after it is a
+          // real draft the engine did not just submit: it stays dirty, with its own exactness (`rawDraftText`
+          // restarted at the Enter), and a Tab/arrow on a live trigger inside it is a fresh uncertain hold.
+          const rest = Math.max(0, live.composerLen - live.composerUncertainLen);
+          const restState = live.postUncertain;
+          live.composerLen = rest;
+          live.composerUncertainLen = 0;
+          live.postUncertain = "exact";
+          live.composerUncertainAt = null;
+          if (rest === 0) {
+            live.rawDraftText = "";
+            live.rawDraftImages = 0;
+            live.rawDraftInexact = false;
+            live.rawDraftDiscardStopped = null;
+          } else if (restState === "uncertain") {
+            live.composerUncertainAt = Date.now();
+            live.composerUncertainOrigin = "key";
+            live.composerUncertainLen = rest;
+            live.rawDraftInexact = true;
+          } else {
+            live.rawDraftInexact = restState === "inexact";
+            if (!live.rawDraftInexact) live.rawDraftDiscardStopped = null;
+          }
+        }
         // Observed for EVERY turn, including the fresh-spawn startup-prompt arg — the FIRST one proves a
         // turn actually started, closing scheduleKickoffGuarantee's fallback window and healIfStuck's
         // short pre-first-turn stale window (see both). Idempotent after the first.
@@ -11793,7 +11921,8 @@ export class PtyHost {
    *   - busy: a mid-turn write corrupts the running turn (the original reason for the queue);
    *   - composer-dirty: writing onto the human's half-typed raw-terminal text concatenates the two
    *     into one garbled message (the observed manager/worker collision) — so we HOLD until the human
-   *     frees their box (Enter/Ctrl-C/Esc/kill-line, or backspaces it empty). See deferForHumanDraft.
+   *     frees their box (an exact Enter, Ctrl-C, kill-line, a double Esc, or backspaces it empty; a lone Esc
+   *     and an Enter on an untrackable draft do NOT free it). See deferForHumanDraft.
    *   - human-submit-unconfirmed: HOLD a message arriving before claude's engine
    *     confirms a human Enter-submit actually started the turn, same as one queued before the Enter.
    *
@@ -13115,6 +13244,9 @@ export class PtyHost {
         return;
       }
       live.composerLen = 0;
+      live.composerUncertainAt = null;
+      live.composerUncertainLen = 0;
+      live.postUncertain = "exact";
       live.rawDraftText = "";
       live.rawDraftImages = 0;
       live.rawDraftInexact = false;
@@ -15688,6 +15820,7 @@ export class PtyHost {
     const prevBusySince = live.busySince;
     live.busy = busy;
     live.busySince = busy ? Date.now() : null; // track the rising edge for the stuck-busy heal
+    if (!busy) live.humanSubmittedDuringTurn = false; // card cbb644e7: the turn's queue is spent
     // Card 66ff7321 — a rising edge clears any prior context-exhaustion mark (a fresh resume's first
     // turn, or any later turn that somehow starts on this same row); a fresh worker_recycle row never
     // carries it forward at all (a brand-new row, never reaching this branch with it set).
@@ -16421,13 +16554,72 @@ export class PtyHost {
       // lands on half-typed text. We NEVER touch the human's bytes — we only HOLD delivery while dirty.
       const wasDirty = live.composerLen > 0;
       const imageKey = this.imagePasteKey();
-      live.composerLen = nextComposerLen(live.composerLen, data, imageKey);
+      // @decision cbb644e7 — lone Esc never frees; an uncertain hold releases on Ctrl-U/Ctrl-C, and an ENTER-born
+      // one also on a later UserPromptSubmit (never Stop, never a double Esc). A key-born hold is never released by one.
+      const nowMs = Date.now();
+      const prevLen = live.composerLen;
+      const isEsc = data === ESC_KEY;
+      // Measured on claude.exe v2.1.346: Esc, Esc @200ms KEPT the draft with an @ menu open, with a / menu open, and
+      // while a turn ran (the first Esc closes the menu / interrupts and the second is eaten); a third Esc cleared.
+      // So such a pair never frees. After a menu pair the menu is closed (`escClosedMenu`), so the second Esc is the
+      // FIRST of a new pair; after a busy pair no window is started (the unmeasured, safe direction).
+      const busyPair = live.busy || live.lastHumanEscBusy;
+      const inWindow = isEsc && prevLen > 0 && isDoubleEsc(live.lastHumanEscAt, nowMs);
+      // A pair over a held or inexact draft never frees either: `rawDraftText` is not the composer content there
+      // (so the menu test above cannot be trusted) and a free would zero text the tracker cannot see. It leaves or
+      // makes a key-born hold; the human clears it with Ctrl-U/Ctrl-C, their next submit, or a discard.
+      const eatenByBusy = inWindow && busyPair;
+      // (`composerUncertainAt !== null ||` below is defensive: a hold always implies an inexact draft.)
+      const eatenByUnseen = inWindow && !busyPair && (live.composerUncertainAt !== null || live.rawDraftInexact);
+      const eatenByMenu = inWindow && !busyPair && !eatenByUnseen && !live.escClosedMenu && draftHasLiveTrigger(live.rawDraftText);
+      const pairIsEaten = eatenByBusy || eatenByUnseen || eatenByMenu;
+      const doubleEsc = isEsc && !pairIsEaten && isDoubleEsc(live.lastHumanEscAt, nowMs);
+      live.lastHumanEscAt = isEsc && !doubleEsc && !eatenByBusy && !eatenByUnseen ? nowMs : null;
+      live.lastHumanEscBusy = isEsc && !doubleEsc && live.busy;
+      live.escClosedMenu = isEsc ? live.escClosedMenu || eatenByMenu : false;
+      const uncertainEnter = prevLen > 0 && (live.rawDraftInexact || !!live.draftDiscard);
+      const keyOpts: ComposerKeyOpts = { doubleEsc, uncertainEnter };
+      let nextLen = nextComposerLen(prevLen, data, imageKey, keyOpts);
+      const heldByEnter = uncertainEnter && nextLen > 0 && nextComposerLen(prevLen, data, imageKey, { doubleEsc }) === 0;
+      const triggerNav = isSuggestionNavKey(data) && draftHasLiveTrigger(live.rawDraftText);
+      if (live.composerUncertainAt !== null) {
+        if (doubleEsc || /[\x03\x15]/.test(data)) {
+          live.composerUncertainAt = null; // an explicit human clear
+          live.composerUncertainLen = 0;
+          live.postUncertain = "exact";
+        } else if (heldByEnter) {
+          live.composerUncertainLen = keyOpts.uncertainSnapshot ?? nextLen; // everything up to this Enter is unseen
+          live.composerUncertainOrigin = "enter"; // a key-born hold's own submit: the next UserPromptSubmit may release it
+          live.postUncertain = nextRawDraftInexact(false, data, imageKey, live.rawDraftText) ? "inexact" : "exact";
+        } else {
+          nextLen = Math.max(nextLen, live.composerUncertainLen); // backspaces cannot empty an unseen draft
+          if (triggerNav) live.postUncertain = "uncertain";
+          else if (live.postUncertain === "exact" && nextRawDraftInexact(false, data, imageKey, live.rawDraftText, { doubleEsc })) live.postUncertain = "inexact";
+        }
+      } else if (heldByEnter) {
+        live.composerUncertainAt = nowMs;
+        live.composerUncertainOrigin = "enter";
+        live.composerUncertainLen = keyOpts.uncertainSnapshot ?? nextLen;
+        live.postUncertain = nextRawDraftInexact(false, data, imageKey, live.rawDraftText) ? "inexact" : "exact";
+      }
+      // A hold with no Enter: the whole draft so far is the uncertain portion (an Up arrow that pulls a queued
+      // human submit into the composer; a Tab/arrow that may accept a suggestion; a double Esc eaten while busy).
+      const holdsWholeDraft = (isUpArrowKey(data) && live.busy && live.humanSubmittedDuringTurn)
+        || (pairIsEaten && (busyPair || eatenByUnseen)) || (triggerNav && live.composerUncertainAt === null && nextLen > 0);
+      if (holdsWholeDraft && live.composerUncertainAt === null) {
+        nextLen = Math.max(nextLen, 1);
+        live.composerUncertainAt = nowMs;
+        live.composerUncertainOrigin = "key";
+        live.composerUncertainLen = nextLen;
+        live.postUncertain = "exact";
+      }
+      live.composerLen = nextLen;
       // Card 0f9268cc: the text-carrying twin of the composerLen update above — see Live.lastRawSubmit's
       // doc. A genuine Enter-submit freezes the composed text into lastRawSubmit for the paste-tripwire;
-      // any OTHER free (Ctrl-C/kill-line/Esc/backspace-to-empty) just resets the accumulator, same as
+      // any OTHER free (Ctrl-C/kill-line/double-Esc/backspace-to-empty) just resets the accumulator, same as
       // composerLen, with no tripwire baseline captured (nothing will be recorded to the transcript).
       const prevDraftText = live.rawDraftText;
-      const draft = nextRawDraftState(live.rawDraftText, data, imageKey, live.rawDraftImages);
+      const draft = nextRawDraftState(live.rawDraftText, data, imageKey, live.rawDraftImages, keyOpts);
       live.rawDraftText = draft.text;
       live.rawDraftImages = draft.images;
       // Card a33bdfc0: a human keystroke mid-way through a discard burst stops the rest of the burst (the
@@ -16438,8 +16630,10 @@ export class PtyHost {
         live.rawDraftInexact = true;
         live.rawDraftDiscardStopped = "typed";
       }
-      live.rawDraftInexact = nextRawDraftInexact(live.rawDraftInexact, data, imageKey, prevDraftText);
+      live.rawDraftInexact = nextRawDraftInexact(live.rawDraftInexact, data, imageKey, prevDraftText, { doubleEsc, uncertainEnter: heldByEnter });
+      if (live.composerUncertainAt !== null) live.rawDraftInexact = true; // a held draft is never an exact, discardable one
       if (!live.rawDraftInexact) live.rawDraftDiscardStopped = null; // a real free: the stopped draft is gone
+      if ((draft.submitted !== null || draft.imageSubmit) && live.busy) live.humanSubmittedDuringTurn = true;
       if (draft.submitted !== null) {
         live.lastRawSubmit = draft.submitted;
         // Card b4b9b707: same capture, SEPARATE field/lifecycle — see Live.pendingRawOwnerSubmit's doc.
@@ -16453,7 +16647,9 @@ export class PtyHost {
       // within the SAME call, reading `wasDirty` false while still being a genuine submit.
       // Card d9af5472: a chip-only draft's Enter is a genuine submit too (no text to capture, so no
       // lastRawSubmit above) — it must arm the same hold, or the queue drains onto the engine mid-transition.
-      if (draft.submitted !== null || draft.imageSubmit) {
+      // Card cbb644e7: an Enter held as uncertain (heldByEnter) arms no submit-hold — `composerLen` already holds
+      // delivery until the confirming UserPromptSubmit, and a timed hold would outlive a human Ctrl-U release.
+      if ((draft.submitted !== null || draft.imageSubmit) && !heldByEnter) {
         live.humanSubmitHeldUntil = Date.now() + HUMAN_SUBMIT_CONFIRM_HOLD_MS;
         // Card 3ff89cbc: snapshot whether an unrelated turn is ALREADY in flight right now — see
         // `humanSubmitHeldArmedDuringTurn`'s own doc for why this discriminates the pre-existing turn's

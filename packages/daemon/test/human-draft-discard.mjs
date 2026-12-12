@@ -72,9 +72,10 @@ check("A8 focus reports and Shift+Tab leave it exact",
 check("A9 the image-paste key leaves it exact (a chip is tracked)", nextRawDraftInexact(false, ALT_V, ALT_V) === false);
 check("A10 sticky: plain typing after an arrow stays inexact", nextRawDraftInexact(true, "abc", ALT_V) === true);
 check("A11 sticky: backspace does NOT reset it (a recalled line survives backspace-to-zero)", nextRawDraftInexact(true, DEL, ALT_V) === true);
-check("A12 a real free resets it: Enter, Ctrl-C, Ctrl-U, lone Esc",
+check("A12 a real free resets it: Enter, Ctrl-C, Ctrl-U, a double Esc; a lone Esc frees nothing (card cbb644e7)",
   !nextRawDraftInexact(true, "\r", ALT_V) && !nextRawDraftInexact(true, "\x03", ALT_V)
-  && !nextRawDraftInexact(true, "\x15", ALT_V) && !nextRawDraftInexact(true, "\x1b", ALT_V));
+  && !nextRawDraftInexact(true, "\x15", ALT_V) && !nextRawDraftInexact(true, "\x1b", ALT_V, "", { doubleEsc: true })
+  && nextRawDraftInexact(true, "\x1b", ALT_V) === true);
 check("A13 bytes AFTER a free in the same chunk make it inexact (the parser drops them)", nextRawDraftInexact(false, "ab\rcd", ALT_V) === true);
 check("A14 a paste then a free in the same chunk resets it (the draft is gone)", nextRawDraftInexact(false, "\x1b[200~x\x1b[Dy\x1b[201~\r", ALT_V) === false);
 // One tracked unit must be one engine backspace, or a DEL burst over- / under-deletes:

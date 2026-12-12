@@ -73,8 +73,9 @@ try {
   // message straight to writeStdin) with Enter NEVER pressed — the exact stranded-draft scenario.
   host.writeStdin(dirty, BRACKET_PASTE_START + BIG_PASTE + BRACKET_PASTE_END);
   check("(A) a large UNSUBMITTED bracketed paste leaves the composer dirty", host.isComposerDirty(dirty) === true);
-  host.writeStdin(dirty, "\r"); // human presses Enter → box frees
-  check("(A) pressing Enter frees the box → isComposerDirty flips back to false", host.isComposerDirty(dirty) === false);
+  host.writeStdin(dirty, "\r"); // human presses Enter on a pasted (inexact) draft → held until the engine confirms (card cbb644e7)
+  host.deliverHook(dirty, { hook_event_name: "UserPromptSubmit", prompt: BIG_PASTE });
+  check("(A) pressing Enter and the engine's confirmation free the box → isComposerDirty flips back to false", host.isComposerDirty(dirty) === false);
   host.stop(dirty, "hard");
 } finally {
   for (const id of [`rdln-clean-${sfx}`, `rdln-dirty-${sfx}`]) { try { host.stop(id, "hard"); } catch { /* ignore */ } }

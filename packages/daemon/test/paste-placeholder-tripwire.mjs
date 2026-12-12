@@ -376,6 +376,9 @@ try {
     const before = warnLog.length;
     host.writeStdin(SID, `\x1b[200~${longPaste}\x1b[201~`); // paste body, still open (no Enter yet)
     host.writeStdin(SID, "\r"); // Enter OUTSIDE the paste span — the actual submit
+    // The pasted draft is inexact, so that Enter is held until the engine confirms it (card cbb644e7); the real
+    // engine's UserPromptSubmit is what releases the hold.
+    host.deliverHook(SID, { hook_event_name: "UserPromptSubmit", prompt: longPaste });
     await sleep(120);
     writeTranscript([
       { type: "user", message: { content: "[Pasted text #6 +3 lines]" } },

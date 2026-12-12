@@ -93,7 +93,11 @@ try {
 
   // The owner sends it (Enter) -> composer clean -> the next tick recycles exactly once.
   host.writeStdin(SID, "\r");
-  check("(2) pressing Enter frees the composer", host.isComposerDirty(SID) === false);
+  // A paste leaves the draft inexact, so this Enter is held until the engine confirms the submit (card cbb644e7);
+  // the real engine's UserPromptSubmit hook is what releases it.
+  check("(2) Enter on a pasted (inexact) draft is held until the engine confirms it", host.isComposerDirty(SID) === true);
+  host.deliverHook(SID, { hook_event_name: "UserPromptSubmit", prompt: "half a thought, not sent yet" });
+  check("(2) the UserPromptSubmit confirmation frees the composer", host.isComposerDirty(SID) === false);
   // The real host marks the session busy on the owner's Enter; on an exhausted engine that turn is rejected at once
   // and busy clears again (the watcher skips a busy, still-marked session until then). Emulate that clearing.
   db.setBusy(SID, false);
