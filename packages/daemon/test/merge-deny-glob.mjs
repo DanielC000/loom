@@ -25,10 +25,10 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //       rename/copy rows rather than guess which path they apply to, so this currently does NOT match
 //       (a documented scope limit, not a bug) — the test proves the non-throw + non-match together.
 //   (E) PREFIX BOUNDARY — worker adds `my-mockups/z.png`: the string "mockups" appears in the path, but
-//       it is NOT under the `mockups/` directory. pathGlobToRegExp anchors the translated glob with `^`,
-//       so `mockups/**` -> `^mockups/.*$` must NOT match a `my-mockups/` prefix. This is the exact
+//       it is NOT under the `mockups/` directory. the shared glob matcher (glob-match.ts) anchors the glob at both ends,
+//       so `mockups/**` must NOT match a `my-mockups/` prefix. This is the exact
 //       semantic the card cares about (mockups/x/y.png yes, my-mockups no) — pinned as a regression test
-//       against any future pathGlobToRegExp change, since the positive (A) and modified (C) cases alone
+//       against any future glob-matcher change, since the positive (A) and modified (C) cases alone
 //       don't exercise this negative boundary.
 //   (F) NON-ASCII (card fdf09672): worker adds a non-ASCII-named file under mockups/ — `diffNameStatus`
 //       used to read plain `--name-status` (no `-z`), so the status map's own key was the C-quoted

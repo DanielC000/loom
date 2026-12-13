@@ -7,7 +7,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 // zero-match result was silently indistinguishable from "nothing changed"; recurred >=3x in real
 // orchestrator use (workaround: `files:["sessions/service.ts"]`, a substring match).
 //
-// FIX (git/worktrees.ts pathGlobToRegExp + diffBranch):
+// FIX (git/worktrees.ts compilePathGlob + diffBranch):
 //   (a) a pathGlob matching 0 of N actually-changed files now returns a `hint` explaining the miss and
 //       listing the changed files, instead of a silent empty result.
 //   (b) a BARE leading `*` glob with no `/` anywhere (e.g. `*service.ts`) is auto-prefixed so it

@@ -11,7 +11,7 @@ export type DenyGlobsCheck =
  *
  * Unlike `referenceRepos`, a deny-glob is a PATTERN, not a filesystem path — no absolute-path or
  * existence check applies. Each entry need only be a non-empty string; matching semantics (`**`/`*`/`?`,
- * POSIX repo-relative) are the merge-review path's concern (git/worktrees.ts `pathGlobToRegExp`).
+ * POSIX repo-relative) are the merge-review path's concern (git/worktrees.ts `compilePathGlob`, over the shared linear matcher in glob-match.ts).
  *
  * Rejects the WHOLE array on the first bad entry (naming it), never a partial accept. An empty array is
  * valid — it's how a project opts OUT of the default `["mockups/**"]` warning entirely.

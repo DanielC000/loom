@@ -62,7 +62,7 @@ try {
   {
     check("(match) a glob matches a path-like token literally present in the kickoff text",
       triggerMatchesKickoff("packages/daemon/src/memory/**", "Please fix a bug in packages/daemon/src/memory/foo.ts today"));
-    check("(match) a bare-filename glob is auto-prefixed to match anywhere (mirrors pathGlobToRegExp)",
+    check("(match) a bare-filename glob is auto-prefixed to match anywhere (same shared matcher as merge-review deny globs)",
       triggerMatchesKickoff("*.ts", "see `packages/daemon/src/db.ts` for details"));
     check("(match) trailing prose punctuation around a backtick-wrapped path is stripped before matching",
       triggerMatchesKickoff("packages/daemon/src/db.ts", "read `packages/daemon/src/db.ts`, then proceed."));

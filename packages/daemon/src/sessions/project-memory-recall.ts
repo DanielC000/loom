@@ -4,6 +4,7 @@ import type { Db } from "../db.js";
 import { annotateNote } from "./project-memory-annotations.js";
 import { neutraliseLoomFrames, escapeForgedDigestHeadings } from "./current-plan.js";
 import { extractPathTokens } from "./project-memory-path-tokens.js";
+import { globMatches } from "../glob-match.js";
 
 /**
  * Loom PROJECT MEMORY — project-scoped SHARED knowledge (card 2fd9abf9), the fleet-wide sibling of the
@@ -773,83 +774,11 @@ export function buildFramedProjectMemory(
  * path-token parser and project-memory-references.ts never import each other in a cycle.
  */
 
-/** Glob (`*`/`**`/`?`, anchored full-token match), matched in linear time by {@link triggerGlobMatches} (it
- *  replaced a backtracking RegExp translation that stalled the event loop on many-`*` globs) — the identical semantics to
- *  `git/worktrees.ts`'s `pathGlobToRegExp` (deny-glob matching against real diff paths), reimplemented
- *  here rather than imported: that function matches a KNOWN list of real file paths post-hoc at merge
- *  review — a different call shape from matching free-form kickoff prose — and keeping this a small,
- *  independently-testable copy avoids a cross-layer import from git-review code into kickoff-composition
- *  code for two functions this different in purpose (any future drift between the two is exactly what
- *  each module's own tests would catch, same as any other behavior expressed twice in this codebase). A
- *  bare leading `*` with no `/` (e.g. `*.ts`) is auto-prefixed with `**​/` (mirrors the same fix in
- *  `pathGlobToRegExp`) so a bare-filename glob matches that file anywhere, not just a root-level path. */
-type GlobPiece =
-  | { k: "lit"; ch: string }
-  | { k: "q" }      // `?`   — one char, not `/`
-  | { k: "star" }   // `*`   — any run of non-`/`
-  | { k: "dstar" }  // `**`  — any run of non-line-terminators (what a regex `.*` matched; `/` allowed)
-  | { k: "dirs" };  // `**/` at a segment start — optional (any non-line-terminator run + `/`)
-
-/** Translates a glob into pieces with the exact semantics the former regex translation had (`^…$`, case
- *  sensitive, code-unit based, `.` = any char except \n \r \u2028 \u2029, `[^/]` = any char but `/`). */
-function triggerGlobToPieces(rawGlob: string): GlobPiece[] {
-  const glob = rawGlob.startsWith("*") && !rawGlob.startsWith("**") && !rawGlob.includes("/")
-    ? `**/${rawGlob}`
-    : rawGlob;
-  const pieces: GlobPiece[] = [];
-  let i = 0;
-  while (i < glob.length) {
-    const c = glob[i]!;
-    if (c === "*" && glob[i + 1] === "*") {
-      const slashBefore = i === 0 || glob[i - 1] === "/";
-      const j = i + 2;
-      const slashAfter = glob[j] === "/";
-      if (slashBefore && slashAfter) { pieces.push({ k: "dirs" }); i = j + 1; continue; }
-      pieces.push({ k: "dstar" }); i = j; continue;
-    }
-    if (c === "*") { pieces.push({ k: "star" }); i++; continue; }
-    if (c === "?") { pieces.push({ k: "q" }); i++; continue; }
-    pieces.push({ k: "lit", ch: c }); i++;
-  }
-  return pieces;
-}
-
-const isLineTerminator = (c: string): boolean => c === "\n" || c === "\r" || c === "\u2028" || c === "\u2029";
-
-/** Linear-time glob match: a bottom-up DP over (piece, position), O(pieces × token length) always —
- *  never the exponential/polynomial blow-up a backtracking regex has on many `*` over a long token.
- *  `stats.steps` (optional) receives the number of DP cells evaluated, a timing-free complexity witness. */
+/** Glob (`*`/`**`/`?`, anchored full-token match), matched in linear time by the ONE shared matcher in
+ *  `../glob-match.ts` — the same one `git/worktrees.ts` uses for deny-glob / `pathGlob` matching, so the two
+ *  can never drift. Case sensitive. A bare leading `*` with no `/` (e.g. `*.ts`) is auto-prefixed with a leading `**` + `/` there. */
 export function triggerGlobMatches(rawGlob: string, token: string, stats?: { steps: number }): boolean {
-  const pieces = triggerGlobToPieces(rawGlob);
-  const n = token.length;
-  // next[j] = pieces[i+1..] match token[j..] entirely; starts as the base row for i = pieces.length.
-  let next = new Uint8Array(n + 2);
-  next[n] = 1;
-  let steps = 0;
-  for (let i = pieces.length - 1; i >= 0; i--) {
-    const p = pieces[i]!;
-    const cur = new Uint8Array(n + 2);
-    // g[j] for "dirs": some k >= j with token[j..k) free of line terminators, token[k]=="/" and next[k+1].
-    let g = 0;
-    for (let j = n; j >= 0; j--) {
-      steps++;
-      const ch = j < n ? token[j]! : "";
-      switch (p.k) {
-        case "lit": cur[j] = j < n && ch === p.ch && next[j + 1] ? 1 : 0; break;
-        case "q": cur[j] = j < n && ch !== "/" && next[j + 1] ? 1 : 0; break;
-        case "star": cur[j] = next[j] || (j < n && ch !== "/" && cur[j + 1]) ? 1 : 0; break;
-        case "dstar": cur[j] = next[j] || (j < n && !isLineTerminator(ch) && cur[j + 1]) ? 1 : 0; break;
-        case "dirs": {
-          g = j < n && ((ch === "/" && next[j + 1]) || (!isLineTerminator(ch) && g)) ? 1 : 0;
-          cur[j] = next[j] || g ? 1 : 0;
-          break;
-        }
-      }
-    }
-    next = cur;
-  }
-  if (stats) stats.steps = steps;
-  return next[0] === 1;
+  return globMatches(rawGlob, token, stats ? { stats } : {});
 }
 
 /** True iff `triggerGlob` matches at least one path-like token found in `kickoffText` — the SELECTION

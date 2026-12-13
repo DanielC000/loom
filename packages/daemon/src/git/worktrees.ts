@@ -17,6 +17,7 @@ import { isCodexDoctrinePath } from "../pty/codex-doctrine.js";
 import { checkTitleHtmlEntities, CONVENTIONAL_TYPES } from "../tasks/title-guard.js";
 import { mergeCommitBlocksLinearization, MAX_MERGE_COMMITS_CHECKED } from "./merge-linearization.js";
 import { readHeadShaAndBranch } from "./mainline-watch.js";
+import { compileGlob } from "../glob-match.js";
 import {
   emitCompareSoundnessOk,
   transpileIgnoringCommentsAndWhitespace,
@@ -4390,30 +4391,10 @@ export function parseNumstatZ(out: string): DiffstatFile[] {
   return files;
 }
 
-/** @decision 91d847db — a bare leading `*` with no `/` anywhere (e.g. `*service.ts`) is auto-prefixed with
- *  `**​/` before translation — `*` alone stays within one segment and would silently match 0 files,
- *  indistinguishable from "no changes"; never widen this to a pattern already containing `/` or `**`. */
-export function pathGlobToRegExp(rawGlob: string): RegExp {
-  const glob = rawGlob.startsWith("*") && !rawGlob.startsWith("**") && !rawGlob.includes("/")
-    ? `**/${rawGlob}`
-    : rawGlob;
-  const SPECIAL = /[.+^${}()|[\]\\]/g;
-  let re = "^";
-  let i = 0;
-  while (i < glob.length) {
-    const c = glob[i]!; // i < glob.length ⇒ defined (noUncheckedIndexedAccess)
-    if (c === "*" && glob[i + 1] === "*") {
-      const slashBefore = i === 0 || glob[i - 1] === "/";
-      const j = i + 2;
-      const slashAfter = glob[j] === "/";
-      if (slashBefore && slashAfter) { re += "(?:.*/)?"; i = j + 1; continue; } // `**/` -> zero-or-more dirs
-      re += ".*"; i = j; continue; // bare `**` -> anything incl. `/`
-    }
-    if (c === "*") { re += "[^/]*"; i++; continue; }
-    if (c === "?") { re += "[^/]"; i++; continue; }
-    re += c.replace(SPECIAL, "\\$&"); i++;
-  }
-  return new RegExp(re + "$");
+/** Compiles a repo-relative path glob into a LINEAR-time matcher (`../glob-match.ts`, the one shared matcher;
+ *  it replaced a backtracking RegExp translation). `{ ignoreCase: true }` matches literals case-insensitively. */
+export function compilePathGlob(rawGlob: string, opts: { ignoreCase?: boolean } = {}): (path: string) => boolean {
+  return compileGlob(rawGlob, opts);
 }
 
 /**
@@ -4506,14 +4487,14 @@ export async function diffBranch(
   // manager can pull one file's hunk at a time instead of the whole patch. ADDITIVE — with neither param
   // set, `filtering` is false and every field below is computed exactly as before (byte-identical).
   const needles = (opts.files ?? []).map((f) => f.replace(/\\/g, "/")).filter((f) => f.length > 0);
-  const globRe = opts.pathGlob ? pathGlobToRegExp(opts.pathGlob) : undefined;
+  const globRe = opts.pathGlob ? compilePathGlob(opts.pathGlob) : undefined;
   const filtering = needles.length > 0 || globRe !== undefined;
   const files = filtering
     ? allFiles.filter((f) => {
         // @decision fdf09672 — `f.file` is already the real post-rename path; never re-derive it from
         // `--stat` display text. Match a rename's old name via `f.renameFrom`, never display-text
         // concatenation.
-        const matches = (p: string) => needles.some((n) => p.includes(n)) || (globRe ? globRe.test(p) : false);
+        const matches = (p: string) => needles.some((n) => p.includes(n)) || (globRe ? globRe(p) : false);
         return matches(f.file) || (f.renameFrom !== undefined && matches(f.renameFrom));
       })
     : allFiles;
@@ -4563,8 +4544,8 @@ export async function diffBranch(
  */
 export function matchAddedDenyGlobs(files: DiffstatFile[], denyGlobs: string[]): string[] {
   if (denyGlobs.length === 0) return [];
-  const regexes = denyGlobs.map(pathGlobToRegExp);
-  return files.filter((f) => f.status === "A" && regexes.some((re) => re.test(f.file))).map((f) => f.file);
+  const matchers = denyGlobs.map((g) => compilePathGlob(g));
+  return files.filter((f) => f.status === "A" && matchers.some((m) => m(f.file))).map((f) => f.file);
 }
 
 /**

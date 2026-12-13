@@ -624,7 +624,7 @@ export interface OrchestrationConfig {
    * override at the top of a confirm and again at the pre-squash re-check, so a human edit takes effect without a
    * restart. Fails CLOSED: an unreadable or over-cap changed-path set (500 paths / 32 KB) or a corrupt stored value
    * refuses the taskless landing rather than guessing. A tasked worker is never affected (card policies govern it).
-   * Glob semantics are the repo's one deny-glob matcher (`pathGlobToRegExp`, git/worktrees.ts): `*` stays within one
+   * Glob semantics are the repo's one deny-glob matcher (`compilePathGlob`, git/worktrees.ts, over daemon/src/glob-match.ts): `*` stays within one
    * path segment, `**` crosses directories (a `**` segment matches zero or more directories), `?` is one non-`/` character, and a
    * bare leading `*` with no `/` (e.g. `*.lock`) matches at any depth. Paths are repo-relative with forward slashes,
    * so an entry may NOT start with `/` and may not contain `\` or a `..` segment (rejected at write time).
