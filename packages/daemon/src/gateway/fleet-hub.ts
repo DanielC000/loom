@@ -14,6 +14,11 @@ export const DIRTY_FLUSH_MS = 200;
 // per-socket subscription map lets any co-resident process grow it without limit (memory DoS).
 export const MAX_EVENT_SUBSCRIPTIONS_PER_SOCKET = 128;
 
+/** Longest `managerId` a `sub:events` frame may carry. A real manager id is a session id (a 36-char uuid);
+ *  128 leaves generous headroom. Without it a loopback client (no credential) could key the per-socket map
+ *  with ids up to the ws payload cap each, so the subscription COUNT cap alone still allowed ~GiB of keys. */
+export const MAX_FLEET_MANAGER_ID_LENGTH = 128;
+
 export { WS_CLOSE_TRY_AGAIN_LATER };
 
 /** Unsent-bytes ceiling per /ws/fleet socket (card cfd1fe04). 4 MiB: a gate event's outputTail is ~4 KB and
@@ -92,6 +97,7 @@ export class FleetHub {
   subscribeEvents(socket: WebSocket, managerId: string, sinceSeq: number): void {
     const subs = this.sockets.get(socket);
     if (!subs) return;
+    if (managerId.length > MAX_FLEET_MANAGER_ID_LENGTH) return; // ignored like any malformed frame
     if (!subs.has(managerId) && subs.size >= MAX_EVENT_SUBSCRIPTIONS_PER_SOCKET) return;
     subs.set(managerId, sinceSeq);
   }

@@ -48,12 +48,12 @@ async function waitFor(cond, timeoutMs = 2000) {
   }
 }
 
-// A sub:events frame whose total serialized size is `targetBytes`, padding via managerId (an arbitrary
-// string field the route already accepts — see server.ts's /ws/fleet handler).
+// A sub:events frame whose total serialized size is `targetBytes`, padding via an unknown extra field the
+// handler ignores (managerId itself is length-bounded, so it can no longer carry the padding).
 function frameOfSize(targetBytes) {
-  const skeleton = JSON.stringify({ t: "sub:events", managerId: "", sinceSeq: 0 });
+  const skeleton = JSON.stringify({ t: "sub:events", managerId: "mgr", sinceSeq: 0, pad: "" });
   const padLen = Math.max(0, targetBytes - skeleton.length);
-  return JSON.stringify({ t: "sub:events", managerId: "x".repeat(padLen), sinceSeq: 0 });
+  return JSON.stringify({ t: "sub:events", managerId: "mgr", sinceSeq: 0, pad: "x".repeat(padLen) });
 }
 
 const db = new Db(path.join(TMP, "loom.db"));

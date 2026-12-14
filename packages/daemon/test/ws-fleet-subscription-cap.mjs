@@ -34,7 +34,7 @@ requireHermeticEnv();
 
 const { Db } = await import("../dist/db.js");
 const { buildServer } = await import("../dist/gateway/server.js");
-const { FleetHub, MAX_EVENT_SUBSCRIPTIONS_PER_SOCKET } = await import("../dist/gateway/fleet-hub.js");
+const { FleetHub, MAX_EVENT_SUBSCRIPTIONS_PER_SOCKET, MAX_FLEET_MANAGER_ID_LENGTH = 128 } = await import("../dist/gateway/fleet-hub.js");
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -131,6 +131,18 @@ try {
   await waitFor(() => fleetHub.subscriptionsFor(serverSocket)?.has("mgr-overflow-2") === true);
   check("(5) freeing a slot via unsub lets a new manager back in (cap bounds size, not a permanent lockout)",
     fleetHub.subscriptionsFor(serverSocket)?.size === MAX_EVENT_SUBSCRIPTIONS_PER_SOCKET);
+
+  // --- (5b) an over-long managerId is ignored like any malformed frame; a max-length one is accepted ------
+  ws.send(JSON.stringify({ t: "unsub:events", managerId: "mgr-3" })); // free a slot so only length can refuse
+  await waitFor(() => fleetHub.subscriptionsFor(serverSocket)?.has("mgr-3") === false);
+  const tooLong = "x".repeat(MAX_FLEET_MANAGER_ID_LENGTH + 1);
+  const maxLen = "y".repeat(MAX_FLEET_MANAGER_ID_LENGTH);
+  ws.send(JSON.stringify({ t: "sub:events", managerId: tooLong, sinceSeq: 0 }));
+  ws.send(JSON.stringify({ t: "sub:events", managerId: maxLen, sinceSeq: 7 }));
+  await waitFor(() => fleetHub.subscriptionsFor(serverSocket)?.get(maxLen) === 7);
+  check("(5b) an over-long managerId is NOT subscribed", fleetHub.subscriptionsFor(serverSocket)?.has(tooLong) === false);
+  check("(5b) a managerId at exactly the bound still is", fleetHub.subscriptionsFor(serverSocket)?.get(maxLen) === 7);
+  check("(5b) the socket stays open after an over-long id", ws.readyState === ws.OPEN);
 
   ws.terminate();
   check("(6) closing the socket removes it from the hub", await waitFor(() => fleetHub.size === 0));
