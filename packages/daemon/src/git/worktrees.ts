@@ -18,6 +18,7 @@ import { checkTitleHtmlEntities, CONVENTIONAL_TYPES } from "../tasks/title-guard
 import { mergeCommitBlocksLinearization, MAX_MERGE_COMMITS_CHECKED } from "./merge-linearization.js";
 import { readHeadShaAndBranch } from "./mainline-watch.js";
 import { compileGlob } from "../glob-match.js";
+import { neutraliseOneLineText, sliceByCodePoints } from "../sessions/current-plan.js";
 import {
   emitCompareSoundnessOk,
   transpileIgnoringCommentsAndWhitespace,
@@ -1224,8 +1225,11 @@ export async function scanWorktreeForNulFilledFiles(worktreePath: string | null 
   }
 }
 
+/** @decision c78f6574 — a flagged path is a worker-chosen filename: sanitise it with `neutraliseOneLineText`
+ *  (collapse line breaks, then neutralise), and cap the label AFTER, so a cut cannot expose a frame. */
 function nulPathLabel(p: string): string {
-  return p.length > NUL_SCAN_MAX_PATH_CHARS ? `${p.slice(0, NUL_SCAN_MAX_PATH_CHARS)}…` : p;
+  const safe = neutraliseOneLineText(p);
+  return safe.length > NUL_SCAN_MAX_PATH_CHARS ? `${sliceByCodePoints(safe, NUL_SCAN_MAX_PATH_CHARS)}…` : safe;
 }
 
 /** The one-line notice text for a flagged scan, or `""` when nothing was flagged (so a clean recovery's

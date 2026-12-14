@@ -174,6 +174,14 @@ export function neutraliseLoomFrames(body: string): string {
   return neutraliseFramesOnStrippedText(stripEscapeAndControlChars(body).text);
 }
 
+/** @decision c78f6574 — one-line untrusted text: collapse line breaks (CR, LF, NEL, VT, FF, LS, PS) to a space BEFORE
+ *  `neutraliseLoomFrames` (an LF inside `[\nloom:` would otherwise break the frame match, and a later collapse would
+ *  rejoin an unescaped `[ loom:`; the strip would also glue words across NEL/VT/FF). */
+const ONE_LINE_BREAKS_RE = new RegExp("[\\r\\n\\v\\f\\u0085\\u2028\\u2029]+", "g");
+export function neutraliseOneLineText(s: string): string {
+  return neutraliseLoomFrames(s.replace(ONE_LINE_BREAKS_RE, " "));
+}
+
 /** @decision de614802 — a note title, description or body is agent-authored DATA inside a markdown digest: backslash-
  *  escape a `##`/`###` line (0-3 leading spaces) so it cannot forge a digest section or a note header. Leaves `#` and
  *  `####+` headings alone (the digests never emit those). Call AFTER `neutraliseLoomFrames`. */

@@ -36,7 +36,7 @@ import { MODAL_RESOLVE_STEPS } from "../pty/modal-hold-text.js";
 import type { HeartbeatPty } from "./heartbeat.js";
 import { resolveCompanionGrant, type ResolvedGrantScope } from "./capabilities.js";
 import { inAppHomeRoute } from "./in-app.js";
-import { neutraliseLoomFrames } from "../sessions/current-plan.js";
+import { neutraliseOneLineText } from "../sessions/current-plan.js";
 // CR round 4, item 7 (card 015fdb23): imported from the LEAF module, never `../skills/permission-scan.js`
 // — that file pulls in `inject.js` + pty-doctrine transitively, weight this module has no need for.
 import { CWD_SKILLS_SCAN_SCOPE } from "../pty/claude-dirname.js";
@@ -142,9 +142,8 @@ function fitTitledLine(head: string, rawTitle: string, hint: string, tail: strin
  *  its line breaks (CR, LF, NEL, VT, FF, LS, PS) collapsed to one space, so a multi-line title cannot forge a
  *  second digest bullet or a column-0 `[loom:` line. Collapse FIRST (the neutraliser's control strip would otherwise
  *  delete NEL/VT/FF and glue the words together), neutralise second; a space inside `[ loom:` is bridged and escaped. */
-const ALERT_LINE_BREAKS_RE = new RegExp("[\\r\\n\\v\\f\\u0085\\u2028\\u2029]+", "g");
 function safeAlertText(s: string): string {
-  return neutraliseLoomFrames(s.replace(ALERT_LINE_BREAKS_RE, " "));
+  return neutraliseOneLineText(s);
 }
 
 /** Truncate `s` to at most `maxChars`, appending an ellipsis marker when cut. A no-op when already short
