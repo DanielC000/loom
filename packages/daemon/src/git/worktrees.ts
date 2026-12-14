@@ -1227,7 +1227,7 @@ export async function scanWorktreeForNulFilledFiles(worktreePath: string | null 
 
 /** @decision c78f6574 — a flagged path is a worker-chosen filename: sanitise it with `neutraliseOneLineText`
  *  (collapse line breaks, then neutralise), and cap the label AFTER, so a cut cannot expose a frame. */
-function nulPathLabel(p: string): string {
+export function nulPathLabel(p: string): string {
   const safe = neutraliseOneLineText(p);
   return safe.length > NUL_SCAN_MAX_PATH_CHARS ? `${sliceByCodePoints(safe, NUL_SCAN_MAX_PATH_CHARS)}…` : safe;
 }
