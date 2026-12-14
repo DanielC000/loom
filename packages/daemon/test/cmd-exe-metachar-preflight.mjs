@@ -27,7 +27,20 @@ for (const bin of ["C:\\npm\\claude.cmd", "C:\\npm\\CLAUDE.CMD", "C:\\npm\\claud
     check(`${bin}: ${cls} message names the index, never the value`, !r.ok && r.message.includes("argument #2") && !r.message.includes(val.replace(/[\r\n]/g, "")) && !r.message.includes("calc"));
   }
 }
-for (const bin of ["C:\\bin\\claude.exe", "C:\\bin\\claude", "C:\\bin\\claude.cmd.exe"]) {
+// Win32 path normalization strips trailing dots/spaces from the final component, so these still run via cmd.exe.
+for (const bin of ["C:\\npm\\claude.cmd.", "C:\\npm\\claude.CMD ", "C:\\npm\\claude.cmd. .", "C:\\npm\\claude.bat. "]) {
+  check(`${JSON.stringify(bin)}: clean argv is ok (control)`, preflightWindowsCommandLine(bin, ["--model", "claude-opus-4-8[1m]"]).ok === true);
+  for (const [cls, val] of Object.entries(hostile)) {
+    const r = preflightWindowsCommandLine(bin, ["--model", val, "--strict-mcp-config"]);
+    check(`${JSON.stringify(bin)}: ${cls} refused`, r.ok === false);
+  }
+}
+{
+  const a = preflightWindowsCommandLine("C:\\npm\\claude.cmd", ["a&b"]);
+  const b = preflightWindowsCommandLine("C:\\npm\\claude.cmd. .", ["a&b"]);
+  check("trailing dot/space refusal message is byte-identical to the plain .cmd one", !a.ok && !b.ok && a.message === b.message);
+}
+for (const bin of ["C:\\bin\\claude.exe", "C:\\bin\\claude", "C:\\bin\\claude.cmd.exe", "C:\\bin\\claude.cmdx", "C:\\bin\\claude.cmdx. ", "C:\\bin\\claude.exe. "]) {
   for (const [cls, val] of Object.entries(hostile)) {
     check(`${bin}: ${cls} is NOT refused (non-batch bin)`, preflightWindowsCommandLine(bin, ["--model", val]).ok === true);
   }

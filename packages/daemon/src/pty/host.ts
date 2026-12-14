@@ -11,7 +11,7 @@ import { CODEX_PROVIDER_KEY_ENV_VAR, isBuiltinCodexProviderId, codexProviderBind
 import type { TerminalControl, StopMode, SessionDrainBlockReason } from "@loom/shared";
 import { composerBoxEstablished } from "@loom/shared";
 import { resolveProfileCapabilities, usesOrchestrationMcp, mountsTaskMcp, LOOM_DRIVEN_ROLES, BOOT_DIALOG_DETECTOR_ROLES, isLoomDrivenRole } from "@loom/shared";
-import { resolveExecutable, winCmdShimSpawnTarget, resolveCodexLaunchTarget, isOpenAiSpawnEnvKey } from "./resolve-bin.js";
+import { resolveExecutable, winCmdShimSpawnTarget, resolveCodexLaunchTarget, isOpenAiSpawnEnvKey, isCmdExeScriptBin } from "./resolve-bin.js";
 import { wrapStdioMountWithEnvIsolation } from "./env-isolation.js";
 import { buildSpawnFailureInfo, describeSpawnFailure, type SpawnFailureInfo } from "./spawn-failure.js";
 import {
@@ -5415,7 +5415,7 @@ export function preflightWindowsCommandLine(
   }
   // @decision 725bd13b — a `.cmd`/`.bat` bin is run by cmd.exe, which re-parses the composed line (stateful
   // scan of windowsCommandLine, not a per-argument character set). Refuse; name index/flag/class, never a value.
-  if (/\.(cmd|bat)$/i.test(bin)) {
+  if (isCmdExeScriptBin(bin)) {
     const hit = findCmdExeInjection(bin, args);
     if (hit) {
       const where = hit.flag ? `argument #${hit.index} (the value of ${hit.flag})` : `argument #${hit.index}`;

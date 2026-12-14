@@ -44,7 +44,16 @@ export function resolveExecutable(name: string): string {
  *  regardless of the caller's shell option, so Node now throws a synchronous `EINVAL` rather than risk an
  *  unescaped argument reaching that implicit shell. See {@link winCmdShimSpawnTarget}. */
 export function needsWindowsCmdShim(command: string): boolean {
-  return process.platform === "win32" && /\.(cmd|bat)$/i.test(command);
+  return process.platform === "win32" && isCmdExeScriptBin(command);
+}
+
+/** Pure-string (any OS) test for "Windows would run this bin through cmd.exe": a `.cmd`/`.bat` extension AFTER
+ *  Win32 path normalization, which strips every trailing `.` and space (in any mix/order) from the final path
+ *  component — so `claude.cmd.`, `claude.CMD ` and `claude.cmd. .` all resolve to `claude.cmd` and still reach
+ *  cmd.exe. Deliberately only that normalization (no 8.3 names, no `::$DATA` streams). The ONE definition both
+ *  the cmd.exe argv refusal (`preflightWindowsCommandLine`) and {@link needsWindowsCmdShim} use. */
+export function isCmdExeScriptBin(bin: string): boolean {
+  return /\.(cmd|bat)$/i.test(bin.replace(/[. ]+$/, ""));
 }
 
 /** What {@link parseNpmCmdShim} resolves off a real npm `cmd-shim`-generated `.cmd` file. */
