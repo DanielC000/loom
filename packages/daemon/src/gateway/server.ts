@@ -4,6 +4,7 @@ import path from "node:path";
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from "fastify";
 import websocket from "@fastify/websocket";
 import fastifyStatic from "@fastify/static";
+import { decideStaticDotfile, tryRealDistRoot } from "./static-dotfile-guard.js";
 import type { WebSocket } from "ws";
 import type { TerminalInput, TerminalControl, ShellTerminal, Project, Agent, Task, ProjectConfigOverride, ProjectConfigHistoryEntry, Schedule, ApiKey, ApiKeyCaps, ApiKeyStatus, GatewayTokenStatus, UsageHistory, SessionUsageHistory, ScheduleHistoryPage, CompanionRoute, UsageSample, AgentRun, RunStatus, Session, SessionRole, ProcessState, Wake, PollJob, EventTrigger, EventTriggerEventKind, WebhookSourceType, OrchestrationEventKind, QuestionType, QuestionAttachmentKind, PermissionScope, PermissionAnswer, ProvisionTarget, FulfillmentTarget, ServerFleetMessage, ClientFleetMessage, RepoRegistryEntry } from "@loom/shared";
 import { NO_COMPOSER_TEXT, POLICY_REQUIREMENT_KINDS, resolveConfig, resolveMergeGateCadence, resolveCodescapeConfig, columnKeyForRole, byRecentlyDone, describeCron, redactSessionEnvInConfig, redactAlertWebhookInConfig, PERMISSION_ANSWERS, PERMISSION_SCOPES, EVENT_TRIGGER_EVENT_KINDS, WEBHOOK_SOURCE_TYPES, SESSION_ROLES, ALL_ORCHESTRATION_EVENT_KINDS, WS_CLOSE_POLICY_VIOLATION, gatewayTokenCloseReason, SHELL_LOOPBACK_ONLY_CLOSE_REASON } from "@loom/shared";
@@ -1008,14 +1009,26 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   if (fs.existsSync(path.join(webDist, "index.html"))) {
     // `dotfiles: "ignore"` (card 4cbbc343): the shell is public to the trusted-proxy class, so a dotfile in the web dist must never be
     // servable (it 404s into the SPA fallback instead).
+    // Realpath dotfile guard (gateway/static-dotfile-guard.ts): `dotfiles:"ignore"` is lexical only, so an 8.3 short name or an
+    // in-dist link could still reach a dotfile. Refuse exactly like a lexical dotfile (callNotFound -> the SPA fallback below).
+    // Registered BEFORE the static plugin so its wildcard route inherits the hook.
+    // NOTE: any future `reply.sendFile` caller that serves from webDist MUST route through `decideStaticDotfile` first.
+    const webDistReal = tryRealDistRoot(webDist); // null (unresolvable) => every static request is refused, the daemon still boots
+    app.addHook("preHandler", async (req, reply) => {
+      if ((req.method !== "GET" && req.method !== "HEAD") || req.routeOptions.url !== "/*") return;
+      const splat = String((req.params as { "*"?: string })["*"] ?? "");
+      const d = await decideStaticDotfile(webDistReal, webDist, splat);
+      if (d.refuse) return reply.callNotFound();
+    });
     await app.register(fastifyStatic, { root: webDist, index: ["index.html"], dotfiles: "ignore" });
     // SPA fallback: an unmatched GET that is NOT a reserved daemon path serves index.html, so the client
     // router owns deep links (e.g. /board). @fastify/static's wildcard serves any real asset first and
     // only routes a genuine miss here. The reserved-path guard is what keeps this from swallowing the
     // /api JSON 404s or the /ws upgrade — those fall through to the normal JSON 404 below.
-    app.setNotFoundHandler((req, reply) => {
+    app.setNotFoundHandler(async (req, reply) => {
       const pathname = req.url.split("?")[0] ?? req.url;
-      if (req.method === "GET" && !isReservedDaemonPath(pathname)) return reply.sendFile("index.html");
+      // The shell itself must not be a link to a dotfile / out-of-root target either (the same realpath guard).
+      if (req.method === "GET" && !isReservedDaemonPath(pathname) && !(await decideStaticDotfile(webDistReal, webDist, "index.html")).refuse) return reply.sendFile("index.html");
       return reply.code(404).send({ error: "not found" });
     });
     // eslint-disable-next-line no-console
