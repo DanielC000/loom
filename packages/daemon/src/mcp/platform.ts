@@ -21,6 +21,7 @@ import type { PtyHost } from "../pty/host.js";
 import { isClaudeConfigDirEnvKey } from "../pty/claude-config.js";
 import { MODAL_RELEASE_REASON_MAX, validateModalReleaseReason } from "../pty/modal-hold-text.js";
 import { ALLOW_REAL_HOME_IN_SESSION_ENV } from "../boot-precheck.js";
+import { ALLOW_UNSAFE_DENY_ROOTS_ENV } from "../pty/permission-rules.js";
 import { QUESTION_ASK_INPUT_SHAPE, buildQuestionAsk, finalizeQuestionAsk, appendQuestionAskedEvent, pullQuestionsForAgent, cancelQuestionForAgent, amendQuestionForAgent, resolveQuestionForAgent, resolveOwnerTextForQuestionResolve, applySupersede, noticeOwnerActionAdvisory } from "./questionTool.js";
 import { resolveAlias, strictShape } from "./arg-alias.js";
 import { instrumentServer } from "./call-record.js";
@@ -604,9 +605,10 @@ function malformedSessionEnvError(sessionEnv: Record<string, string> | undefined
 // backstop (`pty/host.ts`) drops it per-platform and is the real guarantee.
 function realHomeOptInSessionEnvKeyError(sessionEnv: Record<string, string> | undefined): string | null {
   if (!sessionEnv) return null;
-  const found = Object.keys(sessionEnv).find((k) => k.toUpperCase() === ALLOW_REAL_HOME_IN_SESSION_ENV);
+  const found = Object.keys(sessionEnv).find((k) => k.toUpperCase() === ALLOW_REAL_HOME_IN_SESSION_ENV || k.toUpperCase() === ALLOW_UNSAFE_DENY_ROOTS_ENV);
   if (found === undefined) return null;
-  return `sessionEnv key "${found}" may not be set — ${ALLOW_REAL_HOME_IN_SESSION_ENV} is a human-only daemon-launch control that is never forwarded into agent sessions`;
+  const named = found.toUpperCase() === ALLOW_UNSAFE_DENY_ROOTS_ENV ? ALLOW_UNSAFE_DENY_ROOTS_ENV : ALLOW_REAL_HOME_IN_SESSION_ENV;
+  return `sessionEnv key "${found}" may not be set — ${named} is a human-only daemon-launch control that is never forwarded into agent sessions`;
 }
 
 const projectConfigOverrideSchema = z.object({

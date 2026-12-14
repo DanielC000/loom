@@ -4,7 +4,7 @@ import type { PermissionPolicy } from "@loom/shared";
 import { LOOM_HOME, BASH_LOOM_HOME_GUARD_SCRIPT, SETTINGS_DIR, RELAY_SCRIPT, VAULT_LINT_SCRIPT, DECISION_RECORDS_SCRIPT, DECISION_RECORDS_DEDUPE_DIR, COMMENT_ANCHOR_LINT_SCRIPT, PORT } from "../paths.js";
 import { WATCHED_TOOLS } from "./tool-attribution.js";
 import { canonicalizeExistingPath, comparisonKey } from "../projects/repos.js";
-import { claudeAbsoluteRules } from "./permission-rules.js";
+import { claudeAbsoluteRules, assertGlobSafeRoot } from "./permission-rules.js";
 
 /** @decision d15c9f36 — derived from `tool-attribution.ts`'s `WATCHED_TOOLS`, the single source for both
  *  this matcher and `WATCHED_TOOL_NAMES` — widen `WATCHED_TOOLS`, not this string. See record. */
@@ -490,6 +490,8 @@ export const SETTINGS_DIR_READ_DENY_RULE: string = SETTINGS_DIR_READ_DENY_RULES[
  * @decision ed0757d6 — see record for why this is role-unconditional, unlike the transcript-root deny.
  */
 export function withSettingsDirDenyForSpawn(permission: PermissionPolicy): PermissionPolicy {
+  // @decision 4719181f — refuse (never emit a rule that fails open) when the root has a glob metacharacter.
+  assertGlobSafeRoot("settings directory (under LOOM_HOME)", [SETTINGS_DIR, SETTINGS_DIR_REAL]);
   const missing = SETTINGS_DIR_READ_DENY_RULES.filter((r) => !permission.deny.includes(r));
   if (!missing.length) return permission;
   return { ...permission, deny: [...permission.deny, ...missing] };

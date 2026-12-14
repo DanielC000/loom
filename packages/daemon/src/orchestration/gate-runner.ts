@@ -5,6 +5,7 @@ import path from "node:path";
 import { GATE_SPILL_MAX_BYTES } from "./gate-spill.js";
 import { ALLOW_REAL_HOME_IN_SESSION_ENV } from "../boot-precheck.js";
 import { deleteEnvKeys } from "../env-key-match.js";
+import { ALLOW_UNSAFE_DENY_ROOTS_ENV } from "../pty/permission-rules.js";
 
 /** The env a gate/deploy step's child runs with: the daemon's env + GIT_TERMINAL_PROMPT=0 + the caller's `envOverride`
  *  (applied last so it wins), MINUS the human-only real-home opt-in in every case spelling on win32 (a `{...process.env}`
@@ -13,7 +14,7 @@ import { deleteEnvKeys } from "../env-key-match.js";
  *  must never inherit it, or a test daemon it launches could boot on the real home. */
 export function buildGateChildEnv(base: NodeJS.ProcessEnv, envOverride?: NodeJS.ProcessEnv, platform: string = process.platform): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = { ...base, GIT_TERMINAL_PROMPT: "0", ...envOverride };
-  deleteEnvKeys(env, [ALLOW_REAL_HOME_IN_SESSION_ENV], platform);
+  deleteEnvKeys(env, [ALLOW_REAL_HOME_IN_SESSION_ENV, ALLOW_UNSAFE_DENY_ROOTS_ENV], platform);
   return env;
 }
 

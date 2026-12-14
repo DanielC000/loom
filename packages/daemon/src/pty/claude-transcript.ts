@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { lineTimestamp, type TranscriptTurn, type TranscriptParseOpts } from "./adapter.js";
 import { claudeUserSettingsDir } from "./claude-config.js";
-import { claudeAbsoluteRules } from "./permission-rules.js";
+import { claudeAbsoluteRules, assertGlobSafeRoot } from "./permission-rules.js";
 
 /**
  * @decision 2b099e48 — this file OWNS every `~/.claude/projects/...` literal path and Claude Code
@@ -60,6 +60,8 @@ export const TRANSCRIPT_ROOT_READ_DENY_RULE = "Read(~/.claude/projects/**)";
 export function transcriptRootReadDenyRules(): string[] {
   const rules = [TRANSCRIPT_ROOT_READ_DENY_RULE];
   if (process.env.CLAUDE_CONFIG_DIR) {
+    // @decision 4719181f — only when CLAUDE_CONFIG_DIR is set does a host path enter these rules.
+    assertGlobSafeRoot("CLAUDE_CONFIG_DIR", [process.env.CLAUDE_CONFIG_DIR, claudeProjectsRoot()]);
     rules.push(...claudeAbsoluteRules("Read", claudeProjectsRoot(), "/**"));
   }
   return rules;
@@ -81,6 +83,7 @@ export function otherProjectTranscriptDenyRules(otherProjectId: string, otherPro
   ];
   if (process.env.CLAUDE_CONFIG_DIR) {
     const root = claudeProjectsRoot();
+    assertGlobSafeRoot("CLAUDE_CONFIG_DIR", [process.env.CLAUDE_CONFIG_DIR, root]);
     rules.push(
       ...claudeAbsoluteRules("Read", root, `/*-${otherProjectId}-*/**`),
       ...claudeAbsoluteRules("Read", root, `/${encodeProjectDir(otherProjectRepoPath)}/**`),

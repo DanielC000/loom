@@ -34,6 +34,7 @@ import { writeSessionSettings, writeSessionMcpConfig, unlinkSessionMcpConfig, un
 import { ensureTrustedResilient, isClaudeConfigDirEnvKey } from "./claude-config.js";
 import { envKeysNamed } from "../env-key-match.js";
 import { ALLOW_REAL_HOME_IN_SESSION_ENV } from "../boot-precheck.js";
+import { ALLOW_UNSAFE_DENY_ROOTS_ENV } from "./permission-rules.js";
 import { ToolAttributionTracker, WATCHED_TOOL_NAMES, SubagentDriftTracker, LOOM_TASKS_SERVER_ID, LOOM_ORCHESTRATION_SERVER_ID, LOOM_PLATFORM_SERVER_ID, LOOM_AUDIT_SERVER_ID, LOOM_USER_AUDIT_SERVER_ID, LOOM_SETUP_SERVER_ID, LOOM_RUN_SERVER_ID, type ToolAttributionResult } from "./tool-attribution.js";
 import { RepeatedCallTracker, REPEATED_CALL_THRESHOLD } from "./repeated-call-tracker.js";
 import { injectSkills } from "../skills/inject.js";
@@ -5447,7 +5448,7 @@ let openAiScrubLogged = false;
  * session it spawns) and the daemon-home stamp (re-set explicitly per spawn AFTER buildSpawnEnv, so a value
  * inherited from a daemon that was itself launched in a session can never leak through).
  */
-export const SPAWN_ENV_SCRUB_BOOT_ONLY: ReadonlySet<string> = new Set(["LOOM_ALLOW_REAL_HOME_IN_SESSION", "LOOM_DAEMON_HOME"]);
+export const SPAWN_ENV_SCRUB_BOOT_ONLY: ReadonlySet<string> = new Set(["LOOM_ALLOW_REAL_HOME_IN_SESSION", "LOOM_DAEMON_HOME", ALLOW_UNSAFE_DENY_ROOTS_ENV]);
 
 /** True for a name the child must never inherit from the DAEMON's env. Windows env names are
  * case-insensitive, so on win32 every case variant is matched (`platform` is injectable for tests). */
@@ -5600,7 +5601,7 @@ export function buildSpawnEnv(
   // @decision c5325e30 — the human-only real-home opt-in is also never taken from the session side (every
   // case variant on win32); spec: "never forwarded into agent sessions".
   const sessionEnvClaudeConfigDirKeys = Object.keys(safeSessionEnv).filter((k) => isClaudeConfigDirEnvKey(k, platform));
-  const sessionEnvRealHomeOptInKeys = envKeysNamed(safeSessionEnv, [ALLOW_REAL_HOME_IN_SESSION_ENV], platform);
+  const sessionEnvRealHomeOptInKeys = envKeysNamed(safeSessionEnv, [ALLOW_REAL_HOME_IN_SESSION_ENV, ALLOW_UNSAFE_DENY_ROOTS_ENV], platform);
   // The write-time validator (mcp/platform.ts) covers the human PATCH, the Platform Lead's project_configure and
   // the project create/init routes (via projects/create-input.ts), but NOT the credential env spread in front
   // of sessionEnv or rows stored before a rule existed. THIS drop is the backstop for every entry point. Name

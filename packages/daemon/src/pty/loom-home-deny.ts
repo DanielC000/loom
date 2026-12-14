@@ -2,7 +2,7 @@ import path from "node:path";
 import type { SessionRole } from "@loom/shared";
 import { LOOM_HOME, LOOM_HOME_WRITE_DENY_REGISTRY, LOOM_HOME_INSTRUCTION_WRITE_DENY_REGISTRY } from "../paths.js";
 import { canonicalizeExistingPath, comparisonKey } from "../projects/repos.js";
-import { claudeAbsoluteRules } from "./permission-rules.js";
+import { claudeAbsoluteRules, assertGlobSafeRoot, unsafeGlobRootReason, ALLOW_UNSAFE_DENY_ROOTS_ENV } from "./permission-rules.js";
 
 /**
  * LOOM_HOME, resolved through the SAME junction/symlink-collapsing helper every other path-identity
@@ -15,6 +15,46 @@ import { claudeAbsoluteRules } from "./permission-rules.js";
  * `SETTINGS_DIR_REAL`/`SETTINGS_DIR_READ_DENY_RULES`. See record.
  */
 export const LOOM_HOME_REAL = canonicalizeExistingPath(LOOM_HOME).replace(/\\/g, "/");
+
+/**
+ * One-time BOOT line (index.ts) when LOOM_HOME itself (raw or real) is unsafe to splice into a deny rule, so the
+ * human learns at daemon start rather than from the first refused spawn; `null` when it is fine. Says whether the
+ * human-only opt-out is already on. Pure: its inputs are injectable for tests.
+ * @decision 4719181f — see record for the refusal and its opt-out.
+ */
+export function loomHomeUnsafeDenyRootBootLine(
+  paths: readonly string[] = [LOOM_HOME, LOOM_HOME_REAL],
+  platform: NodeJS.Platform = process.platform,
+  env: NodeJS.ProcessEnv = process.env,
+): string | null {
+  for (const p of paths) {
+    const reason = unsafeGlobRootReason(p, platform);
+    if (!reason) continue;
+    return env[ALLOW_UNSAFE_DENY_ROOTS_ENV] === "1"
+      ? `[boot] LOOM_HOME "${p}" contains ${reason}; ${ALLOW_UNSAFE_DENY_ROOTS_ENV}=1 is set, so sessions will spawn but the LOOM_HOME deny rules may not match (the deny may fail open)`
+      : `[boot] LOOM_HOME "${p}" contains ${reason}; every agent session spawn will be REFUSED, because its LOOM_HOME deny rules would silently fail to match. Move LOOM_HOME to a path without glob characters, or start the daemon with ${ALLOW_UNSAFE_DENY_ROOTS_ENV}=1 to spawn anyway (the deny may then fail open)`;
+  }
+  return null;
+}
+
+/**
+ * The CLAUDE_CONFIG_DIR sibling of {@link loomHomeUnsafeDenyRootBootLine}: when CLAUDE_CONFIG_DIR is SET and its
+ * path is unsafe to splice into a deny rule, every transcript-deny-role spawn (the Platform Lead included) is
+ * refused. `null` when unset or fine. Pure: env and platform are injectable.
+ * @decision 4719181f — see record for the refusal and its opt-out.
+ */
+export function claudeConfigDirUnsafeDenyRootBootLine(
+  platform: NodeJS.Platform = process.platform,
+  env: NodeJS.ProcessEnv = process.env,
+): string | null {
+  const dir = env.CLAUDE_CONFIG_DIR;
+  if (!dir) return null;
+  const reason = unsafeGlobRootReason(dir, platform);
+  if (!reason) return null;
+  return env[ALLOW_UNSAFE_DENY_ROOTS_ENV] === "1"
+    ? `[boot] CLAUDE_CONFIG_DIR "${dir}" contains ${reason}; ${ALLOW_UNSAFE_DENY_ROOTS_ENV}=1 is set, so sessions will spawn but the transcript deny rules may not match (the deny may fail open)`
+    : `[boot] CLAUDE_CONFIG_DIR "${dir}" contains ${reason}; every spawn of a transcript-deny role (the Platform Lead included) will be REFUSED, because its transcript deny rules would silently fail to match. Move it to a path without glob characters, or start the daemon with ${ALLOW_UNSAFE_DENY_ROOTS_ENV}=1 to spawn anyway (the deny may then fail open)`;
+}
 
 /** A directory gets a recursive `Edit(<path>/**)` glob; a file gets an exact `Edit(<path>)` — the CLI's
  *  matcher only accepts the literal form for a file (confirmed: `Write(...)` entries are REJECTED
@@ -78,6 +118,9 @@ export interface LoomHomeDenyOptions {
  */
 export function loomHomeWriteDenyRules(opts: LoomHomeDenyOptions): string[] {
   const rules = new Set<string>();
+  // @decision 4719181f — refuse a root whose path would be read as a gitignore pattern (deny fails open).
+  // `{ }` and `( )` are literal in gitignore and deliberately not refused.
+  assertGlobSafeRoot("LOOM_HOME", [LOOM_HOME, LOOM_HOME_REAL]);
   for (const entry of LOOM_HOME_WRITE_DENY_REGISTRY) {
     for (const r of rulesFor(path.join(LOOM_HOME_REAL, entry.relPath), entry.kind)) rules.add(r);
   }
@@ -93,6 +136,10 @@ export function loomHomeWriteDenyRules(opts: LoomHomeDenyOptions): string[] {
         if (!candidate) continue;
         const reboundReal = canonicalizeExistingPath(candidate).replace(/\\/g, "/");
         if (comparisonKey(reboundReal) !== comparisonKey(LOOM_HOME_REAL)) {
+          assertGlobSafeRoot(
+            entry.platformRoot === "repoPath" ? "Platform repo path" : "Platform vault path",
+            [candidate, reboundReal],
+          );
           for (const r of rulesFor(path.join(reboundReal, entry.relPath), entry.kind)) rules.add(r);
         }
       }

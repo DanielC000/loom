@@ -85,6 +85,7 @@ import { readAndClearMergeDangerLatches, describeMergeDangerLatchAtBoot } from "
 import { reenterMergeQuarantinesAtBoot, partitionQuarantinesByRegistration, setRegisteredRepoPathsProvider } from "./git/merge-quarantine.js";
 import { seedSharedVaultRootsOnce } from "./vault/shared-roots-seed.js";
 import { computeCanonicalRepoPaths } from "./projects/canonical-repo-paths.js";
+import { loomHomeUnsafeDenyRootBootLine, claudeConfigDirUnsafeDenyRootBootLine } from "./pty/loom-home-deny.js";
 import { acquireHomeLock, type HomeLock } from "./home-lock.js";
 import { runGracefulTeardown, computeFlushVaultsStepBudgetMs, reportAndConsumeHardShutdownWatchdogRecord } from "./graceful-teardown.js";
 
@@ -154,6 +155,14 @@ async function main(): Promise<void> {
     process.on(sig, () => gracefulShutdown!(sig));
   }
   ensureDirs();
+  // Card 4719181f: tell the human at start (not only on the first refused spawn) when LOOM_HOME's own path
+  // would make the deny rules fail open. Best-effort; never gates boot.
+  try {
+    const unsafeHomeLine = loomHomeUnsafeDenyRootBootLine();
+    if (unsafeHomeLine) console.warn(unsafeHomeLine);
+    const unsafeConfigDirLine = claudeConfigDirUnsafeDenyRootBootLine();
+    if (unsafeConfigDirLine) console.warn(unsafeConfigDirLine);
+  } catch { /* best-effort; never block boot */ }
   const seeded = seedGlobalSkills();
   if (seeded.length) console.log(`[boot] seeded global skill(s): ${seeded.join(", ")}`);
   // Pre-migration safety snapshot: back up the EXISTING DB before we open it (migrations run in the Db

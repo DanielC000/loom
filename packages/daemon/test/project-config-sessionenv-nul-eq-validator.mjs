@@ -41,6 +41,11 @@ for (const spelling of ["LOOM_ALLOW_REAL_HOME_IN_SESSION", "loom_allow_real_home
   const r = validateProjectConfigOverride({ sessionEnv: { [spelling]: "1" } });
   check(`the real-home opt-in key "${spelling}" is rejected`, r.ok === false && r.error.includes(spelling));
 }
+// Card 4719181f: the human-only unsafe-deny-roots opt-out is refused the same way.
+for (const spelling of ["LOOM_ALLOW_UNSAFE_DENY_ROOTS", "loom_allow_unsafe_deny_roots"]) {
+  const r = validateProjectConfigOverride({ sessionEnv: { [spelling]: "1" } });
+  check(`the unsafe-deny-roots opt-out key "${spelling}" is rejected`, r.ok === false && r.error.includes(spelling) && r.error.includes("LOOM_ALLOW_UNSAFE_DENY_ROOTS"));
+}
 check("an unrelated LOOM_ name is still accepted (negative control)", validateProjectConfigOverride({ sessionEnv: { LOOM_OTHER_THING: "1" } }).ok === true);
 
 console.log(failures === 0 ? "\n✅ ALL PASS" : `\n❌ ${failures} FAILURE(S).`);
