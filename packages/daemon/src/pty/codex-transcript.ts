@@ -352,7 +352,7 @@ export function describeRolloutCandidatesForDiagnostic(cwd: string, sinceMs: num
     all.sort((a, b) => b.mtimeMs - a.mtimeMs);
     const parts = all.slice(0, ROLLOUT_DIAG_MAX_CANDIDATES).map((c) => {
       const v = candidateVerdict(c.full, c.mtimeMs, resolvedCwd, sinceMs, excludeSessionIds);
-      const detail = v.verdict === "cwd-mismatch" ? ` metaCwd=${v.metaCwd}` : v.verdict === "match" ? ` id=${v.sessionId}` : v.verdict === "invalid-session-id" ? ` id=${v.idSignature}` : "";
+      const detail = v.verdict === "cwd-mismatch" ? ` metaCwd=${untrustedFieldSignature(v.metaCwd)}` : v.verdict === "match" ? ` id=${v.sessionId}` : v.verdict === "invalid-session-id" ? ` id=${v.idSignature}` : "";
       const skew = Math.round(c.mtimeMs - sinceMs);
       return `${c.name} mtime=${new Date(c.mtimeMs).toISOString()} (${skew >= 0 ? "+" : ""}${skew}ms vs start) verdict=${v.verdict}${detail}`;
     });

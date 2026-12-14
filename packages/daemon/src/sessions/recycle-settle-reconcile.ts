@@ -1,7 +1,7 @@
 import type { Db } from "../db.js";
 import type { Session } from "@loom/shared";
 import fs from "node:fs";
-import { engineTranscriptExists } from "./transcript.js";
+import { storedEngineIdResumable } from "./transcript.js";
 import { isForcedRoleFreshStart } from "../profiles/codex-compat.js";
 
 /**
@@ -79,7 +79,7 @@ export interface RecycleSettleEarlyResult {
 export function isDurablyResumable(session: Pick<Session, "engineSessionId" | "cwd" | "harness" | "role">): boolean {
   if (!isForcedRoleFreshStart(session)) {
     if (!session.engineSessionId) return false;
-    if (!engineTranscriptExists(session.cwd, session.engineSessionId, session.harness)) return false;
+    if (!storedEngineIdResumable(session.cwd, session.engineSessionId, session.harness)) return false;
   }
   if (!fs.existsSync(session.cwd)) return false;
   return true;

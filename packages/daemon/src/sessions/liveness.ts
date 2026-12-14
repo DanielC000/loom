@@ -1,5 +1,5 @@
 import type { Db } from "../db.js";
-import { engineTranscriptExists } from "./transcript.js";
+import { storedEngineIdResumable } from "./transcript.js";
 import { claudeAdapter } from "../pty/claude-adapter.js";
 import { codexAdapter } from "../pty/codex-adapter.js";
 
@@ -12,7 +12,8 @@ import { codexAdapter } from "../pty/codex-adapter.js";
 export function sweepDeadSessions(db: Db): number {
   let marked = 0;
   for (const s of db.listResumeCandidates()) {
-    if (s.engineSessionId && !engineTranscriptExists(s.cwd, s.engineSessionId, s.harness)) {
+    // An invalid stored id (planted before the capture-time validation) is dead too — same stamp `resume()` applies.
+    if (s.engineSessionId && !storedEngineIdResumable(s.cwd, s.engineSessionId, s.harness)) {
       db.setResumability(s.id, "dead");
       marked++;
     }
@@ -44,7 +45,7 @@ export function watchClaudeProjects(db: Db, onChange?: (marked: number) => void)
  * UPDATE (card 2ec60d9c): the "near-no-op" gap this doc originally called out is closed —
  * `pty/host.ts#captureCodexEngineSessionId` now discovers + reports a codex session's `engineSessionId`
  * (via the SAME `onEngineSessionId` event claude's SessionStart-hook branch fires), and
- * `sweepDeadSessions`'s own `engineTranscriptExists(s.cwd, s.engineSessionId, s.harness)` call now threads
+ * `sweepDeadSessions`'s own `storedEngineIdResumable(s.cwd, s.engineSessionId, s.harness)` call now threads
  * that session's `harness` through to the harness-aware resolution seam (`sessions/transcript.ts`) instead
  * of always resolving against claude's own JSONL path scheme. So this watcher is now a genuine, working
  * dead-session detector for codex, not just wiring waiting on a future capture mechanism.

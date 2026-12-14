@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { LOOM_HOME, isSingleProjectSegmentUnderRoot } from "../paths.js";
 import { SPILL_INLINE_BUDGET_CHARS } from "../spill.js";
+import { isValidEngineSessionId } from "../pty/engine-session-id.js";
 import { removeDirWithCleanRetry, type RemoveDirResult } from "../git/worktrees.js";
 import {
   type TranscriptTurn,
@@ -85,6 +86,15 @@ export function resolveTranscriptFile(cwd: string, engineSessionId: string, harn
 }
 export function engineTranscriptExists(cwd: string, engineSessionId: string, harness?: TranscriptHarness): boolean {
   return transcriptOpsFor(harness).exists(cwd, engineSessionId);
+}
+/**
+ * THE shared "does this stored engine id name a resumable conversation" predicate: the id must pass
+ * `isValidEngineSessionId` (a planted/forged stored id is never resumable, mirroring `resume()`'s own
+ * refusal) AND its transcript must exist. Every resumability predicate outside `resume()` calls this
+ * instead of `engineTranscriptExists` directly, so a planted transcript can't vouch for an invalid id.
+ */
+export function storedEngineIdResumable(cwd: string, engineSessionId: unknown, harness?: TranscriptHarness): boolean {
+  return isValidEngineSessionId(engineSessionId) && engineTranscriptExists(cwd, engineSessionId, harness);
 }
 /** `opts.withTs` is for human REST reads only — never an agent-facing MCP read (decision 0bcdd158). */
 export function readTranscript(

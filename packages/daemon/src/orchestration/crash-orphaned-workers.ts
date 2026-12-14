@@ -1,6 +1,7 @@
 import { resolveConfig, columnKeyForRole, type Session, type OrchestrationEvent } from "@loom/shared";
 import type { Db } from "../db.js";
-import { engineTranscriptExists } from "../sessions/transcript.js";
+import { storedEngineIdResumable } from "../sessions/transcript.js";
+import { isValidEngineSessionId } from "../pty/engine-session-id.js";
 import { deriveAwaitingReview } from "./report-resolution.js";
 
 /**
@@ -53,6 +54,8 @@ export function deriveCrashOrphanedWorkers(db: Db, recovered: Session[]): CrashO
     // @decision e6277d9c — a PARKED worker is intentionally process-less: never auto-resumed by crash recovery.
     if (db.isWorkerParked(w.id)) continue;
     if (!w.engineSessionId) continue;
+    // A stored id failing validation is never resumable (`resume()` refuses it) — don't protect/attempt it.
+    if (!isValidEngineSessionId(w.engineSessionId)) continue;
     // A cached 'dead' stamp is RE-VERIFIED now rather than trusted outright (see above) — it
     // may be stale from an earlier watcher race on a transcript that's actually fine. A worker that was
     // NEVER flagged dead skips this fs hit entirely (unchanged from before); `resume()` itself still
@@ -61,7 +64,7 @@ export function deriveCrashOrphanedWorkers(db: Db, recovered: Session[]): CrashO
     //
     // @decision sha:19db49ed
     if (w.resumability === "dead") {
-      if (engineTranscriptExists(w.cwd, w.engineSessionId, w.harness)) {
+      if (storedEngineIdResumable(w.cwd, w.engineSessionId, w.harness)) {
         db.setResumability(w.id, "resumable"); // self-heal — the stamp was wrong
       } else {
         console.log(`[crash-recovery] worker ${w.id.slice(0, 8)} excluded from recovery: engine transcript missing (unresumable)`);
