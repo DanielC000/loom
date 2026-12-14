@@ -540,6 +540,20 @@ function escapeNestedPastedContentTag(s: string): string {
   return s.replace(/<(\/?)pasted_content/g, "<\\$1pasted_content");
 }
 
+/** The paste-tag escape reported WITHOUT the wrap framing: `reported` is exactly `intended` (as-is or
+ *  `trimEnd()`, the same two forms `isRecognizedPastedContentWrap` takes) forward-escaped, and the escape
+ *  changed the text. Exact equality only, never fuzzy.
+ *
+ *  @decision 9ef08537 — never widen past exact equality to `escapeNestedPastedContentTag`; the real engine
+ *  emitting this shape unwrapped is UNVERIFIED (one +2 observation), safe only because it is exact-equality. */
+function isRecognizedEscapedPastedContentTagReport(reported: string, intended: string): boolean {
+  for (const candidate of [intended, intended.trimEnd()]) {
+    const escaped = escapeNestedPastedContentTag(candidate);
+    if (escaped !== candidate && reported === escaped) return true;
+  }
+  return false;
+}
+
 /** Card 3c8db740 — the unwrap half of `purgeConfirmedGiveUpRequeueCore`'s `matchesSig`, factored out so
  *  the read-only `ambiguousMatch` diagnostic (UserPromptSubmit handler) can share it instead of
  *  reimplementing its own narrower copy. Exact whole-inner equality only, via `PASTED_CONTENT_WRAP_RE`. */
@@ -548,8 +562,9 @@ function giveUpSignatureUnwrap(text: string): { len: number; hash: string } | nu
   return wrapMatch !== null ? textSignature(wrapMatch[2]!) : null;
 }
 
-/** Card 3c8db740 — the THREE-arm match: raw signature, the unwrapped pasted-content inner, or (card
- *  aeb62a82) the unwrapped inner against the entry's own precomputed `escapedSig`. Both the purge path's
+/** Card 3c8db740 — the FOUR-arm match: raw signature, the unwrapped pasted-content inner, (card
+ *  aeb62a82) the unwrapped inner against the entry's own precomputed `escapedSig`, or (card 9ef08537)
+ *  the whole unwrapped report against that same `escapedSig`. Both the purge path's
  *  `matchesSig` and the diagnostic must call this exact function, never a narrower subset of these arms. */
 function giveUpSignatureMatches(
   entry: { len: number; hash: string; escapedSig: { len: number; hash: string } },
@@ -558,7 +573,9 @@ function giveUpSignatureMatches(
 ): boolean {
   return (entry.len === sig.len && entry.hash === sig.hash) ||
     (unwrappedSig !== null && entry.len === unwrappedSig.len && entry.hash === unwrappedSig.hash) ||
-    (unwrappedSig !== null && entry.escapedSig.len === unwrappedSig.len && entry.escapedSig.hash === unwrappedSig.hash);
+    (unwrappedSig !== null && entry.escapedSig.len === unwrappedSig.len && entry.escapedSig.hash === unwrappedSig.hash) ||
+    // @decision 9ef08537 — unwrapped escaped echo: the whole reported text against the precomputed `escapedSig`.
+    (entry.escapedSig.len === sig.len && entry.escapedSig.hash === sig.hash);
 }
 
 /** Card b1cc4f01 — sibling diagnostic to `isRecognizedPastedContentWrap`: the wrap FRAMING matches the
@@ -11095,6 +11112,8 @@ export class PtyHost {
               // compare), never by signature alone. `i > 0` excludes divergence at the very start.
               const isChunkSeamFormFeed = i > 0 && i % PTY_WRITE_CHUNK_UNITS === 0 && reported[i] === "\u000c" &&
                 reported.slice(0, i) + reported.slice(i + 1) === intended;
+              // @decision 9ef08537 — suppress-only, by exact reconciliation (see the helper's own doc).
+              const isEscapedPastedContentTagReport = isRecognizedEscapedPastedContentTagReport(reported, intended);
               // Card b1cc4f01 — sibling diagnostic, gated on the wrap NOT already being recognized: the
               // wrap FRAMING matches byte-for-byte but the body is missing exactly one character. Logged
               // unconditionally, diagnostic only — never suppresses anything, never weakens the safety
@@ -11176,7 +11195,7 @@ export class PtyHost {
                 // does not hold once a session has entered a persistent, sustained lag.
                 // eslint-disable-next-line no-console
                 console.log(`[prompt-mismatch-notice-self-exempt] ${sessionId} gen=${live.submitGeneration} reportedLen=${reported.length} intendedLen=${intended.length} — this generation's own submitted batch CONTAINS one of Loom's own prompt-mismatch-family notices ([loom:prompt-mismatch], [loom:prompt-mismatch-unresolved], or [loom:prompt-mismatch-unmatched]), and every member is kind:"warning" (card d3edcee5); skipping mismatch detection/re-notification/timer-arming for it entirely so a notice can never mint a follow-up notice about its own confirmation (card 87d2dc95, the self-sustaining "notice delivered -> submit -> mismatches -> another notice" feedback loop observed on session 67568eba).`);
-              } else if (!isBenignWhitespaceRerender && !isStalePlaceholderPrefix && !isChunkSeamFormFeed && !confirmedPastedContentWrapOfCurrent && !confirmedBarePastedContentWrapOfCurrent) {
+              } else if (!isBenignWhitespaceRerender && !isStalePlaceholderPrefix && !isChunkSeamFormFeed && !isEscapedPastedContentTagReport && !confirmedPastedContentWrapOfCurrent && !confirmedBarePastedContentWrapOfCurrent) {
                 // @decision 68459420 — DoD-3: a FOURTH, uncharacterized mismatch population (reported
                 // LONGER than intended, matching no recent write). Characterize/tag only — never fold
                 // into the replay shape or invent a suppression for it; not yet understood.
