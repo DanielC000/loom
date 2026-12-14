@@ -34,6 +34,22 @@ export function untrustedFieldSignature(v: unknown): string {
   return `<refused len=${v.length} hash=${createHash("sha256").update(v, "utf8").digest("hex").slice(0, 8)}>`;
 }
 
+/** Most hook keys a diagnostic log line will name; the rest collapse into `+N more`. */
+export const HOOK_KEYS_LOG_MAX_COUNT = 16;
+/** A hook key shaped like a plain identifier (short, no spaces/control chars) is logged verbatim; anything else by signature. */
+const PLAIN_HOOK_KEY_RE = /^[A-Za-z0-9_.:-]{1,40}$/;
+
+/**
+ * The JSON-array text of an attacker-influenced hook body's key set, bounded by COUNT and per-key length so
+ * one hook can never write an unbounded line into the shared daemon log. An ordinary small hook (a few plain
+ * keys) renders byte-identically to `JSON.stringify(Object.keys(hook))`.
+ */
+export function boundedHookKeysForLog(keys: readonly string[]): string {
+  const shown = keys.slice(0, HOOK_KEYS_LOG_MAX_COUNT).map((k) => (PLAIN_HOOK_KEY_RE.test(k) ? k : untrustedFieldSignature(k)));
+  if (keys.length > shown.length) shown.push(`+${keys.length - shown.length} more`);
+  return JSON.stringify(shown);
+}
+
 /** The structured form of {@link untrustedFieldSignature} for a string id — same length + 8-hex hash, never the value. */
 export function engineIdSignatureParts(id: string): { len: number; hash: string } {
   return { len: id.length, hash: createHash("sha256").update(id, "utf8").digest("hex").slice(0, 8) };

@@ -61,7 +61,7 @@ import { resolveGitDirsSync } from "../git/repo-lock.js";
  */
 export const CODEX_CODESCAPE_REASON = `codescape is enabled for this project but codex has no per-tool allow/disallow mechanism to pair with its write-tool restriction — never mounted for this harness, use harness "claude" for codescape access`;
 import { CODEX_BINARY_NAME, hashConfigBefore, diffConfigAfterSpawn, pollConfigDiffAfterSpawn, CODEX_TRUST_DIFF_POLL_DEADLINE_MS, removeAddedTrustBlocks, injectCodexDoctrine, withCodexRoleDoctrine, removeStaleCodexDoctrineArtifact } from "./codex-doctrine.js";
-import { isValidEngineSessionId, untrustedFieldSignature, engineIdSignatureParts, assertEngineSessionIdForArgv } from "./engine-session-id.js";
+import { isValidEngineSessionId, untrustedFieldSignature, boundedHookKeysForLog,engineIdSignatureParts, assertEngineSessionIdForArgv } from "./engine-session-id.js";
 import { isTrustDialogPrompt, trustDialogAnswer, scanCodexBusy, isCodexReadyMarkerPresent, isCodexModelLoaded, mcpServersToCodexArgs, unsupportedCodexMcpServers, buildCodexResumeArgs, buildCodexModelArgs, buildCodexProviderArgs, codexTrustDialogLock, codexAsciiFold, CODEX_UPDATE_CHECK_OVERRIDE_ARGS, CODEX_PLUGIN_SYNC_OVERRIDE_ARGS, describeCodexScreenTail, MCP_TOKEN_ENV_VAR } from "./codex-host.js";
 import { describeRolloutCandidatesForDiagnostic, findConversationIdForSpawn, snapshotExistingConversationIdsForSpawn, resolveTranscriptFile as resolveCodexRolloutFile } from "./codex-transcript.js";
 import { restoreArchivedCodexRollout } from "./codex-rollout-archive.js";
@@ -10778,7 +10778,7 @@ export class PtyHost {
             if (!live.promptFieldAbsentDiagnosedOnce) {
               live.promptFieldAbsentDiagnosedOnce = true;
               // eslint-disable-next-line no-console
-              console.log(`[prompt-mismatch] ${sessionId} UserPromptSubmit carried no usable 'prompt' field (keys=${JSON.stringify(Object.keys(hook))}) — card 7114838d's premise is UNCONFIRMED for this session; the detector cannot compare and will stay silent`);
+              console.log(`[prompt-mismatch] ${sessionId} UserPromptSubmit carried no usable 'prompt' field (keys=${boundedHookKeysForLog(Object.keys(hook))}) — card 7114838d's premise is UNCONFIRMED for this session; the detector cannot compare and will stay silent`);
             }
           } else {
             // @decision 4a0af485 — manager directive #3: an ALWAYS-ON diagnostic (not mismatch-only) —
