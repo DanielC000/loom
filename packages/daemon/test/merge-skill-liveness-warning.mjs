@@ -46,6 +46,8 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //       restart" (pristine) or "needs an explicit adopt" (customized) — proven against a store that
 //       already holds a PRISTINE copy of the deleted skill, so a regression that lets this fall through to
 //       the pristine arm would flip this test red.
+// The landed-repo predicate (`isSkillSourceRepo`) is stubbed true here because this file's asset dir is
+// deliberately a separate temp dir; the real predicate is covered by merge-skill-warning-source-repo.mjs.
 // Run: 1) build daemon (pnpm build), 2) node packages/daemon/test/merge-skill-liveness-warning.mjs
 import fs from "node:fs";
 import os from "node:os";
@@ -122,7 +124,7 @@ try {
     makeRepo(A);
     const db = new Db(); dbs.push(db);
     const ptyStub = { stop() {}, isAlive() { return false; }, enqueueStdin() {} };
-    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, runGate: async () => ({ passed: true }) });
+    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, isSkillSourceRepo: () => true, runGate: async () => ({ passed: true }) });
     const { worktreePath, branch } = await createWorktree(A.repo, A.projId, A.taskId);
     A.worktreePath = worktreePath; A.branch = branch; worktrees.push(worktreePath);
     mkdirp(path.join(worktreePath, "src"));
@@ -141,7 +143,7 @@ try {
     makeRepo(B);
     const db = new Db(); dbs.push(db);
     const ptyStub = { stop() {}, isAlive() { return false; }, enqueueStdin() {} };
-    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, runGate: async () => ({ passed: true }) });
+    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, isSkillSourceRepo: () => true, runGate: async () => ({ passed: true }) });
     const { worktreePath, branch } = await createWorktree(B.repo, B.projId, B.taskId);
     B.worktreePath = worktreePath; B.branch = branch; worktrees.push(worktreePath);
     writeSkillAssetFile(worktreePath, "brand-new-skill", "# brand new\n");
@@ -168,7 +170,7 @@ try {
 
     const db = new Db(); dbs.push(db);
     const ptyStub = { stop() {}, isAlive() { return false; }, enqueueStdin() {} };
-    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, runGate: async () => ({ passed: true }) });
+    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, isSkillSourceRepo: () => true, runGate: async () => ({ passed: true }) });
     const { worktreePath, branch } = await createWorktree(C.repo, C.projId, C.taskId);
     C.worktreePath = worktreePath; C.branch = branch; worktrees.push(worktreePath);
     writeSkillAssetFile(worktreePath, "pristine-skill", "# pristine v2 (this merge's edit)\n");
@@ -195,7 +197,7 @@ try {
 
     const db = new Db(); dbs.push(db);
     const ptyStub = { stop() {}, isAlive() { return false; }, enqueueStdin() {} };
-    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, runGate: async () => ({ passed: true }) });
+    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, isSkillSourceRepo: () => true, runGate: async () => ({ passed: true }) });
     const { worktreePath, branch } = await createWorktree(D.repo, D.projId, D.taskId);
     D.worktreePath = worktreePath; D.branch = branch; worktrees.push(worktreePath);
     writeSkillAssetFile(worktreePath, "customized-skill", "# shipped v2 (this merge's edit)\n");
@@ -214,7 +216,7 @@ try {
     makeRepo(E);
     const db = new Db(); dbs.push(db);
     const ptyStub = { stop() {}, isAlive() { return false; }, enqueueStdin() {} };
-    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, runGate: async () => ({ passed: true }) });
+    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, isSkillSourceRepo: () => true, runGate: async () => ({ passed: true }) });
     const { worktreePath, branch } = await createWorktree(E.repo, E.projId, E.taskId);
     E.worktreePath = worktreePath; E.branch = branch; worktrees.push(worktreePath);
     writeSkillAssetFile(worktreePath, "skill-one", "# one\n");
@@ -233,7 +235,7 @@ try {
     makeRepo(F);
     const db = new Db(); dbs.push(db);
     const ptyStub = { stop() {}, isAlive() { return false; }, enqueueStdin() {} };
-    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, runGate: async () => ({ passed: true }) });
+    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, isSkillSourceRepo: () => true, runGate: async () => ({ passed: true }) });
     const { worktreePath, branch } = await createWorktree(F.repo, F.projId, F.taskId);
     F.worktreePath = worktreePath; F.branch = branch; worktrees.push(worktreePath);
     // No SKILL.md at all here — only a references/** file, so this diff is references-only by construction.
@@ -254,7 +256,7 @@ try {
     makeRepo(G);
     const db = new Db(); dbs.push(db);
     const ptyStub = { stop() {}, isAlive() { return false; }, enqueueStdin() {} };
-    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, runGate: async () => ({ passed: true }) });
+    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, isSkillSourceRepo: () => true, runGate: async () => ({ passed: true }) });
     const { worktreePath, branch } = await createWorktree(G.repo, G.projId, G.taskId);
     G.worktreePath = worktreePath; G.branch = branch; worktrees.push(worktreePath);
     writeSkillAssetFile(worktreePath, "mixed-skill", "# mixed\n");
@@ -283,7 +285,7 @@ try {
 
     const db = new Db(); dbs.push(db);
     const ptyStub = { stop() {}, isAlive() { return false; }, enqueueStdin() {} };
-    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, runGate: async () => ({ passed: true }) });
+    const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { reapWorktreeProcesses: noReap, isSkillSourceRepo: () => true, runGate: async () => ({ passed: true }) });
     const { worktreePath, branch } = await createWorktree(H.repo, H.projId, H.taskId);
     H.worktreePath = worktreePath; H.branch = branch; worktrees.push(worktreePath);
     fs.rmSync(path.join(worktreePath, "packages", "daemon", "assets", "skills", "doomed-skill"), { recursive: true, force: true });

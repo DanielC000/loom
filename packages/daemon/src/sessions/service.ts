@@ -72,7 +72,7 @@ import { composeAssistantStartupPrompt, appendMemoryRecallToStartupPrompt } from
 import { guardedFetch } from "../connections/boundedFetch.js";
 import { resolveUsableSshConnections } from "../connections/store.js";
 import { listCompanionMemories, readCompanionMemory } from "../skills/companion-memory-store.js";
-import { listSkills as listSkillStore } from "../skills/store.js";
+import { listSkills as listSkillStore, isSkillSourceRepo } from "../skills/store.js";
 import { buildFramedMemoryRecall } from "../companion/memory-recall.js";
 import { retrieveProjectMemoryForKickoff, pinnedPoolIdentityInput } from "./project-memory-recall.js";
 import { resolveCurrentPlanBlock, neutraliseLoomFrames } from "./current-plan.js";
@@ -1148,7 +1148,8 @@ type ConfirmMergeResult = {
   concurrentGatesMax?: number;
   /** Card 64a30c79 (reworded by card 13965c93; deletion case added by card 7b677081): set ONLY when this
    *  merge's squash commit touched `packages/daemon/assets/skills/<name>/**` (see {@link
-   *  changedSkillNames}) — i.e. only ever on Loom's own self-hosted repo, never any other project. Names
+   *  changedSkillNames}) AND the landed repo is the one this daemon seeds its skill store from ({@link
+   *  isSkillSourceRepo}) — never any other repo, even one carrying a copy of that path. Names
    *  the skill(s) and, per skill, states separate facts rather than collapsing them into one (card
    *  13965c93's whole point — see {@link ChangedSkillInfo}'s own doc for the mechanism each fact rests
    *  on): (1) whether the STORE advances at the next restart (pristine) or needs an explicit adopt that a
@@ -3057,7 +3058,8 @@ export class SessionService {
    * @decision a5d9c458 — `opts.abortIfClaimed` is ALWAYS forwarded (by `reapWorktreeUnlessClaimed`) to
    * whichever impl is active, this injected seam included, never just the production fallback.
    */
-  private readonly reapWorktreeProcesses: ((worktreePath: string, opts?: { excludePids?: number[]; abortIfClaimed?: () => boolean }) => Promise<{ killedPids: number[]; aborted?: boolean }>) | undefined;
+  private readonly isSkillSourceRepoFn: ((repoPath: string) => boolean) | undefined;
+  private readonly reapWorktreeProcesses:((worktreePath: string, opts?: { excludePids?: number[]; abortIfClaimed?: () => boolean }) => Promise<{ killedPids: number[]; aborted?: boolean }>) | undefined;
   // @decision 3564fd1e — per-branch consecutive gate-TIMEOUT circuit breaker; in-memory/daemon-uptime-
   // scoped on purpose (never persist), keyed by branch not workerSessionId, cleared only when the
   // worktree HEAD advances
@@ -3795,6 +3797,8 @@ export class SessionService {
       gitOpMs?: number; provisionMs?: number; runWebhookPost?: RunWebhookPoster; runWebhookTimeoutMs?: number; runTimeoutMs?: number;
       removeDir?: (target: string, timeoutMs: number) => Promise<{ removed: boolean; killed: boolean }>;
       reapWorktreeProcesses?: (worktreePath: string, opts?: { excludePids?: number[]; abortIfClaimed?: () => boolean }) => Promise<{ killedPids: number[]; aborted?: boolean }>;
+      /** Test seam for {@link isSkillSourceRepo} (the skill-liveness warning's landed-repo predicate). */
+      isSkillSourceRepo?: (repoPath: string) => boolean;
       findNestedGitRepos?: (worktreePath: string) => Promise<{ repos: string[]; truncated: boolean }>;
       runGate?: (gate: string, cwd: string, timeoutMs: number, runStep?: GateStepRunner, envOverride?: NodeJS.ProcessEnv) => Promise<GateSequentialResult>;
       /** Test seam for the merge gate's reflog snapshots (card 01777ceb): lets a hermetic test return an unreadable (null) snapshot. */
@@ -3866,6 +3870,7 @@ export class SessionService {
     this.provisionMs = opts?.provisionMs;
     this.removeDirOverride = opts?.removeDir;
     this.reapWorktreeProcesses = opts?.reapWorktreeProcesses;
+    this.isSkillSourceRepoFn = opts?.isSkillSourceRepo;
     this.findNestedGitReposOverride = opts?.findNestedGitRepos;
     this.runGate = opts?.runGate;
     this.snapshotReflogs = opts?.snapshotGateReflogs ?? snapshotGateReflogs;
@@ -24908,10 +24913,12 @@ export class SessionService {
     // sessions from the STORE, never `assets/` (see CLAUDE.md's "Caveat" section) — so surface that here,
     // reading the diff of the squash commit that JUST landed (`merge.sha^..merge.sha`) rather than the
     // pre-merge branch, so this only ever fires for what actually shipped. `changedSkillNames` fails closed
-    // to `[]` for every other merge (including every other project — only Loom's own self-hosted repo ever
-    // has this path), so `skillWarning` stays `undefined` there, byte-identical to before this existed.
+    // to `[]` for every merge that doesn't touch that path, and the `isSkillSourceRepo` gate below keeps a
+    // registered repo that merely CARRIES a copy of the path (e.g. a read-only reference sync) from warning:
+    // the daemon seeds the skill store only from its OWN assets dir, so a restart would make nothing live
+    // there. `skillWarning` stays `undefined` in both cases, byte-identical to a non-skill merge.
     let skillWarning: string | undefined;
-    if (merge.sha) {
+    if (merge.sha && (this.isSkillSourceRepoFn ?? isSkillSourceRepo)(repoPath)) {
       const skillDiffs = await changedSkillNames(repoPath, `${merge.sha}^`, merge.sha, { timeoutMs: this.gitOpMs });
       if (skillDiffs.length) {
         // Read the REAL customized flag from the live store — never inferred/guessed (this card exists

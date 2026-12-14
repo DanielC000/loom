@@ -5518,9 +5518,10 @@ export async function repoTreeReferencesInertPrefix(
   });
 }
 
-/** Prefix under which a Loom-bundled skill asset lives. Only Loom's OWN self-hosted repo ever has a path
- *  under this prefix at all — every other project's diff simply never matches it, so {@link
- *  changedSkillNames} is a true no-op there (card 64a30c79's negative control). Deliberately unrelated to
+/** Prefix under which a Loom-bundled skill asset lives. A diff in a repo with no path under this prefix
+ *  never matches it, so {@link changedSkillNames} is a true no-op there (card 64a30c79's negative control);
+ *  a repo that merely carries a COPY of the path still matches, so the caller must also gate on the landed
+ *  repo being the daemon's own skill source (`isSkillSourceRepo`, skills/store.ts). Deliberately unrelated to
  *  {@link INERT_MERGE_PATH_PREFIXES} above (a gate-SKIP allowlist) — this is a liveness-WARNING detector,
  *  never a gate-eligibility signal; an assets/skills/** diff still gates exactly as before this existed. */
 const SKILL_ASSET_PREFIX = "packages/daemon/assets/skills/";

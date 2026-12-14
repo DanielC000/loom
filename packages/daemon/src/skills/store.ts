@@ -1253,6 +1253,25 @@ export function bundledSkillAssetsDir(): string {
 }
 
 /**
+ * Whether `repoPath` is the repo whose `packages/daemon/assets/skills` is the dir this daemon's
+ * `seedGlobalSkills()` actually reads (the SAME `ASSET_SKILLS` constant, via {@link bundledSkillAssetsDir}).
+ * A merge that lands a skill-path change into ANY other registered repo (e.g. a read-only reference copy)
+ * reaches no agent through a restart, so the skill-liveness warning must be emitted only when this holds.
+ * Compares canonical realpaths; an unresolvable path on either side reads as `false` (fail closed: no warning).
+ */
+export function isSkillSourceRepo(repoPath: string): boolean {
+  try {
+    const canon = (p: string): string => {
+      const r = fs.realpathSync.native(p);
+      return process.platform === "win32" ? r.toLowerCase() : r;
+    };
+    return canon(path.join(repoPath, "packages", "daemon", "assets", "skills")) === canon(ASSET_SKILLS);
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Inverse of resetSkillToBundled: write the STORE's SKILL.md back into the repo's bundled asset so a
  * UI edit becomes committable (the human commits — this never commits). RESTRICTED to names that
  * already exist as a bundled asset; it won't mint a new asset dir for a user-created skill.
