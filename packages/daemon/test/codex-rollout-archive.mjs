@@ -86,8 +86,10 @@ const FRESH_MTIME_MS = nowMs - 60_000; // 1 minute old — well inside the live 
 // --- Scenario 1: threshold discriminates both polarities ------------------------------------------
 const cwdOld = "/fake/codex/rollout-archive/old-session";
 const cwdFresh = "/fake/codex/rollout-archive/fresh-session";
-const oldId = "old-conversation-id";
-const freshId = "fresh-conversation-id";
+// Card 081a51d2: every codex rollout lookup now requires a FULL-UUID id (exact `-<uuid>.jsonl` suffix), so
+// these fixture ids are UUID-shaped (they used to be descriptive strings that only matched by substring).
+const oldId = "a0000001-0000-4000-8000-000000000001";
+const freshId = "a0000002-0000-4000-8000-000000000002";
 
 const oldDir = dayDir(tmpCodexHome, "2026", "09", "01");
 const freshDir = dayDir(tmpCodexHome, "2026", "09", "09");
@@ -163,11 +165,11 @@ check(
 // even with a populated, real archive root present (the fallback doesn't just match anything) --------
 check(
   "NEGATIVE CONTROL: an id that was never written anywhere still resolves to null",
-  resolveTranscriptFile(cwdOld, "never-existed-id") === null,
+  resolveTranscriptFile(cwdOld, "a0000003-0000-4000-8000-000000000003") === null,
 );
 check(
   "NEGATIVE CONTROL: engineTranscriptExists is false for that same never-written id",
-  engineTranscriptExists(cwdOld, "never-existed-id", "codex") === false,
+  engineTranscriptExists(cwdOld, "a0000003-0000-4000-8000-000000000003", "codex") === false,
 );
 
 // --- Scenario 7: idempotent re-run — a second sweep with nothing newly eligible archives nothing more
@@ -206,7 +208,7 @@ check("the second sweep still scans the still-live fresh file", result2.scanned 
 // --- Scenario 10: a genuinely unknown conversation id is a complete no-op — nothing created, nothing
 // moved, nothing deleted, even with a populated archive root present. -----------------------------------
 {
-  const unknownId = "restore-unknown-id-never-written-5172fe3a";
+  const unknownId = "a0000004-0000-4000-8000-000000000004";
   const beforeArchiveExists = fs.existsSync(archivedPath);
   const beforeFreshExists = fs.existsSync(freshFile);
   const restoreResult = restoreArchivedCodexRollout(unknownId);
@@ -219,7 +221,7 @@ check("the second sweep still scans the still-live fresh file", result2.scanned 
 // copy (if one also exists, under the SAME relative layout) is left completely untouched — no clobber,
 // no delete. Distinguishable content on each side proves neither was touched. ----------------------------
 {
-  const dupId = "restore-already-live-dup-id-5172fe3a";
+  const dupId = "a0000005-0000-4000-8000-000000000005";
   const dupRel = path.join("2026", "09", "05", `rollout-2026-09-05T00-00-00-${dupId}.jsonl`);
   const liveContent = "LIVE-CONTENT-MUST-SURVIVE\n";
   const archiveContent = "ARCHIVE-CONTENT-MUST-SURVIVE-UNTOUCHED\n";
@@ -256,7 +258,7 @@ check("the second sweep still scans the still-live fresh file", result2.scanned 
 
   // (c) a LIVE hint ⇒ alreadyLive, no restore attempted.
   {
-    const id = "hint-live-id";
+    const id = "a0000006-0000-4000-8000-000000000006";
     const liveFile = writeRawRollout(hintSessionsRoot, "2026", "09", "10", `rollout-2026-09-10T00-00-00-${id}.jsonl`, "LIVE\n");
     const result = restoreArchivedCodexRollout(id, { ...hintDeps, resolvedPathHint: liveFile });
     check("(c) a LIVE hint reports alreadyLive:true, restored:true", result.restored === true && result.alreadyLive === true, `got=${JSON.stringify(result)}`);
@@ -266,7 +268,7 @@ check("the second sweep still scans the still-live fresh file", result2.scanned 
   // (a) a hint that no longer exists on disk ⇒ discarded, full walk engages (the archived copy is found
   // by the id-matching walk instead, proving the fallback actually ran rather than silently no-op'ing).
   {
-    const id = "hint-missing-id";
+    const id = "a0000007-0000-4000-8000-000000000007";
     const archivedFile = writeRawRollout(hintArchiveRoot, "2026", "09", "11", `rollout-2026-09-11T00-00-00-${id}.jsonl`, "ARCHIVED\n");
     const missingHint = path.join(hintSessionsRoot, "2026", "09", "11", `rollout-does-not-exist-${id}.jsonl`);
     check("(a) RED CONTROL: the bogus hint path genuinely does not exist", !fs.existsSync(missingHint));
@@ -279,7 +281,7 @@ check("the second sweep still scans the still-live fresh file", result2.scanned 
 
   // (b) a hint that exists but sits under NEITHER known root ⇒ discarded, full walk engages.
   {
-    const id = "hint-foreign-root-id";
+    const id = "a0000008-0000-4000-8000-000000000008";
     const archivedFile = writeRawRollout(hintArchiveRoot, "2026", "09", "12", `rollout-2026-09-12T00-00-00-${id}.jsonl`, "ARCHIVED\n");
     const foreignRoot = mkdtempManaged("loom-codex-rollout-archive-hint-foreign-");
     const foreignHint = path.join(foreignRoot, `rollout-2026-09-12T00-00-00-${id}.jsonl`);
@@ -296,7 +298,7 @@ check("the second sweep still scans the still-live fresh file", result2.scanned 
   // clobber a file that is already correctly live). RED under the pre-round-2 code: it trusted the
   // archive hint unconditionally and moved/overwrote straight over the live file.
   {
-    const id = "hint-archive-stale-id";
+    const id = "a0000009-0000-4000-8000-000000000009";
     const y = "2026", m = "09", d = "13";
     const fileName = `rollout-2026-09-13T00-00-00-${id}.jsonl`;
     const liveFile = writeRawRollout(hintSessionsRoot, y, m, d, fileName, "LIVE-MUST-SURVIVE\n");
@@ -310,8 +312,8 @@ check("the second sweep still scans the still-live fresh file", result2.scanned 
   // (e) a hint that EXISTS and sits under a known root, but names a DIFFERENT conversation ⇒ discarded,
   // full walk engages and restores the correct id instead of falsely reporting the wrong one alreadyLive.
   {
-    const id = "hint-wrong-id-target";
-    const otherId = "hint-wrong-id-other";
+    const id = "a000000a-0000-4000-8000-00000000000a";
+    const otherId = "a000000b-0000-4000-8000-00000000000b";
     const archivedFile = writeRawRollout(hintArchiveRoot, "2026", "09", "14", `rollout-2026-09-14T00-00-00-${id}.jsonl`, "TARGET-ARCHIVED\n");
     const otherLiveFile = writeRawRollout(hintSessionsRoot, "2026", "09", "14", `rollout-2026-09-14T00-00-00-${otherId}.jsonl`, "OTHER-LIVE\n");
     const result = restoreArchivedCodexRollout(id, { ...hintDeps, resolvedPathHint: otherLiveFile });
@@ -326,7 +328,7 @@ check("the second sweep still scans the still-live fresh file", result2.scanned 
   // ⇒ discarded, full walk engages and restores the real, correctly-nested archived copy rather than
   // misreconstructing a destination from the wrong-depth decoy.
   {
-    const id = "hint-depth-mismatch-id";
+    const id = "a000000c-0000-4000-8000-00000000000c";
     const realArchivedFile = writeRawRollout(hintArchiveRoot, "2026", "09", "15", `rollout-2026-09-15T00-00-00-${id}.jsonl`, "REAL-ARCHIVED\n");
     const decoyFile = path.join(hintArchiveRoot, `rollout-flat-${id}.jsonl`);
     fs.writeFileSync(decoyFile, "DECOY-WRONG-DEPTH\n");

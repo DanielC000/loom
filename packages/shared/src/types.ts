@@ -2296,6 +2296,19 @@ export type OrchestrationEventKind =
   // deploy that ships it and can never be back-filled — do not difference it against a pre-this-change
   // figure (a different instrument, a retention-bounded floor, not a measurement).
   | "engine_session_rotated"
+  // `PtyHost.commitEngineSessionId` REFUSED an engine session id because ANOTHER session row (any state,
+  // archived included) already holds it — a session reporting a different session's id would otherwise
+  // be persisted and resumed (`--resume <that id>`). Filed on the REFUSING row (same NOT-NULL
+  // `parentSessionId ?? sessionId` fallback as `engine_session_rotated`). `detail` carries ONLY
+  // { reason: "held-by-another-session", source: "claude-hook" | "rotation" | "codex-capture", len, hash }
+  // — the length+hash signature, NEVER the id and NEVER the holder's row id (a cross-session oracle).
+  // Audit-only, deliberately excluded from `EVENT_TRIGGER_EVENT_KINDS`/`GATE_HISTORY_KINDS`.
+  | "engine_session_id_refused"
+  // A codex rollout's `session_meta` id that ANOTHER session row already holds was ADOPTED (never refused —
+  // disk-derived, and an in-scan rejection recreates the swap the concurrent-same-cwd ADR rules out); this
+  // is the record that makes that collision detectable. Filed on the ADOPTING row. `detail` carries ONLY
+  // { source: "codex-capture", len, hash } — never the id, never the holder's row id. Audit-only.
+  | "engine_session_id_collision"
   // Card cc788ae4: a manager-initiated `worker_restamp_cut_base` deliberately re-stamped a worker
   // session's recorded `cutBaseSha` fork point to the canonical repo's current target tip, after
   // verifying the worker branch contains that tip and carries no merge commit beyond it (the "departed
@@ -2523,7 +2536,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   deploy: true, worker_gate: true, host_gate: true, host_job_run: true, assistant_relay_message: true, paste_length_loss: true,
   paste_tripwire_give_up: true, prompt_mismatch_unresolved: true, fleet_resume_failed: true,
   manager_crash_resume_failed: true, parked_manager_workers_unresumed: true, crash_recovery_nul_filled: true, fleet_resume_entry_failed: true, setup_resume_superseded: true,
-  repeated_tool_call: true, batch_merge_forfeited: true, batch_merge_branch_diverted: true, batch_merge_head_moved: true, batch_merge_ff_unverified: true, batch_merge_dropped: true, batch_merge_branch_retained: true, merge_branch_retained: true, mainline_moved_outside_loom: true, watermark_finalize_withheld: true, commondir_trust_pinned: true, engine_session_rotated: true,
+  repeated_tool_call: true, batch_merge_forfeited: true, batch_merge_branch_diverted: true, batch_merge_head_moved: true, batch_merge_ff_unverified: true, batch_merge_dropped: true, batch_merge_branch_retained: true, merge_branch_retained: true, mainline_moved_outside_loom: true, watermark_finalize_withheld: true, commondir_trust_pinned: true, engine_session_rotated: true, engine_session_id_refused: true, engine_session_id_collision: true,
   discovery_block_injection: true,
   codex_submit_unconfirmed: true, codex_boot_stuck: true, claude_boot_dialog_stuck: true, claude_boot_dialog_resolved: true, modal_hold_released: true, skill_permission_frontmatter_warning: true, codex_unsupported_capability: true, harness_default_skipped: true, harness_role_forced_claude: true, codex_provider_dropped: true, locked_role_skills_dropped: true, codex_isolation_gap_disclosed: true,
   codex_auto_commit: true, ssh_command_run: true, code_graph_memory_recycled: true, code_graph_memory_recycle_suspended: true,

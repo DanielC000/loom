@@ -107,8 +107,18 @@ class FakeCodexHost extends PtyHost {
 }
 
 const engineSessionIdEvents = [];
+// Card 081a51d2: the held-id predicate is wired the way index.ts wires it in production — backed by what
+// has been PERSISTED (`onEngineSessionId` is the db write), compared case-insensitively, own row excluded —
+// so this residual test asserts the REAL end state, not the pre-card one. A codex-capture id another row
+// holds is ADOPTED (ADR 184fd82e) and a collision event is recorded.
+const persistedEngineIds = new Map();
+const collisionEvents = [];
+const refusalEvents = [];
 const events = {
-  onEngineSessionId(sessionId, engineId, previousEngineId) { engineSessionIdEvents.push({ sessionId, engineId, previousEngineId }); },
+  onEngineSessionId(sessionId, engineId, previousEngineId) { persistedEngineIds.set(sessionId, engineId); engineSessionIdEvents.push({ sessionId, engineId, previousEngineId }); },
+  isEngineIdHeldByOtherSession: (engineId, sessionId) => [...persistedEngineIds].some(([sid, eid]) => sid !== sessionId && eid.toLowerCase() === engineId.toLowerCase()),
+  onEngineSessionIdCollision: (sessionId, info) => collisionEvents.push({ sessionId, ...info }),
+  onEngineSessionIdRefused: (sessionId, info) => refusalEvents.push({ sessionId, ...info }),
   onContextStats() {}, onRateLimited() {},
   onBusy() {},
   onExit() {},
@@ -200,6 +210,19 @@ function writeRollout(conversationId, cwd, mtimeMs) {
     "a detectable collision (a uniqueness sweep across live engineSessionIds would catch this), " +
     "distinct from a two-way swap where both would hold distinct WRONG ids and nothing would look anomalous",
     liveA.engineSessionId === liveB.engineSessionId && liveA.engineSessionId === victimRealId);
+
+  // Card 081a51d2 / ADR 184fd82e: with the held predicate wired as in production, the codex capture path
+  // does NOT refuse a held id (a refusal here makes the rightful owner unresumable or, when the sibling
+  // shifts, produces an undetectable two-way swap). B ADOPTED B_ID although A already held it, and that
+  // collision is RECORDED on the adopting row (len+hash only) — A's earlier first capture is not one.
+  check("PRODUCTION-WIRED PREDICATE: the codex capture path refused NOTHING (no refusal event for either sibling)",
+    refusalEvents.length === 0);
+  check("PRODUCTION-WIRED PREDICATE: exactly ONE collision event, filed on B (the adopter of an already-held id), none on A",
+    collisionEvents.length === 1 && collisionEvents[0].sessionId === "concurrent-b" && collisionEvents[0].source === "codex-capture" &&
+    typeof collisionEvents[0].len === "number" && /^[0-9a-f]{8}$/.test(collisionEvents[0].hash) &&
+    !JSON.stringify(collisionEvents).includes(victimRealId) && !JSON.stringify(collisionEvents).includes("concurrent-a"));
+  check("PRODUCTION-WIRED PREDICATE: the symmetric collision persisted (both rows hold B's real id)",
+    persistedEngineIds.get("concurrent-a") === victimRealId && persistedEngineIds.get("concurrent-b") === victimRealId);
 
   // A's own real file later lands — but `captureCodexEngineSessionId` returns immediately once
   // `live.engineSessionId` is set (see that method's own doc) and schedules NO further `setTimeout` on the

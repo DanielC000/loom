@@ -3,7 +3,7 @@ import path from "node:path";
 import { lineTimestamp, type TranscriptTurn, type TranscriptParseOpts } from "./adapter.js";
 import { archivedTranscriptPath } from "../sessions/transcript.js";
 import { realCodexHome } from "./codex-doctrine.js";
-import { isValidEngineSessionId, untrustedFieldSignature } from "./engine-session-id.js";
+import { isValidEngineSessionId, untrustedFieldSignature, rolloutFileNamesConversation } from "./engine-session-id.js";
 import { codexRolloutArchiveRoot } from "./codex-rollout-archive.js";
 
 /**
@@ -78,7 +78,8 @@ function rememberResolvedPath(conversationId: string, filePath: string): void {
   }
 }
 
-/** Walk one `YYYY/MM/DD`-shaped root looking for a `.jsonl` file whose name contains `conversationId` —
+/** Walk one `YYYY/MM/DD`-shaped root looking for the rollout file whose name ends in `-<conversationId>.jsonl`
+ *  (full-UUID ids only, exact suffix — never a substring; see `rolloutFileNamesConversation`) —
  *  the shared tree-walk {@link resolveTranscriptFile} runs against BOTH the live sessions root and the
  *  archive root (card b8124a1f, `codex-rollout-archive.ts`). */
 function scanForConversationId(root: string, conversationId: string): string | null {
@@ -95,7 +96,7 @@ function scanForConversationId(root: string, conversationId: string): string | n
           const dayDir = path.join(monthDir, day);
           let files: string[];
           try { files = fs.readdirSync(dayDir); } catch { continue; }
-          const hit = files.find((f) => f.endsWith(".jsonl") && f.includes(conversationId));
+          const hit = files.find((f) => rolloutFileNamesConversation(f, conversationId));
           if (hit) return path.join(dayDir, hit);
         }
       }
@@ -229,7 +230,7 @@ export function readSessionMeta(file: string): { sessionId: string; cwd: string 
 /**
  * Discovers a fresh spawn's own codex conversation id: no id is known yet, so cwd + recency is the only
  * available correlator (unlike {@link resolveTranscriptFile}, which matches an ALREADY-KNOWN id against a
- * filename substring). Scans every rollout file created at/after `sinceMs` (a cheap `stat`-only filter
+ * exact `-<uuid>.jsonl` filename suffix). Scans every rollout file created at/after `sinceMs` (a cheap `stat`-only filter
  * before ever reading a candidate's content) and returns the `session_id` of the newest one whose OWN
  * `session_meta.payload.cwd` matches `cwd`; returns null (never throws) when nothing matches, including a
  * genuinely-not-yet-written file — the caller (`pty/host.ts`'s `captureCodexEngineSessionId`) is

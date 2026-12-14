@@ -2105,7 +2105,7 @@ const GATE_HISTORY_KINDS = ["worker_gate", "build_gate", "build_gate_retry", "de
 const DURABLE_AUDIT_EVENT_KINDS: ReadonlySet<OrchestrationEventKind> = new Set<OrchestrationEventKind>([
   // Security / trust-boundary
   "credential_revoked", "credential_undeliverable", "manager_manage", "deploy", "worker_gate", "host_gate", "host_job_run", "discovery_block_injection",
-  "engine_session_rotated", "codex_auto_commit", "restart_orphaned_ops", "mainline_moved_outside_loom", "vault_autocommit_refused_code_repo",
+  "engine_session_rotated", "engine_session_id_refused", "engine_session_id_collision", "codex_auto_commit", "restart_orphaned_ops", "mainline_moved_outside_loom", "vault_autocommit_refused_code_repo",
   "vault_index_lock_stale", "vault_index_lock_cleared", "agent_profile_rebind", "grants_repinned", "orphaned_workers_adopted", "ssh_command_run", "ssh_host_key_repinned",
   // Cross-board / cross-project escalation trail
   "platform_escalate", "escalation_triaged", "audit_finding", "workspace_audit_suggestion",
@@ -9045,6 +9045,12 @@ export class Db {
   listLiveSessions(): Session[] {
     return (this.db.prepare("SELECT * FROM sessions WHERE process_state = 'live'")
       .all() as Row[]).map(toSession);
+  }
+  /** @decision 081a51d2 — whether any session row other than `excludeSessionId` (ANY state, archived
+   *  included) holds `engineId`. The refusal predicate for `PtyHost.commitEngineSessionId`. */
+  isEngineSessionIdHeldByOther(engineId: string, excludeSessionId: string): boolean {
+    // CASE-INSENSITIVE (lower() both sides): NTFS resolves an upper-cased id to the victim's lowercase file.
+    return this.db.prepare("SELECT 1 FROM sessions WHERE lower(engine_session_id) = lower(?) AND id != ? LIMIT 1").get(engineId, excludeSessionId) !== undefined;
   }
   /** Every session (live, exited, OR archived) that ever captured an engine transcript — the usage
    *  sampler's one-time boot-backfill scan set (epic c9924bcd, card B). A session whose transcript is

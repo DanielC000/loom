@@ -43,7 +43,8 @@ const {
 } = await import("../dist/sessions/transcript.js");
 
 // ── codex fixture: a real rollout file, same confirmed shapes codex-transcript-parse.mjs builds ──
-const codexConversationId = "dispatch-fixture-conversation-id";
+// Card 081a51d2: a codex rollout lookup requires a FULL-UUID id (exact `-<uuid>.jsonl` suffix).
+const codexConversationId = "c0000001-0000-4000-8000-000000000001";
 const codexCwd = "/fake/codex/cwd";
 const codexDayDir = path.join(tmpCodexHome, "sessions", "2026", "09", "07");
 fs.mkdirSync(codexDayDir, { recursive: true });

@@ -14437,6 +14437,26 @@ export class SessionService {
     });
   }
 
+  /** @decision 081a51d2 — durable-only audit of a refused engine id: reason class + source + len/hash, never the id or the holder. */
+  handleEngineSessionIdRefused(sessionId: string, info: { source: string; len: number; hash: string }): void {
+    const s = this.db.getSession(sessionId);
+    this.db.appendEvent({
+      id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s?.parentSessionId ?? sessionId,
+      workerSessionId: sessionId, taskId: s?.taskId ?? null,
+      kind: "engine_session_id_refused", detail: { reason: "held-by-another-session", source: info.source, len: info.len, hash: info.hash },
+    });
+  }
+
+  /** @decision 184fd82e — durable-only record of an ADOPTED codex id another row also holds (len+hash only, never the id or the holder). */
+  handleEngineSessionIdCollision(sessionId: string, info: { source: string; len: number; hash: string }): void {
+    const s = this.db.getSession(sessionId);
+    this.db.appendEvent({
+      id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s?.parentSessionId ?? sessionId,
+      workerSessionId: sessionId, taskId: s?.taskId ?? null,
+      kind: "engine_session_id_collision", detail: { source: info.source, len: info.len, hash: info.hash },
+    });
+  }
+
   /**
    * @decision 2d8d2e42 — defense in depth behind card `45390f74`'s cheap primary fix; the RECIPIENT
    * nudge is deliberately queued for the next turn boundary, NEVER a mid-turn interrupt (rejected

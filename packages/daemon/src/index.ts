@@ -515,6 +515,10 @@ async function main(): Promise<void> {
       db.setEngineSessionId(sessionId, engineId);
       if (previousEngineId) sessions.handleEngineSessionRotated(sessionId, previousEngineId, engineId);
     },
+    // @decision 081a51d2 — refuse an engine id another row holds; the refusal is audited durably (len+hash only).
+    isEngineIdHeldByOtherSession: (engineId, sessionId) => db.isEngineSessionIdHeldByOther(engineId, sessionId),
+    onEngineSessionIdRefused: (sessionId, info) => sessions.handleEngineSessionIdRefused(sessionId, info),
+    onEngineSessionIdCollision: (sessionId, info) => sessions.handleEngineSessionIdCollision(sessionId, info),
     // @decision 08c81809 — durable counterpart to hasReachedReady; see PtyHostEvents.onReady's own doc.
     onReady: (sessionId) => db.setReachedReady(sessionId),
     // Persist busy, and on the falling edge nudge the manager if a worker went idle without

@@ -64,7 +64,7 @@ function newPredicateReply(turns, expectedId) {
 {
   const expectedId = "439830e2"; // the real expected id from the captured failure
   const cwd = "/fake/codex/cwd-1";
-  const conversationId = "predicate-fixture-1";
+  const conversationId = "d0000001-0000-4000-8000-000000000001" /* card 081a51d2: codex lookups need a full-UUID id */;
   const preamble = "I'll read AGENTS.md to check the value.\n";
   const fixtureFile = writeRolloutFixture(conversationId, [
     sessionMeta(conversationId, cwd),
@@ -91,7 +91,7 @@ function newPredicateReply(turns, expectedId) {
 {
   const expectedId = "aa11bb22";
   const cwd = "/fake/codex/cwd-2";
-  const conversationId = "predicate-fixture-2";
+  const conversationId = "d0000002-0000-4000-8000-000000000002";
   const preamble = "I'll read AGENTS.md.\n";
   writeRolloutFixture(conversationId, [
     sessionMeta(conversationId, cwd),
@@ -110,7 +110,7 @@ function newPredicateReply(turns, expectedId) {
   const newPongPredicate = (turns) => turns.some((turn) => turn.role === "assistant" && /pong/i.test(turn.text));
 
   const cwd = "/fake/codex/cwd-4";
-  const conversationId = "predicate-fixture-4";
+  const conversationId = "d0000004-0000-4000-8000-000000000004";
   const preamble = "I'll reply now.\n";
   const fixtureFile4 = writeRolloutFixture(conversationId, [
     sessionMeta(conversationId, cwd),
@@ -130,7 +130,7 @@ function newPredicateReply(turns, expectedId) {
 // keep the OLD "any non-empty text" behavior here, or a legitimate degraded run would hang for 150s. ======
 {
   const cwd = "/fake/codex/cwd-3";
-  const conversationId = "predicate-fixture-3";
+  const conversationId = "d0000003-0000-4000-8000-000000000003";
   writeRolloutFixture(conversationId, [
     sessionMeta(conversationId, cwd),
     userMsg("Reply with exactly the single word: pong."),

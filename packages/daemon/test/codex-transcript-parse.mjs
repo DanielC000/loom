@@ -43,7 +43,9 @@ const rolloutLines = [
 
 const dayDir = path.join(tmpHome, "sessions", "2026", "09", "07");
 fs.mkdirSync(dayDir, { recursive: true });
-const rolloutFile = path.join(dayDir, "rollout-2026-09-07T00-00-00-fixture-conversation-id.jsonl");
+// Card 081a51d2: codex rollout lookups need a FULL-UUID id and an exact `-<uuid>.jsonl` suffix.
+const FIXTURE_CONVERSATION_ID = "b0000001-0000-4000-8000-000000000001";
+const rolloutFile = path.join(dayDir, `rollout-2026-09-07T00-00-00-${FIXTURE_CONVERSATION_ID}.jsonl`);
 fs.writeFileSync(rolloutFile, rolloutLines.join("\n") + "\n");
 
 const turns = parseTranscriptFile(rolloutFile);
@@ -68,9 +70,9 @@ check("an unrecognized content-block type produces no turn (never a crash, never
 check("parseTranscriptFile on a nonexistent file returns [] rather than throwing (negative control)", parseTranscriptFile(path.join(tmpHome, "does-not-exist.jsonl")).length === 0);
 
 // resolveTranscriptFile: locate-by-id-substring under the dated tree, isolated to tmpHome via CODEX_HOME.
-const resolved = resolveTranscriptFile("/fake", "fixture-conversation-id");
-check("resolveTranscriptFile locates a rollout file nested under sessions/YYYY/MM/DD by id substring", resolved === rolloutFile);
-check("resolveTranscriptFile returns null for an id that genuinely doesn't exist (negative control, proving the positive match above isn't vacuous)", resolveTranscriptFile("/fake", "no-such-id-anywhere") === null);
+const resolved = resolveTranscriptFile("/fake", FIXTURE_CONVERSATION_ID);
+check("resolveTranscriptFile locates a rollout file nested under sessions/YYYY/MM/DD by its exact -<uuid>.jsonl suffix", resolved === rolloutFile);
+check("resolveTranscriptFile returns null for a well-formed id that genuinely doesn't exist (negative control, proving the positive match above isn't vacuous)", resolveTranscriptFile("/fake", "b0000002-0000-4000-8000-000000000002") === null);
 
 // Card ca9c4e34: the final-assistant-turn double-render. The pilot's own duplicate is a READER defect, not
 // a write-side one — nothing in the rollout JSONL is byte-duplicated. It's produced by the parser's own two

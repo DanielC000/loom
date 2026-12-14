@@ -20,6 +20,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //
 // Run: 1) build (turbo builds shared first), 2) node test/codex-resolved-path-cache-lru.mjs
 import fsMod from "node:fs";
+import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { mkdtempManaged, finishAndExit } from "./_tmp-fixture.mjs";
 
@@ -32,8 +33,10 @@ process.env.CODEX_HOME = dir; // read fresh per-call by codexSessionsRoot() — 
 const { resolveTranscriptFile, RESOLVED_PATH_CACHE_MAX } = await import("../dist/pty/codex-transcript.js");
 
 const CWD = "/fake/resolved-path-lru-test";
-const unique = `${Date.now()}-${process.pid}`;
-const convId = (i) => `conv-${unique}-${String(i).padStart(6, "0")}`;
+// Card 081a51d2: codex rollout lookups need a FULL-UUID id (exact `-<uuid>.jsonl` suffix). Still globally
+// unique per run: the last group is random, the first is the index.
+const unique = randomUUID().slice(-12);
+const convId = (i) => `${String(i).padStart(8, "0")}-0000-4000-8000-${unique}`;
 
 const dayDir = path.join(dir, "sessions", "2026", "10", "03");
 fsMod.mkdirSync(dayDir, { recursive: true });

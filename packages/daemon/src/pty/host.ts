@@ -60,7 +60,7 @@ import { resolveGitDirsSync } from "../git/repo-lock.js";
  */
 export const CODEX_CODESCAPE_REASON = `codescape is enabled for this project but codex has no per-tool allow/disallow mechanism to pair with its write-tool restriction — never mounted for this harness, use harness "claude" for codescape access`;
 import { CODEX_BINARY_NAME, hashConfigBefore, diffConfigAfterSpawn, pollConfigDiffAfterSpawn, CODEX_TRUST_DIFF_POLL_DEADLINE_MS, removeAddedTrustBlocks, injectCodexDoctrine, withCodexRoleDoctrine, removeStaleCodexDoctrineArtifact } from "./codex-doctrine.js";
-import { isValidEngineSessionId, untrustedFieldSignature, assertEngineSessionIdForArgv } from "./engine-session-id.js";
+import { isValidEngineSessionId, untrustedFieldSignature, engineIdSignatureParts, assertEngineSessionIdForArgv } from "./engine-session-id.js";
 import { isTrustDialogPrompt, trustDialogAnswer, scanCodexBusy, isCodexReadyMarkerPresent, isCodexModelLoaded, mcpServersToCodexArgs, unsupportedCodexMcpServers, buildCodexResumeArgs, buildCodexModelArgs, buildCodexProviderArgs, codexTrustDialogLock, codexAsciiFold, CODEX_UPDATE_CHECK_OVERRIDE_ARGS, CODEX_PLUGIN_SYNC_OVERRIDE_ARGS, describeCodexScreenTail, MCP_TOKEN_ENV_VAR } from "./codex-host.js";
 import { describeRolloutCandidatesForDiagnostic, findConversationIdForSpawn, snapshotExistingConversationIdsForSpawn, resolveTranscriptFile as resolveCodexRolloutFile } from "./codex-transcript.js";
 import { restoreArchivedCodexRollout } from "./codex-rollout-archive.js";
@@ -4695,6 +4695,16 @@ export interface PtyHostEvents {
    * this callback, so a consumer that wants the old id must take it NOW or lose it forever.
    */
   onEngineSessionId(sessionId: string, engineId: string, previousEngineId: string | null): void;
+  /**
+   * @decision 081a51d2 — does a session row OTHER than `sessionId` (any state, archived included) already
+   * hold `engineId`? `commitEngineSessionId` refuses a held id. Optional: an unwired host (a seam fixture
+   * with no db) treats every id as free, which is byte-identical to the pre-card behaviour.
+   */
+  isEngineIdHeldByOtherSession?(engineId: string, sessionId: string): boolean;
+  /** @decision 081a51d2 — a refused-because-held id; `len`/`hash` only, never the id or the holder. */
+  onEngineSessionIdRefused?(sessionId: string, info: { source: string; len: number; hash: string }): void;
+  /** @decision 184fd82e — a codex rollout id another row holds is ADOPTED (never refused); this records the collision (len+hash only). */
+  onEngineSessionIdCollision?(sessionId: string, info: { source: string; len: number; hash: string }): void;
   /** @decision 08c81809 — durable counterpart to the in-memory `hasReachedReady`/`markReady` latch;
    *  fires exactly once per session, the FIRST time `markReady` runs (real SessionStart or the readiness
    *  fallback timer) — never on a later idempotent re-entry.
@@ -10521,7 +10531,7 @@ export class PtyHost {
         // readiness — everything below this block (mode cycle, markReady) still runs.
         if (hook.session_id != null && !isValidEngineSessionId(hook.session_id)) {
           this.commitEngineSessionId(sessionId, live, hook.session_id, null, "SessionStart"); // refuses + logs by length/hash (strings and non-strings alike)
-        } else if (typeof hook.session_id === "string" && hook.session_id !== live.engineSessionId) {
+        } else if (typeof hook.session_id === "string" && hook.session_id.toLowerCase() !== (live.engineSessionId ?? "").toLowerCase()) {
           // Card 932f13d4: capture the OLD id before it's overwritten below — this line (and the
           // console.warn it guards) is the ONLY place in the codebase where both the old and new engine
           // session ids are simultaneously in scope. `db.setEngineSessionId` (invoked via
@@ -10529,11 +10539,12 @@ export class PtyHost {
           // gone for good; `previousEngineId` rides `onEngineSessionId` so a durable rotation record can
           // be persisted without a second read of soon-to-be-stale state.
           const previousEngineId = live.engineSessionId;
-          if (previousEngineId) {
+          // Card 081a51d2: the ROTATED line is logged only once the commit ACCEPTS the id — a refused (held-by-
+          // another / invalid) id must not log "updating tracked id", nor its raw value.
+          if (this.commitEngineSessionId(sessionId, live, hook.session_id, previousEngineId, "SessionStart") && previousEngineId) {
             // eslint-disable-next-line no-console
             console.warn(`[pty] ${sessionId} engine session id ROTATED mid-session: ${isValidEngineSessionId(previousEngineId) ? previousEngineId : untrustedFieldSignature(previousEngineId)} -> ${hook.session_id} (SessionStart fired without a new spawn) — updating tracked id`);
           }
-          this.commitEngineSessionId(sessionId, live, hook.session_id, previousEngineId, "SessionStart");
         }
         // Claude is up → converge the permission mode to its target, once per (re)spawn. Card 51926260:
         // `computeBootMode` now boots directly AT the target whenever it's directly expressible, so this
@@ -17623,6 +17634,9 @@ export class PtyHost {
     }
   }
 
+  /** @decision 081a51d2 — per-spawn set of (case-folded) held ids already refused/recorded, bounding a SessionStart flood. */
+  private refusedHeldIds = new WeakMap<Live | CodexLive, Set<string>>();
+
   /**
    * Card 165c2ee4: the ONE sink every engine-session-id producer (claude SessionStart hook, codex rollout
    * capture, any future one) goes through to set `live.engineSessionId`, fire `onEngineSessionId` (→ db +
@@ -17636,6 +17650,45 @@ export class PtyHost {
       // eslint-disable-next-line no-console
       console.warn(`[pty] ${sessionId} ${source} session_id REFUSED (not a valid engine session id shape) ${untrustedFieldSignature(id)} — ignored, session continues`);
       return false;
+    }
+    // A row re-reporting its OWN stored id in a different case is a no-op that keeps the stored case (NTFS
+    // makes the two spellings one file): no write, no ROTATED line, no rotation row.
+    const own = live.engineSessionId;
+    if (own != null && id !== own && id.toLowerCase() === own.toLowerCase()) return true;
+    // @decision 081a51d2 — a hook-supplied id another row holds (rotation included) is refused: write and
+    // broadcast nothing, log/record len+hash only. Never at resume() time (victim and attacker are indistinguishable).
+    // A row re-reporting the id it ALREADY stores is never refused (legacy rows may legitimately share one).
+    if (id !== own && this.events.isEngineIdHeldByOtherSession?.(id, sessionId)) {
+      if (source === "codex rollout") {
+        // @decision 184fd82e — a codex id is DISK-derived (rollout session_meta), not hook-supplied, and an
+        // in-scan "already claimed" rejection recreates the swap/unresumable-owner regression: ADOPT it as the
+        // pre-card code did, and RECORD the now-detectable collision (len+hash only, no id, no holder).
+        const sig = engineIdSignatureParts(id);
+        // eslint-disable-next-line no-console
+        console.warn(`[pty] ${sessionId} codex rollout session_id COLLISION (also held by another session) <len=${sig.len} hash=${sig.hash}> — adopted (ADR 184fd82e)`);
+        try {
+          this.events.onEngineSessionIdCollision?.(sessionId, { source: "codex-capture", ...sig });
+        } catch (err) {
+          // eslint-disable-next-line no-console
+          console.error(`[pty] ${sessionId} onEngineSessionIdCollision handler threw — swallowed: ${(err as Error)?.message ?? String(err)}`);
+        }
+      } else {
+        // At most ONE log line + ONE durable event per (spawn, id), case-folded: a hostile hook can repeat itself.
+        const seen = this.refusedHeldIds.get(live) ?? new Set<string>();
+        this.refusedHeldIds.set(live, seen);
+        if (seen.has(id.toLowerCase())) return false;
+        seen.add(id.toLowerCase());
+        const sig = engineIdSignatureParts(id);
+        // eslint-disable-next-line no-console
+        console.warn(`[pty] ${sessionId} ${source} session_id REFUSED (held by another session) <refused len=${sig.len} hash=${sig.hash}> — ignored, session continues`);
+        try {
+          this.events.onEngineSessionIdRefused?.(sessionId, { source: previousEngineId ? "rotation" : "claude-hook", ...sig });
+        } catch (err) {
+          // eslint-disable-next-line no-console
+          console.error(`[pty] ${sessionId} onEngineSessionIdRefused handler threw — swallowed: ${(err as Error)?.message ?? String(err)}`);
+        }
+        return false;
+      }
     }
     live.engineSessionId = id;
     this.events.onEngineSessionId(sessionId, id, previousEngineId);

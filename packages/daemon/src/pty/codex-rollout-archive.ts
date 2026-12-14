@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { LOOM_HOME } from "../paths.js";
 import { realCodexHome } from "./codex-doctrine.js";
+import { rolloutFileNamesConversation } from "./engine-session-id.js";
 
 /**
  * Card `b8124a1f` bounds the otherwise-unbounded `~/.codex/sessions` corpus by MOVING old rollout
@@ -193,7 +194,8 @@ export function archiveOldCodexRollouts(deps: CodexRolloutArchiveDeps = {}): Cod
   return result;
 }
 
-/** Walk one `YYYY/MM/DD`-shaped root looking for a `.jsonl` file whose name contains `conversationId`.
+/** Walk one `YYYY/MM/DD`-shaped root looking for the rollout file whose name ends in `-<conversationId>.jsonl`
+ *  (full-UUID ids only, exact suffix — never a substring).
  *  Duplicates `codex-transcript.ts#scanForConversationId`'s own tree-walk shape rather than importing it
  *  — that file already imports {@link codexRolloutArchiveRoot} from here, so the reverse import would be
  *  circular. Returns both the absolute path and its `YYYY/MM/DD/<file>` path relative to `root`, since
@@ -212,7 +214,7 @@ function findRolloutByConversationId(root: string, conversationId: string): { fu
           const dayDir = path.join(monthDir, day);
           let files: string[];
           try { files = fs.readdirSync(dayDir); } catch { continue; }
-          const hit = files.find((f) => f.endsWith(".jsonl") && f.includes(conversationId));
+          const hit = files.find((f) => rolloutFileNamesConversation(f, conversationId));
           if (hit) return { full: path.join(dayDir, hit), rel: path.join(year, month, day, hit) };
         }
       }
@@ -263,7 +265,7 @@ function restoreFromArchive(archivedFull: string, archivedRel: string, sessionsR
  *  (card `7306e109` round 2 item 2; see scenario (e) in `test/codex-rollout-archive.mjs`). */
 function hintNamesConversation(hintPath: string, conversationId: string): boolean {
   const base = path.basename(hintPath);
-  return base.endsWith(".jsonl") && base.includes(conversationId);
+  return rolloutFileNamesConversation(base, conversationId);
 }
 
 /** An archive-root hint must resolve to exactly the `YYYY/MM/DD/<file>` depth (4 segments) this function

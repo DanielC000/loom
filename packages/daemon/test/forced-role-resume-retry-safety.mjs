@@ -82,7 +82,8 @@ const svc = new SessionService(db, host, new OrchestrationControl());
 const optsFor = (sid) => host.spawned.filter((o) => o.sessionId === sid).pop();
 const forcedEvent = (workerSessionId) => db.listEvents(workerSessionId).find((e) => e.kind === "harness_role_forced_claude" && e.workerSessionId === workerSessionId);
 
-const codexConversationId = "window1-codex-conversation-id";
+// Card 081a51d2: a codex rollout lookup requires a FULL-UUID id (exact `-<uuid>.jsonl` suffix).
+const codexConversationId = "c0000002-0000-4000-8000-000000000002";
 const resumeRow = (id, extra = {}) => db.insertSession({
   id, projectId: "pX", agentId: "aForResume", engineSessionId: codexConversationId, title: null, cwd: repo,
   processState: "exited", resumability: "resumable", busy: false, createdAt: now, lastActivity: now,
