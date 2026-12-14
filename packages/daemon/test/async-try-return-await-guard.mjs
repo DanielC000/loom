@@ -1,18 +1,18 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (LOOM_TEST=1) — compile-only check, no Db/daemon used
-// STANDING GUARD (card 23424734, from aa228981's Code Review): in src/gateway/** and src/mcp/**, an `async`
+// STANDING GUARD (card 23424734, from aa228981's Code Review; scope widened to all of src/** by card 403047bf): in src/**, an `async`
 // function must not `return <promise>` (without `await`) inside the `try` of a try-WITH-catch — the rejection
 // escapes the catch and a 409/404 mapping silently becomes a 500. Type-aware (TypeScript compiler API); the
 // checker lives in _unawaited-promise-return.mjs. It reads real src TYPES, so it needs `@loom/shared` built.
 //
 // 0 real hits is the steady state, so a broken checker would pass vacuously. Controls (all must hold):
 //   (1) RED: aa228981's pre-fix shape (f801777dc minus the `await`) is flagged, through the SAME function;
-//   (2) POSITIVE on the real tree: with the FastifyReply exclusion OFF (a parameter) the real gateway/mcp tree
+//   (2) POSITIVE on the real tree: with the FastifyReply exclusion OFF (a parameter) the real src tree
 //       reports > 0 hits (every `return reply.send(..)`), proving types resolve against the real program;
 //   (3) NEGATIVES: `return await`, a sync callee, try/finally-without-catch, a return inside the catch block and
 //       a return inside a nested function are NOT flagged; FastifyReply is excluded by type identity.
 // Run: node packages/daemon/test/async-try-return-await-guard.mjs (no dist needed; `@loom/shared` must be built)
 import path from "node:path";
-import { buildProgram, findUnawaitedPromiseReturns, ENFORCED_SCOPE, ALL_SRC_SCOPE, DAEMON_DIR } from "./_unawaited-promise-return.mjs";
+import { buildProgram, findUnawaitedPromiseReturns, ENFORCED_SCOPE, DAEMON_DIR } from "./_unawaited-promise-return.mjs";
 
 let fails = 0;
 const ok = (c, m) => { if (c) console.log("  ok  " + m); else { fails++; console.error("  FAIL " + m); } };
@@ -86,18 +86,12 @@ ok(!red.some((h) => /reply\.code\(201\)/.test(h.text)), "with it on, it is not")
 
 console.log("(2) POSITIVE control on the real tree");
 const real = findUnawaitedPromiseReturns(program, { inScope: (r) => ENFORCED_SCOPE(r) && r !== FIXTURE_REL, excludeFastifyReply: false });
-ok(real.length > 0 && real.every((h) => /reply/.test(h.text)), `FastifyReply exclusion off: ${real.length} real-tree hits, all \`reply\` returns (non-zero proves types resolve)`);
+ok(real.length > 0 && real.every((h) => /reply/.test(h.text)), `FastifyReply exclusion off: ${real.length} real-tree (all src/**) hits, all \`reply\` returns (non-zero proves types resolve)`);
 
-console.log("ENFORCED — real src/gateway/** + src/mcp/**");
+console.log("ENFORCED — real src/** (all of packages/daemon/src)");
 const enforced = findUnawaitedPromiseReturns(program, { inScope: (r) => ENFORCED_SCOPE(r) && r !== FIXTURE_REL });
 for (const h of enforced) console.error(`  HIT ${h.file}:${h.line}: ${h.text}`);
 ok(enforced.length === 0, `no un-awaited promise returned inside a try-with-catch in an async function (got ${enforced.length}); fix: \`return await <call>\``);
-
-if (process.argv.includes("--report-all-src")) {
-  const all = findUnawaitedPromiseReturns(program, { inScope: (r) => ALL_SRC_SCOPE(r) && r !== FIXTURE_REL });
-  console.log(`REPORT-ONLY all of src/** (FastifyReply excluded): ${all.length} hit(s)`);
-  for (const h of all) console.log(`  ${h.file}:${h.line}: ${h.text}`);
-}
 
 if (fails) { console.error(`\n${fails} FAILED`); process.exit(1); }
 console.log("\nall ok");

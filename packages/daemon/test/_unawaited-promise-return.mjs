@@ -103,5 +103,4 @@ export function findUnawaitedPromiseReturns(program, { inScope, excludeFastifyRe
   return hits;
 }
 
-export const ENFORCED_SCOPE = (rel) => /^src\/(?:gateway|mcp)\//.test(rel);
-export const ALL_SRC_SCOPE = (rel) => rel.startsWith("src/");
+export const ENFORCED_SCOPE = (rel) => rel.startsWith("src/");

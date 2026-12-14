@@ -15,7 +15,7 @@ inside an `async` handler. A bare `return <promise>` hands the caller a promise 
 
 ## What the guard does
 
-`packages/daemon/test/async-try-return-await-guard.mjs` (checker: `_unawaited-promise-return.mjs`) builds a TypeScript `Program` over the daemon's own `tsconfig.json` and flags, in `src/gateway/**` and `src/mcp/**`, any `return <expr>` that is directly inside the `try` block of a try-WITH-catch, in an `async` function, where `<expr>`'s type (or any union member) has a `then` member and the return is not `return await`. try/finally-without-catch, returns inside the catch block, and returns inside a nested function are deliberately not flagged (different hazards, out of the card's scope).
+`packages/daemon/test/async-try-return-await-guard.mjs` (checker: `_unawaited-promise-return.mjs`) builds a TypeScript `Program` over the daemon's own `tsconfig.json` and flags, in all of `src/**` (widened from `gateway/**` + `mcp/**` by card 403047bf, once the one site outside them — `git/worktrees.ts` `readHeadSha` — was fixed with `return await`; the old report-only `--report-all-src` flag was removed because it became identical to the enforced scope), any `return <expr>` that is directly inside the `try` block of a try-WITH-catch, in an `async` function, where `<expr>`'s type (or any union member) has a `then` member and the return is not `return await`. try/finally-without-catch, returns inside the catch block, and returns inside a nested function are deliberately not flagged (different hazards, out of the card's scope).
 
 ## Options compared (measured on main `b392d9097`)
 
@@ -32,7 +32,7 @@ inside an `async` handler. A bare `return <promise>` hands the caller a promise 
 ## Controls (the expected steady state is 0 hits, so a broken checker would pass vacuously)
 
 1. RED fixture: aa228981's pre-fix shape (f801777dc minus the `await`) is type-checked in memory through the SAME exported function and must be flagged.
-2. Positive control on the real tree: with the FastifyReply exclusion off (a parameter, not a code edit) the real gateway/mcp tree must report > 0 hits (23 today), proving types resolve against the real program.
+2. Positive control on the real tree: with the FastifyReply exclusion off (a parameter, not a code edit) the real `src/**` tree must report > 0 hits (23 today), proving types resolve against the real program.
 3. Negatives: `return await`, sync callee, try/finally, return in the catch block, return in a nested function, and a FastifyReply return (exclusion on) are not flagged.
 4. `buildProgram` throws if `@loom/shared` does not resolve (unresolved imports type as `any` and would make the check vacuous) or the tsconfig is unreadable — it fails loudly instead of passing.
 
@@ -45,5 +45,5 @@ NOT in `CHANGED_TS_TEXT_SCANNER_REPO_PATHS`: that list's criterion is a RAW, UNS
 - Do not replace this with a text scanner or an eslint rule without re-measuring: the text form is 162 sites of noise, eslint adds two dependency trees for one rule.
 - Do not exclude FastifyReply by matching `reply.` text or by method name; keep it by symbol identity.
 - Do not drop the positive control (exclusion off must be non-zero) or the RED fixture: with 0 real hits they are the only proof the checker works.
-- Do not widen enforcement to all of `src/**` silently: a report-only run over all `src/**` finds one site (`git/worktrees.ts` `readHeadSha`: `return readRefSha(...)` inside a try/catch), pending an owner decision.
+- Do not narrow enforcement back to `gateway/**` + `mcp/**`: it covers all of `src/**` since card 403047bf (the only outside site, `readHeadSha`, is fixed; `readRefSha` cannot reject today, so the fix is defensive).
 - Do not flag `return <promise>` in try/finally or outside a try: different hazards.

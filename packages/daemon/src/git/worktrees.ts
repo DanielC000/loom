@@ -9162,7 +9162,7 @@ async function readHeadSha(repoPath: string): Promise<string | null> {
     const dirs = await resolveGitDirs(repoPath);
     if (!dirs) return null;
     const head = (await fs.promises.readFile(path.join(dirs.privateDir, "HEAD"), "utf8")).trim();
-    if (head.startsWith("ref:")) return readRefSha(dirs.commonDir, head.slice(4).trim());
+    if (head.startsWith("ref:")) return await readRefSha(dirs.commonDir, head.slice(4).trim());
     return head || null; // detached HEAD: a raw sha
   } catch {
     return null;
