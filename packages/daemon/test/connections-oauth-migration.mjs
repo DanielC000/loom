@@ -29,6 +29,9 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
 const tmpHome = path.join(os.tmpdir(), `loom-connections-oauth-migration-${Date.now()}-${process.pid}`);
 fs.mkdirSync(path.join(tmpHome, "logs"), { recursive: true });
 process.env.LOOM_HOME = tmpHome;
+// encrypt refuses to mint a key while sealed rows exist (the synthesized legacy row below), so a key is provisioned up front.
+fs.mkdirSync(tmpHome, { recursive: true });
+fs.writeFileSync(path.join(tmpHome, "secret.key"), Buffer.alloc(32, 7), { mode: 0o600 });
 
 const { requireHermeticEnv } = await import("./_guard.mjs");
 requireHermeticEnv();

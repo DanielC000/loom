@@ -148,6 +148,18 @@ class SeamHost extends PtyHost {
   sweepOrphanedDescendants(_rootPid) {}
   reapExitedDescendants(_rootPid) {} async probeRootSurvival(_rootPid, _sessionId) { return { foundAlive: false, identityConfirmed: false, enumerationFailed: false }; }
   async captureRootCreationRow(_pid) { return null; }
+  // Deterministic seam for section D's mid-recycle window. A recycle's predecessor-death verify is the last
+  // await between the predecessor's hard stop (inside the drain-suppressed window) and the successor insert.
+  // `verifyEntered` is called when a recycle reaches it, and while `verifyHold` is a pending promise it parks
+  // there — so the test, not wall-clock timing or microtask order, decides when the suppressed window is open
+  // and for how long.
+  verifyHold = null;
+  verifyEntered = null;
+  async verifyRootDeadOrForceKill(...args) {
+    if (this.verifyEntered) this.verifyEntered();
+    if (this.verifyHold) await this.verifyHold;
+    return super.verifyRootDeadOrForceKill(...args);
+  }
   spawnedPrompts = new Map(); // sessionId -> the FULL startupPrompt handed to spawn() — for the full-kickoff assertion (8)
   enqueueLog = []; // {sessionId, text} for every enqueueStdin call — for the autofire-failure notification assertion
   createPty() {
@@ -582,10 +594,17 @@ try {
     const rejD2 = await callD("worker_spawn", { taskId: taskD[2], agentId: "agentDevD", kickoffPrompt: "GO D2 — should survive the recycle window, then auto-fire" });
     check("(18 setup) taskD2 cap-queued", !!rejD2.capQueued);
 
+    let releaseVerify;
+    let verifyEnteredSignal;
+    host.verifyHold = new Promise((r) => { releaseVerify = r; });
+    const verifyEntered = new Promise((r) => { verifyEnteredSignal = r; });
+    host.verifyEntered = verifyEnteredSignal;
     const recyclePromise = svc.recycleWorker("mgr3", spawnD1.workerSessionId, "recycle — testing the drain-suppression guard");
-    // By the time the line above returns a Promise, recycleWorker's SYNCHRONOUS prefix (including
-    // suppressCapQueueDrain) has already run — JS executes an async function's body synchronously up to
-    // its first internal `await` before handing back a pending Promise. Suppression is active NOW.
+    // recycleWorker has an await BEFORE suppressCapQueueDrain (the current-plan read), so suppression is NOT
+    // active when the call above returns. A drain in that earlier window is harmless (the predecessor is still
+    // live and counted — no slot is being re-claimed yet); the guard under test only covers the window AFTER the
+    // predecessor's hard stop. Wait until the recycle is parked inside that window, then free the slot.
+    await verifyEntered;
     await retireAndDrainD(spawnD4.workerSessionId); // an UNRELATED worker frees a slot WHILE mgr3 is suppressed
     const listMid = await callD("worker_list");
     check("(18) D2 stays cap-queued mid-recycle even though D4 just freed a slot (suppression holds)",
@@ -593,6 +612,7 @@ try {
     check("(18) no overshoot mid-recycle — never more live workers than the cap (2) allows",
       listMid.filter((w) => w.processState === "live").length <= 2);
 
+    releaseVerify(); host.verifyHold = null; host.verifyEntered = null; // close the held window: the recycle may now insert its successor
     await recyclePromise; // recycleWorker's own finally unsuppresses + fires a fire-and-forget catch-up drain
     // Real-worktree-spawn-live poll — same flake surface as rate-limit-clear-cap-queue-drain.mjs's taskB/
     // taskD polls (card f11f3aae, 2026-07-25: cap=2 merge-gate contention exceeded the old 1000ms default).

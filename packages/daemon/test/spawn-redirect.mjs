@@ -38,6 +38,8 @@ fs.mkdirSync(path.join(tmpHome, "logs"), { recursive: true });
 process.env.LOOM_HOME = tmpHome;
 const sandboxHome = path.join(tmpHome, "home");
 fs.mkdirSync(sandboxHome, { recursive: true });
+// encrypt refuses to mint a key while sealed rows exist (the placeholder-ciphertext connection below), so a key is provisioned up front.
+fs.writeFileSync(path.join(tmpHome, "secret.key"), Buffer.alloc(32, 7), { mode: 0o600 });
 process.env.USERPROFILE = sandboxHome; // Windows: os.homedir() reads USERPROFILE
 process.env.HOME = sandboxHome;        // POSIX: os.homedir() reads HOME
 

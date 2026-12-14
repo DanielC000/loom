@@ -538,7 +538,9 @@ try {
         },
       },
     );
-    check("(SWAP) a file swapped for a different inode between resolve and its own copy is refused", swapResult.ok === false && /file changed after validation/.test(swapResult.error));
+    const swapRefused = swapResult.ok === false && /file changed after validation/.test(swapResult.error);
+    if (!swapRefused) console.log(`(SWAP) diagnostic — unexpected result: ${JSON.stringify(swapResult).slice(0, 400)}`); // names the cause if this ever fails under load
+    check("(SWAP) a file swapped for a different inode between resolve and its own copy is refused", swapRefused);
     check("(SWAP) nothing partial (incl. the FIRST, already-valid attachment) survives — the whole store dir is removed", !fs.existsSync(questionAttachmentDir(qIdSwap)));
 
     // ===== (MIN4) sanitizeBasename strips win32-illegal/ADS characters — unit-tested directly (a pure

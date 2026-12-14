@@ -93,17 +93,26 @@ const gAlpha = ["a", "B", "/", "*", "?", "."];
 const tAlpha = ["a", "b", "A", "/", ".", "\n"];
 const gen = (alpha, max) => { let out = [""]; let layer = [""]; for (let l = 0; l < max; l++) { layer = layer.flatMap((s) => alpha.map((c) => s + c)); out = out.concat(layer); } return out; };
 const globs = gen(gAlpha, 5); const tokens = gen(tAlpha, 5);
+// Cost: the full 9331 x 9331 cross product is ~87M pairs x 4 matcher calls (~135 s). The one block skipped is
+// length-5 globs x length-5 tokens (60M of the 87M pairs): every glob construct (`*`, `**`, `?`, `/`, literals,
+// `**/` runs) is already exercised against every token of length <= 4, and every glob of length <= 4 against every
+// token of length <= 5. Measured: this reduced sweep still reports ~190k diffs against each of two mutated oracles
+// (`*` -> `.*`, `?` -> `.`) and 0 against the real one.
+const shortTokens = tokens.filter((t) => t.length <= 4);
+let pairs = 0;
 let diffs = 0; let ciDiffs = 0; let first = null; let ciFirst = null;
 for (const g of globs) {
   const re = oldRe(g); const reI = new RegExp(re.source, "i");
   const m = compileGlob(g); const mI = compileGlob(g, { ignoreCase: true });
-  for (const t of tokens) {
+  const ts = g.length === 5 ? shortTokens : tokens;
+  pairs += ts.length;
+  for (const t of ts) {
     if (re.test(t) !== m(t)) { diffs++; first ??= [g, t]; }
     if (reI.test(t) !== mI(t)) { ciDiffs++; ciFirst ??= [g, t]; }
   }
 }
-check(`differential vs old regex: ${globs.length} globs x ${tokens.length} tokens, ${diffs} diffs${first ? ` (first ${JSON.stringify(first)})` : ""}`, diffs === 0);
-check(`differential vs old regex /i: ${globs.length} globs x ${tokens.length} tokens, ${ciDiffs} diffs${ciFirst ? ` (first ${JSON.stringify(ciFirst)})` : ""}`, ciDiffs === 0);
+check(`differential vs old regex: ${globs.length} globs, ${pairs} pairs, ${diffs} diffs${first ? ` (first ${JSON.stringify(first)})` : ""}`, diffs === 0 && pairs > 25_000_000);
+check(`differential vs old regex /i: ${globs.length} globs, ${pairs} pairs, ${ciDiffs} diffs${ciFirst ? ` (first ${JSON.stringify(ciFirst)})` : ""}`, ciDiffs === 0 && pairs > 25_000_000);
 // /i case folding edge characters (long-s, Kelvin sign, dotless i, sharp s, final sigma, Turkish dotted I)
 const edge = ["s", "ſ", "k", "K", "K", "i", "I", "ı", "İ", "ß", "σ", "ς", "Σ", "é", "É", "a", "A"];
 let edgeDiffs = 0; let edgeFirst = null;
