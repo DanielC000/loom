@@ -1572,6 +1572,13 @@ export interface ResolvedConfig {
    */
   usageSampleRetentionDays: number;
   /**
+   * Per-session on-disk artifact retention (days): an idle session's `<LOOM_HOME>/logs/<id>.log[.1]` and
+   * `<LOOM_HOME>/tmp/scratch/<id>/` are reclaimed once the session is this old (see
+   * `sessions/session-files-gc.ts`). DAEMON-GLOBAL + HUMAN-only (not in ProjectConfigOverride, absent from
+   * the agent-facing validators). `0` disables the age arm entirely. Default 30.
+   */
+  sessionFileRetentionDays: number;
+  /**
    * Sweep G6: poll cadence (ms) for the daemon's periodic npm-registry "update available" check
    * (`UpdateCheckWatcher`, update/check.ts). DAEMON-GLOBAL + HUMAN-only, like `usageSampleIntervalMs`
    * above (not in ProjectConfigOverride). Precedence: platform override ?? LOOM_UPDATE_CHECK_INTERVAL_MS
@@ -1836,6 +1843,8 @@ export interface PlatformConfigOverride {
   /** Sweep G5 (fixes a doc/code mismatch): see ResolvedConfig.usageSampleRetentionDays. Same daemon-
    *  global, boot-bound, previously-unconsulted-despite-its-doc shape as usageSampleIntervalMs above. */
   usageSampleRetentionDays?: number;
+  /** See ResolvedConfig.sessionFileRetentionDays. Daemon-global, human-only; 0 disables. */
+  sessionFileRetentionDays?: number;
   /**
    * Sweep G6: see UpdateCheckWatcher / update/check.ts's DEFAULT_INTERVAL_MS. Daemon-GLOBAL poll cadence
    * for the npm-registry "update available" check, no per-project layer. Also has an env layer
@@ -1883,7 +1892,7 @@ type NullableFields<T> = { [K in keyof T]?: T[K] | null };
  */
 export type PlatformConfigPatch = Omit<
   PlatformConfigOverride,
-  "rateLimit" | "watchers" | "timeouts" | "backup" | "gateRetry" | "harness" | "remoteAccess" | "coalesceAgentMessages" | "schedulerEnabled" | "maxConcurrentGates" | "maxConcurrentManagers" | "maxConcurrentAuditors" | "usageSampleIntervalMs" | "usageSampleRetentionDays" | "updateCheckIntervalMs" | "mutedBrowserNotifications" | "sharedVaultRoots"
+  "rateLimit" | "watchers" | "timeouts" | "backup" | "gateRetry" | "harness" | "remoteAccess" | "coalesceAgentMessages" | "schedulerEnabled" | "maxConcurrentGates" | "maxConcurrentManagers" | "maxConcurrentAuditors" | "usageSampleIntervalMs" | "usageSampleRetentionDays" | "sessionFileRetentionDays" | "updateCheckIntervalMs" | "mutedBrowserNotifications" | "sharedVaultRoots"
 > & {
   rateLimit?: NullableFields<RateLimitConfig> | null;
   watchers?: NullableFields<WatcherConfig> | null;
@@ -1902,6 +1911,7 @@ export type PlatformConfigPatch = Omit<
   maxConcurrentAuditors?: number | null;
   usageSampleIntervalMs?: number | null;
   usageSampleRetentionDays?: number | null;
+  sessionFileRetentionDays?: number | null;
   updateCheckIntervalMs?: number | null;
   /** Card 51a80b4d. Nullable like the toggles above — the Settings panel's "nothing muted" state sends
    *  the clear sentinel rather than an empty array, so an all-on config leaves no stored key behind at
@@ -2021,6 +2031,7 @@ export const PLATFORM_DEFAULTS: ResolvedConfig = {
   // Session-usage telemetry (epic c9924bcd): daemon-global sampler cadence (5m) + sample retention (90d).
   usageSampleIntervalMs: 300000,
   usageSampleRetentionDays: 90,
+  sessionFileRetentionDays: 30,
   updateCheckIntervalMs: 21600000, // 6h — matches update/check.ts's DEFAULT_INTERVAL_MS (zero behavior change)
 };
 
@@ -2518,6 +2529,7 @@ export function resolveConfig(
     // maxConcurrentManagers fast-path fix above.
     base.usageSampleIntervalMs = platformOverride?.usageSampleIntervalMs ?? d.usageSampleIntervalMs;
     base.usageSampleRetentionDays = platformOverride?.usageSampleRetentionDays ?? d.usageSampleRetentionDays;
+    base.sessionFileRetentionDays = platformOverride?.sessionFileRetentionDays ?? d.sessionFileRetentionDays;
     // Sweep G6: update-check poll cadence, daemon-GLOBAL with an env layer (mirrors backup.intervalMinutes).
     base.updateCheckIntervalMs = platformOverride?.updateCheckIntervalMs ?? envUpdateCheckIntervalMs() ?? d.updateCheckIntervalMs;
     // obsidian defaults OFF on this fast path → obsidianSessionEnv({autoStart:false}) is {} → base.sessionEnv
@@ -2712,6 +2724,7 @@ export function resolveConfig(
     // ProjectConfigOverride, so an agent override can't reach them.
     usageSampleIntervalMs: platformOverride?.usageSampleIntervalMs ?? d.usageSampleIntervalMs,
     usageSampleRetentionDays: platformOverride?.usageSampleRetentionDays ?? d.usageSampleRetentionDays,
+    sessionFileRetentionDays: platformOverride?.sessionFileRetentionDays ?? d.sessionFileRetentionDays,
     // Sweep G6: update-check poll cadence, daemon-global with an env layer (mirrors backup.intervalMinutes
     // above). `??` so an explicit 0 from the override would be preserved, though the validator's 1h floor
     // makes that unreachable via the human PATCH path in practice.

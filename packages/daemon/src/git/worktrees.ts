@@ -1847,7 +1847,7 @@ function defaultSpawnRemoveChild(target: string): ChildProcess {
 /** Force-kill the removal child. `taskkill /T /F` on win32 additionally kills the process TREE (belt-
  *  and-suspenders in case the platform command ever spawns a subprocess); `SIGKILL` on posix cannot be
  *  caught/ignored, so both give an unconditional, immediate OS-level termination. */
-function killRemoveChild(child: ChildProcess): void {
+export function killRemoveChild(child: ChildProcess): void {
   if (process.platform === "win32" && child.pid) {
     try { spawn("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" }); } catch { /* best effort */ }
   }

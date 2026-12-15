@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Db } from "../db.js";
-import type { Session } from "@loom/shared";
+import { isStandingRole, type Session } from "@loom/shared";
 import { SCRATCH_ROOT_DIR } from "../paths.js";
 import { killableRemoveDir, raceRemoval, type RemoveDirResult } from "../git/worktrees.js";
 import { listAllTranscriptIds } from "../pty/claude-transcript.js";
@@ -64,6 +64,18 @@ const SCRATCH_GC_REMOVE_TIMEOUT_MS = 15_000;
  */
 export const SCRATCH_ROOT_WARN_BYTES = 1 * 1024 * 1024 * 1024;
 
+/**
+ * @decision 7fa86dc2 — daemon-lifetime set of paths whose removal wedged (timeout/kill). Never retried in this process (bd9fc808); a restart clears it.
+ *
+ * Shared by the scratch sweep and the per-session log sweep (`session-files-gc.ts`). Keys are lower-cased on win32.
+ */
+const wedgedSessionFilePaths = new Set<string>();
+const wedgedKey = (p: string): string => (process.platform === "win32" ? path.resolve(p).toLowerCase() : path.resolve(p));
+export function markSessionFilePathWedged(p: string): void { wedgedSessionFilePaths.add(wedgedKey(p)); }
+export function isSessionFilePathWedged(p: string): boolean { return wedgedSessionFilePaths.has(wedgedKey(p)); }
+/** TEST SEAM — production never calls this. */
+export function __resetWedgedSessionFilePathsForTest(): void { wedgedSessionFilePaths.clear(); }
+
 /** Injectable seam mirroring `runs/snapshot.ts`'s `RunSnapshotRemoveDeps` — lets a test simulate a wedged
  *  (never-settling) removal, freeze "now", or substitute the live-transcript-id set without touching the
  *  real `~/.claude/projects`. Real callers (the boot hook) never pass any of these. */
@@ -84,14 +96,34 @@ export interface ScratchGcDeps {
    *  needs this separate per-session check rather than folding into the claude bulk set (card cb8b7eff).
    *  A test injects a fixed function instead of touching a real `~/.codex/sessions` tree. */
   codexTranscriptExists?: (cwd: string, engineSessionId: string) => boolean;
+  /**
+   * @decision 7fa86dc2 — age arm: scoped reversal of 9775559c's "resumable dirs are kept"; never a standing role, protected or live session.
+   *
+   * Idle ≥ `retentionMs` is reaped even if its transcript still exists. Absent = the transcript-gone arm only, byte-identical.
+   */
+  ageArm?: { retentionMs: number; protectedIds: ReadonlySet<string> };
+  /** A live pty overrides a stale `exited` row. Consulted unconditionally before EVERY delete (both arms); unset = no pty is alive (tests / legacy callers). */
+  isPtyAlive?: (sessionId: string) => boolean;
+  /** Skip the transcript-gone arm (it needs a synchronous `~/.claude/projects` scan — the periodic tick runs it only occasionally). */
+  skipTranscriptArm?: boolean;
+  /** Per-pass cap on dirs removed; the remainder waits for the next tick. Unset = unbounded (legacy boot behaviour). */
+  maxDirs?: number;
 }
 
 export interface ScratchGcResult {
   /** v4-uuid-shaped direct children of the scratch root that were considered at all. */
   scanned: number;
-  /** Dir names actually removed. */
+  /** Dir names actually removed (both arms; {@link reapedByAge} is the age-arm subset). */
   reaped: string[];
-  /** Dir names whose removal was attempted but genuinely wedged (killed, left for the next boot sweep). */
+  /** Subset of {@link reaped} removed by the age arm (the transcript was still present). */
+  reapedByAge: string[];
+  /** Candidates skipped because the row/pty turned live between selection and delete. */
+  skippedLive: number;
+  /** Candidates left for the next pass by `maxDirs`. */
+  deferredByCap: number;
+  /** Candidates skipped because an earlier pass of THIS process already wedged on them (never retried in-process). */
+  skippedWedged: number;
+  /** Dir names whose removal was attempted but genuinely wedged (killed or failed; a killed one is never retried in this process). */
   wedged: string[];
 }
 
@@ -144,21 +176,22 @@ async function withBoundedConcurrency<T>(items: T[], limit: number, worker: (ite
 }
 
 /**
- * Boot-only, fire-and-forget sweep of `SCRATCH_ROOT_DIR` — remove a session's scratch dir iff it can no
- * longer be resumed AND is past a grace period, re-verified live rather than trusted from a cached column
- * (see this file's header doc). Never called synchronously on any hot path (the predicate needs a DB read
- * PLUS a directory scan — far too heavy for `createPty`'s synchronous spawn path); wired in alongside
- * `reconcileRunsOnBoot`'s own `sweepAllRunSnapshots` call (`sessions/service.ts`), same fire-and-forget
- * shape. Best-effort and NEVER throws for an individual entry — a wedged removal is simply left on disk
- * for the next boot's sweep (`killableRemoveDir` + `raceRemoval`, fail-SAFE — never a retrying `fs.rm`;
- * see `git/worktrees.ts`'s own doc on why a retry loop over a hung removal leaked the whole daemon once
- * already, card 26c661cd/bd9fc808).
+ * Sweep of `SCRATCH_ROOT_DIR` — remove a session's scratch dir iff it can no longer be resumed AND is past
+ * a grace period (the transcript-gone arm), re-verified live rather than trusted from a cached column (see
+ * this file's header doc); plus, when `deps.ageArm` is set, the age arm (card 7fa86dc2). Never called
+ * synchronously on any hot path (the predicate needs a DB read PLUS a directory scan — far too heavy for
+ * `createPty`'s synchronous spawn path). Driven by `SessionService.sweepSessionFilesOnce` (the worktree-GC
+ * tick, and once when that sweeper arms after boot reconcile; a sweeper interval ≤ 0 disables both, which
+ * only tests use). Best-effort and NEVER throws for an individual entry — a wedged removal is left on disk
+ * and never retried in this process (`killableRemoveDir` + `raceRemoval`, fail-SAFE — never a retrying
+ * `fs.rm`; see `git/worktrees.ts`'s own doc on why a retry loop over a hung removal leaked the whole daemon
+ * once already, card 26c661cd/bd9fc808).
  *
  * THE APPROVED PREDICATE (card 9775559c) — reap a scratch dir iff, ALL of:
  *   1. its name is a v4-UUID (a direct child of the root that isn't is untouched by construction — this
  *      DELIBERATELY excludes the 2 no-DB-row test-fixture dirs some daemon tests still leak into the real
  *      scratch root, and the 9 agent-written loose root files; neither is reachable by a session-id-keyed
- *      sweep, and a test fixture could be mid-write during a boot sweep on a host also running tests);
+ *      sweep, and a test fixture could be mid-write during a sweep on a host also running tests);
  *   2-5. {@link classifyScratchDirResumability} returns `"unresumable"` — card 0e701396 factored these
  *      four checks (DB row exists / not `live`/`starting` / `engineSessionId` set / not still resumable
  *      per its own harness's liveness source) out of this loop into that one pure, non-deleting function,
@@ -170,7 +203,7 @@ async function withBoundedConcurrency<T>(items: T[], limit: number, worker: (ite
  *      raw age instead and lets a human compare it against the grace period themselves.
  */
 export async function sweepUnresumableScratchDirs(db: Db, deps: ScratchGcDeps = {}): Promise<ScratchGcResult> {
-  const result: ScratchGcResult = { scanned: 0, reaped: [], wedged: [] };
+  const result: ScratchGcResult = { scanned: 0, reaped: [], reapedByAge: [], skippedLive: 0, deferredByCap: 0, skippedWedged: 0, wedged: [] };
   let entries: fs.Dirent[];
   try {
     entries = fs.readdirSync(SCRATCH_ROOT_DIR, { withFileTypes: true });
@@ -179,43 +212,78 @@ export async function sweepUnresumableScratchDirs(db: Db, deps: ScratchGcDeps = 
   }
 
   const nowMs = deps.nowMs ?? Date.now();
-  const liveTranscriptIds = deps.transcriptIds ?? listAllTranscriptIds();
+  // Lazy: the transcript scan is a synchronous `~/.claude/projects` walk, so an age-arm candidate (or a
+  // skipTranscriptArm pass) never pays for it.
+  let liveTranscriptIdsMemo: Set<string> | undefined = deps.transcriptIds;
+  const liveTranscriptIds = (): Set<string> => (liveTranscriptIdsMemo ??= listAllTranscriptIds());
   const codexTranscriptExists = deps.codexTranscriptExists ?? ((cwd, id) => engineTranscriptExists(cwd, id, "codex"));
   const timeoutMs = deps.timeoutMs ?? SCRATCH_GC_REMOVE_TIMEOUT_MS;
   const removeDir = deps.removeDir ?? ((p, ms) => killableRemoveDir(p, ms));
+  const ageArm = deps.ageArm && deps.ageArm.retentionMs > 0 ? deps.ageArm : undefined;
+  const isPtyAlive = deps.isPtyAlive ?? (() => false);
 
-  const candidates: string[] = [];
+  const candidates: { name: string; byAge: boolean }[] = [];
   for (const entry of entries) {
     if (!entry.isDirectory() || !V4_UUID_RE.test(entry.name)) continue; // scope: non-uuid entries + loose root files untouched
     result.scanned++;
+    if (isSessionFilePathWedged(path.join(SCRATCH_ROOT_DIR, entry.name))) { result.skippedWedged++; continue; }
+
+    // @decision 7fa86dc2 — age arm first (no transcript lookup): row exists, `exited` (anything else counts as live, as in the worktree sweep),
+    // not protected / pty-alive, a non-null non-standing role (plain role:null sessions are the owner's own terminals), idle ≥ retention.
+    if (ageArm) {
+      const row = db.getSession(entry.name);
+      if (row && row.processState === "exited"
+        && !ageArm.protectedIds.has(entry.name) && !isPtyAlive(entry.name) && !!row.role && !isStandingRole(row.role)) {
+        const lastMs = Date.parse(row.lastActivity);
+        if (Number.isFinite(lastMs) && nowMs - lastMs >= ageArm.retentionMs) {
+          candidates.push({ name: entry.name, byAge: true });
+          continue;
+        }
+      }
+    }
+    if (deps.skipTranscriptArm) continue;
 
     // Card 0e701396 — predicates 2-5 now live in classifyScratchDirResumability (this file), shared with
     // scratch-largest-dirs.ts's reporter; only a classification of "unresumable" is a deletion candidate
     // at all (every other label is exactly the same `continue` this loop always did, just named).
-    const classification = classifyScratchDirResumability(db, entry.name, { transcriptIds: liveTranscriptIds, codexTranscriptExists });
+    const classification = classifyScratchDirResumability(db, entry.name, { transcriptIds: liveTranscriptIds(), codexTranscriptExists });
     if (classification.status !== "unresumable") continue;
     const row = classification.row!; // "unresumable" always carries a row (predicate 2 already passed)
     const lastActivityMs = Date.parse(row.lastActivity);
     if (Number.isNaN(lastActivityMs) || nowMs - lastActivityMs < SCRATCH_GC_GRACE_MS) continue; // predicate 6
 
-    candidates.push(entry.name);
+    candidates.push({ name: entry.name, byAge: false });
   }
 
-  await withBoundedConcurrency(candidates, SCRATCH_GC_CONCURRENCY, async (name) => {
+  const cap = deps.maxDirs ?? Infinity;
+  const batch = candidates.slice(0, cap);
+  result.deferredByCap = candidates.length - batch.length;
+
+  await withBoundedConcurrency(batch, SCRATCH_GC_CONCURRENCY, async ({ name, byAge }) => {
+    // @decision 7fa86dc2 — re-check liveness IMMEDIATELY before the delete (selection above may be many awaits old).
+    const fresh = db.getSession(name);
+    const notReapable = !fresh || fresh.processState === "live" || fresh.processState === "starting"
+      || (byAge && fresh.processState !== "exited") || isPtyAlive(name);
+    if (notReapable) {
+      result.skippedLive++;
+      return;
+    }
     const target = path.join(SCRATCH_ROOT_DIR, name);
     const raceOutcome = await raceRemoval(removeDir(target, timeoutMs), timeoutMs);
     const removed = raceOutcome.kind === "result" && raceOutcome.result.removed;
     if (removed) {
       result.reaped.push(name);
+      if (byAge) result.reapedByAge.push(name);
     } else {
       result.wedged.push(name);
+      if (raceOutcome.kind === "timeout" || (raceOutcome.kind === "result" && raceOutcome.result.killed)) markSessionFilePathWedged(target);
       // card c2fc8d84: a "rejected" (never-started) removeDir — e.g. killableRemoveDir's own spawnChild
       // throwing synchronously — is logged distinctly from a genuine timeout/kill; never "genuinely wedged".
       const reason = raceOutcome.kind === "rejected"
         ? `removal failed to start: ${raceOutcome.message}`
         : (raceOutcome.kind === "timeout" || raceOutcome.result.killed) ? "genuinely wedged" : "clean failure";
       // eslint-disable-next-line no-console
-      console.warn(`[scratch-gc] boot sweep could not remove ${target} (${reason}; left for the next boot sweep)`);
+      console.warn(`[scratch-gc] sweep could not remove ${target} (${reason}; ${raceOutcome.kind === "timeout" || (raceOutcome.kind === "result" && raceOutcome.result.killed) ? "not retried in this process" : "left for the next sweep"})`);
     }
   });
 
@@ -223,7 +291,7 @@ export async function sweepUnresumableScratchDirs(db: Db, deps: ScratchGcDeps = 
 }
 
 /**
- * Card 1a686bad — the boot sweep's own OUTCOME, made readable by `served_status` (see `served-status.ts`).
+ * Card 1a686bad — the scratch sweep's own OUTCOME (the LAST pass since card 7fa86dc2), made readable by `served_status` (see `served-status.ts`).
  * `reconcileRunsOnBoot` fires {@link sweepUnresumableScratchDirs} fire-and-forget (`void ….catch(...)`) and
  * discards the returned {@link ScratchGcResult} — so today a sweep that scanned 1,395 dirs and reaped 0 is
  * byte-identical, on every observable surface, to a sweep that threw on its first statement and was
@@ -262,17 +330,18 @@ export function __resetScratchGcSweepOutcomeForTest(): void {
 }
 
 /**
- * Boot-only wrapper around {@link sweepUnresumableScratchDirs} — call this from `reconcileRunsOnBoot`
- * instead of the bare fire-and-forget call. Stays synchronous and non-throwing on its own turn (records
- * `"in-progress"` and returns immediately) so it can never become something `app.listen()` waits on
- * (`boot-listen-not-blocked.mjs` pins that); the async sweep itself is unchanged — this only adds recording
- * around it. A rejected sweep records `"failed"` with the error message rather than leaving the record
+ * Recording wrapper around {@link sweepUnresumableScratchDirs} (the name is historical: it is now called by
+ * `runSessionFilesGcPass` on every worktree-GC tick and once at arm time, no longer from `reconcileRunsOnBoot`).
+ * Records `"in-progress"` synchronously and returns the settled promise (never rejects); the async sweep
+ * itself is unchanged — this only adds recording around it. A rejected sweep records `"failed"` with the error message rather than leaving the record
  * stuck at `"in-progress"` forever, and still logs via the same `console.warn` the bare call used to.
  */
-export function runBootScratchGcSweep(db: Db, deps: ScratchGcDeps = {}): void {
+export function runBootScratchGcSweep(db: Db, deps: ScratchGcDeps = {}): Promise<ScratchGcResult | null> {
   const startedAt = new Date().toISOString();
   bootScratchGcSweepOutcome = { state: "in-progress", startedAt };
-  void sweepUnresumableScratchDirs(db, deps)
+  // @decision 7fa86dc2 — now also driven by every periodic tick (not only boot), so this RETURNS the settled
+  // promise (never rejects) for the caller's one summary line; the outcome record then reflects the LAST pass.
+  return sweepUnresumableScratchDirs(db, deps)
     .then((result) => {
       bootScratchGcSweepOutcome = {
         state: "completed",
@@ -282,6 +351,7 @@ export function runBootScratchGcSweep(db: Db, deps: ScratchGcDeps = {}): void {
         reaped: result.reaped.length,
         wedged: result.wedged.length,
       };
+      return result;
     })
     .catch((e) => {
       bootScratchGcSweepOutcome = {
@@ -291,6 +361,7 @@ export function runBootScratchGcSweep(db: Db, deps: ScratchGcDeps = {}): void {
         error: (e as Error).message,
       };
       console.warn(`[boot] scratch dir sweep failed: ${(e as Error).message}`);
+      return null;
     });
 }
 

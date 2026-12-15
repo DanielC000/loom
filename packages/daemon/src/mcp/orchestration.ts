@@ -6051,7 +6051,7 @@ export class OrchestrationMcpRouter {
     // card 9775559c — `scratchRootBytes`/`scratchRootOverCeiling`, the shared per-session scratch root's
     // WARN-only footprint signal.
     //
-    // card 1a686bad — `scratchGcSweep`, the boot GC's own last-sweep outcome as a four-state record.
+    // card 1a686bad — `scratchGcSweep`, the scratch GC's last-pass outcome as a four-state record.
     //
     // card 0e701396 — `scratchLargestDirs`, naming which dir is actually driving the scratch-root total.
     //
@@ -6166,13 +6166,17 @@ export class OrchestrationMcpRouter {
           "isn't committed), `\"clean\"`, or `\"undetermined\"` (git status unreadable; never read as clean). " +
           "`scratchRootBytes`/`scratchRootOverCeiling`: the shared per-session scratch root's " +
           "(`~/.loom/tmp/scratch`) on-disk footprint and whether it exceeds a WARN-only ceiling (nothing is " +
-          "evicted for it); a fresh uncached walk on every call. `scratchGcSweep`: the boot GC's last-sweep " +
-          "outcome (`not-started`/`in-progress`/`completed`/`failed`, with `scanned`/`reaped`/`wedged` once " +
-          "settled), telling a sweep that reaped 0 from one that threw. `scratchLargestDirs`: the largest " +
+          "evicted for it); a fresh uncached walk on every call. `scratchGcSweep`: the scratch GC's LAST-pass " +
+          "outcome (it runs once after boot and then on every periodic sweep tick; `not-started`/`in-progress`/" +
+          "`completed`/`failed`, with `scanned`/`reaped`/`wedged` once settled), telling a sweep that reaped 0 " +
+          "from one that threw. `scratchLargestDirs`: the largest " +
           "scratch dirs, `{id, bytes, ageDays, resumability}`, naming WHICH dir drives the total. " +
-          "`resumability` is the real GC sweep's classification (`\"no-row\"`/`\"live\"`/`\"no-engine-id\"`/" +
-          "`\"resumable\"`/`\"unresumable\"`); a `\"resumable\"` dir is NEVER reaped, by design; only a human " +
-          "deleting it removes it. Cached and background-refreshed, so it may read `[]` before the first " +
+          "`resumability` is the transcript-gone arm's classification (`\"no-row\"`/`\"live\"`/`\"no-engine-id\"`/" +
+          "`\"resumable\"`/`\"unresumable\"`). A `\"resumable\"` dir is no longer exempt: once its session has " +
+          "been idle past the platform retention (`sessionFileRetentionDays`, default 30 days; 0 disables) it " +
+          "is also removed, unless the session is a standing role (manager/platform/setup/assistant), a plain " +
+          "role-less session, live, protected from crash recovery, or a parked worker with an open card; a no-row dir is never removed. " +
+          "Cached and background-refreshed, so it may read `[]` before the first " +
           "refresh (\"not computed yet\", never fabricated). `projectsWorkRootBytes`/" +
           "`projectsWorkRootOverCeiling`/`projectsWorkRootTruncated`: the fleet-wide figure for the per-project " +
           "work root, summed across every KNOWN project (active and archived) and excluding unrelated " +

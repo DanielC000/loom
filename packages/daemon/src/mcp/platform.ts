@@ -1221,6 +1221,7 @@ const platformConfigOverrideSchema = z.object({
   // Sweep G5: retention window (days) for session_usage_samples rows. Floor 1 (at least a day of
   // history); ceiling 3650 (10y — generous, bounds against a fat-fingered unbounded-growth value).
   usageSampleRetentionDays: z.number().int().min(1).max(3650).optional(),
+  sessionFileRetentionDays: z.number().int().min(0).max(3650).optional(),
   // Sweep G6: update-check poll cadence (see PlatformConfigOverride.updateCheckIntervalMs). Floor
   // 3600000 (1h — the registry rarely changes; anything tighter is needless polling); ceiling 86400000
   // (24h — still checks at least daily).
@@ -1349,6 +1350,7 @@ const platformConfigPatchSchema = z.object({
   maxConcurrentAuditors: z.number().int().min(1).max(50).nullable().optional(),
   usageSampleIntervalMs: z.number().int().min(60000).max(3600000).nullable().optional(),
   usageSampleRetentionDays: z.number().int().min(1).max(3650).nullable().optional(),
+  sessionFileRetentionDays: z.number().int().min(0).max(3650).nullable().optional(),
   updateCheckIntervalMs: z.number().int().min(3600000).max(86400000).nullable().optional(),
 }).strict();
 

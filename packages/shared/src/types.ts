@@ -560,6 +560,15 @@ export function mountsTaskMcp(role: SessionRole | null): boolean {
   return role !== "run";
 }
 
+/** @decision 7fa86dc2 — the long-lived roles whose per-session scratch dir may hold durable working files, so the
+ *  session-files retention sweep NEVER age-reaps them (workers/reviewers/run/auditors/plain sessions are fair
+ *  game). Call {@link isStandingRole}; never hand-list these at a call site. */
+export const STANDING_ROLES: readonly SessionRole[] = ["manager", "platform", "setup", "assistant"];
+
+export function isStandingRole(role: string | null | undefined): boolean {
+  return !!role && (STANDING_ROLES as readonly string[]).includes(role);
+}
+
 // Card b1da256d: moved here from `pty/host.ts` (which re-exports both for its own existing
 // importers) so `packages/web` — daemon-unreachable — can read this role list too.
 /** @decision 8dd1dd1c — human-prompt disallow gate ONLY; see {@link BOOT_DIALOG_DETECTOR_ROLES} for the

@@ -59,7 +59,7 @@ import { logManagerNudgeFailure } from "./manager-nudge-failure.js";
 import { readRunUsage, readRunUsageFromFile, readContextStats } from "./context.js";
 import { computeRunCostUsd } from "./pricing.js";
 import { createRunSnapshot, removeRunSnapshot, sweepAllRunSnapshots } from "../runs/snapshot.js";
-import { runBootScratchGcSweep } from "./scratch-gc.js";
+import { runSessionFilesGcPass, TRANSCRIPT_ARM_MIN_INTERVAL_MS, type SessionFilesGcSummary, type SessionFilesGcDeps } from "./session-files-gc.js";
 import { sweepOrphanedSettingsDirSecrets } from "../pty/mcp-config-gc.js";
 import { runBootAttachmentGcSweep, attachmentRetentionMsFromDays } from "../mcp/attachment-gc.js";
 import { composeRunStartupPrompt } from "../runs/prompt.js";
@@ -3364,6 +3364,9 @@ export class SessionService {
   /** Armed by {@link startWorktreeGcSweeper} only AFTER boot reconcile settled, so neither the sweep nor the retire-time reclaim ever races boot Pass B. */
   private worktreeGcArmed = false;
   private worktreeGcSweepRunning = false;
+  private sessionFilesGcRunning = false;
+  private readonly sessionFilesGcDeps: SessionFilesGcDeps;
+  private lastTranscriptArmAtMs = 0;
   private worktreeGcSweepTimer: ReturnType<typeof setInterval> | null = null;
   private static readonly DEFAULT_WEDGE_GIVE_UP_ATTEMPTS = 50;
   private static readonly DEFAULT_WEDGE_GIVE_UP_MS = 7 * 24 * 60 * 60_000; // 7 days
@@ -3824,6 +3827,8 @@ export class SessionService {
       wedgeSweepIntervalMs?: number; wedgeGiveUpAttempts?: number; wedgeGiveUpMs?: number;
       /** Card 69b631b8: cadence of the periodic orphaned-worktree reclaim sweep (<= 0 disables the timer; the retire-time reclaim is unaffected). */
       worktreeGcSweepIntervalMs?: number;
+      /** Card 7fa86dc2 test seam: injected deps for the per-session files sweep (never set in production). */
+      sessionFilesGcDeps?: SessionFilesGcDeps;
       mergeReconcileEscalateAttempts?: number; mergeReconcileEscalateMs?: number;
       staleGenerationTransientEscalateAttempts?: number; staleGenerationTransientEscalateMs?: number;
       codescape?: CodescapeSupervisor;
@@ -3913,6 +3918,7 @@ export class SessionService {
     this.heldProbeGitFactory = opts?.heldProbeGitFactory;
     this.wedgeSweepIntervalMs = opts?.wedgeSweepIntervalMs ?? SessionService.DEFAULT_WEDGE_SWEEP_INTERVAL_MS;
     this.worktreeGcSweepIntervalMs = opts?.worktreeGcSweepIntervalMs ?? SessionService.DEFAULT_WORKTREE_GC_SWEEP_INTERVAL_MS;
+    this.sessionFilesGcDeps = opts?.sessionFilesGcDeps ?? {};
     this.wedgeGiveUpAttempts = opts?.wedgeGiveUpAttempts ?? SessionService.DEFAULT_WEDGE_GIVE_UP_ATTEMPTS;
     this.wedgeGiveUpMs = opts?.wedgeGiveUpMs ?? SessionService.DEFAULT_WEDGE_GIVE_UP_MS;
     this.mergeReconcileEscalateAttempts = opts?.mergeReconcileEscalateAttempts ?? SessionService.DEFAULT_MERGE_RECONCILE_ESCALATE_ATTEMPTS;
@@ -11049,11 +11055,8 @@ export class SessionService {
     // stay synchronous: it runs BEFORE app.listen(), see boot-listen-not-blocked.mjs). A wedge is simply
     // left for the next boot sweep.
     void sweepAllRunSnapshots().catch((e) => console.warn(`[boot] run snapshot sweep failed: ${(e as Error).message}`));
-    // card 9775559c: same fire-and-forget shape, for the shared per-session scratch root instead of the
-    // run-snapshot root — see scratch-gc.ts's own doc for the predicate and safety constraints.
-    // card 1a686bad: runBootScratchGcSweep (not the bare sweepUnresumableScratchDirs call this replaces)
-    // records the sweep's own outcome for served_status to read — see scratch-gc.ts's own doc.
-    runBootScratchGcSweep(this.db);
+    // @decision 7fa86dc2 — the scratch sweep no longer runs here; it runs from sweepSessionFilesOnce, armed after boot reconcile.
+
     // Card ed0757d6 DoD-3 (widened by card a50b8afd to also cover the settings/hookToken file): the
     // boot-time backstop for a SETTINGS_DIR secret file a hard crash left behind (host.ts's own cleanup
     // at markReady/onExit never ran) — see mcp-config-gc.ts's own doc. Synchronous (a handful of small
@@ -32105,9 +32108,48 @@ export class SessionService {
   startWorktreeGcSweeper(): void {
     this.worktreeGcArmed = true;
     if (this.worktreeGcSweepTimer || this.worktreeGcSweepIntervalMs <= 0) return;
-    const timer = setInterval(() => { void this.sweepOrphanedWorktreesOnce().catch(() => { /* best-effort; logged inside */ }); }, this.worktreeGcSweepIntervalMs);
+    const timer = setInterval(() => {
+      void this.sweepOrphanedWorktreesOnce().catch(() => { /* best-effort; logged inside */ });
+      void this.sweepSessionFilesOnce().catch(() => { /* best-effort; logged inside */ });
+    }, this.worktreeGcSweepIntervalMs);
     timer.unref?.();
     this.worktreeGcSweepTimer = timer;
+    // @decision 7fa86dc2 — the old boot-only scratch sweep now runs here: once right after boot reconcile settled (this is only called then), then every tick.
+    void this.sweepSessionFilesOnce().catch(() => { /* best-effort; logged inside */ });
+  }
+
+  /**
+   * One per-session-files retention pass (per-session logs + scratch dirs — see `session-files-gc.ts`), on the
+   * SAME timer as the worktree sweep (no second scheduler), with its own drop-on-overlap flag. Returns null when
+   * not armed or already running. Protected set = crash-recovery-eligible sessions ∪ parked workers whose card is
+   * still open (the same sessions the worktree sweep refuses to touch).
+   *
+   * @decision 7fa86dc2 — never touch a live, protected or (for scratch) standing-role session; the transcript-gone arm's synchronous scan runs at most every TRANSCRIPT_ARM_MIN_INTERVAL_MS.
+   */
+  async sweepSessionFilesOnce(): Promise<SessionFilesGcSummary | null> {
+    if (!this.worktreeGcArmed || this.sessionFilesGcRunning) return null;
+    this.sessionFilesGcRunning = true;
+    try {
+      const retentionDays = resolveConfig({}, this.db.getPlatformConfig()).sessionFileRetentionDays;
+      const protectedIds = new Set<string>();
+      try {
+        for (const id of listCrashRecoveryEligibleSessionIds(this.db, this.control)) protectedIds.add(id);
+      } catch (err) {
+        console.warn(`[session-files-gc] sweep skipped — could not read the crash-recovery protection set: ${(err as Error).message}`);
+        return null;
+      }
+      for (const s of this.db.listAllSessionsIncludingArchived()) {
+        if (s.role === "worker" && s.resumability !== "dead" && this.db.isWorkerParked(s.id) && !this.sessionTaskIsTerminal(s)) protectedIds.add(s.id);
+      }
+      const nowMs = Date.now();
+      const includeTranscriptArm = nowMs - this.lastTranscriptArmAtMs >= TRANSCRIPT_ARM_MIN_INTERVAL_MS;
+      if (includeTranscriptArm) this.lastTranscriptArmAtMs = nowMs;
+      return await runSessionFilesGcPass(this.db, {
+        retentionDays, protectedIds, isPtyAlive: (id) => this.gcPtyAlive(id), includeTranscriptArm,
+      }, this.sessionFilesGcDeps);
+    } finally {
+      this.sessionFilesGcRunning = false;
+    }
   }
 
   stopWorktreeGcSweeper(): void {

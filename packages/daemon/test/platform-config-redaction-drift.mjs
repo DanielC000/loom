@@ -60,6 +60,7 @@ try {
     "maxConcurrentAuditors",
     "usageSampleIntervalMs",
     "usageSampleRetentionDays",
+    "sessionFileRetentionDays",
     "updateCheckIntervalMs",
   ];
 
