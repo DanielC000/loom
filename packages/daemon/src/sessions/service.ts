@@ -32139,7 +32139,7 @@ export class SessionService {
       this.retainedWorktreeRecords = r.retained;
       if (r.pruned > 0 || r.leftOnDiskSuspectedLive > 0 || r.needsHuman > 0 || r.pathRefused > 0) {
         // eslint-disable-next-line no-console
-        console.log(`[worktree-gc] sweep: pruned ${r.pruned}, kept ${r.kept} (see the retained-worktrees view), left-on-disk ${r.leftOnDiskSuspectedLive}, needs-human ${r.needsHuman}, path-refused ${r.pathRefused}`);
+        console.log(`[worktree-gc] sweep: pruned ${r.pruned}, landed-by-record ${r.landedByRecordReclaimed}, kept ${r.kept} (see the retained-worktrees view), left-on-disk ${r.leftOnDiskSuspectedLive}, needs-human ${r.needsHuman}, path-refused ${r.pathRefused}`);
       }
       this.logWorktreeGcSkips("[worktree-gc] sweep", r.skipped);
       return r;
@@ -32225,7 +32225,7 @@ export class SessionService {
   // `gitDeps` (card 6ee48e4d): test-only seam for Pass A's git ops, defaulting to {} so every production
   // call site (index.ts's boot call) is unaffected — a test can inject a counting/stubbed `gitFactory` to
   // prove Pass A's early-out never spawns git for an already-finalized worker.
-  async reconcileOrchestrationOnBoot(protectedSessionIds: Set<string> = new Set(), gitDeps: BoundedGitDeps = {}): Promise<{ mergesFinished: number; mergesHeld: number; mergesFailed: number; mergeReconcileWedged: number; mergeFailureDetails: Array<{ sessionId: string; branch: string | null; taskId: string | null; projectId: string; projectName: string; reason: string; wedged: boolean; wedgedSince?: string; attempts?: number }>; staleMergesResolved: number; worktreesPruned: number; worktreesReviewForkReclaimed: number; worktreesKept: number; worktreesNeedsHuman: number; worktreesStillWedged: number; worktreesStaleRepoKey: number; worktreesPathRefused: number; worktreesLeftOnDiskSuspectedLive: number; branchesReclaimed: number; branchSweepSkippedRepos: number; branchSweepNoOrigin: number; branchSweepFoundZero: number; staleGenerationUnresolvedEscalated: number; staleGenerationTransient: number; watermarkSkipAffectedPairs: number }> {
+  async reconcileOrchestrationOnBoot(protectedSessionIds: Set<string> = new Set(), gitDeps: BoundedGitDeps = {}): Promise<{ mergesFinished: number; mergesHeld: number; mergesFailed: number; mergeReconcileWedged: number; mergeFailureDetails: Array<{ sessionId: string; branch: string | null; taskId: string | null; projectId: string; projectName: string; reason: string; wedged: boolean; wedgedSince?: string; attempts?: number }>; staleMergesResolved: number; worktreesPruned: number; worktreesReviewForkReclaimed: number; worktreesLandedByRecordReclaimed: number; worktreesKept: number; worktreesNeedsHuman: number; worktreesStillWedged: number; worktreesStaleRepoKey: number; worktreesPathRefused: number; worktreesLeftOnDiskSuspectedLive: number; branchesReclaimed: number; branchSweepSkippedRepos: number; branchSweepNoOrigin: number; branchSweepFoundZero: number; staleGenerationUnresolvedEscalated: number; staleGenerationTransient: number; watermarkSkipAffectedPairs: number }> {
     // Include archived sessions: an archived worker whose worktree still lingers must still be GC'd.
     const all = this.db.listAllSessionsIncludingArchived();
     // @decision dd494a9b — precompute both maps for Pass A (per-session calls were 96% of a ~7-min boot
@@ -32321,6 +32321,7 @@ export class SessionService {
     let staleMergesResolved = 0;
     let worktreesPruned = 0;
     let worktreesReviewForkReclaimed = 0; // card 37fe091c: subset of worktreesPruned reclaimed ONLY via workerBaseRef(s.reviewBaseSha)
+    let worktreesLandedByRecordReclaimed = 0; // subset of worktreesPruned removed because Loom's own landing record proved the tip landed
     let worktreesKept = 0;
     let worktreesNeedsHuman = 0;
     let worktreesStaleRepoKey = 0;
@@ -32857,6 +32858,7 @@ export class SessionService {
     const passB = await this.runWorktreeGcPass({ all, protectedWorktreePaths, protectionReasonByPath, handledWorktrees, quiet: false });
     worktreesPruned += passB.pruned;
     worktreesReviewForkReclaimed += passB.reviewForkReclaimed;
+    worktreesLandedByRecordReclaimed += passB.landedByRecordReclaimed;
     worktreesKept += passB.kept;
     worktreesNeedsHuman += passB.needsHuman;
     worktreesStaleRepoKey += passB.staleRepoKey;
@@ -33043,7 +33045,7 @@ export class SessionService {
       // eslint-disable-next-line no-console
       console.warn(`[reconcile] ${staleAsideLeftovers.length} renamed-aside stale worktree dir(s) found under WORKTREES_DIR — never auto-deleted; see GET /api/worktrees/stale-leftovers to review and reclaim.`);
     }
-    return { mergesFinished, mergesHeld, mergesFailed, mergeReconcileWedged: wedgedThisBoot.length, mergeFailureDetails, staleMergesResolved, worktreesPruned, worktreesReviewForkReclaimed, worktreesKept, worktreesNeedsHuman, worktreesStillWedged: stillWedged.length, worktreesStaleRepoKey, worktreesPathRefused, worktreesLeftOnDiskSuspectedLive, branchesReclaimed, branchSweepSkippedRepos, branchSweepNoOrigin, branchSweepFoundZero, staleGenerationUnresolvedEscalated, staleGenerationTransient, watermarkSkipAffectedPairs: watermarkSkipAffectedPairs.size };
+    return { mergesFinished, mergesHeld, mergesFailed, mergeReconcileWedged: wedgedThisBoot.length, mergeFailureDetails, staleMergesResolved, worktreesPruned, worktreesReviewForkReclaimed, worktreesLandedByRecordReclaimed, worktreesKept, worktreesNeedsHuman, worktreesStillWedged: stillWedged.length, worktreesStaleRepoKey, worktreesPathRefused, worktreesLeftOnDiskSuspectedLive, branchesReclaimed, branchSweepSkippedRepos, branchSweepNoOrigin, branchSweepFoundZero, staleGenerationUnresolvedEscalated, staleGenerationTransient, watermarkSkipAffectedPairs: watermarkSkipAffectedPairs.size };
   }
 
   /**

@@ -161,7 +161,13 @@ fs.writeFileSync(path.join(moved.w.worktreePath, "after.txt"), "after"); commitA
 const norec = await landedWorker("norec");
 const legacy = await landedWorker("legacy");
 db.recordMainlineLandedCommit(projId, "primary", "main", "f".repeat(40), "b".repeat(40)); // legacy row: NULL worker tip/branch — must never match
-const q1 = await sessions.sweepOrphanedWorktreesOnce();
+const q1Lines = [];
+const origLog = console.log;
+console.log = (...a) => { q1Lines.push(a.join(" ")); origLog(...a); };
+let q1;
+try { q1 = await sessions.sweepOrphanedWorktreesOnce(); } finally { console.log = origLog; }
+const q1Sweep = q1Lines.find((l) => l.startsWith("[worktree-gc] sweep:")) ?? "";
+check("Q1 the printed sweep line carries the landed-by-record count (landed-by-record 2)", /pruned 2, landed-by-record 2, kept /.test(q1Sweep));
 check("Q1 a terminal task whose branch tip equals a recorded SOLO landed tip is reclaimed", !fs.existsSync(solo.w.worktreePath));
 check("Q1 ...and so is one matching a BATCH landed-tip record", !fs.existsSync(batch.w.worktreePath));
 check("Q1 both are counted landedByRecordReclaimed (exactly 2)", q1?.landedByRecordReclaimed === 2);
@@ -169,6 +175,14 @@ check("Q1 a landed worktree with an UNTRACKED file is KEPT (dirty tree still win
 check("Q1 a tip that moved PAST the recorded landed tip is KEPT (commits ahead of the record)", fs.existsSync(moved.w.worktreePath));
 check("Q1 a terminal task with commits and NO landing record is KEPT", fs.existsSync(norec.w.worktreePath));
 check("Q1 a legacy ledger row (NULL worker tip/branch) never matches: KEPT", fs.existsSync(legacy.w.worktreePath));
+
+// ---- Q1b: boot reconcile exposes the landed-by-record count the boot summary prints ----------------------------------------------
+const bootLanded = await landedWorker("bootlanded");
+db.recordMainlineLandedCommit(projId, "primary", "main", "9".repeat(40), "b".repeat(40), bootLanded.tip, bootLanded.w.branch);
+const bootQ = await sessions.reconcileOrchestrationOnBoot();
+check("Q1b boot reconcile reclaims the landed worktree and reports worktreesLandedByRecordReclaimed === 1", !fs.existsSync(bootLanded.w.worktreePath) && bootQ.worktreesLandedByRecordReclaimed === 1);
+const bootIndexSrc = fs.readFileSync(new URL("../dist/index.js", import.meta.url), "utf8");
+check("Q1b the boot summary prints it behind a > 0 gate (dist/index.js text, not behaviour)", /worktreesLandedByRecordReclaimed > 0\)\s*\{\s*console\.log\(`\[boot\] orchestration reconcile: reclaimed \$\{reconciled\.worktreesLandedByRecordReclaimed\}/.test(bootIndexSrc));
 
 // ---- SEQ: the newest retire reason is the highest seq, never the latest ts ------------------------------------------------------
 const seqA = await review(reviewedTask);

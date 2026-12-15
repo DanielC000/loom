@@ -1417,6 +1417,11 @@ async function main(): Promise<void> {
     if (reconciled.worktreesReviewForkReclaimed > 0) {
       console.log(`[boot] orchestration reconcile: reclaimed ${reconciled.worktreesReviewForkReclaimed} review-fork worktree(s) whose only "work" was inherited from the reviewed branch, not authored by the reviewer (card 37fe091c)`);
     }
+    // A sibling of the review-fork line above: worktrees removed because Loom's own landing record proved the
+    // branch tip landed (decision 69b631b8). Subset of worktreesPruned, printed only when > 0.
+    if (reconciled.worktreesLandedByRecordReclaimed > 0) {
+      console.log(`[boot] orchestration reconcile: reclaimed ${reconciled.worktreesLandedByRecordReclaimed} worktree(s) whose branch tip Loom's own landing record proved had landed (decision 69b631b8)`);
+    }
     // Card 1d9674c9: a SEPARATE, non-zero-gated line, same convention as worktreesReviewForkReclaimed
     // above — distinct (project, repoKey) PAIRS whose finalize was withheld this pass by an unreadable/
     // unresolvable mainline watermark (never the per-SESSION unreadableWatermarkSkipCount/
