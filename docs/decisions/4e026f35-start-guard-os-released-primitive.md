@@ -172,6 +172,18 @@ residual of a test-only teardown, not something this module tries to close.
   scenario runs twice: real-module + noop-control). Shortened to a few seconds accordingly — still a
   genuine idle period, nowhere near scenario D's near-zero gap.
 
+## POSIX physical `..` (card 573aedd3)
+
+`canonicalLoomHome` `path.resolve`s first (folding `..` LEXICALLY) and only then realpaths the nearest existing ancestor. The kernel resolves `..` AFTER following a symlink, so with `link -> ~/somedir/sub` the spelling `LOOM_HOME=/t/link/../.loom` canonicalises to `/t/.loom` while a raw-string fs call would land in `~/somedir/.loom`. The first fix for that (commit 138e159bd) made the canonicaliser itself physical. **Code Review (card 9a38dc3d) refuted it, and it was right:** the daemon does NOT address its home physically. `paths.ts` keeps `LOOM_HOME` raw and every derived path (`DB_PATH`, `SECRET_KEY_PATH`, `LOGS_DIR`, scratch, ~50 sites) is `path.join(LOOM_HOME, …)`, which folds `..` lexically, as does the CLI's `pidFilePath`. So the lexical canonicaliser agreed with where the daemon writes, and the physical one opened a NEW bypass: `LOOM_HOME=$HOME/lnk/../.loom` (lnk -> elsewhere) canonicalised to `elsewhere/.loom` (not refused, lock keyed elsewhere) while `DB_PATH` was the live `$HOME/.loom/loom.db`. That fix also fell back to a bare `path.resolve` on a non-ENOENT error (ENOTDIR, EACCES), failing open.
+
+**The rule that shipped:** identity is LEXICAL. `canonicalLoomHome` is byte-identical to its pre-573aedd3 form for every input, so the lock key, the guard key and the form `DB_PATH` uses all agree. On top of it, inside an AGENT SESSION on POSIX (marker set, no human opt-in) the real-home refusal (`agentSessionRealHomeHit`, which backs `boot-precheck.ts`, `loom start` and the stop/restart refusal) FAILS CLOSED when the lexical form and `physicalHomeResolution(LOOM_HOME)` disagree, with its own message, whether or not the home names a protected one. If the physical resolution itself errors (ENOTDIR, EACCES, ELOOP) it refuses too, never falling back to a string. A human's boot (no marker) and Windows are unchanged.
+
+**Why the agent-session check exists at all:** not every path is `path.join(LOOM_HOME, …)`. A few sites use LOOM_HOME as a RAW string or resolve it physically, so a symlink-`..` home really does put some state in a different directory than `DB_PATH`: a raw `mkdirSync` in `git/merge-quarantine.ts` (~:696), `LOOM_HOME_REAL` (a physical `canonicalizeExistingPath`) in `pty/loom-home-deny.ts` (~:17), `mcp/attachments.ts` (~:72) and `vault/versioner.ts` (~:2211-2214). Inside an agent session that split is unacceptable on a real home, hence the fail-closed check. **A HUMAN (marker-less) boot on a symlink-`..` home is still split the same way and is NOT fixed here**: it is tracked by a separate card (normalise LOOM_HOME once at the source). A `..` left in the MISSING tail is refused as well (own message): the kernel never saw it, so physical and lexical agree (`<d>/w/newdir/../lnk/../.loom` with `lnk -> elsewhere`), yet a raw `mkdirSync` or a symlink created in the tail later lands elsewhere.
+
+`physicalHomeResolution` (`bin/lib/agent-session-home.mjs`) is a PHYSICAL READING of the home, not "where the kernel puts it" (that holds only while the tail is `..`-free and no symlink appears in it later). It resolves the longest existing prefix of the RAW absolute path with `realpathSync.native` (the kernel resolves `..` after a symlink) and folds only the missing tail on the resolved base: a tail `..` pops a tail segment first, then the resolved base. It is NOT a second canonicaliser and never an identity or a key (0fc40bfd's one-canonicaliser rule stands); it only feeds the agent-session ambiguity check.
+
+Upgrade path: nothing changes for identity, so no lock key moves. Tests: `canonical-home-posix-dotdot.mjs` (a cross-check that `canonicalLoomHome(X)` equals the realpath of `dirname(DB_PATH)` a child derives for `LOOM_HOME=X`, the reviewer's bypass, mismatch, ENOTDIR and EACCES cases; POSIX cases skip on win32 and are proven on a Linux box, log under `docs/investigations/573aedd3-*/`).
+
 ## Do not
 
 - Do not add any reclaim/staleness logic to this module, on any platform — including a narrower one
@@ -195,3 +207,8 @@ residual of a test-only teardown, not something this module tries to close.
   merely shares a long-dead ancestor pid number — see "Round 5 correction: no downward PPID sweep" above
   (measured: 22 live processes under 19 dead PPIDs on an ordinary host, including `Explorer.EXE`). The
   cmdline-scoped secondary scan is the accepted straggler check instead.
+- Do not make `canonicalLoomHome` (or any lock/guard key) resolve `..` physically: the daemon derives its paths
+  with `path.join(LOOM_HOME, …)`, a LEXICAL fold, so a physical identity names a different directory than
+  `DB_PATH` and opens a real-home bypass (`$HOME/lnk/../.loom`). Do not drop the agent-session mismatch /
+  unresolvable refusal, and never let it fall back to an unresolved string. `physicalHomeResolution` is a
+  check input only, never a second canonicaliser (see "POSIX physical `..`").

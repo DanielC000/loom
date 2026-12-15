@@ -1,0 +1,11 @@
+--- a/bin/lib/agent-session-home.mjs
++++ b/bin/lib/agent-session-home.mjs
+@@ -107,7 +107,7 @@
+
+ /** Why an agent-session LOOM_HOME is ambiguous on POSIX ("unresolvable" / "tail-dotdot" / "mismatch"), or null when lexical == physical. */
+ function ambiguousHomeReason(home) {
+-  if (process.platform === "win32") return null;
++  if (process.platform !== "none") return null; // MUTANT: the ambiguity check is dropped
+   const walked = walkPhysical(home);
+   if (walked === null) return "unresolvable";
+   if (walked.tailHasDotDot) return "tail-dotdot";
