@@ -29,7 +29,16 @@ export function expandTilde(p: string): string {
 }
 
 /** All daemon-owned state lives under ~/.loom (overridable via LOOM_HOME). */
-export const LOOM_HOME = process.env.LOOM_HOME || path.join(os.homedir(), ".loom");
+export const LOOM_HOME_RAW = process.env.LOOM_HOME || path.join(os.homedir(), ".loom");
+/**
+ * LOOM_HOME NORMALISED ONCE (lexical `path.resolve`: absolute, `.`/`..` folded, no trailing separator), so
+ * the string carries no `..` and the kernel's physical resolution agrees with every `path.join` derived from
+ * it — a `<x>/link/../.loom` spelling used to leave DB_PATH (lexical) and the Edit-deny / attachment / latch
+ * roots (physical) naming different directories. NOT a canonicaliser: no realpath, no case-fold (identity
+ * keys stay in `canonicalLoomHome`). Every ambiguity / real-home REFUSAL must keep reading
+ * {@link LOOM_HOME_RAW}, never this: the check inspects the spelling this fold erases.
+ */
+export const LOOM_HOME = path.resolve(LOOM_HOME_RAW);
 export const DB_PATH = path.join(LOOM_HOME, "loom.db");
 /**
  * The daemon's own test directory (`packages/daemon/test/`), resolved from the built file's own

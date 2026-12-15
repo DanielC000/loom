@@ -4,7 +4,7 @@ import os from "node:os";
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { resolveConfig, resolveCodescapeIntegrationPath, resolveCodescapeMemoryCeilingMb } from "@loom/shared";
-import { ensureDirs, PORT, LOOM_HOME, LOGS_DIR, LOOPBACK_SECRET_PATH, isUsagePollerSuppressed } from "./paths.js";
+import { ensureDirs, PORT, LOOM_HOME, LOOM_HOME_RAW, LOGS_DIR, LOOPBACK_SECRET_PATH, isUsagePollerSuppressed } from "./paths.js";
 import { runEarlyBootPrechecks } from "./boot-precheck.js";
 import { installCrashHandlers, installEpipeTolerantStdio, hadCrashLogAtBoot as computeHadCrashLogAtBoot } from "./crashlog.js";
 import { writeShutdownMarker, readAndClearShutdownMarker } from "./shutdown-marker.js";
@@ -95,7 +95,9 @@ async function main(): Promise<void> {
   void homeLock;
   // @decision dcc09144 — the first thing main() does: refuse BEFORE anything can write into LOOM_HOME, and
   // BEFORE the home lock below (a refused boot must not even claim the home).
-  await runEarlyBootPrechecks(LOOM_HOME);
+  // The RAW env spelling, never the normalised LOOM_HOME: the ambiguity check inspects the `..`/symlink
+  // spelling that the normalisation in paths.ts folds away.
+  await runEarlyBootPrechecks(LOOM_HOME_RAW);
   // Card 572dd777 DoD-3: this boot's own start time, captured as the very first statement of main() so
   // it's as close as possible to the first line this process ever writes to daemon-output.log — a
   // recipient of the crash-recovered/daemon-restarted nudge can correlate against that log without

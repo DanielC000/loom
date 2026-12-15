@@ -198,7 +198,13 @@ function resolvePort(explicit) {
 }
 
 // --- PID file (under LOOM_HOME / ~/.loom) -----------------------------------------------------------
-function loomHome() { return process.env.LOOM_HOME || path.join(os.homedir(), ".loom"); }
+// The RAW env spelling: what the agent-session ambiguity / real-home refusals must inspect (a `..` through a
+// symlink is exactly what `loomHome()`'s normalisation erases). Everything else derives from `loomHome()`.
+function loomHomeRaw() { return process.env.LOOM_HOME || path.join(os.homedir(), ".loom"); }
+// Normalised once (lexical path.resolve) so it equals the daemon's own `paths.ts` LOOM_HOME for the same env
+// when LOOM_HOME is ABSOLUTE. A RELATIVE home resolves against each process's own cwd (the CLI spawns the
+// daemon with cwd: pkgRoot), so launcher and daemon can still disagree there — pre-existing, not fixed here.
+function loomHome() { return path.resolve(loomHomeRaw()); }
 function pidFilePath() { return path.join(loomHome(), "daemon.pid"); }
 
 function readPidFile() {
@@ -474,7 +480,7 @@ export async function homeOwnedByLiveDaemon(daemonEntry, home = loomHome()) {
 // --- start (FOREGROUND): backward-compatible with the original bare `loom` -------------------------
 async function startForeground({ port, open }) {
   const daemonEntry = resolveDaemonEntry();
-  const agentRefusal = agentSessionOnRealHomeRefusal({ loomHome: loomHome() });
+  const agentRefusal = agentSessionOnRealHomeRefusal({ loomHome: loomHomeRaw() });
   if (agentRefusal) { console.error(`loom: refusing to start: ${agentRefusal}`); process.exit(1); }
   const owner = await homeOwnedByLiveDaemon(daemonEntry);
   if (owner) {
@@ -533,7 +539,7 @@ async function startDetached({ port, open }) {
 
     // Different port, same home: the port probe above can't see it, the home claim can. Refuse before the
     // log dir / pid record below are touched.
-    const agentRefusal = agentSessionOnRealHomeRefusal({ loomHome: loomHome() });
+    const agentRefusal = agentSessionOnRealHomeRefusal({ loomHome: loomHomeRaw() });
     if (agentRefusal) { console.error(`loom: refusing to start: ${agentRefusal}`); return 1; }
     const owner = await homeOwnedByLiveDaemon(daemonEntry);
     if (owner) {
@@ -608,7 +614,7 @@ It may still be starting — check 'loom status'${logPath ? ` or the log at ${lo
 // (so `loom restart` and `loom update`, which route through it, are covered) and at the top of restart/update.
 // Returns true when refused (message already printed). /internal/shutdown itself cannot identify its caller.
 function refuseAgentStop(cmd) {
-  const why = agentSessionStopRefusal({ loomHome: loomHome() });
+  const why = agentSessionStopRefusal({ loomHome: loomHomeRaw() });
   if (!why) return false;
   console.error(`loom: refusing to ${cmd}: ${why}`);
   return true;

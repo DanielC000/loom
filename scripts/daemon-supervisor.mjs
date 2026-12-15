@@ -49,7 +49,11 @@ const daemonDir = path.join(repoRoot, "packages", "daemon");
 // before each launch, rotate any existing crash.log through numbered generations (crash.log.1 ..
 // crash.log.N, see CRASHLOG_MAX_GENERATIONS below) so a restart (or a human re-run after a crash) never
 // clobbers the last several prior crash signatures. Best-effort.
-const LOOM_HOME = process.env.LOOM_HOME || path.join(os.homedir(), ".loom");
+// The RAW env spelling feeds the agent-session refusal below (it inspects a `..`-through-a-symlink spelling);
+// the daemon child inherits process.env.LOOM_HOME UNCHANGED and normalises it itself. This file's own
+// derivations (pid, logs, crash.log, reports) use the path.resolve'd copy — the same fold the daemon applies.
+const LOOM_HOME_RAW = process.env.LOOM_HOME || path.join(os.homedir(), ".loom");
+const LOOM_HOME = path.resolve(LOOM_HOME_RAW);
 
 // File-based feature-flag toggles (card b22f9ef2): a `daemon_restart` (in-process, exit 75) reuses
 // THIS process's env, so a flag only ever set via a fresh shell is invisible to it — a full Ctrl-C +
@@ -67,7 +71,7 @@ fillEnvDefaults(process.env, loadDotEnvFile(path.join(LOOM_HOME, ".env")), ["LOO
 // An AGENT session launching a supervisor on the REAL home must refuse before ANY write (crash.log
 // rotation, logs, pid files) — see bin/lib/agent-session-home.mjs.
 {
-  const agentRefusal = agentSessionOnRealHomeRefusal({ loomHome: LOOM_HOME });
+  const agentRefusal = agentSessionOnRealHomeRefusal({ loomHome: LOOM_HOME_RAW });
   if (agentRefusal) { console.error(`[supervisor] refusing to start: ${agentRefusal}`); process.exit(1); }
 }
 

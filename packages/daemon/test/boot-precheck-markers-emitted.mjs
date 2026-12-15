@@ -36,7 +36,7 @@ function tie(markers) {
   // NEGATIVE CONTROL: a renamed marker is caught by the same comparison.
   check("negative control: a renamed marker list is flagged", tie(["LOOM_WORKTREE_RENAMED", "LOOM_SCRATCH_DIR", "LOOM_PROJECT_WORK_DIR"]).missing.length === 1);
 }
-check("the daemon-home stamp is emitted under exactly the name the precheck reads", Object.keys(daemonHomeEnv()).join() === DAEMON_HOME_STAMP_ENV && daemonHomeEnv()[DAEMON_HOME_STAMP_ENV] === process.env.LOOM_HOME);
+check("the daemon-home stamp is emitted under exactly the name the precheck reads", Object.keys(daemonHomeEnv()).join() === DAEMON_HOME_STAMP_ENV && daemonHomeEnv()[DAEMON_HOME_STAMP_ENV] === path.resolve(process.env.LOOM_HOME));
 check("the stamp is the daemon's own LOOM_HOME (this sandbox)", daemonHomeEnv()[DAEMON_HOME_STAMP_ENV] === home);
 
 // ── (b) the opt-in never reaches an agent session ──

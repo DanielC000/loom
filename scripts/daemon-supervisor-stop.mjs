@@ -18,7 +18,9 @@ import { commandLineOf, matchesRecordedEntry } from "../bin/lib/cmdline-identity
 import { agentSessionStopRefusal } from "../bin/lib/agent-session-home.mjs";
 
 const DEFAULT_PORT = 4317;
-const loomHome = process.env.LOOM_HOME || path.join(os.homedir(), ".loom");
+// Raw env spelling for the refusal (it inspects a `..`-through-a-symlink spelling); resolved copy for paths.
+const loomHomeRaw = process.env.LOOM_HOME || path.join(os.homedir(), ".loom");
+const loomHome = path.resolve(loomHomeRaw);
 const pidPath = path.join(loomHome, "daemon-supervisor.pid");
 // This process's OWN env-derived port — used only as a FALLBACK when the pid record has none (an older
 // record from before Code Review finding #3). Prefer rec.port (below): the LAUNCHER already resolved
@@ -93,7 +95,7 @@ async function waitUntil(pred, timeoutMs, intervalMs = 200) {
 async function main() {
   // FIRST, before reading the pid record or touching the network: an agent session must not stop the live
   // daemon (it takes every other session down). Same shared predicate as the launchers; human opt-in applies.
-  const agentRefusal = agentSessionStopRefusal({ loomHome });
+  const agentRefusal = agentSessionStopRefusal({ loomHome: loomHomeRaw });
   if (agentRefusal) { console.error(`daemon-supervisor: refusing to stop: ${agentRefusal}`); return 1; }
   const rec = readPidRecord();
   if (!rec) {
