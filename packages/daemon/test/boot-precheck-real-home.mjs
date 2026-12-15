@@ -72,7 +72,8 @@ const weakNorm = (p) => { const r = path.resolve(p).replace(/[\\/]+$/, ""); retu
   const realLoom = path.join(fakeHome, ".loom");
   fs.mkdirSync(realLoom, { recursive: true });
   const env = { LOOM_WORKTREE: "x" };
-  const run = (loomHome, canon) => checkRealHomeInAgentSession({ env, homeDir: fakeHome, loomHome, canonicalize: canon }).refuse;
+  // identity is OFF here: this block compares the string canonicalisers (the file-identity layer is tested in boot-precheck-unc-alias.mjs)
+  const run = (loomHome, canon) => checkRealHomeInAgentSession({ env, homeDir: fakeHome, loomHome, canonicalize: canon, identityOf: null }).refuse;
   check("(1b) sanity: the plain spelling of the real home refuses (shared canonicaliser)", run(realLoom, canonical) === true);
 
   const junction = path.join(root, "link-to-loom");

@@ -114,15 +114,62 @@ function ambiguousHomeReason(home) {
   return walked.path === canonicalLoomHome(home) ? null : "mismatch";
 }
 
-function agentSessionRealHomeHit({ env = process.env, homeDir = accountHomeDir(), loomHome, canonicalize = canonicalLoomHome } = {}) {
+// A Windows UNC spelling (`\\host\share\...`, `\\?\UNC\...`); `\\.\C:` and `\\?\C:` are LOCAL drive spellings.
+function isUncSpelling(p) {
+  return process.platform === "win32" && /^\\\\(?:\?\\UNC\\|\.\\UNC\\|\?\\GLOBALROOT\\Device\\Mup\\|(?![?.]\\))/i.test(path.resolve(p));
+}
+
+/**
+ * FILE identity of `p`: the deepest EXISTING ancestor's `{dev, ino}` plus the not-yet-existing tail segments (so a home
+ * that does not exist yet still has an identity). Stat'ing follows links and loopback-UNC aliases, so every spelling of one
+ * directory gives the same `ino`. `null` = unresolvable (a stat error other than ENOENT, or nothing resolves).
+ * Windows measured: a local path reports `dev` 0n, its `\\localhost\C$\...` alias the SMB share's volume serial, with the SAME `ino`.
+ * @decision c8986e40
+ */
+export function fileIdentity(p) {
+  let existing = path.resolve(p);
+  const tail = [];
+  for (;;) {
+    try {
+      const s = fs.statSync(existing, { bigint: true });
+      return { dev: s.dev, ino: s.ino, tail, unc: isUncSpelling(p) };
+    } catch (err) {
+      if (!err || err.code !== "ENOENT") return null;
+      const parent = path.dirname(existing);
+      if (parent === existing) return null;
+      tail.unshift(process.platform === "win32" ? path.basename(existing).toLowerCase() : path.basename(existing));
+      existing = parent;
+    }
+  }
+}
+
+/** Same directory? `ino` + tail always; POSIX also `dev`; Windows `dev` only when both are comparable (equal, or one is 0n, or a UNC spelling is involved). */
+function sameIdentity(a, b) {
+  if (a.ino !== b.ino || a.tail.length !== b.tail.length || a.tail.some((s, i) => s !== b.tail[i])) return false;
+  if (process.platform !== "win32") return a.dev === b.dev;
+  return a.dev === b.dev || a.dev === 0n || b.dev === 0n || a.unc || b.unc;
+}
+
+// `canonicalize` and `identityOf` are injectable only for tests (`identityOf: null` turns identity off, so a test can show the
+// string compare alone misses an alias). Production never passes either.
+function agentSessionRealHomeHit({ env = process.env, homeDir = accountHomeDir(), loomHome, canonicalize = canonicalLoomHome, identityOf = fileIdentity } = {}) {
   if (env[ALLOW_REAL_HOME_IN_SESSION_ENV] === "1") return null;
   const marker = AGENT_SESSION_ENV_MARKERS.find((k) => (env[k] ?? "") !== "");
   if (!marker) return null;
   const home = loomHome ?? env.LOOM_HOME ?? path.join(homeDir, ".loom");
   const ambiguous = ambiguousHomeReason(home);
   if (ambiguous) return { marker, home, ambiguous };
-  const protectedHomes = [canonicalize(path.join(homeDir, ".loom"))];
-  if (env[DAEMON_HOME_STAMP_ENV]) protectedHomes.push(canonicalize(env[DAEMON_HOME_STAMP_ENV]));
-  if (!protectedHomes.includes(canonicalize(home))) return null;
-  return { marker, home };
+  const protectedRaw = [path.join(homeDir, ".loom")];
+  if (env[DAEMON_HOME_STAMP_ENV]) protectedRaw.push(env[DAEMON_HOME_STAMP_ENV]);
+  if (protectedRaw.map((r) => canonicalize(r)).includes(canonicalize(home))) return { marker, home };
+  if (identityOf) {
+    const mine = identityOf(home);
+    // A UNC spelling that cannot be resolved cannot be vouched for either way: fail closed (UNC only).
+    if (mine === null) return isUncSpelling(home) ? { marker, home, ambiguous: "unresolvable" } : null;
+    for (const raw of protectedRaw) {
+      const theirs = identityOf(raw);
+      if (theirs && sameIdentity(mine, theirs)) return { marker, home };
+    }
+  }
+  return null;
 }

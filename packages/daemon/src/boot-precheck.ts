@@ -19,7 +19,7 @@ interface AgentSessionHomeModule {
   ALLOW_REAL_HOME_IN_SESSION_ENV: string;
   DAEMON_HOME_STAMP_ENV: string;
   accountHomeDir(): string;
-  agentSessionOnRealHomeRefusal(o: { env?: NodeJS.ProcessEnv; homeDir?: string; loomHome?: string; canonicalize?: (p: string) => string }): string | null;
+  agentSessionOnRealHomeRefusal(o: { env?: NodeJS.ProcessEnv; homeDir?: string; loomHome?: string; canonicalize?: (p: string) => string; identityOf?: unknown }): string | null;
 }
 
 const shared = (await loadBinLib("agent-session-home.mjs")) as AgentSessionHomeModule;
@@ -39,6 +39,8 @@ export interface RealHomeCheckInput {
   loomHome: string;
   /** Defaults to the shared canonicaliser; injectable only so a test can show a weaker one misses an alias. */
   canonicalize?: (p: string) => string;
+  /** Test seam: `null` turns the file-identity comparison off. Production never passes it. */
+  identityOf?: unknown;
 }
 
 export interface PrecheckResult {
