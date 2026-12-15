@@ -1697,6 +1697,8 @@ function GlobalConfigForm({ override, resolved }: { override: PlatformConfigOver
   const usageIntervalResolved = resolveConfig(undefined, override).usageSampleIntervalMs;
   const usageRetentionDefault = resolveConfig(undefined).usageSampleRetentionDays;
   const usageRetentionResolved = resolveConfig(undefined, override).usageSampleRetentionDays;
+  const fileRetentionDefault = resolveConfig(undefined).sessionFileRetentionDays;
+  const fileRetentionResolved = resolveConfig(undefined, override).sessionFileRetentionDays;
   const updateCheckDefault = resolveConfig(undefined).updateCheckIntervalMs;
   const updateCheckResolved = resolveConfig(undefined, override).updateCheckIntervalMs;
 
@@ -1753,6 +1755,8 @@ function GlobalConfigForm({ override, resolved }: { override: PlatformConfigOver
   // (MsField's human-unit convention); retention is a plain day count.
   const [usageSampleIntervalMinutes, setUsageSampleIntervalMinutes] = useState(msStr(override.usageSampleIntervalMs, "m"));
   const [usageSampleRetentionDays, setUsageSampleRetentionDays] = useState(numStr(override.usageSampleRetentionDays));
+  // Session-file retention — same own-control pattern; 0 disables the age-based reclaim.
+  const [sessionFileRetentionDays, setSessionFileRetentionDays] = useState(numStr(override.sessionFileRetentionDays));
   // Sweep G6 — update-check poll cadence, top-level scalar, displayed in hours.
   const [updateCheckHours, setUpdateCheckHours] = useState(msStr(override.updateCheckIntervalMs, "h"));
   // Default harness (card 66b1b40d) — the daemon-global layer of the same two-layer key the per-project
@@ -1944,6 +1948,16 @@ function GlobalConfigForm({ override, resolved }: { override: PlatformConfigOver
     } else {
       const n = Number(usrTrim);
       (o as Record<string, unknown>).usageSampleRetentionDays = Number.isFinite(n) ? n : usrTrim;
+    }
+    // Same blank→null / non-integer or out-of-range→original-string discipline (the daemon validator
+    // 400s it readably; valid range is whole 0–3650).
+    const sfrTrim = sessionFileRetentionDays.trim();
+    if (sfrTrim === "") {
+      o.sessionFileRetentionDays = null;
+    } else {
+      const n = Number(sfrTrim);
+      (o as Record<string, unknown>).sessionFileRetentionDays =
+        Number.isInteger(n) && n >= 0 && n <= 3650 ? n : sfrTrim;
     }
     // Sweep G6 — update-check cadence (stored/displayed in hours, converted to canonical ms).
     const ucTrim = updateCheckHours.trim();
@@ -2301,9 +2315,9 @@ function GlobalConfigForm({ override, resolved }: { override: PlatformConfigOver
       <Panel>
         <SectionLabel>Backups &amp; Telemetry</SectionLabel>
         <Hint>
-          Daemon-wide (one shared daemon/DB), not per-project. Every field here is boot-bound — its
-          watcher/sampler is constructed once at daemon start, so a saved change takes effect on the next
-          daemon restart, not live.
+          Daemon-wide (one shared daemon/DB), not per-project. Every field here except Session-file
+          retention is boot-bound — its watcher/sampler is constructed once at daemon start, so a saved
+          change takes effect on the next daemon restart, not live.
         </Hint>
         <label style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 420, marginTop: 12 }}>
           <span style={fieldLabel}>Auto-backup enabled · restart required</span>
@@ -2348,6 +2362,19 @@ function GlobalConfigForm({ override, resolved }: { override: PlatformConfigOver
             inputMode="numeric" placeholder={`inherit (default ${usageRetentionDefault})`} />
           <Hint>{effHint(usageRetentionResolved)} (takes effect after a daemon restart)</Hint>
           <Hint>Samples older than this are pruned so the usage-telemetry table stays bounded. Whole number, 1–3650.</Hint>
+        </label>
+        <label style={{ display: "flex", flexDirection: "column", gap: 4, maxWidth: 420, marginTop: 12 }}>
+          <span style={fieldLabel}>Session-file retention (days)</span>
+          <Input value={sessionFileRetentionDays} onChange={(e) => setSessionFileRetentionDays(e.target.value)}
+            inputMode="numeric" placeholder={`inherit (default ${fileRetentionDefault})`} />
+          <Hint>{effHint(fileRetentionResolved)}</Hint>
+          <Hint>
+            Deletes the per-session logs and scratch folders of sessions that have been idle longer than this.
+            Never touches live sessions, sessions being crash-recovered, parked workers with an open card, or
+            standing manager/platform/setup/assistant sessions. Plain (role-less) sessions keep their scratch
+            folders; only their logs age out. 0 turns it off. Applies from the next cleanup pass (every 30
+            minutes); no restart needed. Whole number, 0–3650.
+          </Hint>
         </label>
         <div style={{ maxWidth: 420, marginTop: 12 }}>
           <MsField label="Update-check cadence (h) · restart required" value={updateCheckHours}
