@@ -39,7 +39,7 @@ const GIT_ID = "-c user.email=ri@loom -c user.name=ri";
 const now = new Date().toISOString();
 
 const db = new Db();
-const sessions = new SessionService(db, {}, new OrchestrationControl());
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl());
 
 const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const repo = path.join(os.tmpdir(), `loom-ri-repo-${sfx}`);

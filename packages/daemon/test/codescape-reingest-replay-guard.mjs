@@ -122,7 +122,7 @@ const homeDir = path.join(tmpHome, `crrg-home-${sfx}`);
 const codescapeId = `crrg-codescape-${sfx}`;
 const fake = makeFakeCodescape(homeDir);
 const db = new Db();
-const sessions = new SessionService(db, {}, new OrchestrationControl(), { codescape: fake });
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl(), { codescape: fake });
 
 const F = { projId: `crrg-fresh-proj-${sfx}`, agentId: `crrg-fresh-top-${sfx}`, taskId: `crrg-fresh-task-${sfx}`, mgrId: `crrg-fresh-mgr-${sfx}`, workerId: `crrg-fresh-wkr-${sfx}`, repo: path.join(os.tmpdir(), `loom-crrg-fresh-${sfx}`) };
 const R = { projId: `crrg-replay-proj-${sfx}`, agentId: `crrg-replay-top-${sfx}`, taskId: `crrg-replay-task-${sfx}`, mgrId: `crrg-replay-mgr-${sfx}`, workerId: `crrg-replay-wkr-${sfx}`, repo: path.join(os.tmpdir(), `loom-crrg-replay-${sfx}`) };

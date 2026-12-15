@@ -65,7 +65,7 @@ const now = new Date().toISOString();
 const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
 const db = new Db();
-const sessions = new SessionService(db, {}, new OrchestrationControl());
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl());
 const mergeDoneCount = (mgrId) => db.listEvents(mgrId).filter((e) => e.kind === "merge_done").length;
 // Code Review round 2 (card eb58b8bd) minor 1: scenario (F) below asserts the NEW unresolvable-watermark-
 // ref warning actually fires (naming the affected project/branch), not just that Pass A skips finalizing

@@ -169,7 +169,7 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
   let removeDirCalls = 0;
   let stillWedged = true; // flips to false once we simulate the handle releasing
-  const sessions = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessions = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => {
       if (target !== W.worktreePath) return { removed: true, killed: false };
       removeDirCalls++;
@@ -215,7 +215,7 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
   seed(db, RJ);
 
   let removeDirCalls = 0;
-  const sessions = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessions = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target) => {
       if (target !== RJ.worktreePath) return { removed: true, killed: false };
       removeDirCalls++;
@@ -298,7 +298,7 @@ if (process.platform === "win32") {
     // (its own needsHuman:false survives the filter), so item 4c's assertion below would fail even though
     // removeDir itself still wouldn't run (gcWorktreeDir's OWN getWedgedWorktree gate still catches it).
     let removeDirCallsForLD = 0;
-    const sessionsLD = new SessionService(db, {}, new OrchestrationControl(), {
+    const sessionsLD = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
       removeDir: async (target, ms) => { if (target === LD.worktreePath) removeDirCallsForLD++; return killableRemoveDir(target, ms); },
     });
     await sessionsLD.sweepWedgedWorktreesOnce();
@@ -451,7 +451,7 @@ if (process.platform === "win32") {
   fs.writeFileSync(path.join(R.worktreePath, "live-worker-content.txt"), "live worker's real content\n");
 
   let removeDirCallsForR = 0;
-  const sessionsR = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessionsR = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => { if (target === R.worktreePath) removeDirCallsForR++; return killableRemoveDir(target, ms); },
   });
   await sessionsR.sweepWedgedWorktreesOnce();
@@ -479,7 +479,7 @@ if (process.platform === "win32") {
   seed(db, N);
 
   let removeDirCallsForN = 0;
-  const sessionsN = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessionsN = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => { if (target === N.worktreePath) removeDirCallsForN++; return killableRemoveDir(target, ms); },
   });
   await sessionsN.sweepWedgedWorktreesOnce();
@@ -510,7 +510,7 @@ if (process.platform === "win32") {
   db.insertSession({ id: CL.liveId, projectId: CL.projId, agentId: CL.agentId, engineSessionId: null, title: null, cwd: CL.liveWorktreePath, processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", worktreePath: CL.liveWorktreePath });
 
   let removeDirCallsForCL = 0;
-  const sessionsCL = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessionsCL = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => { if (target === CL.childPath) removeDirCallsForCL++; return killableRemoveDir(target, ms); },
   });
   await sessionsCL.sweepWedgedWorktreesOnce();
@@ -543,7 +543,7 @@ if (process.platform === "win32") {
   db.insertSession({ id: AL.liveId, projectId: AL.projId, agentId: AL.agentId, engineSessionId: null, title: null, cwd: AL.liveWorktreePath, processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", worktreePath: AL.liveWorktreePath });
 
   let removeDirCallsForAL = 0;
-  const sessionsAL = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessionsAL = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => { if (target === AL.ancestorPath) removeDirCallsForAL++; return killableRemoveDir(target, ms); },
   });
   await sessionsAL.sweepWedgedWorktreesOnce();
@@ -573,7 +573,7 @@ if (process.platform === "win32") {
   db.insertSession({ id: SL.liveId, projectId: SL.projId, agentId: SL.agentId, engineSessionId: null, title: null, cwd: SL.liveWorktreePath, processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", worktreePath: SL.liveWorktreePath });
 
   let removeDirCallsForSL = 0;
-  const sessionsSL = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessionsSL = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => { if (target === SL.worktreePath) removeDirCallsForSL++; return killableRemoveDir(target, ms); },
   });
   await sessionsSL.sweepWedgedWorktreesOnce();
@@ -604,7 +604,7 @@ if (process.platform === "win32") {
   db.insertSession({ id: NE.liveId, projectId: NE.projId, agentId: NE.agentId, engineSessionId: null, title: null, cwd: NE.liveWorktreePath, processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", worktreePath: NE.liveWorktreePath });
 
   let removeDirCallsForNE = 0;
-  const sessionsNE = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessionsNE = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => { if (target === NE.childPath) removeDirCallsForNE++; return killableRemoveDir(target, ms); },
   });
   await sessionsNE.sweepWedgedWorktreesOnce();
@@ -639,7 +639,7 @@ if (process.platform === "win32") {
 
   let scanCalls = 0;
   let removeDirCallsForF = 0;
-  const sessionsF = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessionsF = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => { if (target === F.worktreePath) removeDirCallsForF++; return killableRemoveDir(target, ms); },
     findNestedGitRepos: async () => { scanCalls++; return { repos: [], truncated: false }; },
   });
@@ -671,7 +671,7 @@ if (process.platform === "win32") {
   db.recordWorktreeWedgeAttempt(FC.childPath, FC.repo, "simulated wedge, child of an in-flight spawn's claimed path");
 
   let removeDirCallsForFC = 0;
-  const sessionsFC = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessionsFC = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => { if (target === FC.childPath) removeDirCallsForFC++; return killableRemoveDir(target, ms); },
   });
   if (sessionsFC.claimedWorktreePaths) sessionsFC.claimedWorktreePaths.add(normForCompare(FC.claimedWorktreePath));
@@ -700,7 +700,7 @@ if (process.platform === "win32") {
   db.recordWorktreeWedgeAttempt(FA.ancestorPath, FA.repo, "simulated wedge on a path that CONTAINS an in-flight spawn's claim");
 
   let removeDirCallsForFA = 0;
-  const sessionsFA = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessionsFA = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => { if (target === FA.ancestorPath) removeDirCallsForFA++; return killableRemoveDir(target, ms); },
   });
   if (sessionsFA.claimedWorktreePaths) sessionsFA.claimedWorktreePaths.add(normForCompare(FA.claimedChildPath));
@@ -727,7 +727,7 @@ if (process.platform === "win32") {
   db.recordWorktreeWedgeAttempt(FS_.worktreePath, FS_.repo, "simulated wedge, unrelated sibling of an in-flight spawn's claim");
 
   let removeDirCallsForFS = 0;
-  const sessionsFS = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessionsFS = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => { if (target === FS_.worktreePath) removeDirCallsForFS++; return killableRemoveDir(target, ms); },
   });
   if (sessionsFS.claimedWorktreePaths) sessionsFS.claimedWorktreePaths.add(normForCompare(FS_.claimedWorktreePath));
@@ -765,7 +765,7 @@ if (process.platform === "win32") {
     db.getWedgedWorktree(S.worktreePath)?.firstWedgedAt === OLD_FIRST_WEDGED_AT);
 
   let removeDirCallsForS = 0;
-  const sessionsS = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessionsS = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => { if (target === S.worktreePath) removeDirCallsForS++; return killableRemoveDir(target, ms); },
     findNestedGitRepos: async () => {
       // Mid-sweep, BEFORE removal: the path is cleared and re-wedged for a genuinely DIFFERENT reason (a
@@ -799,7 +799,7 @@ if (process.platform === "win32") {
 
   let scanCallsM = 0;
   let removeDirCallsForM = 0;
-  const sessionsM = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessionsM = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => { if (target === M.worktreePath) removeDirCallsForM++; return killableRemoveDir(target, ms); },
     findNestedGitRepos: async () => {
       scanCallsM++;
@@ -829,7 +829,7 @@ if (process.platform === "win32") {
 
   let removeDirCalls = 0;
   const GIVE_UP_ATTEMPTS = 3; // tiny, test-only bound (production default is much larger)
-  const sessions = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessions = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target) => {
       if (target !== G.worktreePath) return { removed: true, killed: false };
       removeDirCalls++;
@@ -872,7 +872,7 @@ if (process.platform === "win32") {
   seed(db, C);
 
   let attempts = 0;
-  const sessions = new SessionService(db, {}, new OrchestrationControl(), {
+  const sessions = new SessionService(db, { isAlive: () => false },new OrchestrationControl(), {
     removeDir: async (target, ms) => {
       if (target !== C.worktreePath) return { removed: true, killed: false };
       attempts++;

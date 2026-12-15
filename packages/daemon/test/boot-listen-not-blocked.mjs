@@ -110,8 +110,11 @@ const TIMER_SLACK_MS = 50;
   check("(1) reconcileOrchestrationOnBoot(...) is chained with .then(", thenCall !== null);
   const catchCall = thenCall ? chainedCall(thenCall, "catch") : null;
   check("(1) ...then(...) is chained with .catch( — the error handler is genuinely attached", catchCall !== null);
+  // A trailing .finally(...) (the worktree-GC sweeper arms after boot reconcile settles) is part of the same chain, still never awaited.
+  const finallyCall = catchCall ? chainedCall(catchCall, "finally") : null;
+  const chainEnd = finallyCall ?? catchCall;
   check("(1) the whole chain is void-kicked (fire-and-forget, never awaited)",
-    catchCall !== null && catchCall.parent !== undefined && ts.isVoidExpression(catchCall.parent) && catchCall.parent.expression === catchCall);
+    chainEnd !== null && chainEnd.parent !== undefined && ts.isVoidExpression(chainEnd.parent) && chainEnd.parent.expression === chainEnd);
 
   // The .then()/.catch() callback bodies still carry the same summary/warn log markers — bounded by
   // the REAL syntax-tree extent of each callback's argument, not a character budget, so growing the

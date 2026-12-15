@@ -331,7 +331,8 @@ try {
     makeRepo(repo);
     db.insertProject({ id: projId, name: "GTB-H", repoPath: repo, vaultPath: repo, config: { orchestration: { gateCommand: "pnpm gate" } }, createdAt: now, archivedAt: null });
     db.insertAgent({ id: agentId, projectId: projId, name: "t", startupPrompt: "", position: 0 });
-    db.insertTask({ id: taskId, projectId: projId, title: "GTB-H-TASK", body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
+    // TERMINAL card (the branch is ABANDONED): boot Pass B keeps an OPEN-card worktree by policy, so a done card is what makes it disposable.
+    db.insertTask({ id: taskId, projectId: projId, title: "GTB-H-TASK", body: "", columnKey: "done", position: 1, createdAt: now, updatedAt: now });
     db.insertSession({ id: mgrId, projectId: projId, agentId, engineSessionId: null, title: null, cwd: repo, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager" });
     // A DISPOSABLE worktree — no commits ahead of main — so boot-reconcile's Pass B will actually remove it.
     const { worktreePath, branch } = await createWorktree(repo, projId, taskId);

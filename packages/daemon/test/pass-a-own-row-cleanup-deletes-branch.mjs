@@ -41,7 +41,7 @@ const mgrId = `paownclean-mgr-${sfx}`, workerId = `paownclean-wkr-${sfx}`;
 
 const db = new Db();
 // NO removeDir override — the real, killable removal runs, so a clean worktree genuinely comes off disk.
-const sessions = new SessionService(db, {}, new OrchestrationControl());
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl());
 
 try {
   fs.mkdirSync(repo, { recursive: true });

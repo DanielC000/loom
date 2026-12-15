@@ -36,7 +36,7 @@ const now = new Date().toISOString();
 const daysAgo = (n) => new Date(Date.now() - n * 86_400_000).toISOString();
 
 const db = new Db();
-const sessions = new SessionService(db, {}, new OrchestrationControl());
+const sessions = new SessionService(db, { isAlive: () => false },new OrchestrationControl());
 
 function seed(p, { lastActivity, protect }) {
   db.insertProject({ id: p.projId, name: p.projName, repoPath: p.repo, vaultPath: p.repo, config: {}, createdAt: now, archivedAt: null });

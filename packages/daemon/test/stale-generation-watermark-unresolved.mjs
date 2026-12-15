@@ -42,7 +42,7 @@ const yCreatedAtFor = (baseNow) => new Date(Date.parse(baseNow) + 10_000).toISOS
 // Captures every enqueueDurableMessage's own full text (`warnsMatching` only sees the SHORTER per-boot
 // console.warn line — it does NOT carry a nudge's full remedy wording).
 const sentMessages = [];
-const pty = { enqueueStdin: (recipientId, text) => { sentMessages.push({ recipientId, text }); return { delivered: false, deliveryState: "queued" }; } };
+const pty = { isAlive: () => false, enqueueStdin: (recipientId, text) => { sentMessages.push({ recipientId, text }); return { delivered: false, deliveryState: "queued" }; } };
 const sentMatching = (needle) => sentMessages.filter((m) => m.text.includes(needle));
 
 function initRepo(repo) {

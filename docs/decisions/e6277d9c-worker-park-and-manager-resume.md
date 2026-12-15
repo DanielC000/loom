@@ -85,6 +85,15 @@ successful spawn. It does NOT pass `allowSuperseded`.
 - Do not let `reparentLiveWorkers` re-parent only `process_state='live'` rows: a recycled manager would
   strand its parked workers (and capacity/deferral nudges would read the old manager).
 
+## Amendment (card 69b631b8) — a park stops protecting a worktree once its task is terminal
+
+The "parked worker keeps its worktree" protection now holds only while the parked worker's task is NOT in its project's
+terminal column. A parked worker whose card is terminal is judged by the ordinary work check (clean, no commits ahead of its
+base, no nested repo) like any other exited worker. A taskless parked worker, an unreadable project/task, and
+parked-with-an-open-card stay protected exactly as before (`buildProtectedWorktreePaths`, `sessions/service.ts`).
+
+- Do not widen this to "parked and anything": protection is dropped ONLY for a terminal task, and removal still requires the work check.
+
 ## Known residual
 
 A worker caught MID-park (park filed, process not yet exited) when the daemon is restarted gracefully is

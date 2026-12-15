@@ -239,7 +239,8 @@ try {
   const kNestedDir = addNestedRepo(K.worktreePath, path.join("_external", "cloned-repo"));
   db.insertProject({ id: K.projId, name: "NRG", repoPath: K.repo, vaultPath: K.repo, config: {}, createdAt: now, archivedAt: null });
   db.insertAgent({ id: K.agentId, projectId: K.projId, name: "t", startupPrompt: "", position: 0 });
-  db.insertTask({ id: K.taskId, projectId: K.projId, title: "NRG-BOOT-TASK", body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
+  // TERMINAL card: boot Pass B keeps an OPEN-card worktree by policy before it ever reaches the nested-repo guard this test proves.
+  db.insertTask({ id: K.taskId, projectId: K.projId, title: "NRG-BOOT-TASK", body: "", columnKey: "done", position: 1, createdAt: now, updatedAt: now });
   db.insertSession({ id: K.mgrId, projectId: K.projId, agentId: K.agentId, engineSessionId: null, title: null, cwd: K.repo, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager" });
   // `exited` + unprotected — exactly the shape recoverStaleSessions leaves after a daemon crash.
   db.insertSession({ id: K.workerId, projectId: K.projId, agentId: K.agentId, engineSessionId: null, title: null, cwd: K.worktreePath, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: K.mgrId, taskId: K.taskId, worktreePath: K.worktreePath, branch: K.branch });
@@ -257,7 +258,7 @@ try {
   check("(boot) worktree RETAINED — Pass B did NOT destroy the gitignored nested clone", fs.existsSync(K.worktreePath));
   check("(boot) nested clone's OWN content is intact", fs.existsSync(path.join(kNestedDir, "unpushed.txt")));
   check("(boot) nested clone's unpushed commit is still there", git(kNestedDir, "log -1 --format=%s") === "unpushed external work");
-  check("(boot) task untouched (Pass B never finalizes a task — that's Pass A's job)", db.getTask(K.taskId).columnKey === "in_progress");
+  check("(boot) task untouched (Pass B never finalizes a task — that's Pass A's job)", db.getTask(K.taskId).columnKey === "done");
   // Card e34d475c: this SAME reconcile call also sweeps every OTHER session this file has ever inserted
   // into the shared `db` — including T's and E's own rows from scenarios (5)/(6) above, both already
   // finalized (their own confirmWorkerMerge recorded a real merge_done) but left RETAINED on disk by

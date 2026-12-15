@@ -48,7 +48,7 @@ const branchExists = (cwd, branch) => git(cwd, `branch --list ${branch}`) !== ""
 const now = new Date().toISOString();
 
 const db = new Db();
-const sessions = new SessionService(db, {}, new OrchestrationControl());
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl());
 
 const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const A = `loom/a-merged-${sfx}`;
@@ -99,7 +99,8 @@ try {
   // its now-orphaned, now-uncontested branch IN THE SAME reconcile() call.
   const agentId1 = `bgc-agent1-${sfx}`, taskIdD = `bgc-taskD-${sfx}`, mgrIdD = `bgc-mgrD-${sfx}`, workerIdD = `bgc-wkrD-${sfx}`;
   db.insertAgent({ id: agentId1, projectId: projId1, name: "t", startupPrompt: "", position: 0 });
-  db.insertTask({ id: taskIdD, projectId: projId1, title: "BGC-D", body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
+  // TERMINAL card: boot Pass B keeps an OPEN-card worktree by policy, so a reclaim here needs a done card.
+  db.insertTask({ id: taskIdD, projectId: projId1, title: "BGC-D", body: "", columnKey: "done", position: 1, createdAt: now, updatedAt: now });
   const created = await createWorktree(R1, projId1, taskIdD);
   dWorktree = created.worktreePath;
   dBranch = created.branch;

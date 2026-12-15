@@ -41,7 +41,7 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const now = new Date().toISOString();
 
 const db = new Db();
-const sessions = new SessionService(db, {}, new OrchestrationControl());
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl());
 
 // A real (but squash-free) git repo — Pass A still runs its own repoKey-resolution + squash lookup for
 // every worker row before A2 ever sees it; with no Loom-Worker-Branch trailer anywhere, that lookup

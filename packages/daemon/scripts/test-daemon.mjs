@@ -1005,6 +1005,7 @@ const TEST_TIMEOUT_MS = 120_000;
 // splits did not stop the kills); the no-blanket-raise principle above stands. The nine 300s entries below
 // carrying "card a9119abf" are sized off in-suite max pass + tail, NOT off a solo-times-N factor.
 const TEST_TIMEOUT_OVERRIDES = {
+  "worktree-gc-large-clean-tree": 260_000, // card 69b631b8: writes 21k tracked files + a 20k-directory fixture and runs real-git worktree cuts. Measured solo, foreground, single lane: 107s (n=1, 2026-12-15, one Windows host) — ~2.4x that.
   "glob-match-linear": 240_000, // card 5523f944: no prior override, so it ran under the 120s blanket ceiling and was killed in the gate (solo was ~135s before the differential sweep skipped its 5x5 block). Measured solo, foreground, single lane: 46.4s after (138.7s before; n=1 each, 2026-12-14, one Windows host). CPU-bound exhaustive differential (~26.6M pairs x 4 linear-matcher calls), so it scales with host load; sized ~5x the new solo, not off the old one.
   "hosts-gate-integration": 600_000, // card 0e742b2a: no prior override, so it ran under the 120s blanket ceiling and was killed in the full gate (solo ~225s, one concurrent merge-gate-interval-ordering lane ~229s, 2026-12-03, one Windows host; 70 assertions). Sized ~2.6x solo. Not split: the sections share one fixture setup.
   "pty-conpty-churn-smoke": 150_000, // win32 stress smoke: 2 real-ConPTY churn runs x 208 cycles. Solo, foreground, single lane: 61s (n=1, 2026-12-03, one host) — 2.5x = 150s; non-win32 prints a WARN SKIP and exits at once.

@@ -37,7 +37,7 @@ const now = new Date().toISOString();
 const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
 const db = new Db();
-const sessions = new SessionService(db, {}, new OrchestrationControl());
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl());
 
 function initRepo(repo) {
   fs.mkdirSync(repo, { recursive: true });
@@ -48,7 +48,8 @@ function initRepo(repo) {
 }
 const row = (id, projectId, agentId, worktreePath, extra = {}) => ({
   id, projectId, agentId, engineSessionId: null, title: null, cwd: worktreePath, processState: "exited", resumability: "unknown",
-  busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", worktreePath, ...extra,
+  // lastActivity is OLD: boot Pass B keeps a RECENTLY active taskless row (taskless-recent) before the path-refusal this test proves, so the rows must be idle.
+  busy: false, createdAt: now, lastActivity: new Date(Date.now() - 365 * 86400_000).toISOString(), lastError: null, role: "worker", worktreePath, ...extra,
 });
 
 // Fixture roots live in the managed temp dir, NOT under WORKTREES_DIR — the fixture that removed a repo before was exactly a repo whose
@@ -69,7 +70,8 @@ db.insertSession(row(`wrr-b-${sfx}`, projId, agentId, outside));
 
 // (C) control: a genuine Loom worktree (zero commits, clean) — Pass B must still reclaim it.
 const taskId = `wrr-task-${sfx}`;
-db.insertTask({ id: taskId, projectId: projId, title: "WRR", body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
+// TERMINAL card: boot Pass B keeps an OPEN-card worktree by policy, so a reclaim here needs a done card.
+db.insertTask({ id: taskId, projectId: projId, title: "WRR", body: "", columnKey: "done", position: 1, createdAt: now, updatedAt: now });
 const created = await wt.createWorktree(repo, projId, taskId);
 db.insertSession(row(`wrr-c-${sfx}`, projId, agentId, created.worktreePath, { taskId, branch: created.branch }));
 check("control fixture: the real worktree sits strictly under WORKTREES_DIR", created.worktreePath.toLowerCase().startsWith(WORKTREES_DIR.toLowerCase() + path.sep));
@@ -84,7 +86,7 @@ fs.writeFileSync(path.join(repoE, ".gitignore"), "node_modules\n");
 commitAll(repoE, "ignore node_modules", GIT_ID);
 db.insertProject({ id: projE, name: "WRR-E", repoPath: repoE, vaultPath: repoE, config: {}, createdAt: now, archivedAt: null });
 db.insertAgent({ id: agentE, projectId: projE, name: "t", startupPrompt: "", position: 0 });
-db.insertTask({ id: taskE, projectId: projE, title: "WRR-E", body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
+db.insertTask({ id: taskE, projectId: projE, title: "WRR-E", body: "", columnKey: "done", position: 1, createdAt: now, updatedAt: now });
 const wtE = await wt.createWorktree(repoE, projE, taskE);
 let junctionOk = false;
 try { fs.symlinkSync(repoE, path.join(wtE.worktreePath, "node_modules"), process.platform === "win32" ? "junction" : "dir"); junctionOk = true; } catch { /* no link privilege */ }

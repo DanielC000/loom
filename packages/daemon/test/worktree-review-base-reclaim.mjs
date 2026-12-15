@@ -50,7 +50,7 @@ const agentId = `wrbr-agent-${sfx}`;
 const mgrId = `wrbr-mgr-${sfx}`;
 
 const db = new Db();
-const sessions = new SessionService(db, {}, new OrchestrationControl());
+const sessions = new SessionService(db, { isAlive: () => false },new OrchestrationControl());
 
 const cleanupPaths = []; // every worktree dir this test creates, removed in `finally` regardless of outcome
 
@@ -92,7 +92,9 @@ function seedSession(sessionId, taskId, worktreePath, branch, reviewBaseSha) {
   }
   db.insertSession({
     id: sessionId, projectId: projId, agentId, engineSessionId: null, title: null, cwd: worktreePath,
-    processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now,
+    // lastActivity is OLD: boot Pass B keeps a RECENTLY active taskless row (taskless-recent), so a reclaim here must be
+    // earned by the base comparison, not by recency; every KEEP case below is kept for its own stated reason.
+    processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: new Date(Date.now() - 365 * 86400_000).toISOString(),
     lastError: null, role: "worker", parentSessionId: mgrId, taskId, worktreePath, branch, reviewBaseSha,
   });
 }

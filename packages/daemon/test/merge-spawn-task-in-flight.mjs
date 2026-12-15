@@ -518,6 +518,10 @@ try {
     const confirmResult = await confirmPromise;
     check("(8) the confirm itself still settles successfully (the refused recycle had no side effect on it)", confirmResult.settled === true && confirmResult.ok === true);
 
+    // Card 69b631b8: recycleWorker now refuses a worker whose worktree dir is gone (it reuses the dir in place), and the SUCCESSFUL merge above
+    // legitimately removed it. Re-cut the worktree at the same deterministic path so this step still proves what it was written for: the in-flight
+    // claim was RELEASED (the settled recycle is no longer refused as "merge in flight"), not leaked.
+    await createWorktree(repo, P, taskId);
     const workerB = await svc.recycleWorker(`${P}-mgr1`, workerAId, "handoff: the merge has settled now, continuing for real");
     check("(8) recycleWorker SUCCEEDS once the merge has genuinely settled (claim released, not leaked)", !!workerB && workerB.id !== workerAId);
     stopSeamPty(workerB.id);

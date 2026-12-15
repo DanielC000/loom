@@ -9848,6 +9848,15 @@ export class Db {
       "SELECT 1 FROM orchestration_events WHERE kind = ? AND worker_session_id = ? LIMIT 1",
     ).get(kind, workerSessionId) != null;
   }
+  /** The `detail.reason` of this worker's NEWEST `worker_retired` event, ordered by the never-reused `seq`
+   *  (never `ts`: same-ms or clock-skewed events misorder, 4ee527d1), or null when none/unparseable. Card 69b631b8. */
+  getLatestWorkerRetiredReason(workerSessionId: string): string | null {
+    const row = this.db.prepare(
+      "SELECT detail_json FROM orchestration_events WHERE kind = 'worker_retired' AND worker_session_id = ? ORDER BY seq DESC LIMIT 1",
+    ).get(workerSessionId) as { detail_json: string | null } | undefined;
+    if (!row?.detail_json) return null;
+    try { const r = (JSON.parse(row.detail_json) as { reason?: unknown }).reason; return typeof r === "string" ? r : null; } catch { return null; }
+  }
   /** @decision 4ee527d1 — EPOCH-aware `worker_retired` check (unlike the permanent `hasWorkerEventKind`
    *  check resume() still uses for `recycle_successor_retired`), compared by the never-reused
    *  `orchestration_events.seq`, not `ts`/rowid — see that record for the mechanism. */

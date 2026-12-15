@@ -15,7 +15,7 @@ import {
 } from "@loom/shared";
 // Card 66b1b40d: its own statement (not folded into the import above). orchestration-mcp-role-guard.mjs now matches the
 // `usesOrchestrationMcp` import as a whole statement, so the split is no longer load-bearing for that guard.
-import { resolveHarnessConfig, harnessDefaultForRole } from "@loom/shared";
+import { resolveHarnessConfig, harnessDefaultForRole, TASKLESS_WORKTREE_IDLE_RECLAIM_MS } from "@loom/shared";
 import type { SessionModalHold, SessionDrainBlock } from "@loom/shared";
 import { CODEX_RESTRICTED_TOOLS_REASON, codexIncompatibilities, TRANSCRIPT_ROOT_DENY_ROLES, codexTranscriptRoleForcedClaudeReason, isForcedRoleFreshStart, type CodexCompatInput, type CodexIncompatibility } from "../profiles/codex-compat.js";
 import { agentAssignableProfileError, agentRebindRestrictedToolsWideningError, agentCredentialGrantRoleChangeOnRebindError, boundAgentCredentialGrantRoleChangeError, explicitRoleGrantCarryoverError, sessionSkillsForRole, lockedRoleSkillsDroppedReason } from "../profiles/validate.js";
@@ -88,7 +88,7 @@ import { advisoryBuildStamp, notApplicableDeployStaleness, type DeployStalenessR
 import { computeWakeImpact } from "../orchestration/wake-impact.js";
 import { MIN_DELAY_SECONDS, MAX_DELAY_SECONDS, MAX_PENDING_PER_SESSION, WakeDeferredError } from "../orchestration/wake.js";
 import { resolveBackupConfig, takeBackup } from "../orchestration/db-backup.js";
-import { recordUndeliveredReport, isCrashRecoveryEligible, willRecoverAutomatically } from "../orchestration/crash-recovery-watcher.js";
+import { recordUndeliveredReport, isCrashRecoveryEligible, listCrashRecoveryEligibleSessionIds, willRecoverAutomatically } from "../orchestration/crash-recovery-watcher.js";
 import { waitForMergeDangerWindowsToClear, listActiveMergeDangerWindows, MERGE_DANGER_SHUTDOWN_GRACE_MS } from "../git/merge-danger-window.js";
 import { assertRepoNotQuarantined, INTERNAL_ROUTE_CREDENTIAL_HINT } from "../git/merge-quarantine.js";
 import { canonicalRepoLockKey, withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, checkCanonicalIndexLockNotPresent, literalRepoPathKey } from "../git/repo-lock.js";
@@ -530,6 +530,17 @@ export type GateCancelScope = { kind: "project" } | { kind: "own"; sessionId: st
  */
 function isWorkerSelfCheckGate(entry: GateSnapshotEntry): boolean {
   return entry.gateType === "worker" && !entry.landingCheckOnly && !entry.distImporterCheckOnly;
+}
+
+/** @decision 69b631b8 — counters + retained records returned by `SessionService.runWorktreeGcPass` (boot Pass B, the periodic sweep and the retire-time reclaim all run it). */
+interface WorktreeGcPassResult {
+  pruned: number; reviewForkReclaimed: number; kept: number; needsHuman: number;
+  /** Subset of `pruned`: removed because Loom's own landing record proved the branch's current tip landed (card 69b631b8). */
+  landedByRecordReclaimed: number;
+  staleRepoKey: number; pathRefused: number; leftOnDiskSuspectedLive: number;
+  retained: RetainedWorktreeRecord[];
+  /** Paths the pass deliberately did NOT decide, by named reason (never a silent `continue`). */
+  skipped: Record<string, number>;
 }
 
 /** One entry in {@link SessionService.getRetainedWorktrees}'s result — a worktree Pass B of
@@ -1841,7 +1852,7 @@ const IN_FLIGHT_SPAWN_CLAIMANT = "in-flight-spawn-claim";
 /** {@link SessionService.gcWorktreeDir}'s result. `nestedRepoPaths`/`scanTruncated` are only ever set
  *  alongside `outcome: "nested-repo-blocked"` — see that outcome's doc on gcWorktreeDir. */
 type GcOutcomeResult = {
-  outcome: "removed" | "wedged" | "left-on-disk" | "needs-human-skip" | "nested-repo-blocked" | "dirty-retained" | "path-refused" | "quarantined" | "reclaimed-by-live-session" | "wedge-entry-superseded" | "claimed";
+  outcome: "removed" | "wedged" | "left-on-disk" | "needs-human-skip" | "nested-repo-blocked" | "dirty-retained" | "path-refused" | "quarantined" | "reclaimed-by-live-session" | "wedge-entry-superseded" | "claimed" | "removal-in-progress";
   nestedRepoPaths?: string[];
   scanTruncated?: boolean;
   /** Only with `outcome: "dirty-retained"` (card 6796c9ea): the uncommitted paths, or `unverified:true` when the status read failed (fail closed). */
@@ -3347,6 +3358,13 @@ export class SessionService {
   private readonly wedgeGiveUpAttempts: number;
   private readonly wedgeGiveUpMs: number;
   private static readonly DEFAULT_WEDGE_SWEEP_INTERVAL_MS = 45 * 60_000; // 45min — inside the owner's 30-60min band
+  /** @decision 69b631b8 — cadence of the periodic orphaned-worktree reclaim; each tick is the SAME bounded, killable per-path removal boot Pass B uses. */
+  private static readonly DEFAULT_WORKTREE_GC_SWEEP_INTERVAL_MS = 30 * 60_000;
+  private readonly worktreeGcSweepIntervalMs: number;
+  /** Armed by {@link startWorktreeGcSweeper} only AFTER boot reconcile settled, so neither the sweep nor the retire-time reclaim ever races boot Pass B. */
+  private worktreeGcArmed = false;
+  private worktreeGcSweepRunning = false;
+  private worktreeGcSweepTimer: ReturnType<typeof setInterval> | null = null;
   private static readonly DEFAULT_WEDGE_GIVE_UP_ATTEMPTS = 50;
   private static readonly DEFAULT_WEDGE_GIVE_UP_MS = 7 * 24 * 60 * 60_000; // 7 days
   /**
@@ -3804,6 +3822,8 @@ export class SessionService {
       /** Test seam for the merge gate's reflog snapshots (card 01777ceb): lets a hermetic test return an unreadable (null) snapshot. */
       snapshotGateReflogs?: typeof snapshotGateReflogs;
       wedgeSweepIntervalMs?: number; wedgeGiveUpAttempts?: number; wedgeGiveUpMs?: number;
+      /** Card 69b631b8: cadence of the periodic orphaned-worktree reclaim sweep (<= 0 disables the timer; the retire-time reclaim is unaffected). */
+      worktreeGcSweepIntervalMs?: number;
       mergeReconcileEscalateAttempts?: number; mergeReconcileEscalateMs?: number;
       staleGenerationTransientEscalateAttempts?: number; staleGenerationTransientEscalateMs?: number;
       codescape?: CodescapeSupervisor;
@@ -3892,6 +3912,7 @@ export class SessionService {
     this.staleGenerationChainGitFactory = opts?.staleGenerationChainGitFactory;
     this.heldProbeGitFactory = opts?.heldProbeGitFactory;
     this.wedgeSweepIntervalMs = opts?.wedgeSweepIntervalMs ?? SessionService.DEFAULT_WEDGE_SWEEP_INTERVAL_MS;
+    this.worktreeGcSweepIntervalMs = opts?.worktreeGcSweepIntervalMs ?? SessionService.DEFAULT_WORKTREE_GC_SWEEP_INTERVAL_MS;
     this.wedgeGiveUpAttempts = opts?.wedgeGiveUpAttempts ?? SessionService.DEFAULT_WEDGE_GIVE_UP_ATTEMPTS;
     this.wedgeGiveUpMs = opts?.wedgeGiveUpMs ?? SessionService.DEFAULT_WEDGE_GIVE_UP_MS;
     this.mergeReconcileEscalateAttempts = opts?.mergeReconcileEscalateAttempts ?? SessionService.DEFAULT_MERGE_RECONCILE_ESCALATE_ATTEMPTS;
@@ -5200,6 +5221,9 @@ export class SessionService {
     // current row WITHOUT re-spawning — a no-op that can't double-spawn or clobber the live map. A
     // genuinely exited/dead session (isAlive=false) falls through and resumes normally.
     if (this.pty.isAlive(session.id)) return session;
+    // @decision 69b631b8 — the ONE synchronous pre-spawn gate for every resume path (human REST included): a worktree whose automatic
+    // removal is mid-flight is about to vanish, so never spawn into it. The gone-cwd check below covers the already-removed case.
+    if (session.worktreePath && this.worktreeRemovalInFlight(session.worktreePath)) throw new Error("session's worktree is being reclaimed right now; retry shortly");
     // @decision af165ec7 — unconditional for role==="manager", never gated by allowSuperseded (that
     // flag overrides recycle-retirement bookkeeping, not "accept two live managers"). The one exemption
     // (a still-unreconciled halted recycle partner) is scoped inside the helper itself — see its doc.
@@ -12758,6 +12782,7 @@ export class SessionService {
     });
     this.retireWorkerSession(workerSessionId, "worker_stop");
     await this.cancelWorkerGateThenSweep(worker);
+    // @decision 69b631b8 — NO retire-time reclaim here: a worker_stop'd worker is meant to be resumable (stop idle workers, resume them when needed); the sweep reclaims a taskless one only after it sat idle TASKLESS_WORKTREE_IDLE_RECLAIM_MS.
     return {
       ...(wasAlive ? { stopped: true } : { stopped: false, reason: "no live pty for this session" }),
       ...(kickoffConfirmPendingWarning ? { kickoffConfirmPendingWarning } : {}),
@@ -12927,6 +12952,8 @@ export class SessionService {
     if (this.db.listEventsForWorker(worker.id).some((e) => e.kind === "merge_done")) return refuse("merged", "that worker's task already merged; use worker_revive to follow up on it");
     if (this.db.hasSuccessor(worker.id)) return refuse("superseded", "that worker was recycled; its successor owns the task");
     if (!worker.worktreePath || !fs.existsSync(worker.worktreePath)) return refuse("worktree-gone", "that worker's worktree no longer exists");
+    // @decision 69b631b8 — a worktree whose automatic removal is mid-flight is about to vanish; never resume onto it.
+    if (this.worktreeRemovalInFlight(worker.worktreePath)) return refuse("worktree-removal-in-progress", "that worker's worktree is being reclaimed right now; retry shortly");
     const project = this.db.getProject(worker.projectId);
     if (!project) return refuse("other-project", "project not found");
     // Opt-in current-plan block, read ASYNC here — hoisted above the branch-exists await so every structured
@@ -17498,7 +17525,7 @@ export class SessionService {
     // the maxConcurrentWorkers count (which reads processState === "live") drops NOW, deterministically,
     // independent of the async onExit — exactly the sibling-retirement shape (retireSiblingSessionsForTask).
     // A stop_worker event records it (reason discriminates the auto-retire from a manual stop). The worktree
-    // is RETAINED (identical to a manual worker_stop; boot-reconcile GCs a leaked one) — scope stays minimal.
+    // is reclaimed by the retire-time reclaim below ONLY for a clean taskless worker (card 69b631b8); a tasked or dirty worktree stays for boot-reconcile / the periodic sweep.
     // Best-effort + never throws: the report above already stands; auto-retire must not disturb it.
     if (autoRetireNoCommit) {
       try {
@@ -17539,11 +17566,13 @@ export class SessionService {
    * column (already stamped `false` to free the concurrency slot) — that column always reads idle here.
    */
   private async autoRetireStopWhenIdle(workerSessionId: string): Promise<void> {
-    if (!this.pty.isAlive(workerSessionId)) return; // already gone — nothing to wait on or stop
+    // @decision 69b631b8 — every exit path (already gone / died mid-wait / stopped) ends in the retire-time reclaim.
+    const reclaim = () => { void this.reclaimRetiredTasklessWorktree(workerSessionId); };
+    if (!this.pty.isAlive(workerSessionId)) { reclaim(); return; } // already gone — nothing to wait on or stop
     const waitDeadline = performance.now() + AUTO_RETIRE_IDLE_WAIT_MS;
     while (this.pty.isBusy(workerSessionId) && performance.now() < waitDeadline) {
       await new Promise((r) => setTimeout(r, 250));
-      if (!this.pty.isAlive(workerSessionId)) return; // died on its own mid-wait — nothing left to stop
+      if (!this.pty.isAlive(workerSessionId)) { reclaim(); return; } // died on its own mid-wait — nothing left to stop
     }
     try {
       const s = this.db.getSession(workerSessionId);
@@ -17552,6 +17581,7 @@ export class SessionService {
       if (stats) this.db.setContextCounters(workerSessionId, { ctxInputTokens: stats.inputTokens, ctxTurns: stats.turns, model: stats.model });
     } catch { /* best-effort — never let a metrics-capture hiccup block the stop below */ }
     try { this.pty.stop(workerSessionId, "graceful"); } catch { /* already gone */ }
+    reclaim();
   }
 
   /**
@@ -18110,12 +18140,17 @@ export class SessionService {
     // the successor): worker_unpark it first, then recycle the live worker.
     if (this.db.isWorkerParked(workerSessionId)) throw new Error("worker_recycle: this worker is PARKED; worker_unpark it first (or worker_stop it), then recycle");
     const worktreePath = old.worktreePath ?? old.cwd; // worker cwd === its worktree
+    // @decision 69b631b8 — recycle reuses this path in place; refuse while an automatic removal is mid-flight on it.
+    if (this.worktreeRemovalInFlight(worktreePath)) throw new Error("worker_recycle: this worker's worktree is being reclaimed right now; retry shortly");
     const branch = old.branch ?? null;
     const taskId = old.taskId ?? null;
     // @decision 641cc62c — routed through the ONE shared predicate spawnWorker itself uses: recycleWorker
     // reuses `old`'s worktree IN PLACE, so a merge still in flight for this task would race the fresh pty.
     const claimRefusal = this.claimTaskWorktreeRefusal(taskId, old.id);
     if (claimRefusal) throw new Error(`worker_recycle: taskId '${taskId}' ${claimRefusal}`);
+    // @decision 69b631b8 — AFTER the in-flight merge/spawn refusal on purpose: a merge for this task legitimately uses (and may remove) the worktree, so
+    // that is the real, retryable reason and must win over "worktree gone".
+    if (old.worktreePath && !fs.existsSync(old.worktreePath)) throw new Error("worker_recycle: this worker's worktree no longer exists; it cannot be reused in place");
     const project = this.db.getProject(old.projectId);
     if (!project) throw new Error("project not found");
     const config = resolveConfig(project.config);
@@ -30718,6 +30753,9 @@ export class SessionService {
       }
       return null;
     };
+    // @decision 69b631b8 — two AUTOMATIC removals (staleKnowledge callers: the wedge sweep, the GC sweep, retire-time
+    // reclaim, boot Pass B) never run on one path at once; the second backs off. finalizeMerge never sets staleKnowledge, so its removal is unaffected.
+    if (opts?.staleKnowledge && this.worktreeRemovalInFlight(worktreePath)) return { outcome: "removal-in-progress" };
     const earlyStaleKnowledgeGuard = staleKnowledgeGuard();
     if (earlyStaleKnowledgeGuard) return earlyStaleKnowledgeGuard;
     if (!opts?.forceRemoveWorktree) {
@@ -30782,6 +30820,9 @@ export class SessionService {
     // right here, no await before it, cleared in the `finally` below) — a respawn's reclaim must find
     // this mark and refuse, never race the awaits inside removeWorktree's own retry loop.
     const normPath = normForCompare(worktreePath);
+    // @decision 69b631b8 — the entry check above is not enough: two automatic callers can both pass it before either marks the path (each awaits a scan/reap).
+    // Re-check in the SAME tick as the `.add` so check+claim is atomic; no await may ever sit between this line and the add.
+    if (opts?.staleKnowledge && this.worktreeRemovalInFlight(worktreePath)) return { outcome: "removal-in-progress" };
     this.removingWorktreePaths.add(normPath);
     try {
       // @decision 73cc6d06 — a claim present here can only have landed BEFORE the `.add` above (round-3
@@ -30847,6 +30888,14 @@ export class SessionService {
     }
   }
 
+  /** The in-flight removal overlapping `worktreePath` (equal, inside or containing it), or null. Shared by the GC's own back-off and the resume/recycle refusals (card 69b631b8). */
+  private worktreeRemovalInFlight(worktreePath: string): string | null {
+    for (const removing of this.removingWorktreePaths) {
+      if (pathsOverlap(worktreePath, removing)) return removing;
+    }
+    return null;
+  }
+
   /** Every registered repo path of every project — live, reserved AND archived (`listAllProjects` alone excludes archived) — so no repo is ever unprotected from a removal (e21cfd5f). */
   private allRegisteredRepoPaths(): string[] {
     return [...this.db.listAllProjects(), ...this.db.listArchivedProjects()]
@@ -30873,7 +30922,8 @@ export class SessionService {
       if (kind) return { claimant: IN_FLIGHT_SPAWN_CLAIMANT, exact: kind === "exact" };
     }
     for (const s of this.db.listAllSessions()) {
-      if ((s.processState === "live" || s.processState === "starting") && s.worktreePath) {
+      // @decision 69b631b8 — a pty still ALIVE holds its cwd even when its row already reads "exited" (auto-retire stamps the row eagerly, then stops the pty up to ~25 s later).
+      if ((s.processState === "live" || s.processState === "starting" || this.gcPtyAlive(s.id)) && s.worktreePath) {
         const kind = pathOverlapKindAgainstForms(targetForms, s.worktreePath);
         if (kind) return { claimant: s.id, exact: kind === "exact" };
       }
@@ -31062,7 +31112,7 @@ export class SessionService {
         // eslint-disable-next-line no-console
         console.warn(`${logPrefix} worktree ${args.worktreePath} RETAINED (nested-repo-blocked) — ` +
           `merge already landed, only the worktree cleanup is deferred.`);
-      } else if (result.outcome !== "removed" && result.outcome !== "dirty-retained" && result.outcome !== "reclaimed-by-live-session" && result.outcome !== "wedge-entry-superseded" && result.outcome !== "claimed") {
+      } else if (result.outcome !== "removed" && result.outcome !== "dirty-retained" && result.outcome !== "reclaimed-by-live-session" && result.outcome !== "wedge-entry-superseded" && result.outcome !== "claimed" && result.outcome !== "removal-in-progress") {
         // Task 035fb673: this used to be console.warn-only (the daemon log), invisible to the merging
         // manager. `worktreeGcOutcome` carries it out to the caller so it can be folded into the
         // `worker_merge_confirm` return's `warning` field — a surface the manager already reads.
@@ -31783,6 +31833,357 @@ export class SessionService {
   }
 
   /**
+   * The set of worktree PATHS (identity-keyed) whose destruction is off-limits right now, with the NAMED reason
+   * each is protected. Shared by boot Pass A/B, the periodic sweep and the retire-time reclaim.
+   *
+   * @decision 40b63f1c — key on the PATH, never the row: a recycle chain aliases one path across two rows.
+   * @decision e6277d9c — a PARKED worker (exited by design) keeps its worktree, or its timed resume would find the cwd gone.
+   * @decision 69b631b8 — AMENDS e6277d9c narrowly: a park stops protecting a worktree once its task is TERMINAL
+   * (taskless parked workers and parked-with-open-card stay protected exactly as before). Protection only ever
+   * decides "do not touch"; the clean/no-commits/no-nested-repo checks still gate the actual removal.
+   */
+  private buildProtectedWorktreePaths(all: Session[], protectedSessionIds: Set<string>): { paths: Set<string>; reasonByPath: Map<string, string> } {
+    const paths = new Set<string>();
+    const reasonByPath = new Map<string, string>();
+    for (const s of all) {
+      if (!s.worktreePath) continue;
+      // @decision 69b631b8 — a pty still alive is LIVE whatever the row says (auto-retire stamps "exited" eagerly, then stops the pty up to ~25 s later).
+      const ptyAlive = this.gcPtyAlive(s.id);
+      const isLive = ptyAlive || (s.processState !== "exited" && s.resumability !== "dead");
+      const isParked = s.role === "worker" && s.resumability !== "dead" && this.db.isWorkerParked(s.id) && !this.sessionTaskIsTerminal(s);
+      const reason = protectedSessionIds.has(s.id) ? "restart-or-crash-recovery" : isLive ? "live" : isParked ? "parked-open-card" : null;
+      if (!reason) continue;
+      const key = worktreeIdentityKey(s.worktreePath);
+      paths.add(key);
+      if (!reasonByPath.has(key)) reasonByPath.set(key, reason);
+    }
+    return { paths, reasonByPath };
+  }
+
+  /** True only when the session's task exists and sits in its project's terminal column; every unknown reads false (fail closed: keep protecting). */
+  private sessionTaskIsTerminal(s: Session): boolean {
+    if (!s.taskId) return false;
+    const project = this.db.getProject(s.projectId);
+    if (!project) return false;
+    const terminalKey = this.columnKeyForProjectRole(project, "terminal");
+    if (terminalKey === undefined) return false;
+    return this.db.getTask(s.taskId)?.columnKey === terminalKey;
+  }
+
+  /** A pty still alive holds its worktree as its cwd, whatever the DB row says (card 69b631b8). */
+  private gcPtyAlive(sessionId: string): boolean {
+    return this.pty.isAlive(sessionId);
+  }
+
+  /** True when this worker's CURRENT retirement was the no-commit AUTO-retire (`worker_retired` reason `auto_retire:*`), never a deliberate `worker_stop`. */
+  private isAutoRetired(workerSessionId: string): boolean {
+    if (!this.db.isWorkerRetirementActive(workerSessionId)) return false;
+    // @decision 4ee527d1 — newest by seq, never by ts.
+    return (this.db.getLatestWorkerRetiredReason(workerSessionId) ?? "").startsWith("auto_retire:");
+  }
+
+  /**
+   * Why an AUTOMATIC reclaim (periodic sweep, retire-time) must leave this worktree PATH alone, or null when it may proceed to
+   * the clean/no-commits/no-nested-repo checks. Looks at EVERY row aliasing the path (a recycle chain shares one).
+   *  - any aliasing row whose task is not provably terminal → `open-card` (an idle worker is stopped to save RAM and RESUMED later; its worktree must survive);
+   *  - otherwise, all aliasing rows taskless → only once one was auto-retired, or EVERY row has sat idle ≥ TASKLESS_WORKTREE_IDLE_RECLAIM_MS (else `taskless-recent`).
+   * Boot Pass B applies it too (card 69b631b8 round 4): an exited worker is kept across a daemon restart exactly as it is across a sweep tick.
+   *
+   * @decision 69b631b8 — the sweep reclaims a taskless worker only after auto-retire or a long idle; a tasked worker only once its card is terminal. Do NOT add a worker_stop trigger.
+   */
+  private automaticReclaimBlock(rows: Session[]): "open-card" | "taskless-recent" | null {
+    const tasked = rows.filter((x) => x.taskId);
+    if (tasked.length > 0) return tasked.every((x) => this.sessionTaskIsTerminal(x)) ? null : "open-card";
+    // Only the chain's CURRENT row(s) speak for the path: a superseded predecessor's old auto-retire says nothing about its successor.
+    if (rows.some((x) => !this.db.hasSuccessor(x.id) && this.isAutoRetired(x.id))) return null;
+    const now = Date.now();
+    const idle = rows.every((x) => {
+      const t = Date.parse(x.lastActivity);
+      return Number.isFinite(t) && now - t >= TASKLESS_WORKTREE_IDLE_RECLAIM_MS;
+    });
+    return idle ? null : "taskless-recent";
+  }
+
+  /** One aggregated line naming every reason a pass left worktree paths undecided — a protected/skipped path is never a silent `continue` (card 69b631b8). */
+  private logWorktreeGcSkips(prefix: string, skipped: Record<string, number>): void {
+    const parts = Object.entries(skipped).filter(([, n]) => n > 0).map(([reason, n]) => `${reason}=${n}`);
+    // eslint-disable-next-line no-console
+    if (parts.length > 0) console.log(`${prefix}: worktree path(s) left undecided this pass — ${parts.join(", ")}`);
+  }
+
+  /**
+   * The per-path orphaned-worktree decision (boot Pass B's old loop body, moved verbatim and parameterised).
+   * Runs from boot Pass B, the periodic sweep and the retire-time reclaim, so all three make the SAME call:
+   * a worktree is removed only when `worktreeHasWorkDetailed` proves it disposable (clean tree, no commits
+   * ahead of its own base) and `gcWorktreeDir`'s nested-repo / path-refusal guards pass; anything else is kept
+   * and listed in the retained set. `onlyPathKey` narrows it to one identity-keyed path (retire-time reclaim).
+   *
+   * @decision 9cb0287a — Pass B deletes a worktree only when worktreeHasWork proves it disposable (no commits
+   * ahead + clean tree, fail-safe to keep); this closed a P0 where an unrelated live worker's worktree was deleted.
+   * @decision 40b63f1c — liveness protection keys on the worktree PATH, never the iterated row.
+   * @decision c1161989 — the project map is rebuilt fresh here, never reused from Pass A's pre-await snapshot.
+   * @decision 37fe091c — computed from the FULL `all` set; a path's reviewBaseSha is only trustworthy when EVERY row aliasing it agrees.
+   */
+  private async runWorktreeGcPass(args: {
+    all: Session[]; protectedWorktreePaths: Set<string>; protectionReasonByPath: Map<string, string>;
+    handledWorktrees: Set<string>; quiet: boolean; onlyPathKey?: string;
+    /** `"automatic"` (the periodic sweep + retire-time reclaim) additionally applies {@link automaticReclaimBlock} and leaves wedge-tracked paths to the wedge sweep; boot Pass B uses `"boot"`: the same open-card / taskless-recent keep, but it still wedge-retries and still runs the work check on a kept path. */
+    policy?: "boot" | "automatic";
+  }): Promise<WorktreeGcPassResult> {
+    const { all, protectedWorktreePaths, protectionReasonByPath, handledWorktrees, quiet, onlyPathKey } = args;
+    const automatic = args.policy === "automatic";
+    const r: WorktreeGcPassResult = {
+      pruned: 0, reviewForkReclaimed: 0, landedByRecordReclaimed: 0, kept: 0, needsHuman: 0, staleRepoKey: 0, pathRefused: 0,
+      leftOnDiskSuspectedLive: 0, retained: [], skipped: {},
+    };
+    const skip = (reason: string) => { r.skipped[reason] = (r.skipped[reason] ?? 0) + 1; };
+    // @decision 69b631b8 — a nested-repo-blocked retention is never silent: counted by cause and kept in the retained view.
+    const noteNestedBlocked = (gc: { scanTruncated?: boolean }, s: Session, repoPath: string, project: Project, reviewBaseSha: string | null) => {
+      skip(gc.scanTruncated ? "nested-repo-blocked:scan-inconclusive" : "nested-repo-blocked:nested-clone-found");
+      r.retained.push({
+        worktreePath: s.worktreePath!, branch: s.branch ?? null, sessionId: s.id, taskId: s.taskId ?? null,
+        lastActivityAt: s.lastActivity, repoPath, reviewBaseSha, projectId: project.id, projectName: project.name,
+      });
+    };
+    const bProjectMap = new Map(this.db.listAllProjectsIncludingArchived().map((p) => [p.id, p]));
+    const bReviewBaseConsensus = reviewBaseShaConsensusByPath(all);
+    // Rows grouped by path identity ONCE per pass (a recycle chain aliases one path across rows).
+    const rowsByPath = new Map<string, Session[]>();
+    for (const row of all) {
+      if (!row.worktreePath) continue;
+      const k = worktreeIdentityKey(row.worktreePath);
+      const list = rowsByPath.get(k);
+      if (list) list.push(row); else rowsByPath.set(k, [row]);
+    }
+    for (const s of all) {
+      const worktreePath = s.worktreePath;
+      if (!worktreePath) continue;
+      const pathKey = worktreeIdentityKey(worktreePath);
+      if (onlyPathKey !== undefined && pathKey !== onlyPathKey) continue;
+      if (handledWorktrees.has(pathKey)) continue;
+      // CLAIM the path before continuing — a protected worktree is decided exactly once, so no aliased
+      // dangling row visited later in this same pass can re-decide it.
+      if (protectedWorktreePaths.has(pathKey)) {
+        handledWorktrees.add(pathKey);
+        if (fs.existsSync(worktreePath)) skip(`protected:${protectionReasonByPath.get(pathKey) ?? "unknown"}`);
+        continue;
+      }
+      if (!fs.existsSync(worktreePath)) continue;
+      const project = bProjectMap.get(s.projectId);
+      if (!project) { skip("project-gone"); continue; }
+      // Multi-repo epic (49136451) phase 2: resolve THIS session's OWN target repo (Session.repoKey). A stale
+      // key degrades to SKIPPING this worktree for this pass (never delete/inspect it without knowing its real
+      // repo) and is counted (staleRepoKey) so a permanently-removed registry entry cannot leak silently.
+      let repoPath: string;
+      try {
+        repoPath = resolveRepoByKey(project, s.repoKey).path;
+      } catch (e) {
+        if (!(e instanceof UnknownRepoKeyError)) throw e;
+        r.staleRepoKey++;
+        console.warn(`[reconcile] session ${s.id} has a stale repoKey (${e.repoKey}) not in project ${project.id}'s registry — skipping its worktree ${worktreePath} for this pass`);
+        continue;
+      }
+      handledWorktrees.add(pathKey); // recycle chains share a worktree → decide once
+      // @decision 69b631b8 — boot, sweep and retire-time all apply the SAME open-card / taskless-recent rule (an idle worker is stopped to save RAM and
+      // resumed later, across a daemon_restart too). Counted, named AND kept in the retained view. Wedge-tracked paths are left to the wedge sweep by the
+      // automatic policy only (boot retries them by design).
+      const blockReason = this.automaticReclaimBlock(rowsByPath.get(pathKey) ?? [s]) ?? (automatic && this.db.getWedgedWorktree(worktreePath) ? "wedge-tracked" : null);
+      const retainRecord = (reviewBaseSha: string | null): RetainedWorktreeRecord => ({
+        worktreePath, branch: s.branch ?? null, sessionId: s.id, taskId: s.taskId ?? null,
+        lastActivityAt: s.lastActivity, repoPath, reviewBaseSha, projectId: project.id, projectName: project.name,
+      });
+      // A dir with NO `.git` link is the dead residue of an already-completed removal (nothing to resume or lose): it skips the policy and falls to the dead-leftover branch.
+      // The AUTOMATIC policy decides without a single git call (a sweep re-decides every blocked path each tick); boot still runs the work check below so a blocked
+      // path that ALSO holds work keeps being counted/logged as kept-with-work exactly as before.
+      if (blockReason && automatic && worktreeHasGitLink(worktreePath)) {
+        skip(blockReason);
+        r.retained.push(retainRecord(null));
+        continue;
+      }
+      // DEAD LEFTOVER: a dir with NO `.git` linkage file is the residue of an already-completed removeWorktree
+      // whose Windows fs delete partially failed. A dir WITHOUT `.git` is GC'd here (the `.git` check is a pure
+      // fs stat, never a git op); a dir WITH a valid `.git` falls through to the fail-safe path below.
+      if (!worktreeHasGitLink(worktreePath)) {
+        // gcWorktreeDir's nested-repo guard applies here too (card b6d41db1 follow-up); NO override is ever passed on this automatic path.
+        // @decision a5d9c458 — staleKnowledge:true: re-validate this session row's own PATH isn't been re-claimed since this pass started iterating.
+        const gc = await this.gcWorktreeDir(repoPath, worktreePath, {
+          projectId: project.id,
+          worktreeId: codescapeWorktreeId(s.taskId),
+        }, { branch: s.branch ?? undefined, staleKnowledge: true }).catch(() => ({ outcome: "left-on-disk" as const }));
+        const outcome = gc.outcome;
+        // Only an ACTUAL removal counts as pruned — wedged/left-on-disk/nested-repo-blocked is a retry-pending attempt.
+        if (outcome === "needs-human-skip") r.needsHuman++;
+        else if (outcome === "removed") r.pruned++;
+        else if (outcome === "path-refused") r.pathRefused++;
+        else if (outcome === "nested-repo-blocked") noteNestedBlocked(gc as { scanTruncated?: boolean }, s, repoPath, project, null);
+        else skip(`gc:${outcome}`); // @decision 69b631b8 — wedged / left-on-disk / quarantined / claimed / superseded / removal-in-progress are counted and named too
+        continue;
+      }
+      // @decision 37fe091c — the PATH's trusted reviewBaseSha, already gated PATH-LEVEL by
+      // reviewBaseShaConsensusByPath/trustedReviewBaseSha — never re-derive a per-row taskless check here.
+      const consensusReviewBaseSha = bReviewBaseConsensus.get(pathKey) ?? null;
+      const isReviewSpawn = consensusReviewBaseSha !== null;
+      let base = workerBaseRef(consensusReviewBaseSha);
+      // @decision 69b631b8 — "landed" is decided from Loom's OWN landing record, never branch ancestry (a squash never makes the branch an ancestor):
+      // task TERMINAL + the branch's CURRENT tip equals a recorded landed tip FOR THAT BRANCH (solo mainline_landed_commits row or batch_landed_worker_tips row;
+      // a legacy NULL row never matches). Then the commits-ahead count is taken against that tip (0), so only the dirty/untracked check can still keep it.
+      let landedByRecord = false;
+      if (s.taskId && s.branch && this.sessionTaskIsTerminal(s)) {
+        const liveTip = await resolveBranchTip(repoPath, s.branch, { timeoutMs: this.gitOpMs }).catch(() => null);
+        const repoKeyForLedger = s.repoKey ?? "primary";
+        if (liveTip && (this.db.getLandedCommitByWorkerTip(project.id, repoKeyForLedger, s.branch, liveTip) ?? this.db.getBatchLandedWorkerTip(project.id, repoKeyForLedger, s.branch, liveTip))) {
+          base = liveTip; landedByRecord = true;
+        }
+      }
+      const workCheck = await worktreeHasWorkDetailed(repoPath, worktreePath, s.branch ?? null, base, { timeoutMs: this.gitOpMs });
+      if (workCheck.hasWork) {
+        // @decision fa56549d — a classified refusal must never degrade silently into the ordinary "holds work" wording.
+        // The periodic sweep (`quiet`) re-decides these every tick, so it counts them instead of re-logging each one.
+        if (!quiet) {
+          // eslint-disable-next-line no-console
+          console.warn(workCheck.verificationRefused
+            ? `[reconcile] kept worktree ${worktreePath} — ${workCheck.refusalDetail} (treating as holding work) (Pass B)`
+            : `[reconcile] kept worktree ${worktreePath} — holds unmerged/uncommitted work (Pass B)`);
+        }
+        r.kept++;
+        // Record ONLY the near-free identity already in hand (card 31df7e2f); `reason`/`commitsAhead` are derived lazily by getRetainedWorktrees.
+        r.retained.push({
+          worktreePath, branch: s.branch ?? null, sessionId: s.id, taskId: s.taskId ?? null,
+          lastActivityAt: s.lastActivity, repoPath, reviewBaseSha: consensusReviewBaseSha,
+          projectId: project.id, projectName: project.name,
+        });
+        continue;
+      }
+      // Boot only (the automatic policy already `continue`d above): a policy-blocked path with NO work is still left alone — counted, named, listed.
+      if (blockReason && worktreeHasGitLink(worktreePath)) {
+        skip(blockReason);
+        r.retained.push(retainRecord(consensusReviewBaseSha));
+        continue;
+      }
+      // Same nested-repo guard, same "never override on an automatic path" rule as above — a pre-merge crash can
+      // orphan a worktree whose nested clone is GITIGNORED, which `git status`/worktreeHasWork cannot see.
+      // @decision a5d9c458 — staleKnowledge:true: same re-validation as the dead-leftover GC site above.
+      const gc2 = await this.gcWorktreeDir(repoPath, worktreePath, {
+        projectId: project.id,
+        worktreeId: codescapeWorktreeId(s.taskId),
+      }, { branch: s.branch ?? undefined, staleKnowledge: true }).catch(() => ({ outcome: "left-on-disk" as const }));
+      const outcome = gc2.outcome;
+      if (outcome === "nested-repo-blocked") noteNestedBlocked(gc2 as { scanTruncated?: boolean }, s, repoPath, project, consensusReviewBaseSha);
+      if (outcome === "needs-human-skip") r.needsHuman++;
+      else if (outcome === "removed") {
+        r.pruned++;
+        // Card 37fe091c: a review-fork worktree reclaimed ONLY because worktreeHasWork compared against reviewBaseSha instead of mainline HEAD.
+        if (isReviewSpawn) r.reviewForkReclaimed++;
+        if (landedByRecord) r.landedByRecordReclaimed++;
+      }
+      else if (outcome === "path-refused") r.pathRefused++;
+      else if (outcome !== "left-on-disk" && outcome !== "nested-repo-blocked") skip(`gc:${outcome}`); // @decision 69b631b8 — counted and named, never silent
+      else if (outcome === "left-on-disk") {
+        // Finding 1 (card 40b63f1c): a failed removal is a liveness signal (something still holds the path as its
+        // cwd), not routine flakiness — retain it so it surfaces via getRetainedWorktrees.
+        r.leftOnDiskSuspectedLive++;
+        // eslint-disable-next-line no-console
+        console.warn(`[reconcile] worktree ${worktreePath} could not be fully removed — treating as POSSIBLY STILL LIVE rather than routine GC backlog (Pass B); retained for a human/next pass to investigate`);
+        r.retained.push({
+          worktreePath, branch: s.branch ?? null, sessionId: s.id, taskId: s.taskId ?? null,
+          lastActivityAt: s.lastActivity, repoPath, reviewBaseSha: consensusReviewBaseSha,
+          projectId: project.id, projectName: project.name,
+        });
+      }
+    }
+    return r;
+  }
+
+  /**
+   * Arm the periodic orphaned-worktree reclaim AND the retire-time reclaim. Called once from boot, AFTER
+   * boot reconcile settled, so neither can race boot Pass A/B. The timer is `.unref()`'d and a tick that
+   * overlaps a still-running one is dropped (never queued).
+   *
+   * @decision 69b631b8 — boot was the ONLY trigger for this GC, so every worktree orphaned between two boots
+   * (taskless review/spike spawns that auto-retire, post-landing re-spawns) leaked until the next boot.
+   */
+  startWorktreeGcSweeper(): void {
+    this.worktreeGcArmed = true;
+    if (this.worktreeGcSweepTimer || this.worktreeGcSweepIntervalMs <= 0) return;
+    const timer = setInterval(() => { void this.sweepOrphanedWorktreesOnce().catch(() => { /* best-effort; logged inside */ }); }, this.worktreeGcSweepIntervalMs);
+    timer.unref?.();
+    this.worktreeGcSweepTimer = timer;
+  }
+
+  stopWorktreeGcSweeper(): void {
+    this.worktreeGcArmed = false;
+    if (this.worktreeGcSweepTimer) { clearInterval(this.worktreeGcSweepTimer); this.worktreeGcSweepTimer = null; }
+  }
+
+  /**
+   * One full reclaim pass over every registered repo's worktrees (primary + `project.repos`, archived sessions
+   * included) — the same decision as boot Pass B, recomputing the protected set live. Returns null when not
+   * armed, already running, or the crash-recovery protection set could not be read (fail closed: skip the tick).
+   * Exposed so a test can drive a tick deterministically.
+   */
+  async sweepOrphanedWorktreesOnce(): Promise<WorktreeGcPassResult | null> {
+    if (!this.worktreeGcArmed || this.worktreeGcSweepRunning) return null;
+    this.worktreeGcSweepRunning = true;
+    try {
+      const all = this.db.listAllSessionsIncludingArchived();
+      const protectedIds = new Set<string>();
+      try {
+        for (const id of listCrashRecoveryEligibleSessionIds(this.db, this.control)) protectedIds.add(id);
+      } catch (err) {
+        console.warn(`[worktree-gc] sweep skipped — could not read the crash-recovery protection set: ${(err as Error).message}`);
+        return null;
+      }
+      const { paths, reasonByPath } = this.buildProtectedWorktreePaths(all, protectedIds);
+      const r = await this.runWorktreeGcPass({ all, protectedWorktreePaths: paths, protectionReasonByPath: reasonByPath, handledWorktrees: new Set(), quiet: true, policy: "automatic" });
+      // A full pass re-decides every unprotected path, so its retained list REPLACES the stored one.
+      this.retainedWorktreeRecords = r.retained;
+      if (r.pruned > 0 || r.leftOnDiskSuspectedLive > 0 || r.needsHuman > 0 || r.pathRefused > 0) {
+        // eslint-disable-next-line no-console
+        console.log(`[worktree-gc] sweep: pruned ${r.pruned}, kept ${r.kept} (see the retained-worktrees view), left-on-disk ${r.leftOnDiskSuspectedLive}, needs-human ${r.needsHuman}, path-refused ${r.pathRefused}`);
+      }
+      this.logWorktreeGcSkips("[worktree-gc] sweep", r.skipped);
+      return r;
+    } finally {
+      this.worktreeGcSweepRunning = false;
+    }
+  }
+
+  /**
+   * Retire-time reclaim for a TASKLESS worker (a review/spike spawn: pinned snapshot, nothing to keep unless it
+   * left work). Waits (bounded) for its pty to be gone, then decides ONLY that path through the same
+   * `runWorktreeGcPass` — so a clean, no-commits-ahead worktree is removed, and one with an uncommitted file or a
+   * commit ahead of its base is kept and listed in the retained-worktrees view. A tasked worker is never touched
+   * here (merge/recycle own its worktree). Never throws; resolves to null when it declined to act.
+   *
+   * @decision 69b631b8 — do NOT widen this to tasked workers (a standing card re-spawns onto the same path) and
+   * do NOT bypass the work check: a retired reviewer that committed or left a file is retained, never deleted.
+   */
+  async reclaimRetiredTasklessWorktree(workerSessionId: string, opts: { waitMs?: number } = {}): Promise<WorktreeGcPassResult | null> {
+    try {
+      if (!this.worktreeGcArmed) return null;
+      const first = this.db.getSession(workerSessionId);
+      if (!first || first.role !== "worker" || first.taskId || !first.worktreePath || !this.isAutoRetired(workerSessionId)) return null;
+      const deadline = performance.now() + (opts.waitMs ?? 60_000);
+      while (this.pty.isAlive(workerSessionId) && performance.now() < deadline) await new Promise((res) => setTimeout(res, 250));
+      if (this.pty.isAlive(workerSessionId)) return null; // still holding its cwd — the periodic sweep retries it
+      const s = this.db.getSession(workerSessionId);
+      if (!s?.worktreePath || !this.isAutoRetired(workerSessionId)) return null; // resumed/recycled meanwhile
+      const all = this.db.listAllSessionsIncludingArchived();
+      const protectedIds = new Set<string>();
+      for (const id of listCrashRecoveryEligibleSessionIds(this.db, this.control)) protectedIds.add(id);
+      const { paths, reasonByPath } = this.buildProtectedWorktreePaths(all, protectedIds);
+      const key = worktreeIdentityKey(s.worktreePath);
+      const r = await this.runWorktreeGcPass({ all, protectedWorktreePaths: paths, protectionReasonByPath: reasonByPath, handledWorktrees: new Set(), quiet: false, onlyPathKey: key, policy: "automatic" });
+      this.retainedWorktreeRecords = [...this.retainedWorktreeRecords.filter((rec) => worktreeIdentityKey(rec.worktreePath) !== key), ...r.retained];
+      this.logWorktreeGcSkips(`[worktree-gc] retire-time reclaim of ${workerSessionId}`, r.skipped);
+      return r;
+    } catch (err) {
+      console.warn(`[worktree-gc] retire-time reclaim of ${workerSessionId} failed (the periodic sweep retries it): ${(err as Error).message}`);
+      return null;
+    }
+  }
+
+  /**
    * Boot-time orchestration reconcile (#22 run-2 + audit M4). Run once at daemon boot, AFTER
    * recoverStaleSessions has marked prior-run ptys exited (so nothing live holds a worktree).
    * Three surgical, idempotent passes:
@@ -31817,7 +32218,9 @@ export class SessionService {
    *     isn't a finished merge handled in (A), prune the DIR ONLY (best-effort) so crashed-worker
    *     worktrees don't accumulate (they otherwise feed the H1 re-task deadlock). We never delete
    *     the branch here — any committed work stays on it and createWorktree re-attaches a fresh
-   *     worktree to it on a re-task.
+   *     worktree to it on a re-task. Pass B's per-path decision is `runWorktreeGcPass`, which the
+   *     periodic sweep and the retire-time reclaim ALSO run between boots (card 69b631b8) — with
+   *     the SAME open-card / taskless-recent keep (`automaticReclaimBlock`); only wedge-tracked paths differ (boot retries them).
    */
   // `gitDeps` (card 6ee48e4d): test-only seam for Pass A's git ops, defaulting to {} so every production
   // call site (index.ts's boot call) is unaffected — a test can inject a counting/stubbed `gitFactory` to
@@ -31865,15 +32268,7 @@ export class SessionService {
     // @decision 40b63f1c — keyed on worktreeIdentityKey, never the raw worktreePath string: a repoKey
     // re-case or a cross-boot LOOM_HOME casing change can make two rows for the same dir disagree on
     // spelling, and a raw-string key would let one row's decision miss the other's protection.
-    const protectedWorktreePaths = new Set<string>();
-    for (const s of all) {
-      if (!s.worktreePath) continue;
-      const isLive = s.processState !== "exited" && s.resumability !== "dead";
-      // @decision e6277d9c — a PARKED worker (exited by design) keeps its worktree through boot GC, or its
-      // timed resume would find the cwd gone and the row would be marked dead.
-      const isParked = s.role === "worker" && s.resumability !== "dead" && this.db.isWorkerParked(s.id);
-      if (protectedSessionIds.has(s.id) || isLive || isParked) protectedWorktreePaths.add(worktreeIdentityKey(s.worktreePath));
-    }
+    const { paths: protectedWorktreePaths, reasonByPath: protectionReasonByPath } = this.buildProtectedWorktreePaths(all, protectedSessionIds);
     // @decision 21b53e6a — never key a worktree/branch-destroying decision, or a squash lookup by the
     // shared BRANCH NAME, on fs.existsSync(worktreePath) alone: a re-task reuses a PRIOR worker's exact
     // path/branch with no recycle relationship, so that check reads a NEWER generation's state as its own.
@@ -32457,133 +32852,18 @@ export class SessionService {
     // `protectedWorktreePaths` is the SAME set computed once near the top of this method (card
     // 9ac3a739) — Pass A now consults it too, so whichever row either pass visits first for a shared
     // path, the decision is identical.
-    // @decision c1161989 — REBUILD the project map fresh here too, same reasoning as Pass A2's own
-    // rebuild above: Pass A's `projectMap` is stale by the time Pass B runs (a project deleted/rebound
-    // during Pass A's git awaits must read as gone, not as Pass A's pre-deletion snapshot).
-    const bProjectMap = new Map(this.db.listAllProjectsIncludingArchived().map((p) => [p.id, p]));
-    // @decision 37fe091c — computed from the FULL `all` set (every session this pass considers), never a
-    // filtered subset — see reviewBaseShaConsensusByPath's own doc for why a path's reviewBaseSha is only
-    // trustworthy when EVERY row aliasing it agrees.
-    const bReviewBaseConsensus = reviewBaseShaConsensusByPath(all);
-    for (const s of all) {
-      const worktreePath = s.worktreePath;
-      if (!worktreePath || handledWorktrees.has(worktreeIdentityKey(worktreePath))) continue;
-      // CLAIM the path before continuing — a protected worktree is decided exactly once, so no aliased
-      // dangling row visited later in this same pass can re-decide it (this is what makes the decide-
-      // once contract in `handledWorktrees.add(worktreeIdentityKey(worktreePath)); // recycle chains
-      // share a worktree → decide once` below actually hold for the protected case too).
-      if (protectedWorktreePaths.has(worktreeIdentityKey(worktreePath))) { handledWorktrees.add(worktreeIdentityKey(worktreePath)); continue; }
-      if (!fs.existsSync(worktreePath)) continue;
-      const project = bProjectMap.get(s.projectId);
-      if (!project) continue;
-      // Multi-repo epic (49136451) phase 2: resolve THIS session's OWN target repo (Session.repoKey), not
-      // project.repoPath. UNLIKE Pass A (which has a per-session try/catch that already counts+warns on
-      // any failure), Pass B has none — a stale key (registry entry removed) degrades here to SKIPPING
-      // this worktree for THIS boot pass (never delete/inspect it without knowing its real repo), mirroring
-      // Pass B's own existing philosophy of failing safe to KEEP whenever it can't be sure. Retried on the
-      // next boot once a human fixes the registry, same as every other Pass B uncertainty. Code Review
-      // Minor 5: counted in the reconcile result (worktreesStaleRepoKey), not just a console.warn — a
-      // registry entry removed permanently would otherwise leak this worktree forever with no surfaced
-      // signal, mirroring the wedged-worktree give-up path's own countable outcome.
-      let repoPath: string;
-      try {
-        repoPath = resolveRepoByKey(project, s.repoKey).path;
-      } catch (e) {
-        if (!(e instanceof UnknownRepoKeyError)) throw e;
-        worktreesStaleRepoKey++;
-        console.warn(`[reconcile] session ${s.id} has a stale repoKey (${e.repoKey}) not in project ${project.id}'s registry — skipping its worktree ${worktreePath} for this boot pass`);
-        continue;
-      }
-      handledWorktrees.add(worktreeIdentityKey(worktreePath)); // recycle chains share a worktree → decide once
-      // DEAD LEFTOVER: a dir with NO `.git` linkage file is the residue of an already-completed
-      // removeWorktree whose Windows fs delete partially failed (node_modules handle-lock) — git dropped
-      // the admin entry + the `.git` linkage file, but the directory survived on disk. It has NO
-      // recoverable git linkage, so worktreeHasWork's `git status` throws "not a git repository" → the
-      // fail-safe `catch { return true }` KEEPS it → the dir leaks (~270M each) and is re-logged "holds
-      // unmerged work" every boot forever. The `.git` PRESENCE check is a pure fs stat (NOT a git op), so
-      // it can't itself throw/hang: a dir WITHOUT `.git` is a dead leftover we GC here; a dir WITH a valid
-      // `.git` falls through to the EXACT fail-safe path below (the 2026-06-05 P0 data-loss guard for real
-      // worktrees stays byte-intact). Scope: only the no-`.git` case — NOT the rarer "`.git` exists but
-      // gitdir pruned" variant.
-      if (!worktreeHasGitLink(worktreePath)) {
-        // gcWorktreeDir's nested-repo guard applies here too (card b6d41db1 follow-up) — a partially-
-        // deleted worktree (no root `.git` linkage left) can still hold a live nested clone; NO override
-        // is ever passed on this automatic path, so a hit is always retained + logged, never destroyed.
-        // @decision a5d9c458 — staleKnowledge:true: re-validate this session row's own PATH isn't been re-claimed since this boot pass started iterating.
-        const { outcome } = await this.gcWorktreeDir(repoPath, worktreePath, {
-          projectId: project.id,
-          worktreeId: codescapeWorktreeId(s.taskId),
-        }, { branch: s.branch ?? undefined, staleKnowledge: true }).catch(() => ({ outcome: "left-on-disk" as const }));
-        // Only an ACTUAL removal counts as pruned — "wedged"/"left-on-disk"/"nested-repo-blocked" is a
-        // retry-pending (or human-recoverable) attempt, not a completed prune, and double-counting it
-        // here overstated the aggregate.
-        if (outcome === "needs-human-skip") worktreesNeedsHuman++;
-        else if (outcome === "removed") worktreesPruned++;
-        else if (outcome === "path-refused") worktreesPathRefused++;
-        continue;
-      }
-      // @decision 37fe091c — the PATH's trusted reviewBaseSha, already gated PATH-LEVEL (every row on
-      // the path taskless AND agreeing) by reviewBaseShaConsensusByPath/trustedReviewBaseSha — never
-      // re-derive a per-row taskless check here, or the decision depends on visit order (round 3).
-      const consensusReviewBaseSha = bReviewBaseConsensus.get(worktreeIdentityKey(worktreePath)) ?? null;
-      const isReviewSpawn = consensusReviewBaseSha !== null;
-      const base = workerBaseRef(consensusReviewBaseSha);
-      const workCheck = await worktreeHasWorkDetailed(repoPath, worktreePath, s.branch ?? null, base, { timeoutMs: this.gitOpMs });
-      if (workCheck.hasWork) {
-        // @decision fa56549d — a classified refusal must never degrade silently into the ordinary "holds
-        // work" wording; still KEPT either way (the GC decision itself is unchanged), only the log differs.
-        // eslint-disable-next-line no-console
-        console.warn(workCheck.verificationRefused
-          ? `[reconcile] kept worktree ${worktreePath} — ${workCheck.refusalDetail} (treating as holding work) (Pass B)`
-          : `[reconcile] kept worktree ${worktreePath} — holds unmerged/uncommitted work (Pass B)`);
-        worktreesKept++;
-        // Record ONLY the near-free identity Pass B already has in hand (card 31df7e2f) — NO extra git
-        // calls here. `reason`/`commitsAhead` are derived lazily, at read time, by getRetainedWorktrees.
-        this.retainedWorktreeRecords.push({
-          worktreePath, branch: s.branch ?? null, sessionId: s.id, taskId: s.taskId ?? null,
-          lastActivityAt: s.lastActivity, repoPath, reviewBaseSha: consensusReviewBaseSha,
-          projectId: project.id, projectName: project.name,
-        });
-        continue;
-      }
-      // Same nested-repo guard, same "never override on an automatic path" rule as above — this is the
-      // OTHER Pass B GC site (a provably-disposable worktree per worktreeHasWork), and it's the incident's
-      // worse real trigger: a pre-merge crash orphans a worktree whose nested clone is GITIGNORED, so
-      // `git status --porcelain`/worktreeHasWork are both blind to it and would otherwise force-remove
-      // straight through.
-      // @decision a5d9c458 — staleKnowledge:true: same re-validation as the dead-leftover GC site above.
-      const { outcome } = await this.gcWorktreeDir(repoPath, worktreePath, {
-        projectId: project.id,
-        worktreeId: codescapeWorktreeId(s.taskId),
-      }, { branch: s.branch ?? undefined, staleKnowledge: true }).catch(() => ({ outcome: "left-on-disk" as const }));
-      // Only an ACTUAL removal counts as pruned — see the identical comment on the dead-leftover branch above.
-      if (outcome === "needs-human-skip") worktreesNeedsHuman++;
-      else if (outcome === "removed") {
-        worktreesPruned++;
-        // Card 37fe091c: a review-fork worktree reclaimed ONLY because worktreeHasWork compared against
-        // reviewBaseSha instead of mainline HEAD — surfaced separately so the first post-deploy boot shows
-        // how many of this specific, previously-stuck class actually went.
-        if (isReviewSpawn) worktreesReviewForkReclaimed++;
-      }
-      else if (outcome === "path-refused") worktreesPathRefused++;
-      else if (outcome === "left-on-disk") {
-        // Finding 1 (card 40b63f1c): a failed removal here is NOT routine fs flakiness to log once and
-        // silently retry next boot — the incident's own log line ("could not remove dir ... left on disk
-        // for a later GC") fired BECAUSE the live worker's own process still held this directory as its
-        // cwd, at the exact moment removal ran. The strongest possible liveness signal arrived DURING the
-        // destruction and was previously discarded as routine. Treat it as evidence something still holds
-        // the path: retain it (so it surfaces via getRetainedWorktrees rather than vanishing as an
-        // untracked, silently-retried orphan) and log it distinctly from an ordinary wedge/backlog entry.
-        worktreesLeftOnDiskSuspectedLive++;
-        // eslint-disable-next-line no-console
-        console.warn(`[reconcile] worktree ${worktreePath} could not be fully removed — treating as POSSIBLY STILL LIVE rather than routine GC backlog (Pass B); retained for a human/next pass to investigate`);
-        this.retainedWorktreeRecords.push({
-          worktreePath, branch: s.branch ?? null, sessionId: s.id, taskId: s.taskId ?? null,
-          lastActivityAt: s.lastActivity, repoPath, reviewBaseSha: consensusReviewBaseSha,
-          projectId: project.id, projectName: project.name,
-        });
-      }
-    }
+    // @decision 69b631b8 — the loop body below now lives in `runWorktreeGcPass` so the periodic sweep and the
+    // retire-time reclaim run the EXACT same per-path decision; this call site only folds its counters back in.
+    const passB = await this.runWorktreeGcPass({ all, protectedWorktreePaths, protectionReasonByPath, handledWorktrees, quiet: false });
+    worktreesPruned += passB.pruned;
+    worktreesReviewForkReclaimed += passB.reviewForkReclaimed;
+    worktreesKept += passB.kept;
+    worktreesNeedsHuman += passB.needsHuman;
+    worktreesStaleRepoKey += passB.staleRepoKey;
+    worktreesPathRefused += passB.pathRefused;
+    worktreesLeftOnDiskSuspectedLive += passB.leftOnDiskSuspectedLive;
+    this.retainedWorktreeRecords = passB.retained;
+    this.logWorktreeGcSkips("[reconcile] Pass B", passB.skipped);
 
     // C. Reclaim merged `loom/*` branch refs.
     //

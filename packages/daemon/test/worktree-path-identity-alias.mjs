@@ -43,7 +43,7 @@ const git = (cwd, args) => execSync(`git ${args}`, { cwd }).toString().trim();
 const now = new Date().toISOString();
 
 const db = new Db();
-const pty = { enqueueStdin: () => ({ delivered: false, deliveryState: "queued" }) };
+const pty = { isAlive: () => false, enqueueStdin: () => ({ delivered: false, deliveryState: "queued" }) };
 const sessions = new SessionService(db, pty, new OrchestrationControl());
 
 const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -103,8 +103,9 @@ try {
     // (b) NEGATIVE CONTROL: a genuinely DIFFERENT, unprotected, dangling worktree (no live/aliased
     // counterpart at all) must still be reaped normally — proving the fix protects only the actually-
     // aliased case, not every worktree unconditionally.
+    // TERMINAL card: boot Pass B keeps an open-card worktree by policy, so only a done card makes the control reclaimable.
     const taskIdB = `wpia-taskB-${sfx}`;
-    db.insertTask({ id: taskIdB, projectId: projId, title: "WPIA-B", body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
+    db.insertTask({ id: taskIdB, projectId: projId, title: "WPIA-B", body: "", columnKey: "done", position: 1, createdAt: now, updatedAt: now });
     const { worktreePath: pathB, branch: branchB } = await createWorktree(repo, projId, taskIdB);
     const danglingIdB = `wpia-danglingB-${sfx}`;
     db.insertSession({ id: danglingIdB, projectId: projId, agentId, engineSessionId: null, title: null, cwd: pathB, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", parentSessionId: mgrId, taskId: taskIdB, worktreePath: pathB, branch: branchB });

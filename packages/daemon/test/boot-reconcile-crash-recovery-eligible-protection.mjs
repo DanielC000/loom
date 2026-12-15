@@ -37,7 +37,7 @@ const now = new Date().toISOString();
 
 const db = new Db();
 const control = new OrchestrationControl();
-const sessions = new SessionService(db, {}, control);
+const sessions = new SessionService(db, { isAlive: () => false },control);
 
 function initRepo(repo, readme) {
   fs.mkdirSync(repo, { recursive: true });
@@ -50,10 +50,12 @@ function initRepo(repo, readme) {
 // effect: process_state already 'exited', a durable session_died trigger filed under its own id, no later
 // session_recovered. `resumability` defaults 'resumable' (the eligible shape); the positive control passes
 // 'dead' to prove the predicate still excludes it even with the identical trigger history.
+// The task is TERMINAL ("done"): boot Pass B keeps an OPEN-card worktree by policy, so only a terminal card
+// leaves eligibility protection (GREEN) as the sole thing that can save a clean worktree.
 function seedDiedWorker(p, { resumability = "resumable" } = {}) {
   db.insertProject({ id: p.projId, name: "CREP", repoPath: p.repo, vaultPath: p.repo, config: {}, createdAt: now, archivedAt: null });
   db.insertAgent({ id: p.agentId, projectId: p.projId, name: "t", startupPrompt: "", position: 0 });
-  db.insertTask({ id: p.taskId, projectId: p.projId, title: "CREP-TASK", body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
+  db.insertTask({ id: p.taskId, projectId: p.projId, title: "CREP-TASK", body: "", columnKey: "done", position: 1, createdAt: now, updatedAt: now });
   db.insertSession({ id: p.mgrId, projectId: p.projId, agentId: p.agentId, engineSessionId: "eng-" + p.mgrId, title: null, cwd: p.repo, processState: "exited", resumability: "resumable", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager" });
   db.insertSession({
     id: p.workerId, projectId: p.projId, agentId: p.agentId, engineSessionId: "eng-" + p.workerId, title: null,
@@ -93,7 +95,7 @@ try {
   const rRed = await sessions.reconcileOrchestrationOnBoot(); // no protected set, exactly today's default
   check("(RED) eligible worker's CLEAN worktree is GC'd under today's protected-set construction (bug reproduces)", !fs.existsSync(RED.worktreePath));
   check("(RED) its branch is left alone (Pass A never finalizes an unlanded branch)", !!execSync(`git branch --list ${RED.branch}`, { cwd: RED.repo }).toString().trim());
-  check("(RED) its task stays non-terminal", db.getTask(RED.taskId).columnKey === "in_progress");
+  check("(RED) its task stays non-terminal", db.getTask(RED.taskId).columnKey === "done");
 
   // Now seed GREEN + CTRL, fresh, for the fold-in pass.
   await setupClean(GREEN);
@@ -112,11 +114,11 @@ try {
   const protectedSet = new Set(eligibleIds);
   const rGreen = await sessions.reconcileOrchestrationOnBoot(protectedSet);
   check("(GREEN) eligible worker's CLEAN worktree SURVIVES once the fold-in is applied", fs.existsSync(GREEN.worktreePath));
-  check("(GREEN) its task stays non-terminal (nothing finalized)", db.getTask(GREEN.taskId).columnKey === "in_progress");
+  check("(GREEN) its task stays non-terminal (nothing finalized)", db.getTask(GREEN.taskId).columnKey === "done");
 
   // --- CONTROL: the SAME reconcile call (same protected set) still GC's the ineligible worker. ---
   check("(CONTROL) ineligible exited worker's CLEAN worktree is STILL GC'd — protection is not blanket", !fs.existsSync(CTRL.worktreePath));
-  check("(CONTROL) its task stays non-terminal too (never finalized, just not protected)", db.getTask(CTRL.taskId).columnKey === "in_progress");
+  check("(CONTROL) its task stays non-terminal too (never finalized, just not protected)", db.getTask(CTRL.taskId).columnKey === "done");
 
   check("(agg) RED pass pruned exactly 1 worktree (its only candidate)", rRed.worktreesPruned === 1);
   check("(agg) GREEN pass pruned exactly 1 worktree (CTRL only — GREEN itself protected)", rGreen.worktreesPruned === 1);

@@ -53,7 +53,7 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const now = new Date().toISOString();
 
 const db = new Db();
-const sessions = new SessionService(db, {}, new OrchestrationControl());
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl());
 
 async function seedProject(tag) {
   const projId = `pbspm-${tag}-proj-${sfx}`, agentId = `pbspm-${tag}-agent-${sfx}`, taskId = `pbspm-${tag}-task-${sfx}`, mgrId = `pbspm-${tag}-mgr-${sfx}`, workerId = `pbspm-${tag}-wkr-${sfx}`;
@@ -64,7 +64,8 @@ async function seedProject(tag) {
   commitAll(repo, "init", GIT_ID);
   db.insertProject({ id: projId, name: `PBSPM-${tag}`, repoPath: repo, vaultPath: repo, config: {}, createdAt: now, archivedAt: null });
   db.insertAgent({ id: agentId, projectId: projId, name: "t", startupPrompt: "", position: 0 });
-  db.insertTask({ id: taskId, projectId: projId, title: `PBSPM ${tag}`, body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
+  // TERMINAL card: boot Pass B keeps an OPEN-card worktree by policy, so the control must be reclaimable for the stale-project-map case to be observable.
+  db.insertTask({ id: taskId, projectId: projId, title: `PBSPM ${tag}`, body: "", columnKey: "done", position: 1, createdAt: now, updatedAt: now });
   db.insertSession({ id: mgrId, projectId: projId, agentId, engineSessionId: null, title: null, cwd: repo, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager" });
   // Clean, zero-commits-ahead worktree (NO changes made after checkout) — no merge_request was ever
   // filed, so Pass A's own "never requested a merge" early-out requires the worktree to be GONE on disk

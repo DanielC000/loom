@@ -41,7 +41,7 @@ const now = new Date().toISOString();
 
 // reconcile uses only db + git; pty/control are never touched on this path → a stub pty is safe.
 const db = new Db();
-const sessions = new SessionService(db, {}, new OrchestrationControl());
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl());
 
 const workerMergeDoneCount = (workerId) =>
   db.listEventsForWorker(workerId).filter((e) => e.kind === "merge_done").length;

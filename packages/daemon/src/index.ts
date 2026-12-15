@@ -1427,6 +1427,9 @@ async function main(): Promise<void> {
     }
   }).catch((err) => {
     console.warn(`[boot] orchestration reconcile failed (continuing boot): ${(err as Error).message}`);
+  }).finally(() => {
+    // @decision 69b631b8 — the periodic + retire-time worktree reclaim only arms AFTER boot reconcile settled, so it never races boot Pass A/B.
+    sessions.startWorktreeGcSweeper();
   });
 
   // Boot-time canonical-index residue scan: READ-ONLY early-warning courtesy (shrinks "someone notices"

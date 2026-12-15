@@ -1766,7 +1766,7 @@ export async function deleteBranches(repoPath: string, branches: string[], deps:
  *  that never legitimately contains a nested clone (and can otherwise burn the whole scan budget before
  *  the walk ever reaches a real nested repo sitting alongside it); a worktree's own root `.git` linkage
  *  is not itself a finding either. */
-const NESTED_REPO_SCAN_SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", ".turbo", ".next", "coverage"]);
+const NESTED_REPO_SCAN_SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", ".turbo", ".next", "coverage", "target"]);
 
 /** Hard cap on directory entries visited by {@link findNestedGitRepos} — a pathological tree stops the
  *  scan rather than running unbounded. Hitting this is signalled via `truncated`, NOT silently reported
@@ -1798,9 +1798,11 @@ export async function findNestedGitRepos(worktreePath: string): Promise<NestedRe
       return;
     }
     for (const entry of entries) {
+      // @decision 69b631b8 — only DIRECTORIES spend the scan budget (files made a big clean tree read INCONCLUSIVE forever);
+      // a junction/symlink Dirent is not isDirectory(), so a link is never followed.
+      if (!entry.isDirectory() || NESTED_REPO_SCAN_SKIP_DIRS.has(entry.name)) continue;
       if (visited >= NESTED_REPO_SCAN_MAX_ENTRIES) { truncated = true; return; }
       visited++;
-      if (!entry.isDirectory() || NESTED_REPO_SCAN_SKIP_DIRS.has(entry.name)) continue;
       const full = path.join(dir, entry.name);
       const hasGit = await fs.promises.access(path.join(full, ".git")).then(() => true, () => false);
       if (hasGit) {

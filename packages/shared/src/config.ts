@@ -1911,6 +1911,15 @@ export type PlatformConfigPatch = Omit<
   sharedVaultRoots?: string[] | null;
 };
 
+/**
+ * How long an EXITED, TASKLESS worker (a review/spike spawn that was stopped, not auto-retired) must sit idle
+ * before the automatic worktree reclaim may remove its clean worktree. ONE named value: the sweep and the
+ * retire-time reclaim both read it, never a literal.
+ * @decision 69b631b8 — a worker_stop'd taskless worker stays resumable for this long; do NOT shorten it
+ * without re-checking the "stop idle workers, resume them when needed" operating rule.
+ */
+export const TASKLESS_WORKTREE_IDLE_RECLAIM_MS = 24 * 60 * 60_000;
+
 export const PLATFORM_DEFAULTS: ResolvedConfig = {
   kanbanColumns: [
     { key: "inbox", label: "Inbox", role: "intake" },

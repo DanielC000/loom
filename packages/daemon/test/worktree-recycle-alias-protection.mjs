@@ -116,7 +116,7 @@ const db = new Db();
 // persisted for ANY fixture in this file. A minimal `enqueueStdin` stub returning `delivered:false` (the
 // "held" shape `EnqueueResult` uses) lets that durable record actually get written, which is what the new
 // undelivered-nudge-count checks below (M/N/P) need to be able to discriminate at all.
-const pty = { enqueueStdin: () => ({ delivered: false, deliveryState: "queued" }) };
+const pty = { isAlive: () => false, enqueueStdin: () => ({ delivered: false, deliveryState: "queued" }) };
 const sessions = new SessionService(db, pty, new OrchestrationControl());
 
 const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -135,13 +135,15 @@ function initRepo(repo) {
 
 // One recycle-chain fixture: a real, zero-commit, clean worktree shared by a predecessor + successor row
 // — exactly `worker_recycle`'s own on-disk shape (createWorktree is the same primitive it reuses).
+// The card is TERMINAL ("done"): boot Pass B keeps an OPEN-card worktree by policy, so with an open card the A/B
+// pair could not tell alias protection (A kept) from the card rule, and the B control would never reclaim.
 async function setupRecycleChain(tag, repo) {
   initRepo(repo);
   const projId = `wrap-${tag}-proj-${sfx}`, agentId = `wrap-${tag}-agent-${sfx}`, taskId = `wrap-${tag}-task-${sfx}`;
   const mgrId = `wrap-${tag}-mgr-${sfx}`, predId = `wrap-${tag}-pred-${sfx}`, succId = `wrap-${tag}-succ-${sfx}`;
   db.insertProject({ id: projId, name: `WRAP-${tag}`, repoPath: repo, vaultPath: repo, config: {}, createdAt: now, archivedAt: null });
   db.insertAgent({ id: agentId, projectId: projId, name: "t", startupPrompt: "", position: 0 });
-  db.insertTask({ id: taskId, projectId: projId, title: `WRAP-${tag}`, body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
+  db.insertTask({ id: taskId, projectId: projId, title: `WRAP-${tag}`, body: "", columnKey: "done", position: 1, createdAt: now, updatedAt: now });
   db.insertSession({ id: mgrId, projectId: projId, agentId, engineSessionId: null, title: null, cwd: repo, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager" });
   const { worktreePath, branch } = await createWorktree(repo, projId, taskId);
   // The predecessor: `worker_recycle` hard-stops it but never clears its worktreePath/branch/taskId (see

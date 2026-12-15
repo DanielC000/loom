@@ -102,7 +102,7 @@ function initRepo(repo) {
 }
 
 const db = new Db();
-const pty = { enqueueStdin: () => ({ delivered: false, deliveryState: "queued" }) };
+const pty = { isAlive: () => false, enqueueStdin: () => ({ delivered: false, deliveryState: "queued" }) };
 const sessions = new SessionService(db, pty, new OrchestrationControl());
 
 async function baseSetup(tag, repo) {

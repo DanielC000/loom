@@ -58,7 +58,7 @@ const projId = `mrw-proj-${sfx}`;
 // db test constructor: (db, opts, control) — the escalate threshold is lowered to 2 attempts so the
 // test doesn't need to simulate days of elapsed wall-clock time to prove escalation fires.
 const db = new Db();
-const sessions = new SessionService(db, {}, new OrchestrationControl(), { mergeReconcileEscalateAttempts: 2, mergeReconcileEscalateMs: 24 * 60 * 60_000 });
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl(), { mergeReconcileEscalateAttempts: 2, mergeReconcileEscalateMs: 24 * 60 * 60_000 });
 
 db.insertProject({ id: projId, name: "MRW", repoPath: repo, vaultPath: repo, config: {}, createdAt: now, archivedAt: null, repos: [] });
 db.insertAgent({ id: `mrw-agent-${sfx}`, projectId: projId, name: "t", startupPrompt: "", position: 0 });

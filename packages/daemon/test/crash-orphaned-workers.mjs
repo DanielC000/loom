@@ -236,7 +236,7 @@ try {
   mkSession({ id: realMgrId, projId: realProjId, agentId: realAgentId, role: "manager", processState: "live", cwd: repo, engineSessionId: realMgrEng });
   transcriptDirs.push(writeTranscript(repo, realMgrEng));
 
-  const realTaskId = mkTask(`cow-realtask-${sfx}`, realProjId);
+  const realTaskId = mkTask(`cow-realtask-${sfx}`, realProjId); // must stay OPEN: crash recovery only resumes a worker whose card is non-terminal
   const wt = await createWorktree(repo, realProjId, realTaskId);
   const realWorkerId = `cow-realworker-${sfx}`;
   const realWorkerEng = `eng-${realWorkerId}`;
@@ -284,7 +284,8 @@ try {
   commitAll(repo2, "init", GIT_ID);
   const realProjId2 = `cow-realproj2-${sfx}`;
   mkProject(realProjId2, repo2); mkAgent(`cow-realag2-${sfx}`, realProjId2);
-  const realTaskId2 = mkTask(`cow-realtask2-${sfx}`, realProjId2);
+  // TERMINAL card: boot Pass B keeps an OPEN-card worktree by policy, so only a done card makes this control reclaimable.
+  const realTaskId2 = mkTask(`cow-realtask2-${sfx}`, realProjId2, "done");
   const wt2 = await createWorktree(repo2, realProjId2, realTaskId2);
   const ctrlWorkerId = `cow-ctrlworker-${sfx}`;
   mkSession({ id: ctrlWorkerId, projId: realProjId2, agentId: `cow-realag2-${sfx}`, role: "worker", parentSessionId: realMgrId, taskId: realTaskId2, worktreePath: wt2.worktreePath, branch: wt2.branch, cwd: wt2.worktreePath, processState: "exited" });

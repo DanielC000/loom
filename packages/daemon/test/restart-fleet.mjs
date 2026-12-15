@@ -86,7 +86,7 @@ const sessions = new SessionService(db, pty, new OrchestrationControl());
 // Seed helpers — distinct ids so sections don't interfere.
 const mkProject = (id, repo) => db.insertProject({ id, name: id, repoPath: repo, vaultPath: repo, config: {}, createdAt: now, archivedAt: null });
 const mkAgent = (id, projId) => db.insertAgent({ id, projectId: projId, name: "t", startupPrompt: "", position: 0 });
-const mkTask = (id, projId) => db.insertTask({ id, projectId: projId, title: id, body: "", columnKey: "in_progress", position: 1, createdAt: now, updatedAt: now });
+const mkTask = (id, projId, columnKey = "in_progress") => db.insertTask({ id, projectId: projId, title: id, body: "", columnKey, position: 1, createdAt: now, updatedAt: now });
 // A HELD card (Board Hold Model): non-terminal column, but the owner's brake is set — hasPendingBoardWork
 // must treat this the same as no card at all (excluded, not "pending").
 const mkHeldTask = (id, projId) => db.insertTask({ id, projectId: projId, title: id, body: "", columnKey: "in_progress", position: 1, held: true, createdAt: now, updatedAt: now });
@@ -316,7 +316,7 @@ try {
     commitAll(p.repo, "init", GIT_ID);
     const wt = await createWorktree(p.repo, p.proj, p.task); // fresh branch at main — clean, 0-ahead
     p.worktreePath = wt.worktreePath; p.branch = wt.branch;
-    mkProject(p.proj, p.repo); mkAgent(p.agent, p.proj); mkTask(p.task, p.proj);
+    mkProject(p.proj, p.repo); mkAgent(p.agent, p.proj); mkTask(p.task, p.proj, "done"); // TERMINAL card: boot keeps an OPEN-card worktree by policy, so only protection can be what saved it
     mkSession({ id: p.mgr, projId: p.proj, agentId: p.agent, role: "manager", cwd: p.repo });
     // Exited at boot (recoverStaleSessions equivalent) — Pass B's GC target absent protection.
     mkSession({ id: p.worker, projId: p.proj, agentId: p.agent, role: "worker", parentSessionId: p.mgr, taskId: p.task, worktreePath: p.worktreePath, branch: p.branch, cwd: p.worktreePath, processState: "exited" });

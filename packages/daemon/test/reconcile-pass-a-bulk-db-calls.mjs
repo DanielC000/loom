@@ -24,7 +24,7 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const now = new Date().toISOString();
 
 const db = new Db();
-const sessions = new SessionService(db, {}, new OrchestrationControl());
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl());
 
 const N = 20;
 const PROJECTS = 2;

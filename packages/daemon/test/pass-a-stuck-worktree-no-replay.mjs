@@ -110,7 +110,7 @@ const mgrId = `pastuck-mgr-${sfx}`, workerId = `pastuck-wkr-${sfx}`;
 
 const db = new Db();
 const stuck = makeStuckRemoveDir();
-const sessions = new SessionService(db, {}, new OrchestrationControl(), { removeDir: stuck.removeDir });
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl(), { removeDir: stuck.removeDir });
 
 try {
   initRepo(repo);

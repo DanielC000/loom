@@ -43,7 +43,7 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 const now = new Date().toISOString();
 
 const db = new Db();
-const sessions = new SessionService(db, {}, new OrchestrationControl());
+const sessions = new SessionService(db, { isAlive: () => false }, new OrchestrationControl());
 
 const repo = path.join(os.tmpdir(), `loom-patm-repo-${sfx}`);
 fs.mkdirSync(repo, { recursive: true });
