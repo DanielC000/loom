@@ -287,6 +287,13 @@ export const RECORD_ONLY_MISMATCH_ARMS: ReadonlySet<string> = new Set([
   "fallback-benign-offset-omission",
 ]);
 
+/** @decision c766d1ec — how long the host-level exact-repeat notice memory (`PtyHost.mismatchNoticeMemory`)
+ *  outlives the last detection for a session. A park-wake / resume rebuilds `Live` (gen back to 1), so
+ *  the per-Live signature alone cannot dedupe a re-fired identical event across the rebuild. */
+export const MISMATCH_NOTICE_MEMORY_TTL_MS = 4 * 60 * 60 * 1000;
+/** @decision c766d1ec — hard bound on the number of sessions the notice memory tracks (oldest evicted). */
+export const MISMATCH_NOTICE_MEMORY_MAX_SESSIONS = 256;
+
 /** @decision d1ac9fed — a first sizing for the `fallback-unrecognized` rate escalation, not a tuned
  *  constant: do not raise/shrink casually. Session-scoped, not host-scoped — the escalation push routes
  *  to THAT session's own parent, and a host-wide counter would have no single recipient to name. */
@@ -7304,6 +7311,31 @@ export function killPtyIdentitySafe(pty: IPty, sessionId = "?"): void {
  */
 export class PtyHost {
   private live = new Map<string, Live>();
+  /** @decision c766d1ec — in-memory per-session notice memory so the exact-repeat dedupe survives a Live rebuild.
+   *  Never clear it on session exit (exit-then-resume is the path it exists for); TTL + size bounded; not durable. */
+  private mismatchNoticeMemory = new Map<string, {
+    signature: Live["lastMismatchNoticeSignature"];
+    suppressed: Live["lastMismatchNoticeSuppressed"];
+    at: number;
+  }>();
+  /** Re-seeds a rebuilt `Live`'s notice fields from the host memory (only when the Live has none of its own). */
+  private hydrateMismatchNoticeMemory(sessionId: string, live: Live): void {
+    const entry = this.mismatchNoticeMemory.get(sessionId);
+    if (!entry) return;
+    if (Date.now() - entry.at > MISMATCH_NOTICE_MEMORY_TTL_MS) { this.mismatchNoticeMemory.delete(sessionId); return; }
+    if (live.lastMismatchNoticeSignature === null) live.lastMismatchNoticeSignature = entry.signature;
+    if (live.lastMismatchNoticeSuppressed === null) live.lastMismatchNoticeSuppressed = entry.suppressed;
+  }
+  /** Mirrors a `Live`'s current notice fields into the host memory (refreshing the TTL and recency order). */
+  private rememberMismatchNotice(sessionId: string, live: Live): void {
+    this.mismatchNoticeMemory.delete(sessionId); // re-insert at the end = most-recent
+    this.mismatchNoticeMemory.set(sessionId, { signature: live.lastMismatchNoticeSignature, suppressed: live.lastMismatchNoticeSuppressed, at: Date.now() });
+    while (this.mismatchNoticeMemory.size > MISMATCH_NOTICE_MEMORY_MAX_SESSIONS) {
+      const oldest = this.mismatchNoticeMemory.keys().next().value;
+      if (oldest === undefined) break;
+      this.mismatchNoticeMemory.delete(oldest);
+    }
+  }
   /** Multi-harness epic (df1f94b0) Phase 1, card 353f6dc4 — LEAD RULING #5: a codex session's live state
    *  lives in this SEPARATE, private map — never mixed into `live` above (see `CodexLive`'s own doc for
    *  why). A sessionId is registered in AT MOST ONE of the two maps at a time (a spawn dispatches on
@@ -11630,6 +11662,9 @@ export class PtyHost {
                 // surface recording "a mismatch was detected", not "a notice was sent",
                 // so a suppressed resend must still update them like any other detection.
                 const noticeSignature = { gen: live.submitGeneration, writtenHash: sigWritten.hash, reportedHash: sigReported.hash };
+                // @decision c766d1ec — a rebuilt Live (park-wake resume restarts gen at 1) re-seeds from the
+                // host-level memory first; the match below is unchanged (still the exact triple).
+                this.hydrateMismatchNoticeMemory(sessionId, live);
                 const isExactRepeatNotice = live.lastMismatchNoticeSignature !== null
                   && live.lastMismatchNoticeSignature.gen === noticeSignature.gen
                   && live.lastMismatchNoticeSignature.writtenHash === noticeSignature.writtenHash
@@ -11692,11 +11727,13 @@ export class PtyHost {
                   const sameAsPrior = prior !== null && prior.gen === noticeSignature.gen
                     && prior.writtenHash === noticeSignature.writtenHash && prior.reportedHash === noticeSignature.reportedHash;
                   live.lastMismatchNoticeSuppressed = { ...noticeSignature, count: (sameAsPrior ? prior.count : 0) + 1, detectedAt: Date.now() };
+                  this.rememberMismatchNotice(sessionId, live);
                 } else if (isRecordOnlyEligible) {
                   // @decision d1ac9fed — RECORD-ONLY: detection already fully recorded above — no session
                   // turn, no per-event push. Reached via `isRecordOnlyEligible` (the allow-list minus the
                   // empty-reported carve-out, or a small `fallback-unrecognized`).
                   live.lastMismatchNoticeSignature = noticeSignature;
+                  this.rememberMismatchNotice(sessionId, live);
                   // eslint-disable-next-line no-console
                   console.log(`[prompt-mismatch-notice-recorded-only] ${sessionId} gen=${noticeSignature.gen} arm=${mismatchArm}${isSmallUnrecognized ? ` unaccountedIntended=${unaccountedIntended}` : ""} writtenHash=${noticeSignature.writtenHash} reportedHash=${noticeSignature.reportedHash} — record-only arm (card d1ac9fed): no session turn, no per-event parent push.`);
                   // @decision d1ac9fed — small `fallback-unrecognized` (still a genuine third state, not
@@ -11720,6 +11757,7 @@ export class PtyHost {
                   }
                 } else {
                   live.lastMismatchNoticeSignature = noticeSignature;
+                  this.rememberMismatchNotice(sessionId, live);
                   setTimeout(() => { this.enqueueStdin(sessionId, mismatchText, "system", undefined, undefined, "warning"); }, 0);
                   // @decision d1ac9fed — `fallback-unrecognized` ABOVE the magnitude bound: the PRE-CARD
                   // behaviour, unchanged — the original per-event push, `escalation:"single-event"` (see
