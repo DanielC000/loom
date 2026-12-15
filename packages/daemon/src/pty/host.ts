@@ -5395,6 +5395,18 @@ export function findCmdExeInjection(bin: string, args: readonly string[]): { ind
   return null;
 }
 
+/**
+ * The value for claude's `-n <name>` argument. Identical to `name` unless the bin is a `.cmd`/`.bat` (the SAME
+ * {@link isCmdExeScriptBin} predicate that gates the cmd.exe argv refusal), in which case every character that
+ * refusal would reject (`" % & | < > ^ ( )`, CR, LF) becomes `_`, so an agent/project named `R&D` or `50%` can
+ * still start. Only the engine-side label changes; Loom's stored/displayed name is untouched.
+ * @decision b8b9ab8b — sanitize the `-n` argument, keyed to the cmd.exe predicate alone; do not drop `-n` and
+ * do not add any other cmd.exe-presence dependency, so it vanishes with the refusal if cmd.exe leaves the path.
+ */
+export function engineSessionNameArg(name: string, bin: string): string {
+  return isCmdExeScriptBin(bin) ? name.replace(/["%&|<>^()\r\n]/g, "_") : name;
+}
+
 /** @decision abcf0eba — preflight the EXACT command line (via the SAME buildSpawnArgs call the real
  * spawn uses) and fail actionably before Windows CreateProcess's opaque error 206; Windows-only.
  * @decision 0050a17e — the refusal message no longer breaks down "which knob to shorten" by startup-
@@ -10223,7 +10235,9 @@ export class PtyHost {
     // never a fresh `execSync` probe from this hot path. opts.sessionName is already undefined on every
     // resume/fork spawn (the caller never computes one there), so this is the ONLY place version-gating
     // needs to happen.
-    const sessionName = opts.sessionName && meetsMinVersion(getCachedClaudeVersion()) ? opts.sessionName : undefined;
+    const sessionName = opts.sessionName && meetsMinVersion(getCachedClaudeVersion())
+      ? engineSessionNameArg(opts.sessionName, bin)
+      : undefined;
     // Agent-tooling P4 credential-tie hardening: a capability secret must NEVER ride the claude process's
     // own argv. Diverting to a 0600 per-session FILE is CONDITIONAL on the map actually carrying one —
     // card 280b1e44: since every spawn now carries an mcpToken (collectMcpEnvSecrets sweeps `headers` too,
