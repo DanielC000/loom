@@ -5189,6 +5189,15 @@ export function redactSecrets(text: string, secrets: string[]): string {
   return out;
 }
 
+/** Fixed continuation note `resumeAfterRateLimit` sends when a parked session has no `lastPrompt` to replay
+ *  (a daemon restart while parked). Specific on purpose — a bare "Continue" to an idle resumed session draws
+ *  "No response requested". Never interpolate content into it. */
+export const RATE_LIMIT_NO_REPLAY_NOTE =
+  "[loom:rate-limit-resumed] The account usage limit has reset. The daemon restarted while this session was " +
+  "parked on that limit, so the turn the limit cut off was NOT replayed. Re-read the last instruction you were " +
+  "given (or your own last message) in this transcript and continue that work from where it stopped. If that " +
+  "work is already complete, report as your role normally would.";
+
 /** @decision 282107e8 — never widen this past USER TURNS to a blanket "trust all pasted content" claim,
  * and never make it per-session/variable-length — it must stay this one fixed constant. */
 export const LOOM_PASTED_CONTENT_SYSTEM_PROMPT =
@@ -16038,6 +16047,15 @@ export class PtyHost {
       } else {
         this.submit(sessionId, live.lastPrompt, live.lastPromptRoute ?? undefined, live.lastPromptOwnerText ?? undefined, live.lastPromptProactive, live.lastPromptSenderId, "rate-limit-replay", replayOrigin ?? undefined, live.lastPromptOwnerTextSeq);
       }
+    } else if (live.lastPrompt == null && !live.busy) {
+      // A session resumed after a daemon restart (parked at shutdown) has a fresh Live: lastPrompt is null
+      // (resume passes no startupPrompt), so there is no killed turn to replay. Without this the watcher
+      // would record a resume, see the session idle, and mark the episode recovered with nothing running.
+      // Send a fixed continuation note instead. Always through enqueueStdin: it submits immediately when the
+      // session is idle and ready, and holds the note when stopping/drainHeld/not-ready/modal.
+      // eslint-disable-next-line no-console
+      console.log(`[rate-limit-resume] ${sessionId} no-lastPrompt note-submitted`);
+      this.enqueueStdin(sessionId, RATE_LIMIT_NO_REPLAY_NOTE, "system", undefined, undefined, "warning");
     }
     return true;
   }
