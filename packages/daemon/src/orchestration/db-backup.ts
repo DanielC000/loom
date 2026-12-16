@@ -65,9 +65,10 @@ export async function takeBackup(opts: {
   now?: Date;
   /**
    * Boot only (36d9306f): asserts the home is still the one the boot claimed. Called before the first write and again right
-   * after the source is opened, before the backup. A refusal exits the process; the handle opened through a swapped home is
-   * deliberately NOT closed (unqueried, so a close would not write, but closing after any query on a WAL database checkpoints
-   * it: defence in depth).
+   * after the source is opened, before the backup; the second call receives the opened handle so the assertion can identify the
+   * opened file's directory via `PRAGMA database_list` (no file I/O, 07f2acd2). A refusal exits the process; the handle opened
+   * through a swapped home is deliberately NOT closed (no data query has run on it, so a close would not write, but closing after
+   * any query on a WAL database checkpoints it: defence in depth).
    */
   guard?: (opened?: Database.Database) => void;
 }): Promise<string | null> {

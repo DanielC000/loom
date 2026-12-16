@@ -3345,8 +3345,10 @@ export class Db {
   }
   /**
    * `afterOpen` (boot only, 36d9306f): runs right after the file is opened and BEFORE any pragma, SCHEMA or migration, so a
-   * home swapped under the open path is refused before anything is written. A refusal exits without closing this handle: it
-   * is unqueried here so a close would not write, but a close after any query on a WAL database checkpoints it (defence in depth).
+   * home swapped under the open path is refused before anything is written. The callback receives the opened handle; the boot
+   * assertion reads `PRAGMA database_list` from it (no file I/O: it answers even on a non-SQLite file) to identify the opened file's
+   * directory (07f2acd2). A refusal exits without closing this handle: it is unqueried for data here so a close would not write, but a
+   * close after any query on a WAL database checkpoints it (defence in depth).
    */
   constructor(file = DB_PATH, opts?: { allowProdDb?: boolean; afterOpen?: (opened: Database.Database) => void }) {
     assertProdDbOpenAllowed(file, opts?.allowProdDb);

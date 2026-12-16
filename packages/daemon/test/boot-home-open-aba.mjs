@@ -9,7 +9,8 @@ import "./_guard.mjs"; // suite consistency (sets LOOM_TEST=1)
 //       (the instrument sees the ABA the old check was blind to);
 //   (2) the same ABA with the handle passed to assertHome is refused BEFORE any pragma/SCHEMA/migration: the real DB bytes are unchanged;
 //   (3) takeBackup: CONTROL (path-only guard) snapshots the REAL DB; with the handle the second guard refuses and no snapshot is written;
-//   (4) innocent boot: nothing swapped, the handle check passes and the Db opens and migrates.
+//   (4) innocent boot: nothing swapped, the handle check passes and the Db opens and migrates;
+//   (5) an empty stored file name fails closed; (6) a loom.db that is itself a symlink to another directory is refused (unsupported).
 import { useOwnLoomHome, mkdtempManaged, finishAndExit } from "./_tmp-fixture.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -111,6 +112,28 @@ const quiet = console.error;
   check("(4) nothing swapped: the handle check passes and the Db opens and migrates", threw === "" && tables(path.join(s.a, ".loom", "loom.db")).split(",").length > 5);
   db?.close();
   s.claimed.release();
+}
+
+{
+  // (5) fail closed when the handle reports no file name (a seam: a fake handle; real boot opens always store a name).
+  const s = await scenario();
+  console.error = () => {};
+  let threw = "";
+  try { s.assertHome("loom.db migrations", { pragma: () => [{ seq: 0, name: "main", file: "" }] }); } catch (e) { threw = e.message; } finally { console.error = quiet; }
+  check("(5) an opened handle with an empty stored file name is refused (fail closed)", threw === "EXIT-1");
+  s.claimed.release();
+}
+{
+  // (6) accepted-unsupported: a loom.db that is itself a symlink into another directory resolves to that directory and is refused,
+  // with the remedy in the message (link or relocate the whole LOOM_HOME instead).
+  const s = await scenario();
+  fs.rmSync(path.join(s.a, ".loom", "loom.db"));
+  fs.symlinkSync(s.realDb, path.join(s.a, ".loom", "loom.db"));
+  const lines = []; console.error = (m) => lines.push(String(m));
+  let threw = "";
+  try { new Db(path.join(s.raw, "loom.db"), { afterOpen: (h) => s.assertHome("loom.db migrations", h) }); } catch (e) { threw = e.message; } finally { console.error = quiet; }
+  check("(6) a symlinked loom.db leaf is refused (SQLite stores the leaf-resolved path)", threw === "EXIT-1");
+  check("(6) ...with the remedy hint naming the whole LOOM_HOME", lines.some((l) => l.includes("link or relocate the whole LOOM_HOME")));
 }
 
 await finishAndExit(failures === 0 ? 0 : 1);

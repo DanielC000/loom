@@ -174,11 +174,12 @@ function openedFileRefusal(opened: OpenedDbHandle, pinned: fs.BigIntStats, locke
   } catch (err) {
     return `[boot] REFUSING to start: the opened database's file could not be identified (${(err as Error).message}); the home may have been swapped while the daemon was starting.`;
   }
-  if (!stored) return "";
+  // Fail closed: both boot opens are file paths, so SQLite always stores a name; an empty one means we cannot say where it opened.
+  if (!stored) return "[boot] REFUSING to start: the opened database reports no file name, so its directory cannot be verified against the pinned home.";
   try {
     const dir = fs.statSync(path.dirname(stored), { bigint: true });
     if (dir.dev !== pinned.dev || dir.ino !== pinned.ino) {
-      return `[boot] REFUSING to start: the database was opened in a different directory than ${lockedHome} (dev ${dir.dev} ino ${dir.ino}, pinned dev ${pinned.dev} ino ${pinned.ino}); the home was swapped while the daemon was starting.`;
+      return `[boot] REFUSING to start: the database was opened in a different directory than ${lockedHome} (dev ${dir.dev} ino ${dir.ino}, pinned dev ${pinned.dev} ino ${pinned.ino}); the home was swapped while the daemon was starting. (A loom.db that is itself a symlink to another directory is unsupported: link or relocate the whole LOOM_HOME directory instead.)`;
     }
   } catch (err) {
     return `[boot] REFUSING to start: the opened database's directory can no longer be inspected (${(err as Error).message}); the home was swapped while the daemon was starting.`;
