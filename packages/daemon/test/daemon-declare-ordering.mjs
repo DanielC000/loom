@@ -15,6 +15,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1) �
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 import { stripComments } from "./_strip-comments.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -73,20 +74,46 @@ const duplicated = srcText.replace(/(declareDaemonProcess\(\);)/, "$1\n  $1");
 check("(D) setup: duplication actually changed the text (sanity)", duplicated !== srcText);
 check("(D) detector fires RED if the call is duplicated (count != 1)", !verdict(analyze(duplicated)).ok);
 
-// Build the moved-after text directly (swap the two statements) rather than via a tricky single regex.
-const moved = (() => {
-  const declareStmt = "declareDaemonProcess();";
-  const dbStmt = "const db = new Db();";
-  const idx = srcText.indexOf(declareStmt);
-  const dbIdx = srcText.indexOf(dbStmt);
-  if (idx < 0 || dbIdx < 0 || dbIdx < idx) return srcText; // shouldn't happen against the real file
-  const before = srcText.slice(0, idx);
-  const between = srcText.slice(idx + declareStmt.length, dbIdx);
-  const after = srcText.slice(dbIdx + dbStmt.length);
-  return before + dbStmt + between + declareStmt + after;
-})();
+// Build the moved-after text by swapping the two STATEMENTS, located by parsing (not by a literal text
+// lookup): the `new Db(...)` statement's argument shape has changed before (`new Db()` ->
+// `new Db(undefined, { afterOpen: () => assertHome(...) })` -> `afterOpen: (h) => ...`), and a literal
+// match silently stopped finding it.
+function swapDeclareAfterDb(text) {
+  const sf = ts.createSourceFile("index.ts", text, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TS);
+  let declareStmt;
+  let dbStmt;
+  const isNewDb = (e) => e && ts.isNewExpression(e) && ts.isIdentifier(e.expression) && e.expression.text === "Db";
+  const visit = (n) => {
+    if (ts.isExpressionStatement(n) && ts.isCallExpression(n.expression)
+      && ts.isIdentifier(n.expression.expression) && n.expression.expression.text === "declareDaemonProcess") {
+      declareStmt ??= n;
+    }
+    if (ts.isVariableStatement(n) && n.declarationList.declarations.some((d) => isNewDb(d.initializer))) {
+      dbStmt ??= n;
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  if (!declareStmt || !dbStmt || dbStmt.getStart(sf) < declareStmt.getStart(sf)) return text;
+  const dS = declareStmt.getStart(sf), dE = declareStmt.getEnd();
+  const bS = dbStmt.getStart(sf), bE = dbStmt.getEnd();
+  return text.slice(0, dS) + text.slice(bS, bE) + text.slice(dE, bS) + text.slice(dS, dE) + text.slice(bE);
+}
+const moved = swapDeclareAfterDb(srcText);
 check("(E) setup: moved-after text actually changed (sanity)", moved !== srcText);
 check("(E) detector fires RED if the call is moved to AFTER new Db(", !verdict(analyze(moved)).ok);
+
+// (E2) the swap locator is shape-independent: both the current and the incoming `afterOpen` arg shapes.
+for (const [label, dbLine] of [
+  ["bare `new Db()`", "const db = new Db();"],
+  ["afterOpen: () => ...", 'const db = new Db(undefined, { afterOpen: () => assertHome("loom.db migrations") });'],
+  ["afterOpen: (h) => ...", 'const db = new Db(undefined, { afterOpen: (h) => assertHome("loom.db migrations", h) });'],
+]) {
+  const synth = `async function main() {\n  declareDaemonProcess();\n  ${dbLine}\n}\n`;
+  const swapped = swapDeclareAfterDb(synth);
+  check(`(E2) ${label}: synthetic text is GREEN before the swap`, verdict(analyze(synth)).ok);
+  check(`(E2) ${label}: swap changes the text and the detector fires RED`, swapped !== synth && !verdict(analyze(swapped)).ok);
+}
 
 console.log(failures === 0
   ? "\n✅ ALL PASS — declareDaemonProcess() is called exactly once, before new Db(, in both src and dist; the detector itself is falsifiable."
