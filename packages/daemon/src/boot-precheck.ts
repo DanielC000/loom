@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import path from "node:path";
 import { loadBinLib, loadCanonicalLoomHome, homeLockEndpoint, type HomeLock } from "./home-lock.js";
 import { suppressCrashlogWrites } from "./crashlog.js";
 
@@ -119,7 +120,7 @@ export function pinHome(
 ): PinnedHomeAssertion {
   fs.mkdirSync(lockedHome, { recursive: true });
   const pinned = fs.statSync(lockedHome, { bigint: true });
-  const refusal = (): string => {
+  const refusal = (opened?: OpenedDbHandle): string => {
     let message = homeRefusal(lock, loomHomeRaw, lockedHome, deps.env ?? process.env);
     if (!message) {
       try {
@@ -131,10 +132,11 @@ export function pinHome(
         message = `[boot] REFUSING to start: ${lockedHome} can no longer be inspected (${(err as Error).message}); the home was swapped while the daemon was starting.`;
       }
     }
+    if (!message && opened) message = openedFileRefusal(opened, pinned, lockedHome);
     return message;
   };
-  const assertHome = (stage: string): void => {
-    const message = refusal();
+  const assertHome = (stage: string, opened?: OpenedDbHandle): void => {
+    const message = refusal(opened);
     if (!message) return;
     suppressCrashlogWrites();
     lock.release();
@@ -146,8 +148,43 @@ export function pinHome(
   return Object.assign(assertHome, { refusal });
 }
 
-/** The assertion `pinHome` returns: call it to assert-or-exit, or call `.refusal()` for the same check without exiting. */
-export type PinnedHomeAssertion = ((stage: string) => void) & { refusal: () => string };
+/** The assertion `pinHome` returns: call it to assert-or-exit, or call `.refusal()` for the same check without exiting. Pass the just-opened DB handle as the second argument to ALSO check which directory the handle's file really lives in. */
+export type PinnedHomeAssertion = ((stage: string, opened?: OpenedDbHandle) => void) & { refusal: (opened?: OpenedDbHandle) => string };
+
+/** The slice of a better-sqlite3 handle `openedFileRefusal` reads (kept structural so this file does not import the driver). */
+export type OpenedDbHandle = { pragma(source: string): unknown };
+
+/**
+ * The OPENED FILE's identity, not the path's (07f2acd2): the path compare in `pinHome` is blind to a home retargeted A -> real -> A
+ * inside the open, because by the time it stats, the path points at A again while the handle is on the real home's loom.db.
+ * `PRAGMA database_list` returns the filename SQLite stored at open. On POSIX `unixFullPathname` resolves symlinks, so that is the
+ * CANONICAL path of the directory the open actually landed in (measured on Linux, 07f2acd2); stat its parent and compare dev/ino with
+ * the pin. In-memory/temp databases store an empty name and are skipped.
+ * WINDOWS RESIDUAL, deliberately a no-op here: `winFullPathname` does not resolve junctions, so the stored name still runs through
+ * the junction and a stat of it follows the CURRENT target; a past retarget is invisible to any JS-only check. Closing it needs the
+ * handle's real file identity (native), the Rust port's Windows route, card f7c02809. See docs/decisions/36d9306f-*.md.
+ * @decision 36d9306f — a refusal here, like every other, must never close the handle.
+ */
+function openedFileRefusal(opened: OpenedDbHandle, pinned: fs.BigIntStats, lockedHome: string): string {
+  if (process.platform === "win32") return "";
+  let stored = "";
+  try {
+    const rows = opened.pragma("database_list") as Array<{ name?: string; file?: string }>;
+    stored = rows.find((r) => r.name === "main")?.file ?? "";
+  } catch (err) {
+    return `[boot] REFUSING to start: the opened database's file could not be identified (${(err as Error).message}); the home may have been swapped while the daemon was starting.`;
+  }
+  if (!stored) return "";
+  try {
+    const dir = fs.statSync(path.dirname(stored), { bigint: true });
+    if (dir.dev !== pinned.dev || dir.ino !== pinned.ino) {
+      return `[boot] REFUSING to start: the database was opened in a different directory than ${lockedHome} (dev ${dir.dev} ino ${dir.ino}, pinned dev ${pinned.dev} ino ${pinned.ino}); the home was swapped while the daemon was starting.`;
+    }
+  } catch (err) {
+    return `[boot] REFUSING to start: the opened database's directory can no longer be inspected (${(err as Error).message}); the home was swapped while the daemon was starting.`;
+  }
+  return "";
+}
 
 /** Runs every early-boot precheck in order. Exits the process non-zero on a refusal. */
 export async function runEarlyBootPrechecks(loomHome: string): Promise<void> {

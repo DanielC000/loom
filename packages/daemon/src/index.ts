@@ -189,12 +189,12 @@ async function main(): Promise<void> {
   // AFTER `db`/`platformOverride` are available, uses the fully-resolved `resolved.backup` instead.
   const bootBackupCfg = resolveBackupConfig();
   assertHome("takeBackup");
-  if (bootBackupCfg.enabled) await takeBackup({ reason: "boot", keep: bootBackupCfg.keep, guard: () => assertHome("the backup") });
+  if (bootBackupCfg.enabled) await takeBackup({ reason: "boot", keep: bootBackupCfg.keep, guard: (opened) => assertHome("the backup", opened) });
   assertHome("the DB open");
   // @decision 0a03059e — this is the ONE legitimate call site; never add a second one, and never
   // replace it with an env var the daemon sets on itself.
   declareDaemonProcess();
-  const db = new Db(undefined, { afterOpen: () => assertHome("loom.db migrations") });
+  const db = new Db(undefined, { afterOpen: (opened) => assertHome("loom.db migrations", opened) });
   dbForShutdown = db; // lets the boot-safe shutdown stub registered above best-effort close it
   // Card 832463ae: a host restored from a DB backup boots without secret.key; raise the shell banner's
   // missing-key episode now, not at the first spawn. Best-effort: never blocks boot.

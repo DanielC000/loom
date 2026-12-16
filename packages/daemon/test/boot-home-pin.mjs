@@ -206,7 +206,9 @@ function runChild(mode) {
     prev = st;
   }
   check("(6) takeBackup is passed the guard and Db the afterOpen assertion",
-    /await takeBackup\(\{[^}]*guard: \(\) => assertHome\(/.test(src) && /new Db\(undefined, \{ afterOpen: \(\) => assertHome\(/.test(src));
+    /await takeBackup\(\{[^}]*guard: \((opened)?\) => assertHome\([^)]*\)/.test(src) && /new Db\(undefined, \{ afterOpen: \((opened)?\) => assertHome\(/.test(src));
+  check("(6) both opens hand the OPENED handle to assertHome (07f2acd2)",
+    /guard: \(opened\) => assertHome\("the backup", opened\)/.test(src) && /afterOpen: \(opened\) => assertHome\("loom\.db migrations", opened\)/.test(src));
 }
 
 await finishAndExit(failures === 0 ? 0 : 1);

@@ -69,7 +69,7 @@ export async function takeBackup(opts: {
    * deliberately NOT closed (unqueried, so a close would not write, but closing after any query on a WAL database checkpoints
    * it: defence in depth).
    */
-  guard?: () => void;
+  guard?: (opened?: Database.Database) => void;
 }): Promise<string | null> {
   const src = opts.srcDbPath ?? DB_PATH;
   const dir = opts.destDir ?? AUTO_BACKUP_DIR;
@@ -85,7 +85,7 @@ export async function takeBackup(opts: {
     // recovery normally; a read-only connection can fail on a WAL DB needing recovery. The backup
     // itself only READS the source — it never mutates it.
     const opened = new Database(src);
-    opts.guard?.(); // before `conn` owns the handle: a refusal must never reach the finally's close()
+    opts.guard?.(opened); // before `conn` owns the handle: a refusal must never reach the finally's close()
     conn = opened;
     await conn.backup(dest);
     conn.close();

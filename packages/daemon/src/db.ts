@@ -3348,10 +3348,10 @@ export class Db {
    * home swapped under the open path is refused before anything is written. A refusal exits without closing this handle: it
    * is unqueried here so a close would not write, but a close after any query on a WAL database checkpoints it (defence in depth).
    */
-  constructor(file = DB_PATH, opts?: { allowProdDb?: boolean; afterOpen?: () => void }) {
+  constructor(file = DB_PATH, opts?: { allowProdDb?: boolean; afterOpen?: (opened: Database.Database) => void }) {
     assertProdDbOpenAllowed(file, opts?.allowProdDb);
     this.db = new Database(file);
-    opts?.afterOpen?.();
+    opts?.afterOpen?.(this.db);
     this.db.pragma("journal_mode = WAL");
     // @decision 825e4a79 — defense-in-depth for FUTURE writes only; never add an automatic VACUUM here
     // (exclusive lock, ~2x disk, unbounded cost) to retroactively scrub existing free-page/WAL content.
