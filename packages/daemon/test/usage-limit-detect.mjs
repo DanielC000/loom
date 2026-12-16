@@ -108,13 +108,16 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
   check("awareness: no record → not near limit", isLikelyNearClaudeUsageLimit(new Date()) === false);
 
   const base = new Date();
+  const WINDOW_MS = 120_000; // explicit recency window, longer than the 60s reset — never the 6h config default
   const resetSec = Math.floor((base.getTime() + 60_000) / 1000); // resets ~60s out
-  recordClaudeRateLimit(resetSec);
-  check("awareness: after a hit (reset in the future) → near limit", isLikelyNearClaudeUsageLimit(base) === true);
+  recordClaudeRateLimit(resetSec, base);
+  check("awareness: after a hit (reset in the future) → near limit", isLikelyNearClaudeUsageLimit(base, WINDOW_MS) === true);
   const expected = getClaudeExpectedResetAt(base);
   check("awareness: getClaudeExpectedResetAt returns the recorded reset", !!expected && expected.getTime() === resetSec * 1000);
-  check("awareness: once the known reset has passed → NOT near limit",
-    isLikelyNearClaudeUsageLimit(new Date(resetSec * 1000 + 1000)) === false);
+  check("awareness: past the bare reset but inside the hit's own window → STILL near limit (hold = max(reset, hit+window))",
+    isLikelyNearClaudeUsageLimit(new Date(resetSec * 1000 + 1000), WINDOW_MS) === true);
+  check("awareness: past BOTH the reset and the hit's window → NOT near limit",
+    isLikelyNearClaudeUsageLimit(new Date(base.getTime() + WINDOW_MS + 1000), WINDOW_MS) === false);
 
   clearUsage();
   recordClaudeRateLimit(); // no reset known (the common case)
@@ -137,12 +140,16 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
   const scheduler = new Scheduler({ db, control, startManager: (tid) => { const id = `mgr-${calls.length}`; calls.push({ agentId: tid, id }); return { id }; } });
   db.insertSchedule({ id: "sch-rl", agentId, cron: "*/5 * * * *", enabled: true, nextFireAt: new Date(Date.now() - 60_000).toISOString(), lastFiredAt: null, createdAt: now0 });
 
+  const WINDOW_MS = 120_000; // pin the recency window the scheduler resolves, so no 6h config default is assumed
+  db.setPlatformConfig({ rateLimit: { recencyWindowMs: WINDOW_MS } });
   const base = new Date();
   const resetSec = Math.floor((base.getTime() + 60_000) / 1000); // limited until ~60s out
-  recordClaudeRateLimit(resetSec);
+  recordClaudeRateLimit(resetSec, base);
   await scheduler.tick(base);
   check("scheduler: due schedule while usage-limited → does NOT fire", calls.length === 0 && db.getSchedule("sch-rl").lastFiredAt === null);
-  await scheduler.tick(new Date(resetSec * 1000 + 120_000)); // well past the reset
+  await scheduler.tick(new Date(resetSec * 1000 + 1000)); // past the bare reset, hit's window still ahead
+  check("scheduler: past the bare reset but inside the hit's window → still does NOT fire", calls.length === 0);
+  await scheduler.tick(new Date(base.getTime() + WINDOW_MS + 1000)); // past BOTH the reset and the window
   check("scheduler: after the recorded reset passes → fires", calls.length === 1 && calls[0].agentId === agentId);
 
   clearUsage();
