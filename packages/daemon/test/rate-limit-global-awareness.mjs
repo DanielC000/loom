@@ -61,7 +61,7 @@ function deriveGlobalReset(hookResetsAtSeconds, status, now, cfg) {
   };
   const globalReset = deriveGlobalReset(undefined, status, NOW, rl);
   check("(1) weekly-exhausted → derived global reset IS the weekly reset (extends, not omitted)", globalReset === secondsOf(WEEKLY_RESET));
-  recordClaudeRateLimit(globalReset);
+  recordClaudeRateLimit(globalReset, NOW);
 
   const justAfterSixHours = new Date(NOW.getTime() + rl.recencyWindowMs + 60_000);
   check("(1) 6h+1min after the hit → STILL near the limit (weekly reset, not the 6h recency heuristic)",
@@ -80,7 +80,7 @@ function deriveGlobalReset(hookResetsAtSeconds, status, now, cfg) {
   const farHookReset = secondsOf("2026-07-08T12:00:00.000Z"); // ~28h out
   const globalReset = deriveGlobalReset(farHookReset, undefined, NOW, rl);
   check("(2) explicit hook reset beyond the recency floor → passed through unchanged", globalReset === farHookReset);
-  recordClaudeRateLimit(globalReset);
+  recordClaudeRateLimit(globalReset, NOW);
   const justAfterSixHours = new Date(NOW.getTime() + rl.recencyWindowMs + 60_000);
   check("(2) 6h+1min after the hit → still near the limit (explicit far reset wins over recency)",
     isLikelyNearClaudeUsageLimit(justAfterSixHours, rl.recencyWindowMs) === true);

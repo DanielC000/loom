@@ -12,7 +12,7 @@ import { LOOM_HOME } from "../paths.js";
  * survives a daemon restart.
  */
 
-interface ClaudeUsageState {
+export interface ClaudeUsageState {
   lastRateLimitAt?: string; // ISO
   lastResetsAt?: string;    // ISO (only when a reset time was known)
 }
@@ -29,14 +29,45 @@ export function readClaudeUsageState(): ClaudeUsageState {
   }
 }
 
-/** Record a rate-limit hit now (atomic write). resetsAtSeconds is stored as lastResetsAt when known. */
+/**
+ * The reset that BINDS the record, as a Date — or undefined when the record's reset must not decide
+ * anything (none, unparseable, or STALE). A reset is stale when `lastRateLimitAt` is parseable and strictly
+ * newer than it: a hit recorded after the reset instant is a later cap that carries no reset of its own, so
+ * the recency window (not the old, passed reset) must govern. Every reader and the resume-time
+ * compare-and-clear route through this one rule, so they agree by construction — including on a legacy
+ * on-disk record already in that shape. An unparseable `lastRateLimitAt` leaves the reset binding (the
+ * readers fall to "not limited" on it anyway). Needs no `now`: a hit newer than the reset means the reset
+ * has passed, and each reader keeps its own reset==now boundary.
+ */
+export function bindingReset(state: ClaudeUsageState): Date | undefined {
+  if (!state.lastResetsAt) return undefined;
+  const resetMs = new Date(state.lastResetsAt).getTime();
+  if (!Number.isFinite(resetMs)) return undefined;
+  if (state.lastRateLimitAt) {
+    const hitMs = new Date(state.lastRateLimitAt).getTime();
+    if (Number.isFinite(hitMs) && hitMs > resetMs) return undefined;
+  }
+  return new Date(resetMs);
+}
+
+/**
+ * Record a rate-limit hit now (atomic write). resetsAtSeconds is stored as lastResetsAt when known.
+ * Merge rule: a still-FUTURE existing reset is never shortened — the LATER of existing and new is kept
+ * (a no-reset hit keeps it too); a passed or unparseable existing reset is dropped, so the new hit's own
+ * recency window governs rather than a stale reset masking it.
+ */
 export function recordClaudeRateLimit(resetsAtSeconds?: number, now: Date = new Date()): void {
+  const prevResetMs = new Date(readClaudeUsageState().lastResetsAt ?? NaN).getTime();
+  const existingLive = Number.isFinite(prevResetMs) && prevResetMs > now.getTime();
+  const newResetMs = typeof resetsAtSeconds === "number" && Number.isFinite(resetsAtSeconds)
+    ? resetsAtSeconds * 1000 : undefined;
+  const mergedResetMs = existingLive
+    ? (newResetMs !== undefined ? Math.max(prevResetMs, newResetMs) : prevResetMs)
+    : newResetMs;
+  const mergedDate = mergedResetMs !== undefined ? new Date(mergedResetMs) : undefined;
   const next: ClaudeUsageState = {
-    ...readClaudeUsageState(),
     lastRateLimitAt: now.toISOString(),
-    ...(typeof resetsAtSeconds === "number" && Number.isFinite(resetsAtSeconds)
-      ? { lastResetsAt: new Date(resetsAtSeconds * 1000).toISOString() }
-      : {}),
+    ...(mergedDate && Number.isFinite(mergedDate.getTime()) ? { lastResetsAt: mergedDate.toISOString() } : {}),
   };
   try {
     fs.mkdirSync(path.dirname(STATE_PATH), { recursive: true });
@@ -102,7 +133,9 @@ export function clearClaudeRateLimitIfResolved(
   if (state.lastResetsAt !== undefined) {
     const resetMs = typeof state.lastResetsAt === "string" ? new Date(state.lastResetsAt).getTime() : NaN;
     if (!Number.isFinite(resetMs)) return keep("unparseable");
-    return resetMs > now.getTime() ? keep("reset-in-future") : clear("reset-passed");
+    // A STALE reset (a newer hit sits after it) is ignored, falling through to the no-reset rule below.
+    const binding = bindingReset(state);
+    if (binding) return binding.getTime() > now.getTime() ? keep("reset-in-future") : clear("reset-passed");
   }
   const hitMs = typeof state.lastRateLimitAt === "string" ? new Date(state.lastRateLimitAt).getTime() : NaN;
   if (!Number.isFinite(hitMs)) return keep("unparseable");
@@ -114,9 +147,8 @@ export function clearClaudeRateLimitIfResolved(
 /** The expected reset instant if known AND still in the future, else undefined. */
 export function getClaudeExpectedResetAt(now: Date = new Date()): Date | undefined {
   const state = readClaudeUsageState();
-  if (!state.lastResetsAt) return undefined;
-  const d = new Date(state.lastResetsAt);
-  if (Number.isNaN(d.getTime()) || d.getTime() <= now.getTime()) return undefined;
+  const d = bindingReset(state);
+  if (!d || d.getTime() <= now.getTime()) return undefined;
   return d;
 }
 
@@ -139,10 +171,8 @@ export function isLikelyNearClaudeUsageLimit(now: Date = new Date(), recencyWind
   const state = readClaudeUsageState();
   if (!state.lastRateLimitAt) return false;
 
-  if (state.lastResetsAt) {
-    const resetAt = new Date(state.lastResetsAt);
-    if (!Number.isNaN(resetAt.getTime())) return now.getTime() <= resetAt.getTime();
-  }
+  const resetAt = bindingReset(state);
+  if (resetAt) return now.getTime() <= resetAt.getTime();
 
   const hitAt = new Date(state.lastRateLimitAt);
   if (Number.isNaN(hitAt.getTime())) return false;
@@ -181,12 +211,10 @@ export function getClaudeUsageLimitRetryAfter(now: Date = new Date(), recencyWin
   const state = readClaudeUsageState();
   if (!state.lastRateLimitAt) return undefined;
 
-  if (state.lastResetsAt) {
-    const resetAt = new Date(state.lastResetsAt);
-    if (!Number.isNaN(resetAt.getTime())) {
-      if (now.getTime() > resetAt.getTime()) return undefined; // reset passed → not limited
-      return resetAt;                                          // known future reset = the retry-after
-    }
+  const resetAt = bindingReset(state);
+  if (resetAt) {
+    if (now.getTime() > resetAt.getTime()) return undefined; // reset passed → not limited
+    return resetAt;                                          // known future reset = the retry-after
   }
 
   const hitAt = new Date(state.lastRateLimitAt);
