@@ -116,10 +116,10 @@ export function pinHome(
   loomHomeRaw: string,
   lockedHome: string,
   deps: { env?: NodeJS.ProcessEnv; exit?: (code: number) => never } = {},
-): (stage: string) => void {
+): PinnedHomeAssertion {
   fs.mkdirSync(lockedHome, { recursive: true });
   const pinned = fs.statSync(lockedHome, { bigint: true });
-  return (stage: string): void => {
+  const refusal = (): string => {
     let message = homeRefusal(lock, loomHomeRaw, lockedHome, deps.env ?? process.env);
     if (!message) {
       try {
@@ -131,13 +131,23 @@ export function pinHome(
         message = `[boot] REFUSING to start: ${lockedHome} can no longer be inspected (${(err as Error).message}); the home was swapped while the daemon was starting.`;
       }
     }
+    return message;
+  };
+  const assertHome = (stage: string): void => {
+    const message = refusal();
     if (!message) return;
     suppressCrashlogWrites();
     lock.release();
     console.error(`${message} (before: ${stage})`);
     (deps.exit ?? process.exit)(1);
   };
+  // `refusal` is the NON-exiting form of the same check ("" = still the pinned home): for a path that must skip one write
+  // but still finish what it was doing (the shutdown-marker write, 6fbb1736). Same predicate, never a copy.
+  return Object.assign(assertHome, { refusal });
 }
+
+/** The assertion `pinHome` returns: call it to assert-or-exit, or call `.refusal()` for the same check without exiting. */
+export type PinnedHomeAssertion = ((stage: string) => void) & { refusal: () => string };
 
 /** Runs every early-boot precheck in order. Exits the process non-zero on a refusal. */
 export async function runEarlyBootPrechecks(loomHome: string): Promise<void> {

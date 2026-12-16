@@ -6304,6 +6304,8 @@ export const CHANGED_TS_TEXT_SCANNER_REPO_PATHS = [
   "packages/daemon/test/periodic-snapshot.mjs",
   "packages/daemon/test/git-log-locale-pin.mjs",
   "packages/daemon/test/graceful-shutdown-epipe-resilience.mjs",
+  // Card 6fbb1736: (5) reads comment-stripped dist/index.js TEXT for the guarded shutdown-marker wiring (stub + teardown).
+  "packages/daemon/test/boot-shutdown-marker-home-pin.mjs",
   // Card 3fba0cd2: (wiring section) reads real dist/index.js SOURCE and does a raw, unstripped
   // indexOf("installCrashHandlers();") / indexOf("installEpipeTolerantStdio(") to assert call order — tsc
   // keeps comments, so a comment-only edit to index.ts containing "installCrashHandlers();" above the real

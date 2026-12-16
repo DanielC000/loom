@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { LOOM_HOME } from "./paths.js";
+import { writeJsonAtomic } from "./write-json-atomic.js";
 
 // A signal-driven daemon stop (SIGINT/SIGTERM/SIGHUP — the machine sleeping, a terminal tearing down, a
 // service manager stopping the process) already runs the graceful-shutdown path in index.ts, but that
@@ -54,8 +55,9 @@ export function writeShutdownMarker(input: ShutdownMarkerInput): void {
       at: ts,
       pid: process.pid,
     };
-    fs.mkdirSync(path.dirname(LAST_SHUTDOWN_PATH), { recursive: true });
-    fs.writeFileSync(LAST_SHUTDOWN_PATH, JSON.stringify(record, null, 2) + "\n");
+    // @decision 6fbb1736 — tmp + rename, never a plain writeFileSync of the leaf: a write FOLLOWS a link (or hardlink)
+    // planted at last-shutdown.json, a rename replaces it.
+    writeJsonAtomic(LAST_SHUTDOWN_PATH, record);
   } catch {
     /* the marker write must NEVER throw — a failed write is swallowed by design, same as crashlog.ts */
   }

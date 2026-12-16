@@ -17,7 +17,8 @@ The home claim (0fc40bfd) and the post-lock re-check (b731a933) both run while a
 - The open itself may create a 0-byte `loom.db` in the swapped-to home when none existed there.
 - On refusal after an open the handle is NOT closed (see Do not); the process exits with it open.
 - The pin's own `mkdir` is a write microseconds after the re-check.
-- Every path-string open after boot (gateway, spawns, vault) is unguarded; this is a boot guard.
+- Every path-string open after boot (gateway, spawns, vault) is unguarded; this is a boot guard. The post-DB-open boot writes (boot-reconcile, restart-intent consume, `readAndClearShutdownMarker`'s `unlinkSync`) are named residuals: deleting a marker in a swapped home makes its next boot classify the stop as crash-shaped, the fail-safe direction. `restart-intent.json`'s write is likewise unguarded (own card).
+- The shutdown-marker write (boot stub and full teardown) IS guarded since `6fbb1736`: a stop after the last assertion used to plant a clean-stop marker in the swapped-to home. See that record; the non-exiting `assertHome.refusal()` is the same predicate.
 - The Rust port has the same window and its own card.
 
 ## Do not

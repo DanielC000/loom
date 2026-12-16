@@ -8,7 +8,7 @@ import { ensureDirs, PORT, LOOM_HOME, LOOM_HOME_RAW, LOGS_DIR, LOOPBACK_SECRET_P
 import { runEarlyBootPrechecks, recheckHomeAfterLock, pinHome } from "./boot-precheck.js";
 import { installCrashHandlers, installEpipeTolerantStdio, hadCrashLogAtBoot as computeHadCrashLogAtBoot } from "./crashlog.js";
 import { writeShutdownMarker, readAndClearShutdownMarker } from "./shutdown-marker.js";
-import { HANDLED_SIGNALS, makeBootShutdownStub } from "./boot-shutdown-stub.js";
+import { HANDLED_SIGNALS, makeBootShutdownStub, makeGuardedShutdownMarkerWriter } from "./boot-shutdown-stub.js";
 import { Db, declareDaemonProcess } from "./db.js";
 import { registerCommondirTrustPinLookup } from "./git/bounded.js";
 import { startGatewayListeners, type RemoteEndpointRef } from "./gateway/remote-listener.js";
@@ -156,8 +156,10 @@ async function main(): Promise<void> {
   // Set below, once `new Db()` runs — the stub's `closeDb` dependency reads this reference at CALL time
   // (not at stub-creation time), so it correctly no-ops if a stop arrives before the DB even opens.
   let dbForShutdown: Db | null = null;
+  // @decision 6fbb1736 — every shutdown-marker write (this stub AND the full teardown below) goes through this guard.
+  const writeShutdownMarkerPinned = makeGuardedShutdownMarkerWriter(writeShutdownMarker, assertHome.refusal, (m) => console.error(m));
   gracefulShutdown = makeBootShutdownStub({
-    writeShutdownMarker,
+    writeShutdownMarker: writeShutdownMarkerPinned,
     closeDb: () => dbForShutdown?.close(),
     exit: (code) => process.exit(code),
     log: (message) => console.log(message),
@@ -2167,7 +2169,7 @@ async function main(): Promise<void> {
     // teardown sequence can reopen either hole — see graceful-teardown.ts for the full reasoning.
     runGracefulTeardown(async (step) => {
       step("writeShutdownMarker");
-      writeShutdownMarker({ kind: isSignal ? "signal" : "intentional", reason, signal: isSignal ? reason : null });
+      writeShutdownMarkerPinned({ kind: isSignal ? "signal" : "intentional", reason, signal: isSignal ? reason : null });
       // Crash/shutdown transcript backstop: snapshot every LIVE session's engine transcript BEFORE we
       // exit. The pty onExit hook (the per-session snapshot trigger) never fires on a signal-kill, so
       // without this a long-lived session loses its transcript when Claude later prunes the JSONL.
