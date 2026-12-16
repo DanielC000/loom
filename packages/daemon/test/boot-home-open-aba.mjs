@@ -46,6 +46,10 @@ async function scenario() {
   const seed = new Database(realDb);
   seed.exec("create table sentinel(v text); insert into sentinel values ('real');");
   seed.close();
+  // takeBackup skips a source that does not exist yet (a fresh install), so the pinned home needs its own DB for the first guard to run.
+  const own = new Database(path.join(a, ".loom", "loom.db"));
+  own.exec("create table own(v text);");
+  own.close();
   fs.symlinkSync(a, link);
   const raw = path.join(link, ".loom");
   const claimed = await acquireHomeLock(raw);
