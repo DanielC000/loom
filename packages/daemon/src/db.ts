@@ -8557,8 +8557,9 @@ export class Db {
    * candidate (the FIRST cap sets it, re-caps preserve it — bounded from the first hit, not reset on every
    * retry) EXCEPT that it is raised to `until + graceMs` (see {@link clampRateLimitDeadline}): the watcher
    * checks the deadline before `until`, so a deadline before the park's own resume-at bails instead of
-   * resuming. This is the one writer of a NON-NULL deadline; both park writers pass the `until` they just
-   * stamped. `until` null = no park to protect (no floor). Returns the stored deadline.
+   * resuming. This is the writer of a NON-NULL deadline for a PARK (both park writers pass the `until` they
+   * just stamped); {@link rebaseRateLimitDeadlineOnLateResume} is the only other one, for a late resume.
+   * `until` null = no park to protect (no floor). Returns the stored deadline.
    */
   armRateLimitDeadline(id: string, candidate: string, until: string | null, graceMs: number): string | null {
     const row = this.db.prepare("SELECT rate_limit_deadline FROM sessions WHERE id = ?").get(id) as { rate_limit_deadline: string | null } | undefined;
@@ -8567,6 +8568,22 @@ export class Db {
     this.db.prepare("UPDATE sessions SET rate_limit_deadline = ? WHERE id = ?").run(next, id);
     this.notifySessionChanged(id);
     return next; // the STORED (clamped) deadline, for the caller's audit event
+  }
+  /**
+   * The SECOND (and only other) writer of a non-null deadline. Called ONLY from RateLimitWatcher's
+   * late-resume path: the first post-reset tick arrived after the deadline had already passed, so the
+   * resumed turn would be bailed by the recovering branch on the next tick. Gives it a fresh recovery
+   * window: stores max(existing, newDeadline) — it can never SHORTEN a deadline. Returns the stored value
+   * (null for an unknown id).
+   */
+  rebaseRateLimitDeadlineOnLateResume(id: string, newDeadline: string): string | null {
+    const row = this.db.prepare("SELECT rate_limit_deadline FROM sessions WHERE id = ?").get(id) as { rate_limit_deadline: string | null } | undefined;
+    if (!row) return null;
+    const existingMs = row.rate_limit_deadline ? new Date(row.rate_limit_deadline).getTime() : NaN;
+    const next = Number.isFinite(existingMs) && existingMs > new Date(newDeadline).getTime() ? row.rate_limit_deadline! : newDeadline;
+    this.db.prepare("UPDATE sessions SET rate_limit_deadline = ? WHERE id = ?").run(next, id);
+    this.notifySessionChanged(id);
+    return next;
   }
   /** Clear the episode deadline — on recovery (success) or after bailing. */
   clearRateLimitDeadline(id: string): void {

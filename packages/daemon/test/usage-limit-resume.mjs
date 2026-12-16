@@ -119,8 +119,11 @@ function seed(e, id, o = {}) {
 {
   const e = makeEnv();
   const now = new Date();
-  // production-reachable overdue park: until is a full grace (30min) older than the deadline, so the clamp leaves it alone
-  seed(e, "bail", { until: new Date(now.getTime() - 31 * 60_000).toISOString(), deadline: new Date(now.getTime() - 1000).toISOString() });
+  // Backstop shape: reset still AHEAD and the deadline already passed (a legacy row armed before the until+grace floor).
+  // A park whose reset has passed now RESUMES instead (rate-limit-watcher-late-resume.mjs).
+  const bailDeadline = new Date(now.getTime() - 1000).toISOString();
+  seed(e, "bail", { until: new Date(now.getTime() + 60 * 60_000).toISOString(), deadline: bailDeadline });
+  e.db.db.prepare("UPDATE sessions SET rate_limit_deadline = ? WHERE id = ?").run(bailDeadline, "bail"); // bypass the arm-time floor
   e.watcher.tick(now);
   const s = e.db.getSession("bail");
   check("deadline-bail: past the deadline → NOT resumed", e.resumed.length === 0);

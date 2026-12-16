@@ -43,13 +43,16 @@ export interface RateLimitWatcherDeps {
  * state machine — a tick-based port of the predecessor's in-process wait→retry→still-limited→deadline loop:
  *   - parked & the reset has passed  → RESUME: clear the park (keep the deadline — episode continues),
  *       relax global awareness, re-submit the held turn (re-arms busy; the pending queue drains).
- *   - parked & past the deadline     → BAIL: abandon auto-resume, mark errored (lastError), clear.
+ *       A LATE resume (deadline already passed) first re-bases the deadline to now + deadlineAfterResetMs.
+ *   - parked, reset still ahead & past the deadline → BAIL (backstop: normally unreachable, see tick).
  *   - recovering (resume fired) & idle → SUCCESS: the resumed turn completed without re-capping →
  *       end the episode (clear the deadline). [A re-cap would have re-set the park via the §19c-a
  *       detect path, putting it back in the parked branch.]
  *   - recovering & past the deadline → BAIL (a hung resume).
  * A session that was stopped/killed/exited is NOT live → excluded by the query → never resumed.
  */
+const DEFAULT_TICK_MS = 60_000; // the start() fallback cadence
+
 export class RateLimitWatcher {
   private timer: ReturnType<typeof setInterval> | null = null;
   constructor(private deps: RateLimitWatcherDeps) {}
@@ -61,10 +64,14 @@ export class RateLimitWatcher {
       const deadlinePassed = !!s.rateLimitDeadline && new Date(s.rateLimitDeadline).getTime() <= now.getTime();
 
       if (s.rateLimitedUntil != null) {
-        // Parked: waiting for the reset.
-        if (deadlinePassed) { this.bail(s.id, s.rateLimitDeadline!); continue; }
-        if (new Date(s.rateLimitedUntil).getTime() <= now.getTime()) this.resume(s, now);
-        // else: still before the reset — keep waiting.
+        // Parked: waiting for the reset. The reset is checked FIRST: a first tick that only arrives after
+        // until + grace (daemon down, host asleep, a long stall) finds a park whose limit HAS reset, and
+        // bailing it on a stale deadline would abandon a resumable session.
+        if (new Date(s.rateLimitedUntil).getTime() <= now.getTime()) { this.resume(s, now); continue; }
+        // Still before the reset. A deadline is normally >= until + grace (armRateLimitDeadline), so this
+        // bail is normally unreachable. The reachable shapes are legacy rows armed before that floor, and a
+        // crash between the non-transactional setRateLimitedUntil and armRateLimitDeadline on a re-cap.
+        if (deadlinePassed) this.bail(s.id, s.rateLimitDeadline!);
       } else {
         // Recovering: we already re-submitted; awaiting the turn's outcome.
         if (!s.busy) this.succeed(s.id);          // completed without re-capping → episode over
@@ -83,7 +90,20 @@ export class RateLimitWatcher {
     console.log(`[rate-limit-watcher] ${s.id} resume reset=${s.rateLimitedUntil}`);
     // Compare-and-clear: another session's later reset / newer hit must survive THIS resume (the global
     // spawn gate stays shut). Read A's own cap instant BEFORE any breaker state changes below.
-    const recencyWindowMs = resolveConfig(undefined, this.deps.db.getPlatformConfig()).platform.rateLimit.recencyWindowMs;
+    const rlCfg = resolveConfig(undefined, this.deps.db.getPlatformConfig()).platform.rateLimit;
+    // LATE resume: the remaining recovery window (deadline - now) is below one grace minus one watcher tick
+    // (an on-time resume lags the reset by at most one tick, so it keeps nearly the whole grace). Then the
+    // resumed turn would be bailed while busy within a tick or two of resuming, so give it its own
+    // window. On-time resumes keep the deadline untouched. A genuinely hung resumed turn still bails once
+    // the (one-shot, max()-only) re-based window ends.
+    const deadlineMs = s.rateLimitDeadline ? new Date(s.rateLimitDeadline).getTime() : NaN;
+    const tickMs = this.deps.intervalMs ?? DEFAULT_TICK_MS;
+    const lateThresholdMs = Math.max(rlCfg.deadlineAfterResetMs - tickMs, 1);
+    const late = Number.isFinite(deadlineMs) && deadlineMs - tickNow.getTime() < lateThresholdMs;
+    const storedDeadline = late
+      ? this.deps.db.rebaseRateLimitDeadlineOnLateResume(s.id, new Date(tickNow.getTime() + rlCfg.deadlineAfterResetMs).toISOString())
+      : s.rateLimitDeadline;
+    const recencyWindowMs = rlCfg.recencyWindowMs;
     const usageClear = clearClaudeRateLimitIfResolved(tickNow, this.deps.db.getRateLimitLoopBreakerState(s.id)?.lastCapAt, recencyWindowMs);
     if (!usageClear.cleared && usageClear.reason !== "no-record") {
       // eslint-disable-next-line no-console
@@ -96,7 +116,7 @@ export class RateLimitWatcher {
     // Card dfef375f round 2 item 2: stamp the ACTUAL resume instant — stepLoopBreaker's own "quick
     // re-cap" streak reads this to decide whether the NEXT cap (if any) landed suspiciously soon after.
     this.deps.db.recordRateLimitResume(s.id, now);
-    this.deps.db.appendEvent({ id: randomUUID(), ts: now, managerSessionId: s.id, kind: "rate_limit_resumed" });
+    this.deps.db.appendEvent({ id: randomUUID(), ts: now, managerSessionId: s.id, kind: "rate_limit_resumed", detail: { late, deadline: storedDeadline ?? null } });
     if (usageClear.cleared) {
       this.deps.db.appendEvent({ id: randomUUID(), ts: now, managerSessionId: s.id, kind: "usage_latch_cleared", detail: { actor: "watcher" } });
     }
@@ -133,7 +153,7 @@ export class RateLimitWatcher {
   }
 
   start(): void {
-    this.timer = setInterval(() => { try { this.tick(); } catch { /* never let a bad tick kill the loop */ } }, this.deps.intervalMs ?? 60_000);
+    this.timer = setInterval(() => { try { this.tick(); } catch { /* never let a bad tick kill the loop */ } }, this.deps.intervalMs ?? DEFAULT_TICK_MS);
   }
 
   stop(): void {

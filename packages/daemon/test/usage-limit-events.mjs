@@ -141,7 +141,11 @@ requireHermeticEnv();
     const e = makeEnv();
     const now = new Date();
     const deadline = new Date(now.getTime() - 1000).toISOString();
-    seed(e, "bail", { until: new Date(now.getTime() - 31 * 60_000).toISOString(), deadline, parentSessionId: "mgr-t3" });
+    // Reset still AHEAD + deadline passed (the legacy-row backstop): a park whose reset has already passed
+    // now RESUMES instead (rate-limit-watcher-late-resume.mjs), so the bail fixture needs a future until.
+    seed(e, "bail", { until: new Date(now.getTime() + 60 * 60_000).toISOString(), deadline, parentSessionId: "mgr-t3" });
+    // armRateLimitDeadline floors the deadline at until + grace, so write the legacy (pre-floor) row directly.
+    e.db.db.prepare("UPDATE sessions SET rate_limit_deadline = ? WHERE id = ?").run(deadline, "bail");
     e.watcher.tick(now);
     const s = e.db.getSession("bail");
     check("T3 bail: park + deadline actually cleared before we read the trail", s.rateLimitedUntil === null && s.rateLimitDeadline === null);
