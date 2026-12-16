@@ -253,6 +253,27 @@ try {
     check("(8d) the successor receives them in order", JSON.stringify(host.getPending(newId)) === JSON.stringify(["carry 1", "carry 2", "carry newer"]));
   }
 
+  // ===================== (8f) a throwing replay never loses the entries that queued during the park =====================
+  {
+    const id = `throwing-${randomUUID()}`;
+    host.spawn({
+      sessionId: id, cwd, permission: { allow: [], startupModeCycles: 0 }, geometry: { cols: 120, rows: 40 },
+      resumeId: null, role: undefined, browserTesting: false, documentConversion: false, capabilities: [], restrictedTools: false, skills: null,
+    });
+    ready(id);
+    host.enqueueStdin(id, "PRIMER_TURN", "system");
+    host.deliverHook(id, { hook_event_name: "StopFailure", error: "rate_limit" }); // parked: drain suppressed, lastPrompt set
+    host.stashParkedRestartPending(id, [{ text: "stash a" }]);
+    host.enqueueStdin(id, "queued during the park", "system");
+    check("(8f) premise: the newer entry is held", host.getPending(id).length === 1);
+    host.submit = () => { throw new Error("boom: the replay submit failed"); }; // instance override; the class is untouched
+    let threw = false;
+    try { quiet(() => host.resumeAfterRateLimit(id)); } catch { threw = true; }
+    delete host.submit;
+    check("(8f) premise: the replay did throw", threw);
+    check("(8f) the newer entry was restored, not lost", host.getPending(id).includes("queued during the park"));
+  }
+
   // ===================== (8e) the exit-site clear, with stop() out of the picture =====================
   {
     const id = mkSession("exiting", { parked: true });

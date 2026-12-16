@@ -16050,6 +16050,9 @@ export class PtyHost {
     // @decision 4508e750 — with a restart-carried stash, set aside what queued DURING the park: the replay/note below
     // would otherwise drain it first, ahead of the older stash. Restored at the tail once the stash is replayed.
     const heldNewer = live.parkedRestartPending ? live.pending.splice(0) : [];
+    // @decision 4508e750 — the restore below is in a `finally`: a throw from the replay or the note must never lose the set-aside entries.
+    // (The try body is deliberately not re-indented, to keep this diff reviewable.)
+    try {
     // Replay the killed turn WITH its original route (lastPromptRoute) so a rate-limited companion inbound
     // still replies to the channel it came from after the reset (§19c-b + companion route routing). Also
     // replay its lastPromptOwnerText so Primitive A's attestation survives the kill-and-resume too, and its
@@ -16104,7 +16107,9 @@ export class PtyHost {
         }
       });
     }
-    live.pending.push(...heldNewer);
+    } finally {
+      live.pending.push(...heldNewer);
+    }
     return true;
   }
 
