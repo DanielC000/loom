@@ -185,6 +185,87 @@ try {
   ready(rq);
   quiet(() => host.resumeAfterRateLimit(rq));
   check("(6) and replayed on resume", host.getPending(rq)[0] === "requester entry");
+
+  // ===================== (8a) the submit(lastPrompt) branch is followed by the stash =====================
+  {
+    const id = `withprompt-${randomUUID()}`;
+    host.spawn({
+      sessionId: id, cwd, permission: { allow: [], startupModeCycles: 0 }, geometry: { cols: 120, rows: 40 },
+      resumeId: null, role: undefined, browserTesting: false, documentConversion: false, capabilities: [], restrictedTools: false, skills: null,
+    });
+    ready(id);
+    if (!host.enqueueStdin(id, "PRIMER_TURN", "system").delivered) throw new Error("primer did not submit");
+    host.deliverHook(id, { hook_event_name: "StopFailure", error: "rate_limit" });
+    host.stashParkedRestartPending(id, [{ text: "after-replay 1" }, { text: "after-replay 2" }]);
+    quiet(() => host.resumeAfterRateLimit(id));
+    check("(8a) the killed turn is replayed via submit (lastPrompt kept, busy), no note", host.live.get(id).lastPrompt === "PRIMER_TURN" && host.isBusy(id) === true);
+    check("(8a) the stash is queued behind it, in order", JSON.stringify(host.getPending(id)) === JSON.stringify(["after-replay 1", "after-replay 2"]));
+  }
+
+  // ===================== (8b/8c) newer pending drains AFTER the stash; bail -> snapshot -> boot keeps it =====================
+  const pb = mkSession("parkedB", { parked: true });
+  const intentB = {
+    reason: "deploy", managerSessionId: req, requestedAt: now,
+    resume: [req, pb].map((sessionId) => ({ sessionId, role: null, parentSessionId: null })),
+    pending: { [pb]: ["old 1", "old 2"] }, pendingMintedAt: { [pb]: { 1: MINTED } },
+  };
+  boot(intentB);
+  ready(pb);
+  const lb = host.live.get(pb);
+  lb.rateLimited = true; // the pty's own park flag (a real park sets it); lets a NEWER entry queue instead of draining
+  host.enqueueStdin(pb, "newer than the stash", "system");
+  check("(8b) premise: the newer entry is held in pending, the stash is separate", host.getPending(pb).length === 1 && lb.parkedRestartPending?.length === 2);
+  // (8c) bail (no flag change) -> a daemon_restart snapshot -> the next boot
+  quiet(() => bailRateLimitEpisode(db, host, pb, "abandoned", { reason: "watcher_deadline" }));
+  const snap = host.getPersistablePendingSnapshot(pb);
+  check("(8c) the snapshot carries the stash AHEAD of pending", JSON.stringify(snap.texts) === JSON.stringify(["old 1", "old 2", "newer than the stash"]));
+  check("(8c) the snapshot keeps mintedAt aligned to the stash entry's new index", snap.mintedAt[1] === MINTED && snap.mintedAt[0] === undefined);
+  const pbParked = mkSession("parkedB2", { parked: true });
+  boot({
+    reason: "deploy", managerSessionId: req, requestedAt: now,
+    resume: [req, pbParked].map((sessionId) => ({ sessionId, role: null, parentSessionId: null })),
+    pending: { [pbParked]: snap.texts }, pendingMintedAt: { [pbParked]: snap.mintedAt },
+  });
+  check("(8c) the second boot stashes every snapshotted entry again", host.live.get(pbParked).parkedRestartPending?.length === 3);
+  lb.rateLimited = false;
+  quiet(() => host.resumeAfterRateLimit(pb));
+  check("(8b) after the resume the stash drains BEFORE the entry that arrived during the park",
+    JSON.stringify(host.getPending(pb)) === JSON.stringify(["old 1", "old 2", "newer than the stash"]));
+
+  // ===================== (8d) a recycle carries the stash, ahead of the flushed pending =====================
+  {
+    const oldId = mkSession("recycleOld", { parked: true });
+    const newId = mkSession("recycleNew");
+    boot({
+      reason: "deploy", managerSessionId: req, requestedAt: now,
+      resume: [req, oldId].map((sessionId) => ({ sessionId, role: null, parentSessionId: null })),
+      pending: { [oldId]: ["carry 1", "carry 2"] },
+    });
+    ready(oldId);
+    host.live.get(oldId).rateLimited = true;
+    host.enqueueStdin(oldId, "carry newer", "system");
+    spawnResumed(newId);
+    const flushed = host.flushPending(oldId);
+    check("(8d) flushPending hands the stash back first, as agent-kind system entries",
+      flushed.map((m) => m.text).join("|") === "carry 1|carry 2|carry newer" && flushed.slice(0, 2).every((m) => m.kind === "agent" && m.source === "system"));
+    check("(8d) flushing consumes the stash", host.live.get(oldId).parkedRestartPending === undefined);
+    quiet(() => sessions.carryPendingToSuccessor(oldId, newId, flushed, []));
+    check("(8d) the successor receives them in order", JSON.stringify(host.getPending(newId)) === JSON.stringify(["carry 1", "carry 2", "carry newer"]));
+  }
+
+  // ===================== (8e) the exit-site clear, with stop() out of the picture =====================
+  {
+    const id = mkSession("exiting", { parked: true });
+    boot({
+      reason: "deploy", managerSessionId: req, requestedAt: now,
+      resume: [req, id].map((sessionId) => ({ sessionId, role: null, parentSessionId: null })),
+      pending: { [id]: ["dies with the pty"] },
+    });
+    const l = host.live.get(id);
+    check("(8e) premise: stashed on a live pty", l.alive === true && l.parkedRestartPending?.length === 1);
+    quiet(() => l.pty.kill()); // the fake pty's exit callback: the real onExit cleanup, never stop()
+    check("(8e) the pty's exit cleared the stash", l.alive === false && l.parkedRestartPending === undefined);
+  }
 } finally {
   try { db.close(); } catch { /* ignore */ }
   cleanupPathSync(tmpHome);

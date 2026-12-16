@@ -3353,6 +3353,8 @@ export type QueuedMessage = { id: string; text: string; source: QueueSource; onD
  * member here; every `kind:"warning"` entry is either sanitized or logged, never dropped on shape alone.
  * A caller that only checked `delivered:false` could conflate "dropped" with "queued".
  */
+/** One non-durable pending entry a rate-limit-parked session carried across a `daemon_restart` (see `Live.parkedRestartPending`). */
+export type ParkedRestartEntry = { text: string; giveUpHeldUntil?: number; mintedAtWallClock?: number };
 export type EnqueueDeliveryReason = "session-dead" | "held" | "shell-terminal" | "modal-held" | "parked";
 /**
  * `enqueueStdin`'s full return shape. `delivered` NEVER changes meaning — callers and tests read it
@@ -3800,7 +3802,7 @@ interface Live {
   /** @decision 4508e750 — the non-durable pending a parked session carried across a `daemon_restart`, held
    *  here (NOT in `pending`, which would drain into the capped account) until `resumeAfterRateLimit`. Lives
    *  and dies with this Live: cleared on stop and on exit, never re-keyed by session id. */
-  parkedRestartPending?: Array<{ text: string; giveUpHeldUntil?: number; mintedAtWallClock?: number }>;
+  parkedRestartPending?: ParkedRestartEntry[];
   // @decision 2521bf51 — closes a race between a human's own Enter and the queue drain: never drain on
   // local composer byte-counting alone right after an Enter — the human's turn may not have genuinely
   // started yet (UserPromptSubmit hasn't fired), and draining early races the composer.
@@ -12902,7 +12904,15 @@ export class PtyHost {
     const texts: string[] = [];
     const holds: Record<number, number> = {};
     const mintedAt: Record<number, number> = {};
-    for (const m of this.findAnyLive(sessionId)?.pending ?? []) {
+    const snapLive = this.findAnyLive(sessionId);
+    // @decision 4508e750 — a parked session's restart-carried stash is OLDER than `pending`: it goes first, or a
+    // second restart (bail, then daemon_restart) would drop it.
+    for (const c of (snapLive as Live | undefined)?.parkedRestartPending ?? []) {
+      if (c.giveUpHeldUntil !== undefined && c.giveUpHeldUntil > Date.now()) holds[texts.length] = c.giveUpHeldUntil;
+      if (c.mintedAtWallClock !== undefined) mintedAt[texts.length] = c.mintedAtWallClock;
+      texts.push(c.text);
+    }
+    for (const m of snapLive?.pending ?? []) {
       if (m.onDeliver) continue;
       if (this.isGiveUpHeld(m)) holds[texts.length] = m.giveUpHeldUntil!;
       if (m.mintedAtWallClock !== undefined) mintedAt[texts.length] = m.mintedAtWallClock;
@@ -13028,7 +13038,17 @@ export class PtyHost {
     const live = this.findAnyLive(sessionId);
     if (!live?.alive) return [];
     if ("composerLen" in live) live.humanDraftBlockedSince = null; // nothing queued, so nothing is being held (claude only)
-    return live.pending.splice(0); // empty the queue in place AND hand the removed entries (with onDeliver) back
+    const flushed = live.pending.splice(0); // empty the queue in place AND hand the removed entries (with onDeliver) back
+    // @decision 4508e750 — a parked session's restart-carried stash is part of its queue: hand it back FIRST (it is older),
+    // so a recycle/upgrade carry and a redirect supersede see it exactly like a held entry.
+    const stash = (live as Live).parkedRestartPending;
+    if (!stash) return flushed;
+    (live as Live).parkedRestartPending = undefined;
+    const asQueued = stash.map((c): QueuedMessage => ({
+      id: randomUUID(), logicalId: randomUUID(), text: c.text, source: "system", kind: "agent", senderId: null,
+      giveUpHeldUntil: c.giveUpHeldUntil, mintedAtWallClock: c.mintedAtWallClock,
+    }));
+    return [...asQueued, ...flushed];
   }
 
   /**
@@ -16027,6 +16047,9 @@ export class PtyHost {
     // UNPARK: drop the suppress flag FIRST so the re-submitted turn (and the post-resume Stop drain of the
     // held queue) can proceed. submit() re-arms busy, so the reconcile drain stays no-op until that turn ends.
     live.rateLimited = false;
+    // @decision 4508e750 — with a restart-carried stash, set aside what queued DURING the park: the replay/note below
+    // would otherwise drain it first, ahead of the older stash. Restored at the tail once the stash is replayed.
+    const heldNewer = live.parkedRestartPending ? live.pending.splice(0) : [];
     // Replay the killed turn WITH its original route (lastPromptRoute) so a rate-limited companion inbound
     // still replies to the channel it came from after the reset (§19c-b + companion route routing). Also
     // replay its lastPromptOwnerText so Primitive A's attestation survives the kill-and-resume too, and its
@@ -16062,13 +16085,18 @@ export class PtyHost {
       console.log(`[rate-limit-resume] ${sessionId} no-lastPrompt note-submitted`);
       this.enqueueStdin(sessionId, RATE_LIMIT_NO_REPLAY_NOTE, "system", undefined, undefined, "warning");
     }
-    // @decision 4508e750 — LAST: after the replay/note above, so the restart-carried pending drains behind
-    // the turn that resumes the work. Taken-and-cleared first so a second resume can never replay it twice.
+    // @decision 4508e750 — AFTER the replay/note above, but AHEAD of anything queued during the park (older first).
+    // Taken-and-cleared first so a second resume can never replay it twice.
     const carried = live.parkedRestartPending;
     live.parkedRestartPending = undefined;
     if (carried) {
+      // The newer entries were set aside before the replay/note (see the top of this method) and go back at the tail.
       carried.forEach((c, i) => {
         try {
+          if (c.giveUpHeldUntil !== undefined) {
+            // eslint-disable-next-line no-console
+            console.log(`[rate-limit-resume] ${sessionId} restoring a give-up hold onto a replayed entry (~${Math.max(0, c.giveUpHeldUntil - Date.now())}ms remaining)`);
+          }
           this.enqueueStdin(sessionId, c.text, "system", undefined, undefined, "agent", undefined, undefined, undefined, undefined, { giveUpHeldUntil: c.giveUpHeldUntil, mintedAtWallClock: c.mintedAtWallClock });
         } catch (e) {
           // eslint-disable-next-line no-console
@@ -16076,6 +16104,7 @@ export class PtyHost {
         }
       });
     }
+    live.pending.push(...heldNewer);
     return true;
   }
 
@@ -16084,7 +16113,7 @@ export class PtyHost {
    *
    * Replayed by `resumeAfterRateLimit`. Returns false (nothing held) for a session with no live pty.
    */
-  stashParkedRestartPending(sessionId: string, entries: Array<{ text: string; giveUpHeldUntil?: number; mintedAtWallClock?: number }>): boolean {
+  stashParkedRestartPending(sessionId: string, entries: ParkedRestartEntry[]): boolean {
     const live = this.live.get(sessionId);
     if (!live?.alive || live.kind === "shell") return false;
     live.parkedRestartPending = entries.length > 0 ? entries.slice() : undefined;
