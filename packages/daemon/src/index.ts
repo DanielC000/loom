@@ -5,7 +5,7 @@ import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { resolveConfig, resolveCodescapeIntegrationPath, resolveCodescapeMemoryCeilingMb } from "@loom/shared";
 import { ensureDirs, PORT, LOOM_HOME, LOOM_HOME_RAW, LOGS_DIR, LOOPBACK_SECRET_PATH, isUsagePollerSuppressed } from "./paths.js";
-import { runEarlyBootPrechecks } from "./boot-precheck.js";
+import { runEarlyBootPrechecks, recheckHomeAfterLock } from "./boot-precheck.js";
 import { installCrashHandlers, installEpipeTolerantStdio, hadCrashLogAtBoot as computeHadCrashLogAtBoot } from "./crashlog.js";
 import { writeShutdownMarker, readAndClearShutdownMarker } from "./shutdown-marker.js";
 import { HANDLED_SIGNALS, makeBootShutdownStub } from "./boot-shutdown-stub.js";
@@ -131,6 +131,12 @@ async function main(): Promise<void> {
     process.stderr.write(`${(err as Error).message}\n`);
     process.exit(1);
   }
+  // @decision b731a933 — re-run the real-home refusal now the claim is held; keep it synchronous and ahead of every write.
+  //
+  // Residuals: the claim writes nothing into the home; a swapped boot holds the REAL home's endpoint key until this
+  // releases it; a swap AFTER this check (ensureDirs, backup, new Db) still opens the REAL loom.db with no lock collision,
+  // even while the live daemon is up (pre-existing, follow-up card 36d9306f). Not a sandbox.
+  recheckHomeAfterLock(homeLock, LOOM_HOME_RAW, LOOM_HOME);
   // Top-level fatal-exit crash handler FIRST — so an uncaught exception / unhandled rejection / stray
   // non-zero exit at any point past here leaves a diagnosable crashlog under .loom (a real crash once
   // left no log signature at all). Idempotent + fail-safe; never throws.
