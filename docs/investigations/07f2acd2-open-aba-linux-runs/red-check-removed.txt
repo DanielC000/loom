@@ -1,0 +1,14 @@
+PASS  (1) CONTROL: the path-only assertion PASSES an open that landed on the real home (the ABA is invisible to it)
+PASS  (1) CONTROL: ...and the REAL loom.db was migrated through it (the harm is real)
+FAIL  (2) the handle check refuses the ABA through the injected exit(1)
+FAIL  (2) ...naming the stage and the opened database's directory
+FAIL  (2) ...and the REAL loom.db table list and bytes are unchanged
+[db-backup] snapshot (boot) -> /tmp/loom-aba-tkNzck/a/.loom/backups/loom-2026-12-16T23-02-05.283Z.db
+PASS  (3) CONTROL: with a path-only guard the backup SNAPSHOTS the real home's DB
+[db-backup] snapshot (boot) -> /tmp/loom-aba-f8LPWd/a/.loom/backups/loom-2026-12-16T23-02-05.293Z.db
+FAIL  (3) with the handle the second guard ran and refused (takeBackup swallows the injected throw: null)
+FAIL  (3) ...and no snapshot was written
+PASS  (4) nothing swapped: the handle check passes and the Db opens and migrates
+FAIL  (5) an opened handle with an empty stored file name is refused (fail closed)
+FAIL  (6) a symlinked loom.db leaf is refused (SQLite stores the leaf-resolved path)
+FAIL  (6) ...with the remedy hint naming the whole LOOM_HOME
