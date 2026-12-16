@@ -78,6 +78,10 @@ function seed(e, id, o = {}) {
   const now = new Date();
   const deadline = new Date(now.getTime() + 60 * 60_000).toISOString();
   seed(e, "due", { until: new Date(now.getTime() - 1000).toISOString(), deadline });
+  // The resume's compare-and-clear is fail-closed: a no-reset record is dropped only when its hit is not
+  // newer than THIS session's own cap instant. handleRateLimitedCap always records that (lastCapAt) in
+  // production; this hand-seeded park must too, or the record is (correctly) kept as "park-instant-unknown".
+  e.db.setRateLimitLoopBreakerState("due", new Date().toISOString(), 0);
   e.watcher.tick(now);
   const s = e.db.getSession("due");
   check("resume: due parked session → resumeAfterRateLimit called", e.resumed.length === 1 && e.resumed[0] === "due");

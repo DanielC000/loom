@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { Db } from "../db.js";
 import type { Session } from "@loom/shared";
-import { clearClaudeRateLimit } from "./usage-awareness.js";
+import { clearClaudeRateLimitIfResolved } from "./usage-awareness.js";
 import { bailRateLimitEpisode, type RateLimitBailPty } from "./rate-limit-bail.js";
 
 /** The slice of PtyHost the watcher needs (injectable so the tick logic unit-tests with a stub). */
@@ -62,7 +62,7 @@ export class RateLimitWatcher {
       if (s.rateLimitedUntil != null) {
         // Parked: waiting for the reset.
         if (deadlinePassed) { this.bail(s.id, s.rateLimitDeadline!); continue; }
-        if (new Date(s.rateLimitedUntil).getTime() <= now.getTime()) this.resume(s);
+        if (new Date(s.rateLimitedUntil).getTime() <= now.getTime()) this.resume(s, now);
         // else: still before the reset — keep waiting.
       } else {
         // Recovering: we already re-submitted; awaiting the turn's outcome.
@@ -72,7 +72,7 @@ export class RateLimitWatcher {
     }
   }
 
-  private resume(s: Session): void {
+  private resume(s: Session, tickNow: Date): void {
     // Clear the park but KEEP the deadline (the episode continues until success/bail). lastError is
     // cleared (we're actively resuming, not waiting). Relax global awareness so the queue proceeds.
     this.deps.db.setRateLimitedUntil(s.id, null, null);
@@ -80,7 +80,13 @@ export class RateLimitWatcher {
     // only, never any message text.
     // eslint-disable-next-line no-console
     console.log(`[rate-limit-watcher] ${s.id} resume reset=${s.rateLimitedUntil}`);
-    clearClaudeRateLimit();
+    // Compare-and-clear: another session's later reset / newer hit must survive THIS resume (the global
+    // spawn gate stays shut). Read A's own cap instant BEFORE any breaker state changes below.
+    const usageClear = clearClaudeRateLimitIfResolved(tickNow, this.deps.db.getRateLimitLoopBreakerState(s.id)?.lastCapAt);
+    if (!usageClear.cleared && usageClear.reason !== "no-record") {
+      // eslint-disable-next-line no-console
+      console.log(`[rate-limit-watcher] ${s.id} kept-usage-record reason=${usageClear.reason}`);
+    }
     this.deps.pty.resumeAfterRateLimit(s.id);
     // card 33d5aef1: durable twins of the transition above — the resume-at column that just carried this
     // information is about to be nulled by a re-cap or the eventual succeed/bail, so record it now.
@@ -89,7 +95,9 @@ export class RateLimitWatcher {
     // re-cap" streak reads this to decide whether the NEXT cap (if any) landed suspiciously soon after.
     this.deps.db.recordRateLimitResume(s.id, now);
     this.deps.db.appendEvent({ id: randomUUID(), ts: now, managerSessionId: s.id, kind: "rate_limit_resumed" });
-    this.deps.db.appendEvent({ id: randomUUID(), ts: now, managerSessionId: s.id, kind: "usage_latch_cleared", detail: { actor: "watcher" } });
+    if (usageClear.cleared) {
+      this.deps.db.appendEvent({ id: randomUUID(), ts: now, managerSessionId: s.id, kind: "usage_latch_cleared", detail: { actor: "watcher" } });
+    }
     // card 902d089f: this resume is a genuine limit-clear for s itself — if s is a MANAGER, its own
     // cap-queue may hold an entry that maybeDrainCapQueue requeued on the very UsageLimitError this
     // park came from (worker_spawn parks its own manager on the same usage-limit machinery this watcher

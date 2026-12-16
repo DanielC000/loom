@@ -50,7 +50,7 @@ export function handleRateLimitedCap(
 
   // Card dfef375f round 2 item 4: GLOBAL awareness arms on EVERY cap, bail included — a bailed episode
   // must not leave the Scheduler/worker_spawn gate blind to a still-capped account.
-  recordClaudeRateLimit(decision.globalResetsAtSeconds);
+  recordClaudeRateLimit(decision.globalResetsAtSeconds, now);
   // card 33d5aef1: the durable twin of the (re)arm itself — the file above is overwritten silently on
   // every hit, so without this event nothing records that the global cross-session latch was touched.
   db.appendEvent({

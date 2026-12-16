@@ -30,10 +30,10 @@ export function readClaudeUsageState(): ClaudeUsageState {
 }
 
 /** Record a rate-limit hit now (atomic write). resetsAtSeconds is stored as lastResetsAt when known. */
-export function recordClaudeRateLimit(resetsAtSeconds?: number): void {
+export function recordClaudeRateLimit(resetsAtSeconds?: number, now: Date = new Date()): void {
   const next: ClaudeUsageState = {
     ...readClaudeUsageState(),
-    lastRateLimitAt: new Date().toISOString(),
+    lastRateLimitAt: now.toISOString(),
     ...(typeof resetsAtSeconds === "number" && Number.isFinite(resetsAtSeconds)
       ? { lastResetsAt: new Date(resetsAtSeconds * 1000).toISOString() }
       : {}),
@@ -56,6 +56,59 @@ export function clearClaudeRateLimit(): void {
   for (const f of [STATE_PATH, `${STATE_PATH}.tmp`]) {
     try { fs.rmSync(f, { force: true }); } catch { /* best-effort */ }
   }
+}
+
+/**
+ * How far past a session's own cap instant (`lastCapAt`) the record's `lastRateLimitAt` may sit and still
+ * be read as THAT session's own hit. `handleRateLimitedCap` stamps both `lastCapAt` and the record with
+ * the SAME injected `now`, so the session's own hit is identical to its cap instant; the slack only
+ * absorbs residual skew (e.g. a record written by an older daemon). At or inside the slack = own hit
+ * (cleared); beyond it = another session's later hit (kept).
+ */
+export const OWN_HIT_SLACK_MS = 5_000;
+
+export type UsageRecordClearReason =
+  | "no-record" | "reset-passed" | "hit-not-newer"
+  | "reset-in-future" | "newer-hit" | "unparseable" | "park-instant-unknown";
+
+/**
+ * Compare-and-clear for the RESUME path (RateLimitWatcher): drop the global record only on a positive
+ * proof that it is no longer holding anything beyond the park being resumed; otherwise KEEP it
+ * (fail closed — a wrongly kept record is a visible, human-clearable hold; a wrongly cleared one sends
+ * spawns into a capped account).
+ *  - a parseable `lastResetsAt` at or before `now` → cleared; after `now` → kept (another session's later
+ *    reset, e.g. a weekly cap, survives this session's 5h resume);
+ *  - no `lastResetsAt`: cleared only when `lastRateLimitAt` is not newer than `parkedCapAt` (this
+ *    session's own cap instant) plus {@link OWN_HIT_SLACK_MS}; a newer hit is another session's → kept;
+ *  - any unparseable field, or an unknown `parkedCapAt` with no reset → kept.
+ * The HUMAN clear routes keep using the unconditional {@link clearClaudeRateLimit}.
+ * Known writer-side residuals are tracked in card db96cfe2.
+ * `reason` is a bounded enum, safe to log.
+ */
+export function clearClaudeRateLimitIfResolved(
+  now: Date, parkedCapAt: string | null | undefined,
+): { cleared: boolean; reason: UsageRecordClearReason } {
+  const clear = (reason: UsageRecordClearReason) => { clearClaudeRateLimit(); return { cleared: true, reason }; };
+  const keep = (reason: UsageRecordClearReason) => ({ cleared: false, reason });
+  if (!fs.existsSync(STATE_PATH)) return { cleared: false, reason: "no-record" };
+  let state: ClaudeUsageState;
+  try {
+    const parsed: unknown = JSON.parse(fs.readFileSync(STATE_PATH, "utf-8"));
+    if (!parsed || typeof parsed !== "object") return keep("unparseable");
+    state = parsed as ClaudeUsageState;
+  } catch {
+    return keep("unparseable");
+  }
+  if (state.lastResetsAt !== undefined) {
+    const resetMs = typeof state.lastResetsAt === "string" ? new Date(state.lastResetsAt).getTime() : NaN;
+    if (!Number.isFinite(resetMs)) return keep("unparseable");
+    return resetMs > now.getTime() ? keep("reset-in-future") : clear("reset-passed");
+  }
+  const hitMs = typeof state.lastRateLimitAt === "string" ? new Date(state.lastRateLimitAt).getTime() : NaN;
+  if (!Number.isFinite(hitMs)) return keep("unparseable");
+  const capMs = parkedCapAt ? new Date(parkedCapAt).getTime() : NaN;
+  if (!Number.isFinite(capMs)) return keep("park-instant-unknown");
+  return hitMs > capMs + OWN_HIT_SLACK_MS ? keep("newer-hit") : clear("hit-not-newer");
 }
 
 /** The expected reset instant if known AND still in the future, else undefined. */

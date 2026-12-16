@@ -48,6 +48,7 @@ requireHermeticEnv();
 {
   const { Db } = await import("../dist/db.js");
   const { RateLimitWatcher } = await import("../dist/orchestration/rate-limit-watcher.js");
+  const { recordClaudeRateLimit, clearClaudeRateLimit } = await import("../dist/orchestration/usage-awareness.js");
 
   function makeEnv() {
     const dbFile = path.join(os.tmpdir(), `loom-rlevents-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.db`);
@@ -88,12 +89,31 @@ requireHermeticEnv();
     const now = new Date();
     const deadline = new Date(now.getTime() + 60 * 60_000).toISOString();
     seed(e, "due", { until: new Date(now.getTime() - 1000).toISOString(), deadline });
+    // Changed for the conditional usage_latch_cleared (compare-and-clear): the event now means "the record
+    // was armed AND actually removed", so this case must ARM the record (this session's own hit, with its
+    // own cap instant recorded as production's handleRateLimitedCap does) — it used to be emitted with no
+    // record at all, which is exactly the fabricated event the conditional emit removes.
+    recordClaudeRateLimit(undefined, now);
+    e.db.setRateLimitLoopBreakerState("due", now.toISOString(), 0);
     e.watcher.tick(now);
     check("T1 resume: park actually cleared before we read the trail", e.db.getSession("due").rateLimitedUntil === null);
     const resumed = eventsFor(e, "due", "rate_limit_resumed");
     check("T1 resume: rate_limit_resumed recorded exactly once", resumed.total === 1);
     const latch = eventsFor(e, "due", "usage_latch_cleared");
     check("T1 resume: usage_latch_cleared recorded, attributed to the watcher", latch.total === 1 && latch.items[0]?.detail?.actor === "watcher");
+    cleanupEnv(e);
+  }
+
+  // T1b — NEW (compare-and-clear): a resume with NO record armed still resumes, but emits ZERO
+  // usage_latch_cleared (nothing was cleared; T1 above is the positive control that the event CAN fire).
+  {
+    clearClaudeRateLimit();
+    const e = makeEnv();
+    const now = new Date();
+    seed(e, "due-norecord", { until: new Date(now.getTime() - 1000).toISOString(), deadline: new Date(now.getTime() + 60 * 60_000).toISOString() });
+    e.watcher.tick(now);
+    check("T1b resume without a record: still resumed (park cleared)", e.db.getSession("due-norecord").rateLimitedUntil === null);
+    check("T1b resume without a record: ZERO usage_latch_cleared (nothing to clear)", eventsFor(e, "due-norecord", "usage_latch_cleared").total === 0);
     cleanupEnv(e);
   }
 
