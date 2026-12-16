@@ -79,7 +79,7 @@ import { resolveCurrentPlanBlock, neutraliseLoomFrames } from "./current-plan.js
 import type { OrchestrationControl } from "../orchestration/control.js";
 import type { CodescapeSupervisor } from "../codescape/supervisor.js";
 import { resolveCodescapeLastIngested } from "../codescape/manifest.js";
-import { isLikelyNearClaudeUsageLimit, getClaudeUsageLimitRetryAfter, getClaudeExpectedResetAt, UsageLimitError } from "../orchestration/usage-awareness.js";
+import { isLikelyNearClaudeUsageLimit, getClaudeUsageLimitRetryAfter, UsageLimitError } from "../orchestration/usage-awareness.js";
 import { rateLimitDeadline } from "../orchestration/usage-limit.js";
 import { RESTART_EXIT_CODE, isSupervised, isSupervisorProcessAlive, writeRestartIntent, clearRestartIntent, buildDaemon, resumeSetFromIntent, isNoOpManagerWake, extractCommitShas, announcesDeploy, supervisorScriptChangedSince, supervisorCheckResponseFields, runBuildStep, DIST_IMPORTER_REFIRE_MAX_PATHS, type DistImporterRefireEntry, type LiveRestartOp, type RestartIntent, type RestartResumeEntry, type BuildDeps, type SupervisorLivenessResult, type RequestDaemonRestartResult } from "../orchestration/restart.js";
 import { armHardShutdownWatchdog, GRACEFUL_TEARDOWN_HARD_EXIT_MS } from "../graceful-teardown.js";
@@ -11402,8 +11402,9 @@ export class SessionService {
       // until then); armRateLimitDeadline COALESCEs (a live StopFailure episode's give-up deadline wins).
       // Skip the park if the limit raced to clear (retryAfter undefined) — nothing to wait for.
       if (retryAfter) {
-        const knownReset = getClaudeExpectedResetAt(usageNow);
-        const giveUp = rateLimitDeadline(knownReset ? Math.floor(knownReset.getTime() / 1000) : undefined, usageNow, rl);
+        // The give-up deadline hangs off the SAME instant the park resumes at: a reset-only anchor can sit
+        // before the resume-at (a hit's window outlasting the reset), and the watcher checks the deadline first.
+        const giveUp = rateLimitDeadline(Math.floor(Date.parse(retryAfter) / 1000), usageNow, rl);
         this.db.setRateLimitedUntil(managerSessionId, retryAfter, `usage limit active — worker_spawn deferred; resumes ${retryAfter}`);
         this.db.armRateLimitDeadline(managerSessionId, giveUp);
       }

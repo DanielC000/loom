@@ -51,16 +51,32 @@ export function bindingReset(state: ClaudeUsageState): Date | undefined {
 }
 
 /**
+ * The furthest a reset may sit past the hit that reports it and still be believed: 8 days = the 7-day
+ * weekly cap (the longest real window) + 1 day of skew. A reset beyond it is DROPPED — treated as "no
+ * reset known" so the hit's own recency window still holds the account — never clamped to the ceiling
+ * (that would invent an 8-day hold from a bogus value) and never a reason to reject the whole hit
+ * (that would open the spawn gate on a capped account). Without a ceiling the max-merge below makes a
+ * bogus far-future reset sticky against every later correct one. Fixed, not config-derived: the
+ * `recencyWindowMs` tunable is capped at 24h, far too short a bound for a weekly reset.
+ */
+export const MAX_PLAUSIBLE_RESET_MS = 8 * 24 * 60 * 60_000;
+
+/**
  * Record a rate-limit hit now (atomic write). resetsAtSeconds is stored as lastResetsAt when known.
  * Merge rule: a still-FUTURE existing reset is never shortened — the LATER of existing and new is kept
  * (a no-reset hit keeps it too); a passed or unparseable existing reset is dropped, so the new hit's own
- * recency window governs rather than a stale reset masking it.
+ * recency window governs rather than a stale reset masking it. A new OR existing reset beyond
+ * {@link MAX_PLAUSIBLE_RESET_MS} from `now` is ignored (see there). Returns the reset it stored
+ * (epoch seconds), or undefined when the stored record carries none.
  */
-export function recordClaudeRateLimit(resetsAtSeconds?: number, now: Date = new Date()): void {
-  const prevResetMs = new Date(readClaudeUsageState().lastResetsAt ?? NaN).getTime();
+export function recordClaudeRateLimit(resetsAtSeconds?: number, now: Date = new Date()): number | undefined {
+  const ceilingMs = now.getTime() + MAX_PLAUSIBLE_RESET_MS;
+  const prevRaw = new Date(readClaudeUsageState().lastResetsAt ?? NaN).getTime();
+  const prevResetMs = prevRaw <= ceilingMs ? prevRaw : NaN;
   const existingLive = Number.isFinite(prevResetMs) && prevResetMs > now.getTime();
-  const newResetMs = typeof resetsAtSeconds === "number" && Number.isFinite(resetsAtSeconds)
+  const newRaw = typeof resetsAtSeconds === "number" && Number.isFinite(resetsAtSeconds)
     ? resetsAtSeconds * 1000 : undefined;
+  const newResetMs = newRaw !== undefined && newRaw <= ceilingMs ? newRaw : undefined;
   const mergedResetMs = existingLive
     ? (newResetMs !== undefined ? Math.max(prevResetMs, newResetMs) : prevResetMs)
     : newResetMs;
@@ -77,6 +93,7 @@ export function recordClaudeRateLimit(resetsAtSeconds?: number, now: Date = new 
   } catch {
     // best-effort only — awareness is an optimization, never a correctness gate
   }
+  return next.lastResetsAt ? Math.floor(new Date(next.lastResetsAt).getTime() / 1000) : undefined;
 }
 
 /**
@@ -100,24 +117,28 @@ export const OWN_HIT_SLACK_MS = 5_000;
 
 export type UsageRecordClearReason =
   | "no-record" | "reset-passed" | "hit-not-newer"
-  | "reset-in-future" | "newer-hit" | "unparseable" | "park-instant-unknown";
+  | "reset-in-future" | "window-ahead" | "newer-hit" | "unparseable" | "park-instant-unknown";
 
 /**
  * Compare-and-clear for the RESUME path (RateLimitWatcher): drop the global record only on a positive
  * proof that it is no longer holding anything beyond the park being resumed; otherwise KEEP it
  * (fail closed — a wrongly kept record is a visible, human-clearable hold; a wrongly cleared one sends
  * spawns into a capped account).
- *  - a parseable `lastResetsAt` at or before `now` → cleared; after `now` → kept (another session's later
- *    reset, e.g. a weekly cap, survives this session's 5h resume);
- *  - no `lastResetsAt`: cleared only when `lastRateLimitAt` is not newer than `parkedCapAt` (this
- *    session's own cap instant) plus {@link OWN_HIT_SLACK_MS}; a newer hit is another session's → kept;
+ *  - a binding reset (see {@link bindingReset}; a stale one is ignored and falls to the no-reset rule)
+ *    after `now` → kept (another session's later reset, e.g. a weekly cap, survives this session's 5h
+ *    resume);
+ *  - a binding reset at or before `now` → cleared, EXCEPT when the record's hit is another session's (newer
+ *    than `parkedCapAt` + {@link OWN_HIT_SLACK_MS}, or `parkedCapAt` unknown) and that hit's own recency
+ *    window (`recencyWindowMs`) is still ahead → kept as "window-ahead" (a no-reset hit merged under an
+ *    earlier reset must not be released by that earlier reset's passing);
+ *  - no reset: cleared only when `lastRateLimitAt` is not newer than `parkedCapAt` (this session's own
+ *    cap instant) plus the slack; a newer hit is another session's → kept;
  *  - any unparseable field, or an unknown `parkedCapAt` with no reset → kept.
  * The HUMAN clear routes keep using the unconditional {@link clearClaudeRateLimit}.
- * Known writer-side residuals are tracked in card db96cfe2.
  * `reason` is a bounded enum, safe to log.
  */
 export function clearClaudeRateLimitIfResolved(
-  now: Date, parkedCapAt: string | null | undefined,
+  now: Date, parkedCapAt: string | null | undefined, recencyWindowMs: number = RECENCY_WINDOW_MS,
 ): { cleared: boolean; reason: UsageRecordClearReason } {
   const clear = (reason: UsageRecordClearReason) => { clearClaudeRateLimit(); return { cleared: true, reason }; };
   const keep = (reason: UsageRecordClearReason) => ({ cleared: false, reason });
@@ -135,7 +156,14 @@ export function clearClaudeRateLimitIfResolved(
     if (!Number.isFinite(resetMs)) return keep("unparseable");
     // A STALE reset (a newer hit sits after it) is ignored, falling through to the no-reset rule below.
     const binding = bindingReset(state);
-    if (binding) return binding.getTime() > now.getTime() ? keep("reset-in-future") : clear("reset-passed");
+    if (binding) {
+      if (binding.getTime() > now.getTime()) return keep("reset-in-future");
+      const hit = typeof state.lastRateLimitAt === "string" ? new Date(state.lastRateLimitAt).getTime() : NaN;
+      const cap = parkedCapAt ? new Date(parkedCapAt).getTime() : NaN;
+      const foreignHit = Number.isFinite(hit) && (!Number.isFinite(cap) || hit > cap + OWN_HIT_SLACK_MS);
+      if (foreignHit && hit + recencyWindowMs > now.getTime()) return keep("window-ahead");
+      return clear("reset-passed");
+    }
   }
   const hitMs = typeof state.lastRateLimitAt === "string" ? new Date(state.lastRateLimitAt).getTime() : NaN;
   if (!Number.isFinite(hitMs)) return keep("unparseable");
@@ -168,15 +196,34 @@ const RECENCY_WINDOW_MS = 6 * 60 * 60_000;
  * today's behavior. This module stays PURE (no db import) — the caller threads the number.
  */
 export function isLikelyNearClaudeUsageLimit(now: Date = new Date(), recencyWindowMs: number = RECENCY_WINDOW_MS): boolean {
-  const state = readClaudeUsageState();
-  if (!state.lastRateLimitAt) return false;
+  const until = limitedUntil(readClaudeUsageState(), recencyWindowMs);
+  if (!until) return false;
+  return until.viaReset ? now.getTime() <= until.at.getTime() : now.getTime() < until.at.getTime();
+}
 
-  const resetAt = bindingReset(state);
-  if (resetAt) return now.getTime() <= resetAt.getTime();
-
-  const hitAt = new Date(state.lastRateLimitAt);
-  if (Number.isNaN(hitAt.getTime())) return false;
-  return now.getTime() - hitAt.getTime() < recencyWindowMs;
+/**
+ * The ONE boundary every reader shares: limited until max(binding reset, lastRateLimitAt + window). The
+ * max matters when a no-reset hit was merged under an earlier future reset W — W alone would release the
+ * account while the new hit's own window is still running. The recording path (decideRateLimitPark) only
+ * hands the writer a reset at or past now + the window configured AT WRITE TIME, so for a record written
+ * under the window now in force the max is the reset (or the window) as before; a record written under a
+ * shorter window, or a legacy one, can be raised to hit + window — the spend-safe direction. Nothing in the
+ * writer itself enforces that floor.
+ * `viaReset` selects the boundary inclusivity each reader always had (`<=` on a reset, `<` on a window).
+ * Undefined when there is no parseable hit.
+ */
+function limitedUntil(state: ClaudeUsageState, recencyWindowMs: number): { at: Date; viaReset: boolean } | undefined {
+  if (!state.lastRateLimitAt) return undefined;
+  const hitMs = new Date(state.lastRateLimitAt).getTime();
+  if (Number.isNaN(hitMs)) {
+    // An unparseable hit leaves a binding reset deciding on its own (as before); with none, not limited.
+    const r = bindingReset(state);
+    return r ? { at: r, viaReset: true } : undefined;
+  }
+  const windowEnd = hitMs + recencyWindowMs;
+  const reset = bindingReset(state);
+  if (reset && reset.getTime() >= windowEnd) return { at: reset, viaReset: true };
+  return { at: new Date(windowEnd), viaReset: false };
 }
 
 /**
@@ -208,19 +255,10 @@ export function isUsageHoldArmed(now: Date = new Date(), recencyWindowMs: number
  * `isLikelyNearClaudeUsageLimit` would return false (not currently limited / reset already passed).
  */
 export function getClaudeUsageLimitRetryAfter(now: Date = new Date(), recencyWindowMs: number = RECENCY_WINDOW_MS): Date | undefined {
-  const state = readClaudeUsageState();
-  if (!state.lastRateLimitAt) return undefined;
-
-  const resetAt = bindingReset(state);
-  if (resetAt) {
-    if (now.getTime() > resetAt.getTime()) return undefined; // reset passed → not limited
-    return resetAt;                                          // known future reset = the retry-after
-  }
-
-  const hitAt = new Date(state.lastRateLimitAt);
-  if (Number.isNaN(hitAt.getTime())) return undefined;
-  const recencyEnd = new Date(hitAt.getTime() + recencyWindowMs);
-  return recencyEnd.getTime() > now.getTime() ? recencyEnd : undefined;
+  const until = limitedUntil(readClaudeUsageState(), recencyWindowMs);
+  if (!until) return undefined;
+  const limited = until.viaReset ? now.getTime() <= until.at.getTime() : now.getTime() < until.at.getTime();
+  return limited ? until.at : undefined;
 }
 
 /**

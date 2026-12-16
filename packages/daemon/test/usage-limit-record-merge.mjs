@@ -118,15 +118,15 @@ function writeState(obj) {
   writeState({ lastRateLimitAt: T0.toISOString(), lastResetsAt: at(1 * H).toISOString() });
   const r3 = clearClaudeRateLimitIfResolved(now, T0.toISOString());
   check("L7 normal passed reset (hit before it) still clears as reset-passed", r3.cleared === true && r3.reason === "reset-passed");
-  writeState({ lastRateLimitAt: T0.toISOString(), lastResetsAt: at(1 * H).toISOString() });
-  check("L7 normal passed reset: isLikelyNear is false after it", isLikelyNearClaudeUsageLimit(at(1 * H + 1000), WIN) === false);
+  // the reset sits past hit+window, as the recording path hands the writer (a shorter one is governed by the window)
+  writeState({ lastRateLimitAt: T0.toISOString(), lastResetsAt: at(7 * H).toISOString() });
+  check("L7 normal passed reset: isLikelyNear is false after it", isLikelyNearClaudeUsageLimit(at(7 * H + 1000), WIN) === false);
 }
 
 // ---- C: composed through the real handleRateLimitedCap ----
 {
   clearClaudeRateLimit();
   const { handleRateLimitedCap } = await import("../dist/orchestration/rate-limit-cap.js");
-  const dbs = new Map();
   const db = {
     getRateLimitLoopBreakerState: () => null, setRateLimitLoopBreakerState: () => {}, setRateLimitedUntil: () => {},
     armRateLimitDeadline: () => {}, appendEvent: () => {},
@@ -141,7 +141,6 @@ function writeState(obj) {
   } finally { console.log = quiet; }
   check("C1 composed: weekly reset survives the 5h cap (gate shut past 5h)", isLikelyNearClaudeUsageLimit(at(9 * H), WIN) === true);
   check("C1 composed: resume of the 5h park keeps the record", clearClaudeRateLimitIfResolved(at(9 * H), at(1 * H).toISOString()).reason === "reset-in-future");
-  void dbs;
 }
 
 // ---- F: fail closed ----
@@ -155,7 +154,7 @@ function writeState(obj) {
 
 // ---- N: reset == now boundary unchanged per reader ----
 {
-  const reset = at(1 * H);
+  const reset = at(7 * H); // past hit+window, as the recording path hands the writer
   writeState({ lastRateLimitAt: T0.toISOString(), lastResetsAt: reset.toISOString() });
   check("N1 isLikelyNear at reset==now is still limited", isLikelyNearClaudeUsageLimit(reset, WIN) === true);
   check("N2 retry-after at reset==now is still the reset", getClaudeUsageLimitRetryAfter(reset, WIN)?.getTime() === reset.getTime());
@@ -164,5 +163,6 @@ function writeState(obj) {
 }
 
 clearClaudeRateLimit();
+fs.rmSync(process.env.LOOM_HOME, { recursive: true, force: true });
 console.log(failures === 0 ? "\nALL PASS" : `\n${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);

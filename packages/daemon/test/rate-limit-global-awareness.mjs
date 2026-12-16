@@ -101,10 +101,9 @@ function deriveGlobalReset(hookResetsAtSeconds, status, now, cfg) {
 
   const globalReset = deriveGlobalReset(undefined, status, NOW, rl);
   check("(3) global reset OMITTED (would shorten the hold below the 6h recency heuristic)", globalReset === undefined);
-  // recordClaudeRateLimit always stamps lastRateLimitAt with the REAL wall clock (no injectable "now"),
-  // so the recency-window assertions below anchor to the actual hit instant, not the mocked NOW.
+  // The record is stamped with an explicit hit instant, so the recency-window assertions below anchor to it.
   const hitAt = new Date();
-  recordClaudeRateLimit(globalReset);
+  recordClaudeRateLimit(globalReset, hitAt);
 
   const justBeforeSixHours = new Date(hitAt.getTime() + rl.recencyWindowMs - 60_000);
   check("(3) just before 6h after the (real) hit → STILL near the limit (recency heuristic, not shortened)",

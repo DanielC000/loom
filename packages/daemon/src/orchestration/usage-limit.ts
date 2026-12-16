@@ -14,6 +14,7 @@
  * (stays pure; a type-only import is erased at compile). Omitting the arg = byte-identical to before.
  */
 import type { RateLimitConfig, UsageLimitsStatus } from "@loom/shared";
+import { MAX_PLAUSIBLE_RESET_MS } from "./usage-awareness.js";
 
 /** Backstop pattern (the predecessor's), matched against StopFailure error text if `error` isn't exactly "rate_limit". */
 export const RATE_LIMIT_ERROR_RE =
@@ -227,10 +228,15 @@ export interface ResumeResetResolution {
  * status-only path (no hook reset at all) keeps the ordinary threshold unchanged.
  */
 export function resolveResumeReset(
-  hookResetsAtSeconds: number | undefined,
+  rawHookResetsAtSeconds: number | undefined,
   status: UsageLimitsStatus | undefined, now: Date = new Date(),
   cfg?: Pick<RateLimitConfig, "exhaustedThresholdPct">,
 ): ResumeResetResolution {
+  // An implausibly far hook reset is ignored BEFORE it can win the max against a real status reset
+  // (dropping it afterwards would leave a weekly-capped account on the 6h window).
+  const hookResetsAtSeconds = typeof rawHookResetsAtSeconds === "number"
+    && rawHookResetsAtSeconds > now.getTime() / 1000 + MAX_PLAUSIBLE_RESET_MS / 1000
+    ? undefined : rawHookResetsAtSeconds;
   const statusCfg = typeof hookResetsAtSeconds === "number"
     ? { ...cfg, sevenDayExhaustedThresholdPct: FULLY_EXHAUSTED_THRESHOLD_PCT }
     : cfg;
@@ -360,7 +366,9 @@ export function decideRateLimitPark(
   // the Scheduler/worker_spawn gate blind to a still-capped account. Never SHORTENS an existing hold
   // below the recency floor (mirrors the pre-existing per-session logic, just no longer skipped on bail).
   const recencyFloorSeconds = now.getTime() / 1000 + (cfg?.recencyWindowMs ?? 0) / 1000;
-  const globalResetsAtSeconds = typeof resolved.resetsAtSeconds === "number" && resolved.resetsAtSeconds >= recencyFloorSeconds
+  const ceilingSeconds = now.getTime() / 1000 + MAX_PLAUSIBLE_RESET_MS / 1000;
+  const globalResetsAtSeconds = typeof resolved.resetsAtSeconds === "number"
+    && resolved.resetsAtSeconds >= recencyFloorSeconds && resolved.resetsAtSeconds <= ceilingSeconds
     ? resolved.resetsAtSeconds : undefined;
 
   if (breaker.bail) {

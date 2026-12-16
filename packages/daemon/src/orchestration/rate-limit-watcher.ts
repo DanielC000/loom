@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Db } from "../db.js";
+import { resolveConfig } from "@loom/shared";
 import type { Session } from "@loom/shared";
 import { clearClaudeRateLimitIfResolved } from "./usage-awareness.js";
 import { bailRateLimitEpisode, type RateLimitBailPty } from "./rate-limit-bail.js";
@@ -82,7 +83,8 @@ export class RateLimitWatcher {
     console.log(`[rate-limit-watcher] ${s.id} resume reset=${s.rateLimitedUntil}`);
     // Compare-and-clear: another session's later reset / newer hit must survive THIS resume (the global
     // spawn gate stays shut). Read A's own cap instant BEFORE any breaker state changes below.
-    const usageClear = clearClaudeRateLimitIfResolved(tickNow, this.deps.db.getRateLimitLoopBreakerState(s.id)?.lastCapAt);
+    const recencyWindowMs = resolveConfig(undefined, this.deps.db.getPlatformConfig()).platform.rateLimit.recencyWindowMs;
+    const usageClear = clearClaudeRateLimitIfResolved(tickNow, this.deps.db.getRateLimitLoopBreakerState(s.id)?.lastCapAt, recencyWindowMs);
     if (!usageClear.cleared && usageClear.reason !== "no-record") {
       // eslint-disable-next-line no-console
       console.log(`[rate-limit-watcher] ${s.id} kept-usage-record reason=${usageClear.reason}`);

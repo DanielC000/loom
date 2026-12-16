@@ -87,8 +87,9 @@ try {
   check("control: manager is NOT parked (listRateLimited empty)", db.listRateLimited().length === 0);
 
   // ════════ (1) STRUCTURED retry-after on a usage-limited worker_spawn ════════
-  // Lay the global latch with a KNOWN reset 90 min out — the derived retry-after deadline.
-  const resetSeconds = Math.floor((Date.now() + 90 * 60_000) / 1000);
+  // Lay the global latch with a KNOWN reset 7h out (past the 6h recency window, as the recording path
+  // records) — the derived retry-after deadline.
+  const resetSeconds = Math.floor((Date.now() + 7 * 60 * 60_000) / 1000);
   const expectedRetryAfter = new Date(resetSeconds * 1000).toISOString();
   recordClaudeRateLimit(resetSeconds);
   check("setup: latch present + isLikelyNear-equivalent retry-after derived to the known reset",
@@ -152,6 +153,31 @@ try {
       latchCleared.total === 1 && latchCleared.items[0]?.detail?.actor === "manual_clear_hold");
   } finally {
     try { await app.close(); } catch { /* ignore */ }
+  }
+
+  // ════════ (3) the park's give-up deadline never precedes its resume-at (non-default window + deadlines) ════════
+  // The watcher checks the deadline BEFORE the resume-at, so deadline < until bails the manager instead of waking it.
+  const MIN = 60_000, H = 60 * MIN;
+  db.setPlatformConfig({ rateLimit: { recencyWindowMs: 3 * H, deadlineAfterResetMs: MIN, deadlineNoResetMs: 10 * MIN } });
+  const scenarios = [
+    // reset W (1h out) kept under a LATER no-reset hit; hit + 3h window outlasts W — the merged case
+    ["merged: no-reset hit under an earlier reset", () => { recordClaudeRateLimit(Math.floor((Date.now() + 1 * H) / 1000), new Date(Date.now() - 30 * MIN)); recordClaudeRateLimit(undefined, new Date(Date.now() - MIN)); }],
+    // control: a reset past the window decides on its own
+    ["control: reset past the window", () => { recordClaudeRateLimit(Math.floor((Date.now() + 5 * H) / 1000), new Date(Date.now() - MIN)); }],
+    // control: pure no-reset hit (the window alone decides)
+    ["control: no-reset hit only", () => { recordClaudeRateLimit(undefined, new Date(Date.now() - MIN)); }],
+  ];
+  for (const [label, arm] of scenarios) {
+    clearClaudeRateLimit();
+    db.setRateLimitedUntil("mgr1", null, null);
+    db.clearRateLimitDeadline("mgr1");
+    arm();
+    const e3 = await captureReject(() => svc.spawnWorker("mgr1", { taskId: taskGood, agentId: "agentDev", kickoffPrompt: "GO" }));
+    const s3 = db.getSession("mgr1");
+    check(`(3) ${label}: spawn refused with a retryAfter`, e3?.name === "UsageLimitError" && typeof e3?.retryAfter === "string");
+    check(`(3) ${label}: park until === retryAfter`, s3.rateLimitedUntil === e3?.retryAfter);
+    check(`(3) ${label}: give-up deadline >= resume-at (the watcher would not bail it)`,
+      !!s3.rateLimitDeadline && Date.parse(s3.rateLimitDeadline) >= Date.parse(s3.rateLimitedUntil));
   }
 } finally {
   db.close();

@@ -1912,8 +1912,10 @@ export type OrchestrationEventKind =
   // The GLOBAL cross-session usage-awareness latch (`~/.loom/tmp/claude-usage.json`,
   // orchestration/usage-awareness.ts `recordClaudeRateLimit`) was (re)armed — fired alongside index.ts's
   // `onRateLimited` hook, immediately after its `recordClaudeRateLimit(...)` call. `detail` carries
-  // { resetsAtSeconds? } (present only when this specific hit extended the awareness hold — see index.ts's
-  // recencyFloorSeconds guard). Filed under the session whose park triggered the (re)arm, same as
+  // { resetsAtSeconds?, mergedResetsAtSeconds? }: the first is this hit's OWN reset (present only when it
+  // cleared the recency floor and the plausibility ceiling — see decideRateLimitPark); the second is the
+  // reset the record actually holds after the merge (a longer earlier reset survives a later hit).
+  // Filed under the session whose park triggered the (re)arm, same as
   // `session_rate_limited` — the latch is a single global file, but every arm is caused by ONE session's cap.
   | "usage_latch_armed"
   // The GLOBAL latch was DROPPED — `clearClaudeRateLimit()` fired. `detail.actor` discriminates the THREE

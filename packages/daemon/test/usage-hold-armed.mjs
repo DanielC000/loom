@@ -39,7 +39,8 @@ const rows = [
   ["fresh hit, no reset known", { lastRateLimitAt: iso(-60_000) }, true],
   ["hit older than the recency window, no reset known", { lastRateLimitAt: iso(-WINDOW - 60_000) }, false],
   ["known reset still in the future (beyond the window)", { lastRateLimitAt: iso(-WINDOW - 60_000), lastResetsAt: iso(3_600_000) }, true],
-  ["known reset already passed", { lastRateLimitAt: iso(-60_000), lastResetsAt: iso(-1_000) }, false],
+  ["known reset already passed, hit's own window over", { lastRateLimitAt: iso(-WINDOW - 120_000), lastResetsAt: iso(-1_000) }, false],
+  ["known reset passed but the later hit's own window still ahead", { lastRateLimitAt: iso(-60_000), lastResetsAt: iso(-1_000) }, true],
   ["empty object", {}, false],
 ];
 for (const [label, state, expected] of rows) {
