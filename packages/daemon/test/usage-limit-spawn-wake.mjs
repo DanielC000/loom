@@ -179,6 +179,23 @@ try {
     check(`(3) ${label}: give-up deadline >= resume-at (the watcher would not bail it)`,
       !!s3.rateLimitDeadline && Date.parse(s3.rateLimitDeadline) >= Date.parse(s3.rateLimitedUntil));
   }
+
+  // ════════ (4) a live StopFailure episode's EARLIER deadline is raised to this park's until + grace ════════
+  // The first-armed deadline wins over the spawn-park's own candidate, so the real spawnWorker path must pass
+  // its resume-at for the floor to apply; a wrong/missing `until` there leaves the earlier deadline in place.
+  {
+    clearClaudeRateLimit();
+    db.setRateLimitedUntil("mgr1", null, null);
+    db.clearRateLimitDeadline("mgr1");
+    recordClaudeRateLimit(undefined, new Date(Date.now() - MIN)); // no-reset hit: the 3h window decides the retry-after
+    const early = new Date(Date.now() + 5 * MIN).toISOString();
+    db.armRateLimitDeadline("mgr1", early, null, 0); // a StopFailure episode's already-armed, EARLIER deadline
+    const e4 = await captureReject(() => svc.spawnWorker("mgr1", { taskId: taskGood, agentId: "agentDev", kickoffPrompt: "GO" }));
+    const s4 = db.getSession("mgr1");
+    check("(4) spawn refused with a retryAfter and parked until it", e4?.name === "UsageLimitError" && s4.rateLimitedUntil === e4?.retryAfter);
+    check("(4) the earlier deadline was raised to exactly resume-at + deadlineAfterResetMs",
+      s4.rateLimitDeadline === new Date(Date.parse(s4.rateLimitedUntil) + MIN).toISOString() && Date.parse(s4.rateLimitDeadline) > Date.parse(early));
+  }
 } finally {
   db.close();
   try { fs.rmSync(tmpHome, { recursive: true, force: true }); } catch { /* best-effort */ }

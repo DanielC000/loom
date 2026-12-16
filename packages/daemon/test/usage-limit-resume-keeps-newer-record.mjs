@@ -60,7 +60,7 @@ function seedParked(e, id, capAt) {
     processState: "live", resumability: "unknown", busy: false, createdAt: T0.toISOString(), lastActivity: T0.toISOString(), lastError: null,
   });
   e.db.setRateLimitedUntil(id, until, null);
-  e.db.armRateLimitDeadline(id, new Date(capAt.getTime() + 6 * H).toISOString());
+  e.db.armRateLimitDeadline(id, new Date(capAt.getTime() + 6 * H).toISOString(), until, 30 * 60_000);
   e.db.setRateLimitLoopBreakerState(id, capAt.toISOString(), 0);
   e.alive.add(id);
   return until;
@@ -216,7 +216,7 @@ check("S6 reset 1ms after now → kept (reset-in-future)", (() => { const r = cl
   e.db.setPlatformConfig({ rateLimit: { recencyWindowMs: 12 * H } });
   seedParked(e, "A", T0);
   e.db.clearRateLimitDeadline("A");
-  e.db.armRateLimitDeadline("A", at(20 * H).toISOString());           // the give-up deadline must not pre-empt the resume
+  e.db.armRateLimitDeadline("A", at(20 * H).toISOString(), null, 30 * 60_000);         // the give-up deadline must not pre-empt the resume
   recordClaudeRateLimit(sec(at(5 * H + 10_000)), T0);                 // A's own reset (W)
   recordClaudeRateLimit(undefined, at(1 * H));                        // B: no-reset hit merged under W
   const s = readClaudeUsageState();

@@ -11399,14 +11399,15 @@ export class SessionService {
       // (gateway `/api/usage/clear-hold` → db.listRateLimited → pty.resumeAfterRateLimit) wakes it on a
       // manual clear, and the RateLimitWatcher (db.listRateLimitEpisodes, deadline-armed) auto-resumes it
       // once the reset passes. setRateLimitedUntil stamps the resume-at (so the watcher waits, not resumes,
-      // until then); armRateLimitDeadline COALESCEs (a live StopFailure episode's give-up deadline wins).
+      // until then); armRateLimitDeadline keeps a live StopFailure episode's earlier give-up deadline but
+      // raises it to this park's own until + grace, so the watcher never bails the park before it resumes.
       // Skip the park if the limit raced to clear (retryAfter undefined) — nothing to wait for.
       if (retryAfter) {
         // The give-up deadline hangs off the SAME instant the park resumes at: a reset-only anchor can sit
         // before the resume-at (a hit's window outlasting the reset), and the watcher checks the deadline first.
         const giveUp = rateLimitDeadline(Math.floor(Date.parse(retryAfter) / 1000), usageNow, rl);
         this.db.setRateLimitedUntil(managerSessionId, retryAfter, `usage limit active — worker_spawn deferred; resumes ${retryAfter}`);
-        this.db.armRateLimitDeadline(managerSessionId, giveUp);
+        this.db.armRateLimitDeadline(managerSessionId, giveUp, retryAfter, rl.deadlineAfterResetMs);
       }
       // card 33d5aef1: the audit twin of the refusal — previously only the thrown UsageLimitError (whatever
       // caught it) ever knew this happened; a manager that never surfaces the caught error to a human left

@@ -66,7 +66,7 @@ function seed(e, id, o = {}) {
     processState: state, resumability: "unknown", busy, createdAt: now, lastActivity: now, lastError: error,
   });
   if (until !== null) e.db.setRateLimitedUntil(id, until, error);
-  if (deadline !== null) e.db.armRateLimitDeadline(id, deadline);
+  if (deadline !== null) e.db.armRateLimitDeadline(id, deadline, until, 30 * 60_000);
   if (state === "live") e.alive.add(id);
 }
 
@@ -119,7 +119,8 @@ function seed(e, id, o = {}) {
 {
   const e = makeEnv();
   const now = new Date();
-  seed(e, "bail", { until: new Date(now.getTime() - 1000).toISOString(), deadline: new Date(now.getTime() - 1000).toISOString() });
+  // production-reachable overdue park: until is a full grace (30min) older than the deadline, so the clamp leaves it alone
+  seed(e, "bail", { until: new Date(now.getTime() - 31 * 60_000).toISOString(), deadline: new Date(now.getTime() - 1000).toISOString() });
   e.watcher.tick(now);
   const s = e.db.getSession("bail");
   check("deadline-bail: past the deadline → NOT resumed", e.resumed.length === 0);
@@ -176,7 +177,7 @@ function seed(e, id, o = {}) {
   const reNow = new Date(firstNow.getTime() + 5 * 60_000);
   const newUntil = rateLimitedUntil(undefined, reNow);
   e.db.setRateLimitedUntil("recap", newUntil, `usage limit — resumes ${newUntil}`);
-  e.db.armRateLimitDeadline("recap", rateLimitDeadline(undefined, reNow)); // COALESCE must keep the original
+  e.db.armRateLimitDeadline("recap", rateLimitDeadline(undefined, reNow), newUntil, 30 * 60_000); // the first-armed deadline wins (the until+grace floor is below it)
   const s = e.db.getSession("recap");
   check("re-cap: a NEW future park is set", s.rateLimitedUntil === newUntil && new Date(newUntil).getTime() > reNow.getTime());
   check("re-cap: the original episode deadline is PRESERVED (not reset)", s.rateLimitDeadline === originalDeadline);

@@ -76,7 +76,8 @@ export function handleRateLimitedCap(
   }
 
   db.setRateLimitedUntil(sessionId, decision.until!, `usage limit — resumes ${decision.until}`);
-  db.armRateLimitDeadline(sessionId, decision.deadline!);
+  // The event below records the STORED deadline (first-armed, raised to until + grace), not the candidate.
+  const storedDeadline = db.armRateLimitDeadline(sessionId, decision.deadline!, decision.until!, rl.deadlineAfterResetMs);
   // eslint-disable-next-line no-console
   console.log(`[rate-limit] ${sessionId} resetsAtSeconds=${resetsLabel} source=${decision.resumeResetSource} type=${decision.typeLabel}`
     + (decision.backoffMs !== undefined ? ` loopBreaker=tripped recapCount=${decision.breakerState.recapCount} backoffMs=${decision.backoffMs}` : ""));
@@ -86,6 +87,6 @@ export function handleRateLimitedCap(
   // through, never re-derived here.
   db.appendEvent({
     id: randomUUID(), ts: now.toISOString(), managerSessionId: sessionId,
-    kind: "session_rate_limited", detail: { until: decision.until, deadline: decision.deadline, detector: detail.detector },
+    kind: "session_rate_limited", detail: { until: decision.until, deadline: storedDeadline ?? decision.deadline, detector: detail.detector },
   });
 }

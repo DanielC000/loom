@@ -167,6 +167,25 @@ export function rateLimitDeadline(
 }
 
 /**
+ * The give-up deadline a park must carry: the episode's FIRST-armed deadline (`existing ?? candidate`),
+ * raised only as far as `until + graceMs` requires. `RateLimitWatcher.tick` checks the deadline BEFORE
+ * `until`, and a resume keeps the deadline while the resumed turn is busy — so a deadline before
+ * `until + grace` bails a park that should have resumed (or bails the very turn the resume started).
+ * The candidate is NOT maxed in when an existing deadline is present: the first arm still wins, so a
+ * re-cap never pushes the give-up out by another `deadlineNoResetMs`. `until` null (no park) = no floor.
+ * Pure; never returns an instant earlier than `existing`.
+ */
+export function clampRateLimitDeadline(
+  existing: string | null | undefined, candidate: string, until: string | null | undefined, graceMs: number,
+): string {
+  const base = existing ?? candidate;
+  const untilMs = until ? new Date(until).getTime() : NaN;
+  if (!Number.isFinite(untilMs)) return base;
+  const floorMs = untilMs + (Number.isFinite(graceMs) ? graceMs : 0); // a non-finite grace still floors at `until`, never disables the floor
+  return floorMs > new Date(base).getTime() ? new Date(floorMs).toISOString() : base;
+}
+
+/**
  * Fallback reset derivation for a StopFailure that carries NO resetsAtSeconds (the common case — the
  * interactive hook doesn't include one). Loom already polls the account's real plan-usage windows
  * (fiveHour/sevenDay/sevenDayOpus/sevenDaySonnet); among the ones that are EXHAUSTED (utilization ≥

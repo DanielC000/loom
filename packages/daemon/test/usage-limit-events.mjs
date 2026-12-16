@@ -77,7 +77,7 @@ requireHermeticEnv();
       parentSessionId,
     });
     if (until !== null) e.db.setRateLimitedUntil(id, until, null);
-    if (deadline !== null) e.db.armRateLimitDeadline(id, deadline);
+    if (deadline !== null) e.db.armRateLimitDeadline(id, deadline, until, 30 * 60_000);
     if (state === "live") e.alive.add(id);
   }
   const eventsFor = (e, id, kind) => e.db.listOrchestrationEventsBounded({ kind: [kind], sessionId: id, limit: 10, offset: 0 });
@@ -141,7 +141,7 @@ requireHermeticEnv();
     const e = makeEnv();
     const now = new Date();
     const deadline = new Date(now.getTime() - 1000).toISOString();
-    seed(e, "bail", { until: new Date(now.getTime() - 1000).toISOString(), deadline, parentSessionId: "mgr-t3" });
+    seed(e, "bail", { until: new Date(now.getTime() - 31 * 60_000).toISOString(), deadline, parentSessionId: "mgr-t3" });
     e.watcher.tick(now);
     const s = e.db.getSession("bail");
     check("T3 bail: park + deadline actually cleared before we read the trail", s.rateLimitedUntil === null && s.rateLimitDeadline === null);
@@ -216,7 +216,7 @@ requireHermeticEnv();
     db.insertSession({ id: "parked1", projectId: "p", agentId: "t", engineSessionId: null, title: null, cwd: "/x",
       processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null });
     db.setRateLimitedUntil("parked1", future, `usage limit — resumes ${future}`);
-    db.armRateLimitDeadline("parked1", deadline);
+    db.armRateLimitDeadline("parked1", deadline, future, 30 * 60_000);
     recordClaudeRateLimit(); // this session's own cap armed the global latch too
     alive.add("parked1");
 
@@ -290,7 +290,7 @@ requireHermeticEnv();
       processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null });
     const future8 = new Date(Date.now() + 60 * 60_000).toISOString();
     db.setRateLimitedUntil("parked-no-latch", future8, `usage limit — resumes ${future8}`);
-    db.armRateLimitDeadline("parked-no-latch", new Date(Date.now() + 6 * 60 * 60_000).toISOString());
+    db.armRateLimitDeadline("parked-no-latch", new Date(Date.now() + 6 * 60 * 60_000).toISOString(), future8, 30 * 60_000);
     alive.add("parked-no-latch");
     check("T8 setup: the row IS parked", db.listRateLimited().some((s) => s.id === "parked-no-latch"));
     check("T8 setup: the global latch is NOT armed", readClaudeUsageState().lastRateLimitAt == null);

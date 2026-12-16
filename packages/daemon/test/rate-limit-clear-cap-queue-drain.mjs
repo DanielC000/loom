@@ -236,8 +236,9 @@ try {
   // ===================== (4) a NON-manager resume never touches the cap-queue =====================
   db.insertSession({ id: "wNonMgr", projectId: "pR", agentId: "agentDevR", engineSessionId: null, title: null,
     cwd: repo, processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker" });
-  db.setRateLimitedUntil("wNonMgr", new Date(Date.now() - 1000).toISOString(), "test park");
-  db.armRateLimitDeadline("wNonMgr", new Date(Date.now() + 60 * 60_000).toISOString());
+  const wNonMgrUntil = new Date(Date.now() - 1000).toISOString();
+  db.setRateLimitedUntil("wNonMgr", wNonMgrUntil, "test park");
+  db.armRateLimitDeadline("wNonMgr", new Date(Date.now() + 60 * 60_000).toISOString(), wNonMgrUntil, 30 * 60_000);
   const drainCallsBeforeNonMgr = drainSpyCalls;
   watcher.tick(new Date());
   check("(4) a non-manager session's resume fires pty.resumeAfterRateLimit too", watcherResumedIds.includes("wNonMgr"));

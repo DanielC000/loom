@@ -46,7 +46,7 @@ const seedParked = (id, state) => {
   const until = new Date(Date.now() + 60 * 60_000).toISOString();    // parked 1h out
   const deadline = new Date(Date.now() + 6 * 60 * 60_000).toISOString();
   db.setRateLimitedUntil(id, until, `usage limit — resumes ${until}`);
-  db.armRateLimitDeadline(id, deadline);
+  db.armRateLimitDeadline(id, deadline, until, 30 * 60_000);
 };
 seedParked("live", "live");
 seedParked("dead", "exited");

@@ -18,14 +18,13 @@
 // function bails within N caps" in isolation says nothing about which mechanism actually wins the race
 // in the real system. This test drives BOTH mechanisms together, for real.
 //
-// Card dfef375f round 3 item 2: a SECOND scenario below (`hookReset`) proves the round-2 "bails within 4
-// caps" claim is scoped to the NO-RESET incident shape — when a hook DOES report a resetsAtSeconds on
-// every cap (the CLI's own `cooldown`-type quirk this card's own Incident section names as an open
-// residual), the escalating backoff can legitimately outlast the independent watcher's own fixed
-// deadline, so the WATCHER bails the episode first, in even fewer caps — and that is an ACCEPTED,
-// equally-safe outcome (see docs/decisions/dfef375f-rate-limit-loop-breaker.md's Round 3 section), not a
-// regression. Short `cooldown`-type caps retrying soon instead of parking at all is card c498afe0's job,
-// out of scope here.
+// Card dfef375f round 3 item 2: a SECOND scenario below (`hookReset`) drives the hook-reset shape — a hook
+// reports a resetsAtSeconds on every cap (the CLI's own `cooldown`-type quirk this card's own Incident
+// section names as an open residual). Since card 36f014cb a park's give-up deadline is never before its own
+// until + grace, so the escalating backoff can no longer let the independent watcher deadline bail the
+// episode early: the loop BREAKER ends it, at maxRecaps + 1 caps, exactly like the no-reset shape (see
+// docs/decisions/dfef375f-rate-limit-loop-breaker.md's Round 3 section and 36f014cb's record). Short
+// `cooldown`-type caps retrying soon instead of parking at all is card c498afe0's job, out of scope here.
 //
 // Real time is used throughout (no injected/frozen `now`) — every tunable below is scaled down by
 // roughly three orders of magnitude from the real incident's minute/hour figures so each episode resolves
@@ -155,7 +154,9 @@ try {
   // simulation found the watcher's fixed deadline fired first, at 6 caps, same as having no breaker).
   check("(1) e2e: the BREAKER bailed it (reason:\"loop_breaker\"), not the independent watcher deadline",
     r1.bailEventSeen?.reason === "loop_breaker");
-  check(`(1) e2e: FEWER caps than the OLD design's 6 (actual: ${r1.capCount})`, r1.capCount < 6);
+  // Deterministic too (pinned): the 5s deadline dwarfs every backoff (<=240ms) and each re-cap is a quick one.
+  check(`(1) e2e: bailed at exactly maxRecaps + 1 caps (${cfg1.loopBreakerMaxRecaps + 1}; actual: ${r1.capCount}), fewer than the OLD design's 6`,
+    r1.capCount === cfg1.loopBreakerMaxRecaps + 1);
   check("(1) e2e: exactly ONE rate_limit_bailed event (no double-bail from both mechanisms racing)",
     db.listOrchestrationEventsBounded({ kind: ["rate_limit_bailed"], sessionId: "sess-e2e-replay-noreset", limit: 10, offset: 0 }).total === 1);
   const row1 = r1.row();
@@ -164,9 +165,9 @@ try {
 
   // ===== Scenario 2 (round 3 item 2): a HOOK-RESET variant — every cap reports a resetsAtSeconds a short
   // way out (the "cooldown"-type quirk), so `deadlineAfterResetMs` (not `deadlineNoResetMs`) governs the
-  // episode's own fixed give-up deadline. Margins below are chosen so the escalating backoff's own `until`
-  // (the 2nd cap's park) lands WELL past that fixed deadline — the watcher must bail BEFORE the breaker's
-  // own 3-recap count is ever reached. =====
+  // episode's first-armed give-up deadline. The escalating backoff's own `until` (the 2nd cap's park) lands
+  // past that first deadline, which is exactly the shape that used to let the watcher bail it early; the
+  // deadline is now raised to until + grace, so the breaker's own recap count must end the episode. =====
   const cfg2 = {
     defaultBackoffMs: 150, resetBufferMs: 0, deadlineAfterResetMs: 60, deadlineNoResetMs: 5000,
     recencyWindowMs: 0, exhaustedThresholdPct: 95,
@@ -175,12 +176,13 @@ try {
   const r2 = await runEpisode("sess-e2e-replay-hookreset", cfg2, 0.1); // every cap reports resetsAtSeconds ~100ms out
 
   check("(2) e2e: the hook-reset episode also bailed within the bounded poll window", r2.bailEventSeen !== null);
-  // THE ROUND-3 ITEM-2 PROOF: with a hook reset present on every cap, the independent WATCHER deadline —
-  // not the breaker's own recap count — ends the episode, and well short of the breaker's maxRecaps(3).
-  check("(2) e2e: the independent WATCHER deadline bailed it (reason:\"watcher_deadline\"), not the breaker",
-    r2.bailEventSeen?.reason === "watcher_deadline");
-  check(`(2) e2e: bailed in FEWER caps than the breaker's own maxRecaps threshold (actual: ${r2.capCount})`,
-    r2.capCount > 0 && r2.capCount <= 2);
+  // @decision 36f014cb — a park's give-up deadline is never before its own until + grace, so a backoff that
+  // outlasts the first cap's deadline no longer lets the watcher bail it early (that was the inversion);
+  // the breaker's recap count ends this shape, like scenario 1. Do not re-assert watcher_deadline here.
+  check("(2) e2e: the BREAKER bailed it (reason:\"loop_breaker\"), the watcher deadline never pre-empting a park",
+    r2.bailEventSeen?.reason === "loop_breaker");
+  check(`(2) e2e: bailed at exactly maxRecaps + 1 caps (${cfg2.loopBreakerMaxRecaps + 1}; actual: ${r2.capCount})`,
+    r2.capCount === cfg2.loopBreakerMaxRecaps + 1);
   check("(2) e2e: exactly ONE rate_limit_bailed event for this session",
     db.listOrchestrationEventsBounded({ kind: ["rate_limit_bailed"], sessionId: "sess-e2e-replay-hookreset", limit: 10, offset: 0 }).total === 1);
   const row2 = r2.row();
@@ -236,6 +238,6 @@ try {
 }
 
 console.log(failures === 0
-  ? "\n✅ ALL PASS — driving the REAL RateLimitWatcher on a real timer against two real shapes (no hook reset, and a hook-reset 'cooldown' variant): the no-reset shape bails via the loop BREAKER in fewer caps than the old design's 6, and the hook-reset shape bails via the independent WATCHER deadline in even fewer caps — both durably marked and human-visible the same way."
+  ? "\n✅ ALL PASS — driving the REAL RateLimitWatcher on a real timer against two real shapes (no hook reset, and a hook-reset 'cooldown' variant): the no-reset shape bails via the loop BREAKER in fewer caps than the old design's 6, and the hook-reset shape also bails via the BREAKER (the watcher deadline never pre-empts a park before its own until) — both durably marked and human-visible the same way."
   : `\n❌ ${failures} FAILURE(S).`);
 process.exit(failures === 0 ? 0 : 1);

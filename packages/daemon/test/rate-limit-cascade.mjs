@@ -48,7 +48,7 @@ const seedParked = (id, state, lastError = `usage limit — resumes ${future}`) 
   db.insertSession({ id, projectId: "p", agentId: "t", engineSessionId: null, title: null, cwd: "/x",
     processState: state, resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null });
   db.setRateLimitedUntil(id, future, lastError);
-  db.armRateLimitDeadline(id, deadline);
+  db.armRateLimitDeadline(id, deadline, future, 30 * 60_000);
 };
 
 // STUB pty mirroring PtyHost.resumeAfterRateLimit's contract: re-submit only when live → false otherwise.

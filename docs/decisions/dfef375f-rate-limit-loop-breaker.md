@@ -96,40 +96,18 @@ intentional tunable.
   session was ACTUALLY resumed, not when it was capped.
 - Do not clear `live.rateLimited` from a bail — see `sha:6198ae6a`'s own "Do not" and its round-2 section.
 
-## Round 3 — the "4 caps" figure is scoped to the NO-RESET shape; a hook-reset variant can legitimately lose the race to the watcher deadline
+## Round 3 — the "4 caps" figure applies to the hook-reset shape too (rewritten by card 36f014cb)
 
-Round 2's simulation (and `rate-limit-loop-breaker-e2e-replay.mjs`) replays the real incident's own shape:
-no `resetsAtSeconds` on any cap, so every park falls back to `defaultBackoffMs`/`deadlineNoResetMs`. A
-SEPARATE shape — a hook DOES report a `resetsAtSeconds` on each cap, consistent with a genuinely short
-`cooldown`-type sub-bucket reset rather than the account's real binding cap (the CLI quirk this card's own
-Incident section names as an open residual) — parks on a much SHORTER `deadlineAfterResetMs` window
-instead of `deadlineNoResetMs`. In that shape, a tripped escalating backoff can genuinely outlast the
-episode's own (COALESCE'd-from-first-cap) deadline before the breaker's own count-based bail would have
-fired — so the PRE-EXISTING, independent `RateLimitWatcher` deadline bails the episode first, at as few
-as 2 caps in a simulated hook-reset run.
+Round 2's simulation (and `rate-limit-loop-breaker-e2e-replay.mjs`) replays the real incident's own shape: no `resetsAtSeconds` on any cap, so every park falls back to `defaultBackoffMs`/`deadlineNoResetMs`. A SEPARATE shape — a hook DOES report a `resetsAtSeconds` on each cap, consistent with a genuinely short `cooldown`-type sub-bucket reset rather than the account's real binding cap (the CLI quirk this card's own Incident section names as an open residual) — parks on the much SHORTER `deadlineAfterResetMs` window instead of `deadlineNoResetMs`.
 
-**This is ACCEPTED, not a regression to chase** — the watcher's own deadline-based bail is exactly as
-safe as the breaker's own count-based bail (both route through the SAME shared `bailRateLimitEpisode`,
-both leave the exact same durable "needs a human" trail), and round 3 item 1 closed the one real gap this
-shape used to have: a watcher-deadline bail is now EXACTLY as human-visible as a breaker bail (the durable
-`rate_limit_bailed_at` marker + the attention-queue row + the per-session Clear/retry button all key on
-the bail itself, not on which of the two mechanisms fired it). `bailRateLimitEpisode`'s nudge now also
-names WHICH mechanism fired (round 3 item 4), so a human reading it is never left guessing.
+Round 3 originally recorded that, in this shape, the tripped backoff could outlast the first cap's deadline and the independent `RateLimitWatcher` deadline bailed the episode first, at as few as 2 caps, and accepted that as equally safe. **Card `36f014cb` found that early bail was itself the defect:** the watcher checks the deadline before `until`, so it bailed a park before its own resume-at instead of resuming it. A park's give-up deadline is now never before its own `until + deadlineAfterResetMs` (`Db.armRateLimitDeadline`; record `36f014cb-rate-limit-deadline-never-before-until.md`), so in the hook-reset shape the **loop breaker's own recap count** ends the episode, at `maxRecaps + 1` caps — the same as the no-reset shape. `rate-limit-loop-breaker-e2e-replay.mjs` pins that count in both scenarios.
 
-**Short `cooldown`-type caps specifically are explicitly OUT OF SCOPE here** — whether a `cooldown`-type
-limit should park at all, or be retried soon instead, is card `c498afe0`'s own job (this card's original
-investigate-first item 4); this card does not change how a `cooldown`-type cap is parked, only documents
-that the breaker's own "bails fast" claim was never meant to cover it.
+Both bail paths route through the SAME shared `bailRateLimitEpisode` and leave the same durable "needs a human" trail (round 3 item 1: the `rate_limit_bailed_at` marker, the attention-queue row and the per-session Clear/retry button key on the bail itself). A genuinely hung resumed turn still bails via the watcher deadline, at until + grace.
+
+**Short `cooldown`-type caps specifically are explicitly OUT OF SCOPE here** — whether a `cooldown`-type limit should park at all, or be retried soon instead, is card `c498afe0`'s own job (this card's original investigate-first item 4); this card does not change how a `cooldown`-type cap is parked.
 
 ### Round 3 do not
 
-- Do not read "bails within 4 caps" (Round 2 above) as a universal bound — it describes the NO-RESET
-  incident shape only (`rate-limit-loop-breaker-e2e-replay.mjs`'s own scenario). A hook-reset variant
-  (`rate-limit-loop-breaker-e2e-replay.mjs`'s second scenario) can bail via the independent watcher
-  deadline instead, in fewer caps still, and that is a DIFFERENT, equally-safe outcome — not a failure of
-  either mechanism.
-- Do not treat a watcher-deadline bail as a lesser or less-visible outcome than a breaker bail — round 3
-  item 1 made the two indistinguishable from a human's perspective (same durable marker, same attention
-  row, same clear path); only the nudge's own tag/wording (round 3 item 4) still names which one fired,
-  for diagnosis, not for any behavioral difference.
+- Do not read "bails within 4 caps" as a bound that a hook-reset shape escapes via the watcher deadline: since `36f014cb` the breaker ends that shape at `maxRecaps + 1` too. Do not re-introduce a watcher-deadline bail for a park still before its own `until + grace`.
+- Do not treat a watcher-deadline bail as a lesser or less-visible outcome than a breaker bail — round 3 item 1 made the two indistinguishable from a human's perspective (same durable marker, same attention row, same clear path); only the nudge's own tag/wording (round 3 item 4) still names which one fired, for diagnosis, not for any behavioral difference.
 - Do not fold a `cooldown`-type-specific retry-soon policy into this card — that is card `c498afe0`.

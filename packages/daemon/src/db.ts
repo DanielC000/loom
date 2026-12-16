@@ -129,6 +129,7 @@ import { edgesAfterPatch, type EdgeBits, type EdgePatch } from "./tasks/edge-sta
 import { matchingCardPolicyIds } from "./tasks/title-guard.js";
 import type { MergeGateOutcomeEntry } from "@loom/shared";
 import { emptyMergeGateState, type MergeGateState } from "./orchestration/merge-gate-interval.js";
+import { clampRateLimitDeadline } from "./orchestration/usage-limit.js";
 import type { ComputeHostRow, HostJobRow, HostRole, JobArgSpec, ProjectHostSettingRow } from "./hosts/types.js";
 import { unionConnections, unionCapabilities, SSH_APPROVAL_ACTION_PREFIX, parseCardPolicies, stripRetiredPlatformConfigKeys } from "@loom/shared";
 import { isOwnerHeldTaskTitle, describeCron, cacheHitRatio, maskSessionEnvRecord, redactAlertWebhookInConfig, isProjectMemoryExpired, projectedAttachmentKind } from "@loom/shared";
@@ -8552,13 +8553,20 @@ export class Db {
     this.notifySessionChanged(id);
   }
   /**
-   * §19c-b: arm the give-up deadline for a recovery episode. COALESCE keeps an already-set
-   * deadline, so the FIRST cap sets it and re-caps preserve it (the predecessor's episode-bounded deadline) —
-   * the loop is bounded from the first hit, not reset on every retry.
+   * §19c-b: arm the give-up deadline for a recovery episode. An already-set deadline wins over the
+   * candidate (the FIRST cap sets it, re-caps preserve it — bounded from the first hit, not reset on every
+   * retry) EXCEPT that it is raised to `until + graceMs` (see {@link clampRateLimitDeadline}): the watcher
+   * checks the deadline before `until`, so a deadline before the park's own resume-at bails instead of
+   * resuming. This is the one writer of a NON-NULL deadline; both park writers pass the `until` they just
+   * stamped. `until` null = no park to protect (no floor). Returns the stored deadline.
    */
-  armRateLimitDeadline(id: string, deadline: string): void {
-    this.db.prepare("UPDATE sessions SET rate_limit_deadline = COALESCE(rate_limit_deadline, ?) WHERE id = ?").run(deadline, id);
+  armRateLimitDeadline(id: string, candidate: string, until: string | null, graceMs: number): string | null {
+    const row = this.db.prepare("SELECT rate_limit_deadline FROM sessions WHERE id = ?").get(id) as { rate_limit_deadline: string | null } | undefined;
+    if (!row) return null;
+    const next = clampRateLimitDeadline(row.rate_limit_deadline, candidate, until, graceMs);
+    this.db.prepare("UPDATE sessions SET rate_limit_deadline = ? WHERE id = ?").run(next, id);
     this.notifySessionChanged(id);
+    return next; // the STORED (clamped) deadline, for the caller's audit event
   }
   /** Clear the episode deadline — on recovery (success) or after bailing. */
   clearRateLimitDeadline(id: string): void {
