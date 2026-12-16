@@ -63,12 +63,20 @@ export async function takeBackup(opts: {
   destDir?: string;
   /** Clock injection for deterministic filenames in tests. */
   now?: Date;
+  /**
+   * Boot only (36d9306f): asserts the home is still the one the boot claimed. Called before the first write and again right
+   * after the source is opened, before the backup. A refusal exits the process; the handle opened through a swapped home is
+   * deliberately NOT closed (unqueried, so a close would not write, but closing after any query on a WAL database checkpoints
+   * it: defence in depth).
+   */
+  guard?: () => void;
 }): Promise<string | null> {
   const src = opts.srcDbPath ?? DB_PATH;
   const dir = opts.destDir ?? AUTO_BACKUP_DIR;
   const now = opts.now ?? new Date();
   // Nothing to back up on a fresh install (DB not created yet) — silent skip, not a failure.
   if (!fs.existsSync(src)) return null;
+  opts.guard?.();
   let conn: Database.Database | null = null;
   try {
     fs.mkdirSync(dir, { recursive: true });
@@ -76,7 +84,9 @@ export async function takeBackup(opts: {
     // Read-write (default) connection: at boot no other handle holds the file, so SQLite can run WAL
     // recovery normally; a read-only connection can fail on a WAL DB needing recovery. The backup
     // itself only READS the source — it never mutates it.
-    conn = new Database(src);
+    const opened = new Database(src);
+    opts.guard?.(); // before `conn` owns the handle: a refusal must never reach the finally's close()
+    conn = opened;
     await conn.backup(dest);
     conn.close();
     conn = null;

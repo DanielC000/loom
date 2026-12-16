@@ -10,7 +10,7 @@
 
 - The claim writes nothing into the home (it is a pipe/abstract socket keyed on the canonical home; a macOS tmpdir socket aside), so no lock file is left at the swapped location.
 - A swapped boot holds the REAL home's endpoint key until the re-check releases it: a legitimate start of the real daemon can get `HomeOwnedError` meanwhile.
-- A swap AFTER the re-check (during `ensureDirs`, the backup, `new Db()`) still redirects later path-string opens and opens the REAL `loom.db` with no lock collision, even while the live daemon is up. Pre-existing and NOT closed by this card; follow-up card `36d9306f` tracks it.
+- A swap AFTER the re-check (during `ensureDirs`, the backup, `new Db()`) is narrowed, not closed, by `36d9306f`: read that record for what it guards and what it leaves open.
 - A swap reverted before the re-check IS refused (the endpoint check); one reverted after it is the previous residual.
 
 ## Do not

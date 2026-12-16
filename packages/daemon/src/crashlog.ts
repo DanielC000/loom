@@ -46,6 +46,16 @@ const RESTART_EXIT_CODE = 75;
 
 let installed = false;
 let wrote = false;
+let suppressed = false;
+
+/**
+ * Stops every later crash.log write in THIS process. Only the boot's refused-home path calls it (36d9306f): that refusal
+ * exits non-zero with the crash handlers already armed, and the exit hook would otherwise write crash.log through a home
+ * path that has just been found swapped. Module-local, one-way, not reachable from any other crash path.
+ */
+export function suppressCrashlogWrites(): void {
+  suppressed = true;
+}
 
 /** Best-effort count of OPEN file descriptors (Linux `/proc` only; null on Windows/macOS or on error). */
 function openFdCount(): number | null {
@@ -96,7 +106,7 @@ export interface CrashlogInput {
  * Writes at most once per process (the first fatal wins); later handlers no-op so a record isn't clobbered.
  */
 export function writeCrashlog(input: CrashlogInput): void {
-  if (wrote) return;
+  if (wrote || suppressed) return;
   wrote = true;
   try {
     const err = input.error;

@@ -1,4 +1,6 @@
+import fs from "node:fs";
 import { loadBinLib, loadCanonicalLoomHome, homeLockEndpoint, type HomeLock } from "./home-lock.js";
+import { suppressCrashlogWrites } from "./crashlog.js";
 
 /**
  * The ONE early-boot precheck seam: everything that must refuse a boot BEFORE any write to LOOM_HOME
@@ -68,9 +70,7 @@ const canonicalLoomHome = await loadCanonicalLoomHome();
  * This is the ONE sanctioned call site besides `runEarlyBootPrechecks`: it needs the claim, so it can never move into it.
  * Residuals (a guard against confused boots, not a sandbox): the claim writes nothing into the home in TS (a macOS
  * tmpdir socket aside); a swapped boot holds the REAL home's endpoint key until this check releases it (a short
- * HomeOwnedError window for the real owner); a swap AFTER this check (during ensureDirs, the backup, `new Db()`) still
- * redirects later path-string opens and opens the REAL loom.db with no lock collision, even while the live daemon is up:
- * pre-existing, NOT closed here (follow-up card 36d9306f).
+ * HomeOwnedError window for the real owner); a swap AFTER this check is narrowed by `pinHome` below (36d9306f).
  * @decision b731a933 — never move this below any boot write or add an await between the claim and it.
  */
 export function recheckHomeAfterLock(
@@ -79,18 +79,64 @@ export function recheckHomeAfterLock(
   lockedHome: string,
   deps: { env?: NodeJS.ProcessEnv; exit?: (code: number) => never } = {},
 ): void {
-  const real = checkRealHomeInAgentSession({ env: deps.env ?? process.env, homeDir: shared.accountHomeDir(), loomHome: loomHomeRaw });
-  let message = real.refuse ? real.message : "";
-  if (!real.refuse) {
-    const now = homeLockEndpoint(canonicalLoomHome(lockedHome));
-    if (now !== lock.endpoint) {
-      message = `[boot] REFUSING to start: ${lockedHome} resolves to a different home than the one the home claim was taken on (claimed ${lock.endpoint}, now ${now}); the home was swapped while the daemon was starting.`;
-    }
-  }
+  const message = homeRefusal(lock, loomHomeRaw, lockedHome, deps.env ?? process.env);
   if (!message) return;
   lock.release();
   console.error(message);
   (deps.exit ?? process.exit)(1);
+}
+
+/** The ONE predicate behind the post-lock re-check and every later boot assertion: "" = fine, else the refusal message. */
+function homeRefusal(lock: HomeLock, loomHomeRaw: string, lockedHome: string, env: NodeJS.ProcessEnv): string {
+  const real = checkRealHomeInAgentSession({ env, homeDir: shared.accountHomeDir(), loomHome: loomHomeRaw });
+  if (real.refuse) return real.message;
+  const now = homeLockEndpoint(canonicalLoomHome(lockedHome));
+  if (now !== lock.endpoint) {
+    return `[boot] REFUSING to start: ${lockedHome} resolves to a different home than the one the home claim was taken on (claimed ${lock.endpoint}, now ${now}); the home was swapped while the daemon was starting.`;
+  }
+  return "";
+}
+
+/**
+ * Pins the claimed home's directory identity (`statSync` follows links: dev + ino of what the path resolves to NOW) and returns
+ * the assertion every boot write stage calls right before it writes, plus right after the DB / backup source is opened. The
+ * assertion is `homeRefusal` (the same predicate as `recheckHomeAfterLock`) AND an identity compare against the pin, so a swap
+ * reverted to a NEW directory of the same name is caught too. On refusal it releases the claim, silences the crash log (its exit
+ * hook would otherwise write crash.log through the swapped path), prints a `[boot] REFUSING to start:` line naming the stage, and
+ * exits 1. It never closes a handle opened through the swapped path: an unqueried handle (both call sites) closes without
+ * writing, but closing one that has queried a WAL database checkpoints it and would write the real DB; kept as defence in depth.
+ * Taking the pin creates the home directory when it is absent (the first write; microseconds after the b731a933 re-check).
+ * Residuals (a guard against confused boots, not a sandbox): each stage's own duration (the skill seed, the backup body, its
+ * rotation) is a window; a swap and a swap-back inside one open() call is invisible; the open itself may create a 0-byte
+ * loom.db in the swapped-to home when none existed; every path-string open after boot is unguarded.
+ * @decision 36d9306f — never copy the predicate, never close a handle opened through a swapped home on refusal.
+ */
+export function pinHome(
+  lock: HomeLock,
+  loomHomeRaw: string,
+  lockedHome: string,
+  deps: { env?: NodeJS.ProcessEnv; exit?: (code: number) => never } = {},
+): (stage: string) => void {
+  fs.mkdirSync(lockedHome, { recursive: true });
+  const pinned = fs.statSync(lockedHome, { bigint: true });
+  return (stage: string): void => {
+    let message = homeRefusal(lock, loomHomeRaw, lockedHome, deps.env ?? process.env);
+    if (!message) {
+      try {
+        const now = fs.statSync(lockedHome, { bigint: true });
+        if (now.dev !== pinned.dev || now.ino !== pinned.ino) {
+          message = `[boot] REFUSING to start: ${lockedHome} is a different directory than the one the home claim was pinned to (dev ${pinned.dev} ino ${pinned.ino}, now dev ${now.dev} ino ${now.ino}); the home was swapped while the daemon was starting.`;
+        }
+      } catch (err) {
+        message = `[boot] REFUSING to start: ${lockedHome} can no longer be inspected (${(err as Error).message}); the home was swapped while the daemon was starting.`;
+      }
+    }
+    if (!message) return;
+    suppressCrashlogWrites();
+    lock.release();
+    console.error(`${message} (before: ${stage})`);
+    (deps.exit ?? process.exit)(1);
+  };
 }
 
 /** Runs every early-boot precheck in order. Exits the process non-zero on a refusal. */

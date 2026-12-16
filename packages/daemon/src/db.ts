@@ -3342,9 +3342,15 @@ export class Db {
       try { this.questionsChangeListener?.(); } catch { /* listener faults never break a questions write */ }
     });
   }
-  constructor(file = DB_PATH, opts?: { allowProdDb?: boolean }) {
+  /**
+   * `afterOpen` (boot only, 36d9306f): runs right after the file is opened and BEFORE any pragma, SCHEMA or migration, so a
+   * home swapped under the open path is refused before anything is written. A refusal exits without closing this handle: it
+   * is unqueried here so a close would not write, but a close after any query on a WAL database checkpoints it (defence in depth).
+   */
+  constructor(file = DB_PATH, opts?: { allowProdDb?: boolean; afterOpen?: () => void }) {
     assertProdDbOpenAllowed(file, opts?.allowProdDb);
     this.db = new Database(file);
+    opts?.afterOpen?.();
     this.db.pragma("journal_mode = WAL");
     // @decision 825e4a79 — defense-in-depth for FUTURE writes only; never add an automatic VACUUM here
     // (exclusive lock, ~2x disk, unbounded cost) to retroactively scrub existing free-page/WAL content.

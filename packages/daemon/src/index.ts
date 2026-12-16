@@ -5,7 +5,7 @@ import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { resolveConfig, resolveCodescapeIntegrationPath, resolveCodescapeMemoryCeilingMb } from "@loom/shared";
 import { ensureDirs, PORT, LOOM_HOME, LOOM_HOME_RAW, LOGS_DIR, LOOPBACK_SECRET_PATH, isUsagePollerSuppressed } from "./paths.js";
-import { runEarlyBootPrechecks, recheckHomeAfterLock } from "./boot-precheck.js";
+import { runEarlyBootPrechecks, recheckHomeAfterLock, pinHome } from "./boot-precheck.js";
 import { installCrashHandlers, installEpipeTolerantStdio, hadCrashLogAtBoot as computeHadCrashLogAtBoot } from "./crashlog.js";
 import { writeShutdownMarker, readAndClearShutdownMarker } from "./shutdown-marker.js";
 import { HANDLED_SIGNALS, makeBootShutdownStub } from "./boot-shutdown-stub.js";
@@ -134,9 +134,12 @@ async function main(): Promise<void> {
   // @decision b731a933 — re-run the real-home refusal now the claim is held; keep it synchronous and ahead of every write.
   //
   // Residuals: the claim writes nothing into the home; a swapped boot holds the REAL home's endpoint key until this
-  // releases it; a swap AFTER this check (ensureDirs, backup, new Db) still opens the REAL loom.db with no lock collision,
-  // even while the live daemon is up (pre-existing, follow-up card 36d9306f). Not a sandbox.
+  // releases it. Not a sandbox.
   recheckHomeAfterLock(homeLock, LOOM_HOME_RAW, LOOM_HOME);
+  // @decision 36d9306f — pin the home's identity here and assert it before every boot write stage below and right after
+  // the DB / backup source is opened; never close a handle on refusal, never put an await between the re-check and the pin.
+  const assertHome = pinHome(homeLock, LOOM_HOME_RAW, LOOM_HOME);
+  assertHome("the crash handlers");
   // Top-level fatal-exit crash handler FIRST — so an uncaught exception / unhandled rejection / stray
   // non-zero exit at any point past here leaves a diagnosable crashlog under .loom (a real crash once
   // left no log signature at all). Idempotent + fail-safe; never throws.
@@ -162,6 +165,7 @@ async function main(): Promise<void> {
   for (const sig of HANDLED_SIGNALS) {
     process.on(sig, () => gracefulShutdown!(sig));
   }
+  assertHome("ensureDirs");
   ensureDirs();
   // Card 4719181f: tell the human at start (not only on the first refused spawn) when LOOM_HOME's own path
   // would make the deny rules fail open. Best-effort; never gates boot.
@@ -171,6 +175,7 @@ async function main(): Promise<void> {
     const unsafeConfigDirLine = claudeConfigDirUnsafeDenyRootBootLine();
     if (unsafeConfigDirLine) console.warn(unsafeConfigDirLine);
   } catch { /* best-effort; never block boot */ }
+  assertHome("seedGlobalSkills");
   const seeded = seedGlobalSkills();
   if (seeded.length) console.log(`[boot] seeded global skill(s): ${seeded.join(", ")}`);
   // Pre-migration safety snapshot: back up the EXISTING DB before we open it (migrations run in the Db
@@ -181,11 +186,13 @@ async function main(): Promise<void> {
   // yet — env-or-default only (see resolveBackupConfig's doc). The periodic ticker below, constructed
   // AFTER `db`/`platformOverride` are available, uses the fully-resolved `resolved.backup` instead.
   const bootBackupCfg = resolveBackupConfig();
-  if (bootBackupCfg.enabled) await takeBackup({ reason: "boot", keep: bootBackupCfg.keep });
+  assertHome("takeBackup");
+  if (bootBackupCfg.enabled) await takeBackup({ reason: "boot", keep: bootBackupCfg.keep, guard: () => assertHome("the backup") });
+  assertHome("the DB open");
   // @decision 0a03059e — this is the ONE legitimate call site; never add a second one, and never
   // replace it with an env var the daemon sets on itself.
   declareDaemonProcess();
-  const db = new Db();
+  const db = new Db(undefined, { afterOpen: () => assertHome("loom.db migrations") });
   dbForShutdown = db; // lets the boot-safe shutdown stub registered above best-effort close it
   // Card 832463ae: a host restored from a DB backup boots without secret.key; raise the shell banner's
   // missing-key episode now, not at the first spawn. Best-effort: never blocks boot.
