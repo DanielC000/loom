@@ -3797,6 +3797,10 @@ interface Live {
                         // drain/submit (mirror of `stopping`) so the ~10s reconcile drain can't submit pending
                         // into the capped account and CLOBBER lastPrompt — the killed turn resumeAfterRateLimit
                         // must replay. Set when the StopFailure is detected as rate_limit; cleared on resume.
+  /** @decision 4508e750 — the non-durable pending a parked session carried across a `daemon_restart`, held
+   *  here (NOT in `pending`, which would drain into the capped account) until `resumeAfterRateLimit`. Lives
+   *  and dies with this Live: cleared on stop and on exit, never re-keyed by session id. */
+  parkedRestartPending?: Array<{ text: string; giveUpHeldUntil?: number; mintedAtWallClock?: number }>;
   // @decision 2521bf51 — closes a race between a human's own Enter and the queue drain: never drain on
   // local composer byte-counting alone right after an Enter — the human's turn may not have genuinely
   // started yet (UserPromptSubmit hasn't fired), and draining early races the composer.
@@ -7906,6 +7910,7 @@ export class PtyHost {
       // live entry survives in the map with alive=false, and getPending reads live.pending). Covers
       // EVERY exit path — a Stop-initiated stop, a crash, a clean session end — not just stopWorker.
       live.pending.length = 0;
+      live.parkedRestartPending = undefined; // @decision 4508e750 — a dead Live never replays a stash
       // A session that died while something was awaiting waitForMcpSeen must resolve that wait NOW
       // (false — it will never connect) rather than leaving the waiter to time out on its own: the
       // waiter's own .then() (enqueueStdin) already no-ops safely on a dead session either way, but
@@ -16057,6 +16062,32 @@ export class PtyHost {
       console.log(`[rate-limit-resume] ${sessionId} no-lastPrompt note-submitted`);
       this.enqueueStdin(sessionId, RATE_LIMIT_NO_REPLAY_NOTE, "system", undefined, undefined, "warning");
     }
+    // @decision 4508e750 — LAST: after the replay/note above, so the restart-carried pending drains behind
+    // the turn that resumes the work. Taken-and-cleared first so a second resume can never replay it twice.
+    const carried = live.parkedRestartPending;
+    live.parkedRestartPending = undefined;
+    if (carried) {
+      carried.forEach((c, i) => {
+        try {
+          this.enqueueStdin(sessionId, c.text, "system", undefined, undefined, "agent", undefined, undefined, undefined, undefined, { giveUpHeldUntil: c.giveUpHeldUntil, mintedAtWallClock: c.mintedAtWallClock });
+        } catch (e) {
+          // eslint-disable-next-line no-console
+          console.warn(`[rate-limit-resume] ${sessionId} failed to replay a restart-carried pending entry at index ${i}: ${(e as Error)?.message ?? e}`);
+        }
+      });
+    }
+    return true;
+  }
+
+  /**
+   * @decision 4508e750 — a parked session's restart-carried pending is held here, never enqueued at boot (it would drain into the cap).
+   *
+   * Replayed by `resumeAfterRateLimit`. Returns false (nothing held) for a session with no live pty.
+   */
+  stashParkedRestartPending(sessionId: string, entries: Array<{ text: string; giveUpHeldUntil?: number; mintedAtWallClock?: number }>): boolean {
+    const live = this.live.get(sessionId);
+    if (!live?.alive || live.kind === "shell") return false;
+    live.parkedRestartPending = entries.length > 0 ? entries.slice() : undefined;
     return true;
   }
 
@@ -17052,6 +17083,7 @@ export class PtyHost {
     // field writes only (no await) → the M2 lower-busy→drain window in deliverHook is untouched.
     live.stopping = true;
     live.pending.length = 0;
+    live.parkedRestartPending = undefined; // @decision 4508e750 — a deliberate stop drops the stash like it drops `pending`
     live.humanDraftBlockedSince = null;
     // Bump the generation so a still-pending sendEnterAndVerify chain from whatever turn was in flight
     // recognizes it's stale and bails — the `alive` guard alone isn't enough during the graceful window

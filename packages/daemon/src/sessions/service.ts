@@ -9199,6 +9199,28 @@ export class SessionService {
         }
       });
     };
+    // @decision 4508e750 — a PARKED session's intent pending is stashed on its resumed Live and replayed by resumeAfterRateLimit, never enqueued now (it would drain into the cap).
+    const stashParkedPending = (id: string): void => {
+      try {
+        const holds = intent.pendingHolds?.[id] ?? {};
+        const mintedAt = intent.pendingMintedAt?.[id] ?? {};
+        const entries: Array<{ text: string; giveUpHeldUntil?: number; mintedAtWallClock?: number }> = [];
+        (intent.pending?.[id] ?? []).forEach((m, i) => {
+          if (typeof m !== "string") {
+            console.warn(`[restart] ${id} skipped a malformed pending entry at index ${i} (expected string, got ${typeof m}) — a corrupted or foreign-version restart-intent file`);
+            return;
+          }
+          entries.push({
+            text: m,
+            giveUpHeldUntil: typeof holds[i] === "number" ? holds[i] : undefined,
+            mintedAtWallClock: typeof mintedAt[i] === "number" ? mintedAt[i] : undefined,
+          });
+        });
+        if (entries.length > 0) this.pty.stashParkedRestartPending(id, entries);
+      } catch (e) {
+        console.warn(`[restart] ${id} failed to stash a parked session's pending: ${(e as Error)?.message ?? e}`);
+      }
+    };
     const isParked = (id: string): boolean => {
       const s = this.db.getSession(id);
       return !!s?.rateLimitedUntil && new Date(s.rateLimitedUntil).getTime() > now.getTime();
@@ -9355,7 +9377,7 @@ export class SessionService {
         if (!attempt.ok) { failed.push(e.sessionId); failedDetail.push(captureFailureDetail(e, attempt.reason)); continue; }
         resumed.push(e.sessionId);
         resumeOk = true;
-        if (parked) { skippedParked.push(e.sessionId); continue; } // resumed live; honor the park — no nudge/replay
+        if (parked) { skippedParked.push(e.sessionId); stashParkedPending(e.sessionId); continue; } // resumed live; honor the park — no nudge, pending held for resumeAfterRateLimit
         replayPending(e.sessionId);
         // The composer-dirty disclosure (see DRAFT_LOSS_NOTE) is ADDITIVE to whatever nudge a role already
         // gets — appended when one is enqueued below, or sent standalone when a role's classification would
@@ -9614,6 +9636,7 @@ export class SessionService {
     if (reqResumeOk) {
       if (isParked(reqId)) {
         skippedParked.push(reqId);
+        stashParkedPending(reqId);
       } else {
         // Round 2 Minor-2: only now has `isParked` actually returned `false` — this is what the catch
         // block's fallback gate below requires before it may ever fire.
