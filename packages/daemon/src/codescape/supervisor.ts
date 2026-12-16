@@ -25,6 +25,21 @@ import { winCmdShimSpawnTarget } from "../pty/resolve-bin.js";
  * cwd alignment alone cannot prevent an upstream resolver from walking past it.
  */
 
+/**
+ * The ONE env every codescape child that can run git (`ingest`, `serve`) is spawned with: the daemon's own env,
+ * `CODESCAPE_HOME` pinned (194d343d), and `GIT_OPTIONAL_LOCKS=0` forced even over an inherited value.
+ *
+ * @decision a799f797 — codescape's git status on worktrees must never take index.lock; force the pin, never fill-if-absent,
+ * and route every codescape spawn that can run git through this helper.
+ */
+export function codescapeSpawnEnv(homeDir: string): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { ...process.env };
+  for (const k of Object.keys(env)) if (k.toUpperCase() === "GIT_OPTIONAL_LOCKS") delete env[k]; // win32 env keys are case-insensitive
+  env.CODESCAPE_HOME = homeDir;
+  env.GIT_OPTIONAL_LOCKS = "0";
+  return env;
+}
+
 /** Cap (bytes) on the captured stdout+stderr tail kept for diagnostics — a bounded ring, mirrors OUTPUT_TAIL_BYTES in python/venv.ts. */
 const OUTPUT_TAIL_BYTES = 4096;
 
@@ -1248,7 +1263,7 @@ export class CodescapeSupervisor {
     // upstream cwd-relative walk — see the "★ CWD CONTRACT" doc above this class for why cwd alone is no
     // longer sufficient. Must match `serve`'s own CODESCAPE_HOME (spawnServe) or the two can disagree
     // about where the store lives.
-    const r = await runBounded(command, [...args, "ingest", repoPath], this.homeDir, this.ingestTimeoutMs, { ...process.env, CODESCAPE_HOME: this.homeDir });
+    const r = await runBounded(command, [...args, "ingest", repoPath], this.homeDir, this.ingestTimeoutMs, codescapeSpawnEnv(this.homeDir));
     if (!r.ok) {
       console.warn(`[codescape] ingest ${repoPath} ${r.timedOut ? "timed out" : `failed (exit ${r.code})`}${r.output ? ` — ${r.output}` : ""}`);
     }
@@ -1688,7 +1703,7 @@ export class CodescapeSupervisor {
       const target = winCmdShimSpawnTarget(command, args);
       return spawn(target.command, target.args, {
         cwd: this.homeDir, stdio: ["ignore", "pipe", "pipe"],
-        env: { ...process.env, CODESCAPE_HOME: this.homeDir },
+        env: codescapeSpawnEnv(this.homeDir),
       });
     } catch (err) {
       console.warn(`[codescape] serve spawn failed: ${(err as Error).message}`);

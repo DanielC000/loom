@@ -100,7 +100,7 @@ const logFile = path.join(cwd, "fake-codescape-calls.jsonl");
 function record(fields) {
   // Card 194d343d: also record the spawn's CODESCAPE_HOME env var (null if unset) so a test can prove
   // the daemon pins it explicitly on both ingest and serve, not just shares a cwd.
-  fs.appendFileSync(logFile, `${JSON.stringify({ ...fields, cwd, codescapeHomeEnv: process.env.CODESCAPE_HOME ?? null, pid: process.pid })}\n`);
+  fs.appendFileSync(logFile, `${JSON.stringify({ ...fields, cwd, codescapeHomeEnv: process.env.CODESCAPE_HOME ?? null, gitOptionalLocksEnv: process.env.GIT_OPTIONAL_LOCKS ?? null, pid: process.pid })}\n`);
 }
 
 if (args[0] === "ingest") {

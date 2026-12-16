@@ -113,6 +113,7 @@ check("(resolver) CODESCAPE_HOME_DIR derives from LOOM_HOME", CODESCAPE_HOME_DIR
 check("(resolver) resolveCodescapeBin() with no override falls back to the bare 'codescape' command",
   (() => { const r = resolveCodescapeBin(); return r.command !== process.execPath && r.args.length === 0; })());
 process.env.LOOM_CODESCAPE_BIN = fixtureCli;
+process.env.GIT_OPTIONAL_LOCKS = "1"; // card a799f797: an INHERITED value the spawn pin must override (see (a-git-locks))
 const resolvedBin = resolveCodescapeBin();
 check("(resolver) a .mjs override resolves to {command: node, args:[fixture]} (node-invocation shape)",
   resolvedBin.command === process.execPath && JSON.stringify(resolvedBin.args) === JSON.stringify([fixtureCli]));
@@ -246,6 +247,13 @@ check("(a-env) ingest's spawn env carries CODESCAPE_HOME === the resolved homeDi
   calls1[0]?.codescapeHomeEnv === path.resolve(homeDir));
 check("(a-env) serve's spawn env carries CODESCAPE_HOME === the SAME resolved homeDir as ingest",
   calls1[1]?.codescapeHomeEnv === path.resolve(homeDir) && calls1[1]?.codescapeHomeEnv === calls1[0]?.codescapeHomeEnv);
+
+// ===================== (a-git-locks) card a799f797: GIT_OPTIONAL_LOCKS=0 on BOTH ingest and serve ==========
+// codescape runs `git status` on worker worktrees; without the pin a stat-stale refresh takes index.lock and a
+// timeout kill leaves it stale. The daemon env below carries an INHERITED GIT_OPTIONAL_LOCKS=1 (set at the top
+// of this section's setup) so a fill-if-absent pin would fail: the pin must OVERRIDE.
+check("(a-git-locks) ingest's spawn env carries GIT_OPTIONAL_LOCKS=0 over an inherited '1'", calls1[0]?.gitOptionalLocksEnv === "0");
+check("(a-git-locks) serve's spawn env carries GIT_OPTIONAL_LOCKS=0 over an inherited '1'", calls1[1]?.gitOptionalLocksEnv === "0");
 
 // ===================== (a2) getHomeDir() (P4 wiring, card 088afc94) =====================
 // Exposes the shared ingest+serve cwd so a caller resolving codescape's OWN project id (manifest.ts
