@@ -89,7 +89,15 @@ class PtyStub {
     if (logicalId) this.ambiguous.set(logicalId, text);
     if (!this.live.has(id)) return { delivered: false, reason: "session-dead", queued: false };
     const stillGiveUpHeld = giveUpHeldUntil !== undefined && Date.now() < giveUpHeldUntil;
-    if (!this.busy.has(id) && !stillGiveUpHeld) return { delivered: true };
+    if (!this.busy.has(id) && !stillGiveUpHeld) {
+      // Real host: an immediately-delivered write still keeps an origin entry that can give up later
+      // (host.ts ~11965-11982). Opt-in so the pre-existing scenarios stay byte-identical.
+      // Held in a SEPARATE list: the test fires it only after the older chain has parked, because the real
+      // host's origin give-up lands later than the older chain's own (and an earlier one would write a
+      // session_message_gave_up row that hides the bug).
+      if (this.keepOriginOnDeliver && onGiveUpExhausted) (this.origins ??= []).push({ id, onGiveUpExhausted });
+      return { delivered: true };
+    }
     const a = this.q.get(id) ?? []; a.push({ text, onDeliver, onGiveUpExhausted }); this.q.set(id, a);
     return { delivered: false, position: a.length, queued: true, landsAt: "next-turn-boundary" };
   }
@@ -101,6 +109,7 @@ class PtyStub {
     if (m.onGiveUpExhausted) m.onGiveUpExhausted();
     return m.text;
   }
+  fireOrigins(id) { const mine = (this.origins ?? []).filter((o) => o.id === id); this.origins = (this.origins ?? []).filter((o) => o.id !== id); for (const o of mine) o.onGiveUpExhausted(); }
   getPending(id) { return (this.q.get(id) ?? []).map((m) => m.text); }
   getPersistablePendingSnapshot(id) { return { texts: (this.q.get(id) ?? []).filter((m) => !m.onDeliver).map((m) => m.text), holds: {} }; }
   waitForMcpSeen() { return Promise.resolve(true); }
@@ -271,6 +280,63 @@ try {
     const parkedNotices = mgrSent.filter((t) => t.includes("[loom:redelivery-parked]"));
     check("(5) THE INTENT: B's own park, onto an ALREADY-parked root, fires its OWN SECOND notice (not suppressed)", parkedNotices.length === 2);
     check("(5) NEITHER park is marked noticeSuppressed:true", parkedEvents.every((e) => e.detail?.noticeSuppressed !== true));
+  }
+
+  // ===== (6) card 7104de45: a resend DELIVERED at once (worker idle after give-up recovery, busy NOT re- ====
+  // ===== armed) writes no session_message_queued row; it must still resolve to the original root =========
+  {
+    const pty = new PtyStub();
+    pty.keepOriginOnDeliver = true;
+    const sessions = new SessionService(db, pty, new OrchestrationControl());
+    const mgr = `pns-f-mgr-${sfx}`, wkr = `pns-f-wkr-${sfx}`;
+    mkSession({ id: mgr, role: "manager" });
+    mkSession({ id: wkr, role: "worker", parentSessionId: mgr });
+    pty.setLive(mgr); pty.setLive(wkr); pty.setBusy(wkr); pty.setBusy(mgr, false);
+
+    sessions.messageWorker(mgr, wkr, "WEDGED_THEN_RESENT_WHILE_IDLE");
+    pty.giveUpOn(wkr); // give-up recovery: worker goes idle, busy is NOT re-armed; the re-mint stays held in q
+    const resend = sessions.messageWorker(mgr, wkr, "WEDGED_THEN_RESENT_WHILE_IDLE");
+    check("(6) setup: the resend was delivered at once (delivered:true, no queued row)", resend.delivered === true);
+    check("(6) setup: the resend auto-joined the original root", pty.ambiguous.size === 1);
+    for (let i = 0; i < 8; i++) pty.giveUpOn(wkr); // exhaust the ORIGINAL chain to PARK, still never re-arming busy
+    pty.fireOrigins(wkr); // the delivered resend's own origin entry gives up LATER (real host order)
+    for (let i = 0; i < 8; i++) pty.giveUpOn(wkr); // exhaust the resend's chain to PARK too
+
+    const parkedNotices = pty.sent.filter((s) => s.id === mgr).map((s) => s.text).filter((t) => t.includes("[loom:redelivery-parked]"));
+    const parkedEvents = gaveUpEventsFor(wkr).filter((e) => e.detail?.outcome === "parked");
+    check(`(6) THE FIX: exactly ONE notice reached the sender (parks: ${parkedEvents.map((e) => e.detail?.noticeSuppressedReason ?? "notified").join(", ")})`, parkedNotices.length === 1);
+    check("(6) the resend's directive event carries the effective root it joined",
+      db.listEventsForWorker(wkr).some((e) => e.kind === "message_worker" && e.detail?.msgId === resend.msgId && e.detail?.rootMsgId === parkedEvents[0]?.detail?.rootMsgId));
+    check("(6) no park is marked superseded-by-newer-directive",
+      parkedEvents.every((e) => e.detail?.noticeSuppressedReason !== "superseded-by-newer-directive"));
+  }
+
+  // ===== (7) NEGATIVE CONTROL for (6), same no-re-arm stub: a genuinely DIFFERENT newer directive that is ==
+  // ===== delivered at once still supersedes the older park =================================================
+  {
+    const pty = new PtyStub();
+    pty.keepOriginOnDeliver = true;
+    const sessions = new SessionService(db, pty, new OrchestrationControl());
+    const mgr = `pns-g-mgr-${sfx}`, wkr = `pns-g-wkr-${sfx}`;
+    mkSession({ id: mgr, role: "manager" });
+    mkSession({ id: wkr, role: "worker", parentSessionId: mgr });
+    pty.setLive(mgr); pty.setLive(wkr); pty.setBusy(wkr); pty.setBusy(mgr, false);
+
+    sessions.messageWorker(mgr, wkr, "OLD_DIRECTIVE_NO_REARM");
+    pty.giveUpOn(wkr);
+    const newer = sessions.messageWorker(mgr, wkr, "TOTALLY_DIFFERENT_DIRECTIVE_NO_REARM");
+    check("(7) setup: the newer directive was delivered at once and did not join", newer.delivered === true && pty.ambiguous.size === 2);
+    for (let i = 0; i < 8; i++) pty.giveUpOn(wkr);
+    pty.fireOrigins(wkr);
+    for (let i = 0; i < 8; i++) pty.giveUpOn(wkr);
+
+    const parkedEvents = gaveUpEventsFor(wkr).filter((e) => e.detail?.outcome === "parked");
+    const oldPark = parkedEvents.find((e) => e.detail?.noticeSuppressed === true);
+    check("(7) NEGATIVE CONTROL: the OLDER directive's park is still suppressed as superseded-by-newer-directive",
+      oldPark?.detail?.noticeSuppressedReason === "superseded-by-newer-directive");
+    const parkedNotices = pty.sent.filter((s) => s.id === mgr).map((s) => s.text).filter((t) => t.includes("[loom:redelivery-parked]"));
+    check("(7) the newer directive's own park still notifies (exactly one notice, about the newer content)",
+      parkedNotices.length === 1 && parkedNotices[0].includes("TOTALLY_DIFFERENT_DIRECTIVE_NO_REARM"));
   }
 
   db.close();

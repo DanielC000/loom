@@ -13181,7 +13181,8 @@ export class SessionService {
     const mintedAtWallClock = Date.now();
     // Durable-tracked: if the worker is busy the message is HELD in its FIFO and persisted as
     // `session_message_queued` so a sender death / daemon restart can't drop it (card 2ca18433).
-    const r = this.enqueueDurableMessage(workerSessionId, framed, { sender: managerSessionId, taskId: worker.taskId ?? null, resendOf, mintedAtWallClock });
+    let effectiveRoot: string | undefined;
+    const r = this.enqueueDurableMessage(workerSessionId, framed, { sender: managerSessionId, taskId: worker.taskId ?? null, resendOf, mintedAtWallClock, onRootResolved: (root) => { effectiveRoot = root; } });
     // Card 343441bd: `msgId` (always minted — see enqueueDurableMessage's doc) lets the staleDirective
     // projection find THIS directive later. `turnSeqAtDelivery` is stamped HERE only on the immediate-
     // delivery path (r.delivered — `worker.turnSeq` was already read above and submit() itself never
@@ -13199,7 +13200,9 @@ export class SessionService {
     this.db.appendEvent({
       id: randomUUID(), ts: new Date().toISOString(),
       managerSessionId, workerSessionId, taskId: worker.taskId ?? null, kind: "message_worker",
-      detail: r.delivered ? { msgId: r.msgId, turnSeqAtDelivery: worker.turnSeq ?? 0 } : { msgId: r.msgId },
+      // `rootMsgId` stamped ONLY on the delivered path: the held path's `session_message_queued` row already
+      // carries it, and a delivered dispatch writes no such row (see suppressMootParkNotice's effectiveRootOf).
+      detail: r.delivered ? { msgId: r.msgId, turnSeqAtDelivery: worker.turnSeq ?? 0, ...(effectiveRoot ? { rootMsgId: effectiveRoot } : {}) } : { msgId: r.msgId },
     });
     // Card 17576ca3: dispatch-time advisory, computed once off the row fetched above (synchronous call,
     // so its ctxInputTokens can't change out from under us) and attached to whichever return path below
@@ -13411,7 +13414,8 @@ export class SessionService {
     // `mintedAtWallClock` doc (this covers BOTH worker_redirect and the companion session-redirect, the
     // two `:redirect` variants sharing this core).
     const mintedAtWallClock = Date.now();
-    const r0 = this.enqueueDurableMessage(target.id, framed, { sender: opts.enqueueSender, taskId: target.taskId ?? null, mintedAtWallClock, headInsert: opts.headInsert });
+    let effectiveRoot: string | undefined;
+    const r0 = this.enqueueDurableMessage(target.id, framed, { sender: opts.enqueueSender, taskId: target.taskId ?? null, mintedAtWallClock, headInsert: opts.headInsert, onRootResolved: (root) => { effectiveRoot = root; } });
     // (c) Interrupt ONLY when the redirect was HELD (the target was busy). For an idle target the redirect
     // already went out as a turn (delivered:true) — there is nothing to cancel, and an Esc would wrongly
     // cancel that very turn.
@@ -13431,7 +13435,7 @@ export class SessionService {
       managerSessionId: opts.eventManagerId, workerSessionId: target.id, taskId: target.taskId ?? null, kind: "redirect_worker",
       detail: {
         delivered: r.delivered, superseded: flushed.length + parkedDiscarded, queuedMsgId: r.msgId,
-        ...(r.delivered ? { turnSeqAtDelivery: target.turnSeq ?? 0 } : {}),
+        ...(r.delivered ? { turnSeqAtDelivery: target.turnSeq ?? 0, ...(effectiveRoot ? { rootMsgId: effectiveRoot } : {}) } : {}),
         ...opts.extraDetail,
       },
     });
@@ -13627,6 +13631,11 @@ export class SessionService {
        *  (pty/host.ts) — see that field's doc. Only `deliverRedirect`'s `redirectWorkerForContextInterrupt`
        *  caller passes `true`; every other caller omits it, byte-identical to before this field existed. */
       headInsert?: boolean;
+      /** Receives the EFFECTIVE `rootMsgId` this dispatch resolved to (own id, `resendOf`, or an auto-join),
+       *  so a caller whose own event is the ONLY durable trace of an immediately-DELIVERED dispatch (no
+       *  `session_message_queued` row is written then) can stamp it — `suppressMootParkNotice`'s
+       *  `effectiveRootOf` reads it back. Not part of the returned result, so no tool response gains a key. */
+      onRootResolved?: (rootMsgId: string) => void;
     },
   ): EnqueueResult & { msgId: string } {
     const msgId = randomUUID();
@@ -13678,6 +13687,7 @@ export class SessionService {
     const resendOfParked = ctx.resendOf != null && this.isRootParked(recipientId, ctx.resendOf);
     const joinedOntoParkedRoot = ctx.joinedOntoParkedRoot === true || bypassOwnershipGateOnce || resendOfParked;
     const rootMsgId = ctx.rootMsgId ?? ctx.resendOf ?? autoJoinedId ?? msgId; // self-root only when nothing above applies
+    ctx.onRootResolved?.(rootMsgId);
     // onDeliver carries an OPTIONAL reason: the normal drain/pull paths fire it with no arg (a plain
     // delivery); a flush/SUPERSEDE caller (redirectWorker) passes "superseded" so the resolution event
     // records WHY the durable record closed without being delivered as a turn.
@@ -13818,9 +13828,13 @@ export class SessionService {
     // `forThisRoot` check already reads — before comparing, so two dispatches sharing one auto-joined
     // root are correctly recognized as the SAME chain (handled by the duplicate-parked check above, never
     // by this one) rather than as one superseding the other.
+    // An immediately-DELIVERED dispatch writes no `session_message_queued` row, so its own directive event
+    // (`message_worker`/`redirect_worker`) stamps the effective root instead — read it as a third source,
+    // or an auto-joined resend that was delivered at once reads as a different, newer directive.
     const effectiveRootOf = (aMsgId: string): string => {
       const linked = events.find((e) =>
-        (e.kind === "session_message_gave_up" || e.kind === "session_message_queued") && e.detail?.msgId === aMsgId);
+        (e.kind === "session_message_gave_up" || e.kind === "session_message_queued") && e.detail?.msgId === aMsgId)
+        ?? events.find((e) => isDirective(e) && idOf(e) === aMsgId && typeof e.detail?.rootMsgId === "string");
       return (linked?.detail?.rootMsgId as string | undefined) ?? aMsgId;
     };
     const thisDirectiveEvent = events.find((e) => {
