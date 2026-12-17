@@ -59,24 +59,38 @@ export class RateLimitWatcher {
 
   tick(now: Date = new Date()): void {
     for (const s of this.deps.db.listRateLimitEpisodes()) {
-      // The DB 'live' flag can lag a just-dead pty by a tick; double-check before acting.
-      if (!this.deps.pty.isAlive(s.id)) continue;
-      const deadlinePassed = !!s.rateLimitDeadline && new Date(s.rateLimitDeadline).getTime() <= now.getTime();
-
-      if (s.rateLimitedUntil != null) {
-        // Parked: waiting for the reset. The reset is checked FIRST: a first tick that only arrives after
-        // until + grace (daemon down, host asleep, a long stall) finds a park whose limit HAS reset, and
-        // bailing it on a stale deadline would abandon a resumable session.
-        if (new Date(s.rateLimitedUntil).getTime() <= now.getTime()) { this.resume(s, now); continue; }
-        // Still before the reset. A deadline is normally >= until + grace (armRateLimitDeadline), so this
-        // bail is normally unreachable. The reachable shapes are legacy rows armed before that floor, and a
-        // crash between the non-transactional setRateLimitedUntil and armRateLimitDeadline on a re-cap.
-        if (deadlinePassed) this.bail(s.id, s.rateLimitDeadline!);
-      } else {
-        // Recovering: we already re-submitted; awaiting the turn's outcome.
-        if (!s.busy) this.succeed(s.id);          // completed without re-capping → episode over
-        else if (deadlinePassed) this.bail(s.id, s.rateLimitDeadline!); // hung past the deadline
+      // Per-session isolation: one session whose handling throws (a malformed breaker row, a DB error)
+      // must not abort the pass for every session after it. The failed session stays as it was (parked
+      // sessions keep their park), so the next tick retries it.
+      try {
+        this.tickSession(s, now);
+      } catch (err) {
+        // Bounded + redaction-safe: session id and the error CLASS only, never the message text.
+        const cls = (err instanceof Error ? err.name : typeof err).replace(/[^\w$.-]/g, "").slice(0, 64) || "unknown";
+        // eslint-disable-next-line no-console
+        console.log(`[rate-limit-watcher] ${s.id} tick-error class=${cls}`);
       }
+    }
+  }
+
+  private tickSession(s: Session, now: Date): void {
+    // The DB 'live' flag can lag a just-dead pty by a tick; double-check before acting.
+    if (!this.deps.pty.isAlive(s.id)) return;
+    const deadlinePassed = !!s.rateLimitDeadline && new Date(s.rateLimitDeadline).getTime() <= now.getTime();
+
+    if (s.rateLimitedUntil != null) {
+      // Parked: waiting for the reset. The reset is checked FIRST: a first tick that only arrives after
+      // until + grace (daemon down, host asleep, a long stall) finds a park whose limit HAS reset, and
+      // bailing it on a stale deadline would abandon a resumable session.
+      if (new Date(s.rateLimitedUntil).getTime() <= now.getTime()) { this.resume(s, now); return; }
+      // Still before the reset. A deadline is normally >= until + grace (armRateLimitDeadline), so this
+      // bail is normally unreachable. The reachable shapes are legacy rows armed before that floor, and a
+      // crash between the non-transactional setRateLimitedUntil and armRateLimitDeadline on a re-cap.
+      if (deadlinePassed) this.bail(s.id, s.rateLimitDeadline!);
+    } else {
+      // Recovering: we already re-submitted; awaiting the turn's outcome.
+      if (!s.busy) this.succeed(s.id);          // completed without re-capping → episode over
+      else if (deadlinePassed) this.bail(s.id, s.rateLimitDeadline!); // hung past the deadline
     }
   }
 
