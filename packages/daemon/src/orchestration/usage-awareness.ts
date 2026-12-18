@@ -134,13 +134,29 @@ export type UsageRecordClearReason =
  *  - no reset: cleared only when `lastRateLimitAt` is not newer than `parkedCapAt` (this session's own
  *    cap instant) plus the slack; a newer hit is another session's → kept;
  *  - any unparseable field, or an unknown `parkedCapAt` with no reset → kept.
- * The HUMAN clear routes keep using the unconditional {@link clearClaudeRateLimit}.
+ * The HUMAN clear routes keep using the unconditional {@link clearClaudeRateLimit}. Production code
+ * (RateLimitWatcher) now calls {@link decideClaudeRateLimitClear} and applies the clear itself after the
+ * lift; this wrapper remains for tests and external callers that want decide+clear in one call.
  * `reason` is a bounded enum, safe to log.
  */
 export function clearClaudeRateLimitIfResolved(
   now: Date, parkedCapAt: string | null | undefined, recencyWindowMs: number = RECENCY_WINDOW_MS,
 ): { cleared: boolean; reason: UsageRecordClearReason } {
-  const clear = (reason: UsageRecordClearReason) => { clearClaudeRateLimit(); return { cleared: true, reason }; };
+  const decision = decideClaudeRateLimitClear(now, parkedCapAt, recencyWindowMs);
+  if (decision.cleared) clearClaudeRateLimit();
+  return decision;
+}
+
+/**
+ * The DECISION half of {@link clearClaudeRateLimitIfResolved}: the same compare-and-clear verdict with
+ * NO side effect (it only reads the record). `cleared:true` means "the caller should now drop the record".
+ * Split out so the watcher can take the verdict before it nulls a park and apply the fs clear only after
+ * the held session has been lifted — a failed record clear must never block that lift.
+ */
+export function decideClaudeRateLimitClear(
+  now: Date, parkedCapAt: string | null | undefined, recencyWindowMs: number = RECENCY_WINDOW_MS,
+): { cleared: boolean; reason: UsageRecordClearReason } {
+  const clear = (reason: UsageRecordClearReason) => ({ cleared: true, reason });
   const keep = (reason: UsageRecordClearReason) => ({ cleared: false, reason });
   if (!fs.existsSync(STATE_PATH)) return { cleared: false, reason: "no-record" };
   let state: ClaudeUsageState;

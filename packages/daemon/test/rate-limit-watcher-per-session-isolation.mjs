@@ -1,10 +1,13 @@
 // RateLimitWatcher.tick() per-session isolation (card 73a116a8). One session whose handling throws must not
-// abort the pass for the sessions after it: B still resumes and C still bails in the SAME tick, the failing
-// session stays as it was (retried next tick), and the bounded log line names the session id + the error
-// CLASS only (never the message text).
+// abort the pass for the sessions after it: B still resumes and C still bails in the SAME tick, and the bounded
+// log line names the session id + the error CLASS only (never the message text).
+// A throw BEFORE the park is nulled leaves the session as it was (retried next tick); a throw AFTER the null
+// does NOT — the lift (resumeAfterRateLimit) is still attempted (card 2cf9323b; S5 here, rate-limit-lift-after-null-throw.mjs).
 // Hermetic: temp LOOM_HOME + temp Db + stub pty; injected clock; no daemon, no claude, no sleeps.
 //   S1 A's pty.isAlive throws (A stays parked untouched) -> B resumed, C bailed same tick; next tick A resumes.
-//   S2 A's breaker-state read throws inside resume() -> B resumed, C bailed same tick.
+//   S2 A's breaker-state read throws inside resume() BEFORE the null -> B resumed, C bailed same tick; A stays
+//      parked with NO resume attempted, and the next clean tick resumes it.
+//   S5 a throw AFTER the null -> A's park is nulled AND resumeAfterRateLimit was still called for A.
 //   S3 log line carries id + class only; the secret in the error message never reaches the log.
 //   S4 negative control: a clean pass logs no tick-error line.
 // RUN: node test/rate-limit-watcher-per-session-isolation.mjs   (needs the daemon built: ../dist/*)
@@ -117,6 +120,24 @@ function seedAll(e) {
   check("S2 B resumed in the same tick as A's mid-resume throw", e.resumed.includes("B") && !e.resumed.includes("A"));
   check("S2 C bailed in the same tick", bailedCount(e, "C") === 1);
   check("S2 log names A + RangeError only", logs.some((l) => l === "[rate-limit-watcher] A tick-error class=RangeError") && !logs.some((l) => l.includes(SECRET)));
+  check("S2 A stays parked (the throw came before the null)", e.db.getSession("A").rateLimitedUntil !== null);
+  e.db.getRateLimitLoopBreakerState = orig;
+  tickChecked(e, "S2 retry");
+  check("S2 the next clean tick resumes A", e.resumed.includes("A") && e.db.getSession("A").rateLimitedUntil === null);
+  cleanupEnv(e);
+}
+
+// ---- S5: a throw AFTER the park is nulled must not skip the lift ----
+{
+  const e = makeEnv();
+  seedParkedDue(e, "A");
+  const realLog = console.log;
+  let injected = 0;
+  console.log = (...a) => { if (String(a[0]).includes("A resume reset=")) { injected++; throw new RangeError(SECRET); } };
+  try { e.watcher.tick(NOW); } finally { console.log = realLog; }
+  check("S5 the injected throw fired exactly once", injected === 1);
+  check("S5 A's park is nulled (the throw landed after the null)", e.db.getSession("A").rateLimitedUntil === null);
+  check("S5 resumeAfterRateLimit was still called for A — the held session is lifted, not stranded", e.resumed.includes("A"));
   cleanupEnv(e);
 }
 

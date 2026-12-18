@@ -1231,37 +1231,64 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // applies to every parked-or-bailed row (live or stale); the RESUME is scoped to LIVE (an exited session
   // can't resume — resumeAfterRateLimit also no-ops on a dead pty as a backstop). The global latch is
   // dropped ONCE up front (not per session). Returns how many live sessions were resumed.
-  app.post("/api/usage/clear-hold", async () => {
+  app.post("/api/usage/clear-hold", async (_req, reply) => {
     // card 33d5aef1: was there actually a latch/park to clear? — a no-op clear-hold (nothing armed, no
     // rows parked) must not fabricate an episode-end event (DoD item 5's positive control, applied here too).
     const hadLatch = readClaudeUsageState().lastRateLimitAt != null;
     clearClaudeRateLimit();
     let resumed = 0;
     const rows = deps.db.listRateLimited();
+    // @decision 2cf9323b — per-row containment: each row's lift runs in a finally, and a throw on one row is counted, never aborts the rest.
+    let failed = 0;
     for (const s of rows) {
-      deps.db.setRateLimitedUntil(s.id, null, null);
-      deps.db.clearRateLimitDeadline(s.id);
-      deps.db.clearRateLimitLoopBreakerState(s.id); // card dfef375f item 3 — a cleared episode must not carry a stale re-cap count forward
-      deps.db.setRateLimitBailedAt(s.id, null); // card dfef375f round 3 item 1 — a human clear also lifts the durable bailed marker
-      if (s.processState === "live" && deps.pty.resumeAfterRateLimit(s.id)) {
-        resumed++;
-        // Card dfef375f round 2 item 2: stamp the ACTUAL resume instant (AFTER the loop-breaker clear
-        // above, so a re-cap on the fresh episode this clear starts is measured against THIS resume).
-        deps.db.recordRateLimitResume(s.id, new Date().toISOString());
-        // card 902d089f: a resumed MANAGER may have a cap-queue entry that maybeDrainCapQueue requeued
-        // on the very UsageLimitError this clear resolves — drain it now instead of waiting for an
-        // unrelated worker to exit. Fire-and-forget + idempotent, like every other drain call site.
-        if (s.role === "manager") void deps.sessions.maybeDrainCapQueue(s.id);
-      }
-      // card 33d5aef1: per-session episode-end twin, same kind RateLimitWatcher.succeed() uses — this
-      // cascade collapses resume+recovery into one manual action rather than the watcher's phased
-      // resume→succeed. NON-FATAL: a logging fault must never change this route's response.
       try {
-        deps.db.appendEvent({
-          id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s.id,
-          kind: "rate_limit_recovered", detail: { actor: "manual_global_clear" },
-        });
-      } catch { /* best-effort audit trail — never break the clear itself */ }
+        // `nulled` gates the lift: a throw on the FIRST write leaves the park (and so the watcher's route to the
+        // hold) intact, so lifting then would be the resume-before-null ordering the decision record forbids.
+        let nulled = false;
+        let lifted = false;
+        let fault: { err: unknown } | undefined;
+        try {
+          deps.db.setRateLimitedUntil(s.id, null, null);
+          nulled = true;
+          deps.db.clearRateLimitDeadline(s.id);
+          deps.db.clearRateLimitLoopBreakerState(s.id); // card dfef375f item 3 — a cleared episode must not carry a stale re-cap count forward
+          deps.db.setRateLimitBailedAt(s.id, null); // card dfef375f round 3 item 1 — a human clear also lifts the durable bailed marker
+        } catch (err) {
+          fault = { err };
+        } finally {
+          lifted = nulled && s.processState === "live" && deps.pty.resumeAfterRateLimit(s.id);
+        }
+        if (!nulled) throw fault!.err;
+        if (lifted) {
+          resumed++;
+          try {
+            // Card dfef375f round 2 item 2: stamp the ACTUAL resume instant (AFTER the loop-breaker clear
+            // above, so a re-cap on the fresh episode this clear starts is measured against THIS resume).
+            deps.db.recordRateLimitResume(s.id, new Date().toISOString());
+          } finally {
+            // card 902d089f: a resumed MANAGER may have a cap-queue entry that maybeDrainCapQueue requeued
+            // on the very UsageLimitError this clear resolves — drain it now instead of waiting for an
+            // unrelated worker to exit. Fire-and-forget + idempotent, like every other drain call site.
+            if (s.role === "manager") void deps.sessions.maybeDrainCapQueue(s.id);
+          }
+        }
+        // card 33d5aef1: per-session episode-end twin, same kind RateLimitWatcher.succeed() uses — this
+        // cascade collapses resume+recovery into one manual action rather than the watcher's phased
+        // resume→succeed. NON-FATAL: a logging fault must never change this route's response.
+        try {
+          deps.db.appendEvent({
+            id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s.id,
+            kind: "rate_limit_recovered", detail: { actor: "manual_global_clear" },
+          });
+        } catch { /* best-effort audit trail — never break the clear itself */ }
+        if (fault) throw fault.err; // post-lift bookkeeping done; now count the row as failed
+      } catch (err) {
+        // Bounded + redaction-safe: session id and the error CLASS only, never the message text.
+        failed++;
+        const cls = (err instanceof Error ? err.name : typeof err).replace(/[^\w$.-]/g, "").slice(0, 64) || "unknown";
+        // eslint-disable-next-line no-console
+        console.log(`[usage-clear-hold] ${s.id} row-error class=${cls}`);
+      }
     }
     // card 33d5aef1: session-less (a GLOBAL action, not scoped to one session) — this is the durable
     // answer to "was the hold cleared by the watcher or manually," including the dangerous case where
@@ -1278,6 +1305,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
         });
       } catch { /* best-effort audit trail — never break the clear itself */ }
     }
+    // The global latch WAS dropped (above) and the other rows resumed, so the error body says that, never `cleared:false`.
+    if (failed > 0) return reply.code(500).send({ error: `usage latch cleared; resuming failed for ${failed} of ${rows.length} session(s)`, latchCleared: true, resumed, failed });
     return { cleared: true, resumed };
   });
   // --- HISTORICAL token/cost usage over a timespan, optionally project-scoped. Read-only aggregation of
@@ -7433,18 +7462,33 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     // report "nothing was parked" and emit zero episode events for a session that genuinely was.
     const wasParked = session.rateLimitedUntil != null || session.rateLimitDeadline != null || session.rateLimitBailedAt != null;
     const hadLatch = readClaudeUsageState().lastRateLimitAt != null;
-    deps.db.setRateLimitedUntil(id, null, null);
-    deps.db.clearRateLimitDeadline(id);
-    deps.db.clearRateLimitLoopBreakerState(id); // card dfef375f item 3 — a cleared episode must not carry a stale re-cap count forward
-    deps.db.setRateLimitBailedAt(id, null); // card dfef375f round 3 item 1 — a human clear also lifts the durable bailed marker
-    clearClaudeRateLimit();
-    const resumed = deps.pty.resumeAfterRateLimit(id); // re-submits the held turn; false (no-op) if not live
-    // Card dfef375f round 2 item 2: stamp the ACTUAL resume instant (AFTER the loop-breaker clear
-    // above, so a re-cap on the fresh episode this clear starts is measured against THIS resume).
-    if (resumed) deps.db.recordRateLimitResume(id, new Date().toISOString());
-    // card 902d089f: mirrors the /api/usage/clear-hold cascade above — drain a resumed manager's own
-    // cap-queue rather than leaving a usage-limit-requeued entry to wait for an unrelated worker exit.
-    if (resumed && session.role === "manager") void deps.sessions.maybeDrainCapQueue(id);
+    // @decision 2cf9323b — the lift runs in a finally: a throw after the park is nulled must not strand the in-memory hold.
+    // `nulled` gates the lift: a throw on the FIRST write leaves the park intact (the watcher still sees the hold), so it must not lift.
+    let nulled = false;
+    let resumed = false;
+    let fault: { err: unknown } | undefined;
+    try {
+      deps.db.setRateLimitedUntil(id, null, null);
+      nulled = true;
+      deps.db.clearRateLimitDeadline(id);
+      deps.db.clearRateLimitLoopBreakerState(id); // card dfef375f item 3 — a cleared episode must not carry a stale re-cap count forward
+      deps.db.setRateLimitBailedAt(id, null); // card dfef375f round 3 item 1 — a human clear also lifts the durable bailed marker
+      clearClaudeRateLimit();
+    } catch (err) {
+      fault = { err };
+    } finally {
+      if (nulled) resumed = deps.pty.resumeAfterRateLimit(id); // re-submits the held turn; false (no-op) if not live
+    }
+    if (!nulled) throw fault!.err;
+    try {
+      // Card dfef375f round 2 item 2: stamp the ACTUAL resume instant (AFTER the loop-breaker clear
+      // above, so a re-cap on the fresh episode this clear starts is measured against THIS resume).
+      if (resumed) deps.db.recordRateLimitResume(id, new Date().toISOString());
+    } finally {
+      // card 902d089f: mirrors the /api/usage/clear-hold cascade above — drain a resumed manager's own
+      // cap-queue rather than leaving a usage-limit-requeued entry to wait for an unrelated worker exit.
+      if (resumed && session.role === "manager") void deps.sessions.maybeDrainCapQueue(id);
+    }
     // card 33d5aef1: durable twins of this manual episode-end (same kind RateLimitWatcher.succeed() uses,
     // + the actor-attributed latch clear — the card's central "watcher vs manual" forensic question).
     // NON-FATAL: a logging fault must never change this route's response/status code. The two events gate
@@ -7465,6 +7509,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
         });
       } catch { /* best-effort audit trail — never break the clear itself */ }
     }
+    if (fault) throw fault.err; // post-lift bookkeeping done; the failure still answers 500
     return reply.send(deps.db.getSession(id));
   });
   // Card a33bdfc0: the human's unsent raw-terminal draft, for the session page's discard confirm. HUMAN-only

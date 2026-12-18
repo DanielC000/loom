@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { Db } from "../db.js";
 import { resolveConfig } from "@loom/shared";
 import type { Session } from "@loom/shared";
-import { clearClaudeRateLimitIfResolved } from "./usage-awareness.js";
+import { clearClaudeRateLimit, decideClaudeRateLimitClear } from "./usage-awareness.js";
 import { bailRateLimitEpisode, type RateLimitBailPty } from "./rate-limit-bail.js";
 
 /** The slice of PtyHost the watcher needs (injectable so the tick logic unit-tests with a stub). */
@@ -95,13 +95,9 @@ export class RateLimitWatcher {
   }
 
   private resume(s: Session, tickNow: Date): void {
-    // Clear the park but KEEP the deadline (the episode continues until success/bail). lastError is
-    // cleared (we're actively resuming, not waiting). Relax global awareness so the queue proceeds.
-    this.deps.db.setRateLimitedUntil(s.id, null, null);
-    // Card dfef375f item 1 (watcher-side diagnostic): redaction-safe — session id + the reset instant
-    // only, never any message text.
-    // eslint-disable-next-line no-console
-    console.log(`[rate-limit-watcher] ${s.id} resume reset=${s.rateLimitedUntil}`);
+    // @decision 2cf9323b — every throwable step runs BEFORE the park is nulled; the lift sits in a finally.
+    // Do not move work between the null and the lift: the park is the only thing that makes the hold visible.
+
     // Compare-and-clear: another session's later reset / newer hit must survive THIS resume (the global
     // spawn gate stays shut). Read A's own cap instant BEFORE any breaker state changes below.
     const rlCfg = resolveConfig(undefined, this.deps.db.getPlatformConfig()).platform.rateLimit;
@@ -118,12 +114,25 @@ export class RateLimitWatcher {
       ? this.deps.db.rebaseRateLimitDeadlineOnLateResume(s.id, new Date(tickNow.getTime() + rlCfg.deadlineAfterResetMs).toISOString())
       : s.rateLimitDeadline;
     const recencyWindowMs = rlCfg.recencyWindowMs;
-    const usageClear = clearClaudeRateLimitIfResolved(tickNow, this.deps.db.getRateLimitLoopBreakerState(s.id)?.lastCapAt, recencyWindowMs);
-    if (!usageClear.cleared && usageClear.reason !== "no-record") {
+    const usageClear = decideClaudeRateLimitClear(tickNow, this.deps.db.getRateLimitLoopBreakerState(s.id)?.lastCapAt, recencyWindowMs);
+    // Clear the park but KEEP the deadline (the episode continues until success/bail). lastError is
+    // cleared (we're actively resuming, not waiting).
+    this.deps.db.setRateLimitedUntil(s.id, null, null);
+    try {
+      // Card dfef375f item 1 (watcher-side diagnostic): redaction-safe — session id + the reset instant
+      // only, never any message text.
+      // eslint-disable-next-line no-console
+      console.log(`[rate-limit-watcher] ${s.id} resume reset=${s.rateLimitedUntil}`);
+    } finally {
+      this.deps.pty.resumeAfterRateLimit(s.id);
+    }
+    // Relax global awareness so the queue proceeds — AFTER the lift, and never allowed to block it.
+    if (usageClear.cleared) {
+      try { clearClaudeRateLimit(); } catch { /* best-effort; the record stays, a human can clear it */ }
+    } else if (usageClear.reason !== "no-record") {
       // eslint-disable-next-line no-console
       console.log(`[rate-limit-watcher] ${s.id} kept-usage-record reason=${usageClear.reason}`);
     }
-    this.deps.pty.resumeAfterRateLimit(s.id);
     // card 33d5aef1: durable twins of the transition above — the resume-at column that just carried this
     // information is about to be nulled by a re-cap or the eventual succeed/bail, so record it now.
     const now = new Date().toISOString();
