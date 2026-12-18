@@ -3,26 +3,28 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 // PtyHost.resumeAfterRateLimit had NO `busy` check anywhere. `POST /api/sessions/:id/rate-limit/clear`
 // (gateway/server.ts) calls it unconditionally for ANY live session id — no server-side busy/parked
 // guard. `live.lastPrompt` is set by ANY submit() (not just a rate-limit kill), so it's populated on a
-// perfectly ordinary, never-parked session too.
+// perfectly ordinary session too.
 //
 // Result pre-fix: hitting that REST route (or calling resumeAfterRateLimit directly) against a session
 // that is BUSY with an ordinary in-flight turn falls straight through the 7edd420b `stopping`/`drainHeld`
-// gate (both false — the session was never parked) into a DIRECT submit() — re-arming a SECOND turn on
-// top of the one already running. That's the double-turn hazard the M1/M2 busy-gate ordering exists to
-// prevent.
+// gate (both false) into a DIRECT submit() — re-arming a SECOND turn on top of the one already running.
+// That's the double-turn hazard the M1/M2 busy-gate ordering exists to prevent. Since the not-held no-op, a
+// NEVER-held busy session never reaches that code (see resume-after-rate-limit-not-held-noop.mjs (3b)); this
+// file keeps the busy check honest for the one shape that still reaches it: a session HELD while busy (a
+// worker_spawn deferral hold lifted mid-turn).
 //
 // Fix: resumeAfterRateLimit itself now also gates on `live.busy` (defense-in-depth, mirroring
 // enqueueStdin's own idle-submit gate re-checking rather than trusting its caller) and skips the replay
-// entirely (no submit, no queue) when the session is busy — a busy session was never legitimately parked
-// (rateLimited ⇒ !busy), so there is no genuinely-held turn to preserve.
+// entirely (no submit, no queue) when the session is busy — a StopFailure park implies !busy, so a busy hold
+// (the deferral case) has no cap-killed turn to preserve.
 //
 // Fully hermetic — a REAL PtyHost driven against a FAKE pty via the same SeamHost seam
 // companion-live-upgrade.mjs / resume-after-rate-limit-stop-gate.mjs use (createPty() capture, kill()
 // fires the real onExit synchronously) — no real claude, no daemon, no network.
 //
 // Proves:
-//   1. BUSY guard: resumeAfterRateLimit firing while live.busy is true (an ordinary in-flight turn, never
-//      parked) does NOT submit a second turn — `submitGeneration` (submit()'s own per-turn counter,
+//   1. BUSY guard: resumeAfterRateLimit firing on a HELD session while live.busy is true (an ordinary in-flight
+//      turn) does NOT submit a second turn — `submitGeneration` (submit()'s own per-turn counter,
 //      bumped exactly once per real submit() call) stays unchanged, and nothing is queued into `pending`
 //      either (there's no genuinely-held turn to preserve).
 //   2. The NORMAL (unblocked, idle) case is byte-identical to before: resumeAfterRateLimit still submits
@@ -66,9 +68,9 @@ const events = {
 const cwd = path.join(tmpHome, "cwd");
 fs.mkdirSync(cwd, { recursive: true });
 
-/** Spawns a fresh session, marks it ready, submits an ORDINARY turn (never parked) — leaving it alive,
- *  busy:true, rateLimited:false, lastPrompt:"ORDINARY_TURN". This is the "never-parked, busy session"
- *  shape the REST route's missing guard lets through. */
+/** Spawns a fresh session, marks it ready, submits an ORDINARY turn — leaving it alive, busy:true,
+ *  rateLimited:false, lastPrompt:"ORDINARY_TURN". The caller then holds it (holdForRateLimit) to model a
+ *  held-while-busy session. */
 function makeBusySession(host, label) {
   const sessionId = `${label}-${randomUUID()}`;
   host.spawn({
@@ -89,16 +91,17 @@ try {
     const sessionId = makeBusySession(host, "busy");
     check("setup: session is alive", host.isAlive(sessionId));
     check("setup: session is busy (ordinary in-flight turn)", host.isBusy(sessionId) === true);
-    check("setup: session was never parked (rateLimited false)", host.live.get(sessionId).rateLimited === false);
+    host.holdForRateLimit(sessionId); // a held-while-busy session (the worker_spawn deferral lifted mid-turn); a lift only acts on a held Live
+    check("setup: session is held (rateLimited true) while busy", host.live.get(sessionId).rateLimited === true);
 
     const genBefore = host.live.get(sessionId).submitGeneration;
     const pendingBefore = host.getPending(sessionId).length;
 
-    // Simulates a direct `POST /api/sessions/:id/rate-limit/clear` against this busy, never-parked
-    // session — the REST route has no busy/parked guard of its own, so this is exactly what it triggers.
+    // Simulates the lift of a hold that was set while a turn was in flight (the worker_spawn deferral hold
+    // lifted mid-turn): the Live IS held, so the lift proceeds past the not-held no-op and must still hit the busy guard.
     const resumed = host.resumeAfterRateLimit(sessionId);
 
-    check("(1) resumeAfterRateLimit still reports success (session is alive)", resumed === true);
+    check("(1) resumeAfterRateLimit reports success for the held-while-busy session (unparks it)", resumed === true);
     check(
       "(1) BUSY: no second submit() fired — submitGeneration unchanged",
       host.live.get(sessionId).submitGeneration === genBefore,
@@ -147,6 +150,6 @@ try {
 }
 
 console.log(failures === 0
-  ? "\n✅ ALL PASS — resumeAfterRateLimit no longer re-submits lastPrompt as a second turn on top of a busy, never-parked session; the normal idle case is unchanged."
+  ? "\n✅ ALL PASS — resumeAfterRateLimit no longer re-submits lastPrompt as a second turn on top of a held-while-busy session; the normal idle case is unchanged."
   : `\n❌ ${failures} FAILURE(S).`);
 process.exit(failures === 0 ? 0 : 1);

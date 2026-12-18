@@ -1,6 +1,6 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
 // A session that was rate-limit-parked when the daemon went down is resumed at boot with a FRESH Live:
-// lastPrompt is null (resume passes no startupPrompt) and rateLimited is false, while the DB park survives.
+// lastPrompt is null (resume passes no startupPrompt) and rateLimited is seeded true from the surviving DB park (held).
 // RateLimitWatcher then resumes it at the reset: resumeAfterRateLimit had no turn to replay, did nothing,
 // and returned true; the watcher recorded a resume, saw the session idle next tick, and marked the episode
 // recovered with nothing running. Fix: with no lastPrompt (and not busy) resumeAfterRateLimit sends a fixed,
@@ -65,6 +65,7 @@ function makeResumedSession(host, label) {
     capabilities: [], restrictedTools: false, skills: null,
   });
   host.deliverHook(sessionId, { hook_event_name: "SessionStart" });
+  host.holdForRateLimit(sessionId); // a boot-resumed parked session is born held (the spawn seed); a lift only acts on a held Live
   return sessionId;
 }
 function makeParkedWithPrompt(host, label) {
@@ -89,7 +90,7 @@ try {
     const id = makeResumedSession(host, "resumed");
     const live = host.live.get(id);
     check("(1) premise: a resumed Live has lastPrompt === null", live.lastPrompt === null);
-    check("(1) premise: a resumed Live is not rateLimited and not busy", live.rateLimited === false && host.isBusy(id) === false);
+    check("(1) premise: a resumed Live is held (rateLimited) and not busy", live.rateLimited === true && host.isBusy(id) === false);
     const genBefore = live.submitGeneration;
     const resumed = quiet(() => host.resumeAfterRateLimit(id));
     check("(1) resumeAfterRateLimit reports success", resumed === true);
@@ -117,7 +118,9 @@ try {
   {
     const host = new SeamHost(noopEvents);
     const id = makeResumedSession(host, "busy");
+    host.live.get(id).rateLimited = false; // release the seed hold just long enough for an ordinary turn to submit, then hold it again
     if (!host.enqueueStdin(id, "ORDINARY_TURN", "system").delivered) throw new Error("setup turn did not submit");
+    host.holdForRateLimit(id);
     const live = host.live.get(id);
     const genBefore = live.submitGeneration;
     quiet(() => host.resumeAfterRateLimit(id));
@@ -171,12 +174,12 @@ try {
         id, projectId: "p", agentId: "t", engineSessionId: null, title: null, cwd: "/x",
         processState: "live", resumability: "unknown", busy: false, createdAt: T0.toISOString(), lastActivity: T0.toISOString(), lastError: null,
       });
-      // The DB park survives the restart (onExit never ran); the fresh Live knows nothing of it.
+      // The DB park survives the restart (onExit never ran); the fresh Live is born held from it (the spawn seed; makeResumedSession holds it).
       const rl = resolveConfig(undefined, undefined).platform.rateLimit;
       const deps = { db, pty: host, usageStatus: { getStatus: () => undefined } };
       quiet(() => { clearClaudeRateLimit(); handleRateLimitedCap(deps, id, { detector: "stop_failure", resetsAtSeconds: Math.floor(T0.getTime() / 1000) + 3600 }, rl, T0); });
       const parked = db.getSession(id);
-      check("(5) setup: DB park armed, in-memory Live not parked", parked.rateLimitedUntil != null && parked.rateLimitDeadline != null && host.live.get(id).rateLimited === false);
+      check("(5) setup: DB park armed, in-memory Live held (seeded)", parked.rateLimitedUntil != null && parked.rateLimitDeadline != null && host.live.get(id).rateLimited === true);
       const watcher = new RateLimitWatcher({ db, pty: host });
       const afterReset = new Date(new Date(parked.rateLimitedUntil).getTime() + 1000);
       quiet(() => watcher.tick(afterReset));

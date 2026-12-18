@@ -228,8 +228,7 @@ try {
     pending: { [pbParked]: snap.texts }, pendingMintedAt: { [pbParked]: snap.mintedAt },
   });
   check("(8c) the second boot stashes every snapshotted entry again", host.live.get(pbParked).parkedRestartPending?.length === 3);
-  lb.rateLimited = false;
-  quiet(() => host.resumeAfterRateLimit(pb));
+  quiet(() => host.resumeAfterRateLimit(pb)); // lb is still held (rateLimited true from the park above): the lift unparks it
   check("(8b) after the resume the stash drains BEFORE the entry that arrived during the park",
     JSON.stringify(host.getPending(pb)) === JSON.stringify(["old 1", "old 2", "newer than the stash"]));
 

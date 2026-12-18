@@ -12,11 +12,10 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 // AND the per-session `POST /api/sessions/:id/rate-limit/clear` REST route (both DIRECTLY exercised
 // below) now fire `sessions.maybeDrainCapQueue` for the RESUMED session when it's a manager, closing the
 // hole without touching any existing slot-free drain path. The THIRD call site, the global
-// `POST /api/usage/clear-hold` cascade, is NOT independently covered here — it's a 1-line mirror of the
-// exact same `resumed && role === "manager"` guard the per-session route below proves, applied inside its
-// pre-existing loop over `db.listRateLimited()`. (rate-limit-clear.mjs's Part B calls that route too, but
-// with nothing parked at that point in its own test — the loop body, and so this new call, never runs
-// there; it isn't cap-queue coverage.)
+// `POST /api/usage/clear-hold` cascade, is covered only for its not-lifted branch (7d); its lifted
+// branch mirrors the per-session route's drain, inside its loop over `db.listRateLimited()`.
+// (rate-limit-clear.mjs's Part B calls that route too, but with nothing parked at that point in its own
+// test — the loop body, and so this call, never runs there; it isn't cap-queue coverage.)
 //
 // Proves:
 //   (1) a cap-queued entry popped during a slot-free drain that hits UsageLimitError (the account is
@@ -34,10 +33,11 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //   (6) the per-session REST clear route (`POST /api/sessions/:id/rate-limit/clear`), driven through the
 //       REAL Fastify gateway (app.inject) with the REAL SessionService as its `sessions` dep, ALSO
 //       auto-fires a requeued entry on a parked manager — with the same causation proof as (2)/(3).
-//   (7) negative guards on that REST route: a resumed NON-manager never drains (7a), and a manager that
-//       `pty.resumeAfterRateLimit` reports as NOT actually resumed (`resumed:false`) never drains either
-//       (7b) — proving both the `role === "manager"` AND the `resumed &&` guards are load-bearing, not
-//       redundant.
+//   (7) guards on that REST route: a NON-manager never drains (7a); a manager whose pty is not alive never
+//       drains (7b, `isAlive:false` — the live-ness guard is load-bearing); a LIVE manager whose lift returned
+//       false (Live not held, `resumeAfterRateLimit:false`) STILL drains exactly once (7c); the clear-hold
+//       cascade does the same for a bailed live manager row (7d); and the watcher's `!lifted` branch does too,
+//       while recording no `rate_limit_resumed` (7e).
 //
 // Run: 1) build (turbo builds shared first), 2) node test/rate-limit-clear-cap-queue-drain.mjs
 import fs from "node:fs";
@@ -335,18 +335,55 @@ try {
     try { await app.close(); } catch { /* ignore */ }
   }
 
-  // ===================== (7b) a manager that ISN'T actually resumed never drains either =====================
-  // `resumeAfterRateLimit` reporting `resumed:false` (e.g. the session isn't live) must skip the drain —
-  // proves the `resumed &&` guard is load-bearing, not redundant with the role guard.
+  // ===================== (7b) a manager whose pty is NOT alive never drains =====================
+  // `isAlive:false` (and `resumeAfterRateLimit` false) must skip the drain — proves the live-ness guard is
+  // load-bearing, not redundant with the role guard.
   const notLivePty = { isAlive: () => false, resumeAfterRateLimit: () => false };
   const app2 = await buildServer({ db, pty: notLivePty, sessions: svc, mcp: restStub, orchMcp: restStub, platformMcp: restStub, control: restStub, usageStatus: restStub });
   try {
     const drainBefore7b = restDrainCalls;
     const r7b = await app2.inject({ method: "POST", url: "/api/sessions/mgr1/rate-limit/clear" });
-    check("(7b) REST clear 200s even when resumeAfterRateLimit reports resumed:false", r7b.statusCode === 200);
-    check("(7b) but never calls maybeDrainCapQueue when resumed===false (guarded by `resumed &&`)", restDrainCalls === drainBefore7b);
+    check("(7b) REST clear 200s when the pty is not alive and resumeAfterRateLimit reports false", r7b.statusCode === 200);
+    check("(7b) but never calls maybeDrainCapQueue when the pty is not alive", restDrainCalls === drainBefore7b);
   } finally {
     try { await app2.close(); } catch { /* ignore */ }
+  }
+
+  // ===================== (7c)/(7d)/(7e) a LIVE manager whose lift returned false (Live not held) STILL drains =====================
+  // Counting no-op replaces the real drain: only the CALL is asserted here. `resumeAfterRateLimit:false` +
+  // `isAlive:true` is a live Live that was not held — nothing lifted, no resume recorded, the queue still drains.
+  const drainIds = [];
+  svc.maybeDrainCapQueue = (id) => { drainIds.push(id); };
+  const notHeldPty = { isAlive: () => true, resumeAfterRateLimit: () => false };
+  const mgrDrains = () => drainIds.filter((i) => i === "mgr1").length;
+  const app3 = await buildServer({ db, pty: notHeldPty, sessions: svc, mcp: restStub, orchMcp: restStub, platformMcp: restStub, control: restStub, usageStatus: restStub });
+  try {
+    const before7c = mgrDrains();
+    const r7c = await app3.inject({ method: "POST", url: "/api/sessions/mgr1/rate-limit/clear" });
+    check("(7c) per-session clear 200s on a live manager whose Live was not held", r7c.statusCode === 200);
+    check("(7c) it drains the cap-queue exactly once even though nothing was lifted", mgrDrains() - before7c === 1);
+
+    db.setRateLimitBailedAt("mgr1", new Date().toISOString()); // a bailed live manager row: listed by the cascade, Live not held
+    const before7d = mgrDrains();
+    const r7d = await app3.inject({ method: "POST", url: "/api/usage/clear-hold" });
+    check("(7d) clear-hold cascade 200s", r7d.statusCode === 200);
+    check("(7d) the cascade drains the live, not-lifted manager exactly once", mgrDrains() - before7d === 1);
+  } finally {
+    try { await app3.close(); } catch { /* ignore */ }
+  }
+  {
+    const watcherDrains = [];
+    const notHeldWatcher = new RateLimitWatcher({ db, pty: notHeldPty, capQueue: { maybeDrainCapQueue: (id) => { watcherDrains.push(id); } } });
+    const resumedBefore = db.listOrchestrationEventsBounded({ kind: ["rate_limit_resumed"], sessionId: "mgr1", limit: 100, offset: 0 }).items.length;
+    const past = new Date(Date.now() - 60_000).toISOString();
+    db.setRateLimitedUntil("mgr1", past, "(7e) parked");
+    db.armRateLimitDeadline("mgr1", new Date(Date.now() + 3_600_000).toISOString(), past, 600_000); // the watcher only walks sessions with an armed episode deadline
+    const quietLog = console.log; console.log = () => {};
+    try { notHeldWatcher.tick(new Date()); } finally { console.log = quietLog; }
+    check("(7e) the watcher nulled the park", db.getSession("mgr1").rateLimitedUntil === null);
+    check("(7e) the watcher's not-lifted branch drains the live manager exactly once", watcherDrains.filter((i) => i === "mgr1").length === 1);
+    const resumedAfter = db.listOrchestrationEventsBounded({ kind: ["rate_limit_resumed"], sessionId: "mgr1", limit: 100, offset: 0 }).items.length;
+    check("(7e) and recorded no rate_limit_resumed", resumedAfter === resumedBefore);
   }
 } finally {
   clearClaudeRateLimit();
@@ -360,6 +397,6 @@ try {
 }
 
 console.log(failures === 0
-  ? "\n✅ ALL PASS — a cap-queue entry requeued on a manager's usage-limit park auto-fires the instant either RateLimitWatcher OR the per-session REST clear route resumes that manager (no unrelated worker exit needed), a non-manager resume (watcher or REST) never touches the cap-queue, a REST resume:false no-op never drains either, and the existing slot-free drain path is unchanged."
+  ? "\n✅ ALL PASS — a cap-queue entry requeued on a manager's usage-limit park auto-fires the instant either RateLimitWatcher OR the per-session REST clear route resumes that manager (no unrelated worker exit needed), a non-manager resume (watcher or REST) never touches the cap-queue, a REST clear on a not-alive pty never drains, a live manager whose lift returned false (Live not held) still drains once from the route, the cascade and the watcher, and the existing slot-free drain path is unchanged."
   : `\n❌ ${failures} FAILURE(S).`);
 process.exit(failures === 0 ? 0 : 1);

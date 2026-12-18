@@ -8,7 +8,7 @@ import { bailRateLimitEpisode, type RateLimitBailPty } from "./rate-limit-bail.j
 /** The slice of PtyHost the watcher needs (injectable so the tick logic unit-tests with a stub). */
 export interface RateLimitPty extends RateLimitBailPty {
   isAlive(sessionId: string): boolean;
-  /** Re-submit the turn the cap killed; false if the session isn't live (don't resume). */
+  /** Re-submit the turn the cap killed; false if the session isn't live or isn't held (nothing was lifted — don't record a resume). */
   resumeAfterRateLimit(sessionId: string): boolean;
 }
 
@@ -118,13 +118,14 @@ export class RateLimitWatcher {
     // Clear the park but KEEP the deadline (the episode continues until success/bail). lastError is
     // cleared (we're actively resuming, not waiting).
     this.deps.db.setRateLimitedUntil(s.id, null, null);
+    let lifted = false;
     try {
       // Card dfef375f item 1 (watcher-side diagnostic): redaction-safe — session id + the reset instant
       // only, never any message text.
       // eslint-disable-next-line no-console
       console.log(`[rate-limit-watcher] ${s.id} resume reset=${s.rateLimitedUntil}`);
     } finally {
-      this.deps.pty.resumeAfterRateLimit(s.id);
+      lifted = this.deps.pty.resumeAfterRateLimit(s.id);
     }
     // Relax global awareness so the queue proceeds — AFTER the lift, and never allowed to block it.
     if (usageClear.cleared) {
@@ -133,6 +134,17 @@ export class RateLimitWatcher {
       // eslint-disable-next-line no-console
       console.log(`[rate-limit-watcher] ${s.id} kept-usage-record reason=${usageClear.reason}`);
     }
+    // The latch clear happened (or not) independently of the lift, so its audit event is too — it precedes the !lifted return.
+    if (usageClear.cleared) {
+      this.deps.db.appendEvent({ id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s.id, kind: "usage_latch_cleared", detail: { actor: "watcher" } });
+    }
+    if (!lifted) {
+      // The park is nulled but the Live was not held (or is gone): nothing was lifted, so no resume is recorded.
+      // eslint-disable-next-line no-console
+      console.log(`[rate-limit-watcher] ${s.id} park nulled, live not held — no lift`);
+      if (s.role === "manager") void this.deps.capQueue?.maybeDrainCapQueue(s.id);
+      return;
+    }
     // card 33d5aef1: durable twins of the transition above — the resume-at column that just carried this
     // information is about to be nulled by a re-cap or the eventual succeed/bail, so record it now.
     const now = new Date().toISOString();
@@ -140,9 +152,6 @@ export class RateLimitWatcher {
     // re-cap" streak reads this to decide whether the NEXT cap (if any) landed suspiciously soon after.
     this.deps.db.recordRateLimitResume(s.id, now);
     this.deps.db.appendEvent({ id: randomUUID(), ts: now, managerSessionId: s.id, kind: "rate_limit_resumed", detail: { late, deadline: storedDeadline ?? null } });
-    if (usageClear.cleared) {
-      this.deps.db.appendEvent({ id: randomUUID(), ts: now, managerSessionId: s.id, kind: "usage_latch_cleared", detail: { actor: "watcher" } });
-    }
     // card 902d089f: this resume is a genuine limit-clear for s itself — if s is a MANAGER, its own
     // cap-queue may hold an entry that maybeDrainCapQueue requeued on the very UsageLimitError this
     // park came from (worker_spawn parks its own manager on the same usage-limit machinery this watcher

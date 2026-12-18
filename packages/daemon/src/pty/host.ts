@@ -16066,7 +16066,7 @@ export class PtyHost {
   /**
    * §19c-b resume: re-submit the turn the usage cap killed (lastPrompt) once the reset passes. Goes
    * out via submit() (re-arms busy); the held pending queue then drains normally on the next Stop.
-   * Returns false if the session isn't live (already stopped/killed → caller does not resume).
+   * Returns false if the session isn't live (already stopped/killed → caller does not resume), or isn't held (nothing to lift).
    *
    * @decision 7edd420b — route the replay through enqueueStdin, never a direct submit(), when
    * live.stopping or live.drainHeld is set: an unrelated stop can overlap a parked session, and a
@@ -16088,6 +16088,14 @@ export class PtyHost {
     // never actually parked" hazard this function's own doc comment already names.
     // eslint-disable-next-line no-console
     console.log(`[rate-limit-resume] ${sessionId} invoked wasRateLimited=${live.rateLimited} busy=${live.busy} lastPromptLen=${live.lastPrompt?.length ?? 0}`);
+    // A lift is a no-op for a session that is not held: a second call (route retry, watcher re-resume, a clear on an
+    // already-lifted session) must not wake an idle session or let its caller record a resume. Every park path sets the
+    // hold with it (StopFailure, weekly sentinel, holdForRateLimit, the spawn seed), so a parked Live is always held.
+    if (!live.rateLimited) {
+      // eslint-disable-next-line no-console
+      console.log(`[rate-limit-resume] ${sessionId} not held — no lift`);
+      return false;
+    }
     // @decision 7a64f16b — capture the killed turn's own origin before replaying, so content ancestry can
     // recognize the replay as that SAME identity instead of over-declining a genuine self-confirmation.
     const replayOrigin = live.giveUpOrigin;

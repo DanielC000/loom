@@ -1271,6 +1271,9 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
             // unrelated worker to exit. Fire-and-forget + idempotent, like every other drain call site.
             if (s.role === "manager") void deps.sessions.maybeDrainCapQueue(s.id);
           }
+        } else if (nulled && s.role === "manager" && deps.pty.isAlive?.(s.id) === true) {
+          // A live manager whose Live was not held (nothing lifted, so no resume is recorded) still drains its cap-queue.
+          void deps.sessions.maybeDrainCapQueue(s.id);
         }
         // card 33d5aef1: per-session episode-end twin, same kind RateLimitWatcher.succeed() uses — this
         // cascade collapses resume+recovery into one manual action rather than the watcher's phased
@@ -7487,7 +7490,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     } finally {
       // card 902d089f: mirrors the /api/usage/clear-hold cascade above — drain a resumed manager's own
       // cap-queue rather than leaving a usage-limit-requeued entry to wait for an unrelated worker exit.
-      if (resumed && session.role === "manager") void deps.sessions.maybeDrainCapQueue(id);
+      // A live manager whose Live was not held (resumed false) still drains its cap-queue; idempotent.
+      if (nulled && session.role === "manager" && deps.pty.isAlive?.(id) === true) void deps.sessions.maybeDrainCapQueue(id);
     }
     // card 33d5aef1: durable twins of this manual episode-end (same kind RateLimitWatcher.succeed() uses,
     // + the actor-attributed latch clear — the card's central "watcher vs manual" forensic question).
