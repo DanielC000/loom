@@ -17,7 +17,7 @@ const check = (name, fn) => { fn(); pass++; console.log(`ok   ${name}`); };
 // Mirrors SessionDrainBlockReason in packages/shared/src/types.ts.
 const REASONS = [
   "starting", "busy", "stopping", "boot-dialog", "boot-mode-cycle", "screen-prompt",
-  "rate-limited", "human-submit", "drain-held", "human-draft", "retry-wait", "context-exhausted",
+  "rate-limited", "human-submit", "drain-held", "human-draft", "retry-wait", "context-exhausted", "kickoff-pending",
 ];
 const NEEDS_YOU = new Set(["boot-dialog", "screen-prompt", "rate-limited", "human-draft", "context-exhausted"]);
 

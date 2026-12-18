@@ -66,6 +66,10 @@ const READOUT: Record<SessionDrainBlockReason, DrainBlockReadout> = {
     detail: "The session's context window is full. Agent messages wait; your own messages still send.",
     needs: "you", action: null,
   },
+  "kickoff-pending": {
+    label: "Starting task", detail: "The session's first prompt is still being delivered. Other messages send right after it.",
+    needs: "self", action: null,
+  },
 };
 
 /** The readout for a block, or null when nothing is holding the queue. An unknown reason (a newer daemon

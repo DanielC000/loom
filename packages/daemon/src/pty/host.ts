@@ -3795,11 +3795,20 @@ interface Live {
   // setting `stopping` early (before we've actually decided to interrupt) would misreport a genuine
   // mid-hold crash as an intended stop.
   drainHeld: boolean;
-  rateLimited: boolean; // §19c park: the turn died on a usage cap; the pty is alive but PARKED. SUPPRESS
-                        // drain/submit (mirror of `stopping`) so the ~10s reconcile drain can't submit pending
-                        // into the capped account and CLOBBER lastPrompt — the killed turn resumeAfterRateLimit
-                        // must replay. Set when the StopFailure is detected as rate_limit, or at spawn when the
-                        // session's durable park is set (isRateLimitParkedAtStart, ae410650); cleared on resume.
+  rateLimited: boolean; // usage-cap HOLD: the pty is alive but its queue is held — drain/submit are suppressed (mirror of
+                        // `stopping`) so the ~10s reconcile drain can't submit pending into the capped account and
+                        // CLOBBER lastPrompt. Set by three paths: a StopFailure detected as rate_limit (the turn died on
+                        // the cap, so resumeAfterRateLimit replays it); at spawn over a durable park
+                        // (isRateLimitParkedAtStart, ae410650); and holdForRateLimit for worker_spawn's usage-cap
+                        // deferral (198fcd14), which kills NO turn (the manager may be mid-turn). Cleared only by
+                        // resumeAfterRateLimit.
+  /** @decision 198fcd14 — the kickoff is pending from spawn until ACTUALLY written (direct submit or queued entry drained) or moot.
+   *  While set, drains deliver the kickoff entry FIRST and hold the rest until it is queued or written; a lift never replays it.
+   *  Its ids are the queued entry's identity. */
+  kickoffPending: { kickoffMsgId: string; kickoffLogicalId: string; onGiveUpExhausted: () => void;
+    /** Stage: false until the kickoff guarantee has QUEUED the entry. Only the pre-queue stage may hold the rest of the
+     *  queue; once queued, a missing entry was flushed/pulled/dropped by another path, and `drainPending` clears the latch. */
+    queued: boolean } | null;
   /** @decision 4508e750 — the non-durable pending a parked session carried across a `daemon_restart`, held
    *  here (NOT in `pending`, which would drain into the capped account) until `resumeAfterRateLimit`. Lives
    *  and dies with this Live: cleared on stop and on exit, never re-keyed by session id. */
@@ -7737,6 +7746,7 @@ export class PtyHost {
       stopping: false,
       drainHeld: false,
       rateLimited: rateLimitedAtStart,
+      kickoffPending: opts.startupPrompt != null ? { ...this.buildKickoffGiveUpOptions(opts.sessionId, opts.startupPrompt), queued: false } : null,
       humanSubmitHeldUntil: null,
       humanSubmitHeldArmedDuringTurn: false,
       transcriptMissingDiagnosedOnce: false,
@@ -8087,7 +8097,7 @@ export class PtyHost {
       busy: false, busyPersistDirty: false, ready: true, readyFallbackTimer: null, busySince: null, contextExhausted: false, // a shell is ready immediately — no fallback timer is ever armed for it
       mcpSeen: true, mcpSeenWaiters: [], mcpRouterSeenAt: new Map(), // a shell/canned entry never mounts loom-orchestration — inert/unreachable, seeded true like ready
       lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false, composerUncertainAt: null, composerUncertainLen: 0, composerUncertainOrigin: "enter", humanDraftBlockedSince: null, postUncertain: "exact", lastHumanEscBusy: false, escClosedMenu: false, lastHumanEscAt: null, humanSubmittedDuringTurn: false,
-      pending: [], stopping: false, drainHeld: false, rateLimited: false, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
+      pending: [], stopping: false, drainHeld: false, rateLimited: false, kickoffPending: null, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
       pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null, pendingRawOwnerSubmitSeq: null,
       raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, raceDiscardedOwnerSubmitReason: null, ownerAttributionSeq: 0,
       firstTurnStarted: true, // not applicable (no kickoff to guarantee) — seeded true so the fresh-spawn checks are trivially satisfied
@@ -9430,7 +9440,7 @@ export class PtyHost {
       busy: false, busyPersistDirty: false, ready: true, readyFallbackTimer: null, busySince: null, contextExhausted: false, // a canned entry is ready immediately — no fallback timer is ever armed for it
       mcpSeen: true, mcpSeenWaiters: [], mcpRouterSeenAt: new Map(), // a shell/canned entry never mounts loom-orchestration — inert/unreachable, seeded true like ready
       lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false, composerUncertainAt: null, composerUncertainLen: 0, composerUncertainOrigin: "enter", humanDraftBlockedSince: null, postUncertain: "exact", lastHumanEscBusy: false, escClosedMenu: false, lastHumanEscAt: null, humanSubmittedDuringTurn: false,
-      pending: [], stopping: false, drainHeld: false, rateLimited: false, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
+      pending: [], stopping: false, drainHeld: false, rateLimited: false, kickoffPending: null, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
       pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null, pendingRawOwnerSubmitSeq: null,
       raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, raceDiscardedOwnerSubmitReason: null, ownerAttributionSeq: 0,
       firstTurnStarted: true, // not applicable (no kickoff to guarantee) — seeded true so the fresh-spawn checks are trivially satisfied
@@ -12311,7 +12321,7 @@ export class PtyHost {
     // @decision 5f825506 — `exhaustionHoldAppliesTo` is the shared predicate `drainPending`'s own
     // exhausted-branch composer SCAN (round 3) also consults, so the two gates can't drift apart.
     const contextExhaustedHold = live.contextExhausted && this.exhaustionHoldAppliesTo(senderId);
-    const idleEligible = live.ready && !live.busy && !live.stopping && !live.rateLimited && !live.drainHeld && !contextExhaustedHold && !this.deferForHumanDraft(live) && !stillGiveUpHeld && !this.isHumanSubmitHeld(live) && !this.isBlockedOnUnresolvedBootDialog(live) && !live.startupCycleInFlight;
+    const idleEligible = live.ready && !live.busy && !live.stopping && !live.rateLimited && !live.drainHeld && !contextExhaustedHold && !this.deferForHumanDraft(live) && !stillGiveUpHeld && !this.isHumanSubmitHeld(live) && !this.isBlockedOnUnresolvedBootDialog(live) && !live.startupCycleInFlight && !live.kickoffPending;
     // @decision b5ab3aa4 — do not drop the `live.pending.length === 0` conjunct: without it, a new arrival
     // can jump an older entry that just became eligible in this same call, breaking FIFO delivery order.
     //
@@ -13900,6 +13910,7 @@ export class PtyHost {
     if (live.drainHeld) return "drain-held";
     if (this.deferForHumanDraft(live)) { this.noteHumanDraftBlock(live); return "human-draft"; }
     live.humanDraftBlockedSince = null;
+    if (live.kickoffPending && !live.kickoffPending.queued && !live.pending.some((m) => m.logicalId === live.kickoffPending!.kickoffLogicalId)) return "kickoff-pending";
     if (live.pending.every((m) => this.isGiveUpHeld(m))) return "retry-wait";
     if (live.contextExhausted && !live.pending.some((m) => !this.isGiveUpHeld(m) && !this.exhaustionHoldAppliesTo(m.senderId))) return "context-exhausted";
     return null;
@@ -14060,6 +14071,15 @@ export class PtyHost {
       return;
     }
     live.humanDraftBlockedSince = null;
+    // @decision 198fcd14 — while the kickoff is pending it is delivered FIRST: front-load its queued entry, and hold everything
+    // else while it is not yet queued (the guarantee delivers it directly). Never drain a carried report ahead of the handoff.
+    if (live.kickoffPending) {
+      const ki = live.pending.findIndex((m) => m.logicalId === live.kickoffPending!.kickoffLogicalId);
+      if (ki < 0) {
+        if (!live.kickoffPending.queued) return; // the guarantee has not run yet: it delivers the kickoff directly
+        live.kickoffPending = null; // queued, then removed by flushPending/consumePending/a drop: nothing left to wait for
+      } else if (ki > 0) live.pending.unshift(...live.pending.splice(ki, 1));
+    }
     // Find the first entry NOT currently held by an unresolved give-up requeue (card 73d5c34a) — held
     // entries stay in place, ineligible, so they can never be the effective head of this drain.
     const startIdx = live.pending.findIndex((m) => !this.isGiveUpHeld(m));
@@ -14179,6 +14199,7 @@ export class PtyHost {
     // and a genuine but LATE engine confirmation of an earlier cycle's own write can never content-match
     // again — see `retiredGiveUpSignatures`'s own doc for the full mechanism and the production specimen
     // this closes.
+    if (live.kickoffPending && drained.some((m) => m.logicalId === live.kickoffPending!.kickoffLogicalId)) live.kickoffPending = null; // the kickoff is being written
     for (const m of drained) {
       if (m.giveUpGen === undefined) continue;
       this.archiveAmbiguousDispatch(live, m.logicalId);
@@ -16037,9 +16058,9 @@ export class PtyHost {
    * live.stopping or live.drainHeld is set: an unrelated stop can overlap a parked session, and a
    * direct write there races the kill and is unrecoverably lost.
    *
-   * @decision 81f9c887 — also guard on live.busy before replaying: rateLimited implies !busy, so a
-   * busy hit here means a caller invoked this on a session that was never actually parked; skip the
-   * replay rather than risk a second turn on top of one already in flight.
+   * @decision 81f9c887 — also guard on live.busy before replaying, so a second turn never lands on top of one already in flight.
+   * A StopFailure park implies !busy, so a busy hit means a caller invoked this on a never-parked session; a worker_spawn
+   * deferral hold (198fcd14) can also be lifted mid-turn, and the same guard skips the replay there.
    */
   resumeAfterRateLimit(sessionId: string): boolean {
     const live = this.live.get(sessionId);
@@ -16059,6 +16080,10 @@ export class PtyHost {
     // UNPARK: drop the suppress flag FIRST so the re-submitted turn (and the post-resume Stop drain of the
     // held queue) can proceed. submit() re-arms busy, so the reconcile drain stays no-op until that turn ends.
     live.rateLimited = false;
+    // @decision 198fcd14 — never replay a kickoff that is still pending (`Live.kickoffPending`): its own delivery owns it, and a replay too is a double.
+    const kickoffOwnsDelivery = live.kickoffPending != null;
+    // eslint-disable-next-line no-console
+    if (kickoffOwnsDelivery) console.log(`[rate-limit-resume] ${sessionId} kickoff not yet delivered — no replay`);
     // @decision 4508e750 — with a restart-carried stash, set aside what queued DURING the park: the replay/note below
     // would otherwise drain it first, ahead of the older stash. Restored at the tail once the stash is replayed.
     const heldNewer = live.parkedRestartPending ? live.pending.splice(0) : [];
@@ -16070,7 +16095,10 @@ export class PtyHost {
     // replay its lastPromptOwnerText so Primitive A's attestation survives the kill-and-resume too, and its
     // lastPromptProactive so a rate-limited heartbeat/reminder/alert turn's replayed chat_reply is still
     // tagged as proactive.
-    if (live.lastPrompt != null && !live.busy) {
+    if (kickoffOwnsDelivery) {
+      // A kickoff queued while held drains now (a no-op while not ready or with nothing queued); an unqueued one is delivered by its own guarantee.
+      this.drainPending(sessionId);
+    } else if (live.lastPrompt != null && !live.busy) {
       // @decision 20ff76de — a replay straight into a pane showing a modal (or a boot dialog) would type into it: queue instead.
       const blocked = live.stopping || live.drainHeld || this.isBlockedOnUnresolvedBootDialog(live);
       if (blocked) {
@@ -16122,6 +16150,17 @@ export class PtyHost {
     } finally {
       live.pending.push(...heldNewer);
     }
+    return true;
+  }
+
+  /**
+   * @decision 198fcd14 — set-only: hold a LIVE claude session's queue because its durable park was stamped outside the StopFailure path.
+   * Never clears the flag; the lift is `resumeAfterRateLimit` only (sha:6198ae6a). False = nothing to hold.
+   */
+  holdForRateLimit(sessionId: string): boolean {
+    const live = this.live.get(sessionId);
+    if (!live?.alive || live.kind === "shell") return false;
+    live.rateLimited = true;
     return true;
   }
 
@@ -16546,6 +16585,7 @@ export class PtyHost {
     // `drainPending` runs: `drainPending`'s own `submit()` calls unconditionally overwrite `lastPrompt`,
     // so reading it after the drain silently substitutes the drained message for the real kickoff.
     const kickoff = live.startupPrompt != null && !live.firstTurnStarted ? live.startupPrompt : null;
+    if (kickoff == null) live.kickoffPending = null; // a turn already started: no kickoff left to deliver
     this.drainPending(sessionId); // deliver the first queued injection now that the composer is live (synchronous; see its own doc — never races logLandedMode's read, which only starts polling MODE_LOG_POLL_MS from now)
     // Card 0050a17e (Code Review catch #2): logLandedMode's footer read + role-gated plan auto-heal (its
     // own Shift+Tab writes) must SETTLE before the kickoff DELIVERY (the actual pty write) ever happens —
@@ -16643,7 +16683,7 @@ export class PtyHost {
         }
         // Re-checked here (not just before the wait) because `waitForMcpSeen` can take up to
         // MCP_READY_TIMEOUT_MS — anything could have happened to this pty in the meantime.
-        if (!l?.alive || l.firstTurnStarted) return; // something else already started a turn (see this function's own doc) — no-op
+        if (!l?.alive || l.firstTurnStarted) { if (l) l.kickoffPending = null; return; } // something else already started a turn (see this function's own doc) — no-op
         // @decision 78a16dc5 — a direct submit() here can race an in-flight Stop's writeChunked chain
         // and splice two messages mid-word; `firstTurnStarted` can miss that race (its UserPromptSubmit
         // hook can be lost) (mirrors resumeAfterRateLimit's card-81f9c887 fix).
@@ -16666,9 +16706,8 @@ export class PtyHost {
         // substantive directed content (the kickoff itself), not a bracket-tagged Loom nudge, so it drains
         // alone (not coalesced) and is exempt from the [loom:*] shape guard below (scoped to "warning" only).
         //
-        // @decision 78a16dc5 — a rateLimited-caused defer here may duplicate-deliver the kickoff (this
-        // queued copy plus resumeAfterRateLimit's own independent replay) rather than lose it; tolerated
-        // as strictly better than the pre-fix interleave, and too rare to special-case further.
+        // @decision 198fcd14 — a rateLimited-caused defer queues the kickoff; the lift never replays it (`Live.kickoffPending`),
+        // so it is delivered once, and first. (78a16dc5 once tolerated a duplicate here; that is fixed.)
         const submitOutstanding = l.submitGeneration > 0 && !l.enterConfirmed;
         // Card 850eb55c: also defer — never submit() directly — while this session is still pre-
         // SessionStart and showing a recognized blocking-dialog signature (card 01160ae3's detector); the
@@ -16683,10 +16722,14 @@ export class PtyHost {
         // @decision 39b0e9b7 — minted ONCE, before the branch split, so the deferred queue path below and
         // the direct submit() path further down share the identical give-up msgId/logicalId/hook wiring
         // instead of (as before this card) only the direct path carrying it.
-        const { kickoffMsgId, kickoffLogicalId, onGiveUpExhausted } = this.buildKickoffGiveUpOptions(sessionId, kickoff);
+        const { kickoffMsgId, kickoffLogicalId, onGiveUpExhausted } = l.kickoffPending ?? this.buildKickoffGiveUpOptions(sessionId, kickoff);
         if (submitOutstanding || l.stopping || l.drainHeld || l.rateLimited || dialogStuck || l.startupCycleInFlight) {
           // eslint-disable-next-line no-console
           console.log(`[pty] ${sessionId} ready with no turn started, but unsafe to write directly (submitOutstanding=${submitOutstanding} stopping=${l.stopping} drainHeld=${l.drainHeld} rateLimited=${l.rateLimited} dialogStuck=${dialogStuck} startupCycleInFlight=${l.startupCycleInFlight}) — queuing the kickoff for atomic delivery instead of racing an in-flight write`);
+          // Stage the latch BEFORE queueing: from here a missing kickoff entry means another path removed it, and `drainPending` self-heals.
+          // enqueueStdin's idle shortcut is off while the latch is set, so the kickoff never goes out at once: it waits for the next Stop
+          // or the ~10 s reconcile drain, even when whatever made this path unsafe has already cleared.
+          if (l.kickoffPending) l.kickoffPending.queued = true;
           this.enqueueStdin(sessionId, kickoff, "system", undefined, undefined, "agent", undefined, undefined, undefined, undefined, { onGiveUpExhausted, logicalId: kickoffLogicalId });
           return;
         }
@@ -16724,6 +16767,7 @@ export class PtyHost {
             id: kickoffMsgId, text: kickoff, source: "system", kind: "agent", logicalId: kickoffLogicalId,
             onGiveUpExhausted,
           }]);
+        l.kickoffPending = null; // written: from here an ordinary replay/drain path owns it
         // Deferred one tick past this function's OWN call site (see this function's own doc) — defense in
         // depth, not load-bearing. Card 0050a17e.
       };

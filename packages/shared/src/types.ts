@@ -738,10 +738,11 @@ export interface SessionModalHold {
  * - `human-draft`: the human has unsent text in the raw terminal; delivery waits so it never lands on it.
  * - `retry-wait`: every queued entry is in its post-give-up hold window before a retry.
  * - `context-exhausted`: the context window is full; only the human's own composer turns may drain.
+ * - `kickoff-pending`: the session's first prompt is still being delivered; other messages wait behind it.
  */
 export type SessionDrainBlockReason =
   | "starting" | "busy" | "stopping" | "boot-dialog" | "boot-mode-cycle" | "screen-prompt"
-  | "rate-limited" | "human-submit" | "drain-held" | "human-draft" | "retry-wait" | "context-exhausted";
+  | "rate-limited" | "human-submit" | "drain-held" | "human-draft" | "retry-wait" | "context-exhausted" | "kickoff-pending";
 
 /** Card 8eb004fb — the ONLY unreadable-composer reasons that are reached after claude's input box (rule, prompt rows,
  *  rule) is established on screen. A screen discard may write keys for a readable composer or for one of these; every

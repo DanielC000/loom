@@ -11431,6 +11431,8 @@ export class SessionService {
         const giveUp = rateLimitDeadline(Math.floor(Date.parse(retryAfter) / 1000), usageNow, rl);
         this.db.setRateLimitedUntil(managerSessionId, retryAfter, `usage limit active — worker_spawn deferred; resumes ${retryAfter}`);
         this.db.armRateLimitDeadline(managerSessionId, giveUp, retryAfter, rl.deadlineAfterResetMs);
+        // @decision 198fcd14 — the durable park above is not enough: hold the LIVE queue too (set-only; lifted by resumeAfterRateLimit).
+        this.pty.holdForRateLimit?.(managerSessionId);
       }
       // card 33d5aef1: the audit twin of the refusal — previously only the thrown UsageLimitError (whatever
       // caught it) ever knew this happened; a manager that never surfaces the caught error to a human left
@@ -19899,6 +19901,9 @@ export class SessionService {
     // Card 6ca4155f: wrapped through pty.spawn so a synchronous throw in this window reconciles the row
     // to 'exited' instead of leaving it phantom-live — see reconcileFailedSpawn's own doc.
     try {
+      // @decision 198fcd14 — a recycle while capped hands its park to the successor BEFORE pty.spawn (the start hook reads the row once);
+      // inside this try so a throw reconciles the failed successor like a spawn failure.
+      this.db.inheritRateLimitPark(oldManagerId, fresh.id);
       // Project memory (card 2fd9abf9): a manager recycle spawns FRESH (no --resume), so — unlike resume(),
       // which injects for every role — a recycled manager would otherwise lose project notes its
       // predecessor saw. Same one-liner as recycleWorker/spawnWorker, searched against the predecessor's

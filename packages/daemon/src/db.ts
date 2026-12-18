@@ -9248,6 +9248,21 @@ export class Db {
     })();
     this.notifySessionChanged(predecessorId);
   }
+  /**
+   * @decision 198fcd14 — copies the predecessor's active usage-limit park (resume-at, give-up deadline, banner) onto its recycle successor,
+   * so the successor starts held (`isRateLimitParkedAtStart`) and the watcher/clear routes lift it. No-op when the predecessor has no park.
+   */
+  inheritRateLimitPark(predecessorId: string, successorId: string): boolean {
+    const r = this.db.prepare(
+      `UPDATE sessions SET
+         rate_limited_until = (SELECT rate_limited_until FROM sessions WHERE id = @pred),
+         rate_limit_deadline = (SELECT rate_limit_deadline FROM sessions WHERE id = @pred),
+         last_error = (SELECT last_error FROM sessions WHERE id = @pred)
+       WHERE id = @succ AND (SELECT rate_limited_until FROM sessions WHERE id = @pred) IS NOT NULL`,
+    ).run({ pred: predecessorId, succ: successorId });
+    if (r.changes > 0) this.notifySessionChanged(successorId);
+    return r.changes > 0;
+  }
   /** @decision 08c81809 — clears the durable settle-in-flight marker (see `insertRecycleSuccessor`).
    *
    *  Called on every terminal outcome of `settleRecycleHandoff` (stopped-M1, recovered-fleet, or an
