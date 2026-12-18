@@ -3802,6 +3802,10 @@ interface Live {
                         // (isRateLimitParkedAtStart, ae410650); and holdForRateLimit for worker_spawn's usage-cap
                         // deferral (198fcd14), which kills NO turn (the manager may be mid-turn). Cleared only by
                         // resumeAfterRateLimit.
+  /** @decision 4ffe9724 — true only when the cap actually KILLED a turn (StopFailure rate_limit, weekly-text sentinel); the lift
+   *  replays `lastPrompt` only then. holdForRateLimit and the spawn seed never set it, and never clear it. Read-then-cleared by
+   *  resumeAfterRateLimit. Not persisted across a restart (lastPrompt is null there anyway). */
+  rateLimitKilledTurn: boolean;
   /** @decision 198fcd14 — the kickoff is pending from spawn until ACTUALLY written (direct submit or queued entry drained) or moot.
    *  While set, drains deliver the kickoff entry FIRST and hold the rest until it is queued or written; a lift never replays it.
    *  Its ids are the queued entry's identity. */
@@ -5220,6 +5224,13 @@ export const RATE_LIMIT_NO_REPLAY_NOTE =
   "parked on that limit, so the turn the limit cut off was NOT replayed. Re-read the last instruction you were " +
   "given (or your own last message) in this transcript and continue that work from where it stopped. If that " +
   "work is already complete, report as your role normally would.";
+
+/** @decision 4ffe9724 — fixed wake note for a lift with NO cap-killed turn and an empty queue (a worker_spawn deferral hold):
+ *  the park promised an auto-wake, and a replay of the completed turn is not it. Never interpolate content into it. */
+export const RATE_LIMIT_LIFTED_WAKE_NOTE =
+  "[loom:rate-limit-resumed] The account usage limit has reset and this session is no longer on hold. Nothing was " +
+  "cut off, so nothing is replayed. If you were waiting on the limit (for example a worker_spawn that was deferred), " +
+  "retry it now and continue; if your work is already complete, report as your role normally would.";
 
 /** @decision 282107e8 — never widen this past USER TURNS to a blanket "trust all pasted content" claim,
  * and never make it per-session/variable-length — it must stay this one fixed constant. */
@@ -7746,6 +7757,7 @@ export class PtyHost {
       stopping: false,
       drainHeld: false,
       rateLimited: rateLimitedAtStart,
+      rateLimitKilledTurn: false,
       kickoffPending: opts.startupPrompt != null ? { ...this.buildKickoffGiveUpOptions(opts.sessionId, opts.startupPrompt), queued: false } : null,
       humanSubmitHeldUntil: null,
       humanSubmitHeldArmedDuringTurn: false,
@@ -8097,7 +8109,7 @@ export class PtyHost {
       busy: false, busyPersistDirty: false, ready: true, readyFallbackTimer: null, busySince: null, contextExhausted: false, // a shell is ready immediately — no fallback timer is ever armed for it
       mcpSeen: true, mcpSeenWaiters: [], mcpRouterSeenAt: new Map(), // a shell/canned entry never mounts loom-orchestration — inert/unreachable, seeded true like ready
       lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false, composerUncertainAt: null, composerUncertainLen: 0, composerUncertainOrigin: "enter", humanDraftBlockedSince: null, postUncertain: "exact", lastHumanEscBusy: false, escClosedMenu: false, lastHumanEscAt: null, humanSubmittedDuringTurn: false,
-      pending: [], stopping: false, drainHeld: false, rateLimited: false, kickoffPending: null, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
+      pending: [], stopping: false, drainHeld: false, rateLimited: false, rateLimitKilledTurn: false, kickoffPending: null, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
       pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null, pendingRawOwnerSubmitSeq: null,
       raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, raceDiscardedOwnerSubmitReason: null, ownerAttributionSeq: 0,
       firstTurnStarted: true, // not applicable (no kickoff to guarantee) — seeded true so the fresh-spawn checks are trivially satisfied
@@ -9440,7 +9452,7 @@ export class PtyHost {
       busy: false, busyPersistDirty: false, ready: true, readyFallbackTimer: null, busySince: null, contextExhausted: false, // a canned entry is ready immediately — no fallback timer is ever armed for it
       mcpSeen: true, mcpSeenWaiters: [], mcpRouterSeenAt: new Map(), // a shell/canned entry never mounts loom-orchestration — inert/unreachable, seeded true like ready
       lastOutputAt: Date.now(), composerLen: 0, composerDirtyLen: 0, composerDirtyLenBelieved: 0, composerDirtyLenClearedByGen: null, composerDirtyMarkedGens: new Map(), composerBodyWrittenForGen: null, giveUpLineages: new Set(), composerOwnerLineage: null, rawDraftText: "", rawDraftImages: 0, rawDraftInexact: false, composerUncertainAt: null, composerUncertainLen: 0, composerUncertainOrigin: "enter", humanDraftBlockedSince: null, postUncertain: "exact", lastHumanEscBusy: false, escClosedMenu: false, lastHumanEscAt: null, humanSubmittedDuringTurn: false,
-      pending: [], stopping: false, drainHeld: false, rateLimited: false, kickoffPending: null, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
+      pending: [], stopping: false, drainHeld: false, rateLimited: false, rateLimitKilledTurn: false, kickoffPending: null, humanSubmitHeldUntil: null, humanSubmitHeldArmedDuringTurn: false, transcriptMissingDiagnosedOnce: false, promptFieldAbsentDiagnosedOnce: false, lastPrompt: null, lastSubmitExemptAsOwnNotice: false, startupPrompt: null, lastRawSubmit: null,
       pendingRawOwnerSubmit: null, pendingRawOwnerSubmitAt: null, pendingRawOwnerSubmitSeq: null,
       raceDiscardedOwnerSubmitAt: null, raceDiscardedOwnerSubmitGen: null, raceDiscardedOwnerSubmitSeq: null, raceDiscardedOwnerSubmitReason: null, ownerAttributionSeq: 0,
       firstTurnStarted: true, // not applicable (no kickoff to guarantee) — seeded true so the fresh-spawn checks are trivially satisfied
@@ -12053,6 +12065,7 @@ export class PtyHost {
               // drain here is not enough since the ~10s reconcile timer would otherwise drain pending into
               // the capped account and CLOBBER lastPrompt, losing the killed turn we must replay.
               live.rateLimited = true;
+              live.rateLimitKilledTurn = true; // @decision 4ffe9724 — the cap killed this turn: the lift replays it
               this.events.onRateLimited(sessionId, until, { resetsAtSeconds: det.resetsAtSeconds, message: `usage limit — resumes ${until}`, detector: "stop_failure", type: det.type });
               break;
             }
@@ -12063,6 +12076,7 @@ export class PtyHost {
           if (stats?.lastAssistantText && isWeeklyUsageLimitSentinel(stats.lastAssistantText)) {
             const until = rateLimitedUntil(undefined);
             live.rateLimited = true;
+            live.rateLimitKilledTurn = true; // @decision 4ffe9724 — the cap swallowed this turn: the lift replays it
             this.events.onRateLimited(sessionId, until, { message: `usage limit — resumes ${until}`, detector: "weekly_text_sentinel" });
             break;
           }
@@ -16080,6 +16094,9 @@ export class PtyHost {
     // UNPARK: drop the suppress flag FIRST so the re-submitted turn (and the post-resume Stop drain of the
     // held queue) can proceed. submit() re-arms busy, so the reconcile drain stays no-op until that turn ends.
     live.rateLimited = false;
+    // @decision 4ffe9724 — replay only a turn the cap actually killed; a held-but-completed turn (worker_spawn deferral) is never re-run.
+    const turnKilledByCap = live.rateLimitKilledTurn;
+    live.rateLimitKilledTurn = false;
     // @decision 198fcd14 — never replay a kickoff that is still pending (`Live.kickoffPending`): its own delivery owns it, and a replay too is a double.
     const kickoffOwnsDelivery = live.kickoffPending != null;
     // eslint-disable-next-line no-console
@@ -16098,6 +16115,17 @@ export class PtyHost {
     if (kickoffOwnsDelivery) {
       // A kickoff queued while held drains now (a no-op while not ready or with nothing queued); an unqueued one is delivered by its own guarantee.
       this.drainPending(sessionId);
+    } else if (live.lastPrompt != null && !live.busy && !turnKilledByCap) {
+      // @decision 4ffe9724 — the park promised an auto-wake: a non-empty queue is the wake (drain); an empty one gets ONE fixed warning-kind note.
+      if (live.pending.length === 0 && !live.parkedRestartPending) {
+        // eslint-disable-next-line no-console
+        console.log(`[rate-limit-resume] ${sessionId} held, no cap-killed turn, nothing queued — wake note`);
+        this.enqueueStdin(sessionId, RATE_LIMIT_LIFTED_WAKE_NOTE, "system", undefined, undefined, "warning");
+      } else {
+        // eslint-disable-next-line no-console
+        console.log(`[rate-limit-resume] ${sessionId} held, no cap-killed turn — no replay, draining the held queue`);
+        this.drainPending(sessionId);
+      }
     } else if (live.lastPrompt != null && !live.busy) {
       // @decision 20ff76de — a replay straight into a pane showing a modal (or a boot dialog) would type into it: queue instead.
       const blocked = live.stopping || live.drainHeld || this.isBlockedOnUnresolvedBootDialog(live);
