@@ -712,6 +712,8 @@ async function main(): Promise<void> {
     onFreshLive: (sessionId) => {
       db.setRateLimitBailedAt(sessionId, null);
     },
+    // @decision ae410650 — seeds the fresh Live's hold from the durable park; a throwing read refuses the spawn.
+    isRateLimitParkedAtStart: (sessionId) => db.isRateLimitParked(sessionId),
     // A hard stop fires no Stop hook, so clear busy on exit too — an exited pty is never busy.
     onExit: (sessionId, code, info) => {
       // Card cd390610: setProcessState/setBusy + clearing this recipient's own redrive-in-flight marks are

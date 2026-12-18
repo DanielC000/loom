@@ -57,7 +57,8 @@ class SeamHost extends createSeamHost(PtyHost) {
     return { ...super.createPty(opts), pid: 5200 + this.capture.length };
   }
 }
-const noopEvents = { onEngineSessionId() {}, onBusy() {}, onContextStats() {}, onRateLimited() {}, onExit() {} };
+// isRateLimitParkedAtStart is wired like index.ts does (the real Db, read lazily: `db` is built below): a boot-resumed parked Live starts held.
+const noopEvents = { onEngineSessionId() {}, onBusy() {}, onContextStats() {}, onRateLimited() {}, onExit() {}, isRateLimitParkedAtStart: (id) => db.isRateLimitParked(id) };
 const quiet = (fn) => { const l = console.log; const w = console.warn; console.log = () => {}; console.warn = () => {}; try { return fn(); } finally { console.log = l; console.warn = w; } };
 const cwd = path.join(tmpHome, "cwd");
 fs.mkdirSync(cwd, { recursive: true });
@@ -124,7 +125,7 @@ try {
   const result = boot(intent);
   const l1 = host.live.get(p1);
   check("(1) premise: the parked session was resumed and reported skippedParked", result.resumed.includes(p1) && result.skippedParked.includes(p1));
-  check("(1) premise: it is a fresh Live (no lastPrompt, not rateLimited, not busy)", l1.lastPrompt === null && l1.rateLimited === false && host.isBusy(p1) === false);
+  check("(1) premise: it is a fresh Live (no lastPrompt, not busy) that starts HELD (rateLimited seeded true from the DB park)", l1.lastPrompt === null && l1.rateLimited === true && host.isBusy(p1) === false);
   check("(1) nothing is queued for it at boot (replay would drain into the capped account)", host.getPending(p1).length === 0);
   check("(1) the intent's entries are held on the Live instead", Array.isArray(l1.parkedRestartPending) && l1.parkedRestartPending.length === 2);
 

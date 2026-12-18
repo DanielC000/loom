@@ -29,7 +29,7 @@ The stash lives on the `Live`, so it cannot be inherited by a later Live. It is 
 
 - A second `daemon_restart` inside one park is covered: the snapshot includes the stash. What is still lost is a crash (no restart intent), for a parked session or any other, as before this card.
 - Known gap, not built: the stash is invisible to `getPendingEntries` (so to the UI's queued list and the companion dedupers that read it) and to `consumePending`, `deleteQueued` and the other selective queue operations. It is visible only to the snapshot, `flushPending` and the resume replay.
-- Not closed by this card, filed separately: a boot-resumed parked Live has `rateLimited=false`, so other messages (including the durable redrive) can drain into the capped account.
+- Closed by card ae410650 (see `ae410650-boot-resumed-parked-session-starts-held.md`): a boot-resumed parked Live now starts `rateLimited=true`, so other messages (including the durable redrive) are held instead of draining into the capped account.
 
 ## Do not
 

@@ -3798,7 +3798,8 @@ interface Live {
   rateLimited: boolean; // §19c park: the turn died on a usage cap; the pty is alive but PARKED. SUPPRESS
                         // drain/submit (mirror of `stopping`) so the ~10s reconcile drain can't submit pending
                         // into the capped account and CLOBBER lastPrompt — the killed turn resumeAfterRateLimit
-                        // must replay. Set when the StopFailure is detected as rate_limit; cleared on resume.
+                        // must replay. Set when the StopFailure is detected as rate_limit, or at spawn when the
+                        // session's durable park is set (isRateLimitParkedAtStart, ae410650); cleared on resume.
   /** @decision 4508e750 — the non-durable pending a parked session carried across a `daemon_restart`, held
    *  here (NOT in `pending`, which would drain into the capped account) until `resumeAfterRateLimit`. Lives
    *  and dies with this Live: cleared on stop and on exit, never re-keyed by session id. */
@@ -4789,7 +4790,7 @@ export interface PtyHostEvents {
   /**
    * Card dfef375f round 4 item 2: fires once, synchronously, from `spawn()`'s claude branch right after a
    * fresh `Live` is registered — the ONE chokepoint every spawn/resume/fork/recycle passes through (a new
-   * pty is never suppressed, so `rateLimited` always starts `false` there). PtyHost has no DB (same
+   * pty starts held only over a parked row: `rateLimited` is seeded by `isRateLimitParkedAtStart`, else `false`). PtyHost has no DB (same
    * layering boundary as `onRateLimited` above); the implementer (index.ts) clears the durable
    * `rate_limit_bailed_at` "needs a human" marker (if any) — otherwise a crash-then-resume (no `onExit`
    * ever fires for the dead predecessor pty, so `onExit`'s own clear never runs) leaves a stale AUTO-RESUME
@@ -4801,6 +4802,13 @@ export interface PtyHostEvents {
    * until it opts in.
    */
   onFreshLive?(sessionId: string): void;
+  /**
+   * Is this session's durable usage-limit park set right now? Asked once at the top of a claude `spawn()`.
+   * @decision ae410650 — seeds `live.rateLimited` from the row; a throw refuses the spawn before any pty exists.
+   * REQUIRED in the type, so a production wiring that drops it fails the build. The `.mjs` test doubles are not
+   * type-checked, so the call site stays tolerant of an absent hook (treated as `false`).
+   */
+  isRateLimitParkedAtStart(sessionId: string): boolean;
   /**
    * Card b68d1f5b DoD-1/DoD-2: `detectPastePlaceholderLengthLoss` (paste-tripwire.ts) found a `[Pasted
    * text #N +M lines]` placeholder in a turn's recorded text that no known Loom write explains — a
@@ -7621,6 +7629,10 @@ export class PtyHost {
       throw new CodexRoleSpawnRefusedError(opts.role);
     }
     if (opts.harness === "codex") { this.spawnCodexProcess(opts); return; }
+    // @decision ae410650 — read the durable park HERE, before any process is launched (a throw leaks no pty),
+    // and consume it in the Live literal below: spawn() is synchronous, so no clear can land between this read
+    // and `this.live.set` — a clear before it leaves a clean row (unheld), a clear after it finds the Live.
+    const rateLimitedAtStart = this.events.isRateLimitParkedAtStart?.(opts.sessionId) === true;
     // Card 9bf0db97 round 3: best-effort, fire-and-forget cleanup of a stale cross-harness doctrine
     // artifact a prior codex worker left behind in this (possibly reused) worktree — never awaited, never
     // gates the spawn below. See removeStaleCodexDoctrineArtifact's own doc.
@@ -7724,7 +7736,7 @@ export class PtyHost {
       pending: [],
       stopping: false,
       drainHeld: false,
-      rateLimited: false,
+      rateLimited: rateLimitedAtStart,
       humanSubmitHeldUntil: null,
       humanSubmitHeldArmedDuringTurn: false,
       transcriptMissingDiagnosedOnce: false,

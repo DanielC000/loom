@@ -8544,6 +8544,11 @@ export class Db {
     this.db.prepare("UPDATE sessions SET turn_seq = turn_seq + 1 WHERE id = ?").run(id);
     this.notifySessionChanged(id);
   }
+  /** @decision ae410650 — is the durable park set (past or future)? A row read that throws propagates; an unknown id is not parked. */
+  isRateLimitParked(id: string): boolean {
+    const r = this.db.prepare("SELECT rate_limited_until AS u FROM sessions WHERE id = ?").get(id) as { u: string | null } | undefined;
+    return r?.u != null;
+  }
   /**
    * §19c usage-limit park: stamp when the session may resume (null clears the park) and the
    * human-readable lastError. Bumps last_activity so the UI shows parked-not-dead. Persisted, so
