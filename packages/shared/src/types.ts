@@ -1627,6 +1627,8 @@ export type OrchestrationEventKind =
   | "session_resume_attempt"
   // A crash-recovered session has stayed stably LIVE long enough after a resume → the episode is closed and
   // the attempt counter RESETS (the next death starts fresh). The high-water reset marker for the counter.
+  // Also filed (detail.reason === SESSION_RECOVERED_REASON_INTENDED_STOP) when a deliberate stop ends an
+  // OPEN episode — it closes the episode, it does NOT mean the session came back.
   | "session_recovered"
   // CRASH-LOOP SAFETY: after N (crashRecoveryMaxAttempts) re-deaths the watchdog STOPS auto-resuming and
   // escalates LOUDLY instead of looping forever. Filed ONCE per episode; ALSO stamped on the session's
@@ -2580,6 +2582,10 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   memory_written: true, memory_forgotten: true,
 };
 export const ALL_ORCHESTRATION_EVENT_KINDS = Object.keys(ORCHESTRATION_EVENT_KIND_MEMBERSHIP) as OrchestrationEventKind[];
+
+/** `detail.reason` of a `session_recovered` filed because a deliberate stop closed an open crash-recovery
+ *  episode (the session did NOT come back). Shared so the daemon writer and the web label can't drift. */
+export const SESSION_RECOVERED_REASON_INTENDED_STOP = "intended-stop";
 
 export interface OrchestrationEvent {
   id: string;

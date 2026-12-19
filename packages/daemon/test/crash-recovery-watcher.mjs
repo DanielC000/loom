@@ -32,7 +32,7 @@ import os from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { Db } from "../dist/db.js";
-import { CrashRecoveryWatcher, recordUnexpectedExit, recordUndeliveredReport } from "../dist/orchestration/crash-recovery-watcher.js";
+import { CrashRecoveryWatcher, recordUnexpectedExit, recordUndeliveredReport, recordIntendedStop } from "../dist/orchestration/crash-recovery-watcher.js";
 import { RESUME_NUDGE_TAIL, buildBlockedResumeNudgeBody } from "../dist/orchestration/resume-nudge.js";
 import { OrchestrationControl } from "../dist/orchestration/control.js";
 import { validateProjectConfigOverride, validateAgentProjectConfigOverride } from "../dist/mcp/platform.js";
@@ -858,6 +858,130 @@ function cleanup(e) {
     evKinds(e, "w24", "session_recovery_abandoned").length === 1
     && String(e.db.getSession("w24").lastError).startsWith("[loom:crash-loop]")
     && e.enqueued.some((m) => m.id === "mgr24" && /crash-loop/.test(m.text)));
+  cleanup(e);
+}
+
+// ====== (25) CARD 586507f1 — an INTENDED stop closes an open episode (no re-resume, no banner, no page) ======
+{
+  const e = makeEnv();
+  seedSession(e, "mgr25", { role: "manager", processState: "live" });
+  seedSession(e, "w25", { role: "worker", parentSessionId: "mgr25", taskId: "t25" });
+  die(e, "w25", at(0));
+  e.watcher.tick(at(1000)); // crash → auto-resume (attempt 1); the stub marks it live
+  check("(25) crash → auto-resumed once", e.resumes.length === 1);
+  // manager worker_stop within 60 s: the real onExit path — session exits, recordUnexpectedExit(intended=true)
+  e.db.setProcessState("w25", "exited");
+  const wrote = recordUnexpectedExit(e.db, "w25", true);
+  check("(25) the intended branch never records a death (returns false)", wrote === false && evKinds(e, "w25", "session_died").length === 1);
+  const closed = evKinds(e, "w25", "session_recovered");
+  check("(25) exactly one session_recovered {reason:'intended-stop'} closes the episode",
+    closed.length === 1 && closed[0].detail?.reason === "intended-stop" && closed[0].detail?.afterAttempts === 1);
+  for (let i = 1; i <= 6; i++) e.watcher.tick(new Date(Date.now() + 10 * 60_000 + i * 60_000)); // well past any window
+  check("(25) NO further resume (still exactly the one)", e.resumes.length === 1);
+  check("(25) no session_recovery_abandoned, no crash-loop banner", evKinds(e, "w25", "session_recovery_abandoned").length === 0 && e.db.getSession("w25").lastError === null);
+  check("(25) the live parent manager is never paged", e.enqueued.length === 0);
+  cleanup(e);
+}
+
+// ====== (26) CONTROL (no stop anywhere): repeated genuine crashes still hit the cap and escalate ======
+{
+  const e = makeEnv();
+  seedSession(e, "mgr26", { role: "manager", processState: "live" });
+  seedSession(e, "w26", { role: "worker", parentSessionId: "mgr26", taskId: "t26" });
+  for (let i = 1; i <= 5; i++) {
+    die(e, "w26", at(i * 1000));
+    e.watcher.tick(at(i * 1000 + 100));
+  }
+  check("(26) CONTROL (no stop): genuine crashes never file an intended-stop marker", evKinds(e, "w26", "session_recovered").length === 0);
+  check("(26) resumes capped at crashRecoveryMaxAttempts (3)", e.resumes.length === 3);
+  check("(26) escalates once with the crash-loop banner and pages the live parent",
+    evKinds(e, "w26", "session_recovery_abandoned").length === 1
+    && String(e.db.getSession("w26").lastError).startsWith("[loom:crash-loop]")
+    && e.enqueued.some((m) => m.id === "mgr26" && /crash-loop/.test(m.text)));
+  cleanup(e);
+}
+
+// ====== (26b) crash → resume → intended stop → LATER genuine crash starts a FRESH episode and is resumed ======
+{
+  const e = makeEnv();
+  seedSession(e, "w26b", { role: "worker" });
+  die(e, "w26b", at(0));
+  e.watcher.tick(at(1000));
+  e.db.setProcessState("w26b", "exited");
+  recordUnexpectedExit(e.db, "w26b", true); // closes the episode
+  e.db.setProcessState("w26b", "live");
+  e.db.setProcessState("w26b", "exited");
+  recordUnexpectedExit(e.db, "w26b", false); // genuine crash, real clock → after the marker
+  const resumesBefore = e.resumes.length;
+  e.watcher.tick(new Date(Date.now() + 5000));
+  check("(26b) a genuine crash after the stop is resumed again (marker did not mask it)", e.resumes.length === resumesBefore + 1);
+  check("(26b) its attempt counter restarted at 1 (new episode)", evKinds(e, "w26b", "session_resume_attempt").at(-1)?.detail?.attempt === 1);
+  cleanup(e);
+}
+
+// ====== (27) an intended stop with NO open episode files nothing ======
+{
+  const e = makeEnv();
+  seedSession(e, "w27", { role: "worker" });
+  check("(27) no trigger ever → nothing filed", recordUnexpectedExit(e.db, "w27", true) === false && evKinds(e, "w27", "session_recovered").length === 0);
+  die(e, "w27", at(0));
+  e.db.appendEvent({ id: randomUUID(), ts: at(500).toISOString(), managerSessionId: "w27", workerSessionId: "w27", taskId: null, kind: "session_recovered", detail: { afterAttempts: 0 } });
+  recordUnexpectedExit(e.db, "w27", true);
+  check("(27) episode already closed → no second marker", evKinds(e, "w27", "session_recovered").length === 1);
+  cleanup(e);
+}
+
+// ====== (28) a worker_report_undelivered episode on a manager is closed by its intended stop; a LATER report re-opens ======
+{
+  const e = makeEnv();
+  seedSession(e, "m28", { role: "manager" });
+  recordUndeliveredReport(e.db, e.db.getSession("m28"), { reportingWorkerId: "wk28" });
+  recordUnexpectedExit(e.db, "m28", true);
+  check("(28) intended stop closes the undelivered-report episode", evKinds(e, "m28", "session_recovered").length === 1);
+  e.watcher.tick(new Date(Date.now() + 60_000));
+  check("(28) closed episode → not resumed", e.resumes.length === 0);
+  recordUndeliveredReport(e.db, e.db.getSession("m28"), { reportingWorkerId: "wk28b" });
+  e.watcher.tick(new Date(Date.now() + 120_000));
+  check("(28) a report filed AFTER the stop re-opens it → resumed", e.resumes.length === 1);
+  cleanup(e);
+}
+
+// ====== (29) out-of-scope sessions (plain / run / auditor) file nothing on an intended stop ======
+{
+  const e = makeEnv();
+  seedSession(e, "p29", { role: null });
+  seedSession(e, "a29", { role: "auditor" });
+  for (const id of ["p29", "a29"]) {
+    // force an (artificial) open trigger so ONLY the role guard can be what stops the marker
+    e.db.appendEvent({ id: randomUUID(), ts: at(0).toISOString(), managerSessionId: id, workerSessionId: id, taskId: null, kind: "session_died", detail: {} });
+    recordUnexpectedExit(e.db, id, true);
+  }
+  check("(29) plain/auditor intended stop files no marker", evKinds(e, "p29", "session_recovered").length === 0 && evKinds(e, "a29", "session_recovered").length === 0);
+  cleanup(e);
+}
+
+// ====== (30) an intended stop clears a stale [loom:crash-loop] banner, and ONLY that banner ======
+{
+  const e = makeEnv();
+  seedSession(e, "w30", { role: "worker", lastError: "[loom:crash-loop] worker w30 died 3× after auto-resume — Loom STOPPED" });
+  seedSession(e, "w30b", { role: "worker", lastError: "some unrelated error" });
+  die(e, "w30", at(0)); die(e, "w30b", at(0));
+  recordUnexpectedExit(e.db, "w30", true); recordUnexpectedExit(e.db, "w30b", true);
+  check("(30) the crash-loop banner is cleared by the closing stop", e.db.getSession("w30").lastError === null);
+  check("(30) an unrelated lastError is left alone", e.db.getSession("w30b").lastError === "some unrelated error");
+  cleanup(e);
+}
+
+// ====== (31) SAME-MILLISECOND tie: a prior session_recovered and a LATER trigger with identical ts is an OPEN episode ======
+{
+  const e = makeEnv();
+  seedSession(e, "w31", { role: "worker" });
+  const tie = at(500).toISOString();
+  e.db.appendEvent({ id: randomUUID(), ts: tie, managerSessionId: "w31", workerSessionId: "w31", taskId: null, kind: "session_recovered", detail: { afterAttempts: 0 } });
+  e.db.appendEvent({ id: randomUUID(), ts: tie, managerSessionId: "w31", workerSessionId: "w31", taskId: null, kind: "session_died", detail: { role: "worker" } });
+  const wrote = recordIntendedStop(e.db, "w31");
+  check("(31) tie: the later same-ms trigger is read as OPEN → the stop closes it", wrote === true && evKinds(e, "w31", "session_recovered").length === 2);
+  check("(31) and a second call is a no-op (idempotent)", recordIntendedStop(e.db, "w31") === false && evKinds(e, "w31", "session_recovered").length === 2);
   cleanup(e);
 }
 

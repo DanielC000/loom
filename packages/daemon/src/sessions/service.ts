@@ -88,7 +88,7 @@ import { advisoryBuildStamp, notApplicableDeployStaleness, type DeployStalenessR
 import { computeWakeImpact } from "../orchestration/wake-impact.js";
 import { MIN_DELAY_SECONDS, MAX_DELAY_SECONDS, MAX_PENDING_PER_SESSION, WakeDeferredError } from "../orchestration/wake.js";
 import { resolveBackupConfig, takeBackup } from "../orchestration/db-backup.js";
-import { recordUndeliveredReport, isCrashRecoveryEligible, listCrashRecoveryEligibleSessionIds, willRecoverAutomatically } from "../orchestration/crash-recovery-watcher.js";
+import { recordIntendedStop, recordUndeliveredReport, isCrashRecoveryEligible, listCrashRecoveryEligibleSessionIds, willRecoverAutomatically } from "../orchestration/crash-recovery-watcher.js";
 import { waitForMergeDangerWindowsToClear, listActiveMergeDangerWindows, MERGE_DANGER_SHUTDOWN_GRACE_MS } from "../git/merge-danger-window.js";
 import { assertRepoNotQuarantined, INTERNAL_ROUTE_CREDENTIAL_HINT } from "../git/merge-quarantine.js";
 import { canonicalRepoLockKey, withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, checkCanonicalIndexLockNotPresent, literalRepoPathKey } from "../git/repo-lock.js";
@@ -12749,6 +12749,8 @@ export class SessionService {
     // merge_confirm) already routes through; never fire the one-shot escalation into a retired worker.
     this.clearKickoffConfirmRecheckTimer(workerSessionId);
     this.clearWorkerReportNudgeTimer(workerSessionId);
+    // @decision 586507f1 — a deliberate retirement of an already-DEAD worker never reaches onExit (pty.stop is a no-op); close its open crash-recovery episode here too.
+    recordIntendedStop(this.db, workerSessionId);
   }
   /** @decision 4ee527d1 — a human/Lead deliberately stopping a WORKER (REST `/stop`, `stopSession`) IS a
    *  retirement too; a no-op for any non-worker target. Public: REST `/stop` (gateway/server.ts) calls
@@ -21156,6 +21158,8 @@ export class SessionService {
     if (!this.db.getSession(sessionId)) throw new Error("session not found");
     this.pty.stop(sessionId, mode);
     this.retireWorkerSessionIfWorker(sessionId, "session_stop");
+    // @decision 586507f1 — stopping an already-dead manager/platform never reaches onExit; close its open episode (idempotent for a worker, already closed above).
+    recordIntendedStop(this.db, sessionId);
     return { stopped: true, sessionId };
   }
 

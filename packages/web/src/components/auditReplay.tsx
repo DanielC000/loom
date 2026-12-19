@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { eventKindLabel } from "../lib/eventLabels";
+import { SESSION_RECOVERED_REASON_INTENDED_STOP } from "@loom/shared";
 import type { SessionListItem, AuditTimeline, AuditEvent, AuditSessionRef, AuditScope } from "@loom/shared";
 import { api } from "../lib/api";
 import { bySessionActivity } from "../lib/sessions";
@@ -31,6 +32,7 @@ function eventTone(e: AuditEvent): Tone {
   if (k === "merge_landing_started" || k === "redirect_worker") return "work";
   if (k === "merge_request" || k === "worker_stuck" || k === "idle_report" ||
       k === "schedule_fire_deferred" || k === "merge_landing_aborted") return "attn";
+  if (k === "session_recovered" && (e.detail as { reason?: string } | null)?.reason === SESSION_RECOVERED_REASON_INTENDED_STOP) return "muted";
   if (k === "merge_done" || k === "recycle_complete" || k === "session_recovered") return "live";
   if (k === "build_gate_retry_attempt" || k === "build_gate_retry") return "muted";
   if (k === "deploy") return (e.detail as { ok?: boolean } | null)?.ok ? "live" : "danger";

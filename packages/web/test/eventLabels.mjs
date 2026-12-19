@@ -22,6 +22,11 @@ assert.equal(eventKindLabel("deploy", { ok: false }), "Deploy failed");
 assert.equal(eventKindLabel("deploy", { ok: true }), "Deployed");
 assert.equal(eventKindLabel("deploy"), "Deployed");
 
+// session_recovered filed by an intended stop must not read as a crash recovery.
+assert.equal(eventKindLabel("session_recovered", { afterAttempts: 1, reason: "intended-stop" }), "Stopped on purpose");
+assert.equal(eventKindLabel("session_recovered", { afterAttempts: 1 }), "Session recovered");
+assert.equal(eventKindLabel("session_recovered"), "Session recovered");
+
 // Any kind without a hand-written label still reads as words, never blank and never snake_case.
 assert.equal(eventKindLabel("recycle_fleet_stranded_across_restart"), "Recycle fleet stranded across restart");
 assert.equal(humanizeKind("a__b"), "A b");

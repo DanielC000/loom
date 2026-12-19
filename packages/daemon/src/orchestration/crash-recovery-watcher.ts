@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { resolveConfig, type SessionRole, type OrchestrationEvent } from "@loom/shared";
+import { resolveConfig, SESSION_RECOVERED_REASON_INTENDED_STOP, type SessionRole, type OrchestrationEvent } from "@loom/shared";
 import type { Db } from "../db.js";
 import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
 import type { OrchestrationControl } from "./control.js";
@@ -238,7 +238,7 @@ export function recordUndeliveredReport(
  * + never throws (the caller already guards the exit path). Returns whether it recorded a death.
  */
 export function recordUnexpectedExit(db: Db, sessionId: string, intended: boolean): boolean {
-  if (intended) return false; // a deliberate Loom stop() — not a crash; nothing to recover
+  if (intended) { recordIntendedStop(db, sessionId); return false; } // a deliberate Loom stop() — not a crash; no death to record
   const s = db.getSession(sessionId);
   if (!s) return false;
   if (!s.role || !RECOVERABLE_ROLES.includes(s.role)) return false; // plain / run / auditor → out of scope
@@ -251,6 +251,50 @@ export function recordUnexpectedExit(db: Db, sessionId: string, intended: boolea
     kind: "session_died", detail: { role: s.role },
   });
   return true;
+}
+
+/**
+ * An INTENDED stop ends any crash-recovery episode that is still OPEN for the session, by filing `session_recovered`
+ * {reason:"intended-stop"}. Without it the stopped session reads as a re-death: the tick sees the old
+ * `session_died` with no later `session_recovered`, an exited row under the cap, and resumes it AGAIN
+ * (paid turns on work its manager stopped on purpose, then a false crash-loop banner + parent notice).
+ * Files nothing when no episode is open (no event on every ordinary stop) or for an out-of-scope session.
+ * A genuine second crash is unaffected: it exits with `intended:false`, files a fresh `session_died` AFTER
+ * this marker, and the attempt counter (attempts since the last `session_recovered`) bounds it as before.
+ * Open-episode test = the tick's own position-based one (never raw `.ts`). Pure DB, never throws, idempotent
+ * (a second call finds the episode closed and files nothing).
+ * TWO hooks call it: onExit's intended branch (a LIVE pty stopped via pty.stop()), and SessionService's
+ * durable stop intent (`retireWorkerSession`, `stopSession`) — the latter covers stopping a session that is
+ * already DEAD, whose `pty.stop()` is a no-op and never reaches onExit.
+ *
+ * NAMED RESIDUAL (owner-accepted): a graceful DAEMON stop never reaches onExit (process.exit), so an
+ * episode open across it is not closed here; the boot-time fleet resume (resumeFleetOnBoot /
+ * recoverCrashOrphaned*) and then this watcher resume it — wanted behaviour, not a bug.
+ *
+ * @decision 586507f1 — do not fix this by requiring a fresh trigger after the last attempt: a resume
+ * that never starts files no exit, so the watcher would stop counting and retry every tick unbounded.
+ */
+export function recordIntendedStop(db: Db, sessionId: string): boolean {
+  try {
+    const s = db.getSession(sessionId);
+    if (!s) return false;
+    if (!s.role || !RECOVERABLE_ROLES.includes(s.role)) return false;
+    const events = db.listEventsForWorker(sessionId);
+    const lastTrigger = lastTriggerOf(events);
+    if (!lastTrigger) return false;
+    const lastRecovered = lastOfKind(events, "session_recovered");
+    if (lastRecovered && lastRecovered.index >= lastTrigger.index) return false; // no open episode
+    const episodeStart = lastRecovered?.event.ts ?? "";
+    const attempts = events.filter((e) => e.kind === "session_resume_attempt" && e.ts > episodeStart).length;
+    db.appendEvent({
+      id: randomUUID(), ts: new Date().toISOString(),
+      managerSessionId: s.parentSessionId ?? s.id, workerSessionId: s.id, taskId: s.taskId ?? null,
+      kind: "session_recovered", detail: { afterAttempts: attempts, reason: SESSION_RECOVERED_REASON_INTENDED_STOP },
+    });
+    // Same as the tick's stable path: a closed episode must not leave a stale crash-loop banner behind.
+    if (typeof s.lastError === "string" && s.lastError.startsWith("[loom:crash-loop]")) db.setLastError(s.id, null);
+    return true;
+  } catch { return false; }
 }
 
 /**

@@ -5,6 +5,7 @@
 // loses nothing.
 //
 // Pure and JSX-free so test/eventLabels.mjs can import it directly under Node's type stripping.
+import { SESSION_RECOVERED_REASON_INTENDED_STOP } from "@loom/shared";
 
 /** The kinds a reader actually meets, worded as what happened. Anything not listed falls back to
  *  {@link humanizeKind}, so a new daemon kind never renders blank. */
@@ -88,5 +89,6 @@ export function eventKindLabel(kind: string, detail?: Record<string, unknown> | 
     return REPORT_STATUS[status] ?? "Worker reported";
   }
   if (kind === "deploy" && detail && detail.ok === false) return "Deploy failed";
+  if (kind === "session_recovered" && detail?.reason === SESSION_RECOVERED_REASON_INTENDED_STOP) return "Stopped on purpose";
   return LABELS[kind] ?? humanizeKind(kind);
 }
