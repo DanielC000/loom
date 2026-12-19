@@ -54,7 +54,10 @@ function readSecretIfPresent(secretPath: string): SecretRead {
   let fd: number | undefined;
   try {
     // O_NOFOLLOW is 0 on win32 (undefined constant there): the lstat above is the win32 link check.
-    fd = fs.openSync(secretPath, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0));
+    // @decision 4c033db7 — O_NONBLOCK (POSIX only; undefined on win32): a FIFO swapped in after the lstat would otherwise block
+    // this open forever (no writer) and hang boot. It has no effect on a regular file, so the read below
+    // is unchanged; the fstat isFile check then classifies the FIFO as not-regular -> regenerate.
+    fd = fs.openSync(secretPath, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW ?? 0) | (fs.constants.O_NONBLOCK ?? 0));
     const fst = fs.fstatSync(fd);
     if (!fst.isFile()) return { kind: "not-regular" };
     // On win32, lstat and fstat bigint give an equal ino but a DIFFERENT dev, so this identity check is
