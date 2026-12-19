@@ -157,13 +157,16 @@ try {
   let snapC = null;
   atWindow = () => {
     recycleNow("mgrC", "mgrD", { halt: true });
-    snapC = { succInFlight: svc.getWorkerCapacity("mgrD").inFlight, succPlaceholders: svc.listPendingSpawns("mgrD").length,
+    snapC = { claimOnC: inFlightOf("mgrC"), claimOnD: inFlightOf("mgrD"), succInFlight: svc.getWorkerCapacity("mgrD").inFlight, succPlaceholders: svc.listPendingSpawns("mgrD").length,
       predInFlight: svc.getWorkerCapacity("mgrC").inFlight, predPlaceholders: svc.listPendingSpawns("mgrC").length };
   };
   const spawnC = await callC("worker_spawn", { taskId: taskC, agentId: "agentDev", kickoffPrompt: "GO C" });
   worktrees.push(spawnC.worktreePath);
-  check("(B) in the window the HALTED successor sees no in-flight claim and no placeholder (the predecessor still owns both)",
-    snapC?.succInFlight === 0 && snapC?.succPlaceholders === 0 && snapC?.predInFlight === 1 && snapC?.predPlaceholders === 1);
+  // Card 683d7f60: a halted pair SHARES its capacity/pending view (one worker cap), so the successor now sees the
+  // predecessor's claim too; the claim itself stays keyed to the predecessor (asserted below).
+  check("(B) in the window the HALTED pair shares one view: both see the single in-flight claim and the single placeholder",
+    snapC?.succInFlight === 1 && snapC?.succPlaceholders === 1 && snapC?.predInFlight === 1 && snapC?.predPlaceholders === 1);
+  check("(B) the claim KEY stays on the predecessor in the window (C=1, D=0), only the COUNT is pair-shared", snapC?.claimOnC === 1 && snapC?.claimOnD === 0);
   check("(B) setup: the halted-recycle spawn succeeded", !!spawnC.workerSessionId && db.hasSuccessor("mgrC"));
   check("(B) the row STAYS on the halted predecessor", db.getSession(spawnC.workerSessionId)?.parentSessionId === "mgrC");
   check("(B) the halted predecessor's worker_list includes it", (await callC("worker_list")).some((w) => w.workerSessionId === spawnC.workerSessionId));
@@ -244,6 +247,9 @@ try {
     db.clearRecycleSettlePending(ids[i - 1]);
     db.setProcessState(ids[i], "live");
   }
+  // Card 683d7f60: a RETIRED predecessor is exited; the capacity scope only parses events for a recycle link
+  // whose other half is still live OR still holds load (worker rows, cap-queue entries). The head's own chain is the realistic completed shape.
+  for (let i = 0; i < CHAIN - 1; i++) db.setProcessState(ids[i], "exited");
   for (const id of ids) for (let k = 0; k < 30; k++) db.appendEvent({ id: randomUUID(), ts: new Date().toISOString(), managerSessionId: id, kind: "recycle_begin", detail: { k } });
   const head = ids[CHAIN - 1];
   let eventReads = 0;
@@ -253,6 +259,11 @@ try {
     const readAll = () => { svc.getWorkerCapacity(head); svc.listPendingSpawns(head); svc.getWorkerCapacity(head); };
     eventReads = 0; readAll();
     check(`(D) with no spawn in flight the head's reads do ZERO event reads on a ${CHAIN}-generation chain (got ${eventReads})`, eventReads === 0);
+    // Card 683d7f60: the head's immediate predecessor is LIVE in an ordinary settle window: ONE read, one hop, no walk.
+    db.setProcessState(ids[CHAIN - 2], "live");
+    eventReads = 0; svc.getWorkerCapacity(head);
+    check(`(D) the head with a LIVE immediate predecessor costs exactly 1 event read, not a walk of the chain (got ${eventReads})`, eventReads === 1);
+    db.setProcessState(ids[CHAIN - 2], "exited");
     for (const k of [1, 7]) {
       const holder = ids[CHAIN - 1 - k]; // a claim held k generations behind the head
       svc.inFlightSpawnCountByManager.set(holder, 1);

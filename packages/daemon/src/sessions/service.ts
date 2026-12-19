@@ -11514,9 +11514,11 @@ export class SessionService {
     // @decision 7234688b — the in-flight count summed here must be scoped PER-MANAGER, matching
     // liveWorkers' own scope; a daemon-global sum let a sibling manager's spawn wrongly cap-reject this
     // one.
-    const liveWorkers = this.db.listWorkers(managerSessionId).filter((w) => w.processState === "live").length;
+    // @decision 683d7f60 — the cap is shared across a HALTED recycle pair (see capacityScopeIds).
+    const scope = this.capacityScopeIds(managerSessionId);
+    const liveWorkers = this.liveWorkerCountForScope(scope);
     const cap = config.orchestration.maxConcurrentWorkers;
-    const inFlightForManager = this.inFlightSpawnCountForLineage(managerSessionId);
+    const inFlightForManager = this.inFlightSpawnCountForScope(scope);
     if (liveWorkers + inFlightForManager >= cap) {
       // internal.skipCapQueueRecord (maybeDrainCapQueue's own re-call): the caller already holds the
       // ORIGINAL popped entry and re-queues THAT at the front itself — record()-ing a fresh one here would
@@ -12051,8 +12053,10 @@ export class SessionService {
     const project = manager ? this.db.getProject(manager.projectId) : undefined;
     if (!manager || !project) return { cap: 0, live: 0, inFlight: 0, free: 0 };
     const cap = resolveConfig(project.config).orchestration.maxConcurrentWorkers;
-    const live = this.db.listWorkers(managerSessionId).filter((w) => w.processState === "live").length;
-    const inFlight = this.inFlightSpawnCountForLineage(managerSessionId);
+    // @decision 683d7f60 — pair-shared while a recycle halt is unresolved; the partner's load shows up here.
+    const scope = this.capacityScopeIds(managerSessionId);
+    const live = this.liveWorkerCountForScope(scope);
+    const inFlight = this.inFlightSpawnCountForScope(scope);
     const free = Math.max(0, cap - live - inFlight);
     return { cap, live, inFlight, free };
   }
@@ -12079,17 +12083,52 @@ export class SessionService {
   }
 
   /**
-   * @decision 5a6607be — an in-flight spawn claim or pending op keeps the key that started it; a key counts
-   * for `ownerId` exactly when `resolveSpawnOwner(key) === ownerId`, so the cost scales with in-flight spawns.
+   * @decision 683d7f60 — a halted recycle pair shares ONE worker cap; gate on the indexed link BEFORE any event parse.
+   *
+   * The ids sharing a cap with `managerSessionId`: itself, plus its partner while a recycle halt is
+   * unresolved (the workers can sit on the successor while the predecessor stays spawn-capable).
+   * worker_list ROWS stay exact-parent; only the counts are shared.
    */
-  private spawnKeyCountsFor(key: string, ownerId: string): boolean {
-    return key === ownerId || this.resolveSpawnOwner(key) === ownerId;
+  private capacityScopeIds(managerSessionId: string): string[] {
+    const ids = [managerSessionId];
+    const self = this.db.getSession(managerSessionId);
+    if (!self) return ids;
+    // Cheap facts first: the indexed recycle link (either direction), then whether the OTHER half still
+    // matters (live, or it holds worker/queue load). Only then the event parse. A completed recycle reparents
+    // every live/parked worker and the cap queue, so its exited predecessor holds nothing and reads 0 events.
+    const successor = this.db.getSuccessor(managerSessionId);
+    if (successor && this.holdsCapScopeLoad(successor) && currentHaltedSuccessor(this.db, managerSessionId)?.id === successor.id) {
+      ids.push(successor.id);
+    }
+    const predecessor = self.recycledFrom ? this.db.getSession(self.recycledFrom) : undefined;
+    if (predecessor && this.holdsCapScopeLoad(predecessor) && currentHaltedSuccessor(this.db, predecessor.id)?.id === managerSessionId) {
+      ids.push(predecessor.id);
+    }
+    return ids;
   }
 
-  private inFlightSpawnCountForLineage(managerSessionId: string): number {
+  /** @decision 683d7f60 — a halted pair half matters for the shared cap if it is live OR still holds load (live/parked
+   *  worker rows, cap-queue entries): a halted predecessor can have EXITED while its workers stay live under it. */
+  private holdsCapScopeLoad(s: Session): boolean {
+    return s.processState === "live" || this.db.holdsWorkerLoad(s.id) || this.capQueue.listByManager(s.id).length > 0;
+  }
+
+  private liveWorkerCountForScope(scope: string[]): number {
+    let n = 0;
+    for (const id of scope) n += this.db.listWorkers(id).filter((w) => w.processState === "live").length;
+    return n;
+  }
+
+  /** @decision 5a6607be — a claim/pending-op key keeps the id that started it; it counts for a scope when it is a member or
+   *  `resolveSpawnOwner(key)` is one, so the cost scales with in-flight spawns. Counted ONCE per scope, never per member. */
+  private scopeKeyCounts(scope: string[], key: string): boolean {
+    return scope.includes(key) || scope.includes(this.resolveSpawnOwner(key));
+  }
+
+  private inFlightSpawnCountForScope(scope: string[]): number {
     let n = 0;
     for (const [key, count] of this.inFlightSpawnCountByManager) {
-      if (this.spawnKeyCountsFor(key, managerSessionId)) n += count;
+      if (this.scopeKeyCounts(scope, key)) n += count;
     }
     return n;
   }
@@ -12265,8 +12304,9 @@ export class SessionService {
    *  synthetic uuid, which is an internal dedup token, not a real task id. */
   listPendingSpawns(managerSessionId: string): Array<PendingOpView & { taskId: string | null }> {
     // @decision 5a6607be — include spawns a recycle predecessor started (keyed by the running ops).
+    const scope = this.capacityScopeIds(managerSessionId); // @decision 683d7f60 — a halted pair shares its pending view
     const counts = new Map<string, boolean>(); // one resolveSpawnOwner per distinct owning key per call
-    const countsFor = (key: string) => { let v = counts.get(key); if (v === undefined) { v = this.spawnKeyCountsFor(key, managerSessionId); counts.set(key, v); } return v; };
+    const countsFor = (key: string) => { let v = counts.get(key); if (v === undefined) { v = this.scopeKeyCounts(scope, key); counts.set(key, v); } return v; };
     return this.pendingOps.listAllOfKind("spawn").filter((op) => countsFor(op.managerSessionId)).map((op) => {
       const raw = op.key.slice("spawn:".length);
       return { ...op, taskId: raw.startsWith("taskless:") || raw.startsWith("review:") ? null : raw };
@@ -12760,18 +12800,51 @@ export class SessionService {
    *  fire-and-forget, suppressed during recycleWorker's own slot-reclaim, bounded by construction.
    */
   async maybeDrainCapQueue(managerSessionId: string): Promise<void> {
-    if ((this.recycleDrainSuppressed.get(managerSessionId) ?? 0) > 0) return;
+    // @decision 683d7f60 — a slot freed on either half of a HALTED recycle pair frees it for both (one shared cap), so drain every
+    // scope member here, in ONE place no trigger can miss: oldest queued entry first across the members, never a double fire.
+    const full = this.capacityScopeIds(managerSessionId);
+    if (full.length === 1) { await this.drainCapQueueOf(managerSessionId); return; }
+    // Suppression (recycleWorker's slot swap) is SCOPE-WIDE: the cap is shared, so a drain on the other half would refill the slot.
+    const suppressed = () => full.some((id) => (this.recycleDrainSuppressed.get(id) ?? 0) > 0);
+    if (suppressed()) return;
+    // Never spawn under an EXITED manager: re-key an exited half's queued entries onto a live half (the semantics
+    // capQueue.reparent applies at recycle completion), then drain only the live halves. None live: leave everything queued.
+    const liveIds = full.filter((id) => this.db.getSession(id)?.processState === "live");
+    const target = liveIds.includes(managerSessionId) ? managerSessionId : liveIds[0];
+    if (target === undefined) return;
+    for (const id of full) if (!liveIds.includes(id)) this.capQueue.reparent(id, target);
+    const done = new Set<string>();
+    for (;;) {
+      if (suppressed()) return;
+      let next: string | undefined; let oldest = "";
+      for (const id of liveIds) {
+        if (done.has(id)) continue;
+        const head = this.capQueue.listByManager(id)[0];
+        if (!head) { done.add(id); continue; }
+        if (next === undefined || head.queuedAt < oldest) { next = id; oldest = head.queuedAt; }
+      }
+      if (next === undefined) return;
+      const step = await this.drainCapQueueOf(next, true);
+      // The usage limit is account-wide: moving on would rate-limit-park the OTHER half too.
+      if (step === "usage-limit") return;
+      if (step === "blocked") done.add(next);
+    }
+  }
+
+  /** Drains ONE manager's queue. `oneStep` pops at most one entry and reports whether to keep going (the interleaved scope drain). */
+  private async drainCapQueueOf(managerSessionId: string, oneStep = false): Promise<"progress" | "blocked" | "usage-limit"> {
+    if ((this.recycleDrainSuppressed.get(managerSessionId) ?? 0) > 0) return "blocked";
     for (;;) {
       // Checked BEFORE popping (not caught after) so a paused manager's queue is left completely
       // untouched — e.g. killAllWorkers pauses THEN hard-stops every worker, and every one of those exits
       // would otherwise reach here; without this check each queued entry would be mistaken for a genuinely
       // broken spawn and dropped, which is exactly wrong for an emergency stop-everything.
-      if (this.control.isPaused(managerSessionId)) return;
+      if (this.control.isPaused(managerSessionId)) return "blocked";
       // TTL-reap notification (card 5ab3c664 Part 2) now fires from INSIDE takeOldestOrReaped's own
       // prune() via the registry's injected onReap — see notifyReapedCapQueueEntries above — so this loop
       // no longer needs its own separate reap-notification block.
       const { entry } = this.capQueue.takeOldestOrReaped(managerSessionId);
-      if (!entry) return;
+      if (!entry) return "blocked";
       try {
         await this.spawnWorker(managerSessionId, {
           taskId: entry.taskId ?? undefined,
@@ -12793,6 +12866,7 @@ export class SessionService {
           clearCapQueueOpId: entry.opId,
         });
         // Success: loop again in case more than one slot is free (e.g. two workers retired back-to-back).
+        if (oneStep) return "progress";
       } catch (e) {
         if (e instanceof CapQueueRejectedError) {
           // Raced back to cap-full (a concurrent fresh worker_spawn won the slot first). skipCapQueueRecord
@@ -12801,13 +12875,13 @@ export class SessionService {
           // new opId at the BACK, demoting it behind younger entries and invalidating any
           // worker_stop({opId}) a caller already holds for it).
           this.capQueue.requeueFront(entry);
-          return;
+          return "blocked";
         }
         if (e instanceof UsageLimitError) {
           // Transient/recoverable — the manager itself just got parked on a usage cap, not a broken entry.
           // Put it back at the front so it isn't dropped or reshuffled behind newer arrivals.
           this.capQueue.requeueFront(entry);
-          return;
+          return "usage-limit";
         }
         // A genuine failure (worktree create failed, the task went terminal/held, its agent was deleted,
         // …) — the entry is already popped; don't retry it forever (that's the wedge this method must
@@ -12822,6 +12896,7 @@ export class SessionService {
             { sender: "system", taskId: entry.taskId ?? null, kind: "agent" },
           );
         } catch { /* best-effort — never let the notification disturb the drain */ }
+        if (oneStep) return "progress";
       }
     }
   }

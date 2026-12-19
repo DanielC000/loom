@@ -9218,6 +9218,16 @@ export class Db {
   hasSuccessor(sessionId: string): boolean {
     return !!this.db.prepare("SELECT 1 FROM sessions WHERE recycled_from = ? LIMIT 1").get(sessionId);
   }
+  /** @decision 683d7f60 — true when `managerId` still parents a LIVE worker or a PARKED one (exited by design). Two indexed
+   *  sessions lookups (the park check joins the kind-filtered worker_parked marker), never an event-list parse; may over-include
+   *  an already-unparked worker, which only costs the caller one extra halt check. */
+  holdsWorkerLoad(managerId: string): boolean {
+    if (this.db.prepare("SELECT 1 FROM sessions WHERE parent_session_id = ? AND role = 'worker' AND process_state = 'live' LIMIT 1").get(managerId)) return true;
+    return !!this.db.prepare(
+      "SELECT 1 FROM sessions s WHERE s.parent_session_id = ? AND s.role = 'worker' AND s.archived_at IS NULL AND s.process_state != 'live' "
+      + "AND EXISTS (SELECT 1 FROM orchestration_events e WHERE e.worker_session_id = s.id AND e.kind = 'worker_parked') LIMIT 1",
+    ).get(managerId);
+  }
   /** The session (if any) whose `recycled_from` points at `sessionId` — the FORWARD counterpart to
    *  `hasSuccessor`'s boolean check, returning the actual successor row so a caller can walk the chain.
    *  At most one row should ever share a `recycled_from` (the recycleWorker/recycleManager/

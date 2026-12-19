@@ -148,7 +148,7 @@ const throwsLoudly = (fn) => { try { fn(); return false; } catch (e) { return /a
     let j = h.i - 1; while (j >= 0 && !/^  (private |public )?async \w+\(/.test(lines[j])) j--;
     callers.push(lines[j]?.match(/async (\w+)\(/)?.[1] ?? "?");
   }
-  check(`(P3) spawnWorker( is invoked only from reviveWorker, spawnWorkerTracked, maybeDrainCapQueue (got ${callers.sort().join(",")})`, callers.sort().join(",") === "maybeDrainCapQueue,reviveWorker,spawnWorkerTracked");
+  check(`(P3) spawnWorker( is invoked only from reviveWorker, spawnWorkerTracked, drainCapQueueOf (maybeDrainCapQueue's per-manager drain, card 683d7f60) (got ${callers.sort().join(",")})`, callers.sort().join(",") === "drainCapQueueOf,reviveWorker,spawnWorkerTracked");
   const body = (name) => {
     const ls = svc.split("\n");
     const start = ls.findIndex((l) => new RegExp(`^  (?:private |public |protected )?(?:async )?${name}\\(`).test(l));
