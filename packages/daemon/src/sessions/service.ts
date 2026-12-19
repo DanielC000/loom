@@ -12930,11 +12930,18 @@ export class SessionService {
     recordIntendedStop(this.db, workerSessionId);
   }
   /** @decision 4ee527d1 — a human/Lead deliberately stopping a WORKER (REST `/stop`, `stopSession`) IS a
-   *  retirement too; a no-op for any non-worker target. Public: REST `/stop` (gateway/server.ts) calls
-   *  `pty.stop` directly (its own host-shell 409 mapping) rather than `stopSession`, so calls this too. */
+   *  retirement too; a no-op for any non-worker target. Reached via `recordHumanStop`, which both REST
+   *  `/stop` (gateway/server.ts) and `stopSession` call. */
   retireWorkerSessionIfWorker(sessionId: string, reason: string): void {
     const session = this.db.getSession(sessionId);
     if (session?.role === "worker") this.retireWorkerSession(sessionId, reason);
+  }
+  /** @decision 586507f1 — the ONE path for a deliberate stop of ANY session (REST `/stop`, `stopSession`):
+   *  worker → retire; other roles → `recordIntendedStop` (a dead manager never reaches onExit). */
+  recordHumanStop(sessionId: string, reason: string): void {
+    const session = this.db.getSession(sessionId);
+    if (session?.role === "worker") this.retireWorkerSessionIfWorker(sessionId, reason);
+    else recordIntendedStop(this.db, sessionId);
   }
 
   /**
@@ -21353,9 +21360,8 @@ export class SessionService {
   stopSession(sessionId: string, mode: StopMode): { stopped: true; sessionId: string } {
     if (!this.db.getSession(sessionId)) throw new Error("session not found");
     this.pty.stop(sessionId, mode);
-    this.retireWorkerSessionIfWorker(sessionId, "session_stop");
-    // @decision 586507f1 — stopping an already-dead manager/platform never reaches onExit; close its open episode (idempotent for a worker, already closed above).
-    recordIntendedStop(this.db, sessionId);
+    // @decision 586507f1 — worker retirement, or (any other role) closing the open crash-recovery episode of an already-dead session.
+    this.recordHumanStop(sessionId, "session_stop");
     return { stopped: true, sessionId };
   }
 

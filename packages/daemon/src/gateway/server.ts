@@ -7352,7 +7352,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     if (deps.pty.stop(id, mode === "hard" ? "hard" : "graceful") === false)
       return reply.code(409).send({ error: "host shell terminals are not sessions; close them from the Terminals page" });
     // @decision 4ee527d1 — a human deliberately stopping a WORKER here IS a retirement; no-op otherwise.
-    deps.sessions.retireWorkerSessionIfWorker(id, "human_stop");
+    // @decision 586507f1 — a non-worker (manager/Lead) stop closes its open crash-recovery episode (an already-dead one never reaches onExit).
+    deps.sessions.recordHumanStop(id, "human_stop");
     return reply.send({ ok: true });
   });
   // @decision 6745e4bc — HUMAN-ONLY re-pin of a manager/worker/platform-lead session's frozen grants.

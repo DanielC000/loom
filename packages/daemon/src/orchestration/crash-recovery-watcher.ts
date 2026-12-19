@@ -264,8 +264,9 @@ export function recordUnexpectedExit(db: Db, sessionId: string, intended: boolea
  * Open-episode test = the tick's own position-based one (never raw `.ts`). Pure DB, never throws, idempotent
  * (a second call finds the episode closed and files nothing).
  * TWO hooks call it: onExit's intended branch (a LIVE pty stopped via pty.stop()), and SessionService's
- * durable stop intent (`retireWorkerSession`, `stopSession`) — the latter covers stopping a session that is
- * already DEAD, whose `pty.stop()` is a no-op and never reaches onExit.
+ * durable stop intent (`retireWorkerSession`, and `recordHumanStop` — the one path under both REST `/stop`
+ * and `stopSession`) — the latter covers stopping a session that is already DEAD, whose `pty.stop()` is a
+ * no-op and never reaches onExit.
  *
  * NAMED RESIDUAL (owner-accepted): a graceful DAEMON stop never reaches onExit (process.exit), so an
  * episode open across it is not closed here; the boot-time fleet resume (resumeFleetOnBoot /

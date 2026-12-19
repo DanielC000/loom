@@ -17,7 +17,12 @@ It is idempotent and has TWO hooks, because `pty.stop()` returns early on a sess
 so never reaches onExit for a stop of an already-DEAD session:
 1. onExit's intended branch (`recordUnexpectedExit`, index.ts) for a LIVE pty stopped via `pty.stop()`;
 2. the durable stop intent in `SessionService`: `retireWorkerSession` (worker_stop, killAllWorkers, auto-retire,
-   merge-confirm, sibling sweep) and `stopSession` (human/Lead/companion stop, including an exited manager).
+   merge-confirm, sibling sweep) and `recordHumanStop` (human/Lead/companion stop, including an exited
+   manager). `recordHumanStop` is the ONE path under BOTH `stopSession` and the REST `POST /api/sessions/:id/stop`
+   route: a worker goes through `retireWorkerSessionIfWorker` (which closes via `retireWorkerSession`), any other
+   role calls `recordIntendedStop` directly. The REST route used to call only `pty.stop` + the worker retirement,
+   so a human stopping an already-DEAD manager/Lead never closed its episode and the watcher kept resuming it.
+   `retireWorkerSessionIfWorker` stays a no-op for a non-worker.
 A genuine second crash exits with `intended:false`, files a fresh `session_died` after the marker, and is
 counted from there as before.
 
