@@ -67,19 +67,45 @@ export function transcriptRootReadDenyRules(): string[] {
 }
 
 /**
+ * `p` with trailing dots/spaces removed from every segment after the drive/UNC root — win32 only (a trailing
+ * dot or space is a real, distinct name on POSIX, so other platforms return `p` unchanged). A segment made only
+ * of dots/spaces is kept as-is (never emptied). A SUPERSET model of Win32 normalization (GetFullPath measured: only
+ * the FINAL segment loses all trailing dots/spaces, a middle one loses one period) — harmless, it only adds candidates. Pure; `platform` is a TEST seam, production never passes it.
+ */
+export function win32StrippedSpelling(p: string, platform: string = process.platform): string {
+  if (platform !== "win32") return p;
+  const { root } = path.win32.parse(p);
+  const segs = p.slice(root.length).split(/[\\/]+/);
+  const out = segs.map((s) => {
+    const t = s.replace(/[. ]+$/, "");
+    return t === "" ? s : t;
+  });
+  return root + out.join("\\");
+}
+
+/**
  * The base paths the relocated transcript root's `Read()` rules are built over: the RAW root, plus each
  * DISTINCT realpath (compared UNFOLDED via `comparisonKey`), so a junction/symlink/8.3 alias of the configured
  * dir or of its `projects` child is denied too, even when `projects` does not exist yet.
  * Glob-safety is asserted on the raw root AND the UNFOLDED realpath, never the forward-slashed twin.
  *
  * @decision a92a0913 — realpath rule added beside the raw one (never instead of it). A trailing-dot alias
- * cannot be realpath'd (ENOENT, falls back to the raw spelling) and stays a stated residual. Only called
+ * cannot be realpath'd (ENOENT, falls back to the raw spelling); on win32 a dot/space-stripped sibling is
+ * added as a hedge ({@link win32StrippedSpelling}) — engine behaviour unmeasured. Only called
  * when CLAUDE_CONFIG_DIR is set.
  *
  * @decision 4719181f — assert on the UNFOLDED realpath.
  */
 function relocatedRootBases(): string[] {
   const root = claudeProjectsRoot();
+  // @decision a92a0913 — win32-only HEDGE for a name-stripping creator (Node keeps `cfg.` literally; engine
+  // behaviour UNMEASURED); adds a deny rule, and may REFUSE a spawn whose existing stripped sibling is glob-unsafe.
+  const strippedRoot = win32StrippedSpelling(root);
+  const strippedCfg = win32StrippedSpelling(claudeUserSettingsDir());
+  const strippedCandidates =
+    strippedRoot === root && strippedCfg === claudeUserSettingsDir()
+      ? []
+      : [realpathDeepestExisting(strippedRoot), path.join(realpathDeepestExisting(strippedCfg), "projects")];
   // One deepest-existing-ancestor walk, applied at two sites: the whole root (a link planted AT `projects`
   // resolves to its target) and the root's PARENT joined with "projects" (the link-NAME spelling under the
   // real config dir — dropping it would be narrower than the old scheme). A link at ANY ancestor above a
@@ -92,9 +118,12 @@ function relocatedRootBases(): string[] {
   const rawRealProjects = canonicalizeExistingPath(root);
   const rawRealViaConfigDir = path.join(canonicalizeExistingPath(cfgDir), "projects");
   assertGlobSafeRoot("CLAUDE_CONFIG_DIR", [process.env.CLAUDE_CONFIG_DIR, root, realProjects, realViaConfigDir, rawRealProjects, rawRealViaConfigDir]);
+  // The stripped sibling is its OWN assert (own label): an EXISTING `cfg` that realpaths to a glob-unsafe dir
+  // now refuses a spawn that used to proceed — fail-closed, same rule as every other spliced path (4719181f).
+  assertGlobSafeRoot("dot/space-stripped sibling of CLAUDE_CONFIG_DIR", strippedCandidates);
   const seen = new Set([comparisonKey(path.resolve(root))]);
   const bases = [root];
-  for (const real of [realProjects, realViaConfigDir, rawRealProjects, rawRealViaConfigDir]) {
+  for (const real of [realProjects, realViaConfigDir, rawRealProjects, rawRealViaConfigDir, ...strippedCandidates]) {
     const key = comparisonKey(real);
     if (seen.has(key)) continue;
     seen.add(key);

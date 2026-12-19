@@ -116,7 +116,23 @@ while POSIX realpath(3) resolves `..` PHYSICALLY after a symlink (`CLAUDE_CONFIG
 `canonicalizeExistingPath` at both sites) are kept as extra candidates beside the two walked ones, and are
 asserted too; the dedupe absorbs duplicates. That makes old ⊆ new true by construction. Win32 folds `..`
 lexically, so the case passes trivially there; the proof is the Linux run of the `dotdotAfterLink` fixture.
-**Residuals that remain:** the trailing-dot spelling and the case-variant spelling (below); a link the engine
+**Trailing-dot/space hedge (card `66b0f2b6`, win32 only):** `relocatedRootBases` also adds the spelling with trailing
+dots/spaces stripped from every segment after the drive/UNC root (`win32StrippedSpelling`, platform seam for tests; walked
+with `realpathDeepestExisting`, asserted by `assertGlobSafeRoot` unfolded, same `comparisonKey` dedupe), at both sites (the
+projects root, and config dir + `"projects"`). **Measured premise (Windows 11, this host):** Node's `fs.mkdirSync` on
+`cfg.` creates the name LITERALLY (`readdir` shows `cfg.`, `realpath(cfg)` is ENOENT), so the dotted rule already covers a
+Node-created dir; a Win32-API creator (PowerShell `New-Item`) strips it to `cfg`. Whether the engine strips is
+**UNMEASURED** (no real spawn), so this is a fail-safe hedge for a stripping creator, not a fix for a demonstrated engine
+landing. It adds a deny rule (it can over-deny a genuine sibling `cfg` dir's `projects` subtree) and has ONE new refusal:
+an EXISTING stripped sibling that realpaths to a glob-unsafe dir (measured: junction `X\cfg` -> `X\data[1]` with
+`CLAUDE_CONFIG_DIR=X\cfg.`) now refuses a spawn that used to proceed (fail-closed per `4719181f`; the message names the
+"dot/space-stripped sibling of CLAUDE_CONFIG_DIR", not the configured value). `win32StrippedSpelling` is a SUPERSET
+model of Win32 normalization (GetFullPath measured: only the FINAL segment loses all trailing dots/spaces, a middle one
+loses one period, `cfg..\p` is unchanged) — harmless, it only adds candidates. A trailing-SPACE
+config dir is refused by `assertGlobSafeRoot` before any rule is built; the stripped rule matters only under
+`LOOM_ALLOW_UNSAFE_DENY_ROOTS=1`. POSIX: a trailing dot/space is a real distinct name and is never stripped.
+**Residuals that remain:** the case-variant spelling (below), and the trailing-dot residual below now only for the engine
+resolving it some way other than literal or dot-stripped; a link the engine
 creates AFTER the rules are built (rules are per spawn); an ancestor whose realpath fails for any reason
 (permission denied, a link loop, or a DANGLING link in the middle of the path): the walk climbs one level HIGHER
 and re-joins a longer lexical tail, so the rule covers the spelling up to that point only and is at worst the
@@ -128,8 +144,7 @@ path (covered). **Named residual (case):** a case-variant spelling gets NO separ
 case-folds on win32, so the raw-case rule wins and no real-case rule is emitted. That is NOT the `f2bb9dbe`
 shape (`loom-home-deny.ts` emits only the real case). Whether the CLI canonicalises, or matches case-sensitively,
 is unmeasured; behaviour deliberately unchanged here and pinned by the test. **Named residual: a trailing-dot spelling (`...\dir.`) throws ENOENT
-in Node, so the walk treats it as a missing tail (ancestors folded, the dotted name kept literally) and no
-realpath rule resolves it; it is not stripped, and whether the claude CLI canonicalises a path before matching `permissions.deny` is
+in Node when the dir does not exist (and `realpath` of the stripped name fails if only the dotted one exists), so the walk treats it as a missing tail (ancestors folded, the dotted name kept literally); the win32 stripped sibling above is a hedge, and whether the claude CLI canonicalises a path before matching `permissions.deny` is
 unmeasured.**
 
 `claudeConfigDirUnsafeDenyRootBootLine` (`loom-home-deny.ts`) still checks only the raw value. That is now a

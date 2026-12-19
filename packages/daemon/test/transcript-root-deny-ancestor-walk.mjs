@@ -169,6 +169,93 @@ const oldRules = (cfg) => {
   delete process.env[ALLOW_UNSAFE_DENY_ROOTS_ENV];
 }
 
+// ---- [T] card 66b0f2b6: win32-only dot/space-stripped HEDGE (engine behaviour UNMEASURED; Node keeps `cfg.` literally) ----
+{
+  const { win32StrippedSpelling } = await import("../dist/pty/claude-transcript.js");
+  // pure helper through the platform seam (host-agnostic)
+  check("[T] seam win32: trailing dot stripped per segment", win32StrippedSpelling("C:\\x\\cfg.\\sub.\\projects", "win32") === "C:\\x\\cfg\\sub\\projects");
+  check("[T] seam win32: trailing spaces + dots stripped", win32StrippedSpelling("C:\\x\\cfg . \\p", "win32") === "C:\\x\\cfg\\p");
+  check("[T] seam win32: UNC root kept", win32StrippedSpelling("\\\\srv\\share\\cfg.\\p", "win32") === "\\\\srv\\share\\cfg\\p");
+  check("[T] seam win32: all-dots segment is never emptied", win32StrippedSpelling("C:\\x\\...\\p", "win32") === "C:\\x\\...\\p");
+  check("[T] seam POSIX: a trailing dot is a real distinct name, NOT stripped", win32StrippedSpelling("/x/cfg./sub /p", "linux") === "/x/cfg./sub /p");
+  check("[T] seam darwin: not stripped", win32StrippedSpelling("/x/cfg.", "darwin") === "/x/cfg.");
+
+  const stripped = (cfgDir) => claudeAbsoluteRules("Read", fwd(path.join(cfgDir, "projects")), "/**");
+  const t1 = path.join(base, "t-missing");
+  // (a) missing `cfg.`: dotted rule always; the stripped `cfg` rule only on win32 (host-driven check of the real builder)
+  process.env.CLAUDE_CONFIG_DIR = path.join(t1, "cfg.");
+  let rules = transcriptRootReadDenyRules();
+  check("[T] missing cfg.: the dotted spelling's rule is still emitted", claudeAbsoluteRules("Read", path.join(t1, "cfg.", "projects"), "/**").every((r) => rules.includes(r)));
+  check(`[T] missing cfg.: stripped \`cfg\` rule ${process.platform === "win32" ? "EMITTED (win32)" : "NOT emitted (POSIX: distinct name)"}`,
+    stripped(path.join(t1, "cfg")).every((r) => rules.includes(r)) === (process.platform === "win32"));
+  const other = otherProjectTranscriptDenyRules(ID, "/repos/other");
+  check("[T] per-other-project builder gets the same hedge on win32 only",
+    claudeAbsoluteRules("Read", fwd(path.join(t1, "cfg", "projects")), `/*-${ID}-*/**`).every((r) => other.includes(r)) === (process.platform === "win32"));
+  check("[T] (regression pin) no duplicates", new Set(rules).size === rules.length);
+  // (b) multi-segment missing tail
+  process.env.CLAUDE_CONFIG_DIR = path.join(t1, "cfg.", "sub");
+  rules = transcriptRootReadDenyRules();
+  check("[T] cfg.\\sub: stripped tail rule only on win32", stripped(path.join(t1, "cfg", "sub")).every((r) => rules.includes(r)) === (process.platform === "win32"));
+  // (c) trailing spaces: refused without the opt-out (every platform); with it, the stripped rule on win32
+  process.env.CLAUDE_CONFIG_DIR = path.join(t1, "cfgsp  ");
+  delete process.env[ALLOW_UNSAFE_DENY_ROOTS_ENV];
+  let msg = "";
+  try { transcriptRootReadDenyRules(); } catch (e) { msg = String(e && e.message); }
+  check("[T] trailing spaces, opt-out OFF: still REFUSED (raw spelling asserted first)", msg.includes("ending with a space"));
+  process.env[ALLOW_UNSAFE_DENY_ROOTS_ENV] = "1";
+  const ow = console.warn; console.warn = () => {};
+  const ol = console.log; console.log = () => {};
+  try { rules = transcriptRootReadDenyRules(); } finally { console.warn = ow; console.log = ol; }
+  delete process.env[ALLOW_UNSAFE_DENY_ROOTS_ENV];
+  check("[T] trailing spaces, opt-out ON: raw rule kept; stripped rule on win32 only",
+    claudeAbsoluteRules("Read", path.join(t1, "cfgsp  ", "projects"), "/**").every((r) => rules.includes(r)) &&
+    stripped(path.join(t1, "cfgsp")).every((r) => rules.includes(r)) === (process.platform === "win32"));
+  // (e) a Node-created LITERAL `cfg.` dir (exists) keeps its dotted rule
+  const lit = path.join(t1, "lit.");
+  fs.mkdirSync(path.join(lit, "projects"), { recursive: true });
+  check("[T] precondition: Node created the dotted name literally", fs.readdirSync(t1).includes("lit."));
+  process.env.CLAUDE_CONFIG_DIR = lit;
+  rules = transcriptRootReadDenyRules();
+  check("[T] (regression pin) existing Node-created `lit.`: its dotted rule is still emitted", claudeAbsoluteRules("Read", path.join(lit, "projects"), "/**").every((r) => rules.includes(r)));
+  // un-stripped shapes stay byte-identical (no extra rule when nothing strips)
+  process.env.CLAUDE_CONFIG_DIR = path.join(t1, "plain");
+  // exact SET with no hedge: built from the same walk the unhedged builder used, so it is platform-correct by construction
+  const plainRoot = path.join(t1, "plain", "projects");
+  const expectedPlain = new Set([
+    TRANSCRIPT_ROOT_READ_DENY_RULE,
+    ...claudeAbsoluteRules("Read", plainRoot, "/**"),
+    ...claudeAbsoluteRules("Read", fwd(realpathDeepestExisting(plainRoot)), "/**"),
+  ]);
+  const gotPlain = transcriptRootReadDenyRules();
+  check("[T] a name with nothing to strip: EXACTLY the unhedged rule set (no extra rule)",
+    gotPlain.length === new Set(gotPlain).size && gotPlain.length === expectedPlain.size && gotPlain.every((r) => expectedPlain.has(r)));
+
+  // an EXISTING stripped sibling `cfg` that is a link to another dir: its TARGET's rule is emitted (win32 only)
+  const t3 = path.join(base, "t-exist");
+  fs.mkdirSync(path.join(t3, "data", "projects"), { recursive: true });
+  fs.symlinkSync(path.join(t3, "data"), path.join(t3, "cfg"), linkType);
+  process.env.CLAUDE_CONFIG_DIR = path.join(t3, "cfg.");
+  rules = transcriptRootReadDenyRules();
+  const dataRules = claudeAbsoluteRules("Read", fwd(path.join(fs.realpathSync.native(path.join(t3, "data")), "projects")), "/**");
+  check(`[T] existing stripped sibling \`cfg\` -> data: the TARGET's rule is ${process.platform === "win32" ? "EMITTED (win32)" : "NOT emitted (POSIX)"}`,
+    dataRules.every((r) => rules.includes(r)) === (process.platform === "win32"));
+
+  // an EXISTING stripped sibling that realpaths to a glob-unsafe dir now REFUSES (win32), naming the sibling
+  const t4 = path.join(base, "t-unsafe");
+  fs.mkdirSync(path.join(t4, "data[1]"), { recursive: true });
+  fs.symlinkSync(path.join(t4, "data[1]"), path.join(t4, "cfg"), linkType);
+  process.env.CLAUDE_CONFIG_DIR = path.join(t4, "cfg.");
+  delete process.env[ALLOW_UNSAFE_DENY_ROOTS_ENV];
+  let refusal = "";
+  try { transcriptRootReadDenyRules(); } catch (e) { refusal = String(e && e.message); }
+  if (process.platform === "win32") {
+    check("[T] existing stripped sibling -> glob-unsafe dir: REFUSED, and the message names the dot/space-stripped sibling",
+      refusal.includes("dot/space-stripped sibling of CLAUDE_CONFIG_DIR") && !refusal.includes("the configured CLAUDE_CONFIG_DIR"));
+  } else {
+    check("[T] POSIX: no stripped sibling, so no refusal", refusal === "");
+  }
+}
+
 delete process.env.CLAUDE_CONFIG_DIR;
 check("[D] unset: exactly the one home-relative rule", transcriptRootReadDenyRules().length === 1);
 
