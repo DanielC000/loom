@@ -21,7 +21,7 @@ import { CODEX_RESTRICTED_TOOLS_REASON, codexIncompatibilities, TRANSCRIPT_ROOT_
 import { agentAssignableProfileError, agentRebindRestrictedToolsWideningError, agentCredentialGrantRoleChangeOnRebindError, boundAgentCredentialGrantRoleChangeError, explicitRoleGrantCarryoverError, sessionSkillsForRole, lockedRoleSkillsDroppedReason } from "../profiles/validate.js";
 import { grantFieldsOf, PROFILE_DELETE_BACKSTOP_FIELDS, computeProfileDeleteGrantReach, fileProfileDeleteGrantReachEvent, recordAgentProfileRebindReach, rebindWideningFields, type AgentRebindReach } from "../profiles/grantReach.js";
 import type { Db, IdleNudgePolicy, PendingGateOpVerdictKind, PendingGateOpVerdict, PendingGateOp, MergeReconcileWedgeEntry, WorkerEventPresence, WedgedWorktreeEntry } from "../db.js";
-import { latestEventSeqMapKey, workerEventPresenceKey } from "../db.js";
+import { latestEventSeqMapKey, workerEventPresenceKey, CONTEXT_EXHAUSTED_LAST_ERROR_PREFIX } from "../db.js";
 import type { PtyHost, QueuedMessage, LandedMode, EnqueueDeliveryReason, EnqueueResult, QueuedMessageKind } from "../pty/host.js";
 import type { PasteLengthLossCandidate } from "../orchestration/paste-tripwire.js";
 import { modeAfterCyclesFromAcceptEdits, cyclesToReachFromAcceptEdits, reapProcessesRootedInWorktree, CONTROL_CHAR_RE, disallowedToolsForRole, GIVE_UP_HOLD_MS, giveUpHoldExtraMs, withinKickoffConfirmWindow, kickoffConfirmWindowMs, SUBMIT_MAX_ATTEMPTS, GIVE_UP_REQUEUE_LIMIT, framePossibleDuplicate, stripPossibleDuplicateFrame, redactedExcerpt, PROMPT_MISMATCH_NOTICE_TAG, PROMPT_MISMATCH_UNRESOLVED_NOTICE_TAG, PROMPT_MISMATCH_UNMATCHED_NOTICE_TAG, READY_FALLBACK_ABSOLUTE_CEILING_MS, CODEX_BOOT_READY_TIMEOUT_MS } from "../pty/host.js";
@@ -5743,6 +5743,9 @@ export class SessionService {
     const config = resolveConfig(project.config);
     const { skillsDropped } = this.repinCapabilitySurface(session, agent, config);
     this.recordSkillsDropped(session, sessionId, skillsDropped);
+    // @decision 4899ddc5 — read the park BEFORE the stop: the exit handler clears it, so a read after the stop finds nothing.
+    // Read AGAIN after the busy-wait (a cap can land on the in-flight turn during it); this early read covers a pty that died on its own there.
+    let parkSnapshot = this.db.getRateLimitParkSnapshot(sessionId);
     const carried: QueuedMessage[] = [];
     const drain = (): void => { carried.push(...this.pty.flushPending(sessionId)); };
     if (this.pty.isAlive(sessionId)) {
@@ -5760,6 +5763,7 @@ export class SessionService {
           if (!this.pty.isAlive(sessionId)) break; // died on its own mid-wait — nothing left to interrupt
         }
         drain(); // anything queued (incl. anything the hold kept OUT of a fresh turn) before we stop
+        parkSnapshot = this.db.getRateLimitParkSnapshot(sessionId) ?? parkSnapshot; // @decision 4899ddc5 — synchronous with the stop below: nothing awaited between
         this.pty.stop(sessionId, "graceful");
         let died = false;
         for (let i = 0; i < 80 && !died; i++) {
@@ -5803,7 +5807,15 @@ export class SessionService {
         this.pty.releaseDrain(sessionId);
       }
     }
-    const resumed = this.resume(sessionId);
+    // @decision 4899ddc5 — stamp the park BEFORE resume(): its spawn reads the row once. A resume that throws leaves no parked exited row.
+    if (parkSnapshot) this.db.applyRateLimitParkSnapshot(sessionId, parkSnapshot);
+    let resumed: Session;
+    try {
+      resumed = this.resume(sessionId);
+    } catch (e) {
+      if (parkSnapshot) { this.db.clearRateLimit(sessionId); this.db.clearRateLimitLoopBreakerState(sessionId); }
+      throw e;
+    }
     // @decision f25bf3bf — preserve the give-up hold across this resume too: the resumed transcript
     // already reflects what the predecessor's engine did, so an immediate replay is exactly the
     // confusing-duplicate shape the hold exists to delay. Do NOT carry this to the recycle path (opposite conclusion there).
@@ -5854,6 +5866,8 @@ export class SessionService {
     if (!agent) throw new Error("agent not found");
     if (sessionCwdMissing(session.cwd)) throw new Error("session cwd is missing — cannot spawn a fresh session there");
     const config = resolveConfig(project.config);
+    // @decision 4899ddc5 — read the park BEFORE the stop: the exit handler clears it, so a read after the stop finds nothing.
+    const parkSnapshot = this.db.getRateLimitParkSnapshot(sessionId);
     const carried: QueuedMessage[] = [];
     const drain = (): void => { carried.push(...this.pty.flushPending(sessionId)); };
     if (this.pty.isAlive(sessionId)) {
@@ -5945,6 +5959,8 @@ export class SessionService {
     try {
       this.db.clearEngineSessionId(sessionId);
       if (archivedNow) this.db.restoreSession(sessionId);
+      // @decision 4899ddc5 — stamp the park BEFORE pty.spawn: the spawn-time hold reads the row once (a throw below is cleaned by reconcileFailedSpawn).
+      if (parkSnapshot) this.db.applyRateLimitParkSnapshot(sessionId, parkSnapshot);
       this.pty.spawn({
         sessionId,
         cwd: session.cwd,
@@ -5991,6 +6007,12 @@ export class SessionService {
     // must never turn a live successor into a reported failure (the owner would retry and kill it).
     // The exhaustion mark is cleared FIRST so the recycle button cannot linger over a live engine.
     this.bestEffortPostSpawn("clearing the exhaustion mark", sessionId, () => this.db.setContextExhausted(sessionId, null, null));
+    // @decision 4899ddc5 — that clear also nulls last_error, i.e. the park banner just stamped: put it back. When the snapshot's text
+    // is the exhaustion text (exhaustion stamped after the park overwrote the banner), write a fresh park banner instead.
+    if (parkSnapshot) {
+      const banner = parkSnapshot.lastError && !parkSnapshot.lastError.startsWith(CONTEXT_EXHAUSTED_LAST_ERROR_PREFIX) ? parkSnapshot.lastError : `usage limit — resumes ${parkSnapshot.until}`;
+      this.bestEffortPostSpawn("restoring the park banner", sessionId, () => { if (this.db.isRateLimitParked(sessionId)) this.db.setLastError(sessionId, banner); });
+    }
     this.bestEffortPostSpawn("clearing busy", sessionId, () => this.db.setBusy(sessionId, false));
     // Queued alerts: a FRESH successor delivers immediately — giveUpHeldUntil is deliberately NOT carried.
     // @decision f25bf3bf — "Do not (2)": a fresh successor gets no give-up hold. A rank / generation count is only valid within one Live, so

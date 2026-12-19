@@ -3247,6 +3247,9 @@ function toPendingGateOp(r: PendingGateOpRow): PendingGateOp {
   };
 }
 
+/** The fixed prefix of every context-exhaustion `last_error` (see `Db.CONTEXT_EXHAUSTED_LAST_ERROR_PREFIX`); exported so a caller never copies the literal. */
+export const CONTEXT_EXHAUSTED_LAST_ERROR_PREFIX = "Context exhausted";
+
 export class Db {
   private db: Database.Database;
   /** Card eaa057d5 — hoisted so {@link Db.getWorkerTipLedgerFacts}'s `hasAnyForBranch` closure (called
@@ -8671,7 +8674,7 @@ export class Db {
    * `busy-worker-watcher.ts` and `context-watcher.ts` — the variable `matchedText` tail never changes
    * this prefix). {@link clearContextExhaustedOnResume} below keys on it, round 2 (CR finding).
    */
-  static readonly CONTEXT_EXHAUSTED_LAST_ERROR_PREFIX = "Context exhausted";
+  static readonly CONTEXT_EXHAUSTED_LAST_ERROR_PREFIX = CONTEXT_EXHAUSTED_LAST_ERROR_PREFIX;
 
   /**
    * Card 66ff7321 — stamp (or clear, passing `exhaustedAt: null`) a session's terminal
