@@ -9253,13 +9253,24 @@ export class Db {
    * so the successor starts held (`isRateLimitParkedAtStart`) and the watcher/clear routes lift it. No-op when the predecessor has no park.
    */
   inheritRateLimitPark(predecessorId: string, successorId: string): boolean {
+    const snap = this.getRateLimitParkSnapshot(predecessorId); // @decision be7cda6f — one column set: snapshot then apply
+    return snap ? this.applyRateLimitParkSnapshot(successorId, snap) : false;
+  }
+  /**
+   * @decision be7cda6f — read a dying predecessor's park BEFORE its stop (the exit handler clears it); never carry recapCount, lastResumedAt or the bailed marker.
+   * Reads resume-at, deadline, banner and the cap instant the watcher compares the usage latch against. Null when no park.
+   */
+  getRateLimitParkSnapshot(id: string): { until: string; deadline: string | null; lastError: string | null; capAt: string | null } | null {
     const r = this.db.prepare(
-      `UPDATE sessions SET
-         rate_limited_until = (SELECT rate_limited_until FROM sessions WHERE id = @pred),
-         rate_limit_deadline = (SELECT rate_limit_deadline FROM sessions WHERE id = @pred),
-         last_error = (SELECT last_error FROM sessions WHERE id = @pred)
-       WHERE id = @succ AND (SELECT rate_limited_until FROM sessions WHERE id = @pred) IS NOT NULL`,
-    ).run({ pred: predecessorId, succ: successorId });
+      "SELECT rate_limited_until AS u, rate_limit_deadline AS d, last_error AS e, rate_limit_loop_last_cap_at AS c FROM sessions WHERE id = ?",
+    ).get(id) as { u: string | null; d: string | null; e: string | null; c: string | null } | undefined;
+    return r?.u != null ? { until: r.u, deadline: r.d, lastError: r.e, capAt: r.c } : null;
+  }
+  /** @decision be7cda6f — stamps a {@link getRateLimitParkSnapshot} onto a recycle successor (explicit values: the predecessor row may be cleared already). */
+  applyRateLimitParkSnapshot(successorId: string, park: { until: string; deadline: string | null; lastError: string | null; capAt: string | null }): boolean {
+    const r = this.db.prepare(
+      "UPDATE sessions SET rate_limited_until = ?, rate_limit_deadline = ?, last_error = ?, rate_limit_loop_last_cap_at = ? WHERE id = ?",
+    ).run(park.until, park.deadline, park.lastError, park.capAt, successorId);
     if (r.changes > 0) this.notifySessionChanged(successorId);
     return r.changes > 0;
   }

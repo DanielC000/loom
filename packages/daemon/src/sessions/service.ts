@@ -11912,6 +11912,9 @@ export class SessionService {
       try { this.pty.stop(sessionId, "hard"); } catch { /* best-effort — never mask the original spawn failure */ }
     }
     this.db.setProcessState(sessionId, "exited");
+    // @decision be7cda6f — mirror the exit handler: a failed spawn never auto-resumes, so it must not stay parked (an inherited park would otherwise linger on an archived row).
+    this.db.clearRateLimit(sessionId);
+    this.db.clearRateLimitLoopBreakerState(sessionId);
     this.db.setLastError(sessionId, `session spawn failed before it could start: ${e instanceof Error ? e.message : String(e)}`);
   }
 
@@ -18226,6 +18229,9 @@ export class SessionService {
     // on a failed recycle attempt.
     const carriedDurable = this.db.listUnresolvedQueuedMessagesForWorker(workerSessionId);
     const carried = this.pty.flushPending(workerSessionId);
+    // @decision be7cda6f — snapshot the predecessor's usage-limit park NOW, synchronously ahead of the hard-stop below: its exit
+    // handler clears the park columns, so a read after the stop finds nothing. Applied to the successor before its spawn.
+    const predecessorRateLimitPark = this.db.getRateLimitParkSnapshot(workerSessionId);
     // SUPPRESS auto-drain for this manager from the moment the old worker's slot MIGHT free (its hard-stop,
     // below) until the fresh successor's row is itself live again — recycleWorker re-claims that freed
     // slot directly (insertSession + setProcessState below is a 1:1 swap, never routed through spawnWorker's
@@ -18393,6 +18399,10 @@ export class SessionService {
       // above/below) so unsuppressCapQueueDrain + maybeDrainCapQueue still fire on the rethrow.
       let codescapeStatus: CodescapeInjectionStatus;
       try {
+        // @decision be7cda6f — hand the predecessor's park to the successor BEFORE pty.spawn (the start hook reads the row once), so it
+        // starts held and its handoff is delivered once after the lift. Claude harness only: a codex predecessor is never parked (no
+        // park detector), so the snapshot is null there.
+        if (predecessorRateLimitPark) this.db.applyRateLimitParkSnapshot(fresh.id, predecessorRateLimitPark);
         // Project memory (card 2fd9abf9): a recycle spawns FRESH (no --resume), so — unlike resume(), which
         // injects for every role — a recycled worker would otherwise lose project notes its predecessor saw.
         // Same one-liner as spawnWorker, searched against the predecessor's handoff (the richest match text
@@ -20409,6 +20419,9 @@ export class SessionService {
     // instead of leaving it phantom-live — see reconcileFailedSpawn's own doc. Fully synchronous (no
     // await anywhere in this try), so it does not disturb the atomic handoff's own no-await guarantee.
     try {
+      // @decision be7cda6f — the old Lead's pty is stopped by the deferred settle, so its park is still on the row here; hand it over BEFORE
+      // pty.spawn (the start hook reads the row once). Claude harness only: a codex session is never parked (no park detector).
+      this.db.inheritRateLimitPark(oldLeadId, fresh.id);
       this.pty.spawn({
         sessionId: fresh.id,
         cwd: fresh.cwd,

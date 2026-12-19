@@ -15,7 +15,7 @@
 ## Known and unchanged
 
 - **Spurious replay of a COMPLETED turn on the lift.** The deferral park does not kill a turn, yet `resumeAfterRateLimit` replays `lastPrompt` when idle. This exists today for every deferral park, is not changed here, and is carded separately.
-- `recycleWorker` and `recyclePlatformLead` have the same unparked-successor shape for a StopFailure-parked predecessor; carded separately.
+- `recycleWorker` and `recyclePlatformLead` had the same unparked-successor shape for a StopFailure-parked predecessor; fixed by `be7cda6f` (`docs/decisions/be7cda6f-*.md`).
 - Rust port: the same three changes apply to `loom-rust` (deferral hold, successor park inheritance, replay skip for a never-delivered kickoff).
 
 ## Do not
