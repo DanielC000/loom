@@ -127,11 +127,9 @@ export function deriveCrashOrphanedWorkers(db: Db, recovered: Session[]): CrashO
 export function currentHaltedSuccessor(db: Db, sessionId: string): Session | undefined {
   const fresh = db.getSuccessor(sessionId);
   if (!fresh) return undefined;
-  const latest = db.listEventsForSession(sessionId)
-    .filter((e) =>
-      (e.kind === "recycle_ownership_transfer_failed" || e.kind === "recycle_ownership_transfer_resolved")
-      && e.workerSessionId === sessionId)
-    .at(-1); // listEventsForSession is ORDER BY ts, rowid — chronological; .at(-1) is genuinely the latest.
+  // One kind-filtered, indexed LIMIT 1 (worker-side id == sessionId, latest by ts then rowid) — never the
+  // full event parse this read ran on every worker_list/admission/cap-queue pop.
+  const latest = db.latestOwnershipTransferEvent(sessionId);
   if (!latest || latest.kind !== "recycle_ownership_transfer_failed") return undefined;
   const haltGen = (latest.detail as { gen?: number } | undefined)?.gen;
   if (fresh.id !== latest.managerSessionId || typeof haltGen !== "number" || fresh.gen !== haltGen) return undefined;

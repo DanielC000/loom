@@ -253,8 +253,13 @@ try {
   for (const id of ids) for (let k = 0; k < 30; k++) db.appendEvent({ id: randomUUID(), ts: new Date().toISOString(), managerSessionId: id, kind: "recycle_begin", detail: { k } });
   const head = ids[CHAIN - 1];
   let eventReads = 0;
+  // e2d4686a: every hop's halt read is now one kind-filtered indexed LIMIT 1 (latestOwnershipTransferEvent), so THAT is
+  // the per-hop read counted; a full listEventsForSession parse must never happen on this path (asserted below).
+  let fullParses = 0;
   const origListEvents = Db.prototype.listEventsForSession;
-  Db.prototype.listEventsForSession = function (...a) { eventReads++; return origListEvents.apply(this, a); };
+  const origLatest = Db.prototype.latestOwnershipTransferEvent;
+  Db.prototype.listEventsForSession = function (...a) { fullParses++; return origListEvents.apply(this, a); };
+  Db.prototype.latestOwnershipTransferEvent = function (...a) { eventReads++; return origLatest.apply(this, a); };
   try {
     const readAll = () => { svc.getWorkerCapacity(head); svc.listPendingSpawns(head); svc.getWorkerCapacity(head); };
     eventReads = 0; readAll();
@@ -271,7 +276,8 @@ try {
       check(`(D) a claim ${k} generation(s) behind the head costs EXACTLY ${k} event read(s), one per hop walked (got ${eventReads})`, eventReads === k && capD.inFlight === 1);
       svc.inFlightSpawnCountByManager.delete(holder);
     }
-  } finally { Db.prototype.listEventsForSession = origListEvents; }
+    check(`(D) no full event parse (listEventsForSession) anywhere on the chain's capacity/pending/owner reads (got ${fullParses})`, fullParses === 0);
+  } finally { Db.prototype.listEventsForSession = origListEvents; Db.prototype.latestOwnershipTransferEvent = origLatest; }
 
   // ===================== (H) SOURCE ORDER pins (leading-comment-stripped only) =====================
   // NOT comment-immune: a trailing `code; // ...` comment survives strip(), so a comment-only edit to

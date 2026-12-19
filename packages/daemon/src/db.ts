@@ -9999,6 +9999,20 @@ export class Db {
     ).all(sessionId, sessionId) as Row[]).map(toOrchestrationEvent);
   }
   /**
+   * The LATEST `recycle_ownership_transfer_failed` / `recycle_ownership_transfer_resolved` event filed with
+   * `sessionId` as its WORKER-side id (the retiring predecessor), or undefined. A kind-filtered LIMIT 1 on
+   * `idx_orch_events_worker` (worker_session_id, ts) — newest-first, stops at the first matching kind — in
+   * place of parsing the session's whole event list. Order is `ts DESC, rowid DESC`, the exact reverse of
+   * `listEventsForSession`'s `ORDER BY ts, rowid`, so a same-ms tie resolves to the same row `.at(-1)` did.
+   * Manager-side-only events are deliberately excluded (the one reader filters on `workerSessionId` anyway).
+   */
+  latestOwnershipTransferEvent(sessionId: string): OrchestrationEvent | undefined {
+    const row = this.db.prepare(
+      "SELECT * FROM orchestration_events WHERE worker_session_id = ? AND kind IN ('recycle_ownership_transfer_failed','recycle_ownership_transfer_resolved') ORDER BY ts DESC, rowid DESC LIMIT 1",
+    ).get(sessionId) as Row | undefined;
+    return row ? toOrchestrationEvent(row) : undefined;
+  }
+  /**
    * ALL direct child sessions of a parent (workers a manager spawned), INCLUDING archived ones — the
    * audit-log wave assembly needs the complete tree, not the rail feed. Mirrors listWorkers but without
    * the archived_at filter (an archived worker still belongs to the wave's history). Ordered by creation.

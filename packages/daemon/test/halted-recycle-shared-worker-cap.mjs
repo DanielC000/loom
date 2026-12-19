@@ -289,9 +289,14 @@ try {
   // ===================== (E) COST: event reads per call =====================
   mkManager("mgrZ"); // no recycle link at all
   db.setProcessState("mgrX", "exited"); // the settle's stop has landed (the fake host does not run it)
+  // e2d4686a: the halt read is now ONE kind-filtered indexed LIMIT 1 (latestOwnershipTransferEvent) per call, never a
+  // full listEventsForSession parse. `eventReads` counts the indexed reads; `fullParses` must stay 0 across the block.
   let eventReads = 0;
+  let fullParses = 0;
   const origListEvents = Db.prototype.listEventsForSession;
-  Db.prototype.listEventsForSession = function (...a) { eventReads++; return origListEvents.apply(this, a); };
+  const origLatest = Db.prototype.latestOwnershipTransferEvent;
+  Db.prototype.listEventsForSession = function (...a) { fullParses++; return origListEvents.apply(this, a); };
+  Db.prototype.latestOwnershipTransferEvent = function (...a) { eventReads++; return origLatest.apply(this, a); };
   try {
     const reads = (fn) => { eventReads = 0; fn(); return eventReads; };
     check("(E) a manager with NO recycle link: 0 event reads for scope, capacity and pending spawns",
@@ -319,7 +324,13 @@ try {
       busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager", gen: 2, recycledFrom: "mgrW2" }, "mgrW2");
     db.clearRecycleSettlePending("mgrW2"); db.setProcessState("mgrW3", "live");
     check("(E) the structural upper bound is TWO event reads per scope call (both branches open)", reads(() => svc.capacityScopeIds("mgrW2")) === 2);
-  } finally { Db.prototype.listEventsForSession = origListEvents; }
+    // Exercise the real worker_list / admission / pending paths on the halted pair too, then assert NO full parse anywhere.
+    fullParses = 0;
+    const callPE = await connect("mgrP");
+    await callPE("worker_list");
+    svc.capacityScopeIds("mgrP"); svc.getWorkerCapacity("mgrS"); svc.listPendingSpawns("mgrP"); svc.resolveSpawnOwner("mgrP");
+    check("(E) e2d4686a: worker_list / capacity / scope / pending / resolveSpawnOwner on a halted pair do ZERO full event parses (listEventsForSession)", fullParses === 0);
+  } finally { Db.prototype.listEventsForSession = origListEvents; Db.prototype.latestOwnershipTransferEvent = origLatest; }
 } finally {
   try {
     const { removeWorktree } = await import("../dist/git/worktrees.js");
