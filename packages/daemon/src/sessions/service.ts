@@ -18285,6 +18285,8 @@ export class SessionService {
     // @decision c30293ae — never move the add below, between here and `try {` nothing may throw. The
     // mutex refusal fires before suppressCapQueueDrain, on purpose: a refused duplicate must never engage
     // (and so never need to lift) suppression it was refused before reaching.
+    // @decision 5d392e49 — set at the insert; read by the finally's owner drain.
+    let recycleOwnerSessionId: string | null = null;
     if (taskId && this.inFlightSpawnTaskIds.has(taskId)) {
       throw new Error(`worker_recycle: taskId '${taskId}' already has a spawn or recycle in flight; retry once it settles`);
     }
@@ -18393,6 +18395,11 @@ export class SessionService {
       await this.retireSiblingSessionsForTask(taskId, workerSessionId);
 
       const now = new Date().toISOString();
+      // @decision 5d392e49 — `managerSessionId` was captured BEFORE the awaits above (up to ~5s of teardown); a manager
+      // recycle completing in that window retires it. Resolve the owner HERE, synchronously beside the insert (no await
+      // between this line and insertSession/the live flip), as spawnWorker does.
+      const ownerSessionId = this.resolveSpawnOwner(managerSessionId);
+      recycleOwnerSessionId = ownerSessionId;
       const fresh: Session = {
         id: randomUUID(),
         projectId: old.projectId,
@@ -18417,7 +18424,7 @@ export class SessionService {
         vaultWrite: old.vaultWrite ?? false, // a recycled worker keeps its confined vault-write grant
         harness: old.harness ?? undefined, // a recycled worker keeps its pinned vendor CLI (undefined ⇒ "claude")
         codexProvider: old.codexProvider, // card 2ef54430: and its pinned codex model-provider endpoint
-        parentSessionId: managerSessionId,
+        parentSessionId: ownerSessionId,
         taskId,
         worktreePath,
         branch,
@@ -18612,11 +18619,11 @@ export class SessionService {
             : "";
           const header = sentences.join(" ");
           const note = blocks.length > 0 ? `${header}\n\n${blocks.join(BLOCK_SEP)}${closing}${cutNote}${truncNote}` : `${header}${cutNote}${truncNote}`;
-          this.enqueueDurableNudge(managerSessionId, this.db.getSession(managerSessionId)?.role ?? null, note, taskId);
+          this.enqueueDurableNudge(ownerSessionId, this.db.getSession(ownerSessionId)?.role ?? null, note, taskId);
         }
         this.db.appendEvent({
           id: randomUUID(), ts: new Date().toISOString(),
-          managerSessionId, workerSessionId: fresh.id, taskId, kind: "recycle_failed",
+          managerSessionId: ownerSessionId, workerSessionId: fresh.id, taskId, kind: "recycle_failed",
           detail: {
             recycledFrom: old.id, failedSuccessorId: fresh.id, cancelledWakes,
             carriedForwarded, carriedDropped, carriedContentCut, carriedTruncated, carriedDurableUndelivered,
@@ -18644,26 +18651,26 @@ export class SessionService {
       try {
         const { failedRefs } = this.carryPendingToSuccessor(workerSessionId, fresh.id, carried, carriedDurable);
         if (failedRefs.length > 0) {
-          this.enqueueDurableNudge(managerSessionId, this.db.getSession(managerSessionId)?.role ?? null,
+          this.enqueueDurableNudge(ownerSessionId, this.db.getSession(ownerSessionId)?.role ?? null,
             `[loom:recycle-carry-failed] worker ${workerSessionId} -> ${fresh.id} (task ${taskId ?? "none"}): ${failedRefs.length} of ${carried.length + carriedDurable.length} pending message(s) failed to carry onto the successor. A durable one stays on the (now-stopped) predecessor's own record, unresolved. Check events_search or worker_message the successor directly if context looks missing.`,
             taskId);
         }
       } catch (e) {
         console.error(`[sessions] carrying the predecessor's pending queue to the successor failed for ${fresh.id} (post-spawn bookkeeping, best-effort — the recycle itself already succeeded):`, (e as Error).message);
-        this.enqueueDurableNudge(managerSessionId, this.db.getSession(managerSessionId)?.role ?? null,
+        this.enqueueDurableNudge(ownerSessionId, this.db.getSession(ownerSessionId)?.role ?? null,
           `[loom:recycle-carry-failed] worker ${workerSessionId} -> ${fresh.id} (task ${taskId ?? "none"}): carrying the predecessor's queued messages onto the successor failed after the successor was already live (${carried.length} non-durable + ${carriedDurable.length} durable message(s) were pending). Some or all may not have reached the successor — check events_search or worker_message it directly if context looks missing.`,
           taskId);
       }
       this.bestEffortPostSpawn("recording the recycle_complete event", fresh.id, () => {
         this.db.appendEvent({
           id: randomUUID(), ts: new Date().toISOString(),
-          managerSessionId, workerSessionId: fresh.id, taskId, kind: "recycle_complete",
+          managerSessionId: ownerSessionId, workerSessionId: fresh.id, taskId, kind: "recycle_complete",
           detail: { recycledFrom: old.id, gen: newGen },
         });
       });
       // Card badba5a8: observability only — record whether the codescape block was injected. Card 40738f24:
       // folded onto the shared best-effort recordDiscoveryBlockInjection helper (see its own doc).
-      this.recordDiscoveryBlockInjection({ managerSessionId, workerSessionId: fresh.id, taskId }, codescapeStatus);
+      this.recordDiscoveryBlockInjection({ managerSessionId: ownerSessionId, workerSessionId: fresh.id, taskId }, codescapeStatus);
       return { ...fresh, processState: "live" };
     } finally {
       this.recycleTeardownInFlight.delete(workerSessionId);
@@ -18676,6 +18683,8 @@ export class SessionService {
       // manager's cap was raised mid-recycle, or another slot freed independently while suppressed) — catch
       // up now that the swap is settled. Fire-and-forget, never blocks the caller.
       void this.maybeDrainCapQueue(managerSessionId);
+      // @decision 5d392e49 — also drain under the owner the row was parented to: a recycled manager's cap queue lives there.
+      if (recycleOwnerSessionId && recycleOwnerSessionId !== managerSessionId) void this.maybeDrainCapQueue(recycleOwnerSessionId);
     }
   }
 
