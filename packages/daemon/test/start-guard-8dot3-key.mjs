@@ -44,7 +44,8 @@ const START_GUARD_SOURCE_PATH = path.join(__dirname, "..", "..", "..", "bin", "l
 // directly in this card's own report).
 function canonicalLoomHomeUsesRealpathNative() {
   const src = fs.readFileSync(START_GUARD_SOURCE_PATH, "utf8");
-  const fnMatch = src.match(/function canonicalLoomHome\([\s\S]*?\n\}/);
+  // The realpath fold is `foldLoomHome` now (card 4d5e600a split it out of `canonicalLoomHome`, which adds the loopback-UNC remap).
+  const fnMatch = src.match(/function foldLoomHome\([\s\S]*?\n\}/);
   if (!fnMatch) return false; // the function itself wasn't found — don't silently pass
   const body = fnMatch[0];
   return body.includes("fs.realpathSync.native(") && !/[^.]realpathSync\(existing\)/.test(body);

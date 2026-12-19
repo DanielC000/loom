@@ -29,6 +29,7 @@ import { commandLineOf, matchesRecordedEntry } from "./lib/cmdline-identity.mjs"
 import { acquireStartGuard } from "./lib/start-guard.mjs";
 import { loadDotEnvFile, fillEnvDefaults } from "./lib/env-file.mjs";
 import { agentSessionOnRealHomeRefusal, agentSessionStopRefusal } from "./lib/agent-session-home.mjs";
+import { loopbackUncRefusal } from "./lib/canonical-home.mjs";
 
 // UV_THREADPOOL_SIZE (task dea6728e, defense-in-depth): the default libuv pool is only 4 threads, so a
 // small handful of wedged fs ops could starve fs/dns/crypto process-wide. `startDetached`/`loom service`
@@ -474,11 +475,26 @@ export async function homeOwnedByLiveDaemon(daemonEntry, home = loomHome()) {
     if (typeof mod.probeHomeOwner !== "function") return null;
     const r = await mod.probeHomeOwner(home);
     return r.held ? r : null;
-  } catch { return null; }
+  } catch (err) {
+    // @decision 4d5e600a — the refusal is the one probe failure that must never turn into "not owned".
+    if (err && err.code === "ELOOPBACKUNC") throw err;
+    return null;
+  }
+}
+
+// A loopback UNC LOOM_HOME that cannot be mapped to its local drive form would key a SECOND lock/guard: refuse before any
+// write on the FOREGROUND start path (which the `--no-open` OS service also runs). The detached path does not call this: it
+// relies on acquireStartGuard's `ELOOPBACKUNC` result. Returns true when refused (message printed).
+function refuseUnmappableLoopbackHome() {
+  const why = loopbackUncRefusal(loomHomeRaw());
+  if (!why) return false;
+  console.error(`loom: refusing to start: ${why}`);
+  return true;
 }
 
 // --- start (FOREGROUND): backward-compatible with the original bare `loom` -------------------------
 async function startForeground({ port, open }) {
+  if (refuseUnmappableLoopbackHome()) process.exit(1); // first: a pure check, before even locating the daemon entry
   const daemonEntry = resolveDaemonEntry();
   const agentRefusal = agentSessionOnRealHomeRefusal({ loomHome: loomHomeRaw() });
   if (agentRefusal) { console.error(`loom: refusing to start: ${agentRefusal}`); process.exit(1); }
@@ -518,6 +534,7 @@ async function startDetached({ port, open }) {
   // — and held through the full readiness wait below, released in `finally` regardless of outcome. See
   // bin/lib/start-guard.mjs for why this uses an OS-released primitive rather than a file lock.
   const guard = await acquireStartGuard({ loomHome: loomHome(), port });
+  if (!guard.acquired && guard.code === "ELOOPBACKUNC") { console.error(`loom: refusing to start: ${guard.message}`); return 1; }
   if (!guard.acquired) {
     console.log(`loom: a start for this LOOM_HOME/port is already in progress.`);
     return 0;

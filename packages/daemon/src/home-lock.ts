@@ -88,8 +88,26 @@ function probeOwner(endpoint: string, timeoutMs: number): Promise<{ held: boolea
  * authority; this exists so a REFUSED second start writes nothing (pid record, crash.log, output log) first.
  */
 export async function probeHomeOwner(home: string, opts: { probeTimeoutMs?: number } = {}): Promise<{ held: boolean; pid: number | null }> {
-  const endpoint = homeLockEndpoint((await loadCanonicalLoomHome())(home));
-  return probeOwner(endpoint, opts.probeTimeoutMs ?? 2000);
+  const { endpoint, legacy } = await resolveEndpoints(home);
+  const timeout = opts.probeTimeoutMs ?? 2000;
+  const r = await probeOwner(endpoint, timeout);
+  if (r.held) return r;
+  return legacy === null ? r : probeOwner(legacy, timeout);
+}
+
+/** Thrown for a loopback UNC home that cannot be mapped to a local drive (`code` lets a launcher tell it from a probe failure). */
+export class HomeUnmappableError extends Error {
+  readonly code = "ELOOPBACKUNC";
+  constructor(message: string) { super(message); this.name = "HomeUnmappableError"; }
+}
+
+// @decision 4d5e600a — resolve the home ONCE (endpoint, legacy probe, refusal from one result); refuse an unmappable loopback UNC.
+//
+// `legacy` is TRANSITIONAL and probe-only (never bound), non-null only when `endpoint` was remapped; delete it with its probes once no pre-4d5e600a build can run.
+async function resolveEndpoints(home: string): Promise<{ endpoint: string; legacy: string | null }> {
+  const resolved = (await loadBinLib("canonical-home.mjs")).resolveLoomHome(home) as { canonical: string; legacy: string | null; refusal: string | null };
+  if (resolved.refusal !== null) throw new HomeUnmappableError(resolved.refusal);
+  return { endpoint: homeLockEndpoint(resolved.canonical), legacy: resolved.legacy === null ? null : homeLockEndpoint(resolved.legacy) };
 }
 
 function listenOnce(server: net.Server, endpoint: string): Promise<void> {
@@ -108,8 +126,12 @@ function listenOnce(server: net.Server, endpoint: string): Promise<void> {
  * Writes NOTHING to `home` (the claim lives outside it).
  */
 export async function acquireHomeLock(home: string, opts: { probeTimeoutMs?: number } = {}): Promise<HomeLock> {
-  const endpoint = homeLockEndpoint((await loadCanonicalLoomHome())(home));
+  const { endpoint, legacy } = await resolveEndpoints(home);
   const probeTimeoutMs = opts.probeTimeoutMs ?? 2000;
+  if (legacy !== null) {
+    const old = await probeOwner(legacy, probeTimeoutMs);
+    if (old.held) throw new HomeOwnedError(home, old.pid);
+  }
   for (let attempt = 0; attempt < 3; attempt++) {
     const server = net.createServer((socket) => {
       socket.on("error", () => { /* a prober hanging up early is harmless */ });

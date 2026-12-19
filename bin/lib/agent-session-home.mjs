@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { canonicalLoomHome } from "./canonical-home.mjs";
+import { canonicalLoomHome, fileIdentity, isUncSpelling } from "./canonical-home.mjs";
 
 export const ALLOW_REAL_HOME_IN_SESSION_ENV = "LOOM_ALLOW_REAL_HOME_IN_SESSION";
 export const AGENT_SESSION_ENV_MARKERS = ["LOOM_WORKTREE", "LOOM_SCRATCH_DIR", "LOOM_PROJECT_WORK_DIR"];
@@ -114,34 +114,9 @@ function ambiguousHomeReason(home) {
   return walked.path === canonicalLoomHome(home) ? null : "mismatch";
 }
 
-// A Windows UNC spelling (`\\host\share\...`, `\\?\UNC\...`); `\\.\C:` and `\\?\C:` are LOCAL drive spellings.
-function isUncSpelling(p) {
-  return process.platform === "win32" && /^\\\\(?:\?\\UNC\\|\.\\UNC\\|\?\\GLOBALROOT\\Device\\Mup\\|(?![?.]\\))/i.test(path.resolve(p));
-}
-
-/**
- * FILE identity of `p`: the deepest EXISTING ancestor's `{dev, ino}` plus the not-yet-existing tail segments (so a home
- * that does not exist yet still has an identity). Stat'ing follows links and loopback-UNC aliases, so every spelling of one
- * directory gives the same `ino`. `null` = unresolvable (a stat error other than ENOENT, or nothing resolves).
- * Windows measured: a local path reports `dev` 0n, its `\\localhost\C$\...` alias the SMB share's volume serial, with the SAME `ino`.
- * @decision c8986e40
- */
-export function fileIdentity(p) {
-  let existing = path.resolve(p);
-  const tail = [];
-  for (;;) {
-    try {
-      const s = fs.statSync(existing, { bigint: true });
-      return { dev: s.dev, ino: s.ino, tail, unc: isUncSpelling(p) };
-    } catch (err) {
-      if (!err || err.code !== "ENOENT") return null;
-      const parent = path.dirname(existing);
-      if (parent === existing) return null;
-      tail.unshift(process.platform === "win32" ? path.basename(existing).toLowerCase() : path.basename(existing));
-      existing = parent;
-    }
-  }
-}
+// `fileIdentity` (c8986e40) and `isUncSpelling` live in canonical-home.mjs now — ONE stat walk shared with the
+// loopback-UNC remap verify (4d5e600a); re-exported so existing importers of this module keep working.
+export { fileIdentity };
 
 /** Same directory? `ino` + tail always; POSIX also `dev`; Windows `dev` only when both are comparable (equal, or one is 0n, or a UNC spelling is involved). */
 function sameIdentity(a, b) {

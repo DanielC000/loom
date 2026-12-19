@@ -23,6 +23,7 @@ import { loadDotEnvFile, fillEnvDefaults } from "../bin/lib/env-file.mjs";
 import { installEpipeTolerantStdio } from "./lib/epipe-tolerant-stdio.mjs";
 import { acquireStartGuard } from "../bin/lib/start-guard.mjs";
 import { agentSessionOnRealHomeRefusal } from "../bin/lib/agent-session-home.mjs";
+import { loopbackUncRefusal } from "../bin/lib/canonical-home.mjs";
 
 // Card 175a7eb2: a supervisor whose hosting console has died is alive but doomed — it passes a
 // liveness check (the process exists) and then can crash on its own next console.log/error (e.g. the
@@ -75,6 +76,13 @@ fillEnvDefaults(process.env, loadDotEnvFile(path.join(LOOM_HOME, ".env")), ["LOO
   if (agentRefusal) { console.error(`[supervisor] refusing to start: ${agentRefusal}`); process.exit(1); }
 }
 
+// @decision 4d5e600a — a loopback UNC LOOM_HOME that cannot be mapped to its local drive form is refused before ANY write,
+// on every path (foreground, --detach, the exit-75 relaunch); probeHomeOwner's own throw is never the only line of defence.
+{
+  const uncRefusal = loopbackUncRefusal(LOOM_HOME_RAW);
+  if (uncRefusal) { console.error(`[supervisor] refusing to start: ${uncRefusal}`); process.exit(1); }
+}
+
 // ---- --detach (card 2f146782) ------------------------------------------------------------------------
 // Genuinely decouples the self-host daemon from whatever terminal launched it — no console window is a
 // single point of failure for the fleet. Bare `pnpm daemon:stable` (no flag) is BYTE-IDENTICAL foreground
@@ -123,6 +131,7 @@ if (wantsDetach && !isDetachedChild) {
   // `--detach` racing this one would also see "nothing listening yet" on the bare port probe alone). See
   // bin/lib/start-guard.mjs for why this uses an OS-released primitive rather than a file lock.
   const guard = await acquireStartGuard({ loomHome: LOOM_HOME, port: PORT });
+  if (!guard.acquired && guard.code === "ELOOPBACKUNC") { console.error(`[supervisor] refusing to start: ${guard.message}`); process.exit(1); }
   if (!guard.acquired) {
     console.log(`[supervisor] a start for this LOOM_HOME/port is already in progress — not starting a second one.`);
     process.exit(0);
@@ -384,7 +393,10 @@ for (;;) {
     const { probeHomeOwner } = await import(pathToFileURL(path.join(daemonDir, "dist", "home-lock.js")).href);
     const r = await probeHomeOwner(LOOM_HOME);
     if (r.held) homeOwner = r;
-  } catch { /* fail open: the daemon's own claim still refuses */ }
+  } catch (err) {
+    if (err && err.code === "ELOOPBACKUNC") { console.error(`[supervisor] refusing to start: ${err.message}`); process.exit(1); }
+    /* any other failure fails open: the daemon's own claim still refuses */
+  }
   if (homeOwner) {
     console.error(`[supervisor] another Loom daemon (pid ${homeOwner.pid ?? "unknown"}) already owns ${LOOM_HOME} — not launching a second one.`);
     process.exit(1);
