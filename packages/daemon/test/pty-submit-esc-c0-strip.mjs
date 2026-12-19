@@ -319,6 +319,9 @@ try {
     const live = host.live.get(recipient);
     live.lastPrompt = malicious;
     live.rateLimited = true;
+    // The cap KILLED this turn (pty/host.ts's StopFailure park sets `live.rateLimitKilledTurn = true` beside rateLimited):
+    // since card 4ffe9724 only such a turn is replayed on the lift.
+    live.rateLimitKilledTurn = true;
     live.busy = false;
     live.stopping = false;
     live.drainHeld = false;

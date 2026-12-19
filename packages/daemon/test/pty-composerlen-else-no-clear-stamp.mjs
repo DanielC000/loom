@@ -148,6 +148,9 @@ try {
   // ===== 3) B (gen2), a DIFFERENT already-queued message, resumes via resumeAfterRateLimit — a direct ======
   // ===== submit() bypass (card 1f74080a) that does NOT check deferForHumanDraft/composerLen at all =========
   live.rateLimited = true;
+  // The cap KILLED B's turn (what pty/host.ts's StopFailure park sets beside rateLimited, `live.rateLimitKilledTurn = true`):
+  // since card 4ffe9724 the lift replays lastPrompt only for such a turn, otherwise it drains/wakes and never submits.
+  live.rateLimitKilledTurn = true;
   live.lastPrompt = TEXT_B;
   sinceLen = busyLog[SID]?.length ?? 0;
   const resumed = host.resumeAfterRateLimit(SID);

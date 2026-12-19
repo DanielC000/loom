@@ -195,6 +195,7 @@ try {
     host.submit("sess-k7", "the turn a rate limit killed");
     const l7 = liveOf("sess-k7");
     l7.busy = false; l7.rateLimited = true;
+    l7.rateLimitKilledTurn = true; // the cap KILLED this turn (pty/host.ts's StopFailure park sets it beside rateLimited); since card 4ffe9724 only such a turn is replayed
     f7.feed(MODAL);
     f7.feed(ERASE + COMPOSER_BOX); // the dialog was just dismissed: settling, so the queued replay is not parked by an engaged hold
     const gen7 = l7.submitGeneration, writes7 = f7.writes.length;

@@ -44,6 +44,16 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //           persona-reinject path, plus ~15 pre-existing test fixtures, all legitimately sent untagged
 //           "warning"-kind text before this card). So a missing tag is logged as an anomaly but delivered.
 //
+// ORDER CHANGE (sha:d59097500, card 198fcd14 decision 4 — "a held kickoff is delivered once, and FIRST"):
+// spawn() with a startupPrompt now seeds `Live.kickoffPending`, and `drainPending` holds every other queued
+// entry until the kickoff is written. So the original scenario's ORDER no longer happens: a Stop before the
+// guarantee no longer drains the queued nudge first; the guarantee writes the kickoff directly and the nudge
+// is delivered SECOND. Part A now asserts that order (changed labels: "the Stop did NOT drain the nudge
+// ahead of the kickoff", "kickoff-first: the guarantee wrote the KICKOFF directly", "mid-flight: the nudge is
+// still HELD", and the contiguity / FIFO / drain / two-submit labels, whose kickoff<->nudge roles are swapped).
+// Every no-interleave assertion is kept. Part A2 keeps the original race reachable: a DIRECT submit() already
+// in flight when the guarantee fires, which must make the guarantee QUEUE the kickoff (`submitOutstanding`).
+//
 // HERMETIC, claude-free: PtyHost driven against a FAKE pty (mirrors worker-kickoff-guarantee.mjs /
 // pty-busy-drain.mjs) — no real claude, no daemon, no network.
 //
@@ -146,21 +156,20 @@ try {
     const enq = host.enqueueStdin(SID, NUDGE, "system", undefined, undefined, "warning");
     check("(A) the well-formed [loom:*] nudge is accepted (held, not dropped)", enq.delivered === false && enq.reason === "held");
 
-    // Stop fires WITHOUT a preceding UserPromptSubmit (the lost-hook case) — busy clears, drainPending()
-    // finds the queued NUDGE and starts its OWN writeChunked chain (many ticks at the shrunk chunk size).
+    // Stop fires WITHOUT a preceding UserPromptSubmit (the lost-hook case) — busy clears. Under the
+    // kickoff-first contract (header, sha:d59097500) drainPending() does NOT start the queued NUDGE ahead of
+    // the not-yet-delivered kickoff: it stays held until the guarantee has written the kickoff.
     // Still the SAME synchronous tick as SessionStart/enqueueStdin above.
     host.deliverHook(SID, { hook_event_name: "Stop" });
-    check("(A) the nudge drain started immediately (one bracketed paste already written)", countIn(fa, PASTE_START) === 1);
+    check("(A) the Stop did NOT drain the nudge ahead of the kickoff (no bracketed paste yet, nudge still held)",
+      countIn(fa, PASTE_START) === 0 && host.getPending(SID).includes(NUDGE));
 
-    // By the time the delivery timer's deferred (next-tick) check actually runs, the nudge's writeChunked
-    // chain (33 chunks × 15ms ≈ 480ms) is still mid-flight and firstTurnStarted is STILL false (that hook
-    // was never fired) — exactly the race scheduleKickoffGuarantee's own submitOutstanding check exists
-    // for, now hit on the very next tick instead of after a multi-ms grace window.
-    await sleep(200);
-    check("(A) mid-race: NOT yet a second bracketed paste (kickoff held, not racing the in-flight write)",
-      countIn(fa, PASTE_START) === 1);
-    check("(A) mid-race: the kickoff-guarantee QUEUED the kickoff instead of writing it now",
-      host.getPending(SID).includes(KICKOFF));
+    // The guarantee's own delivery timer then writes the kickoff DIRECTLY (nothing is in flight: the
+    // submitGeneration is still 0). Poll for the real event, not a wall-clock guess.
+    const kickoffStarted = await waitUntil(() => countIn(fa, PASTE_START) === 1);
+    check("(A) kickoff-first: the guarantee wrote the KICKOFF directly (exactly one bracketed paste)", kickoffStarted);
+    check("(A) mid-flight: the nudge is still HELD, not racing the kickoff's in-flight write (not queued-then-spliced)",
+      countIn(fa, PASTE_START) === 1 && host.getPending(SID).includes(NUDGE) && !writtenOf(fa).includes(NUDGE));
 
     // Let the nudge's writeChunked chain fully finish (no interleave to break it). This chain is 39 real
     // setTimeout ticks (@15ms) — its wall-clock duration is NOT fixed, so wait for the actual condition
@@ -183,25 +192,58 @@ try {
     //     own `done` callback (submit(), host.ts), i.e. strictly AFTER the chain fully completes. A real
     //     Stop can therefore never race an in-flight chain; this test's hand-driven `deliverHook(Stop)`
     //     must mirror that same ordering to stay a faithful simulation, not fire on a wall-clock guess.
-    const nudgeSettled = await waitUntil(() => writtenOf(fa).includes(NUDGE));
-    check("(A) the NUDGE landed as ONE CONTIGUOUS write — no interleave broke it", nudgeSettled);
-
-    // End the nudge's turn (a Stop for it) — drains the QUEUED kickoff (the guarantee is preserved: it
-    // was held, never dropped) as its own, now-unraced, submit. Only fired once the nudge chain is
-    // CONFIRMED complete above — see the WHY block above for why this ordering is load-bearing, not
-    // cosmetic: firing it early is exactly the forced-failure scenario that was falsified.
-    host.deliverHook(SID, { hook_event_name: "Stop" });
-    check("(A) the queued kickoff drains as a SECOND, separate bracketed paste", countIn(fa, PASTE_START) === 2);
-    check("(A) pending is now empty (the kickoff was delivered, not stranded)", host.getPending(SID).length === 0);
-
-    // Same reasoning as the nudge above: poll for the kickoff's own chain to actually finish (measured
-    // quiet-host max 673ms against the old fixed 900ms sleep — only ~227ms/~25% margin) instead of guessing.
+    // (The WHY below was written for the nudge's chain; since the kickoff-first change the SAME reasoning
+    // applies to the KICKOFF's chain, which is now the first one in flight.)
     const kickoffSettled = await waitUntil(() => writtenOf(fa).includes(KICKOFF));
-    check("(A) the KICKOFF also landed as ONE CONTIGUOUS write — the guarantee delivered it intact",
-      kickoffSettled);
-    check("(A) FIFO ORDER preserved — the nudge (queued+drained first) precedes the kickoff in the write log",
-      writtenOf(fa).indexOf(NUDGE) < writtenOf(fa).indexOf(KICKOFF));
-    check("(A) exactly two submits total (nudge + kickoff) — never a third phantom write", countIn(fa, PASTE_START) === 2);
+    check("(A) the KICKOFF landed as ONE CONTIGUOUS write — no interleave broke it", kickoffSettled);
+
+    // End the kickoff's turn (a Stop for it) — drains the HELD nudge (the nudge is preserved: it was held,
+    // never dropped) as its own, now-unraced, submit. Only fired once the kickoff chain is CONFIRMED
+    // complete above — see the WHY block above for why this ordering is load-bearing, not cosmetic.
+    host.deliverHook(SID, { hook_event_name: "Stop" });
+    check("(A) the held nudge drains as a SECOND, separate bracketed paste", countIn(fa, PASTE_START) === 2);
+    check("(A) pending is now empty (the nudge was delivered, not stranded)", host.getPending(SID).length === 0);
+
+    // Same reasoning: poll for the nudge's own chain to actually finish instead of guessing.
+    const nudgeSettled = await waitUntil(() => writtenOf(fa).includes(NUDGE));
+    check("(A) the NUDGE also landed as ONE CONTIGUOUS write — delivered intact after the kickoff",
+      nudgeSettled);
+    check("(A) FIFO ORDER (kickoff-first contract) — the kickoff precedes the nudge in the write log",
+      writtenOf(fa).indexOf(KICKOFF) < writtenOf(fa).indexOf(NUDGE));
+    check("(A) exactly two submits total (kickoff + nudge) — never a third phantom write", countIn(fa, PASTE_START) === 2);
+  }
+
+  // ============ PART A2 — the original interleave race, still reachable: a chain already IN FLIGHT ============
+  // Kickoff-first (Part A) means a queued nudge can no longer start a chain before the guarantee. The race the
+  // guarantee's `submitOutstanding` branch exists for is still real for any DIRECT submit() that is mid-write
+  // (or whose Enter is unconfirmed) when the guarantee fires: the kickoff must be QUEUED behind it, never raced.
+  {
+    const SID = "restart-atomic-A2";
+    const KICKOFF = "orchestrate task tk-A2 with project-memory: " + "K".repeat(300);
+    const NUDGE = "[loom:daemon-restarted] The daemon was rebuilt + restarted and you were resumed: " + "N".repeat(300);
+    host.spawn({
+      sessionId: SID, cwd: tmpHome, startupPrompt: KICKOFF,
+      permission: { mode: "acceptEdits", allow: [], deny: [], startupModeCycles: 0 },
+      geometry: { cols: 120, rows: 40 }, sessionEnv: {},
+    });
+    const fa = fakes[fakes.length - 1];
+    host.deliverHook(SID, { hook_event_name: "SessionStart" }); // ready — arms the delivery timer (next tick); UserPromptSubmit never fires (lost hook)
+    // A direct submit() (not the queue): its chunked chain is in flight, submitGeneration > 0, Enter unconfirmed.
+    host.submit(SID, NUDGE);
+    check("(A2) setup: the direct nudge write started (one bracketed paste)", countIn(fa, PASTE_START) === 1);
+
+    const queued = await waitUntil(() => host.getPending(SID).includes(KICKOFF));
+    check("(A2) the kickoff-guarantee QUEUED the kickoff instead of writing it now (submitOutstanding branch)", queued);
+    check("(A2) NOT a second bracketed paste (kickoff held, not racing the in-flight write)", countIn(fa, PASTE_START) === 1);
+
+    const nudgeSettled = await waitUntil(() => writtenOf(fa).includes(NUDGE));
+    check("(A2) the NUDGE landed as ONE CONTIGUOUS write — no interleave broke it", nudgeSettled);
+    host.deliverHook(SID, { hook_event_name: "Stop" }); // only after the nudge chain is confirmed complete (see Part A's WHY)
+    check("(A2) the queued kickoff drains as a SECOND, separate bracketed paste", countIn(fa, PASTE_START) === 2);
+    const kickoffSettled = await waitUntil(() => writtenOf(fa).includes(KICKOFF));
+    check("(A2) the KICKOFF landed as ONE CONTIGUOUS write — the guarantee delivered it intact", kickoffSettled);
+    check("(A2) FIFO ORDER — the in-flight nudge precedes the queued kickoff", writtenOf(fa).indexOf(NUDGE) < writtenOf(fa).indexOf(KICKOFF));
+    check("(A2) pending is empty and exactly two submits total", host.getPending(SID).length === 0 && countIn(fa, PASTE_START) === 2);
   }
 
   // ============== PART B — shape guard: invalid UTF-16 sanitized (never dropped), missing tag logged ==============
@@ -291,7 +333,7 @@ try {
   }
 } finally {
   console.warn = realWarn;
-  for (const id of ["restart-atomic-A", "restart-atomic-B"]) { try { host.stop(id, "hard"); } catch { /* ignore */ } }
+  for (const id of ["restart-atomic-A", "restart-atomic-A2", "restart-atomic-B"]) { try { host.stop(id, "hard"); } catch { /* ignore */ } }
   try { fs.rmSync(tmpHome, { recursive: true, force: true }); } catch { /* ignore */ }
 }
 
