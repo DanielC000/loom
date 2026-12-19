@@ -96,20 +96,40 @@ now also emits the rules for `canonicalizeExistingPath(<projects root>)` when it
 `projects` child is denied by its real path too (same shape as `f2bb9dbe`/`loom-home-deny.ts`). The glob-root
 check runs on the raw value and the unfolded realpath. Un-aliased and unset cases are byte-identical.
 
-Two realpaths feed it: the `projects` dir itself (a link planted AT `projects`), and the deepest existing
-ancestor — `canonicalizeExistingPath(claudeUserSettingsDir())` joined with `"projects"`. The second closes the
-missing-`projects` window: `realpathSync` has no partial resolution, so a linked config dir whose `projects`
-child does not exist yet (before the engine first creates it) would otherwise get raw-only rules for the life
-of every session spawned in that window. Each distinct realpath rule is emitted once and asserted through the
-glob check.
+Two realpaths feed it, both from ONE deepest-existing-ancestor walk (`realpathDeepestExisting`, `projects/repos.ts`;
+card `0234efb8`): walk the whole `projects` root (a link planted AT `projects` resolves to its target), and walk
+its PARENT (the config dir) joined with `"projects"` (the link-NAME spelling under the real config dir — a single
+full walk would drop it, which would be narrower than before). The walk realpaths the deepest ancestor that
+exists and re-joins the missing tail lexically, so a link at ANY ancestor above a config dir (or `projects`) that
+does not exist yet — macOS `/tmp` -> `/private/tmp`, a junctioned Windows profile — is folded; `realpathSync` has
+no partial resolution, and the old per-level scheme left a first session raw-only for life. Nothing resolvable
+falls back to `path.resolve`, as before. Each distinct realpath rule is emitted once (dedupe compare unchanged:
+rule text is slash-folded, so no unfolded compare is added where it only picks rules) and asserted through the
+glob check on the UNFOLDED walked result. **Deliberate tightening:** a real ancestor that resolves to a
+glob-unsafe path (`/link` -> `/real[x]`, config dir missing) now REFUSES the spawn, exactly as an existing
+glob-unsafe realpath already did — same `assertGlobSafeRoot` call, same `LOOM_ALLOW_UNSAFE_DENY_ROOTS` opt-out
+(opt-out ON: spawns and emits the rule). Test: `test/transcript-root-deny-ancestor-walk.mjs` (real junction/symlink,
+injected-realpath string shapes, old-set-subset-of-new narrowing guard from a pinned copy of the old logic).
+**Raw-candidate rule (POSIX physical `..`):** the walk starts with `path.resolve`, which folds `..` LEXICALLY,
+while POSIX realpath(3) resolves `..` PHYSICALLY after a symlink (`CLAUDE_CONFIG_DIR=/x/link/../cfg` with
+`/x/link` -> `/deep/dir` reads `/deep/cfg`). So the realpaths of the RAW spellings (the old two inputs,
+`canonicalizeExistingPath` at both sites) are kept as extra candidates beside the two walked ones, and are
+asserted too; the dedupe absorbs duplicates. That makes old ⊆ new true by construction. Win32 folds `..`
+lexically, so the case passes trivially there; the proof is the Linux run of the `dotdotAfterLink` fixture.
+**Residuals that remain:** the trailing-dot spelling and the case-variant spelling (below); a link the engine
+creates AFTER the rules are built (rules are per spawn); an ancestor whose realpath fails for any reason
+(permission denied, a link loop, or a DANGLING link in the middle of the path): the walk climbs one level HIGHER
+and re-joins a longer lexical tail, so the rule covers the spelling up to that point only and is at worst the
+old behaviour. A rust-port sibling card follows
+(loom-setup-host's `canonicalize_for_containment` is the model).
 
 Measured on Windows 11 (`fs.realpathSync.native`): a junction and an 8.3 short name resolve to the long real
 path (covered). **Named residual (case):** a case-variant spelling gets NO separate rule — `comparisonKey`
 case-folds on win32, so the raw-case rule wins and no real-case rule is emitted. That is NOT the `f2bb9dbe`
 shape (`loom-home-deny.ts` emits only the real case). Whether the CLI canonicalises, or matches case-sensitively,
 is unmeasured; behaviour deliberately unchanged here and pinned by the test. **Named residual: a trailing-dot spelling (`...\dir.`) throws ENOENT
-in Node, so `canonicalizeExistingPath` falls back to the raw spelling and no realpath rule exists for it; it is
-not stripped, and whether the claude CLI canonicalises a path before matching `permissions.deny` is
+in Node, so the walk treats it as a missing tail (ancestors folded, the dotted name kept literally) and no
+realpath rule resolves it; it is not stripped, and whether the claude CLI canonicalises a path before matching `permissions.deny` is
 unmeasured.**
 
 `claudeConfigDirUnsafeDenyRootBootLine` (`loom-home-deny.ts`) still checks only the raw value. That is now a

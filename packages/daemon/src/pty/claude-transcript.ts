@@ -3,7 +3,7 @@ import path from "node:path";
 import { lineTimestamp, type TranscriptTurn, type TranscriptParseOpts } from "./adapter.js";
 import { claudeUserSettingsDir } from "./claude-config.js";
 import { claudeAbsoluteRules, assertGlobSafeRoot } from "./permission-rules.js";
-import { canonicalizeExistingPath, comparisonKey } from "../projects/repos.js";
+import { realpathDeepestExisting, canonicalizeExistingPath, comparisonKey } from "../projects/repos.js";
 
 /**
  * @decision 2b099e48 — this file OWNS every `~/.claude/projects/...` literal path and Claude Code
@@ -80,15 +80,21 @@ export function transcriptRootReadDenyRules(): string[] {
  */
 function relocatedRootBases(): string[] {
   const root = claudeProjectsRoot();
-  // Two realpaths: the `projects` dir itself (a link planted AT `projects`), and the deepest existing
-  // ancestor — the config dir — joined with "projects" (realpath has no partial resolution, so a link at
-  // the config dir whose `projects` child does not exist yet would otherwise get raw-only rules for life).
-  const realProjects = canonicalizeExistingPath(root);
-  const realViaConfigDir = path.join(canonicalizeExistingPath(claudeUserSettingsDir()), "projects");
-  assertGlobSafeRoot("CLAUDE_CONFIG_DIR", [process.env.CLAUDE_CONFIG_DIR, root, realProjects, realViaConfigDir]);
+  // One deepest-existing-ancestor walk, applied at two sites: the whole root (a link planted AT `projects`
+  // resolves to its target) and the root's PARENT joined with "projects" (the link-NAME spelling under the
+  // real config dir — dropping it would be narrower than the old scheme). A link at ANY ancestor above a
+  // not-yet-created config dir is folded by either walk.
+  const cfgDir = claudeUserSettingsDir();
+  const realProjects = realpathDeepestExisting(root);
+  const realViaConfigDir = path.join(realpathDeepestExisting(cfgDir), "projects");
+  // @decision a92a0913 — keep the RAW-spelling realpaths beside the walked ones: the walk folds `..`
+  // lexically, POSIX realpath(3) physically (`/x/link/../cfg`); both together keep old ⊆ new by construction.
+  const rawRealProjects = canonicalizeExistingPath(root);
+  const rawRealViaConfigDir = path.join(canonicalizeExistingPath(cfgDir), "projects");
+  assertGlobSafeRoot("CLAUDE_CONFIG_DIR", [process.env.CLAUDE_CONFIG_DIR, root, realProjects, realViaConfigDir, rawRealProjects, rawRealViaConfigDir]);
   const seen = new Set([comparisonKey(path.resolve(root))]);
   const bases = [root];
-  for (const real of [realProjects, realViaConfigDir]) {
+  for (const real of [realProjects, realViaConfigDir, rawRealProjects, rawRealViaConfigDir]) {
     const key = comparisonKey(real);
     if (seen.has(key)) continue;
     seen.add(key);

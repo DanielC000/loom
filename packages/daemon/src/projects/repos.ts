@@ -29,6 +29,34 @@ export function canonicalizeExistingPath(p: string): string {
 }
 
 /**
+ * Realpath the DEEPEST EXISTING ANCESTOR of `p` and re-join the missing tail lexically (the shape the engine
+ * itself creates). `canonicalizeExistingPath` has no partial resolution: when `p` does not exist yet it
+ * returns the unresolved spelling, so a link at an ANCESTOR (macOS `/tmp` -> `/private/tmp`, a junctioned
+ * profile on Windows) is never folded. A relative or drive-less `p` is absolutized first; when not even the
+ * filesystem root resolves, returns `path.resolve(p)` — exactly `canonicalizeExistingPath`'s fallback.
+ * `realpath` is a TEST seam only; production callers never pass it.
+ * @decision a92a0913 — the transcript deny's relocated-root bases are built from this walk.
+ */
+export function realpathDeepestExisting(
+  p: string,
+  realpath: (q: string) => string = fs.realpathSync.native,
+): string {
+  const start = path.resolve(p);
+  let cur = start;
+  const tail: string[] = [];
+  for (;;) {
+    try {
+      return tail.length === 0 ? realpath(cur) : path.join(realpath(cur), ...tail);
+    } catch {
+      const parent = path.dirname(cur);
+      if (parent === cur) return start;
+      tail.unshift(path.basename(cur));
+      cur = parent;
+    }
+  }
+}
+
+/**
  * The comparison KEY for a canonicalized path — case-FOLDED on win32 (NTFS is case-preserving but
  * case-INSENSITIVE, so `C:\work\api` and `c:\work\api` are the same directory to the OS even though
  * `canonicalizeExistingPath` alone would preserve whichever case each spelling's realpath call happens to
