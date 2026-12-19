@@ -451,6 +451,15 @@ export function stripPossibleDuplicateFrame(text: string): string {
   return text.replace(POSSIBLE_DUPLICATE_TAG_RE, "");
 }
 
+/** The literal text prefixes of the manager-bound notices that go stale once ONE worker re-engages or is
+ *  retired. The single source for both the live-queue purge (`purgeQueuedWorkerIdleNudges`) and the
+ *  durable-row retire in `SessionService`, so the two can never disagree about what is stale. Each embeds
+ *  the worker's own session id; the spawn-broken and pending prefixes have no trailing delimiter, so a
+ *  per-worker match relies on session ids being fixed-length randomUUIDs (no id is a prefix of another). */
+export function workerIdleNudgePrefixes(workerSessionId: string): string[] {
+  return [`[loom:worker-idle] worker ${workerSessionId} `, `[loom:worker-spawn-broken] worker ${workerSessionId}`, `[loom:kickoff-confirm-pending] worker ${workerSessionId}`];
+}
+
 /** ⛔ NOT an accumulation/fusion — do not fold into detectComposerAccumulation/…OverDivergedPrior.
  *  ⛔ Do NOT chase the wrapper's delivery path from here — tracked separately (card 854d1632).
  *  @decision d005f55b — a stale-echo ARTIFACT, not data loss; never word this output as a loss/deficit
@@ -13206,7 +13215,7 @@ export class PtyHost {
     // Card 8882e2ca (Minor 5): the softer, non-terminal pending notice is purged on the SAME worker
     // re-engage edge as its terminal sibling — a STALE queued "still pending" read is just as wrong as a
     // stale "broken" one once the worker is confirmed to have moved on.
-    const prefixes = [`[loom:worker-idle] worker ${workerSessionId} `, `[loom:worker-spawn-broken] worker ${workerSessionId}`, `[loom:kickoff-confirm-pending] worker ${workerSessionId}`];
+    const prefixes = workerIdleNudgePrefixes(workerSessionId);
     const removed: QueuedMessage[] = [];
     for (let i = live.pending.length - 1; i >= 0; i--) {
       const m = live.pending[i]!;

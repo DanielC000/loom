@@ -24,7 +24,7 @@ import type { Db, IdleNudgePolicy, PendingGateOpVerdictKind, PendingGateOpVerdic
 import { latestEventSeqMapKey, workerEventPresenceKey, CONTEXT_EXHAUSTED_LAST_ERROR_PREFIX } from "../db.js";
 import type { PtyHost, QueuedMessage, LandedMode, EnqueueDeliveryReason, EnqueueResult, QueuedMessageKind } from "../pty/host.js";
 import type { PasteLengthLossCandidate } from "../orchestration/paste-tripwire.js";
-import { modeAfterCyclesFromAcceptEdits, cyclesToReachFromAcceptEdits, reapProcessesRootedInWorktree, CONTROL_CHAR_RE, disallowedToolsForRole, GIVE_UP_HOLD_MS, giveUpHoldExtraMs, withinKickoffConfirmWindow, kickoffConfirmWindowMs, SUBMIT_MAX_ATTEMPTS, GIVE_UP_REQUEUE_LIMIT, framePossibleDuplicate, stripPossibleDuplicateFrame, redactedExcerpt, PROMPT_MISMATCH_NOTICE_TAG, PROMPT_MISMATCH_UNRESOLVED_NOTICE_TAG, PROMPT_MISMATCH_UNMATCHED_NOTICE_TAG, READY_FALLBACK_ABSOLUTE_CEILING_MS, CODEX_BOOT_READY_TIMEOUT_MS } from "../pty/host.js";
+import { modeAfterCyclesFromAcceptEdits, cyclesToReachFromAcceptEdits, reapProcessesRootedInWorktree, CONTROL_CHAR_RE, disallowedToolsForRole, GIVE_UP_HOLD_MS, giveUpHoldExtraMs, withinKickoffConfirmWindow, kickoffConfirmWindowMs, SUBMIT_MAX_ATTEMPTS, GIVE_UP_REQUEUE_LIMIT, framePossibleDuplicate, stripPossibleDuplicateFrame, workerIdleNudgePrefixes, redactedExcerpt, PROMPT_MISMATCH_NOTICE_TAG, PROMPT_MISMATCH_UNRESOLVED_NOTICE_TAG, PROMPT_MISMATCH_UNMATCHED_NOTICE_TAG, READY_FALLBACK_ABSOLUTE_CEILING_MS, CODEX_BOOT_READY_TIMEOUT_MS } from "../pty/host.js";
 import { removeClaudeConfigEntryForWorktree } from "../pty/claude-config.js";
 import { describeSpawnFailure, type SpawnFailureInfo } from "../pty/spawn-failure.js";
 import { MODAL_RESOLVE_STEPS } from "../pty/modal-hold-text.js";
@@ -13675,6 +13675,36 @@ export class SessionService {
   }
 
   /**
+   * Drop a worker's now-stale `[loom:worker-idle]` / `[loom:worker-spawn-broken]` /
+   * `[loom:kickoff-confirm-pending]` notices from its manager, in the live queue AND the durable inbox.
+   * The give-up path sends the spawn-broken / pending notice through `enqueueDurableMessage`, so a
+   * purge that only splices the live queue leaves that notice's `session_message_queued` row
+   * unresolved and boot recovery re-enqueues it. Each removed live entry is resolved ("obsolete", the
+   * same as `purgeAnsweredQuestionNudges`); a durable row not in any live queue (manager not live, or a
+   * row whose entry never reached one) is resolved by exact match on recipient=manager + sender "system"
+   * + the worker-scoped prefixes from `workerIdleNudgePrefixes`. Best-effort: never throws.
+   */
+  purgeQueuedWorkerIdleNudges(managerSessionId: string, workerSessionId: string): void {
+    let removed: QueuedMessage[] = [];
+    try { removed = this.pty.purgeQueuedWorkerIdleNudges(managerSessionId, workerSessionId); } catch { /* manager not live */ }
+    // Array.isArray: hermetic pty stubs predate the QueuedMessage[] return and may hand back a number.
+    for (const m of Array.isArray(removed) ? removed : []) {
+      if (m.onDeliver) { try { m.onDeliver("obsolete"); } catch { /* purge must never fail its caller */ } }
+    }
+    try {
+      const prefixes = workerIdleNudgePrefixes(workerSessionId);
+      for (const e of this.db.listUnresolvedQueuedMessagesForWorker(managerSessionId)) {
+        const msgId = typeof e.detail?.msgId === "string" ? e.detail.msgId : null;
+        const text = typeof e.detail?.text === "string" ? e.detail.text : null;
+        if (!msgId || text === null || e.detail?.sender !== "system") continue;
+        const stripped = stripPossibleDuplicateFrame(text);
+        if (!prefixes.some((p) => stripped.startsWith(p))) continue;
+        this.resolveQueuedMessage(msgId, { recipientId: managerSessionId, reason: "obsolete", sender: "system" });
+      }
+    } catch { /* the live purge above already ran; a durable-read fault must never fail the caller */ }
+  }
+
+  /**
    * Card 84a2eb2d: called from `finalizeMerge` right after it appends a worker's `merge_done` event — an
    * OBJECTIVE signal (the branch actually finalized), never an inference about what the manager "probably
    * knows", that the manager has demonstrably acted on this worker's work. ADDITIVE to
@@ -18245,7 +18275,7 @@ export class SessionService {
     // armKickoffConfirmRecheck's own doc for why that single path isn't enough on its own.
     this.clearKickoffConfirmRecheckTimer(workerSessionId);
     this.clearWorkerReportNudgeTimer(workerSessionId);
-    try { this.pty.purgeQueuedWorkerIdleNudges(w.parentSessionId, workerSessionId); } catch { /* manager not live */ }
+    this.purgeQueuedWorkerIdleNudges(w.parentSessionId, workerSessionId);
   }
 
   /** @decision f18a2201 — do not inline `db.setBusy` + the notify/purge calls back at the `onBusy`
@@ -18444,7 +18474,7 @@ export class SessionService {
       // idle-and-unreported successor gets its OWN fresh, correctly-addressed nudge via the normal busy-
       // edge/periodic mechanisms (never suppressed by this purge, since it's keyed by the successor's own,
       // different session id).
-      try { this.pty.purgeQueuedWorkerIdleNudges(managerSessionId, workerSessionId); } catch { /* manager not live */ }
+      this.purgeQueuedWorkerIdleNudges(managerSessionId, workerSessionId);
 
       // Close the old worker HARD: reliable, and we spawn fresh (never resume) so a clean graceful
       // exit isn't needed. Wait until the pty is actually gone before reusing the worktree.
@@ -25175,7 +25205,7 @@ export class SessionService {
     // 187f5b76 — no separate settle nudge is ever coming). Purge it now, BEFORE the hard-stop, so a
     // nudge that was accurate when classified but stale by delivery time never drains into the manager
     // describing a merge that has already settled.
-    try { this.pty.purgeQueuedWorkerIdleNudges(owner, workerSessionId); } catch { /* manager not live */ }
+    this.purgeQueuedWorkerIdleNudges(owner, workerSessionId);
     // Green: the branch is on the canonical repo. The worker (which reported 'done' but is still
     // alive) holds the worktree as its pty cwd — on Windows `git worktree remove` fails while the
     // dir is a live process's cwd. So hard-stop the worker and wait for the pty to die BEFORE
@@ -25713,7 +25743,7 @@ export class SessionService {
     // op's `pendingMerge.state` reads "running" for its whole lifetime, including the ALREADY_MERGED
     // idempotent-cleanup work here; purge before the hard-stop so a nudge classified mid-flight never
     // drains stale, describing a merge this call is about to settle synchronously.
-    try { this.pty.purgeQueuedWorkerIdleNudges(args.managerSessionId, args.workerSessionId); } catch { /* manager not live */ }
+    this.purgeQueuedWorkerIdleNudges(args.managerSessionId, args.workerSessionId);
     this.pty.stop(args.workerSessionId, "hard");
     this.retireWorkerSession(args.workerSessionId, "merge_confirm");
     for (let i = 0; i < this.finalizeWorkerDeathPolls && this.pty.isAlive(args.workerSessionId); i++) {
@@ -30740,7 +30770,7 @@ export class SessionService {
       // to drain naming a now-dead session. A sibling can belong to a DIFFERENT manager (board-wide lookup
       // — see the class doc), so purge from ITS OWN parent's queue, not the caller's.
       if (sib.parentSessionId) {
-        try { this.pty.purgeQueuedWorkerIdleNudges(sib.parentSessionId, sib.id); } catch { /* manager not live */ }
+        this.purgeQueuedWorkerIdleNudges(sib.parentSessionId, sib.id);
       }
     }
     // Each sibling's slot just freed DETERMINISTICALLY (same reasoning as the no-commit auto-retire path)
